@@ -391,4 +391,4 @@ Escolhidos pelo médico a partir de pranchas com as opções: nome **Dose e Cond
 - O nome aparece no título da aba e no topo do site; entre 980 e 1279 px de largura o topo mostra só o ícone, para não tirar espaço da busca.
 - O ícone da aba vai embutido na própria página (não depende de rede nem de outro arquivo). O arquivo `icone-180.png` serve ao atalho na tela de início do celular e no Dock do Mac; `icone.svg` é o desenho original.
 - Antes de propor nomes, uma busca simples mostrou que "Beira Leito", "Guia Básico de Plantão", "Salva Plantão PS" e "PS Digital" já são aplicativos médicos, e por isso ficaram fora. Não foi feita consulta a registro de marca (INPI) para "Dose e Conduta".
-- O endereço do site não muda: https://drgferrari.github.io/urgencia_emergencia/.
+- Endereço do site: https://doseeconduta.com.br (domínio próprio, registrado em 11/12/2026 no Registro.br e ligado ao GitHub Pages pelo arquivo `CNAME`). O endereço anterior, https://drgferrari.github.io/urgencia_emergencia/, redireciona para ele, assim como `www.doseeconduta.com.br`. O domínio precisa ser renovado todo ano (vence em 11/12/2027).
