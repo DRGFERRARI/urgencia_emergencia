@@ -121,7 +121,7 @@ async function testeConduta(browser) {
   const t3 = await page.inputValue("#rxTexto");
   checa("botões rápidos acrescentam itens", /5\. RECEITA DOMICILIAR\n6\. ECG\n/.test(t3), JSON.stringify(t3));
   checa("atalho de conclusão soma com ' + '", /CONCLUSÃO: ALTA \+ REAVALIAÇÃO APÓS MEDIDAS$/.test(t3), JSON.stringify(t3));
-  await page.click("#limparRx");
+  page.once("dialog", d => d.accept()); await page.click("#limparRx");   // há ficha preenchida: o site pergunta antes
   const fim = await page.evaluate(() => ({ cd: ficha.cd, conc: ficha.conc || "", texto: textoFicha(), campo: document.getElementById("f-cd").value }));
   checa("Limpar devolve a conduta ao item fixo", fim.cd === "ANAMNESE + EXAME FÍSICO" && fim.conc === "" && fim.texto === "" && fim.campo === "ANAMNESE + EXAME FÍSICO", JSON.stringify(fim));
   checa("aba Ficha sem erro de JavaScript", erros.length === 0, erros.join(" | "));
@@ -427,7 +427,7 @@ async function testeRevisaoFinal(browser) {
   const it = await page.evaluate(() => itensConduta());
   checa("numeração manual sai sem cortar doses", it.join("|") === "ANAMNESE + EXAME FÍSICO|2.400.000 UI PENICILINA BENZATINA IM|12.5 MG CAPTOPRIL VO|1.000 ML SF 0,9% EV|raio x|HEMOGRAMA|urina 1", it.join("|"));
   await page.fill("#peso", "70");
-  await page.click("#limparRx");
+  page.once("dialog", d => d.accept()); await page.click("#limparRx");   // há ficha preenchida: o site pergunta antes
   checa("Limpar na Ficha apaga também o peso", (await page.inputValue("#peso")) === "");
 
   /* 8. O que não foi verificado não vira linha nem receita. */
@@ -1339,7 +1339,7 @@ async function testeEntradas(browser) {
   r = await fora("5");
   checa("dipirona oral com 5 kg: sem aviso de peso mínimo", !/peso mínimo/i.test((await page.locator("#det .tag").allInnerTexts()).join(" ")) && !/peso mínimo/.test(r.rx));
   await page.fill("#peso", "4,5"); await item(page, /^Dipirona injetável/);
-  checa("dipirona injetável com 4,5 kg: mesmo aviso de peso mínimo", /peso mínimo/i.test((await page.locator("#det .tag.danger").allInnerTexts()).join(" ")) && /Menor de 1 ano: só IM/.test(await page.locator("#det .card.med").innerText()));
+  checa("dipirona injetável com 4,5 kg: mesmo aviso de peso mínimo", /peso mínimo/i.test((await page.locator("#det .tag.danger").allInnerTexts()).join(" ")) && /SÓ IM/.test((await page.locator("#det .tag.danger").allInnerTexts()).join(" ")));
   await page.fill("#peso", "10"); await page.fill("#idade", "200");
   checa("idade de 200 anos na Pediatria avisa", /acima de 18 anos/.test(await page.locator("#alertas").innerText()));
   await page.fill("#idade", "0"); await page.selectOption("#idadeUn", "m");
@@ -1592,8 +1592,8 @@ async function testeReceitaEditada(browser) {
   const antes = pergs.length;
   await page.click("#limparRx");
   checa("“Limpar” da Ficha com receita marcada pergunta antes e limpa tudo do paciente (receita, peso, doses digitadas)", pergs.length === antes + 1 && /receita/.test(pergs[antes]) && await page.evaluate(() => contaSel() === 0 && $("peso").value === "" && !Object.keys(infSel).length && !Object.keys(apSel).length && itensConduta().length === 1));
-  await page.fill("#f-qd", "x"); await page.click("#limparRx");
-  checa("“Limpar” da Ficha sem receita marcada não pergunta", pergs.length === antes + 1 && await page.evaluate(() => !ficha.qd));
+  await page.click("#limparRx");
+  checa("“Limpar” da Ficha já vazia não pergunta de novo", pergs.length === antes + 1);
   await page.click("#modoAdu"); await page.fill("#peso", "70"); await page.fill("#busca", "adrenalina"); await page.waitForTimeout(250);
   const c = await item(page, /Adrenalina — PCR/), bc = c.locator(".acoes2 .bloco").first().locator("button.btn").last();
   await bc.click(); await page.waitForTimeout(2200); await bc.click();
@@ -1603,7 +1603,77 @@ async function testeReceitaEditada(browser) {
   await page.close();
 }
 
-const testes = [testeBase, testePS, testeConduta, testeMarcar, testeReceitaAdulto, testeDesempenho, testeFase2Dados, testeFase2Tela, testeFase2Emergencia, testeRevisaoFinal, testeDengue, testeRedesenho, testeRevisaoRedesenho, testeGruposAdulto, testeTema, testeReceitaPartes, testeNovoPaciente, testePendencias, testeMarcas, testeRevisaoE1, testeEscalas, testeMedsE2, testeRevisaoE2, testeNomeIcone, testeCriticos, testeEntradas, testeInfusoesTeto, testeEscalasCoerencia, testeDosesMedias, testeReceitaEditada];
+/* Achados da segunda revisão independente das correções altas e médias */
+async function testeRevisao2(browser) {
+  const { page, erros } = await abrir(browser, 1366);
+  const pergs = []; page.on("dialog", d => { pergs.push(d.message()); d.accept(); });
+  /* NIHSS no coma: a convenção inteira é exigida, e NT no motor é lembrado como exceção */
+  await page.click("#modoEsc"); await abrirEscala(page, "nihss", /NIH/);
+  let r = await page.evaluate(() => { const e = ESCALAS.filter(x => x.id === "nihss")[0];
+    escSel.nihss = { 0: 3, 1: 2, 2: 2, 3: 0, 4: 0, 5: 0, 6: 5, 7: 5, 8: 5, 9: 5, 10: 0, 11: 2, 12: 3, 13: 0, 14: 0 }; return escResultado(e); });
+  checa("NIHSS com 1a = 3, face e fala normais e os quatro membros NT não dá “12, moderado”", !r.ok && /coma/i.test(r.aviso || ""), JSON.stringify(r));
+  r = await page.evaluate(() => { const e = ESCALAS.filter(x => x.id === "nihss")[0], base = { 0: 3, 1: 2, 2: 2, 3: 0, 4: 0, 5: 3, 6: 4, 7: 4, 8: 4, 9: 4, 10: 0, 11: 2, 12: 3, 13: 2, 14: 2 }, ruins = [];
+    [[5, 0], [5, 2], [10, 1], [10, 2], [13, 0], [13, 1], [14, 0], [14, 1]].forEach(x => { escSel.nihss = Object.assign({}, base); escSel.nihss[x[0]] = x[1]; if (escResultado(e).ok) ruins.push(x.join("=")); });
+    const com = (k, v) => { escSel.nihss = Object.assign({}, base); if (k != null) escSel.nihss[k] = v; return escResultado(e); };
+    const cheio = com(), dis = com(13, 3), atx = com(10, 3);
+    escSel.nihss = Object.assign({}, base, { 6: 5, 7: 5, 8: 5, 9: 5 }); const nt = escResultado(e); escSel.nihss = base;
+    return { ruins: ruins, cheio: cheio, dis: dis, atx: atx, nt: nt }; });
+  checa("NIHSS no coma: facial, ataxia, disartria e extinção fora da convenção bloqueiam", r.ruins.length === 0, JSON.stringify(r.ruins));
+  checa("NIHSS no coma completo: 35, grave, e o texto lembra de examinar olhar e campos", r.cheio.ok && r.cheio.tot === 35 && /olhar/i.test(r.cheio.txt) && /campos/i.test(r.cheio.txt), JSON.stringify(r.cheio));
+  checa("NIHSS no coma: disartria NT (intubado) e ataxia NT são aceitas e continuam “grave”", r.dis.ok && r.dis.tot === 33 && /^grave/.test(r.dis.curta) && r.atx.ok && r.atx.tot === 35, JSON.stringify([r.dis, r.atx]));
+  checa("NIHSS no coma com membros NT: aceito, mas o texto diz que NT é só amputação ou fusão", r.nt.ok && r.nt.tot === 19 && /amputação/i.test(r.nt.txt) && !/amputação/i.test(r.cheio.txt), JSON.stringify(r.nt));
+  await page.evaluate(() => { escSel.nihss = { 0: 3, 13: 3, 10: 3, 6: 5 }; render(); }); await page.click("#escComa");
+  r = await page.evaluate(() => escSel.nihss);
+  checa("botão de coma mantém NT já marcado em membro, ataxia e disartria", r[13] === 3 && r[10] === 3 && r[6] === 5 && r[5] === 3 && r[14] === 2 && r[7] === 4, JSON.stringify(r));
+  await page.evaluate(() => { delete escSel.nihss; render(); });
+  /* “Limpar” da Ficha pergunta sempre que há algo do paciente a perder */
+  await page.click("#modoFicha");
+  let n0 = pergs.length; await page.click("#limparRx");
+  checa("“Limpar” da Ficha com tudo vazio não pergunta", pergs.length === n0);
+  await page.fill("#f-qd", "dor torácica"); n0 = pergs.length; await page.click("#limparRx");
+  checa("“Limpar” da Ficha com texto na ficha e sem receita pergunta antes de apagar", pergs.length === n0 + 1 && await page.evaluate(() => !ficha.qd), pergs.slice(n0).join(" | "));
+  await page.fill("#peso", "70"); n0 = pergs.length; await page.click("#limparRx");
+  checa("“Limpar” da Ficha só com peso digitado também pergunta", pergs.length === n0 + 1 && await page.inputValue("#peso") === "");
+  /* Conclusão digitada em minúsculas conta como o mesmo desfecho */
+  const cb = n => page.locator(".fcampo", { has: page.locator("#f-conc") }).locator("button.btn", { hasText: new RegExp("^" + n + "$") });
+  await page.fill("#f-conc", "alta"); await page.locator("#f-conc").dispatchEvent("input"); await cb("INTERNAÇÃO").click();
+  checa("“alta” digitada e depois INTERNAÇÃO: fica só INTERNAÇÃO", await page.inputValue("#f-conc") === "INTERNAÇÃO", await page.inputValue("#f-conc"));
+  await page.fill("#f-conc", "alta"); await page.locator("#f-conc").dispatchEvent("input"); await cb("ALTA").click();
+  checa("“alta” digitada e botão ALTA não vira “ALTA + ALTA”", !/\+/.test(await page.inputValue("#f-conc")), await page.inputValue("#f-conc"));
+  await page.fill("#f-conc", "alta a pedido"); await page.locator("#f-conc").dispatchEvent("input"); await cb("INTERNAÇÃO").click();
+  checa("texto livre (“alta a pedido”) continua preservado", await page.inputValue("#f-conc") === "alta a pedido + INTERNAÇÃO", await page.inputValue("#f-conc"));
+  await page.click("#limparRx");
+  /* Dipirona injetável: menor de 1 ano vira alerta vermelho; o texto volta a citar os 9 kg */
+  await page.click("#modoPed"); await page.fill("#peso", "7"); await page.fill("#idade", "5"); await page.selectOption("#idadeUn", "m");
+  await page.fill("#busca", "dipirona"); await page.waitForTimeout(250); await item(page, /^Dipirona injetável/);
+  let tg = { d: (await page.locator("#det .tag.danger").allInnerTexts()).join(" | "), c: await page.locator("#det .card.med").innerText() };
+  checa("dipirona injetável com 5 meses: alerta vermelho de só IM", /IM/.test(tg.d) && /IV/.test(tg.d), tg.d);
+  checa("dipirona injetável: cuidados citam 1 ano e 9 kg para a via IV", /1 ano/.test(tg.c) && /9 kg/.test(tg.c), tg.c.slice(-400));
+  await page.selectOption("#idadeUn", "a"); await page.fill("#idade", "3"); await page.fill("#peso", "14"); await item(page, /^Dipirona injetável/);
+  tg = { d: (await page.locator("#det .tag.danger").allInnerTexts()).join(" | "), w: (await page.locator("#det .tag.warn").allInnerTexts()).join(" | ") };
+  checa("dipirona injetável com 3 anos: o lembrete de só IM fica amarelo", !/IM/.test(tg.d) && /Menor de 1 ano: só IM/.test(tg.w), JSON.stringify(tg));
+  /* Mensagens de faixa mostram o peso como digitado */
+  await page.fill("#busca", "dipirona"); await page.waitForTimeout(250);
+  await (await item(page, /^Dipirona oral/)).locator(".acoes2 button", { hasText: "+ Receita" }).click();
+  await page.fill("#peso", "150,01");
+  checa("aviso de peso fora da faixa mostra 150,01 kg, não 150 kg", /150,01 kg/.test(await page.locator("#rxInfo").innerText()), await page.locator("#rxInfo").innerText());
+  await page.click("#novoPac");
+  /* Heparina na SCA: visor e linha dizem a mesma coisa */
+  await page.click("#modoAdu");
+  r = await page.evaluate(() => { const m0 = ADULTO.filter(x => x.nome === "Heparina não fracionada")[0]; apSel[chave(m0)] = 0; const m = efetivo(m0), sai = [];
+    [[83.34, null], [83.5, null], [100, "15"]].forEach(x => { if (x[1] == null) delete infSel[chaveInf(m)]; else infSel[chaveInf(m)] = x[1];
+      const b = blocoInfusao(m, x[0], true); sai.push({ visor: b.querySelector(".v:last-child, span.v") ? [].map.call(b.querySelectorAll("span.v"), s => s.textContent).join(" ; ") : "", linha: linhasPS(m, x[0]).join(" ") }); });
+    delete infSel[chaveInf(m)]; delete apSel[chave(m0)]; return sai; });
+  checa("heparina SCA com 83,34 kg: visor e linha sem “teto”", !/teto/i.test(r[0].visor) && !/TETO/.test(r[0].linha), JSON.stringify(r[0]));
+  checa("heparina SCA com 83,5 kg: visor e linha com “teto”", /teto/i.test(r[1].visor) && /TETO/.test(r[1].linha), JSON.stringify(r[1]));
+  checa("heparina SCA com 15 U/kg/h digitado: visor diz fora da faixa, como a linha em branco", /fora da faixa/.test(r[2].visor) && !/\(teto\)/.test(r[2].visor) && /___ ML\/H/.test(r[2].linha), JSON.stringify(r[2]));
+  checa("segunda revisão sem erro de JavaScript", erros.length === 0, erros.join(" | "));
+  await page.close();
+}
+
+
+const testes = [testeBase, testePS, testeConduta, testeMarcar, testeReceitaAdulto, testeDesempenho, testeFase2Dados, testeFase2Tela, testeFase2Emergencia, testeRevisaoFinal, testeDengue, testeRedesenho, testeRevisaoRedesenho, testeGruposAdulto, testeTema, testeReceitaPartes, testeNovoPaciente, testePendencias, testeMarcas, testeRevisaoE1, testeEscalas, testeMedsE2, testeRevisaoE2, testeNomeIcone, testeCriticos, testeEntradas, testeInfusoesTeto, testeEscalasCoerencia, testeDosesMedias, testeReceitaEditada, testeRevisao2]
+  .filter(t => !process.env.SO || process.env.SO.split(",").indexOf(t.name) >= 0);   // SO=testeX,testeY roda só esses
 
 (async () => {
   const browser = await chromium.launch();

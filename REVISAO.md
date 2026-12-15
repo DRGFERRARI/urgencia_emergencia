@@ -427,32 +427,35 @@ Origem: os itens 6 a 9 e 11 a 24 da revisão geral de 14/12/2026 (o item 10 e os
 ## O que muda no uso
 
 - **Peso e idade só aceitam número**: "12kg", "1,2,3", "-5" ou "12 5" deixam de ser lidos como 12 ou 125 e passam a dar "Peso inválido" ou "Idade inválida", sem cálculo. Aceita vírgula ou ponto, com até duas casas. Idade 0 é aceita (recém-nascido) e, se a unidade for anos, o aviso sugere usar meses. Idade acima de 18 anos avisa.
-- **Peso fora da faixa não calcula**: Pediatria de 3 a 150 kg, Adulto de 30 a 300 kg. Fora disso o cartão mostra a etiqueta "Peso fora da faixa: dose não calculada" e a receita marca o item com "[peso fora da faixa: dose não calculada]". Antes, 0,5 kg ou 500 kg davam dose.
-- **Dipirona abaixo de 5 kg**: cartão, resumo e receita avisam "abaixo do peso mínimo (5 kg)". A injetável de 5 a 8 kg tem teto de 100 mg (0,2 mL) e diz que em menor de 1 ano a via é só IM (bula da Novalgina injetável).
-- **Intervalo alternativo**: oxacilina e penicilina cristalina mostram também a dose por tomada "se 4/4 h" e clindamicina "se 6/6 h", com o mesmo teto diário. Antes só havia a conta de 6/6 h (ou 8/8 h) e o texto mandava "4/4 ou 6/6 h".
+- **Peso fora da faixa não calcula**: Pediatria de 3 a 150 kg, Adulto de 30 a 300 kg. Fora disso o cartão mostra a etiqueta "Peso fora da faixa: dose não calculada" e a receita marca os itens calculados por peso com "[peso fora da faixa: dose não calculada]". Antes, 0,5 kg ou 500 kg davam dose. Item de adulto de dose fixa (ex.: amoxicilina 500 mg) mantém o texto; nesse caso só o aviso vermelho do painel muda, e ele mostra o peso como foi digitado.
+- **Dipirona abaixo de 5 kg**: cartão, resumo e receita avisam "abaixo do peso mínimo (5 kg)". A injetável de 5 a 8 kg tem teto de 100 mg (0,2 mL). Com idade menor que 1 ano ou peso menor que 9 kg, o cartão mostra em vermelho "SÓ IM: não fazer IV" (bula da Novalgina injetável); nos demais, o lembrete fica em amarelo.
+- **Intervalo alternativo**: oxacilina e penicilina cristalina mostram também a dose por tomada "se 4/4 h" e clindamicina "se 6/6 h". Na penicilina o teto é diário e não muda; na oxacilina e na clindamicina o teto é por dose, então o total do dia sobe no intervalo mais curto (oxacilina até 12 g/dia a 4/4 h; clindamicina até 3,6 g/dia a 6/6 h). Antes só havia a conta de 6/6 h (ou 8/8 h) e o texto mandava "4/4 ou 6/6 h".
 - **Infusão por preparo**: a dose digitada é guardada por preparo, não por medicamento. Trocar de noradrenalina 4 mg/250 mL para 8 mg/250 mL não leva mais a dose digitada de um para o outro.
-- **Heparina no teto**: quando o teto de 1.000 U/h corta a dose, a linha escreve "teto de 1.000 U/h = X U/kg/h" (a dose de fato infundida), e não mais os 18 U/kg/h pedidos. Infusão de dose única (heparina 12 U/kg/h na SCA) já vem preenchida.
-- **NIHSS no coma**: com 1a = 3, o site não deixa pontuar de forma incompatível e oferece o botão "Coma: pontuar os itens obrigatórios", que preenche 1b 2, 1c 2, facial 3, motores 4, ataxia 0, sensibilidade 2, linguagem 3, disartria 2 e extinção 2. Olhar conjugado e campos visuais continuam sendo examinados e marcados pelo médico. Antes, um paciente em coma podia sair com "NIHSS 12, moderado".
+- **Heparina no teto**: quando o teto de 1.000 U/h corta a dose, a linha escreve "teto de 1.000 U/h = X U/kg/h" (a dose de fato infundida), e não mais os 12 U/kg/h pedidos. O teto existe só no preparo da SCA; o de TEP/TVP (18 U/kg/h) não tem teto. Infusão de dose única (heparina 12 U/kg/h na SCA) já vem preenchida. O visor e a linha passaram a dizer a mesma coisa no limite do teto e com dose fora da faixa.
+- **NIHSS no coma**: com 1a = 3, o site só dá resultado se os itens seguirem a pontuação do coma: 1b 2, 1c 2, facial 3, motores 4, ataxia 0, sensibilidade 2, linguagem 3, disartria 2 e extinção 2. O botão "Coma: pontuar os itens obrigatórios" preenche todos de uma vez. "NT" continua aceito onde o formulário permite (membro amputado, ataxia, disartria no intubado), e o resultado avisa que NT no motor não vale para "não testável por coma". Olhar conjugado e campos visuais não são preenchidos pelo botão, e o resultado lembra de conferi-los. Antes, um paciente em coma podia sair com "NIHSS 12, moderado".
 - **HEART de 0 a 3 com troponina elevada**: não aparece mais como baixo risco; a linha diz "troponina elevada: não é baixo risco".
 - **Clearance de creatinina e CKD-EPI**: a linha copia a creatinina como foi digitada (0,80 não vira 0,8 e vice-versa não inventa casa).
 - **Parkland**: sem o tempo desde a queimadura, a vazão vem com a ressalva "se iniciado na hora da queimadura"; com volume já infundido e sem tempo, pede o tempo em vez de dar vazão.
 - **Vancomicina**: a linha diz os mg/kg reais e o motivo quando difere do pedido ("teto de 2.000 mg por dose" ou arredondamento a 250 mg).
 - **Hidroxizina**: a dose não ganha mais a folga de arredondamento que deixava passar do máximo por kg.
-- **Fenobarbital pediátrico**: texto refeito (15 a 20 mg/kg em 10 a 15 min; velocidade até 60 mg/min acima de 600 mg, conforme a bula do Fenocris).
+- **Fenobarbital pediátrico**: texto refeito (bula do Fenocris: 15 a 20 mg/kg em 10 a 15 min, abaixo de 60 mg/min; o limite pediátrico de 1 mg/kg/min, que não está na bula, continua citado, e acima de 600 mg os 60 mg/min pedem mais de 10 min).
 - **Ceftriaxona**: o volume do preparo IV é identificado como "(preparo IV)", para não ser lido como volume IM.
 - **Soro de reidratação, Plano A**: volume após cada evacuação por idade (menor de 1 ano, 1 a 10 anos, acima de 10 anos), no cartão e na receita. O Plano C avisa que o cartaz do Ministério não fixa teto de volume.
 - **Receita e ficha editadas à mão**: o texto digitado só é refeito quando muda o que o site gera (item, apresentação, peso ou idade). Buscar ou abrir outro medicamento não apaga mais a edição. Ir à Ficha e voltar devolve a edição de cada painel.
-- **Ficha**: ALTA, INTERNAÇÃO e TRANSFERÊNCIA são excludentes (vale a última; clicar de novo tira). A mesma linha não entra duas vezes na conduta pelos botões; o botão mostra "Já está na conduta". Para repetir de propósito (exames seriados), basta digitar na caixa.
-- **"Limpar" da Ficha e "Novo paciente"** fazem a mesma limpeza completa (peso, idade, receita, doses digitadas, escalas, ficha). O "Limpar" da Ficha pergunta antes quando há itens na receita.
+- **Ficha**: ALTA, INTERNAÇÃO e TRANSFERÊNCIA são excludentes (vale a última; clicar de novo tira), inclusive se o desfecho foi digitado em minúsculas ("alta"). A mesma linha não entra duas vezes na conduta pelos botões; o botão mostra "Já está na conduta". Para repetir de propósito (exames seriados), basta digitar na caixa.
+- **"Limpar" da Ficha e "Novo paciente"** fazem a mesma limpeza completa (peso, idade, receita, doses digitadas, escalas, ficha). O "Limpar" da Ficha pergunta antes sempre que há algo do paciente a perder (ficha, peso, idade, escala respondida ou receita).
 
 ## Revisão independente das correções altas e médias
 
 Um revisor separado leu o diff e testou no navegador. Confirmou os itens 6 a 9, 12 a 14 e 16 a 24 e apontou dois bloqueios, corrigidos nesta mesma entrega: o NIHSS em coma ainda chegava a "12, moderado" (o bloqueio cobria só parte dos itens) e uma linha digitada à mão na receita de texto fixo sobrevivia à troca de peso (podia ficar com a dose do paciente anterior). Também entraram, a pedido dele: faixa de peso da receita pelo tipo do item, aviso de linha repetida nos botões rápidos, limpeza única de paciente, motivo na linha da vancomicina, via IM da dipirona em menor de 1 ano, textos dos alertas e testes de limite (3 e 150 kg, 83,3 kg na heparina, 4,5 kg na dipirona, 11 anos no soro).
 
 Ficaram como estão, por decisão de escopo:
-- Conclusão da Ficha digitada à mão ("alta a pedido") não é reconhecida como desfecho: clicar em INTERNAÇÃO soma em vez de trocar.
+- Conclusão da Ficha em texto livre ("alta a pedido") não é reconhecida como desfecho: clicar em INTERNAÇÃO soma em vez de trocar.
 - A Ficha não oferece atalho para exame seriado ("TROPONINA (2ª)"); repete-se digitando.
-- Heparina entre 83,34 e 83,39 kg: a linha pode dizer "teto" com 18,0 U/kg/h por arredondamento.
+- Heparina na SCA de 83,35 a 83,39 kg: a linha diz "teto de 1.000 U/h = 12 U/kg/h", porque a dose efetiva arredonda para 12.
+- A linha de conduta já enviada à Ficha não é refeita quando o peso muda (vancomicina 70 kg e depois 100 kg: ficam as duas linhas). Já era assim; a receita, sim, é refeita.
+- Vancomicina com 37 kg: a manutenção sai 500 mg (13,5 mg/kg), com o motivo escrito, porque 750 mg passaria de 20 mg/kg.
+- NIHSS: se "Demais itens = 0" for usado antes de marcar 1a = 3, olhar e campos visuais ficam em 0 sem exame; o resultado lembra de conferi-los, mas não obriga.
 - NIHSS: trocar 1a de 3 para outro valor mantém os itens preenchidos pelo botão de coma; o médico precisa revisá-los.
 - Escalas mistas (caixas e opções, como CHA₂DS₂-VA) ainda dão resultado com as caixas em branco.
 - Dipirona de 3 a 4,9 kg: o site avisa, mas ainda mostra a conta.
@@ -461,4 +464,6 @@ Ficaram como estão, por decisão de escopo:
 
 Não verificado: Safari e iPhone real (os testes rodam em Chromium). A convenção de pontuação do NIHSS no coma veio do manual do NINDS e de material de treinamento; os itens de olhar e campo visual ficaram manuais porque dependem do exame.
 
-Testes: `node tests/app.test.js` passou de 333 para 415 verificações.
+Uma segunda conferência independente, só dos ajustes acima, não achou dose errada nem texto de paciente anterior sobrevivendo (faixas de peso testadas em todos os itens; cerca de 25 sequências de edição da receita e da ficha). Achou o caminho do NIHSS com membros em NT e face normal, que ainda dava "12, moderado", e frases deste registro que não batiam com o site; ambos corrigidos. Também entraram a pedido dela: pergunta do "Limpar" da Ficha, desfecho em minúsculas, alerta vermelho de "só IM" na dipirona, peso como digitado nos avisos e visor da heparina igual à linha.
+
+Testes: `node tests/app.test.js` passou de 333 para 435 verificações.

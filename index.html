@@ -465,8 +465,8 @@ const MEDS = [
     ] },
   { cat: "Analgésicos", nome: "Dipirona injetável", via: "IV / IM", apres: "500 mg/mL (ampola 2 mL)",
     modo: "dose", min: 10, max: 25, conc: 500, teto: w => w < 9 ? 100 : tetoDipirona(w), freq: "6/6 h (máx. 4x/dia)", idadeMin: 3, pesoMin: 5,
-    tags: ["Menor de 1 ano: só IM"],
-    obs: "Via IV só a partir de 1 ano; em menor de 1 ano, apenas IM. De 5 a 8 kg, no máximo 0,2 mL (100 mg) por dose. Não usar em < 3 meses ou < 5 kg. IV lento (≤ 1 mL/min), diluído; risco de hipotensão. Teto por faixa de peso da bula.",
+    soIM: 12,
+    obs: "Via IV só a partir de 1 ano e de 9 kg; em menor de 1 ano ou de 5 a 8 kg, apenas IM. De 5 a 8 kg, no máximo 0,2 mL (100 mg) por dose. Não usar em < 3 meses ou < 5 kg. IV lento (≤ 1 mL/min), diluído; risco de hipotensão. Teto por faixa de peso da bula.",
     fonte: "Bula Novalgina injetável (cópia em agregador); RENAME 2024." },
   { cat: "Analgésicos", nome: "Paracetamol", via: "VO",
     modo: "dose", min: 10, max: 15, teto: (w, i) => adol(i) ? 1000 : 467, tetoIdade: true,
@@ -3070,6 +3070,7 @@ const doseInf = m => { const t = infSel[chaveInf(m)]; return t != null ? t : m.i
 const psSel = {};    // chave do medicamento -> índice da linha de conduta escolhida
 
 function fmt3(n) { return n.toLocaleString("pt-BR", { maximumSignificantDigits: 3 }); }
+function fmtPeso(n) { return n.toLocaleString("pt-BR", { maximumFractionDigits: 2 }); }   // o peso como foi digitado (150,01 não vira 150)
 /* Fator que converte dose (na unidade de `un`) em unidade de massa por hora. */
 function fatorInf(inf, w) { return (inf.un.indexOf("/kg") >= 0 ? w : 1) * (/\/min$/.test(inf.un) ? 60 : 1); }
 function vazao(inf, dose, w) { return dose * fatorInf(inf, w) / inf.sol; }
@@ -3439,8 +3440,9 @@ function montarFicha() {
   const dk = campoFicha({ id: "conc", rot: "Conclusão", ph: "ex.: ALTA" });
   FICHA_CONCLUSOES.forEach(t => { const bt = el("button", "btn", t); bt.type = "button";
     bt.onclick = () => { const e = $("f-conc"); let ps = e.value.split(" + ").map(x => x.trim()).filter(Boolean);
-      if (ps.indexOf(t) >= 0) ps = ps.filter(x => x !== t);   // clicar de novo tira
-      else { if (FICHA_DESTINOS.indexOf(t) >= 0) ps = ps.filter(x => FICHA_DESTINOS.indexOf(x) < 0); ps.push(t); }   // o paciente tem um destino só
+      const M = x => x.toLocaleUpperCase("pt-BR");   // "alta" digitada conta como ALTA
+      if (ps.some(x => M(x) === t)) ps = ps.filter(x => M(x) !== t);   // clicar de novo tira
+      else { if (FICHA_DESTINOS.indexOf(t) >= 0) ps = ps.filter(x => FICHA_DESTINOS.indexOf(M(x)) < 0); ps.push(t); }   // o paciente tem um destino só
       e.value = ps.join(" + "); ficha.conc = e.value; atualizarFicha(); };
     dk.appendChild(bt); });
   c3.appendChild(dk);
@@ -3812,7 +3814,7 @@ function blocoInfusao(m, w, pesoOk, aoMudar) {
   const atualiza = () => {
     infSel[ki] = campo.value; const d = num(campo.value);
     const v = d == null ? null : vazao(inf, d, w);
-    saida.textContent = d == null ? "—" : fmt(Math.min(v, tetoV)) + " mL/h" + (v > tetoV ? " (teto)" : d < inf.min || d > inf.max ? " (fora da faixa)" : "");
+    saida.textContent = d == null ? "—" : fmt(Math.min(v, tetoV)) + " mL/h" + (d < inf.min || d > inf.max ? " (fora da faixa)" : v > tetoV * 1.0001 ? " (teto)" : "");
     if (aoMudar) aoMudar();   // a linha de conduta do cartão acompanha a dose digitada
   };
   campo.addEventListener("input", atualiza); atualiza();
@@ -3890,6 +3892,8 @@ function cartao(m0, w, i, pesoOk) {
     card.appendChild(el("span", "tag " + (abaixo ? "danger" : "warn"), (abaixo ? "ABAIXO da idade mínima: " : "Idade mínima: ") + idadeTxt(m.idadeMin)));
   }
   if (m.pesoMin && w != null && w < m.pesoMin) card.appendChild(el("span", "tag danger", "ABAIXO do peso mínimo: " + fmt(m.pesoMin) + " kg"));
+  if (m.soIM) { const so = (i != null && i < m.soIM) || (w != null && w < 9);   // dipirona injetável: lactente só recebe por via IM
+    card.appendChild(el("span", "tag " + (so ? "danger" : "warn"), so ? "SÓ IM: não fazer IV em menor de 1 ano ou com menos de 9 kg" : "Menor de 1 ano: só IM")); }
   (m.tags || []).forEach(t => card.appendChild(el("span", "tag warn", t)));
 
   /* Ações: o que se faz na unidade (linha para a conduta) e o que vai para casa (receita). */
@@ -4123,7 +4127,7 @@ function render() {
   const comIdade = i != null && (ped || MEDS.some(m => selecionados[m.nome]));   // a idade só importa para itens pediátricos
   const rxAduCrianca = pesoCrianca() && Object.keys(selecionados).some(ehChaveAdulto);   // itens de adulto marcados antes de o peso virar de criança
   $("rxInfo").className = rxAduCrianca || rxFora ? "alert danger" : "";
-  $("rxInfo").textContent = (rxFora ? "ATENÇÃO: peso fora da faixa (" + fmt3(w) + " kg): as doses por peso não foram calculadas. " : "") + (rxAduCrianca ? "ATENÇÃO: a receita tem itens de ADULTO e o peso digitado é de criança (" + fmt(w) + " kg). Tire esses itens ou corrija o peso. " : "") + (n ? (rxFora ? "Receita" : "Calculada") + " para " + (w ? fmt3(w) + " kg" : "peso não informado") + (comIdade ? ", " + idadeTxt(i) : "") +
+  $("rxInfo").textContent = (rxFora ? "ATENÇÃO: peso fora da faixa (" + fmtPeso(w) + " kg): as doses por peso não foram calculadas. " : "") + (rxAduCrianca ? "ATENÇÃO: a receita tem itens de ADULTO e o peso digitado é de criança (" + fmtPeso(w) + " kg). Tire esses itens ou corrija o peso. " : "") + (n ? (rxFora ? "Receita" : "Calculada") + " para " + (w ? fmtPeso(w) + " kg" : "peso não informado") + (comIdade ? ", " + idadeTxt(i) : "") +
     ". Revise doses, duração e quantidades. Edite o texto por último: ele é refeito quando você muda o peso ou os itens."
     : "Nenhum item marcado.");
   $("rxPartes").textContent = partes.length > 1 ? "Receita em " + partes.length + " partes, uma para cada receituário: " + partes.map(x => x.titulo).join(" · ") + "." : "";
@@ -4135,7 +4139,8 @@ $("fecharRx").onclick = () => { $("painel").className = $("painel").className.re
 $("painel").onclick = ev => { if (ev.target.id === "painel") $("painel").className = ""; };
 $("limparRx").onclick = () => {
   if (modoApp === "ficha") {   // limpar a ficha é começar um paciente novo: a receita, que não aparece nesta aba, também sai
-    if (contaSel() && !window.confirm("Limpar a ficha apaga também o peso e a receita deste paciente (" + contaSel() + (contaSel() === 1 ? " item" : " itens") + "). Continuar?")) return;
+    const nRx = contaSel(), algo = nRx || textoFicha() || $("peso").value.trim() || $("idade").value.trim() || Object.keys(escSel).some(k => Object.keys(escSel[k]).length);   // só pergunta se houver o que perder
+    if (algo && !window.confirm("Limpar a ficha apaga tudo deste paciente: ficha, peso, idade, escalas" + (nRx ? " e a receita (" + nRx + (nRx === 1 ? " item" : " itens") + ")" : " e receita") + ". Continuar?")) return;
     limparPaciente(); return;
   }
   $("painel").className = ""; painelAssin = null; delete painelGuardado.rx;
@@ -4291,8 +4296,9 @@ const CALC_ESC = {
 };
 /* NIHSS no coma (1a = 3), como [posição do item, posição da opção]. Obrigatórios pelo formulário do NINDS: 1b, 1c, sensibilidade e linguagem.
    Motor: sem movimento voluntário, vale 4 por membro (ou NT). Os demais seguem a convenção dos materiais de treinamento:
-   facial 3, ataxia 0, disartria 2, extinção 2. Só olhar (2) e campos visuais (3) ficam para o exame. */
-const NIHSS_COMA = [[1, 2], [2, 2], [11, 2], [12, 3]], NIHSS_MOTOR = [6, 7, 8, 9], NIHSS_COMA_CONV = [[5, 3], [10, 0], [13, 2], [14, 2]];
+   facial 3, ataxia 0, disartria 2, extinção 2. Só olhar (2) e campos visuais (3) ficam para o exame.
+   O terceiro número, quando existe, é a opção "NT" do item (amputação, fusão articular ou intubação), também aceita. */
+const NIHSS_COMA = [[1, 2], [2, 2], [11, 2], [12, 3]], NIHSS_MOTOR = [6, 7, 8, 9], NIHSS_COMA_CONV = [[5, 3], [10, 0, 3], [13, 2, 3], [14, 2]];
 function escResp(e) { return escSel[e.id] || (escSel[e.id] = {}); }
 function escMostraPts(p) { return (p > 0 ? "+" : "") + fmt(p); }
 function escResultado(e) {
@@ -4323,9 +4329,10 @@ function escResultado(e) {
     } else if (r[k]) { tot += it.pts; marc++; }
   });
   tot = Math.round(tot * 10) / 10;
-  /* NIHSS no coma (1a = 3): perguntas e comandos valem 2, sensibilidade 2 e linguagem 3. Outro valor nesses itens é incoerente. */
-  if (e.id === "nihss" && r[0] === 3 && (NIHSS_COMA.some(x => r[x[0]] != null && r[x[0]] !== x[1]) || NIHSS_MOTOR.some(k => r[k] != null && r[k] < 4)))
-    return { ok: false, aviso: "Coma (1a = 3): pela regra do NIHSS, 1b e 1c valem 2, sensibilidade (8) vale 2, linguagem (9) vale 3 e cada membro sem movimento voluntário vale 4 (itens 5 e 6). Corrija esses itens ou use o botão “Coma: pontuar os itens obrigatórios”. Olhar (2) e campos visuais (3) são examinados: reflexo oculocefálico e resposta à ameaça." };
+  /* NIHSS no coma (1a = 3): os itens seguem a pontuação do coma. Outro valor neles é incoerente e daria um escore falsamente baixo. */
+  const coma = e.id === "nihss" && r[0] === 3;
+  if (coma && (NIHSS_COMA.concat(NIHSS_COMA_CONV).some(x => r[x[0]] != null && r[x[0]] !== x[1] && r[x[0]] !== x[2]) || NIHSS_MOTOR.some(k => r[k] != null && r[k] < 4)))
+    return { ok: false, aviso: "Coma (1a = 3): no NIHSS, 1b e 1c valem 2, paralisia facial (4) vale 3, cada membro sem movimento voluntário vale 4 (itens 5 e 6), ataxia (7) vale 0, sensibilidade (8) vale 2, linguagem (9) vale 3, disartria (10) vale 2 e extinção (11) vale 2. Corrija esses itens ou use o botão “Coma: pontuar os itens obrigatórios”. Olhar (2) e campos visuais (3) são examinados: reflexo oculocefálico e resposta à ameaça." };
   if (falta) return { ok: false, falta: falta };
   if (nt) return { ok: true, tot: null, curta: "total não informado: há componente não testável (NT)", txt: "Registrar cada componente em separado e o motivo do NT.",
     linha: e.sigla + (partes.length ? " " + partes.join(", ") : "") + " (total não informado: componente não testável)" };
@@ -4334,6 +4341,8 @@ function escResultado(e) {
   /* HEART de 0 a 3 só é baixo risco com troponina normal (HEART Pathway). */
   if (e.id === "heart" && tot <= 3 && r[4] != null && e.itens[4].opcoes[r[4]][1] > 0)
     b = { curta: "troponina elevada: não é baixo risco", txt: "Escore de 0 a 3, mas com troponina elevada: pela HEART Pathway isso não é baixo risco e não cabe alta precoce. Troponina seriada e investigação de síndrome coronariana aguda." };
+  if (coma) b = { curta: b.curta, txt: b.txt + " Coma (1a = 3): os demais itens seguem a pontuação do coma; confira se olhar (2) e campos visuais (3) foram examinados (reflexo oculocefálico e resposta à ameaça)." +
+    (NIHSS_MOTOR.some(k => r[k] === 5) ? " ATENÇÃO: “NT” nos itens 5 e 6 vale só para amputação ou fusão articular; membro sem movimento por causa do coma vale 4." : "") };
   const soCaixas = e.itens.every(it => it.tipo === "check"), vazio = soCaixas && !marc;
   if (vazio && !escNada[e.id]) return { ok: false, confirmar: true };   // não marcar não vale como achado negativo
   if (e.soCurta) return { ok: true, tot: null, curta: b.curta, txt: b.txt, linha: b.curta };
@@ -4424,7 +4433,7 @@ function cartaoEscala(e) {
   if (e.id === "nihss" && r[0] === 3) {   // no coma, zerar os demais itens daria um escore falsamente baixo
     const bk = el("button", "btn", "Coma: pontuar os itens obrigatórios"); bk.type = "button"; bk.id = "escComa";
     bk.title = "No coma: 1b = 2, 1c = 2, facial = 3, motor = 4 em cada membro, ataxia = 0, sensibilidade = 2, linguagem = 3, disartria = 2, extinção = 2. Olhar e campos visuais ficam para o exame.";
-    bk.onclick = () => { NIHSS_COMA.concat(NIHSS_COMA_CONV).forEach(x => { r[x[0]] = x[1]; }); NIHSS_MOTOR.forEach(k => { if (r[k] == null || r[k] < 4) r[k] = 4; }); render(); };
+    bk.onclick = () => { NIHSS_COMA.concat(NIHSS_COMA_CONV).forEach(x => { if (x[2] == null || r[x[0]] !== x[2]) r[x[0]] = x[1]; }); NIHSS_MOTOR.forEach(k => { if (r[k] == null || r[k] < 4) r[k] = 4; }); render(); };
     ac.appendChild(bk);
   } else if (e.itens.filter(it => it.tipo === "radio").length >= 6) {
     const bz = el("button", "btn", "Demais itens = 0"); bz.type = "button"; bz.title = "Marca a opção de 0 ponto em todos os itens ainda sem resposta";
