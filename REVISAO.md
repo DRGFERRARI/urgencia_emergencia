@@ -467,3 +467,14 @@ Não verificado: Safari e iPhone real (os testes rodam em Chromium). A convenç�
 Uma segunda conferência independente, só dos ajustes acima, não achou dose errada nem texto de paciente anterior sobrevivendo (faixas de peso testadas em todos os itens; cerca de 25 sequências de edição da receita e da ficha). Achou o caminho do NIHSS com membros em NT e face normal, que ainda dava "12, moderado", e frases deste registro que não batiam com o site; ambos corrigidos. Também entraram a pedido dela: pergunta do "Limpar" da Ficha, desfecho em minúsculas, alerta vermelho de "só IM" na dipirona, peso como digitado nos avisos e visor da heparina igual à linha.
 
 Testes: `node tests/app.test.js` passou de 333 para 435 verificações.
+
+# Manitol e bicarbonato conferidos (15/12/2026)
+
+Origem: duas das quatro doses que o resumo de 14/12 listava como não conferidas. Protamina e dexametasona bateram com as fontes e não mudaram.
+
+- **Manitol 20%**: o tempo de infusão passou de "15–20 min" para "pelo menos 30 min", como na bula americana (ICU Medical, DailyMed), que dá 0,25 g/kg a cada 6–8 h. A faixa de 0,5–1 g/kg fica, por estar dentro da faixa de 0,25–1 g/kg da Brain Trauma Foundation (4ª ed.), que não fixa intervalo.
+- **Bicarbonato de sódio 8,4%**: a dose passou de 1–2 mEq/kg para 1 mEq/kg por bólus, com teto de 50 mEq, conforme o Centro de Intoxicações do Children's Hospital of Philadelphia (QT3, antidepressivo cíclico, atualizado em 2025), que manda repetir até o QRS estreitar e manter pH de 7,45 a 7,55. Com 70 kg o cartão passa de 70–140 mEq para 50 mEq. Não foi encontrada fonte para 2 mEq/kg.
+
+Continuam marcados como dose não verificada, sem linha de conduta: manitol (limite de osmolaridade e dose única de 0,5–1 g/kg) e bicarbonato fora do tricíclico (PCR por hipercalemia, acidose metabólica), porque a fonte lida trata só do tricíclico.
+
+Não verificado: a suíte do navegador (`node tests/app.test.js`) não rodou nesta entrega, porque o ambiente não baixa o Chromium; os três testes novos estão no arquivo. Os valores dos cartões foram conferidos executando o script da página fora do navegador, antes e depois da mudança.

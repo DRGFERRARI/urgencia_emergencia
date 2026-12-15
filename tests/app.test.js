@@ -442,6 +442,16 @@ async function testeRevisaoFinal(browser) {
   const ox = await page.evaluate(() => linhasPS(efetivo(ADULTO.filter(x => x.nome === "Oxacilina")[0]), 70));
   checa("oxacilina IV direta: cerca de 10 min por grama", /^OXACILINA 1 G .* EV LENTO EM 10 MIN$/.test(ox[0]) && /^OXACILINA 2 G .* EV LENTO EM 20 MIN$/.test(ox[1]), JSON.stringify(ox));
   checa("dose não verificada é marcada no próprio item", d.nv === "Bicarbonato de sódio 8,4%|Dexametasona injetável|Manitol 20%", d.nv);
+  /* 9. Manitol e bicarbonato conferidos em 15/12/2026. */
+  const mb = await page.evaluate(() => {
+    const m = nome => ADULTO.filter(x => x.nome === nome)[0];
+    const dose = (nome, w) => calcular(efetivo(m(nome)), w, null).linhas.filter(l => l[0] === "Dose")[0][1];
+    return { manFreq: m("Manitol 20%").freq, man70: dose("Manitol 20%", 70),
+      bic40: dose("Bicarbonato de sódio 8,4%", 40), bic70: dose("Bicarbonato de sódio 8,4%", 70), bic50: dose("Bicarbonato de sódio 8,4%", 50) };
+  });
+  checa("manitol: infusão em pelo menos 30 min (bula)", /pelo menos 30 min/.test(mb.manFreq) && !/15–20/.test(mb.manFreq), mb.manFreq);
+  checa("manitol: faixa de dose mantida (35–70 g com 70 kg)", /35/.test(mb.man70) && /70/.test(mb.man70), mb.man70);
+  checa("bicarbonato: 1 mEq/kg por bólus, máx. 50 mEq", /^40 mEq/.test(mb.bic40) && !/–/.test(mb.bic40) && /^50 mEq/.test(mb.bic70) && !/70|140/.test(mb.bic70) && /^50 mEq/.test(mb.bic50), JSON.stringify(mb));
   checa("revisão final sem erro de JavaScript", erros.length === 0, erros.join(" | "));
   await page.close();
 }
