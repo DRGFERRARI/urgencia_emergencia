@@ -440,6 +440,11 @@
    ==================================================================== */
 
 const adol = i => i != null && i >= 144;          // 12 anos ou mais (idade informada)
+/* Vancomicina em múltiplos de 250 mg: o primeiro que cabe na faixa de a–b mg/kg; se nenhum couber, o mais próximo de a mg/kg. */
+const vancoDose = (w, a, b, max) => { let d = Math.ceil(a * w / 250 - 1e-9) * 250; if (d > b * w) d = Math.round(a * w / 250) * 250; return Math.min(Math.max(d, 250), max); };
+/* Os mg/kg da dose escrita; quando ela fica abaixo da faixa, diz por quê (teto por dose ou arredondamento ao frasco). */
+const vancoKg = (d, w, a, max) => { const k = d / w;
+  return k >= a - 1e-9 ? fmt(k) + " mg/kg" : fmt(Math.floor(k * 10) / 10) + " mg/kg: " + (d >= max ? "teto de " + fmt(max) + " mg por dose" : "abaixo de " + a + " mg/kg pelo arredondamento a 250 mg"); };
 const D7 = [[7, "7 dias"], [10, "10 dias — faringoamigdalite estreptocócica"], [5, "5 dias"]];
 
 /* Teto de dose única da dipirona por faixa de peso (tabela da bula, em mg). */
@@ -448,7 +453,7 @@ const tetoDipirona = w => w < 9 ? 125 : w < 16 ? 250 : w < 24 ? 375 : w < 31 ? 5
 const MEDS = [
   /* ---------- Analgésicos / antitérmicos ---------- */
   { cat: "Analgésicos", nome: "Dipirona oral", via: "VO",
-    modo: "dose", min: 10, max: 25, teto: tetoDipirona, freq: "6/6 h (máx. 4x/dia)", idadeMin: 3,
+    modo: "dose", min: 10, max: 25, teto: tetoDipirona, freq: "6/6 h (máx. 4x/dia)", idadeMin: 3, pesoMin: 5,
     obs: "Teto de dose única por faixa de peso, conforme a tabela da bula (5–8 kg: 5 gotas; 9–15 kg: 10; 16–23 kg: 15; 24–30 kg: 20; 31–45 kg: 30; 46–53 kg: 35; acima: 40). A regra de “1 gota/kg” ultrapassa esse teto em vários pesos. Não usar em < 3 meses ou < 5 kg.",
     fonte: "Bula Novalgina (cópia em agregador); RENAME 2024.",
     rx: { alvo: 15, int: "de 6 em 6 horas, se dor ou febre" },
@@ -459,8 +464,9 @@ const MEDS = [
       { rot: "Comprimido 1 g (bula: > 15 anos)", forma: "comprimido", mg: 1000, idadeMin: 180, rx: { nome: "Dipirona 1 g, comprimido" } },
     ] },
   { cat: "Analgésicos", nome: "Dipirona injetável", via: "IV / IM", apres: "500 mg/mL (ampola 2 mL)",
-    modo: "dose", min: 10, max: 25, conc: 500, teto: tetoDipirona, freq: "6/6 h (máx. 4x/dia)", idadeMin: 3,
-    obs: "Via IV só a partir de 1 ano ou 9 kg; de 5 a 8 kg apenas IM. IV lento (≤ 1 mL/min), diluído; risco de hipotensão. Teto por faixa de peso da bula.",
+    modo: "dose", min: 10, max: 25, conc: 500, teto: w => w < 9 ? 100 : tetoDipirona(w), freq: "6/6 h (máx. 4x/dia)", idadeMin: 3, pesoMin: 5,
+    soIM: 12,
+    obs: "Via IV só a partir de 1 ano e de 9 kg; em menor de 1 ano ou de 5 a 8 kg, apenas IM. De 5 a 8 kg, no máximo 0,2 mL (100 mg) por dose. Não usar em < 3 meses ou < 5 kg. IV lento (≤ 1 mL/min), diluído; risco de hipotensão. Teto por faixa de peso da bula.",
     fonte: "Bula Novalgina injetável (cópia em agregador); RENAME 2024." },
   { cat: "Analgésicos", nome: "Paracetamol", via: "VO",
     modo: "dose", min: 10, max: 15, teto: (w, i) => adol(i) ? 1000 : 467, tetoIdade: true,
@@ -612,7 +618,8 @@ const MEDS = [
     obs: "IM profunda. Corte de 20 kg conforme as Diretrizes Brasileiras de Febre Reumática; a bula usa 27 kg. Suspensão pronta de 1.200.000 UI em 4 mL: 600.000 UI = 2 mL.",
     fonte: "Diretrizes Brasileiras de Febre Reumática (SBC/SBP/SBR); bula Benzetacil (agregador); RENAME 2024." },
   { cat: "Antibióticos IV/IM", nome: "Ceftriaxona — dose padrão", via: "IV / IM",
-    modo: "dose", min: 50, max: 75, maxDose: 2000, freq: "1x/dia",
+    modo: "dose", min: 50, max: 75, maxDose: 2000, freq: "1x/dia", volSuf: " (preparo IV)",
+    tags: ["O volume é do preparo IV; no IM, seguir o diluente do frasco IM"],
     obs: "Bula: 20–80 mg/kg 1x/dia (15 dias a 12 anos). Doses ≥ 50 mg/kg: infundir em pelo menos 30 min. Não reconstituir nem diluir com Ringer ou soluções com cálcio; contraindicada no neonato que recebe cálcio IV. IM: diluir em lidocaína 1% sem vasoconstritor (volume conforme a bula do frasco).",
     fonte: "Bula Ceftriona (Fresenius, profissional); RENAME 2024.", nv: "Diluição IM e dose IM única na OMA.",
     aps: [
@@ -637,7 +644,7 @@ const MEDS = [
       { rot: "Frasco 500 mg + 3 mL, como na bula (≈ 147 mg/mL)", conc: 147 },
     ] },
   { cat: "Antibióticos IV/IM", nome: "Oxacilina", via: "IV", apres: "Frasco 500 mg + 5 mL de AD (≈ 93 mg/mL)",
-    modo: "dia", min: 100, max: 200, div: 4, conc: 93, maxDose: 2000, freq: "6/6 h (ou 4/4 h)",
+    modo: "dia", min: 100, max: 200, div: 4, conc: 93, maxDose: 2000, freq: "6/6 h", alt: { div: 6, rot: "4/4 h" },
     obs: "Bula: 50 mg/kg/dia (leve) e 100 mg/kg/dia ou mais (grave), em < 40 kg. IV direta em cerca de 10 min ou infusão diluída; não misturar com aminoglicosídeo.",
     fonte: "Bula Oxacilil (Fresenius, profissional).", nv: "Limite de 200 mg/kg/dia e de 12 g/dia." },
   { cat: "Antibióticos IV/IM", nome: "Gentamicina", via: "IV / IM",
@@ -651,12 +658,12 @@ const MEDS = [
       { rot: "Ampola 10 mg/mL", conc: 10 },
     ] },
   { cat: "Antibióticos IV/IM", nome: "Clindamicina", via: "IV", apres: "Ampola 150 mg/mL (2, 4 ou 6 mL)",
-    modo: "dia", min: 20, max: 40, div: 3, conc: 150, maxDose: 900, freq: "8/8 h (ou 6/6 h)", idadeMin: 1,
+    modo: "dia", min: 20, max: 40, div: 3, conc: 150, maxDose: 900, freq: "8/8 h", alt: { div: 4, rot: "6/6 h" }, idadeMin: 1,
     obs: "Nunca em bólus: diluir (máx. 18 mg/mL) e infundir em 10–60 min, sem passar de 30 mg/min.",
     fonte: "Bula Clindarix (Blau, profissional).", nv: "Teto de 900 mg por dose." },
   { cat: "Antibióticos IV/IM", nome: "Penicilina cristalina", via: "IV", apres: "Frasco 5.000.000 UI",
-    modo: "dia", min: 100000, max: 250000, div: 4, un: "UI", maxDia: 24000000, freq: "6/6 h (ou 4/4 h)",
-    obs: "Se 4/4 h, dividir a dose diária em 6 tomadas. Diluir até 50.000 UI/mL e infundir em 30–60 min. Contém potássio (cerca de 1 mEq por milhão de UI). O volume final após reconstituir varia entre marcas: calcular pelo rótulo.",
+    modo: "dia", min: 100000, max: 250000, div: 4, un: "UI", maxDia: 24000000, freq: "6/6 h", alt: { div: 6, rot: "4/4 h" },
+    obs: "Diluir até 50.000 UI/mL e infundir em 30–60 min. Contém potássio (cerca de 1 mEq por milhão de UI). O volume final após reconstituir varia entre marcas: calcular pelo rótulo.",
     fonte: "Bula Aricilina (Blau, profissional); RENAME 2024.", nv: "Teto de 24 milhões de UI/dia." },
 
   /* ---------- Anti-histamínicos ---------- */
@@ -691,7 +698,7 @@ const MEDS = [
         rx: { nome: "Loratadina 10 mg, comprimido", txt: w => w < 30 ? "[< 30 kg: usar o xarope, 5 mL 1 vez ao dia]" : "Tomar 1 comprimido por via oral 1 vez ao dia por 5 dias." } },
     ] },
   { cat: "Anti-histamínicos", nome: "Hidroxizina", via: "VO",
-    modo: "dia", min: 1, max: 2, div: 3, maxDose: 25, freq: "8/8 h", idadeMin: 6,
+    modo: "dia", min: 1, max: 2, div: 3, maxDose: 25, freq: "8/8 h", idadeMin: 6, semFolga: true,
     obs: "Bula: 0,7 mg/kg 3 vezes ao dia; máx. 2 mg/kg/dia até 40 kg e 100 mg/dia acima de 40 kg; no máximo 10 dias. Sedativo. Não associar a fármacos que prolongam o QT.",
     fonte: "Bula Hixizine (cópia em agregador). Não consta na RENAME 2024.",
     rx: { alvo: 2, int: "de 8 em 8 horas", durs: [[5, "5 dias"], [7, "7 dias"], [10, "10 dias"]] },
@@ -932,8 +939,8 @@ const MEDS = [
   { cat: "Emergência", nome: "Fenobarbital — ataque", via: "IV", apres: "Ampola 100 mg/mL (2 mL = 200 mg)",
     modo: "dose", min: 15, max: 20, conc: 100, maxDose: 1000, freq: "dose de ataque",
     tags: ["Ampola de 200 mg/mL é IM: não usar no cálculo"],
-    obs: "Infundir em 10–15 min, a no máximo 1 mg/kg/min e 60 mg/min. Depressão respiratória e hipotensão, sobretudo após benzodiazepínico.",
-    fonte: "Bula Fenocris (Cristália, profissional); RENAME 2024.", nv: "Teto de 1.000 mg." },
+    obs: "Bula: infundir em 10–15 min, sempre abaixo de 60 mg/min. Referências pediátricas limitam a 1 mg/kg/min: nesse limite, 20 mg/kg levam 20 min. Acima de 600 mg, os 60 mg/min também pedem mais de 10 min (1.000 mg: pelo menos 17 min). Na dúvida, o mais lento. Depressão respiratória e hipotensão, sobretudo após benzodiazepínico.",
+    fonte: "Bula Fenocris (Cristália, profissional); RENAME 2024.", nv: "Teto de 1.000 mg; limite de 1 mg/kg/min (não consta na bula lida)." },
   { cat: "Emergência", nome: "Glicose — hipoglicemia", via: "IV / IO", un: "mL", modo: "dose",
     freq: "bólus; reavaliar a glicemia em 15 min",
     obs: "0,5–1 g/kg. No neonato e na hipoglicemia leve usa-se 2 mL/kg de SG 10% (0,2 g/kg). Preparar SG 10%: 1 parte de G50% + 4 partes de AD. Evitar G50% pura em crianças.",
@@ -955,19 +962,20 @@ const MEDS = [
       return i < 12 ? [["1ª fase (30 mL/kg)", a + " em 1 h"], ["2ª fase (70 mL/kg)", b + " em 5 h"]]
                     : [["1ª fase (30 mL/kg)", a + " em 30 min"], ["2ª fase (70 mL/kg)", b + " em 2 h 30"]];
     },
-    obs: "Recém-nascidos e cardiopatas começam com 10 mL/kg. Reavaliar a cada fase e iniciar SRO assim que a criança puder beber.",
+    obs: "Recém-nascidos e cardiopatas começam com 10 mL/kg. Reavaliar a cada fase e iniciar SRO assim que a criança puder beber. O cartaz não fixa teto de volume: em adolescentes os volumes ficam grandes (70 kg: 2.100 mL na 1ª fase); reavaliar sinais de sobrecarga durante a infusão.",
     fonte: "Ministério da Saúde, cartaz “Manejo do paciente com diarreia”.", nv: "O guia da SBP traz 10 mL/kg em 30 min para ≥ 1 ano: conferir o cartaz do serviço." },
   { cat: "Hidratação", nome: "Soro de reidratação oral — Plano B", via: "VO", apres: "SRO",
     modo: "dose", min: 50, max: 100, un: "mL", freq: "volume total em 4–6 h, em pequenos goles",
     obs: "Média de 75 mL/kg. Reavaliar durante o período.",
     fonte: "Ministério da Saúde, cartaz “Manejo do paciente com diarreia”; SBP 2023." },
   { cat: "Hidratação", nome: "Soro de reidratação oral — Plano A (domicílio)", via: "VO", apres: "SRO",
-    fn: () => [["< 1 ano", "50–100 mL após cada evacuação"], ["1–10 anos", "100–200 mL após cada evacuação"], ["> 10 anos", "quanto aceitar"]],
+    fn: (w, i) => i == null ? [["< 1 ano", "50–100 mL após cada evacuação"], ["1–10 anos", "100–200 mL após cada evacuação"], ["> 10 anos", "quanto aceitar"]]
+      : [["Dose",  i < 12 ? "50–100 mL após cada evacuação" : i < 132 ? "100–200 mL após cada evacuação" : "quanto aceitar, após cada evacuação"]],
     obs: "Manter alimentação habitual e aleitamento. Orientar sinais de alarme para retorno.",
     fonte: "Ministério da Saúde, cartaz “Manejo do paciente com diarreia”.", nv: "Preparo (1 envelope em 1 L) e validade de 24 h: conferir no envelope.",
     rx: { nome: "Sais para reidratação oral, envelope — 6 envelopes",
       txt: (w, i) => "Preparar conforme a embalagem (1 envelope em 1 litro de água filtrada ou fervida). Oferecer " +
-        (i == null ? "[50 a 100 mL se < 1 ano | 100 a 200 mL se 1 a 10 anos]" : i < 12 ? "50 a 100 mL" : i <= 120 ? "100 a 200 mL" : "quanto aceitar") +
+        (i == null ? "[50 a 100 mL se < 1 ano | 100 a 200 mL se 1 a 10 anos]" :  i < 12 ? "50 a 100 mL" : i < 132 ? "100 a 200 mL" : "quanto aceitar") +
         " após cada evacuação ou vômito, em pequenos goles. Desprezar a solução após 24 horas." } },
   { cat: "Hidratação", nome: "Hidratação oral na dengue (grupos A e B)", via: "VO", apres: "Sais de reidratação oral + líquidos caseiros",
     fn: (w, i) => i != null && i >= 156 ? dengueLinhas(w, false, " — regra do adulto (13 anos ou mais)") : dengueLinhas(w, true, i == null ? " — regra de < 13 anos; informe a idade" : ""),
@@ -2148,10 +2156,10 @@ const ADULTO_PS = [
   { cat: "Antibióticos injetáveis", nome: "Vancomicina", via: "IV", apres: "Frascos de 500 mg e 1 g (pó)", kg: true,
     sus: "não consta na RENAME 2024; compra hospitalar.", fonte: "bulas profissionais Novamicin (Fresenius Kabi) e vancomicina Blau; consenso ASHP/IDSA 2020.",
     ind: "Infecção grave por estafilococo resistente à meticilina; meningite bacteriana (associada à ceftriaxona); sepse com suspeita de Gram-positivo resistente.",
-    fx: [["Ataque", "25–30 mg/kg de peso real (faixa do consenso: 20–35 mg/kg), dose única; máx. 3.000 mg"], ["Manutenção", "15–20 mg/kg a cada 8–12 h, ajustada por nível sérico e função renal"]],
+    fx: [["Ataque", "25–30 mg/kg de peso real (faixa do consenso: 20–35 mg/kg), dose única; máx. 3.000 mg"], ["Manutenção", "15–20 mg/kg a cada 8–12 h, ajustada por nível sérico e função renal (a linha de conduta não passa de 2.000 mg por dose)"]],
     obs: "Diluir a no máximo 5 mg/mL e infundir a no máximo 10 mg/min (pelo menos 60 min por grama): infusão rápida causa rubor e hipotensão (síndrome do homem vermelho). Nefrotóxica e ototóxica.",
-    ps: [w => { const d = Math.min(Math.round(25 * w / 250) * 250, 3000), v = d <= 1250 ? 250 : d <= 2500 ? 500 : 1000; return "Vancomicina " + fmt(d) + " mg (ataque de 25 mg/kg) + SF 0,9% " + fmt(v) + " mL EV em " + Math.max(60, Math.ceil(d / 10 / 30) * 30) + " min"; },
-         w => { const d = Math.min(Math.round(15 * w / 250) * 250, 2000), v = d <= 1250 ? 250 : 500; return "Vancomicina " + fmt(d) + " mg (15 mg/kg) + SF 0,9% " + fmt(v) + " mL EV em " + Math.max(60, Math.ceil(d / 10 / 30) * 30) + " min, de 12/12 h"; }] },
+    ps: [w => { const d = vancoDose(w, 25, 30, 3000), v = d <= 1250 ? 250 : d <= 2500 ? 500 : 1000; return "Vancomicina " + fmt(d) + " mg (ataque, " + vancoKg(d, w, 25, 3000) + ") + SF 0,9% " + fmt(v) + " mL EV em " + Math.max(60, Math.ceil(d / 10 / 30) * 30) + " min"; },
+         w => { const d = vancoDose(w, 15, 20, 2000), v = d <= 1250 ? 250 : 500; return "Vancomicina " + fmt(d) + " mg (" + vancoKg(d, w, 15, 2000) + ") + SF 0,9% " + fmt(v) + " mL EV em " + Math.max(60, Math.ceil(d / 10 / 30) * 30) + " min, de 12/12 h"; }] },
   { cat: "Antibióticos injetáveis", nome: "Oxacilina", via: "IV", apres: "Frasco 500 mg (pó)",
     sus: "não consta na RENAME 2024; compra hospitalar.", fonte: "bula de oxacilina sódica (cópia).", nv: "infusão diluída em 100 mL (hábito comum; fora da faixa de concentração da bula lida).",
     ind: "Infecção por estafilococo sensível à meticilina: celulite grave, abscesso, osteomielite, endocardite.",
@@ -2918,9 +2926,13 @@ function faixa(a, b, sufixo) {
   return (fa === fb ? fa : fa + " – " + fb) + " " + sufixo;
 }
 function num(txt) {
-  const v = parseFloat(String(txt).replace(",", "."));
+  const t = String(txt).trim();
+  if (!/^(\d+([.,]\d+)?|[.,]\d+)$/.test(t)) return null;   // só dígitos, com no máximo um separador decimal: "8o", "4,,5" e "1e2" não são números
+  const v = parseFloat(t.replace(",", "."));
   return isFinite(v) && v > 0 ? v : null;
 }
+/* Peso e idade: até 3 algarismos e no máximo 2 casas decimais ("1.000" seria lido como 1). */
+const entradaOk = t => /^\d{1,3}([.,]\d{1,2})?$/.test(String(t).trim());
 function unidades(n, forma) {
   const fem = forma === "cápsula", pl = forma + "s";
   if (n === 0.5) return (fem ? "meia " : "meio ") + forma;
@@ -3004,7 +3016,7 @@ function unidadesSolidas(m, f, alvo) {
   const n = Math.round(alvo / m.mg / passo) * passo;
   if (n < passo) return null;
   const d = n * m.mg;
-  return d >= f.a * 0.85 && d <= f.b * 1.1 ? n : null;
+  return d >= f.a * 0.85 && d <= f.b * (m.semFolga ? 1.0001 : 1.1) ? n : null;   // semFolga: o teto diário é limite de bula, sem os 10% de tolerância
 }
 
 /* Devolve { linhas: [[rótulo, valor]], teto, piso } */
@@ -3022,14 +3034,18 @@ function calcular(m, w, i) {
     const u = unidadesSolidas(m, f, doseAlvo(m, w, f));
     linhas.push(["Unidades", u ? unidades(u, m.forma) + " (" + fmt(u * m.mg) + " " + un + ")" : "não se ajusta a este peso — usar forma líquida"]);
   } else if (m.conc) {
-    linhas.push(["Volume", faixa(f.a / m.conc, f.b / m.conc, "mL")]);
+    linhas.push(["Volume", faixa(f.a / m.conc, f.b / m.conc, "mL") + (m.volSuf || "")]);
     if (m.gotas) {
       const ga = Math.round(f.a / m.conc * m.gotas), gb = Math.round(f.b / m.conc * m.gotas);
       linhas.push(["Gotas", (ga === gb ? ga : ga + " – " + gb) + " gotas"]);
     }
   }
   linhas.push(["Frequência", m.freq]);
-  if (m.modo === "dia") linhas.push(["Total/dia", faixa(f.a * f.n, f.b * f.n, un)]);
+  if (m.alt) {   // intervalo alternativo: a mesma dose diária em mais tomadas, com o mesmo teto por dose
+    const f2 = faixaDose(Object.assign({}, m, { div: m.alt.div }), w, i);
+    linhas.push(["Se " + m.alt.rot, faixa(f2.a, f2.b, un) + " por dose" + (m.conc ? " (" + faixa(f2.a / m.conc, f2.b / m.conc, "mL") + ")" : "")]);
+  }
+  if (m.modo === "dia") linhas.push(["Total/dia" + (m.alt ? " (" + m.freq + ")" : ""), faixa(f.a * f.n, f.b * f.n, un)]);
   return { linhas: linhas, teto: f.teto, piso: f.piso };
 }
 
@@ -3046,10 +3062,15 @@ function regra(m, i) {
 }
 
 /* ---------- Infusão contínua (seção adulto) ---------- */
-const infSel = {};   // chave do medicamento -> dose desejada digitada
+const infSel = {};   // chave do medicamento e do preparo -> dose desejada digitada
+/* A dose digitada vale só para o preparo em que foi digitada: outro preparo pode ter outra unidade (mcg/min e mcg/kg/min). */
+const chaveInf = m => chave(m) + "|" + (apSel[chave(m)] || 0);
+/* Texto da dose desejada: o que foi digitado; se nada foi digitado e a infusão tem dose única (mínimo = máximo), essa dose. */
+const doseInf = m => { const t = infSel[chaveInf(m)]; return t != null ? t : m.inf.min === m.inf.max ? fmt3(m.inf.min) : ""; };
 const psSel = {};    // chave do medicamento -> índice da linha de conduta escolhida
 
 function fmt3(n) { return n.toLocaleString("pt-BR", { maximumSignificantDigits: 3 }); }
+function fmtPeso(n) { return n.toLocaleString("pt-BR", { maximumFractionDigits: 2 }); }   // o peso como foi digitado (150,01 não vira 150)
 /* Fator que converte dose (na unidade de `un`) em unidade de massa por hora. */
 function fatorInf(inf, w) { return (inf.un.indexOf("/kg") >= 0 ? w : 1) * (/\/min$/.test(inf.un) ? 60 : 1); }
 function vazao(inf, dose, w) { return dose * fatorInf(inf, w) / inf.sol; }
@@ -3070,9 +3091,11 @@ function linhasPS(m, w) {
   const out = [];
   (m.ps || []).forEach(l => { const t = typeof l === "function" ? (w ? l(w) : null) : l; if (t) out.push(t); });
   if (m.inf && m.inf.ps && (w || !precisaPesoInf(m.inf))) {
-    const d = num(infSel[chave(m)] || ""), teto = m.inf.tetoH ? m.inf.tetoH / m.inf.sol : Infinity;
-    const ok = d != null && d >= m.inf.min && d <= m.inf.max;
-    out.push(m.inf.ps + " EV em BIC a " + (ok ? fmt(Math.min(vazao(m.inf, d, w), teto)) + " mL/h (" + fmt3(d) + " " + m.inf.un + ")" : "___ mL/h"));
+    const d = num(doseInf(m)), teto = m.inf.tetoH ? m.inf.tetoH / m.inf.sol : Infinity;
+    const ok = d != null && d >= m.inf.min && d <= m.inf.max, v = ok ? vazao(m.inf, d, w) : 0;
+    /* Quando o teto por hora corta a vazão, a linha diz o teto e a dose de fato infundida, não a dose pedida. */
+    const dito = !ok ? "" : v > teto * 1.0001 ? "teto de " + fmt(m.inf.tetoH) + " " + m.inf.un.split("/")[0] + "/h = " + fmt3(m.inf.tetoH / fatorInf(m.inf, w)) + " " + m.inf.un : fmt3(d) + " " + m.inf.un;
+    out.push(m.inf.ps + " EV em BIC a " + (ok ? fmt(Math.min(v, teto)) + " mL/h (" + dito + ")" : "___ mL/h"));
   }
   return out.map(t => t.toLocaleUpperCase("pt-BR"));
 }
@@ -3144,6 +3167,7 @@ function partesReceita(w, i) {
     if (!m0.rx || !selecionados[m0.nome]) return;
     const m = efetivo(m0), it = itemReceita(m, w, i);
     if (m.idadeMin && i != null && i < m.idadeMin) it.texto += "\n   [ATENÇÃO: abaixo da idade mínima (" + idadeTxt(m.idadeMin) + ")]";
+    if (m.pesoMin && w && w < m.pesoMin) it.texto += "\n   [ATENÇÃO: abaixo do peso mínimo (" + fmt(m.pesoMin) + " kg)]";
     it.uso = m.rx.uso || "ORAL"; comuns.push(it);
   });
   TOPICOS.forEach(t => { if (selecionados[t[0]]) comuns.push({ titulo: t[0], texto: t[3], uso: t[2] }); });
@@ -3209,6 +3233,7 @@ const FICHA_FIM = [
 const FICHA_ITEM1 = "ANAMNESE + EXAME FÍSICO";
 const FICHA_EXAMES = ["RAIO X DE TÓRAX", "RAIO X", "HEMOGRAMA", "URINA 1", "ELETRÓLITOS + FUNÇÃO RENAL", "ECG", "GLICEMIA CAPILAR", "TROPONINA", "TOMOGRAFIA", "ULTRASSOM", "HIDRATAÇÃO VENOSA", "OXIGÊNIO SUPLEMENTAR", "OBSERVAÇÃO"];
 const FICHA_PADRAO = ["RECEITA DOMICILIAR", "ORIENTO SOBRE SINAIS DE ALARME E RETORNO S/N"];
+const FICHA_DESTINOS = ["ALTA", "INTERNAÇÃO", "TRANSFERÊNCIA"];   // excluem-se entre si
 const FICHA_CONCLUSOES = ["ALTA", "REAVALIAÇÃO APÓS MEDIDAS", "INTERNAÇÃO", "TRANSFERÊNCIA", "OBSERVAÇÃO"];
 const PROMPT_FICHA = `Você vai organizar anotações soltas de um atendimento de pronto-socorro em uma ficha de atendimento. As anotações chegam abreviadas, fora de ordem e com erros de digitação.
 
@@ -3256,11 +3281,14 @@ function itensConduta() {
 }
 /* Acrescenta um item ao fim da conduta. */
 function addConduta(texto) {
+  const igual = t => t.trim().toLocaleUpperCase("pt-BR");
+  if (itensConduta().some(l => igual(l) === igual(texto))) return false;   // a mesma linha não entra duas vezes
   const atual = (ficha.cd || "").replace(/\s+$/, "");
   ficha.cd = (atual ? atual + "\n" : "") + texto;
   const campo = $("f-cd");
   if (campo) { campo.value = ficha.cd; campo.scrollTop = campo.scrollHeight; }
   if (modoApp === "ficha") atualizarFicha(); else rotuloFicha();
+  return true;
 }
 /* Mostra na aba Ficha quantos itens a conduta já tem. */
 function rotuloFicha() {
@@ -3320,7 +3348,7 @@ function atualizarFicha() {
   $("painelTitulo").textContent = "Ficha de atendimento";
   $("abrirRx").textContent = "Ver ficha";
   $("rxTexto").placeholder = "Preencha os campos ao lado. O texto da ficha aparece aqui, pronto para copiar.";
-  $("rxTexto").value = t; $("rxTit0").textContent = ""; desenharPartes([]);
+  if ("ficha|" + t !== painelAssin) { guardarPainel(); painelAssin = "ficha|" + t; $("rxTexto").value = t; $("rxTit0").textContent = ""; desenharPartes([]); restaurarPainel("ficha"); }
   $("rxInfo").className = "";
   $("rxInfo").textContent = "Só entra na ficha o que você preencher. Edite este texto por último: ele é refeito quando você muda um campo.";
   $("copiarRx").textContent = "Copiar";
@@ -3346,7 +3374,7 @@ function resultadosPS() {
     if (r.nome !== ultimo) { box.appendChild(el("div", "fgrupo", r.nome)); ultimo = r.nome; }
     if (r.linha === null) { box.appendChild(el("div", "apres", "Informe o peso (30 a 300 kg) no topo da página para calcular as linhas por kg.")); return; }
     const b = el("button", "btn", r.linha); b.type = "button"; b.title = r.nome;
-    b.onclick = () => { addConduta(r.linha); };
+    b.onclick = () => { if (!addConduta(r.linha)) { b.textContent = "Já está na conduta"; setTimeout(() => { b.textContent = r.linha; }, 2000); } };
     box.appendChild(b);
   });
   if (res.mais) box.appendChild(el("div", "apres", "Há mais resultados: digite mais letras para refinar a busca."));
@@ -3402,14 +3430,20 @@ function montarFicha() {
   dc.appendChild(rc); dc.appendChild(tc);
   const grupo = (titulo, lista, aoClicar) => {
     dc.appendChild(el("div", "apres grupo", titulo));
-    lista.forEach(t => { const bt = el("button", "btn", t); bt.type = "button"; bt.onclick = () => aoClicar(t); dc.appendChild(bt); });
+    lista.forEach(t => { const bt = el("button", "btn", t); bt.type = "button";
+      bt.onclick = () => { if (aoClicar(t) === false) { bt.textContent = "Já está na conduta"; setTimeout(() => { bt.textContent = t; }, 1500); } };   // para repetir (seriados), digitar na caixa da conduta
+      dc.appendChild(bt); });
   };
   grupo("Exames e medidas", FICHA_EXAMES, addConduta);
   grupo("Linhas padrão", FICHA_PADRAO, addConduta);
   c3.appendChild(dc);
   const dk = campoFicha({ id: "conc", rot: "Conclusão", ph: "ex.: ALTA" });
   FICHA_CONCLUSOES.forEach(t => { const bt = el("button", "btn", t); bt.type = "button";
-    bt.onclick = () => { const e = $("f-conc"), atual = e.value.trim(); e.value = atual ? atual + " + " + t : t; ficha.conc = e.value; atualizarFicha(); };
+    bt.onclick = () => { const e = $("f-conc"); let ps = e.value.split(" + ").map(x => x.trim()).filter(Boolean);
+      const M = x => x.toLocaleUpperCase("pt-BR");   // "alta" digitada conta como ALTA
+      if (ps.some(x => M(x) === t)) ps = ps.filter(x => M(x) !== t);   // clicar de novo tira
+      else { if (FICHA_DESTINOS.indexOf(t) >= 0) ps = ps.filter(x => FICHA_DESTINOS.indexOf(M(x)) < 0); ps.push(t); }   // o paciente tem um destino só
+      e.value = ps.join(" + "); ficha.conc = e.value; atualizarFicha(); };
     dk.appendChild(bt); });
   c3.appendChild(dk);
   const cxl = el("label", "caixa"), cxi = el("input"); cxi.type = "checkbox"; cxi.checked = !!ficha.caixa;
@@ -3702,8 +3736,9 @@ function contaSel() { return Object.keys(selecionados).length; }
 const ehChaveAdulto = k => /^A:/.test(k);
 
 function lerEntradas() {
-  const w = num($("peso").value), v = num($("idade").value);
-  return { w: w, i: v == null ? null : ($("idadeUn").value === "a" ? v * 12 : v) };
+  const tp = $("peso").value, ti = $("idade").value;
+  const w = entradaOk(tp) ? num(tp) : null, v = entradaOk(ti) ? parseFloat(ti.trim().replace(",", ".")) : null;   // idade 0 é um valor válido
+  return { w: w, i: v == null ? null : ($("idadeUn").value === "a" ? v * 12 : v), idadeRuim: !!ti.trim() && v == null };
 }
 
 function escolherCat(c) {
@@ -3766,7 +3801,7 @@ function blocoInfusao(m, w, pesoOk, aoMudar) {
   const inf = m.inf, box = el("div", "res inf"), k = chave(m);
   const linha = (a, b, big) => { const ln = el("div", "line" + (big ? " big" : "")); ln.appendChild(el("span", "k", a)); ln.appendChild(el("span", "v", b)); box.appendChild(ln); return ln; };
   linha("Preparo", inf.prep).className += " fx";
-  if (precisaPesoInf(inf) && !pesoOk) { linha("Infusão", (inf.min === inf.max ? fmt(inf.min) : fmt(inf.min) + "–" + fmt(inf.max)) + " " + inf.un); box.appendChild(el("span", "tag warn", "Digite o peso para calcular a vazão")); return box; }
+  if (precisaPesoInf(inf) && !pesoOk) { linha("Infusão", (inf.min === inf.max ? fmt(inf.min) : fmt(inf.min) + "–" + fmt(inf.max)) + " " + inf.un); box.appendChild(w != null ? el("span", "tag danger", "Peso fora da faixa de adulto (30 a 300 kg): vazão não calculada") : el("span", "tag warn", "Digite o peso para calcular a vazão")); return box; }
   const tetoV = inf.tetoH ? inf.tetoH / inf.sol : Infinity;             // teto absoluto por hora, em mL/h
   const vMin = Math.min(vazao(inf, inf.min, w), tetoV), vMax = Math.min(vazao(inf, inf.max, w), tetoV);
   linha(inf.min === inf.max ? "Vazão (" + fmt(inf.min) + " " + inf.un + ")" : "Faixa (" + fmt(inf.min) + "–" + fmt(inf.max) + " " + inf.un + ")", faixa(vMin, vMax, "mL/h"), true);
@@ -3774,11 +3809,12 @@ function blocoInfusao(m, w, pesoOk, aoMudar) {
   linha("1 mL/h equivale a", fmt3(inf.sol / fatorInf(inf, w)) + " " + inf.un);
   const ln = el("div", "line"), rot = el("label", "k", "Dose desejada (" + inf.un + ")"), campo = el("input"), saida = el("span", "v");
   campo.type = "text"; campo.setAttribute("inputmode", "decimal"); campo.className = "dose"; campo.id = "inf-" + k.replace(/[^a-zA-Z0-9]/g, ""); rot.htmlFor = campo.id;
-  campo.value = infSel[k] || "";
+  const ki = chaveInf(m);
+  campo.value = doseInf(m);
   const atualiza = () => {
-    infSel[k] = campo.value; const d = num(campo.value);
+    infSel[ki] = campo.value; const d = num(campo.value);
     const v = d == null ? null : vazao(inf, d, w);
-    saida.textContent = d == null ? "—" : fmt(Math.min(v, tetoV)) + " mL/h" + (v > tetoV ? " (teto)" : d < inf.min || d > inf.max ? " (fora da faixa)" : "");
+    saida.textContent = d == null ? "—" : fmt(Math.min(v, tetoV)) + " mL/h" + (d < inf.min || d > inf.max ? " (fora da faixa)" : v > tetoV * 1.0001 ? " (teto)" : "");
     if (aoMudar) aoMudar();   // a linha de conduta do cartão acompanha a dose digitada
   };
   campo.addEventListener("input", atualiza); atualiza();
@@ -3796,6 +3832,7 @@ function viaClasse(v) { return /IV|IO|EV/.test(v) ? "iv" : /IM|SC/.test(v) ? "im
 function resumoDose(m0, w, i, pesoOk) {
   const m = efetivo(m0), ped = modoApp === "ped";
   if (m.idadeMin && i != null && i < m.idadeMin) return { txt: "abaixo da idade mínima: " + idadeTxt(m.idadeMin), alerta: true };
+  if (m.pesoMin && pesoOk && w < m.pesoMin) return { txt: "abaixo do peso mínimo: " + fmt(m.pesoMin) + " kg", alerta: true };
   if (pesoOk && w >= (ped ? 3 : 30) && (ped || precisaPeso(m))) {
     const ls = calcular(m, w, i).linhas, d = ls.filter(l => l[0] === "Dose")[0];
     if (d && d[1]) return { txt: d[1] };
@@ -3830,7 +3867,8 @@ function cartao(m0, w, i, pesoOk) {
     m.fx.forEach((l, k) => { const ln = el("div", "line fx" + (k === 0 ? " big" : "")); ln.appendChild(el("span", "k", l[0])); ln.appendChild(el("span", "v", l[1])); box.appendChild(ln); });
     card.appendChild(box);
   }
-  if (precisaPeso(m) && !pesoOk && modoApp === "adu") card.appendChild(el("span", "tag warn", "Digite o peso para calcular a dose"));
+  if (precisaPeso(m) && !pesoOk && modoApp === "adu") card.appendChild(w != null ? el("span", "tag danger", "Peso fora da faixa de adulto (30 a 300 kg): dose não calculada") : el("span", "tag warn", "Digite o peso para calcular a dose"));
+  if (modoApp === "ped" && !pesoOk && w != null) card.appendChild(el("span", "tag danger", "Peso fora da faixa (3 a 150 kg): dose não calculada"));
   if (pesoOk && (modoApp === "ped" || precisaPeso(m))) {
     const res = calcular(m, w, i);
     const box = el("div", "res");
@@ -3853,6 +3891,9 @@ function cartao(m0, w, i, pesoOk) {
     const abaixo = i != null && i < m.idadeMin;
     card.appendChild(el("span", "tag " + (abaixo ? "danger" : "warn"), (abaixo ? "ABAIXO da idade mínima: " : "Idade mínima: ") + idadeTxt(m.idadeMin)));
   }
+  if (m.pesoMin && w != null && w < m.pesoMin) card.appendChild(el("span", "tag danger", "ABAIXO do peso mínimo: " + fmt(m.pesoMin) + " kg"));
+  if (m.soIM) { const so = (i != null && i < m.soIM) || (w != null && w < 9);   // dipirona injetável: lactente só recebe por via IM
+    card.appendChild(el("span", "tag " + (so ? "danger" : "warn"), so ? "SÓ IM: não fazer IV em menor de 1 ano ou com menos de 9 kg" : "Menor de 1 ano: só IM")); }
   (m.tags || []).forEach(t => card.appendChild(el("span", "tag warn", t)));
 
   /* Ações: o que se faz na unidade (linha para a conduta) e o que vai para casa (receita). */
@@ -3874,7 +3915,7 @@ function cartao(m0, w, i, pesoOk) {
       if (ls.length) pv.textContent = escolhida();
     };
     const bc = el("button", "btn", "+ Conduta"); bc.type = "button"; bc.disabled = !ls.length || crianca;
-    bc.onclick = () => { const l = escolhida(); if (!l || pesoCrianca()) return; addConduta(l); bc.textContent = "Adicionado à conduta ✓"; setTimeout(() => { bc.textContent = "+ Conduta"; }, 2000); };
+    bc.onclick = () => { const l = escolhida(); if (!l || pesoCrianca()) return; bc.textContent = addConduta(l) ? "Adicionado à conduta ✓" : "Já está na conduta"; setTimeout(() => { bc.textContent = "+ Conduta"; }, 2000); };
     b.appendChild(bc);
     const idadePs = lerEntradas().i;
     if (crianca) b.appendChild(el("span", "tag danger", "Peso abaixo de 30 kg: a linha de conduta é dose de adulto e fica bloqueada. Use a aba Pediatria ou corrija o peso."));
@@ -3909,6 +3950,18 @@ function cartao(m0, w, i, pesoOk) {
   return card;
 }
 
+let painelAssin = null;    // o que o painel de texto mostra agora (receita ou ficha), para não refazer um texto igual
+const painelGuardado = {}; // "rx" e "ficha" -> { assin, texto, extras }: o texto como o médico deixou, para devolver ao voltar de outra aba
+function guardarPainel() {
+  if (!painelAssin) return;
+  painelGuardado[painelAssin.split("|")[0]] = { assin: painelAssin, texto: $("rxTexto").value, extras: [].map.call(document.querySelectorAll("#rxExtras textarea"), t => t.value) };
+}
+/* Só devolve o texto guardado se o que seria gerado agora é exatamente o que tinha sido gerado quando ele foi editado. */
+function restaurarPainel(tipo) {
+  const g = painelGuardado[tipo]; if (!g || g.assin !== painelAssin) return;
+  $("rxTexto").value = g.texto;
+  [].forEach.call(document.querySelectorAll("#rxExtras textarea"), (t, k) => { if (g.extras[k] != null) t.value = g.extras[k]; });
+}
 const selItem = {};        // modo -> identificador do item aberto no detalhe
 let focoNaLista = false;   // devolver o foco ao item escolhido depois de redesenhar
 let rolagemLista = 0;      // posição de rolagem da lista, preservada entre desenhos
@@ -3937,14 +3990,17 @@ function render() {
 
   const alertas = $("alertas");
   alertas.textContent = "";
-  if ($("peso").value.trim() && w == null) alertas.appendChild(el("div", "alert danger", "Peso inválido."));
+  if ($("peso").value.trim() && w == null) alertas.appendChild(el("div", "alert danger", "Peso inválido: digite só o número, com até duas casas (ex.: 12,5)."));
   if (w != null && w > (modoApp === "ped" ? 150 : 300)) alertas.appendChild(el("div", "alert danger", "Peso acima de " + (modoApp === "ped" ? 150 : 300) + " kg: confira o valor digitado."));
   if (modoApp === "ped" && w != null && w < 3) alertas.appendChild(el("div", "alert danger", "Peso < 3 kg: provável neonato ou prematuro — esta calculadora não se aplica."));
-  if (modoApp === "ped" && i != null && i < 1) alertas.appendChild(el("div", "alert danger", "Neonato: doses e intervalos são diferentes — esta calculadora não se aplica."));
+  if (modoApp === "ped" && e.idadeRuim) alertas.appendChild(el("div", "alert danger", "Idade inválida: digite só o número (ex.: 2 ou 1,5) e escolha anos ou meses."));
+  if (modoApp === "ped" && i === 0) alertas.appendChild(el("div", "alert danger", "Idade 0: se for recém-nascido (menos de 1 mês), esta calculadora não se aplica." + ($("idadeUn").value === "a" ? " Para lactente, informe a idade em meses." : "")));
+  if (modoApp === "ped" && i != null && i > 216) alertas.appendChild(el("div", "alert warn", "Idade acima de 18 anos: confira o valor e a unidade. Para adulto, use a aba Adulto."));
+  else if (modoApp === "ped" && i != null && i < 1) alertas.appendChild(el("div", "alert danger", "Neonato: doses e intervalos são diferentes — esta calculadora não se aplica."));
   const ped = modoApp === "ped";
   if (ped && w != null && w >= 40 && w <= 150) alertas.appendChild(el("div", "alert warn", "Peso ≥ 40 kg: em geral usa-se a dose de adulto. Os tetos por dose já limitam o cálculo, mas confira."));
   if (!ped && w != null && w < 30) alertas.appendChild(el("div", "alert danger", "Modo adulto com peso < 30 kg: confira o peso. Para crianças, use o modo Pediatria."));
-  const pesoOk = w != null && w <= (ped ? 150 : 300);
+  const pesoOk = w != null && w >= (ped ? 3 : 30) && w <= (ped ? 150 : 300);   // fora da faixa do modo, nada é calculado
   if (ped && pesoOk && i == null) alertas.appendChild(el("div", "alert warn", "Informe a idade: vários tetos e doses dependem dela (oseltamivir, prednisolona, adrenalina, anti-histamínicos e outros)."));
   if (!ped && !pesoOk && !alertas.children.length) alertas.appendChild(el("div", "alert warn", "Doses fixas já aparecem. Digite o peso para as doses por kg e para a vazão das infusões por kg."));
 
@@ -4053,14 +4109,25 @@ function render() {
   $("painelTitulo").textContent = "Receita";
   $("rxTexto").placeholder = "Marque “+ Receita” nos medicamentos de uso domiciliar. O texto aparece aqui, pronto para copiar.";
   $("abrirRx").textContent = "Ver receita (" + n + ")";
-  const partes = n ? partesReceita(w, i) : [];
-  $("rxTexto").value = partes.length ? partes[0].texto : "";
-  $("rxTit0").textContent = partes.length && (partes.length > 1 || partes[0].id !== "comum") ? partes[0].titulo : "";
-  desenharPartes(partes.slice(1));
+  /* A faixa de peso que vale para a receita é a do tipo dos itens marcados, não a da aba aberta. */
+  const chavesRx = Object.keys(selecionados), rxAdu = chavesRx.some(ehChaveAdulto), rxPed = chavesRx.some(k => !ehChaveAdulto(k));
+  const rxOk = w != null && (!rxPed || (w >= 3 && w <= 150)) && (!rxAdu || (w >= 30 && w <= 300));
+  const rxFora = n > 0 && w != null && !rxOk;   // peso fora da faixa: a receita sai sem as doses por peso
+  const partes = n ? partesReceita(rxOk ? w : null, i) : [];
+  if (rxFora) partes.forEach(x => { x.texto = x.texto.split("[informe o peso para calcular]").join("[peso fora da faixa: dose não calculada]"); });
+  /* O texto só é refeito quando o que foi gerado muda (itens, peso, idade): buscar ou abrir outro medicamento não apaga o que o médico editou. */
+  const assin = "rx|" + w + "|" + i + "|" + JSON.stringify(partes);   // peso e idade entram: mudar o paciente sempre refaz o texto
+  if (assin !== painelAssin) {
+    guardarPainel(); painelAssin = assin;
+    $("rxTexto").value = partes.length ? partes[0].texto : "";
+    $("rxTit0").textContent = partes.length && (partes.length > 1 || partes[0].id !== "comum") ? partes[0].titulo : "";
+    desenharPartes(partes.slice(1));
+    restaurarPainel("rx");
+  }
   const comIdade = i != null && (ped || MEDS.some(m => selecionados[m.nome]));   // a idade só importa para itens pediátricos
   const rxAduCrianca = pesoCrianca() && Object.keys(selecionados).some(ehChaveAdulto);   // itens de adulto marcados antes de o peso virar de criança
-  $("rxInfo").className = rxAduCrianca ? "alert danger" : "";
-  $("rxInfo").textContent = (rxAduCrianca ? "ATENÇÃO: a receita tem itens de ADULTO e o peso digitado é de criança (" + fmt(w) + " kg). Tire esses itens ou corrija o peso. " : "") + (n ? "Calculada para " + (w ? fmt(w) + " kg" : "peso não informado") + (comIdade ? ", " + idadeTxt(i) : "") +
+  $("rxInfo").className = rxAduCrianca || rxFora ? "alert danger" : "";
+  $("rxInfo").textContent = (rxFora ? "ATENÇÃO: peso fora da faixa (" + fmtPeso(w) + " kg): as doses por peso não foram calculadas. " : "") + (rxAduCrianca ? "ATENÇÃO: a receita tem itens de ADULTO e o peso digitado é de criança (" + fmtPeso(w) + " kg). Tire esses itens ou corrija o peso. " : "") + (n ? (rxFora ? "Receita" : "Calculada") + " para " + (w ? fmtPeso(w) + " kg" : "peso não informado") + (comIdade ? ", " + idadeTxt(i) : "") +
     ". Revise doses, duração e quantidades. Edite o texto por último: ele é refeito quando você muda o peso ou os itens."
     : "Nenhum item marcado.");
   $("rxPartes").textContent = partes.length > 1 ? "Receita em " + partes.length + " partes, uma para cada receituário: " + partes.map(x => x.titulo).join(" · ") + "." : "";
@@ -4071,9 +4138,12 @@ $("abrirRx").onclick = () => { $("painel").className = ($("painel").className.re
 $("fecharRx").onclick = () => { $("painel").className = $("painel").className.replace(/\s*aberto/g, "").trim(); };
 $("painel").onclick = ev => { if (ev.target.id === "painel") $("painel").className = ""; };
 $("limparRx").onclick = () => {
-  $("painel").className = "";
-  if (modoApp === "ficha") { ficha = fichaNova(ficha.caixa); $("peso").value = ""; $("idade").value = ""; $("idadeUn").value = "a";
-    [escSel, escNada].forEach(o => { Object.keys(o).forEach(k => { delete o[k]; }); }); montarFicha(); atualizarFicha(); return; }   // paciente novo: peso, idade e escalas também saem
+  if (modoApp === "ficha") {   // limpar a ficha é começar um paciente novo: a receita, que não aparece nesta aba, também sai
+    const nRx = contaSel(), algo = nRx || textoFicha() || $("peso").value.trim() || $("idade").value.trim() || Object.keys(escSel).some(k => Object.keys(escSel[k]).length);   // só pergunta se houver o que perder
+    if (algo && !window.confirm("Limpar a ficha apaga tudo deste paciente: ficha, peso, idade, escalas" + (nRx ? " e a receita (" + nRx + (nRx === 1 ? " item" : " itens") + ")" : " e receita") + ". Continuar?")) return;
+    limparPaciente(); return;
+  }
+  $("painel").className = ""; painelAssin = null; delete painelGuardado.rx;
   Object.keys(selecionados).forEach(k => { delete selecionados[k]; }); render();
 };
 /* Copia o texto de uma caixa e confirma no próprio botão. */
@@ -4114,13 +4184,16 @@ $("tema").onclick = () => {
 pintarTema();
 
 /* Novo paciente: limpa tudo o que é do atendimento (peso, idade, busca, receita, ficha e escolhas), mantendo modo, grupo e tema. */
+function limparPaciente() {
+  $("peso").value = ""; $("idade").value = ""; $("idadeUn").value = "a"; $("busca").value = "";
+  [selecionados, apSel, durSel, alvoSel, infSel, psSel, opSel, selItem, escSel, escNada, painelGuardado].forEach(o => { Object.keys(o).forEach(k => { delete o[k]; }); });
+  ficha = fichaNova(ficha.caixa); catAtual = "Todos"; listaNova = true; $("painel").className = ""; painelAssin = null;
+  if (modoApp === "ficha") montarFicha(); else montarChips();
+  rotuloFicha(); render(); medirCabecalho();
+}
 $("novoPac").onclick = () => {
   if ((contaSel() || textoFicha()) && !window.confirm("Limpar peso, receita e ficha para um novo paciente?")) return;
-  $("peso").value = ""; $("idade").value = ""; $("idadeUn").value = "a"; $("busca").value = "";
-  [selecionados, apSel, durSel, alvoSel, infSel, psSel, opSel, selItem, escSel, escNada].forEach(o => { Object.keys(o).forEach(k => { delete o[k]; }); });
-  ficha = fichaNova(ficha.caixa); catAtual = "Todos"; listaNova = true; $("painel").className = "";
-  if (modoApp === "ficha") montarFicha(); else montarChips();
-  rotuloFicha(); render(); medirCabecalho(); window.scrollTo(0, 0); $("peso").focus();
+  limparPaciente(); window.scrollTo(0, 0); $("peso").focus();
 };
 
 function medirCabecalho() {
@@ -4186,20 +4259,22 @@ const numEsc = t => {
   const v = parseFloat(x); return isFinite(v) ? v : null;
 };
 /* Fórmulas das escalas de cálculo: recebem os valores por id do item e devolvem { ok, tot, curta, txt, linha }. */
+/* Valor como foi digitado, com vírgula decimal: 1,44 e 1,40 não podem aparecer os dois como "1,4". */
+const comoDigitado = (t, v) => t ? String(t).trim().replace(/\s+/g, "").replace(".", ",") : fmt(v);
 const CALC_ESC = {
-  cockcroft_gault: v => {
+  cockcroft_gault: (v, e, bruto) => {
     if (!(v.idade >= 18 && v.idade < 120 && v.peso >= 30 && v.peso <= 300 && v.cr > 0 && v.cr < 30 && v.sexo)) return null;
     const c = Math.round((140 - v.idade) * v.peso / (72 * v.cr) * v.sexo * 10) / 10;
     return { ok: true, tot: c, curta: "mL/min", txt: "Depuração estimada, não indexada a 1,73 m². Vale só com creatinina estável. Confira os valores usados na linha abaixo.",
-      linha: "ClCr (Cockcroft-Gault) " + fmt(c) + " mL/min (" + fmt(v.idade) + " anos, " + fmt(v.peso) + " kg, Cr " + fmt(v.cr) + " mg/dL, " + (v.sexo === 1 ? "homem" : "mulher") + ")" };
+      linha: "ClCr (Cockcroft-Gault) " + fmt(c) + " mL/min (" + fmt(v.idade) + " anos, " + fmt(v.peso) + " kg, Cr " + comoDigitado(bruto && bruto.cr, v.cr) + " mg/dL, " + (v.sexo === 1 ? "homem" : "mulher") + ")" };
   },
-  ckd_epi_2021: (v, e) => {
+  ckd_epi_2021: (v, e, bruto) => {
     if (!(v.idade >= 18 && v.idade < 120 && v.cr > 0 && v.cr < 30 && v.sexo != null)) return null;
     const fem = v.sexo === 1, k = fem ? 0.7 : 0.9, a = fem ? -0.241 : -0.302;
     const t = Math.round(142 * Math.pow(Math.min(v.cr / k, 1), a) * Math.pow(Math.max(v.cr / k, 1), -1.2) * Math.pow(0.9938, v.idade) * (fem ? 1.012 : 1));
     const b = (e.interp || []).filter(x => t >= x.min && t <= x.max)[0] || { curta: "", txt: "" };
     return { ok: true, tot: t, curta: b.curta, txt: "mL/min/1,73 m². " + b.txt + " Confira os valores usados na linha abaixo.",
-      linha: "TFGe (CKD-EPI 2021) " + fmt(t) + " mL/min/1,73 m²" + (b.curta ? " — " + b.curta : "") + " (" + fmt(v.idade) + " anos, Cr " + fmt(v.cr) + " mg/dL, " + (fem ? "mulher" : "homem") + ")" };
+      linha: "TFGe (CKD-EPI 2021) " + fmt(t) + " mL/min/1,73 m²" + (b.curta ? " — " + b.curta : "") + " (" + fmt(v.idade) + " anos, Cr " + comoDigitado(bruto && bruto.cr, v.cr) + " mg/dL, " + (fem ? "mulher" : "homem") + ")" };
   },
   parkland: (v, e, bruto) => {
     if (!(v.peso > 0 && v.peso <= 300 && v.scq > 0 && v.scq <= 100 && v.coef)) return null;
@@ -4209,8 +4284,9 @@ const CALC_ESC = {
     const falta8 = Math.max(0, met - (h != null ? feito : 0)), t16 = Math.round(met / 16 * 10) / 10;
     let p1 = fmt(Math.round(met)) + " mL nas primeiras 8 h";
     if (!passou) {
-      if (resta < 1) p1 += " (resta menos de 1 h da janela: faltam " + fmt(Math.round(falta8)) + " mL; titular pela diurese)";
-      else p1 += " (" + fmt(Math.round(falta8 / resta)) + " mL/h" + (h != null && (h > 0 || feito) ? " nas " + fmt(resta) + " h que restam" + (feito ? ", descontados " + fmt(feito) + " mL já feitos" : "") : "") + ")";
+      if (!temH && feito) p1 += " (informe o tempo desde a queimadura para calcular a vazão: há volume já infundido)";
+      else if (resta < 1) p1 += " (resta menos de 1 h da janela: faltam " + fmt(Math.round(falta8)) + " mL; titular pela diurese)";
+      else p1 += " (" + fmt(Math.round(falta8 / resta)) + " mL/h" + (h != null && (h > 0 || feito) ? " nas " + fmt(resta) + " h que restam" + (feito ? ", descontados " + fmt(feito) + " mL já feitos" : "") : !temH ? " se iniciado na hora da queimadura" : "") + ")";
     }
     const linha = "Parkland (" + fmt(v.coef) + " mL/kg/%SCQ): " + fmt(v.peso) + " kg, " + fmt(v.scq) + "% de SCQ = " + fmt(Math.round(tot)) + " mL de Ringer lactato em 24 h; " + p1 + " e " + fmt(Math.round(met)) + " mL nas 16 h seguintes (" + fmt(t16) + " mL/h)";
     return { ok: true, tot: Math.round(tot), curta: "mL de Ringer lactato em 24 h", linha: linha,
@@ -4218,6 +4294,11 @@ const CALC_ESC = {
         (feito && !temH ? " Informe o tempo desde a queimadura para descontar o volume já infundido." : "") + " A fórmula é só o ponto de partida: ajustar pela diurese." };
   }
 };
+/* NIHSS no coma (1a = 3), como [posição do item, posição da opção]. Obrigatórios pelo formulário do NINDS: 1b, 1c, sensibilidade e linguagem.
+   Motor: sem movimento voluntário, vale 4 por membro (ou NT). Os demais seguem a convenção dos materiais de treinamento:
+   facial 3, ataxia 0, disartria 2, extinção 2. Só olhar (2) e campos visuais (3) ficam para o exame.
+   O terceiro número, quando existe, é a opção "NT" do item (amputação, fusão articular ou intubação), também aceita. */
+const NIHSS_COMA = [[1, 2], [2, 2], [11, 2], [12, 3]], NIHSS_MOTOR = [6, 7, 8, 9], NIHSS_COMA_CONV = [[5, 3], [10, 0, 3], [13, 2, 3], [14, 2]];
 function escResp(e) { return escSel[e.id] || (escSel[e.id] = {}); }
 function escMostraPts(p) { return (p > 0 ? "+" : "") + fmt(p); }
 function escResultado(e) {
@@ -4248,11 +4329,20 @@ function escResultado(e) {
     } else if (r[k]) { tot += it.pts; marc++; }
   });
   tot = Math.round(tot * 10) / 10;
+  /* NIHSS no coma (1a = 3): os itens seguem a pontuação do coma. Outro valor neles é incoerente e daria um escore falsamente baixo. */
+  const coma = e.id === "nihss" && r[0] === 3;
+  if (coma && (NIHSS_COMA.concat(NIHSS_COMA_CONV).some(x => r[x[0]] != null && r[x[0]] !== x[1] && r[x[0]] !== x[2]) || NIHSS_MOTOR.some(k => r[k] != null && r[k] < 4)))
+    return { ok: false, aviso: "Coma (1a = 3): no NIHSS, 1b e 1c valem 2, paralisia facial (4) vale 3, cada membro sem movimento voluntário vale 4 (itens 5 e 6), ataxia (7) vale 0, sensibilidade (8) vale 2, linguagem (9) vale 3, disartria (10) vale 2 e extinção (11) vale 2. Corrija esses itens ou use o botão “Coma: pontuar os itens obrigatórios”. Olhar (2) e campos visuais (3) são examinados: reflexo oculocefálico e resposta à ameaça." };
   if (falta) return { ok: false, falta: falta };
   if (nt) return { ok: true, tot: null, curta: "total não informado: há componente não testável (NT)", txt: "Registrar cada componente em separado e o motivo do NT.",
     linha: e.sigla + (partes.length ? " " + partes.join(", ") : "") + " (total não informado: componente não testável)" };
   const faixa = fs => (fs || []).filter(x => tot >= x.min && tot <= x.max)[0];
-  const b = faixa(e.interp) || { curta: "", txt: "" }, b2 = e.alt ? faixa(e.alt.faixas) : null;
+  let b = faixa(e.interp) || { curta: "", txt: "" }; const b2 = e.alt ? faixa(e.alt.faixas) : null;
+  /* HEART de 0 a 3 só é baixo risco com troponina normal (HEART Pathway). */
+  if (e.id === "heart" && tot <= 3 && r[4] != null && e.itens[4].opcoes[r[4]][1] > 0)
+    b = { curta: "troponina elevada: não é baixo risco", txt: "Escore de 0 a 3, mas com troponina elevada: pela HEART Pathway isso não é baixo risco e não cabe alta precoce. Troponina seriada e investigação de síndrome coronariana aguda." };
+  if (coma) b = { curta: b.curta, txt: b.txt + " Coma (1a = 3): os demais itens seguem a pontuação do coma; confira se olhar (2) e campos visuais (3) foram examinados (reflexo oculocefálico e resposta à ameaça)." +
+    (NIHSS_MOTOR.some(k => r[k] === 5) ? " ATENÇÃO: “NT” nos itens 5 e 6 vale só para amputação ou fusão articular; membro sem movimento por causa do coma vale 4." : "") };
   const soCaixas = e.itens.every(it => it.tipo === "check"), vazio = soCaixas && !marc;
   if (vazio && !escNada[e.id]) return { ok: false, confirmar: true };   // não marcar não vale como achado negativo
   if (e.soCurta) return { ok: true, tot: null, curta: b.curta, txt: b.txt, linha: b.curta };
@@ -4271,7 +4361,7 @@ function pintarEscala(e) {
   box.textContent = ""; box.className = res.ok ? "" : "falta";
   if ($("escNenhum")) { const bn = $("escNenhum"); bn.className = "btn" + (escNada[e.id] ? " on" : ""); bn.setAttribute("aria-pressed", escNada[e.id] ? "true" : "false");
     bn.textContent = (escNada[e.id] ? "✓ " : "") + "Nenhum critério presente"; bn.disabled = Object.keys(escSel[e.id] || {}).length > 0; }   // com critério marcado, o botão não se aplica
-  if (!res.ok) box.appendChild(document.createTextNode(e.modo === "calc" ? "Preencha os campos para calcular." : res.confirmar ? "Marque os critérios presentes. Se avaliou todos e nenhum está presente, clique em “Nenhum critério presente”." : (res.falta === 1 ? "Falta 1 item" : "Faltam " + res.falta + " itens") + " para o resultado."));
+  if (!res.ok) box.appendChild(document.createTextNode(e.modo === "calc" ? "Preencha os campos para calcular." : res.aviso ? res.aviso : res.confirmar ? "Marque os critérios presentes. Se avaliou todos e nenhum está presente, clique em “Nenhum critério presente”." : (res.falta === 1 ? "Falta 1 item" : "Faltam " + res.falta + " itens") + " para o resultado."));
   else {
     if (res.tot != null) box.appendChild(el("span", "tot", fmt(res.tot)));
     box.appendChild(el("span", "curta", (res.vazio ? "Nenhum critério presente (confirmado): " : "") + (res.curta || "")));
@@ -4321,7 +4411,8 @@ function cartaoEscala(e) {
         b.appendChild(document.createTextNode(o[0]));
         b.onclick = () => { if (r[k] === j) delete r[k]; else r[k] = j;   // clicar de novo na opção marcada desmarca
           const at = r[k] == null ? it.padrao : r[k];
-          bts.forEach((x, y) => { x.className = "op" + (y === at ? " on" : ""); x.setAttribute("aria-pressed", y === at ? "true" : "false"); }); pintarEscala(e); };
+          bts.forEach((x, y) => { x.className = "op" + (y === at ? " on" : ""); x.setAttribute("aria-pressed", y === at ? "true" : "false"); });
+          if (e.id === "nihss" && k === 0) render(); else pintarEscala(e); };   // o 1a decide qual botão de atalho aparece
         bts.push(b); d.appendChild(b);
       });
     }
@@ -4339,7 +4430,12 @@ function cartaoEscala(e) {
     bn.onclick = () => { if (Object.keys(escSel[e.id] || {}).length) return; if (escNada[e.id]) delete escNada[e.id]; else escNada[e.id] = true; render(); };
     ac.appendChild(bn);
   }
-  if (e.itens.filter(it => it.tipo === "radio").length >= 6) {
+  if (e.id === "nihss" && r[0] === 3) {   // no coma, zerar os demais itens daria um escore falsamente baixo
+    const bk = el("button", "btn", "Coma: pontuar os itens obrigatórios"); bk.type = "button"; bk.id = "escComa";
+    bk.title = "No coma: 1b = 2, 1c = 2, facial = 3, motor = 4 em cada membro, ataxia = 0, sensibilidade = 2, linguagem = 3, disartria = 2, extinção = 2. Olhar e campos visuais ficam para o exame.";
+    bk.onclick = () => { NIHSS_COMA.concat(NIHSS_COMA_CONV).forEach(x => { if (x[2] == null || r[x[0]] !== x[2]) r[x[0]] = x[1]; }); NIHSS_MOTOR.forEach(k => { if (r[k] == null || r[k] < 4) r[k] = 4; }); render(); };
+    ac.appendChild(bk);
+  } else if (e.itens.filter(it => it.tipo === "radio").length >= 6) {
     const bz = el("button", "btn", "Demais itens = 0"); bz.type = "button"; bz.title = "Marca a opção de 0 ponto em todos os itens ainda sem resposta";
     bz.onclick = () => { e.itens.forEach((it, k) => { if (it.tipo === "radio" && r[k] == null) it.opcoes.forEach((o, j) => { if (o[1] === 0 && r[k] == null) r[k] = j; }); }); render(); };
     ac.appendChild(bz);
