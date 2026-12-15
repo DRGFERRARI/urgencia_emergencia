@@ -893,7 +893,8 @@ async function testeEscalas(browser) {
   checa("a Ficha junta as linhas de escalas diferentes", await page.evaluate(() => ficha.esc.split("\n").length === 2 && /CURB-65 2/.test(ficha.esc)), await page.evaluate(() => ficha.esc));
   /* PERC: regra */
   c = await abrirEscala(page, "perc", /PERC/);
-  checa("regra sem critério marcado mostra o resultado negativo", /nenhum critério marcado/i.test(await page.locator("#escRes").innerText()), await page.locator("#escRes").innerText());
+  await page.click("#escNenhum");
+  checa("regra com “nenhum critério presente” confirmado mostra o resultado negativo", /nenhum critério presente/i.test(await page.locator("#escRes").innerText()), await page.locator("#escRes").innerText());
   await c.locator("label.ck").nth(0).click();
   const lp = await page.locator("#escLinha").innerText();
   checa("regra com critério marcado lista o critério na linha", /^PERC: [^:]+: .+/.test(lp), lp);
@@ -1033,10 +1034,12 @@ async function testeRevisaoE2(browser) {
   const ln = await page.locator("#escLinha").innerText();
   checa("NIHSS: item não testável aparece na linha", /^NIHSS 0 \(NT: 5a\)/.test(ln), ln);
   c = await abrirEscala(page, "perc", /PERC/);
+  await page.click("#escNenhum");
   const lp = await page.locator("#escLinha").innerText();
   checa("PERC sem critério: a linha diz que nenhum critério está presente e lembra a suspeita baixa", /nenhum critério presente/i.test(lp) && /15%/.test(lp), lp);
   c = await abrirEscala(page, "curb", /CURB-65/);
-  checa("CURB-65 sem critério: tela e linha dizem que nada foi marcado", /Nenhum critério marcado/.test(await page.locator("#escRes").innerText()) && /nenhum critério presente/i.test(await page.locator("#escLinha").innerText()), await page.locator("#escRes").innerText());
+  await page.click("#escNenhum");
+  checa("CURB-65 sem critério: tela e linha dizem que nenhum está presente", /Nenhum critério presente/.test(await page.locator("#escRes").innerText()) && /nenhum critério presente/i.test(await page.locator("#escLinha").innerText()), await page.locator("#escRes").innerText());
   c = await abrirEscala(page, "killip", /Killip/);
   await c.locator("button.op").nth(2).click();
   checa("Killip: linha sem redundância", (await page.locator("#escLinha").innerText()).trim() === "Killip III", await page.locator("#escLinha").innerText());
@@ -1073,7 +1076,227 @@ async function testeNomeIcone(browser) {
   checa("nome e ícone sem erro de JavaScript", erros.length === 0, erros.join(" | "));
 }
 
-const testes = [testeBase, testePS, testeConduta, testeMarcar, testeReceitaAdulto, testeDesempenho, testeFase2Dados, testeFase2Tela, testeFase2Emergencia, testeRevisaoFinal, testeDengue, testeRedesenho, testeRevisaoRedesenho, testeGruposAdulto, testeTema, testeReceitaPartes, testeNovoPaciente, testePendencias, testeMarcas, testeRevisaoE1, testeEscalas, testeMedsE2, testeRevisaoE2, testeNomeIcone];
+/* ---------- Correções críticas da revisão de 14/12/2026 ---------- */
+async function testeCriticos(browser) {
+  /* 1. Infusão: a linha de conduta acompanha a dose digitada */
+  let { page, erros } = await abrir(browser, 1366);
+  await page.click("#modoAdu"); await page.fill("#peso", "70");
+  await page.fill("#busca", "noradrenalina"); await page.waitForTimeout(250);
+  let c = await item(page, /Noradrenalina/);
+  const vazaoDe = t => { const m = /A ([\d.,]+) ML\/H/.exec(t); return m ? m[1] : null; };
+  const visor = async () => ((await page.locator("#det .res.inf .line").last().locator(".v").innerText()).match(/[\d.,]+/) || [""])[0];
+  const linhaInf = async () => (await page.locator("#det .pslinha").innerText());
+  checa("infusão sem dose digitada: a linha de conduta fica com a vazão em branco", /___ ML\/H/.test(await linhaInf()), await linhaInf());
+  await page.locator("#det input.dose").fill("0,1");
+  const v1 = await visor(), l1 = await linhaInf();
+  checa("infusão: no primeiro preenchimento a linha de conduta já traz a vazão do visor", !!v1 && vazaoDe(l1) === v1 && /0,1 MCG\/KG\/MIN/.test(l1), v1 + " | " + l1);
+  await page.locator("#rol .it").nth(1).click(); await item(page, /Noradrenalina/);
+  await page.locator("#det input.dose").fill("0,2");
+  const v2 = await visor(), l2 = await linhaInf();
+  checa("infusão: mudar a dose depois de voltar ao item muda a linha de conduta", v2 !== v1 && vazaoDe(l2) === v2 && /0,2 MCG\/KG\/MIN/.test(l2), v2 + " | " + l2);
+  await page.locator("#det .acoes2 button", { hasText: "+ Conduta" }).click();
+  const cd = await page.evaluate(() => ficha.cd);
+  checa("infusão: o que vai para a conduta é a vazão do visor", cd.indexOf(l2) >= 0 && cd.indexOf("___") < 0, cd);
+  await page.locator("#det input.dose").fill("");
+  checa("infusão: apagar a dose devolve a vazão em branco à linha", /___ ML\/H/.test(await linhaInf()), await linhaInf());
+  /* Todas as infusões: linha e visor iguais logo depois de digitar a dose mínima */
+  const dif = await page.evaluate(() => {
+    const ruins = []; let n = 0;
+    $("busca").value = ""; catAtual = "Todos";
+    ADULTO.forEach(m0 => { for (let k = 0; k < (m0.aps ? m0.aps.length : 1); k++) {
+      apSel[chave(m0)] = k; delete infSel[chave(m0)];
+      const m = efetivo(m0); if (!(m.inf && m.inf.ps)) continue;
+      n++;
+      const card = cartao(m0, 70, null, true), campo = card.querySelector("input.dose"), pv = card.querySelector(".pslinha"), sel = card.querySelector("select.ps");
+      campo.value = fmt3(m.inf.min); campo.dispatchEvent(new Event("input"));
+      const esperado = linhasPS(m, 70), ult = esperado[esperado.length - 1];
+      const mostrado = sel ? sel.options[sel.options.length - 1].textContent : pv.textContent;
+      if (/___/.test(ult) || mostrado !== ult) ruins.push(m0.nome + " ap" + k + ": " + mostrado + " ≠ " + ult);
+      delete infSel[chave(m0)];
+    } apSel[chave(m0)] = 0; });
+    return { n: n, ruins: ruins };
+  });
+  checa("todas as infusões com linha de conduta (" + dif.n + " preparos) atualizam a linha ao digitar a dose", dif.n >= 20 && dif.ruins.length === 0, dif.ruins.slice(0, 4).join(" || "));
+
+  /* 2. Peso de criança bloqueia as linhas de conduta de adulto */
+  await page.click("#modoPed"); await page.fill("#peso", "10"); await page.fill("#idade", "2");
+  await page.click("#modoFicha");
+  await page.fill("#f-busca-med", "adrenalina pcr"); await page.waitForTimeout(250);
+  let r = await page.evaluate(() => ({ botoes: document.querySelectorAll("#f-res button").length, aviso: (document.querySelector("#f-res .alert.danger") || {}).textContent || "" }));
+  checa("Ficha com 10 kg: a busca de medicamento não oferece dose de adulto", r.botoes === 0 && /abaixo de 30 kg/.test(r.aviso) && /Pediatria/.test(r.aviso), JSON.stringify(r));
+  await page.fill("#f-busca-med", "dipirona"); await page.waitForTimeout(250);
+  checa("Ficha com 10 kg: dipirona de adulto também fica bloqueada", await page.locator("#f-res button").count() === 0);
+  await page.fill("#peso", "70"); await page.waitForTimeout(250);
+  r = await page.evaluate(() => ({ botoes: document.querySelectorAll("#f-res button").length, aviso: (document.querySelector("#f-res .alert.danger") || {}).textContent || "" }));
+  checa("Ficha com 70 kg e idade de 2 anos esquecida: as linhas voltam, com aviso da idade", r.botoes > 0 && /2 anos/.test(r.aviso), JSON.stringify(r));
+  await page.click("#modoPed"); await page.fill("#idade", ""); await page.click("#modoFicha");
+  await page.fill("#f-busca-med", "dipirona"); await page.waitForTimeout(250);
+  r = await page.evaluate(() => ({ botoes: document.querySelectorAll("#f-res button").length, avisos: document.querySelectorAll("#f-res .alert.danger").length }));
+  checa("Ficha com 70 kg e sem idade: busca normal, sem aviso", r.botoes > 0 && r.avisos === 0, JSON.stringify(r));
+  await page.fill("#peso", ""); await page.waitForTimeout(250);
+  checa("Ficha sem peso: as doses fixas continuam disponíveis", await page.locator("#f-res button").count() > 0);
+  await page.click("#modoAdu"); await page.fill("#peso", "10");
+  await page.fill("#busca", "adrenalina"); await page.waitForTimeout(250);
+  c = await item(page, /Adrenalina — PCR/);
+  const antes = await page.evaluate(() => ficha.cd);
+  r = { off: await c.locator(".acoes2 button", { hasText: "+ Conduta" }).isDisabled(), aviso: await c.locator(".acoes2 .tag.danger").count() };
+  await c.locator(".acoes2 button", { hasText: "+ Conduta" }).click({ force: true });
+  checa("Adulto com 10 kg: “+ Conduta” fica bloqueado, com aviso", r.off && r.aviso === 1 && (await page.evaluate(() => ficha.cd)) === antes, JSON.stringify(r));
+  const cond = async () => page.locator("#det .acoes2 button", { hasText: "+ Conduta" }).isDisabled();
+  await page.fill("#peso", "29,9"); const b299 = await cond();
+  await page.fill("#peso", "30"); const b30 = await cond();
+  checa("limite do bloqueio: 29,9 kg bloqueia e 30 kg libera", b299 && !b30, b299 + " " + b30);
+  await page.fill("#peso", "70");
+  checa("Adulto com 70 kg: “+ Conduta” segue liberado, sem aviso", !(await cond()) && await page.locator("#det .acoes2 .tag.danger").count() === 0);
+  /* idade de criança esquecida no campo escondido: aviso, sem bloqueio */
+  const avisoIdade = async (v, un) => { await page.click("#modoPed"); await page.fill("#idade", v); await page.selectOption("#idadeUn", un); await page.click("#modoAdu");
+    await page.fill("#busca", "adrenalina"); await page.waitForTimeout(250); await item(page, /Adrenalina — PCR/);
+    return (await page.locator("#det .acoes2 .tag.danger").allInnerTexts()).join(" "); };
+  const a115 = await avisoIdade("11,5", "a"), a12 = await avisoIdade("12", "a"), a100m = await avisoIdade("100", "m");
+  checa("cartão de Adulto avisa a idade abaixo de 12 anos (11,5 anos e 100 meses) e não avisa com 12 anos", /11,5 anos/.test(a115) && a12 === "" && /Idade digitada/.test(a100m) && !(await cond()), a115 + " | " + a12 + " | " + a100m);
+  await page.click("#modoPed"); await page.fill("#idade", ""); await page.selectOption("#idadeUn", "a"); await page.click("#modoAdu");
+  /* receita de adulto com peso de criança */
+  await page.fill("#peso", "10"); await page.fill("#busca", "dipirona"); await page.waitForTimeout(250);
+  c = await item(page, /^Dipirona oral/);
+  r = { off: await c.locator(".acoes2 button", { hasText: "+ Receita" }).isDisabled(), aviso: await c.locator(".acoes2 .tag.danger").count() };
+  await c.locator(".acoes2 button", { hasText: "+ Receita" }).click({ force: true });
+  checa("Adulto com 10 kg: “+ Receita” fica bloqueado, com aviso", r.off && r.aviso >= 1 && await page.evaluate(() => contaSel()) === 0, JSON.stringify(r));
+  await page.fill("#peso", "70"); await page.locator("#det .acoes2 button", { hasText: "+ Receita" }).click();
+  await page.click("#modoPed"); await page.fill("#peso", "10");
+  r = await page.evaluate(() => ({ cls: $("rxInfo").className, txt: $("rxInfo").textContent }));
+  checa("receita de adulto já marcada e peso que vira de criança: aviso vermelho no painel", /danger/.test(r.cls) && /ADULTO/.test(r.txt) && /10 kg/.test(r.txt), JSON.stringify(r));
+  await page.fill("#peso", "70");
+  checa("com peso de adulto o aviso do painel some", await page.evaluate(() => $("rxInfo").className === "" && !/ATENÇÃO/.test($("rxInfo").textContent)));
+  /* “Limpar” da Ficha é paciente novo: idade e escalas também saem */
+  await page.fill("#idade", "2"); await page.evaluate(() => { escNada.curb65 = true; escSel.x = { 0: true }; });
+  await page.click("#modoFicha"); await page.click("#limparRx");
+  checa("“Limpar” da Ficha apaga também a idade escondida e as escalas", await page.evaluate(() => $("idade").value === "" && $("peso").value === "" && !Object.keys(escNada).length && !Object.keys(escSel).length));
+  await page.close();
+
+  /* 3. A receita não mistura Adulto e Pediatria */
+  ({ page } = await abrir(browser, 1366));
+  const perguntas = []; let aceitar = false;
+  page.on("dialog", d => { perguntas.push(d.message()); if (aceitar) d.accept(); else d.dismiss(); });
+  await page.click("#modoAdu");
+  await page.fill("#busca", "dipirona"); await page.waitForTimeout(250);
+  c = await item(page, /^Dipirona oral/);
+  await c.locator(".acoes2 button", { hasText: "+ Receita" }).click();
+  const chavesAdu = await page.evaluate(() => Object.keys(selecionados));
+  await page.click("#modoPed"); await page.fill("#peso", "10"); await page.fill("#idade", "2");
+  await page.fill("#busca", "dipirona"); await page.waitForTimeout(250);
+  c = await item(page, /^Dipirona oral/);
+  await c.locator(".acoes2 button", { hasText: "+ Receita" }).click();
+  checa("marcar item pediátrico com receita de adulto pergunta antes", perguntas.length === 1 && /Adulto/.test(perguntas[0]) && /Pediatria/.test(perguntas[0]), perguntas.join(" | "));
+  checa("cancelar a pergunta mantém a receita de adulto intacta", JSON.stringify(await page.evaluate(() => Object.keys(selecionados))) === JSON.stringify(chavesAdu));
+  aceitar = true;
+  await page.locator("#det .acoes2 button", { hasText: "+ Receita" }).click();
+  r = await page.evaluate(() => ({ chaves: Object.keys(selecionados), rx: $("rxTexto").value, info: $("rxInfo").textContent }));
+  checa("aceitar troca a receita para a de Pediatria, sem o item de adulto", chavesAdu.length === 1 && r.chaves.length === 1 && !/^A:/.test(r.chaves[0]) && /gotas/.test(r.rx) && !/1 g|comprimido/i.test(r.rx) && /10 kg, 2 anos/.test(r.info), JSON.stringify(r));
+  const nPerg = perguntas.length;
+  await page.fill("#busca", "ibuprofeno"); await page.waitForTimeout(250);
+  c = await item(page, /Ibuprofeno/);
+  await c.locator(".acoes2 button", { hasText: "+ Receita" }).click();
+  checa("dois itens de Pediatria entram sem pergunta", perguntas.length === nPerg && await page.evaluate(() => Object.keys(selecionados).length) === 2);
+  await page.click("#modoAdu"); await page.fill("#peso", "70");
+  await page.fill("#busca", "dipirona"); await page.waitForTimeout(250);
+  c = await item(page, /^Dipirona oral/);
+  await c.locator(".acoes2 button", { hasText: "+ Receita" }).click();
+  r = await page.evaluate(() => Object.keys(selecionados));
+  checa("o caminho inverso (Pediatria para Adulto) também pergunta e troca", perguntas.length === nPerg + 1 && r.length === 1 && /^A:/.test(r[0]), JSON.stringify(r));
+  const misto = await page.evaluate(() => { const ped = {}; MEDS.forEach(m => { ped[m.nome] = 1; }); TOPICOS.forEach(t => { ped[t[0]] = 1; });
+    return ADULTO.filter(m => !ehChaveAdulto(chave(m))).length + Object.keys(ped).filter(ehChaveAdulto).length; });
+  checa("nenhuma chave de receita confunde Adulto com Pediatria", misto === 0, String(misto));
+  await page.close();
+
+  /* 4. Trocar a apresentação de um item pediátrico já marcado pede confirmação */
+  ({ page } = await abrir(browser, 1366));
+  const perg4 = []; let aceitar4 = false;
+  page.on("dialog", d => { perg4.push(d.message()); if (aceitar4) d.accept(); else d.dismiss(); });
+  await page.fill("#peso", "12"); await page.fill("#idade", "2");
+  await page.fill("#busca", "acebrofilina"); await page.waitForTimeout(250);
+  c = await item(page, /Acebrofilina/);
+  await c.locator("select").first().selectOption("1");
+  checa("trocar a apresentação sem o item na receita não pergunta", perg4.length === 0 && await page.evaluate(() => apSel["Acebrofilina"]) === 1);
+  await page.locator("#det select").first().selectOption("0");
+  await page.locator("#det .acoes2 button", { hasText: "+ Receita" }).click();
+  const rx0 = await page.inputValue("#rxTexto");
+  await page.locator("#det select").first().selectOption("1");
+  r = await page.evaluate(() => ({ ap: apSel["Acebrofilina"] || 0, rx: $("rxTexto").value, sel: document.querySelector("#det select").value }));
+  checa("item na receita: trocar a apresentação pergunta e, ao cancelar, nada muda", perg4.length === 1 && /já está na receita/.test(perg4[0]) && /adulto/i.test(perg4[0]) && r.ap === 0 && r.rx === rx0 && r.sel === "0" && /2,4 mL/.test(rx0), JSON.stringify(r) + perg4.join("|"));
+  aceitar4 = true;
+  await page.locator("#det select").first().selectOption("1");
+  r = await page.evaluate(() => ({ ap: apSel["Acebrofilina"], rx: $("rxTexto").value }));
+  checa("ao confirmar, a receita passa para a apresentação escolhida", r.ap === 1 && /xarope adulto/.test(r.rx) && /10 mL/.test(r.rx), JSON.stringify(r));
+  await page.close();
+
+  /* 5. Peso e idade inteiros à vista em qualquer largura de computador */
+  for (const larg of [320, 360, 390]) {
+    const p = await browser.newPage({ viewport: { width: larg, height: 800 } });
+    await p.goto("file://" + path.resolve(__dirname, "..", "index.html"));
+    await p.fill("#peso", "100,5"); await p.fill("#idade", "11,5"); await p.selectOption("#idadeUn", "m");
+    const d = await p.evaluate(() => ({ peso: [$("peso").clientWidth, $("peso").scrollWidth], idade: [$("idade").clientWidth, $("idade").scrollWidth], larg: document.documentElement.scrollWidth }));
+    checa("celular de " + larg + " px: peso e idade cabem inteiros, sem rolagem lateral", d.peso[1] <= d.peso[0] && d.idade[0] > 0 && d.idade[1] <= d.idade[0] && d.larg <= larg, JSON.stringify(d));
+    await p.close();
+  }
+  for (const larg of [980, 1024, 1100, 1279, 1280, 1366, 1440, 1920]) {
+    for (const modo of ["ped", "adu"]) {
+      const p = await browser.newPage({ viewport: { width: larg, height: 800 } });
+      await p.goto("file://" + path.resolve(__dirname, "..", "index.html"));
+      if (modo === "adu") await p.click("#modoAdu");
+      await p.fill("#peso", "100,5"); if (modo === "ped") { await p.fill("#idade", "11,5"); await p.selectOption("#idadeUn", "m"); }
+      await p.evaluate(() => { addConduta("X"); addConduta("Y"); });   // a aba passa a "Ficha (3)", o rótulo mais largo
+      const d = await p.evaluate(() => { const pe = $("peso"), id = $("idade"), vis = e => e.getBoundingClientRect().width > 0;
+        return { peso: [pe.clientWidth, pe.scrollWidth], idade: vis(id) ? [id.clientWidth, id.scrollWidth] : null, un: vis($("idadeUn")) ? [$("idadeUn").clientWidth, $("idadeUn").scrollWidth] : null,
+          busca: Math.round($("busca").getBoundingClientRect().width), topo: Math.round(document.querySelector(".topo").getBoundingClientRect().height), larg: document.documentElement.scrollWidth }; });
+      const cabe = x => !x || (x[0] > 0 && x[1] <= x[0]);
+      checa(larg + " px, " + modo + ": peso e idade cabem inteiros, busca utilizável, uma linha só, sem rolagem lateral",
+        cabe(d.peso) && cabe(d.idade) && cabe(d.un) && (modo === "adu" || d.idade) && d.busca >= 150 && d.topo < 50 && d.larg <= larg, JSON.stringify(d));
+      await p.close();
+    }
+  }
+
+  /* 6. Escala só de caixas não gera resultado sem resposta */
+  ({ page } = await abrir(browser, 1366));
+  await page.click("#modoEsc");
+  const esc = await page.evaluate(() => {
+    const alvo = ESCALAS.filter(escSoCaixas), ruins = [];
+    alvo.forEach(e => {
+      delete escSel[e.id]; delete escNada[e.id];
+      const a = escResultado(e); if (a.ok || !a.confirmar) ruins.push(e.sigla + ": resultado sem resposta");
+      escNada[e.id] = true;
+      const b = escResultado(e); if (!b.ok || !/nenhum critério presente/i.test(b.linha)) ruins.push(e.sigla + ": confirmado não gera linha");
+      delete escNada[e.id];
+    });
+    const outras = ESCALAS.filter(e => !escSoCaixas(e)).filter(e => { delete escSel[e.id]; const x = escResultado(e); return x.ok && x.vazio; }).map(e => e.sigla);
+    return { n: alvo.length, ruins: ruins, outras: outras };
+  });
+  checa("as " + esc.n + " escalas só de caixas pedem confirmação antes de dar resultado vazio", esc.n >= 15 && esc.ruins.length === 0 && esc.outras.length === 0, esc.ruins.concat(esc.outras).join(" || "));
+  c = await abrirEscala(page, "curb", /CURB-65/);
+  r = { off: await page.locator("#escFicha").isDisabled(), offCopiar: await page.locator("#escCopiar").isDisabled(), txt: await page.locator("#escRes").innerText(), linha: await page.locator("#escLinha").innerText() };
+  checa("CURB-65 recém-aberto: sem resultado, sem linha e com os botões de envio desligados", r.off && r.offCopiar && /Marque os critérios/.test(r.txt) && r.linha.trim() === "", JSON.stringify(r));
+  await page.click("#escNenhum");
+  r = { off: await page.locator("#escFicha").isDisabled(), linha: await page.locator("#escLinha").innerText(), on: await page.getAttribute("#escNenhum", "aria-pressed") };
+  checa("CURB-65 com “Nenhum critério presente”: resultado 0 liberado", !r.off && /^CURB-65 0/.test(r.linha) && /nenhum critério presente/.test(r.linha) && r.on === "true", JSON.stringify(r));
+  await c.locator("label.ck").nth(0).click();
+  r = { linha: await page.locator("#escLinha").innerText(), on: await page.getAttribute("#escNenhum", "aria-pressed") };
+  checa("marcar um critério desfaz a confirmação de nenhum", /^CURB-65 1/.test(r.linha) && !/nenhum critério/.test(r.linha) && r.on === "false", JSON.stringify(r));
+  r = { off: await page.locator("#escNenhum").isDisabled() }; await page.locator("#escNenhum").click({ force: true });
+  checa("com critério marcado, “Nenhum critério presente” fica desligado e não apaga as marcas", r.off && /^CURB-65 1/.test(await page.locator("#escLinha").innerText()));
+  await c.locator("label.ck").nth(0).click();
+  checa("desmarcar tudo volta a pedir a confirmação", await page.locator("#escFicha").isDisabled() && /Marque os critérios/.test(await page.locator("#escRes").innerText()));
+  await page.click("#escNenhum"); await page.click("#escLimpar");
+  checa("“Limpar escala” desfaz a confirmação", await page.locator("#escFicha").isDisabled() && await page.evaluate(() => Object.keys(escNada).length === 0));
+  await abrirEscala(page, "curb", /CURB-65/); await page.click("#escNenhum");
+  page.once("dialog", d => d.accept()); await page.click("#novoPac"); await page.click("#modoEsc");
+  await abrirEscala(page, "curb", /CURB-65/);
+  checa("“Novo paciente” desfaz a confirmação de nenhum critério", await page.locator("#escFicha").isDisabled() && await page.evaluate(() => Object.keys(escNada).length === 0));
+  await abrirEscala(page, "glasgow", /Glasgow/);
+  checa("escala de opções não ganha o botão de nenhum critério", await page.locator("#escNenhum").count() === 0);
+  checa("correções críticas sem erro de JavaScript", erros.length === 0, erros.join(" | "));
+  await page.close();
+}
+
+const testes = [testeBase, testePS, testeConduta, testeMarcar, testeReceitaAdulto, testeDesempenho, testeFase2Dados, testeFase2Tela, testeFase2Emergencia, testeRevisaoFinal, testeDengue, testeRedesenho, testeRevisaoRedesenho, testeGruposAdulto, testeTema, testeReceitaPartes, testeNovoPaciente, testePendencias, testeMarcas, testeRevisaoE1, testeEscalas, testeMedsE2, testeRevisaoE2, testeNomeIcone, testeCriticos];
 
 (async () => {
   const browser = await chromium.launch();

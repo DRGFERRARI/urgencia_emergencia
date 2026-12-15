@@ -392,3 +392,30 @@ Escolhidos pelo médico a partir de pranchas com as opções: nome **Dose e Cond
 - O ícone da aba vai embutido na própria página (não depende de rede nem de outro arquivo). O arquivo `icone-180.png` serve ao atalho na tela de início do celular e no Dock do Mac; `icone.svg` é o desenho original.
 - Antes de propor nomes, uma busca simples mostrou que "Beira Leito", "Guia Básico de Plantão", "Salva Plantão PS" e "PS Digital" já são aplicativos médicos, e por isso ficaram fora. Não foi feita consulta a registro de marca (INPI) para "Dose e Conduta".
 - Endereço do site: https://doseeconduta.com.br (domínio próprio, registrado em 11/12/2026 no Registro.br e ligado ao GitHub Pages pelo arquivo `CNAME`). O endereço anterior, https://drgferrari.github.io/urgencia_emergencia/, redireciona para ele, assim como `www.doseeconduta.com.br`. O domínio precisa ser renovado todo ano (vence em 11/12/2027).
+
+# Correções críticas de 15/12/2026
+
+Origem: revisão geral de 14/12/2026 (análise do médico em Word, conferida item a item, mais a revisão do site em 390, 1024 e 1366 px). Esta entrega trata só dos erros que podiam levar dose errada ao texto copiado; os demais (altos e médios) ficam para as próximas.
+
+- **Infusões**: a linha de conduta do cartão é refeita a cada tecla da "Dose desejada". Antes ela era calculada só quando o cartão era desenhado, e o botão "+ Conduta" enviava a vazão anterior ou "___ mL/h" (noradrenalina 70 kg: visor 13,1 mL/h e conduta 6,6 mL/h). Vale para os 22 preparos com linha de infusão.
+- **Peso abaixo de 30 kg**: a busca de medicamento da Ficha e os botões "+ Conduta" e "+ Receita" dos cartões de Adulto ficam bloqueados, com aviso. Antes, com 10 kg, entravam "ADRENALINA 1 MG" e dipirona 1 g. Idade abaixo de 12 anos digitada na Pediatria (o campo fica escondido nas outras abas) gera aviso, sem bloquear.
+- **Receita**: Adulto e Pediatria não se misturam. Ao marcar um item de uma aba com itens da outra já na receita, o site pergunta e, se aceito, retira os anteriores. Se o peso passa a ser de criança com itens de adulto já marcados, o painel da receita mostra aviso vermelho.
+- **Troca de apresentação na Pediatria**: com o item já na receita, trocar a apresentação pede confirmação (acebrofilina 12 kg: de 2,4 mL do xarope pediátrico para 10 mL do adulto).
+- **Peso e idade sempre legíveis**: os dois campos têm largura própria em qualquer tela. Entre 980 e 1279 px o peso aparecia cortado e a idade não aparecia; em 1280 a 1366 px a busca da Pediatria ficava com 39 a 125 px. Em celular de 320 a 360 px a idade também cortava.
+- **Escalas só de caixas de marcar** (15: TIMI, HAS-BLED, Wells TEP e TVP, PERC, CURB-65, qSOFA, dengue, Alvarado, regra canadense, três de Ottawa e as duas do PECARN): sem nada marcado não há resultado nem envio à Ficha. Para registrar que nenhum critério está presente, o médico clica em "Nenhum critério presente"; o botão fica desligado quando há critério marcado.
+- **"Limpar" da Ficha** passou a apagar também a idade e as respostas das escalas, por ser paciente novo.
+
+## Revisão independente das correções críticas
+
+Um revisor separado leu o diff, testou no navegador e rodou os testes novos contra 22 cópias do site com cada erro recolocado. Confirmou as seis correções e apontou o que entrou nesta mesma entrega: bloqueio também do "+ Receita" de adulto com peso de criança, aviso no painel da receita, aviso de idade no cartão de Adulto, "Limpar" da Ficha, botão de nenhum critério que apagava marcas, idade cortada em celular estreito, aba "Ficha (N)" quebrando em duas linhas e limites dos testes (29,9 e 30 kg; 11,5 e 12 anos).
+
+Ficou para as próximas entregas, por decisão de escopo:
+- Heparina com teto por hora: a linha ainda escreve a dose por kg pedida, e não a efetivamente infundida (item 8 da revisão de 14/12).
+- A dose da infusão é guardada por medicamento, não por preparo (item 9).
+- Escalas mistas (caixas e opções, como CHA₂DS₂-VA) ainda dão resultado com as caixas em branco.
+- Na aba Adulto com peso abaixo de 30 kg os cartões ainda mostram o cálculo; só o envio para a conduta e para a receita está bloqueado.
+- Criança sem peso e sem idade digitados não tem como ser reconhecida pelo site.
+
+Não verificado: Safari e iPhone real (os testes rodam em Chromium); se o navegador suprimir a pergunta de confirmação, a troca não acontece, o que falha para o lado seguro.
+
+Testes: `node tests/app.test.js` passou de 276 para 333 verificações.

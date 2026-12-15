@@ -62,7 +62,7 @@
   .topo { display: flex; flex-wrap: wrap; align-items: center; }
   .topo h1 { order: 1; }
   .modo { display: flex; margin: 3px 0 3px auto; order: 2; }
-  .modo .btn { border-radius: 0; margin: 0; padding: 6px 12px; }
+  .modo .btn { border-radius: 0; margin: 0; padding: 6px 12px; white-space: nowrap; }
   .modo .btn:first-child { border-radius: 10px 0 0 10px; }
   .modo .btn:last-child { border-radius: 0 10px 10px 0; }
   .modo .btn + .btn { border-left: 0; }
@@ -82,6 +82,10 @@
   .field .row { display: flex; flex: 1 1 auto; min-width: 0; }
   .field input, .field select { border: 0; background: transparent; padding: 8px 6px; }
   .field input:focus, .field select:focus { outline: none; }
+  /* O número digitado nunca fica cortado: em celular estreito o campo de idade desce para a linha de baixo. */
+  #peso { min-width: 70px; }
+  #idade { min-width: 50px; }
+  #campoIdade { flex-basis: 190px; }
   body.fichamodo #campoIdade, body.fichamodo .field.busca, body.fichamodo .chips { display: none; }
   body.adulto #campoIdade, body.adulto:not(.temrx) #painel { display: none !important; }
   input, select, textarea {
@@ -301,9 +305,14 @@
     .inputs { flex-wrap: nowrap; order: 2; flex: 1 1 auto; margin: 0 10px; }
     .modo { order: 3; margin: 0; }
     .extras { order: 4; margin: 0 0 0 4px; }
-    .field { flex: 0 0 132px; margin: 0 4px; }
-    #campoIdade { flex: 0 0 176px; }
-    .field.busca { flex: 1 1 auto; }
+    /* Peso e idade têm largura própria, para o número digitado nunca ficar cortado; a busca fica com o que sobra. */
+    .field { flex: 0 0 auto; margin: 0 4px; }
+    #peso { flex: 0 0 auto; width: 74px; }
+    #campoIdade { flex: 0 0 auto; }
+    #campoIdade .row { flex: 0 0 auto; }
+    #idade { flex: 0 0 auto; width: 52px; }
+    #idadeUn { flex: 0 0 auto; width: auto; }
+    .field.busca { flex: 1 1 140px; }
     .layout { display: grid; grid-template-columns: minmax(0, 1fr) 380px; grid-gap: 14px; align-items: start; }
     body.adulto:not(.temrx) .layout { grid-template-columns: minmax(0, 1fr); }
     body.fichamodo .layout { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
@@ -328,12 +337,17 @@
     .extras .lg, h1 .nomeApp { display: none; }   /* o nome encolhe para o ícone */
     h1 .logo { margin-right: 0; }
     .extras .ct { display: inline; }
-    .field { flex: 0 0 104px; }
-    #campoIdade { flex: 0 0 140px; }
+    #peso { width: 64px; min-width: 64px; }
+    #idade { width: 46px; min-width: 46px; }
     .modo .btn { padding: 6px 8px; }
     .inputs { margin: 0 6px; }
   }
-  @media (min-width: 1280px) { h1 small { display: inline; } }
+  /* Até 1439 px o botão "Novo paciente" fica curto e a data da revisão só aparece em telas largas: a busca precisa do espaço. */
+  @media (min-width: 1280px) and (max-width: 1439px) {
+    .extras .lg { display: none; }
+    .extras .ct { display: inline; }
+  }
+  @media (min-width: 1500px) { h1 small { display: inline; } }
 </style>
 </head>
 <body class="ped">
@@ -3045,6 +3059,8 @@ const precisaPeso = m => !!(m.kg || m.faixas || (m.modo === "dose" && m.min != n
 
 /* Peso digitado, só se estiver na faixa de adulto (30 a 300 kg): é o que vale para as linhas de conduta por kg. */
 function pesoAdulto() { const w = lerEntradas().w; return w != null && w >= 30 && w <= 300 ? w : null; }
+/* Peso digitado abaixo de 30 kg: é criança. As linhas de conduta são doses de adulto e ficam bloqueadas. */
+function pesoCrianca() { const w = lerEntradas().w; return w != null && w < 30; }
 /* Alguma linha deste item (já fundido) depende do peso? */
 function psPorPeso(m) { return (m.ps || []).some(l => typeof l === "function") || !!(m.inf && m.inf.ps && precisaPesoInf(m.inf)); }
 
@@ -3305,6 +3321,7 @@ function atualizarFicha() {
   $("abrirRx").textContent = "Ver ficha";
   $("rxTexto").placeholder = "Preencha os campos ao lado. O texto da ficha aparece aqui, pronto para copiar.";
   $("rxTexto").value = t; $("rxTit0").textContent = ""; desenharPartes([]);
+  $("rxInfo").className = "";
   $("rxInfo").textContent = "Só entra na ficha o que você preencher. Edite este texto por último: ele é refeito quando você muda um campo.";
   $("copiarRx").textContent = "Copiar";
   rotuloFicha();
@@ -3316,6 +3333,12 @@ function resultadosPS() {
   const box = $("f-res"), bruto = lerEntradas().w, w = pesoAdulto(), res = buscarPS($("f-busca-med").value, w);
   box.textContent = "";
   if (!res.length) return;
+  if (pesoCrianca()) {   // nada clicável: dose fixa de adulto não entra na conduta de uma criança
+    box.appendChild(el("div", "alert danger", "Peso abaixo de 30 kg (" + fmt3(bruto) + " kg): esta busca só tem doses de adulto e fica bloqueada. Calcule a dose na aba Pediatria ou corrija o peso no topo da página."));
+    return;
+  }
+  const idade = lerEntradas().i;   // o campo de idade fica escondido nesta aba, mas o valor digitado continua valendo
+  if (idade != null && idade < 144) box.appendChild(el("div", "alert danger", "Idade digitada na aba Pediatria: " + idadeTxt(idade) + ". As linhas abaixo são doses de adulto. Se o paciente é criança, calcule na aba Pediatria; se a idade é de outro paciente, apague-a lá."));
   if (bruto != null && w == null) box.appendChild(el("div", "alert danger", "Peso fora da faixa de adulto (30 a 300 kg): as linhas por kg não foram calculadas."));
   else if (w != null && res.some(r => r.porPeso)) box.appendChild(el("div", "apres", "Linhas por kg calculadas para " + fmt(w) + " kg."));
   let ultimo = null;
@@ -3675,6 +3698,8 @@ const MARCAS = {
 const marcasDe = m => MARCAS[m.nome] || [];
 const textoItem = m => (m.apres || "") + " " + (m.ind || "") + " " + (m.aps || []).map(x => x.rot).join(" ") + " " + (m.via || "") + " " + (m.cat || "");
 function contaSel() { return Object.keys(selecionados).length; }
+/* As chaves de receita dos itens de adulto começam por "A:"; as de Pediatria (medicamentos e tópicos) são o próprio nome. */
+const ehChaveAdulto = k => /^A:/.test(k);
 
 function lerEntradas() {
   const w = num($("peso").value), v = num($("idade").value);
@@ -3721,11 +3746,23 @@ function botaoRx(nome, habilitado) {
   const b = el("button", "btn" + (on ? " on" : ""), on ? "✓ Na receita" : "+ Receita");
   b.type = "button";
   b.disabled = !habilitado && !on;
-  b.onclick = () => { if (on) delete selecionados[nome]; else selecionados[nome] = true; render(); };
+  b.onclick = () => {
+    if (on) delete selecionados[nome];
+    else {
+      /* Adulto e Pediatria não vão na mesma receita: o peso e a idade do topo valem para um paciente só. */
+      const adulto = ehChaveAdulto(nome), outros = Object.keys(selecionados).filter(k => ehChaveAdulto(k) !== adulto);
+      if (outros.length) {
+        if (!window.confirm("A receita já tem " + outros.length + (outros.length === 1 ? " item" : " itens") + " de " + (adulto ? "Pediatria" : "Adulto") + ". Adulto e Pediatria não vão na mesma receita.\n\nOK: retirar " + (outros.length === 1 ? "esse item" : "esses itens") + " e começar a receita de " + (adulto ? "Adulto" : "Pediatria") + ".\nCancelar: manter a receita como está.")) return;
+        outros.forEach(k => { delete selecionados[k]; });
+      }
+      selecionados[nome] = true;
+    }
+    render();
+  };
   return b;
 }
 
-function blocoInfusao(m, w, pesoOk) {
+function blocoInfusao(m, w, pesoOk, aoMudar) {
   const inf = m.inf, box = el("div", "res inf"), k = chave(m);
   const linha = (a, b, big) => { const ln = el("div", "line" + (big ? " big" : "")); ln.appendChild(el("span", "k", a)); ln.appendChild(el("span", "v", b)); box.appendChild(ln); return ln; };
   linha("Preparo", inf.prep).className += " fx";
@@ -3742,6 +3779,7 @@ function blocoInfusao(m, w, pesoOk) {
     infSel[k] = campo.value; const d = num(campo.value);
     const v = d == null ? null : vazao(inf, d, w);
     saida.textContent = d == null ? "—" : fmt(Math.min(v, tetoV)) + " mL/h" + (v > tetoV ? " (teto)" : d < inf.min || d > inf.max ? " (fora da faixa)" : "");
+    if (aoMudar) aoMudar();   // a linha de conduta do cartão acompanha a dose digitada
   };
   campo.addEventListener("input", atualiza); atualiza();
   const esq = el("span", "k"); esq.appendChild(rot); esq.appendChild(campo);
@@ -3777,7 +3815,11 @@ function cartao(m0, w, i, pesoOk) {
   card.appendChild(h);
   const r = regra(m, i);
   if (m0.aps && m0.aps.length > 1) {
-    card.appendChild(seletor(m0.aps.map(a => a.rot), apSel[chave(m)] || 0, "Apresentação de " + m.nome, k => { apSel[chave(m)] = k; if (modoApp === "ped") durSel[m.nome] = 0; render(); }));
+    card.appendChild(seletor(m0.aps.map(a => a.rot), apSel[chave(m)] || 0, "Apresentação de " + m.nome, k => {
+      /* Na Pediatria a receita é marcada pelo medicamento: trocar a apresentação trocaria o texto da receita sem aviso. */
+      if (modoApp === "ped" && selecionados[m0.nome] && k !== (apSel[chave(m)] || 0) &&
+          !window.confirm("Este item já está na receita. Trocar a receita para “" + m0.aps[k].rot + "”?\n\nA dose e o volume da receita serão recalculados para essa apresentação. Cancelar mantém a apresentação atual.")) { render(); return; }
+      apSel[chave(m)] = k; if (modoApp === "ped") durSel[m.nome] = 0; render(); }));
     if (r) card.appendChild(el("div", "apres", r));
   } else card.appendChild(el("div", "apres", m.apres + (r ? " — " + r : "")));
   if (marcasDe(m0).length) card.appendChild(el("div", "apres marcas", "Nomes comerciais: " + marcasDe(m0).join(", ") + " (confira forma e concentração)."));
@@ -3804,7 +3846,8 @@ function cartao(m0, w, i, pesoOk) {
     if (res.teto) card.appendChild(el("span", "tag warn", "Dose máxima atingida"));
     if (res.piso) card.appendChild(el("span", "tag warn", "Dose mínima aplicada"));
   }
-  if (m.inf) card.appendChild(blocoInfusao(m, w, pesoOk));
+  const aoInf = {};   // aoInf.f refaz a linha de conduta quando a dose da infusão muda
+  if (m.inf) card.appendChild(blocoInfusao(m, w, pesoOk, () => { if (aoInf.f) aoInf.f(); }));
   if (m.tetoIdade && i == null) card.appendChild(el("span", "tag warn", "Teto pediátrico: informe a idade"));
   if (m.idadeMin) {
     const abaixo = i != null && i < m.idadeMin;
@@ -3817,16 +3860,29 @@ function cartao(m0, w, i, pesoOk) {
   const bloco = titulo => { const b = el("div", "bloco"); b.appendChild(el("div", "rot", titulo)); acoes.appendChild(b); return b; };
   if (temPS(m0)) {
     const b = bloco("Na unidade");
-    const k = chave(m), wPs = pesoAdulto(), ls = linhasPS(m, wPs), pv = el("div", "pslinha");
+    const k = chave(m), wPs = pesoAdulto(), pv = el("div", "pslinha"), crianca = pesoCrianca();
+    let ls = linhasPS(m, wPs), sp = null;
     const escolhida = () => ls[Math.min(psSel[k] || 0, ls.length - 1)] || "";
-    if (ls.length > 1) { const sp = seletor(ls, Math.min(psSel[k] || 0, ls.length - 1), "Linha para a conduta", n => { psSel[k] = n; pv.textContent = escolhida(); }); sp.className = "ps"; b.appendChild(sp); }
+    if (ls.length > 1) { sp = seletor(ls, Math.min(psSel[k] || 0, ls.length - 1), "Linha para a conduta", n => { psSel[k] = n; pv.textContent = escolhida(); }); sp.className = "ps"; b.appendChild(sp); }
     /* A linha escolhida aparece por extenso: é exatamente o texto que o botão acrescenta à conduta. */
     if (ls.length) { pv.textContent = escolhida(); b.appendChild(pv); }
-    const bc = el("button", "btn", "+ Conduta"); bc.type = "button"; bc.disabled = !ls.length;
-    bc.onclick = () => { const l = pv.textContent; if (!l) return; addConduta(l); bc.textContent = "Adicionado à conduta ✓"; setTimeout(() => { bc.textContent = "+ Conduta"; }, 2000); };
+    /* A dose da infusão é digitada depois de o cartão estar desenhado: as linhas são refeitas a cada tecla,
+       para o botão nunca acrescentar uma vazão diferente da que está no visor. */
+    aoInf.f = () => {
+      ls = linhasPS(m, wPs);
+      if (sp) { ls.forEach((t, n) => { if (sp.options[n]) sp.options[n].textContent = t; }); sp.title = escolhida(); }
+      if (ls.length) pv.textContent = escolhida();
+    };
+    const bc = el("button", "btn", "+ Conduta"); bc.type = "button"; bc.disabled = !ls.length || crianca;
+    bc.onclick = () => { const l = escolhida(); if (!l || pesoCrianca()) return; addConduta(l); bc.textContent = "Adicionado à conduta ✓"; setTimeout(() => { bc.textContent = "+ Conduta"; }, 2000); };
     b.appendChild(bc);
-    if (wPs == null && psPorPeso(m)) b.appendChild(el("span", "tag warn", ls.length ? "Há linhas por kg: digite o peso (30 a 300 kg)" : "Digite o peso (30 a 300 kg) para gerar a linha da conduta"));
-    else if (!ls.length) b.appendChild(el("span", "tag warn", "Esta apresentação não tem linha de conduta"));
+    const idadePs = lerEntradas().i;
+    if (crianca) b.appendChild(el("span", "tag danger", "Peso abaixo de 30 kg: a linha de conduta é dose de adulto e fica bloqueada. Use a aba Pediatria ou corrija o peso."));
+    else if (idadePs != null && idadePs < 144) b.appendChild(el("span", "tag danger", "Idade digitada na aba Pediatria: " + idadeTxt(idadePs) + ". Esta linha é dose de adulto: confira."));
+    if (!crianca) {
+      if (wPs == null && psPorPeso(m)) b.appendChild(el("span", "tag warn", ls.length ? "Há linhas por kg: digite o peso (30 a 300 kg)" : "Digite o peso (30 a 300 kg) para gerar a linha da conduta"));
+      else if (!ls.length) b.appendChild(el("span", "tag warn", "Esta apresentação não tem linha de conduta"));
+    }
   }
   if (m.rx) {
     const b = bloco("Para casa");
@@ -3837,8 +3893,10 @@ function cartao(m0, w, i, pesoOk) {
     const ch = chaveRx(m0);
     if (m.rx.opc && m.rx.opc.length > 1)
       b.appendChild(seletor(m.rx.opc.map(o => "Receita: " + o[0]), Math.min(opSel[ch] || 0, m.rx.opc.length - 1), "Opção da receita", k => { opSel[ch] = k; render(); }));
-    if (m.rx.nome) b.appendChild(botaoRx(ch, pesoOk || typeof instrucaoRx(m, ch) === "string"));
+    const rxCrianca = modoApp !== "ped" && pesoCrianca();   // receita de adulto não é marcada com peso de criança
+    if (m.rx.nome) b.appendChild(botaoRx(ch, !rxCrianca && (pesoOk || typeof instrucaoRx(m, ch) === "string")));
     else b.appendChild(el("div", "nota", "Esta apresentação não tem receita; escolha outra apresentação."));
+    if (rxCrianca && m.rx.nome) b.appendChild(el("span", "tag danger", "Peso abaixo de 30 kg: a receita deste cartão é dose de adulto e fica bloqueada. Use a aba Pediatria ou corrija o peso."));
     /* Outras apresentações deste item que já estão na receita. */
     if (modoApp !== "ped" && m0.aps) m0.aps.forEach((ap, k) => {
       if (k !== (apSel[chave(m0)] || 0) && selecionados[chave(m0) + "|" + k]) b.appendChild(el("span", "tag", "Na receita: " + ap.rot));
@@ -4000,9 +4058,11 @@ function render() {
   $("rxTit0").textContent = partes.length && (partes.length > 1 || partes[0].id !== "comum") ? partes[0].titulo : "";
   desenharPartes(partes.slice(1));
   const comIdade = i != null && (ped || MEDS.some(m => selecionados[m.nome]));   // a idade só importa para itens pediátricos
-  $("rxInfo").textContent = n ? "Calculada para " + (w ? fmt(w) + " kg" : "peso não informado") + (comIdade ? ", " + idadeTxt(i) : "") +
+  const rxAduCrianca = pesoCrianca() && Object.keys(selecionados).some(ehChaveAdulto);   // itens de adulto marcados antes de o peso virar de criança
+  $("rxInfo").className = rxAduCrianca ? "alert danger" : "";
+  $("rxInfo").textContent = (rxAduCrianca ? "ATENÇÃO: a receita tem itens de ADULTO e o peso digitado é de criança (" + fmt(w) + " kg). Tire esses itens ou corrija o peso. " : "") + (n ? "Calculada para " + (w ? fmt(w) + " kg" : "peso não informado") + (comIdade ? ", " + idadeTxt(i) : "") +
     ". Revise doses, duração e quantidades. Edite o texto por último: ele é refeito quando você muda o peso ou os itens."
-    : "Nenhum item marcado.";
+    : "Nenhum item marcado.");
   $("rxPartes").textContent = partes.length > 1 ? "Receita em " + partes.length + " partes, uma para cada receituário: " + partes.map(x => x.titulo).join(" · ") + "." : "";
   $("copiarRx").textContent = partes.length > 1 ? "Copiar 1 de " + partes.length + ": " + partes[0].titulo : "Copiar";
 }
@@ -4012,7 +4072,8 @@ $("fecharRx").onclick = () => { $("painel").className = $("painel").className.re
 $("painel").onclick = ev => { if (ev.target.id === "painel") $("painel").className = ""; };
 $("limparRx").onclick = () => {
   $("painel").className = "";
-  if (modoApp === "ficha") { ficha = fichaNova(ficha.caixa); $("peso").value = ""; montarFicha(); atualizarFicha(); return; }   // paciente novo: o peso também sai
+  if (modoApp === "ficha") { ficha = fichaNova(ficha.caixa); $("peso").value = ""; $("idade").value = ""; $("idadeUn").value = "a";
+    [escSel, escNada].forEach(o => { Object.keys(o).forEach(k => { delete o[k]; }); }); montarFicha(); atualizarFicha(); return; }   // paciente novo: peso, idade e escalas também saem
   Object.keys(selecionados).forEach(k => { delete selecionados[k]; }); render();
 };
 /* Copia o texto de uma caixa e confirma no próprio botão. */
@@ -4056,7 +4117,7 @@ pintarTema();
 $("novoPac").onclick = () => {
   if ((contaSel() || textoFicha()) && !window.confirm("Limpar peso, receita e ficha para um novo paciente?")) return;
   $("peso").value = ""; $("idade").value = ""; $("idadeUn").value = "a"; $("busca").value = "";
-  [selecionados, apSel, durSel, alvoSel, infSel, psSel, opSel, selItem, escSel].forEach(o => { Object.keys(o).forEach(k => { delete o[k]; }); });
+  [selecionados, apSel, durSel, alvoSel, infSel, psSel, opSel, selItem, escSel, escNada].forEach(o => { Object.keys(o).forEach(k => { delete o[k]; }); });
   ficha = fichaNova(ficha.caixa); catAtual = "Todos"; listaNova = true; $("painel").className = "";
   if (modoApp === "ficha") montarFicha(); else montarChips();
   rotuloFicha(); render(); medirCabecalho(); window.scrollTo(0, 0); $("peso").focus();
@@ -4111,6 +4172,9 @@ const ESCALAS = [
 ];
 /* ESCALAS-FIM */
 const escSel = {};   // respostas por escala: { id: { posição do item: valor } }
+const escNada = {};  // id da escala -> true quando o médico confirmou que avaliou todos os critérios e nenhum está presente
+/* Escala só de caixas de marcar: sem nada marcado, não dá para saber se foi avaliada ou só aberta. */
+const escSoCaixas = e => e.modo !== "calc" && e.itens.every(it => it.tipo === "check");
 /* Número digitado numa escala: vírgula ou ponto decimal ("1,4" ou "1.4"); o ponto só é milhar quando vem seguido de
    exatamente três algarismos ("1.000") ou quando há vírgula ("1.234,5"). O que for ambíguo ou negativo não é lido. */
 const numEsc = t => {
@@ -4168,6 +4232,7 @@ function escResultado(e) {
     const marcados = e.itens.filter((it, k) => r[k]);
     const niv = marcados.length ? (e.niveis.filter(n => marcados.some(it => (it.nivel || e.niveis[0].nivel) === n.nivel))[0] || e.niveis[0]) : null;
     const res = niv || e.negativo;
+    if (!niv && !escNada[e.id]) return { ok: false, confirmar: true };
     return { ok: true, vazio: !niv, curta: res.curta, txt: res.txt,
       linha: e.sigla + ": " + res.curta + (!niv ? " (nenhum critério presente)" : "") + (marcados.length ? ": " + marcados.map(it => { const t = it.curto || it.rot; return /^[A-ZÀ-Ú][a-zà-ú]/.test(t) ? t.charAt(0).toLowerCase() + t.slice(1) : t; }).join("; ") : "") };
   }
@@ -4189,6 +4254,7 @@ function escResultado(e) {
   const faixa = fs => (fs || []).filter(x => tot >= x.min && tot <= x.max)[0];
   const b = faixa(e.interp) || { curta: "", txt: "" }, b2 = e.alt ? faixa(e.alt.faixas) : null;
   const soCaixas = e.itens.every(it => it.tipo === "check"), vazio = soCaixas && !marc;
+  if (vazio && !escNada[e.id]) return { ok: false, confirmar: true };   // não marcar não vale como achado negativo
   if (e.soCurta) return { ok: true, tot: null, curta: b.curta, txt: b.txt, linha: b.curta };
   return { ok: true, tot: tot, vazio: vazio, curta: b.curta, txt: b.txt + (b2 ? " " + e.alt.rotulo + ": " + b2.curta + ". " + b2.txt : ""),
     linha: e.sigla + " " + fmt(tot) + (partes.length ? " (" + partes.join(", ") + ")" : "") + (nts.length ? " (NT: " + nts.join(", ") + ")" : "") + (b.curta ? " — " + b.curta : "") + (vazio ? " (nenhum critério presente)" : "") };
@@ -4203,10 +4269,12 @@ function pintarEscala(e) {
   const box = $("escRes"), res = escResultado(e);
   if (!box) return;
   box.textContent = ""; box.className = res.ok ? "" : "falta";
-  if (!res.ok) box.appendChild(document.createTextNode(e.modo === "calc" ? "Preencha os campos para calcular." : (res.falta === 1 ? "Falta 1 item" : "Faltam " + res.falta + " itens") + " para o resultado."));
+  if ($("escNenhum")) { const bn = $("escNenhum"); bn.className = "btn" + (escNada[e.id] ? " on" : ""); bn.setAttribute("aria-pressed", escNada[e.id] ? "true" : "false");
+    bn.textContent = (escNada[e.id] ? "✓ " : "") + "Nenhum critério presente"; bn.disabled = Object.keys(escSel[e.id] || {}).length > 0; }   // com critério marcado, o botão não se aplica
+  if (!res.ok) box.appendChild(document.createTextNode(e.modo === "calc" ? "Preencha os campos para calcular." : res.confirmar ? "Marque os critérios presentes. Se avaliou todos e nenhum está presente, clique em “Nenhum critério presente”." : (res.falta === 1 ? "Falta 1 item" : "Faltam " + res.falta + " itens") + " para o resultado."));
   else {
     if (res.tot != null) box.appendChild(el("span", "tot", fmt(res.tot)));
-    box.appendChild(el("span", "curta", (res.vazio ? "Nenhum critério marcado: " : "") + (res.curta || "")));
+    box.appendChild(el("span", "curta", (res.vazio ? "Nenhum critério presente (confirmado): " : "") + (res.curta || "")));
     if (res.txt) box.appendChild(el("div", "txt", res.txt));
   }
   const ln = el("div"); ln.id = "escLinha"; ln.textContent = res.ok ? res.linha : ""; box.appendChild(ln);
@@ -4214,7 +4282,7 @@ function pintarEscala(e) {
   if ($("escFicha")) $("escFicha").textContent = "Enviar para a Ficha";
   if ($("escCopiar")) $("escCopiar").textContent = "Copiar linha";
   const rs = document.querySelector('#rol .it[data-id="' + e.id + '"] .rs');
-  if (rs) rs.textContent = Object.keys(escSel[e.id] || {}).length && res.ok ? (res.tot != null ? fmt(res.tot) + (res.curta ? " — " : "") : "") + (res.curta || "") : e.quando;
+  if (rs) rs.textContent = (Object.keys(escSel[e.id] || {}).length || escNada[e.id]) && res.ok ? (res.tot != null ? fmt(res.tot) + (res.curta ? " — " : "") : "") + (res.curta || "") : e.quando;
 }
 function cartaoEscala(e) {
   const card = el("div", "card esc"), r = escResp(e);
@@ -4229,7 +4297,7 @@ function cartaoEscala(e) {
     if (it.tipo === "check") {
       const lb = el("label", "ck" + (r[k] ? " on" : "")), cb = el("input");
       cb.type = "checkbox"; cb.checked = !!r[k];
-      cb.onchange = () => { if (cb.checked) r[k] = true; else delete r[k]; lb.className = "ck" + (cb.checked ? " on" : ""); pintarEscala(e); };
+      cb.onchange = () => { if (cb.checked) { r[k] = true; delete escNada[e.id]; } else delete r[k]; lb.className = "ck" + (cb.checked ? " on" : ""); pintarEscala(e); };
       lb.appendChild(cb); lb.appendChild(document.createTextNode(it.rot));
       if (e.modo === "soma") lb.appendChild(el("span", "pt", escMostraPts(it.pts)));
       if (it.ajuda) lb.appendChild(el("div", "escAjuda", it.ajuda));
@@ -4264,7 +4332,13 @@ function cartaoEscala(e) {
   bf.id = "escFicha"; bc.id = "escCopiar"; bl.id = "escLimpar"; bf.type = bc.type = bl.type = "button";
   bf.onclick = () => { const x = escResultado(e); if (x.ok) { enviarEscala(e, x.linha); rotuloFicha(); bf.textContent = "Enviado ✓"; } };
   bc.onclick = () => { const x = escResultado(e); if (!x.ok) return; const t = el("textarea"); t.value = ficha.caixa ? x.linha.toLocaleUpperCase("pt-BR") : x.linha; t.style.position = "fixed"; t.style.opacity = "0"; document.body.appendChild(t); copiarDe(t, bc); setTimeout(() => { if (t.parentNode) t.parentNode.removeChild(t); }, 600); };
-  bl.onclick = () => { delete escSel[e.id]; render(); };
+  bl.onclick = () => { delete escSel[e.id]; delete escNada[e.id]; render(); };
+  if (escSoCaixas(e)) {
+    const bn = el("button", "btn", "Nenhum critério presente"); bn.id = "escNenhum"; bn.type = "button";
+    bn.title = "Confirma que todos os critérios foram avaliados e nenhum está presente";
+    bn.onclick = () => { if (Object.keys(escSel[e.id] || {}).length) return; if (escNada[e.id]) delete escNada[e.id]; else escNada[e.id] = true; render(); };
+    ac.appendChild(bn);
+  }
   if (e.itens.filter(it => it.tipo === "radio").length >= 6) {
     const bz = el("button", "btn", "Demais itens = 0"); bz.type = "button"; bz.title = "Marca a opção de 0 ponto em todos os itens ainda sem resposta";
     bz.onclick = () => { e.itens.forEach((it, k) => { if (it.tipo === "radio" && r[k] == null) it.opcoes.forEach((o, j) => { if (o[1] === 0 && r[k] == null) r[k] = j; }); }); render(); };
@@ -4307,7 +4381,7 @@ function renderEscalas() {
 }
 /* Resumo do resultado na linha da lista, para as escalas já respondidas. */
 function pintarEscalaLista(e) {
-  if (!Object.keys(escSel[e.id] || {}).length) return;
+  if (!Object.keys(escSel[e.id] || {}).length && !escNada[e.id]) return;
   const rs = document.querySelector('#rol .it[data-id="' + e.id + '"] .rs'), res = escResultado(e);
   if (rs && res.ok) rs.textContent = (res.tot != null ? fmt(res.tot) + (res.curta ? " — " : "") : "") + (res.curta || "");
 }
