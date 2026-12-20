@@ -84,7 +84,7 @@
    "ind": "Metemoglobinemia sintomática ou acima de 20–30% (dapsona, anestésicos locais, nitritos, anilina).",
    "obs": "Contraindicado na deficiência de G6PD (hemólise e falta de efeito). Risco de síndrome serotoninérgica com inibidores de recaptação de serotonina e IMAO. Deixa a urina azul-esverdeada e falseia a oximetria de pulso para baixo. Na dapsona e na anilina a metemoglobinemia volta, mas o total não deve passar de 4 mg/kg (o azul agrava a hemólise). Se diluir, usar SG 5% (50 mL); não diluir em SF.",
    "fonte": "resumo europeu do Proveblue (EMA); label FDA do Provayblue.",
-   "nv": "concentração da ampola manipulada nos hospitais; teto de 7 mg/kg fora da dapsona e da anilina.",
+   "nv": "concentração da ampola manipulada nos hospitais.",
    "apresPai": "Sem produto injetável registrado no Brasil: ampola manipulada, em geral a 1% (10 mg/mL). Conferir a concentração no rótulo: os volumes valem só para 1%",
    "kg": true,
    "marcas": "",
@@ -94,7 +94,7 @@
    "ind": "Sangramento grave ou cirurgia de emergência em uso de varfarina; alternativa na reversão de inibidores do fator Xa (fora de bula).",
    "obs": "Sempre junto de vitamina K 10 mg EV lento, porque o efeito do complexo dura poucas horas. A tabela por INR é a da bula do Beriplex P/N; a dose é calculada até 100 kg e arredondada ao frasco. Não repetir a dose. Risco de trombose: pesar na trombose recente; contraindicado na coagulação intravascular disseminada. Contraindicado na trombocitopenia induzida por heparina (os produtos contêm heparina). Repetir o INR 15 a 30 minutos depois.",
    "fonte": "bula Beriplex P/N (CSL Behring); diretriz ACC 2020 de sangramento em uso de anticoagulante.",
-   "nv": "se as bulas do Octaplex e do Prothromplex usam a mesma tabela por INR.",
+   "nv": "se as bulas do Octaplex e do Prothromplex usam a mesma tabela por INR; frasco de 1.000 UI (consta na RENAME, não visto na bula lida); dose fixa de 2.000 UI do ACC 2020 (lida em extrato, não no PDF).",
    "apresPai": "Frascos de 500 UI (Beriplex P/N, Octaplex), 600 UI (Prothromplex) ou 1.000 UI (Beriplex P/N): conferir as UI no rótulo",
    "kg": true,
    "marcas": "Beriplex P/N | Octaplex | Prothromplex",
@@ -122,7 +122,7 @@
   },
   "Carvedilol": {
    "ind": "Insuficiência cardíaca com fração de ejeção reduzida; hipertensão.",
-   "obs": "Tomar junto de alimento, para reduzir a hipotensão postural. A bula não permite partir o comprimido: prescrever a concentração exata. Só iniciar fora da descompensação. Contraindicado na asma, na bradicardia, no bloqueio AV avançado e na insuficiência hepática grave. Pode mascarar a hipoglicemia.",
+   "obs": "Tomar junto de alimento, para reduzir a hipotensão postural. Há bulas (genérico EMS) que não permitem partir o comprimido: prescrever a concentração exata. Só iniciar fora da descompensação. Contraindicado na asma, na bradicardia, no bloqueio AV avançado e na insuficiência hepática grave. Pode mascarar a hipoglicemia.",
    "fonte": "bulas Cardilol (Libbs) e carvedilol (EMS); Diretriz Brasileira de Insuficiência Cardíaca (SBC 2018).",
    "nv": "",
    "apresPai": "Comprimidos de 3,125, 6,25, 12,5 e 25 mg",
@@ -142,7 +142,7 @@
   },
   "Hidroclorotiazida": {
    "ind": "Hipertensão arterial.",
-   "obs": "Hipocalemia, hiponatremia (sobretudo em idosas), hiperuricemia e piora da glicemia. Contraindicada (e pouco eficaz) com depuração de creatinina abaixo de 30 mL/min. Evitar na gota ativa. Uso prolongado aumenta o risco de câncer de pele não melanoma: orientar proteção solar e reavaliar em quem já teve câncer de pele. Contraindicada na anúria e na alergia a sulfas.",
+   "obs": "Hipocalemia, hiponatremia (sobretudo em idosas), hiperuricemia e piora da glicemia. Contraindicada (e pouco eficaz) com depuração de creatinina abaixo de 30 mL/min. Evitar na gota ativa. Uso prolongado aumenta o risco de câncer de pele não melanoma: orientar proteção solar e reavaliar em quem já teve câncer de pele. Contraindicada na anúria e na alergia a sulfas. Para 12,5 mg, conferir se o comprimido de 25 mg é sulcado (há genéricos sem sulco).",
    "fonte": "bula Clorana (Sanofi); Diretrizes Brasileiras de Hipertensão 2020 e 2025.",
    "nv": "",
    "apresPai": "Comprimidos de 25 e 50 mg (a RENAME lista 12,5 e 25 mg)",
@@ -267,9 +267,9 @@
   },
   "Cetamina": {
    "ind": "",
-   "obs": "Conferir no frasco qual é o produto: o Ketamin e o Ketamin NP (Cristália) são escetamina (dextrocetamina, S+), duas vezes mais potente que a cetamina racêmica. Escetamina: 0,5–1 mg/kg IV em 1–2 minutos, ou 2–2,5 mg/kg IM (doses da bula alemã do Ketanest S; a bula brasileira repete os números da racêmica, 1–4,5 mg/kg IV e 6,5–13 mg/kg IM). Racêmica: sedação dissociativa com 1–1,5 mg/kg IV em 1–2 minutos, ou 4–5 mg/kg IM; indução para intubação, 1–2 mg/kg IV. Mantém a pressão arterial e, em geral, a ventilação; laringoespasmo é raro, mas exige material de via aérea e aspiração à mão. Injeção IV rápida causa apneia. Vômitos, sialorreia e agitação no despertar. Não usar em menores de 3 meses nem na psicose ou esquizofrenia (Green 2011). Em lactentes o volume é muito pequeno: diluir antes de aspirar (1 mL + 4 mL de SF = 10 mg/mL).",
+   "obs": "Conferir no frasco qual é o produto: o Ketamin e o Ketamin NP (Cristália) são escetamina (dextrocetamina, S+), duas vezes mais potente que a cetamina racêmica. Escetamina: 0,5–1 mg/kg IV em 1–2 minutos (bula alemã do Ketanest S, que traz 2–4 mg/kg IM); por via IM o app usa 2–2,5 mg/kg, metade da dose da racêmica. A bula brasileira repete os números da racêmica (1–4,5 mg/kg IV e 6,5–13 mg/kg IM). Racêmica: sedação dissociativa com 1–1,5 mg/kg IV em 1–2 minutos, ou 4–5 mg/kg IM; indução para intubação, 1–2 mg/kg IV. Mantém a pressão arterial e, em geral, a ventilação; laringoespasmo é raro, mas exige material de via aérea e aspiração à mão. Injeção IV rápida causa apneia. Vômitos, sialorreia e agitação no despertar. Não usar em menores de 3 meses nem na psicose ou esquizofrenia (Green 2011). Em lactentes o volume é muito pequeno: diluir antes de aspirar (1 mL + 4 mL de SF = 10 mg/mL).",
    "fonte": "Bula Ketamin (Cristália); bula Ketanest S (Pfizer, Alemanha); Green et al., diretriz de sedação dissociativa com cetamina no pronto-socorro (Ann Emerg Med 2011); Royal Children's Hospital, Ketamine use for procedural sedation. Não consta na RENAME 2024.",
-   "nv": "Disponibilidade real da cetamina racêmica (genérico visto só em agregador de bulas).",
+   "nv": "Dose IM da escetamina de 2–2,5 mg/kg (metade da racêmica; a bula alemã traz 2–4 mg/kg).",
    "apresPai": "",
    "kg": false,
    "marcas": "Ketamin",
@@ -281,7 +281,7 @@
   },
   "Midazolam — sedação": {
    "ind": "",
-   "obs": "Sedação para procedimentos (bula). Dose inicial: de 6 meses a 5 anos, 0,05–0,1 mg/kg; de 6 a 12 anos, 0,025–0,05 mg/kg; a partir de 13 anos, como no adulto (2–2,5 mg, depois 1 mg por vez). Titular devagar, esperando 2 a 5 minutos entre as doses. Total somado de todas as doses: até 0,6 mg/kg sem passar de 6 mg (6 meses a 5 anos); até 0,4 mg/kg sem passar de 10 mg (6 a 12 anos). Abaixo de 15 kg, usar a solução de 1 mg/mL ou diluir a de 5 mg/mL para 1 mg/mL. Não tem efeito analgésico. Depressão respiratória e hipotensão, piores com opioide: monitorar a saturação e ter flumazenil.",
+   "obs": "Sedação para procedimentos (bula). Dose inicial: de 6 meses a 5 anos, 0,05–0,1 mg/kg; de 6 a 12 anos, 0,025–0,05 mg/kg; a partir de 13 anos, como no adulto (2–2,5 mg, depois 1 mg por vez). Titular devagar, esperando 2 a 5 minutos entre as doses. Total somado de todas as doses: até 0,6 mg/kg sem passar de 6 mg (6 meses a 5 anos); até 0,4 mg/kg sem passar de 10 mg (6 a 12 anos). Abaixo de 15 kg, usar a solução de 1 mg/mL ou diluir a de 5 mg/mL para 1 mg/mL (por isso o app não calcula a ampola de 5 mg/mL abaixo desse peso). Não tem efeito analgésico. Depressão respiratória e hipotensão, piores com opioide: monitorar a saturação e ter flumazenil.",
    "fonte": "Bula Dormire (Cristália, profissional). O injetável não consta na RENAME 2024.",
    "nv": "",
    "apresPai": "",
@@ -429,7 +429,7 @@
   "Furosemida": {
    "ind": "",
    "obs": "Congestão e edema agudo de pulmão, sobrecarga de volume: 1 mg/kg IV lento, sem passar de 0,5 mg/kg/min nem de 4 mg/min (bula: até o máximo de 20 mg por dia abaixo de 15 anos). A via IM é exceção e não serve para o edema agudo de pulmão. Referências pediátricas admitem 1–2 mg/kg por dose a cada 6 a 12 horas, até 40 mg por dose. Hipocalemia e hipovolemia; ototóxica em dose alta ou injeção rápida.",
-   "fonte": "Bula Lasix injetável (Sanofi, cópia). RENAME 2024.",
+   "fonte": "Bula Lasix injetável (Sanofi, cópia); monografia de furosemida do Perth Children's Hospital (velocidade por kg). RENAME 2024.",
    "nv": "Dose acima da bula (1–2 mg/kg, até 40 mg).",
    "apresPai": "Ampola 20 mg/2 mL (10 mg/mL)",
    "kg": false,
@@ -454,7 +454,7 @@
   },
   "Dexametasona — crise de asma": {
    "ind": "",
-   "obs": "Crise de asma: 0,3–0,6 mg/kg (máx. 12 mg) por via oral, 1 vez ao dia, por 1 ou 2 dias (GINA 2026), com eficácia semelhante à de 3 a 5 dias de prednisolona e menos vômitos. Não passar de 2 dias; se não resolver ou recair, trocar por prednisolona. A prednisolona (1–2 mg/kg/dia) segue como primeira opção das diretrizes. Sem comprimido que se ajuste ao peso, a solução injetável de 4 mg/mL pode ser dada por via oral (prática dos ensaios, fora de bula).",
+   "obs": "Crise de asma: 0,3–0,6 mg/kg (máx. 12 mg) por via oral (a via IM vem dos ensaios), 1 vez ao dia, por 1 ou 2 dias (GINA 2026), com eficácia semelhante à de 3 a 5 dias de prednisolona e menos vômitos. Não passar de 2 dias; se não resolver ou recair, trocar por prednisolona. A prednisolona (1–2 mg/kg/dia) segue como primeira opção das diretrizes. Sem comprimido que se ajuste ao peso, a solução injetável de 4 mg/mL pode ser dada por via oral (prática dos ensaios, fora de bula).",
    "fonte": "GINA 2026 (Strategy Report); Keeney et al., metanálise (Pediatrics 2014). RENAME 2024.",
    "nv": "Uso oral da solução injetável e via IM (vêm dos ensaios, não da GINA).",
    "apresPai": "",
@@ -468,7 +468,7 @@
   },
   "Metilprednisolona": {
    "ind": "",
-   "obs": "Asma grave ou anafilaxia sem via oral: 1–2 mg/kg (máx. 60 mg). Não é mais eficaz que o corticoide oral quando a criança consegue engolir. Os frascos de 40 e de 125 mg têm concentrações diferentes depois de reconstituídos: conferir o rótulo. O diluente contém álcool benzílico: não usar em prematuros e recém-nascidos. Injetar em pelo menos 5 minutos. Volume menor que 0,2 mL: diluir antes de aspirar.",
+   "obs": "Asma grave ou anafilaxia sem via oral: 1–2 mg/kg (máx. 60 mg). Não é mais eficaz que o corticoide oral quando a criança consegue engolir. Os frascos de 40 e de 125 mg têm concentrações diferentes depois de reconstituídos: conferir o rótulo. O diluente de algumas marcas (Solu-Medrol) contém álcool benzílico: não usar em prematuros e recém-nascidos. Injetar em pelo menos 5 minutos. Volume menor que 0,2 mL: diluir antes de aspirar.",
    "fonte": "GINA 2026; bula Solu-Medrol (cópia); monografia de metilprednisolona do Perth Children's Hospital. O frasco de 500 mg consta na RENAME 2024.",
    "nv": "Teto de 60 mg por dose.",
    "apresPai": "",

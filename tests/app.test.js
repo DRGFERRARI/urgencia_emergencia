@@ -2123,6 +2123,7 @@ async function testeLote3(browser) {
     /* Adulto: linha por kg não aparece sem peso, e o item pede o peso */
     const PORKG = ["Tiopental", "Neostigmina", "Pralidoxima", "Azul de metileno", "Complexo protrombínico"];
     sai.semPeso = PORKG.filter(n => la(n, null).length).concat(PORKG.filter(n => !precisaPeso(adu(n))).map(n => n + " não pede peso"));
+    sai.tioRotulo = [200, 250].map(w => la("Tiopental", w)[1].replace(/^.*; ([^;)]+)\).*$/, "$1")).join(" | ");
     /* Adulto, 30 a 300 kg: dose nunca acima da regra por kg nem do teto, e nunca um passo de arredondamento abaixo */
     const num = t => +t.replace(/\./g, "").replace(",", ".");
     const dose = l => num(/ ([\d.,]+) (?:MG|MCG|MEQ|G|UI)\b/.exec(l)[1]);
@@ -2168,6 +2169,7 @@ async function testeLote3(browser) {
       Object.keys(REGRA).forEach(n => { const g = REGRA[n](i); g[4].forEach((conc, k) => {
         const ls = lp(n, k, w, i), vias = ped(n).via.split(" / ").length;
         if (IDADE_MIN[n] && i < IDADE_MIN[n]) { if (ls.length) erro(n, k, w, i, "linha abaixo da idade mínima"); return; }
+        if (n === "Midazolam — sedação" && k === 1 && w < 15) { if (ls.length) erro(n, k, w, i, "ampola de 5 mg/mL abaixo de 15 kg"); return; }
         const lim = [0, 1].map(e => Math.max(Math.min(g[e] * w, g[2]), g[3])).filter((x, e, a) => a.findIndex(y => fmt(y) === fmt(x)) === e);
         if (ls.length !== lim.length * vias) return erro(n, k, w, i, ls.length + " linha(s), esperadas " + lim.length * vias);
         ls.forEach((l, e) => { const d = dose(l), alvo = lim[Math.floor(e / vias) % lim.length], alvo2 = lim[e % lim.length], v = vol(l);
@@ -2229,6 +2231,7 @@ async function testeLote3(browser) {
   checa("lote 3 não cria classe nova no adulto (seguem 28)", r.nCats === 28, String(r.nCats));
   checa("lote 3, Pediatria: classe nova de sedação e intubação, antes da Emergência", r.catsPed === "Analgésicos | Antibióticos VO | Antibióticos IV/IM | Anti-histamínicos | Antieméticos | Corticoides | Inalatórios | Respiratório | Sedação e intubação | Emergência | Hidratação | Outros" && r.iot === "Fentanil, Cetamina, Midazolam — sedação, Etomidato, Rocurônio, Succinilcolina", r.catsPed + " / " + r.iot);
   checa("lote 3, Pediatria: os 17 itens são de uso na unidade e não têm receita", r.pedSemUnid.length === 0, r.pedSemUnid.join(", "));
+  checa("tiopental: o rótulo da linha troca de 5 mg/kg para máx. 1 g só quando a regra passa de 1 g", r.tioRotulo === "5 MG/KG | MÁX. 1 G", r.tioRotulo);
   checa("lote 3, adulto: linha por kg não aparece sem peso e o item pede o peso", r.semPeso.length === 0, r.semPeso.join(", "));
   checa("lote 3, adulto, 30 a 300 kg: tiopental, neostigmina, azul de metileno, pralidoxima e complexo protrombínico dentro da regra por kg, do teto e dos frascos", r.acima.length === 0, r.acima.length + ": " + r.acima.slice(0, 3).join(" | "));
   checa("lote 3, Pediatria, 3 a 150 kg: linhas de conduta dentro da dose por kg, do teto e da idade mínima, com o volume da concentração escolhida", r.pedAcima.length === 0, r.pedAcima.length + ": " + r.pedAcima.slice(0, 4).join(" | "));
