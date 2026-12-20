@@ -874,3 +874,79 @@ Não verificado em fonte:
 - Afirmações de prática: compressas frias e lágrima artificial na conjuntivite alérgica; manter o ouvido seco na otite externa; "evitar na varicela" do cetoprofeno; não usar mupirocina em área extensa.
 - Versão vigente das bulas lidas em cópias de sites de farmácia (o Bulário da Anvisa não abre).
 - Safari e iPhone real (os testes rodam em Chromium).
+
+# Lote 6 de medicamentos: antimicrobianos na Pediatria (20/12/2026)
+
+Origem: o mesmo pedido de 20/12 (ampliar o catálogo em lotes). Entram 15 antimicrobianos na Pediatria (que passa de 111 a 126 itens): 3 orais com receita e 12 injetáveis com botão de conduta. O adulto segue com 340 itens e 28 classes; nele mudam só nomes comerciais. Os antimicrobianos de adulto ficam para o lote 7.
+
+## Medicamentos novos
+
+- **Antibióticos VO (3)**: cefaclor (suspensões de 250 mg/5 mL de 8/8 h e 375 mg/5 mL de 12/12 h; a receita deixa escolher 40 ou 20 mg/kg/dia e 10 ou 7 dias); doxiciclina na febre maculosa (2,2 mg/kg de 12/12 h abaixo de 45 kg, com o volume do comprimido solúvel dissolvido em 50 mL de água; 100 mg a partir de 45 kg); rifampicina para contato de meningite (doença meningocócica: 10 mg/kg de 12/12 h por 2 dias; Haemophilus influenzae b: 20 mg/kg 1 vez ao dia por 4 dias; metade abaixo de 1 mês; máx. 600 mg).
+- **Antibióticos IV/IM (12)**: cefazolina, cefepima, ceftazidima, cefotaxima, vancomicina, meropenem (dose usual e dose de meningite, em dois cartões), piperacilina + tazobactam, ampicilina + sulbactam, amicacina, metronidazol injetável e aciclovir injetável.
+
+Idade mínima de bula em cada item (cefazolina, cefotaxima, vancomicina, ampicilina + sulbactam e cefaclor: 1 mês; cefepima e ceftazidima: 2 meses; meropenem: 3 meses; piperacilina + tazobactam: 2 anos): abaixo dela o cartão mostra a etiqueta vermelha e não gera linha de conduta. Quando a faixa de dose muda com a idade (vancomicina abaixo de 3 meses, ampicilina + sulbactam abaixo de 1 ano, aciclovir a partir de 12 anos), o cartão sem idade mostra a faixa inteira e pede a idade antes de gerar a linha.
+
+Nomes comerciais conferidos no cadastro de registros da Anvisa em 20/12/2026, o que também mexe no adulto: cefepima (Clocef, Unifepim), ampicilina + sulbactam (Ampctan, Ulctam), vancomicina (Vancocina CP, Vancoson, Novamicin), metronidazol injetável (Metronack, Hidazol, Endonidazol), aciclovir injetável (Uni-Vir); a amicacina fica sem marca (só genéricos com registro ativo). Saíram dos injetáveis Flagyl, Zovirax e Amicilon.
+
+Ficaram para avaliar em outro lote: aciclovir oral, secnidazol e nitrofurantoína na Pediatria, eritromicina, penicilina V e griseofulvina.
+
+## Correção em receitas antigas
+
+O total de mL da receita somava 1 mL a mais quando a conta dava número inteiro com resto de ponto flutuante (0,8 mL x 3 x 10 saía 25 mL em vez de 24). Corrigido para todos os itens: 159 totais antigos mudam, todos de produto inteiro exato. As 274.815 linhas de conduta antigas comparadas ficaram iguais.
+
+## Revisão independente
+
+Três revisões separadas, feitas por sessões sem acesso à conversa: injetáveis e orais (as duas em fontes) e código. Fontes abertas: cópias de bula (Kefazol, Maxcef, Fortaz, Claforan, cloridrato de vancomicina, Meronem, Tazocin, Unasyn, sulfato de amicacina, Flagyl injetável, Zovirax injetável, Ceclor, Vibramicina, Rifaldin); rótulos americanos (DailyMed); Guia de Vigilância em Saúde, 6ª ed. revisada (Ministério da Saúde, 2024); notas técnicas do Ministério da Saúde sobre febre maculosa; nota técnica da SMS-SP de 07/11/2024; resumo executivo da diretriz americana de 2020 de monitorização da vancomicina (doi:10.1093/jpids/piaa057, via PubMed); RENAME 2024; cadastro e tabela de preços da Anvisa.
+
+**Erro corrigido**: ampicilina + sulbactam aplicava 300 mg/kg/dia a lactentes; a bula dá 150 mg/kg/dia, e os 300 mg/kg/dia do rótulo americano valem a partir de 1 ano.
+
+**Imprecisões corrigidas**, as principais:
+
+- **Vancomicina**: teto de 1 g por dose em 6/6 h dava 4 g/dia; ficou 750 mg por dose (3 g/dia). Abaixo de 3 meses, só os 10 mg/kg da bula. A linha de conduta manda diluir a no máximo 5 mg/mL e infundir em pelo menos 60 min.
+- **Aciclovir**: sem idade, o cartão mostrava a dose de menores de 12 anos e gerava linha; agora pede a idade.
+- **Piperacilina + tazobactam**: a concentração depois de reconstituir é de cerca de 174 mg/mL de piperacilina (o volume final é de 23 mL, não 20).
+- **Cefotaxima**: doses neonatais, aviso de que o volume vale para 1 g em 10 mL e risco de arritmia com bólus rápido por cateter central.
+- **Amicacina**: conferir a ampola (50 ou 250 mg/mL) e usar a de 50 mg/mL abaixo de 10 kg.
+- **Cefazolina**: contraindicação escrita como a bula traz.
+- **Doxiciclina**: duração, preparo do comprimido dissolvido, alimento e leite, antiácido e ferro.
+- **Rifampicina**: suspensão fornecida pelo SUS (a marca Rifaldin só tem cápsula), jejum, arredondamento do volume, dose quando a idade não é informada.
+- **Cefaclor**: as duas doses de bula viraram opções da receita.
+
+**Código**: nenhuma falha de JavaScript; telas de 1366 e 390 px sem estouro. De 252 alterações propositais, 10 passavam pelo teste do lote (27 com a fotografia regravada junto com o erro). O teste ganhou pesos até 150 kg, idades fracionadas, a segunda duração, regra, fonte e pendências nas listas escritas à mão.
+
+## Segunda e terceira revisões independentes (das correções)
+
+Duas sessões reviram as correções (fontes e código, 134 alterações propositais) e uma terceira reviu os ajustes que saíram dessa rodada (20 alterações propositais). Nenhum erro de dose, idade ou contraindicação. Pontos tratados:
+
+- **Metronidazol a partir de 12 anos**: a bula brasileira dá 500 mg (1 bolsa) de 8/8 h sem falar em peso. Aplicar isso pela idade daria 20 mg/kg por dose num adolescente de 25 kg. O cartão mantém 7,5 mg/kg com teto de 500 mg em qualquer idade (o rótulo americano também calcula o adulto por peso) e mostra a regra da bula numa etiqueta. Entrou a etiqueta de menores de 4 meses, com o esquema do rótulo americano nos cuidados.
+- **Cefaclor a 20 mg/kg/dia**: o arredondamento da seringa chegava a 10,7% abaixo do mínimo da bula. Só nesse item, a receita passa a usar passos de 0,1 mL quando cairia mais de 5% abaixo do mínimo (resultado: de 5% abaixo a 19% acima do alvo, este só nos volumes abaixo de 1 mL; nunca passa de 40 mg/kg/dia nem de 1 g/dia). Nenhuma outra receita muda (1.412.472 receitas comparadas).
+- **Ampicilina + sulbactam**: o texto diz que não há linha abaixo de 1 mês e que o número do cartão não vale para a 1ª semana de vida.
+- **Vancomicina**: etiqueta "abaixo de 3 meses", igual ao que a conta faz.
+- **Doxiciclina**: duração escrita como a nota do Ministério ("em geral 7 dias; manter até completar 3 dias sem febre").
+- **Teste**: 12 alterações propositais passavam na segunda rodada e 1 na terceira; todas viraram linha escrita à mão ou varredura (cefaclor de 3 a 80 kg nas 8 combinações de dose, duração e apresentação).
+
+## Testes
+
+- `testeLote6` (27 verificações): fotografia do conteúdo em `tests/lote6-esperado.json` e dos textos em `tests/lote6-textos.json`; 84 linhas de cartão, conduta e receita escritas por inteiro; tabela de doses escrita à mão e conta refeita de 3 a 150 kg (56.046 contas); varredura sem idade e de 0 a 17 anos em 10 pesos (41.610 casos); degraus de idade; frases dos cuidados; marcas (Pediatria e adulto); busca por marca; receita real; checagens de tela.
+- A regra do lote 2 "todo item novo tem nome comercial" ganhou a exceção da amicacina.
+- Suíte inteira: 625 verificações.
+
+## Ficou como está
+
+- Amicacina abre na ampola de 250 mg/mL (a da RENAME); a de 50 mg/mL é a segunda apresentação, com o aviso na etiqueta.
+- Cefaclor: "1 hora antes ou 2 horas depois das refeições" está nos cuidados, não no texto da receita. Na dose de 40 mg/kg/dia a receita arredonda para baixo (até 10,7%), para não passar do máximo da bula.
+- Doxiciclina: corte de 45 kg do Ministério da Saúde; abaixo dele, dar parte do comprimido dissolvido é adaptação (a bula só descreve dissolver o comprimido inteiro). Nos cuidados, a duração segue como "7 dias ou até 3 dias sem febre, o que for mais longo", leitura declarada nas pendências do item.
+- Metronidazol: os mg são arredondados para exibição (15 kg: "113 mg", 22,5 mL), como nos demais itens; o volume é o exato. Abaixo de 4 meses o cartão calcula 7,5 mg/kg de 8/8 h (bula brasileira) e avisa do esquema próprio.
+- Vancomicina e ampicilina + sulbactam abaixo de 1 mês, e os demais abaixo da idade mínima: o cartão mostra a dose ao lado da etiqueta vermelha, sem linha de conduta, como nos demais itens do app.
+- Sulfametoxazol + trimetoprima na opção de 6 mg/kg: a receita pode ficar até cerca de 6% abaixo do mínimo pelo mesmo arredondamento; não foi alterada neste lote.
+- O gerador das fotografias não fica no repositório.
+- Próximos lotes: antimicrobianos de adulto (ceftazidima, cefotaxima, ertapenem, imipenem, teicoplanina, linezolida, polimixina B, sulfametoxazol + trimetoprima IV, moxifloxacino, cefuroxima IV, amoxicilina + clavulanato IV, rifampicina na profilaxia); infusões contínuas na Pediatria; anticonvulsivantes de manutenção na Pediatria; uso domiciliar; montelucaste no adulto; simeticona da Pediatria; marcas herdadas com registro inativo (Adenocard, Solu-Medrol e outras); itens antigos que ainda citam GINA 2025 e GOLD 2026.
+
+Não verificado em fonte:
+
+- Bulas brasileiras lidas em cópias de sites de farmácia, em geral a versão do paciente; a do profissional não abriu (o Bulário da Anvisa não abre). Algumas são de marcas hoje sem registro ativo (Flagyl injetável, Zovirax injetável, Amicilon), usadas só pela posologia.
+- Cefepima: posologia pediátrica na bula brasileira do profissional. Ceftazidima: concentração depois de reconstituída (o cartão não calcula volume). Cefotaxima: teto de 2 g por dose, preferência sobre a ceftriaxona no lactente pequeno e concentração com os 4 mL de diluente.
+- Vancomicina: texto integral da diretriz de 2020 (lido o resumo executivo), inclusive o corte de 3 meses para doses acima de 10 mg/kg.
+- Amicacina em dose única diária na criança. Aciclovir a 20 mg/kg no herpes neonatal (diretriz não aberta).
+- Doxiciclina: uniformidade da dose ao dar parte do comprimido dissolvido.
+- Safari e iPhone real (os testes rodam em Chromium).
