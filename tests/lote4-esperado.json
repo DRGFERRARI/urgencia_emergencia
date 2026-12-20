@@ -1,0 +1,788 @@
+{
+ "emerg": "PCR e arritmias | Drogas vasoativas | Intubação e sedação | Analgesia e sintomáticos | Cardiovascular | Neurológico | Respiratório e anafilaxia | Metabólico e eletrólitos | Antídotos e reversores | Sangramento",
+ "adulto": {
+  "Fenoterol": {
+   "cat": "Respiratório e anafilaxia",
+   "via": "Inalatória",
+   "sus": "as gotas não constam na RENAME 2024 (só o aerossol de 100 mcg, no Especializado, para DPOC).",
+   "apres": "Solução para nebulização (gotas) 5 mg/mL: 20 gotas por mL, 0,25 mg por gota",
+   "fx": [
+    "Bula: 2 gotas (0,5 mg) por dose; nos casos graves, em hospital, até 5 gotas (1,25 mg)",
+    "Prática de pronto-socorro (SBPT 2012): 10 gotas (2,5 mg) em 3–4 mL de SF, a cada 20 min na 1ª hora"
+   ],
+   "tags": [
+    "Dose de protocolo, acima da bula"
+   ],
+   "aps": [
+    {
+     "linhas": [
+      "FENOTEROL 1,25 MG (5 GOTAS) + SF 0,9% 3 ML EM NEBULIZAÇÃO (DOSE MÁXIMA DA BULA)",
+      "FENOTEROL 2,5 MG (10 GOTAS) + SF 0,9% 3 ML EM NEBULIZAÇÃO A CADA 20 MIN NA 1ª HORA (DOSE DE PROTOCOLO, ACIMA DA BULA)"
+     ],
+     "rx": null
+    }
+   ]
+  },
+  "Salmeterol + fluticasona": {
+   "cat": "Respiratório (alta)",
+   "via": "Inalatória",
+   "sus": "a associação não consta na RENAME 2024 (o salmeterol isolado consta no Especializado, para DPOC).",
+   "apres": "Spray 25 + 125 mcg/jato | Spray 25 + 50 mcg/jato | Spray 25 + 250 mcg/jato | Pó (Diskus) 50 + 250 mcg/dose",
+   "fx": [
+    "Spray, asma (a partir de 12 anos): 2 jatos de 12/12 h, de 25 + 50, 25 + 125 ou 25 + 250 mcg, conforme a gravidade",
+    "Spray, DPOC: 2 jatos de 25 + 125 ou de 25 + 250 mcg, de 12/12 h",
+    "Pó (Diskus): 1 inalação de 12/12 h"
+   ],
+   "tags": [],
+   "aps": [
+    {
+     "linhas": [],
+     "rx": {
+      "nome": "Xinafoato de salmeterol 25 mcg + propionato de fluticasona 125 mcg por dose, aerossol oral — 1 frasco",
+      "ctrl": "",
+      "uso": "INALATÓRIO",
+      "opc": [
+       "2 jatos 12/12 h => Aplicar 2 jatos, de preferência com espaçador, de 12 em 12 horas, todos os dias. Enxaguar a boca após o uso. Não usar para alívio da crise. Uso contínuo."
+      ]
+     }
+    },
+    {
+     "linhas": [],
+     "rx": {
+      "nome": "Xinafoato de salmeterol 25 mcg + propionato de fluticasona 50 mcg por dose, aerossol oral — 1 frasco",
+      "ctrl": "",
+      "uso": "INALATÓRIO",
+      "opc": [
+       "2 jatos 12/12 h => Aplicar 2 jatos, de preferência com espaçador, de 12 em 12 horas, todos os dias. Enxaguar a boca após o uso. Não usar para alívio da crise. Uso contínuo."
+      ]
+     }
+    },
+    {
+     "linhas": [],
+     "rx": {
+      "nome": "Xinafoato de salmeterol 25 mcg + propionato de fluticasona 250 mcg por dose, aerossol oral — 1 frasco",
+      "ctrl": "",
+      "uso": "INALATÓRIO",
+      "opc": [
+       "2 jatos 12/12 h => Aplicar 2 jatos, de preferência com espaçador, de 12 em 12 horas, todos os dias. Enxaguar a boca após o uso. Não usar para alívio da crise. Uso contínuo."
+      ]
+     }
+    },
+    {
+     "linhas": [],
+     "rx": {
+      "nome": "Xinafoato de salmeterol 50 mcg + propionato de fluticasona 250 mcg por dose, pó para inalação — 1 inalador com 60 doses",
+      "ctrl": "",
+      "uso": "INALATÓRIO",
+      "opc": [
+       "1 inalação 12/12 h => Inalar 1 dose de 12 em 12 horas, todos os dias. Enxaguar a boca após o uso. Não usar para alívio da crise. Uso contínuo."
+      ]
+     }
+    }
+   ]
+  },
+  "Formoterol + beclometasona": {
+   "cat": "Respiratório (alta)",
+   "via": "Inalatória",
+   "sus": "não consta na RENAME 2024.",
+   "apres": "Aerossol de 6 + 100 mcg por jato (120 doses); há também pó para inalação e a concentração de 6 + 200 mcg",
+   "fx": [
+    "Manutenção (6 + 100 mcg): 1–2 inalações de 12/12 h; máx. 4 por dia",
+    "Manutenção e alívio (6 + 100 mcg): 1 inalação de 12/12 h e mais 1 se houver sintomas, podendo repetir; máx. 8 por dia, somando tudo",
+    "DPOC: 2 inalações de 12/12 h"
+   ],
+   "tags": [],
+   "aps": [
+    {
+     "linhas": [],
+     "rx": {
+      "nome": "Fumarato de formoterol 6 mcg + dipropionato de beclometasona 100 mcg por dose, aerossol oral — 1 frasco",
+      "ctrl": "",
+      "uso": "INALATÓRIO",
+      "opc": [
+       "1 jato 12/12 h + alívio => Aplicar 1 jato de 12 em 12 horas, todos os dias, e mais 1 jato se houver falta de ar ou chiado (no máximo 8 jatos por dia, somando tudo). Se precisar de mais, procurar atendimento. Enxaguar a boca após o uso.",
+       "2 jatos 12/12 h => Aplicar 2 jatos de 12 em 12 horas, todos os dias. Enxaguar a boca após o uso. Uso contínuo."
+      ]
+     }
+    }
+   ]
+  },
+  "Fluticasona + vilanterol": {
+   "cat": "Respiratório (alta)",
+   "via": "Inalatória",
+   "sus": "não consta na RENAME 2024.",
+   "apres": "Pó (Ellipta) 100 + 25 mcg/dose | Pó (Ellipta) 200 + 25 mcg/dose (só asma)",
+   "fx": [
+    "Asma: 1 inalação de 100 + 25 mcg 1 vez ao dia; na asma grave, 200 + 25 mcg 1 vez ao dia",
+    "DPOC: 1 inalação de 100 + 25 mcg 1 vez ao dia (a de 200 + 25 mcg não é indicada)"
+   ],
+   "tags": [],
+   "aps": [
+    {
+     "linhas": [],
+     "rx": {
+      "nome": "Furoato de fluticasona 100 mcg + trifenatato de vilanterol 25 mcg por dose, pó para inalação — 1 inalador com 30 doses",
+      "ctrl": "",
+      "uso": "INALATÓRIO",
+      "opc": [
+       "1 inalação 1x/dia => Inalar 1 dose 1 vez ao dia, sempre no mesmo horário. Enxaguar a boca após o uso. Não usar para alívio da crise. Uso contínuo."
+      ]
+     }
+    },
+    {
+     "linhas": [],
+     "rx": {
+      "nome": "Furoato de fluticasona 200 mcg + trifenatato de vilanterol 25 mcg por dose, pó para inalação — 1 inalador com 30 doses",
+      "ctrl": "",
+      "uso": "INALATÓRIO",
+      "opc": [
+       "1 inalação 1x/dia => Inalar 1 dose 1 vez ao dia, sempre no mesmo horário. Enxaguar a boca após o uso. Não usar para alívio da crise. Uso contínuo."
+      ]
+     }
+    }
+   ]
+  },
+  "Tiotrópio": {
+   "cat": "Respiratório (alta)",
+   "via": "Inalatória",
+   "sus": "o tiotrópio isolado não consta na RENAME 2024 (a associação com olodaterol consta no Especializado, para DPOC).",
+   "apres": "Solução para inalação de 2,5 mcg por acionamento, com inalador Respimat (60 acionamentos = 30 dias)",
+   "fx": [
+    "Dose: 2 acionamentos seguidos (5 mcg) 1 vez ao dia, no mesmo horário"
+   ],
+   "tags": [],
+   "aps": [
+    {
+     "linhas": [],
+     "rx": {
+      "nome": "Brometo de tiotrópio 2,5 mcg por dose, solução para inalação com inalador Respimat — 1 unidade",
+      "ctrl": "",
+      "uso": "INALATÓRIO",
+      "opc": [
+       "2 acionamentos 1x/dia => Inalar 2 acionamentos seguidos 1 vez ao dia, sempre no mesmo horário. Não usar para alívio da crise. Uso contínuo."
+      ]
+     }
+    }
+   ]
+  },
+  "Umeclidínio + vilanterol": {
+   "cat": "Respiratório (alta)",
+   "via": "Inalatória",
+   "sus": "consta na RENAME 2024 (Especializado; protocolo de DPOC).",
+   "apres": "Pó para inalação (Ellipta) de 62,5 + 25 mcg por dose (7 ou 30 doses)",
+   "fx": [
+    "Dose: 1 inalação 1 vez ao dia, no mesmo horário; não passar disso"
+   ],
+   "tags": [],
+   "aps": [
+    {
+     "linhas": [],
+     "rx": {
+      "nome": "Brometo de umeclidínio 62,5 mcg + trifenatato de vilanterol 25 mcg por dose, pó para inalação — 1 inalador com 30 doses",
+      "ctrl": "",
+      "uso": "INALATÓRIO",
+      "opc": [
+       "1 inalação 1x/dia => Inalar 1 dose 1 vez ao dia, sempre no mesmo horário. Não usar para alívio da crise. Uso contínuo."
+      ]
+     }
+    }
+   ]
+  },
+  "Tiotrópio + olodaterol": {
+   "cat": "Respiratório (alta)",
+   "via": "Inalatória",
+   "sus": "consta na RENAME 2024 (Especializado; protocolo de DPOC).",
+   "apres": "Solução para inalação de 2,5 + 2,5 mcg por acionamento, com inalador Respimat (60 acionamentos = 30 dias)",
+   "fx": [
+    "Dose: 2 acionamentos seguidos (5 + 5 mcg) 1 vez ao dia, no mesmo horário"
+   ],
+   "tags": [],
+   "aps": [
+    {
+     "linhas": [],
+     "rx": {
+      "nome": "Brometo de tiotrópio 2,5 mcg + cloridrato de olodaterol 2,5 mcg por dose, solução para inalação com inalador Respimat — 1 unidade",
+      "ctrl": "",
+      "uso": "INALATÓRIO",
+      "opc": [
+       "2 acionamentos 1x/dia => Inalar 2 acionamentos seguidos 1 vez ao dia, sempre no mesmo horário. Não usar para alívio da crise. Uso contínuo."
+      ]
+     }
+    }
+   ]
+  },
+  "Fluticasona + umeclidínio + vilanterol": {
+   "cat": "Respiratório (alta)",
+   "via": "Inalatória",
+   "sus": "não consta na RENAME 2024.",
+   "apres": "Pó para inalação (Ellipta) de 100 + 62,5 + 25 mcg por dose (14 ou 30 doses)",
+   "fx": [
+    "Dose: 1 inalação 1 vez ao dia, no mesmo horário; não passar disso"
+   ],
+   "tags": [],
+   "aps": [
+    {
+     "linhas": [],
+     "rx": {
+      "nome": "Furoato de fluticasona 100 mcg + brometo de umeclidínio 62,5 mcg + trifenatato de vilanterol 25 mcg por dose, pó para inalação — 1 inalador com 30 doses",
+      "ctrl": "",
+      "uso": "INALATÓRIO",
+      "opc": [
+       "1 inalação 1x/dia => Inalar 1 dose 1 vez ao dia, sempre no mesmo horário. Enxaguar a boca após o uso. Não usar para alívio da crise. Uso contínuo."
+      ]
+     }
+    }
+   ]
+  },
+  "Fluticasona nasal": {
+   "cat": "Nariz e garganta",
+   "via": "Nasal",
+   "sus": "não consta na RENAME 2024.",
+   "apres": "Propionato 50 mcg/jato | Furoato 27,5 mcg/jato",
+   "fx": [
+    "Propionato 50 mcg/jato (a partir de 12 anos): 2 jatos em cada narina 1 vez ao dia, pela manhã; se preciso, de 12/12 h (máx. 4 jatos em cada narina por dia)",
+    "Furoato 27,5 mcg/jato (a partir de 12 anos): 2 jatos em cada narina 1 vez ao dia; depois do controle, 1 jato"
+   ],
+   "tags": [],
+   "aps": [
+    {
+     "linhas": [],
+     "rx": {
+      "nome": "Propionato de fluticasona 50 mcg/dose, suspensão nasal — 1 frasco",
+      "ctrl": "",
+      "uso": "NASAL",
+      "opc": [
+       "2 jatos/narina 1x/dia => Aplicar 2 jatos em cada narina 1 vez ao dia, pela manhã.",
+       "1 jato/narina 1x/dia => Aplicar 1 jato em cada narina 1 vez ao dia, pela manhã."
+      ]
+     }
+    },
+    {
+     "linhas": [],
+     "rx": {
+      "nome": "Furoato de fluticasona 27,5 mcg/dose, suspensão nasal — 1 frasco",
+      "ctrl": "",
+      "uso": "NASAL",
+      "opc": [
+       "2 jatos/narina 1x/dia => Aplicar 2 jatos em cada narina 1 vez ao dia.",
+       "1 jato/narina 1x/dia => Aplicar 1 jato em cada narina 1 vez ao dia."
+      ]
+     }
+    }
+   ]
+  },
+  "Mometasona nasal": {
+   "cat": "Nariz e garganta",
+   "via": "Nasal",
+   "sus": "não consta na RENAME 2024.",
+   "apres": "Suspensão nasal de 50 mcg por jato (60 ou 120 doses)",
+   "fx": [
+    "Rinite alérgica (a partir de 12 anos): 2 jatos em cada narina 1 vez ao dia; depois do controle, 1 jato; máx. 4 jatos em cada narina por dia",
+    "Rinossinusite aguda e pólipos: 2 jatos em cada narina de 12/12 h"
+   ],
+   "tags": [],
+   "aps": [
+    {
+     "linhas": [],
+     "rx": {
+      "nome": "Furoato de mometasona 50 mcg/dose, suspensão nasal — 1 frasco",
+      "ctrl": "",
+      "uso": "NASAL",
+      "opc": [
+       "2 jatos/narina 1x/dia => Aplicar 2 jatos em cada narina 1 vez ao dia, pela manhã.",
+       "2 jatos/narina 12/12 h (rinossinusite) => Aplicar 2 jatos em cada narina de 12 em 12 horas."
+      ]
+     }
+    }
+   ]
+  },
+  "Benzidamina": {
+   "cat": "Nariz e garganta",
+   "via": "Bucal",
+   "sus": "não consta na RENAME 2024.",
+   "apres": "Pastilha 3 mg | Colutório 1,5 mg/mL",
+   "fx": [
+    "Pastilha 3 mg (a partir de 6 anos): dissolver 1 pastilha na boca, 2 ou mais vezes ao dia; máx. 10 por dia",
+    "Colutório 1,5 mg/mL: bochechar ou gargarejar 15 mL, 2 a 3 vezes ao dia, sem engolir",
+    "Spray 1,5 mg/mL: aplicar na garganta 2 a 6 vezes ao dia"
+   ],
+   "tags": [],
+   "aps": [
+    {
+     "linhas": [],
+     "rx": {
+      "nome": "Cloridrato de benzidamina 3 mg, pastilha",
+      "ctrl": "",
+      "uso": "",
+      "opc": [
+       "1 pastilha 4x/dia => Dissolver 1 pastilha na boca, sem mastigar, 4 vezes ao dia, enquanto houver dor (no máximo 10 pastilhas por dia)."
+      ]
+     }
+    },
+    {
+     "linhas": [],
+     "rx": {
+      "nome": "Cloridrato de benzidamina 1,5 mg/mL, colutório — 1 frasco",
+      "ctrl": "",
+      "uso": "",
+      "opc": [
+       "Gargarejo 3x/dia => Gargarejar ou bochechar 15 mL (1 colher de sopa) 3 vezes ao dia, sem engolir, enquanto houver dor."
+      ]
+     }
+    }
+   ]
+  },
+  "Triancinolona em orabase": {
+   "cat": "Nariz e garganta",
+   "via": "Bucal",
+   "sus": "não consta na RENAME 2024.",
+   "apres": "Acetonida de triancinolona 1 mg/g em pasta para uso bucal (bisnaga de 10 g)",
+   "fx": [
+    "Dose: pequena quantidade sobre a lesão, sem esfregar, até formar uma película, à noite, antes de dormir; nos casos mais intensos, 2 a 3 vezes ao dia, depois das refeições"
+   ],
+   "tags": [],
+   "aps": [
+    {
+     "linhas": [],
+     "rx": {
+      "nome": "Acetonida de triancinolona 1 mg/g, pasta para uso bucal",
+      "ctrl": "",
+      "uso": "TÓPICO",
+      "opc": [
+       "À noite por até 7 dias => Aplicar pequena quantidade sobre a lesão da boca, sem esfregar, à noite, antes de dormir, por até 7 dias.",
+       "3x/dia por até 7 dias => Aplicar pequena quantidade sobre a lesão da boca, sem esfregar, 3 vezes ao dia, depois das refeições e antes de dormir, por até 7 dias."
+      ]
+     }
+    }
+   ]
+  },
+  "Clotrimazol creme": {
+   "cat": "Pele e tópicos",
+   "via": "Tópica",
+   "sus": "não consta na RENAME 2024.",
+   "apres": "Creme 1% (10 mg/g)",
+   "fx": [
+    "Dose: aplicar fina camada 2 a 3 vezes ao dia",
+    "Duração: micoses de pele, 3–4 semanas; pitiríase versicolor, 1–3 semanas"
+   ],
+   "tags": [],
+   "aps": [
+    {
+     "linhas": [],
+     "rx": {
+      "nome": "Clotrimazol 10 mg/g, creme",
+      "ctrl": "",
+      "uso": "TÓPICO",
+      "opc": [
+       "2x/dia por 3 semanas => Aplicar fina camada na área afetada, com a pele limpa e seca, 2 vezes ao dia por 3 semanas."
+      ]
+     }
+    }
+   ]
+  },
+  "Cetoconazol + betametasona": {
+   "cat": "Pele e tópicos",
+   "via": "Tópica",
+   "sus": "não consta na RENAME 2024.",
+   "apres": "Cetoconazol 20 mg/g + dipropionato de betametasona 0,64 mg/g (0,5 mg/g de betametasona), creme ou pomada",
+   "fx": [
+    "Dose: aplicar fina camada 1 vez ao dia; nos casos graves, 2 vezes ao dia; no máximo 2 semanas"
+   ],
+   "tags": [],
+   "aps": [
+    {
+     "linhas": [],
+     "rx": {
+      "nome": "Cetoconazol 20 mg/g + dipropionato de betametasona 0,64 mg/g, creme",
+      "ctrl": "",
+      "uso": "TÓPICO",
+      "opc": [
+       "1x/dia por 7 dias => Aplicar fina camada na área afetada 1 vez ao dia por 7 dias. Não aplicar no rosto.",
+       "1x/dia por 14 dias => Aplicar fina camada na área afetada 1 vez ao dia por 14 dias. Não aplicar no rosto."
+      ]
+     }
+    }
+   ]
+  },
+  "Betametasona + gentamicina + tolnaftato + clioquinol": {
+   "cat": "Pele e tópicos",
+   "via": "Tópica",
+   "sus": "não consta na RENAME 2024.",
+   "apres": "Betametasona 0,5 mg/g (valerato) + gentamicina 1 mg/g + tolnaftato 10 mg/g + clioquinol 10 mg/g, creme ou pomada",
+   "fx": [
+    "Dose: aplicar fina camada de 12/12 h ou de 8/8 h"
+   ],
+   "tags": [],
+   "aps": [
+    {
+     "linhas": [],
+     "rx": {
+      "nome": "Valerato de betametasona 0,5 mg/g + sulfato de gentamicina 1 mg/g + tolnaftato 10 mg/g + clioquinol 10 mg/g, creme",
+      "ctrl": "atm",
+      "uso": "TÓPICO",
+      "opc": [
+       "12/12 h por 7 dias => Aplicar fina camada na área afetada de 12 em 12 horas por 7 dias. Não aplicar no rosto."
+      ]
+     }
+    }
+   ]
+  },
+  "Clobetasol": {
+   "cat": "Pele e tópicos",
+   "via": "Tópica",
+   "sus": "consta na RENAME 2024 (Especializado; protocolo de psoríase).",
+   "apres": "Propionato de clobetasol 0,05% (0,5 mg/g), creme ou pomada; há solução capilar",
+   "fx": [
+    "Dose: aplicar 1 a 2 vezes ao dia, por até 4 semanas; depois, espaçar ou trocar por corticoide menos potente"
+   ],
+   "tags": [],
+   "aps": [
+    {
+     "linhas": [],
+     "rx": {
+      "nome": "Propionato de clobetasol 0,5 mg/g, creme",
+      "ctrl": "",
+      "uso": "TÓPICO",
+      "opc": [
+       "1x/dia por 14 dias => Aplicar fina camada na área afetada 1 vez ao dia por 14 dias. Não aplicar no rosto, em dobras nem em pele infectada.",
+       "2x/dia por 14 dias => Aplicar fina camada na área afetada 2 vezes ao dia por 14 dias. Não aplicar no rosto, em dobras nem em pele infectada."
+      ]
+     }
+    }
+   ]
+  },
+  "Mometasona creme": {
+   "cat": "Pele e tópicos",
+   "via": "Tópica",
+   "sus": "não consta na RENAME 2024.",
+   "apres": "Furoato de mometasona 0,1% (1 mg/g), creme ou pomada",
+   "fx": [
+    "Dose: aplicar fina camada 1 vez ao dia, sem curativo fechado"
+   ],
+   "tags": [],
+   "aps": [
+    {
+     "linhas": [],
+     "rx": {
+      "nome": "Furoato de mometasona 1 mg/g, creme",
+      "ctrl": "",
+      "uso": "TÓPICO",
+      "opc": [
+       "1x/dia por 7 dias => Aplicar fina camada na área afetada 1 vez ao dia por 7 dias.",
+       "1x/dia por 14 dias => Aplicar fina camada na área afetada 1 vez ao dia por 14 dias."
+      ]
+     }
+    }
+   ]
+  },
+  "Desonida": {
+   "cat": "Pele e tópicos",
+   "via": "Tópica",
+   "sus": "não consta na RENAME 2024.",
+   "apres": "Creme ou gel creme 0,05% (0,5 mg/g); há loção",
+   "fx": [
+    "Adultos: aplicar 1 a 3 vezes ao dia",
+    "Crianças: 1 vez ao dia"
+   ],
+   "tags": [],
+   "aps": [
+    {
+     "linhas": [],
+     "rx": {
+      "nome": "Desonida 0,5 mg/g, creme",
+      "ctrl": "",
+      "uso": "TÓPICO",
+      "opc": [
+       "2x/dia por 7 dias => Aplicar fina camada na área afetada 2 vezes ao dia por 7 dias.",
+       "1x/dia por 7 dias => Aplicar fina camada na área afetada 1 vez ao dia por 7 dias."
+      ]
+     }
+    }
+   ]
+  },
+  "Colagenase": {
+   "cat": "Pele e tópicos",
+   "via": "Tópica",
+   "sus": "não consta na RENAME 2024.",
+   "apres": "Colagenase 0,6 U/g | Colagenase 0,6 U/g + cloranfenicol 1%",
+   "fx": [
+    "Dose: camada de cerca de 2 mm sobre a lesão, 1 vez ao dia (2 vezes, se preciso), com curativo"
+   ],
+   "tags": [],
+   "aps": [
+    {
+     "linhas": [],
+     "rx": {
+      "nome": "Colagenase 0,6 U/g, pomada",
+      "ctrl": "",
+      "uso": "TÓPICO",
+      "opc": [
+       "1x/dia => Depois de limpar a ferida com soro fisiológico, aplicar camada de cerca de 2 mm sobre a área com tecido desvitalizado e cobrir com gaze, 1 vez ao dia, até a ferida ficar limpa."
+      ]
+     }
+    },
+    {
+     "linhas": [],
+     "rx": {
+      "nome": "Colagenase 0,6 U/g + cloranfenicol 10 mg/g, pomada",
+      "ctrl": "atm",
+      "uso": "TÓPICO",
+      "opc": [
+       "1x/dia => Depois de limpar a ferida com soro fisiológico, aplicar camada de cerca de 2 mm sobre a área com tecido desvitalizado e cobrir com gaze, 1 vez ao dia, até a ferida ficar limpa."
+      ]
+     }
+    }
+   ]
+  },
+  "Polissulfato de mucopolissacarídeo": {
+   "cat": "Pele e tópicos",
+   "via": "Tópica",
+   "sus": "não consta na RENAME 2024.",
+   "apres": "Gel ou pomada de 3 mg/g e de 5 mg/g",
+   "fx": [
+    "Dose: aplicar sobre a área 3 a 4 vezes ao dia, espalhando com suavidade"
+   ],
+   "tags": [],
+   "aps": [
+    {
+     "linhas": [],
+     "rx": {
+      "nome": "Polissulfato de mucopolissacarídeo 5 mg/g, gel",
+      "ctrl": "",
+      "uso": "TÓPICO",
+      "opc": [
+       "3x/dia por 7 dias => Aplicar sobre a área afetada 3 vezes ao dia, espalhando com suavidade, por 7 dias. Não aplicar em feridas abertas."
+      ]
+     }
+    }
+   ]
+  },
+  "Ácido fusídico + betametasona": {
+   "cat": "Pele e tópicos",
+   "via": "Tópica",
+   "sus": "não consta na RENAME 2024.",
+   "apres": "Creme: ácido fusídico 20 mg/g + valerato de betametasona 1 mg/g",
+   "fx": [
+    "Dose: aplicar fina camada 2 a 3 vezes ao dia, por até 2 semanas"
+   ],
+   "tags": [],
+   "aps": [
+    {
+     "linhas": [],
+     "rx": {
+      "nome": "Ácido fusídico 20 mg/g + valerato de betametasona 1 mg/g, creme",
+      "ctrl": "atm",
+      "uso": "TÓPICO",
+      "opc": [
+       "2x/dia por 7 dias => Aplicar fina camada na lesão 2 vezes ao dia por 7 dias. Não aplicar perto dos olhos."
+      ]
+     }
+    }
+   ]
+  },
+  "Lidocaína + prilocaína": {
+   "cat": "Procedimentos e profilaxias",
+   "via": "Tópica",
+   "sus": "não consta na RENAME 2024.",
+   "apres": "Creme de 25 mg/g + 25 mg/g (bisnaga de 5 g, com curativos oclusivos)",
+   "fx": [
+    "Pele (adulto): camada espessa, cerca de 1,5–2 g por 10 cm², sob curativo oclusivo, por no mínimo 1 h (máx. 5 h)",
+    "Mucosa genital (adulto): 5–10 g por 5–10 min, sem oclusão",
+    "Crianças: cerca de 1 g por 10 cm², por 1 h; até 2 meses, máx. 1 g; de 3 a 11 meses, máx. 2 g; de 1 a 5 anos, máx. 10 g"
+   ],
+   "tags": [],
+   "aps": [
+    {
+     "linhas": [
+      "LIDOCAÍNA + PRILOCAÍNA CREME: CAMADA ESPESSA (2 G POR 10 CM²) SOB CURATIVO OCLUSIVO, 1 HORA ANTES DO PROCEDIMENTO"
+     ],
+     "rx": {
+      "nome": "Lidocaína 25 mg/g + prilocaína 25 mg/g, creme — 1 bisnaga de 5 g",
+      "ctrl": "",
+      "uso": "TÓPICO",
+      "opc": [
+       "1 h antes do procedimento => Aplicar camada espessa do creme sobre a pele do local indicado, sem espalhar, e cobrir com o curativo oclusivo 1 hora antes do procedimento. Não aplicar em pele ferida."
+      ]
+     }
+    }
+   ]
+  },
+  "Nistatina vaginal": {
+   "cat": "Urinário e ginecológico",
+   "via": "Vaginal",
+   "sus": "o creme vaginal não consta na RENAME 2024 (no componente Básico há miconazol creme vaginal).",
+   "apres": "Creme vaginal de 25.000 UI/g (bisnaga de 60 g, com 14 aplicadores de 4 g = 100.000 UI)",
+   "fx": [
+    "Dose: 1 aplicador cheio (100.000 UI) à noite, ao deitar, por 14 dias"
+   ],
+   "tags": [],
+   "aps": [
+    {
+     "linhas": [],
+     "rx": {
+      "nome": "Nistatina 25.000 UI/g, creme vaginal — com aplicadores",
+      "ctrl": "",
+      "uso": "VAGINAL",
+      "opc": [
+       "À noite por 14 dias => Aplicar 1 aplicador cheio por via vaginal à noite, ao deitar, por 14 dias."
+      ]
+     }
+    }
+   ]
+  },
+  "Clotrimazol vaginal": {
+   "cat": "Urinário e ginecológico",
+   "via": "Vaginal",
+   "sus": "não consta na RENAME 2024.",
+   "apres": "Creme vaginal 1% (10 mg/g) | Creme vaginal 2% (20 mg/g) | Comprimido vaginal 500 mg",
+   "fx": [
+    "Creme 1% (10 mg/g): 1 aplicador à noite, ao deitar, por 6 dias",
+    "Creme 2% (20 mg/g): 1 aplicador à noite, ao deitar, por 3 dias",
+    "Comprimido ou cápsula vaginal de 500 mg: dose única, à noite"
+   ],
+   "tags": [],
+   "aps": [
+    {
+     "linhas": [],
+     "rx": {
+      "nome": "Clotrimazol 10 mg/g, creme vaginal — com 6 aplicadores",
+      "ctrl": "",
+      "uso": "VAGINAL",
+      "opc": [
+       "À noite por 6 dias => Aplicar 1 aplicador cheio por via vaginal à noite, ao deitar, por 6 dias."
+      ]
+     }
+    },
+    {
+     "linhas": [],
+     "rx": {
+      "nome": "Clotrimazol 20 mg/g, creme vaginal — com 3 aplicadores",
+      "ctrl": "",
+      "uso": "VAGINAL",
+      "opc": [
+       "À noite por 3 dias => Aplicar 1 aplicador cheio por via vaginal à noite, ao deitar, por 3 dias."
+      ]
+     }
+    },
+    {
+     "linhas": [],
+     "rx": {
+      "nome": "Clotrimazol 500 mg, comprimido vaginal — com aplicador",
+      "ctrl": "",
+      "uso": "VAGINAL",
+      "opc": [
+       "Dose única à noite => Introduzir 1 comprimido por via vaginal à noite, ao deitar, em dose única."
+      ]
+     }
+    }
+   ]
+  },
+  "Fenticonazol": {
+   "cat": "Urinário e ginecológico",
+   "via": "Vaginal",
+   "sus": "não consta na RENAME 2024.",
+   "apres": "Creme vaginal 2% (20 mg/g) | Óvulo 600 mg",
+   "fx": [
+    "Creme vaginal 2% (20 mg/g): 1 aplicador cheio (5 g) à noite, ao deitar, por 7 dias seguidos",
+    "Óvulo de 600 mg: 1 óvulo à noite, ao deitar, em dose única"
+   ],
+   "tags": [],
+   "aps": [
+    {
+     "linhas": [],
+     "rx": {
+      "nome": "Nitrato de fenticonazol 20 mg/g, creme vaginal — com 7 aplicadores",
+      "ctrl": "",
+      "uso": "VAGINAL",
+      "opc": [
+       "À noite por 7 dias => Aplicar 1 aplicador cheio por via vaginal à noite, ao deitar, por 7 dias seguidos."
+      ]
+     }
+    },
+    {
+     "linhas": [],
+     "rx": {
+      "nome": "Nitrato de fenticonazol 600 mg, óvulo vaginal — com aplicador",
+      "ctrl": "",
+      "uso": "VAGINAL",
+      "opc": [
+       "Dose única à noite => Introduzir 1 óvulo por via vaginal à noite, ao deitar, em dose única."
+      ]
+     }
+    }
+   ]
+  },
+  "Moxifloxacino colírio": {
+   "cat": "Olhos",
+   "via": "Oftálmica",
+   "sus": "não consta na RENAME 2024.",
+   "apres": "Solução oftálmica 0,5% (5 mg/mL)",
+   "fx": [
+    "Dose: 1 gota no olho afetado 3 vezes ao dia, por 7 dias"
+   ],
+   "tags": [],
+   "aps": [
+    {
+     "linhas": [],
+     "rx": {
+      "nome": "Cloridrato de moxifloxacino 5 mg/mL, solução oftálmica",
+      "ctrl": "atm",
+      "uso": "OFTÁLMICO",
+      "opc": [
+       "1 gota 3x/dia por 7 dias => Pingar 1 gota no olho afetado 3 vezes ao dia por 7 dias. Não usar lentes de contato durante o tratamento."
+      ]
+     }
+    }
+   ]
+  },
+  "Tobramicina + dexametasona colírio": {
+   "cat": "Olhos",
+   "via": "Oftálmica",
+   "sus": "não consta na RENAME 2024.",
+   "apres": "Suspensão oftálmica de tobramicina 3 mg/mL + dexametasona 1 mg/mL (5 mL); há pomada oftálmica",
+   "fx": [
+    "Dose: 1–2 gotas a cada 4–6 h; nas primeiras 24–48 h, até de 2/2 h; reduzir conforme a melhora"
+   ],
+   "tags": [
+    "Corticoide ocular: só com diagnóstico firmado"
+   ],
+   "aps": [
+    {
+     "linhas": [],
+     "rx": {
+      "nome": "Tobramicina 3 mg/mL + dexametasona 1 mg/mL, suspensão oftálmica",
+      "ctrl": "atm",
+      "uso": "OFTÁLMICO",
+      "opc": [
+       "1 gota 6/6 h por 7 dias => Agitar o frasco e pingar 1 gota no olho afetado de 6 em 6 horas por 7 dias. Não usar lentes de contato durante o tratamento."
+      ]
+     }
+    }
+   ]
+  },
+  "Cetotifeno colírio": {
+   "cat": "Olhos",
+   "via": "Oftálmica",
+   "sus": "não consta na RENAME 2024.",
+   "apres": "Solução oftálmica de 0,25 mg/mL (5 mL)",
+   "fx": [
+    "Dose (a partir de 3 anos): 1 gota em cada olho 2 vezes ao dia, pela manhã e à noite; máx. 4 vezes ao dia"
+   ],
+   "tags": [],
+   "aps": [
+    {
+     "linhas": [],
+     "rx": {
+      "nome": "Fumarato de cetotifeno 0,25 mg/mL, solução oftálmica",
+      "ctrl": "",
+      "uso": "OFTÁLMICO",
+      "opc": [
+       "1 gota 2x/dia => Pingar 1 gota em cada olho 2 vezes ao dia, pela manhã e à noite."
+      ]
+     }
+    }
+   ]
+  }
+ },
+ "ped": {}
+}

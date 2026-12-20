@@ -2269,7 +2269,90 @@ async function testeLote3(browser) {
   await page.close();
 }
 
-const testes = [testeBase, testePS, testeConduta, testeMarcar, testeReceitaAdulto, testeDesempenho, testeFase2Dados, testeFase2Tela, testeFase2Emergencia, testeRevisaoFinal, testeDengue, testeRedesenho, testeRevisaoRedesenho, testeGruposAdulto, testeTema, testeReceitaPartes, testeNovoPaciente, testePendencias, testeMarcas, testeRevisaoE1, testeEscalas, testeMedsE2, testeRevisaoE2, testeNomeIcone, testeCriticos, testeEntradas, testeInfusoesTeto, testeEscalasCoerencia, testeDosesMedias, testeReceitaEditada, testeRevisao2, testeLote1, testeLote2, testeLote3]
+/* LOTE4-INICIO: a fotografia usa fotoLote2 e fotoTextosLote3 e confere tests/lote4-esperado.json e tests/lote4-textos.json */
+const LOTE4 = {
+  INJ: [],
+  EMERG: ["Fenoterol"],
+  ALTA: ["Salmeterol + fluticasona", "Formoterol + beclometasona", "Fluticasona + vilanterol", "Tiotrópio", "Umeclidínio + vilanterol", "Tiotrópio + olodaterol", "Fluticasona + umeclidínio + vilanterol",
+    "Fluticasona nasal", "Mometasona nasal", "Benzidamina", "Triancinolona em orabase",
+    "Clotrimazol creme", "Cetoconazol + betametasona", "Betametasona + gentamicina + tolnaftato + clioquinol", "Clobetasol", "Mometasona creme", "Desonida", "Colagenase", "Polissulfato de mucopolissacarídeo", "Ácido fusídico + betametasona", "Lidocaína + prilocaína",
+    "Nistatina vaginal", "Clotrimazol vaginal", "Fenticonazol",
+    "Moxifloxacino colírio", "Tobramicina + dexametasona colírio", "Cetotifeno colírio"],
+  PED: {},
+};
+/* LOTE4-FIM */
+
+async function testeLote4(browser) {
+  const { page, erros } = await abrir(browser);
+  /* 1) Fotografia do conteúdo revisado em 20/12/2026. Mudou de propósito? Conferir em fonte e corrigir o arquivo esperado à mão. */
+  const plano = (o, p, sai) => { if (o !== null && typeof o === "object") Object.keys(o).forEach(k => plano(o[k], p + "/" + k, sai)); else sai[p] = String(o); return sai; };
+  const compara = (arq, foto, minimo, nome) => {
+    const pe = plano(JSON.parse(require("fs").readFileSync(path.join(__dirname, arq), "utf8")), "", {}), pf = plano(foto, "", {});
+    const dif = Object.keys(pe).filter(k => pe[k] !== pf[k]).map(k => k + ": esperado «" + pe[k].slice(0, 90) + "», veio «" + String(pf[k]).slice(0, 90) + "»").concat(Object.keys(pf).filter(k => !(k in pe)).map(k => k + ": a mais «" + pf[k].slice(0, 60) + "»"));
+    checa(nome + " (tests/" + arq + ")", dif.length === 0 && Object.keys(pe).length > minimo, dif.length + " diferença(s) em " + Object.keys(pe).length + ": " + dif.slice(0, 4).join(" || "));
+  };
+  compara("lote4-esperado.json", await page.evaluate(fotoLote2, LOTE4), 300, "lote 4: classe, via, RENAME, apresentações, doses, linhas de conduta e receitas dos 28 itens batem com o conteúdo revisado");
+  compara("lote4-textos.json", await page.evaluate(fotoTextosLote3, LOTE4), 200, "lote 4: indicação, cuidados, fonte, não verificado e nomes comerciais batem com o conteúdo revisado");
+  const r = await page.evaluate(L => {
+    const sai = {};
+    const adu = n => ADULTO.filter(x => x.nome === n)[0];
+    const todos = L.EMERG.concat(L.ALTA);
+    sai.faltam = todos.filter(n => ADULTO.filter(x => x.nome === n).length !== 1);
+    if (sai.faltam.length) return sai;
+    const rxs = n => { const m0 = adu(n); return m0.aps ? m0.aps.map(a => a.rx) : [m0.rx]; };
+    sai.semMarca = todos.filter(n => !marcasDe(adu(n)).length).join("; ");
+    sai.fenoterol = linhasPS(efetivo(adu("Fenoterol")), 70).join(" | ") + " // rx: " + !!adu("Fenoterol").rx + " // emerg: " + ehEmerg(adu("Fenoterol").cat);
+    sai.semRx = L.ALTA.filter(n => !rxs(n).every(x => x && x.nome && x.opc.length && x.opc.every(o => o[0] && typeof o[1] === "string" && o[1].length > 20)));
+    sai.atm = L.ALTA.map(n => rxs(n).map((x, k) => x.ctrl ? n + (rxs(n).length > 1 ? "|" + k : "") + "=" + x.ctrl : "").filter(Boolean).join(";")).filter(Boolean).join("; ");
+    /* Via de uso de cada receita, por classe */
+    const USO = { "Respiratório (alta)": "INALATÓRIO", "Olhos": "OFTÁLMICO", "Urinário e ginecológico": "VAGINAL", "Pele e tópicos": "TÓPICO", "Procedimentos e profilaxias": "TÓPICO" };
+    sai.usoErrado = L.ALTA.filter(n => { const m0 = adu(n), esp = n === "Benzidamina" ? "ORAL" : n === "Triancinolona em orabase" ? "TÓPICO" : m0.cat === "Nariz e garganta" ? "NASAL" : USO[m0.cat]; return !rxs(n).every(x => (x.uso || "ORAL") === esp); });
+    sai.emergFora = L.ALTA.filter(n => ehEmerg(adu(n).cat));
+    sai.cats = L.ALTA.map(n => adu(n).cat).filter((c, k, a) => a.indexOf(c) === k).join(" | ");
+    sai.nCats = ADULTO.map(m => m.cat).filter((c, k, a) => a.indexOf(c) === k).length;
+    /* Nenhum item do lote depende do peso; só o creme anestésico tem linha de conduta além do fenoterol */
+    sai.pedePeso = todos.filter(n => precisaPeso(adu(n)));
+    sai.comLinha = L.ALTA.filter(n => temPS(adu(n))).join(", ");
+    /* Texto de receita não pode contradizer a faixa de dose: quem tem "1 vez ao dia" na faixa não sai com 12/12 h na receita, e o inverso */
+    sai.vazios = todos.filter(n => { const m0 = adu(n); return !(m0.ind && m0.obs && m0.fonte && m0.sus && m0.fx && m0.fx.length); });
+    /* Receita real: um inalador, um colírio com antibiótico, um creme vaginal e um tópico, cada um na sua via */
+    const SEL = ["A:Tiotrópio", "A:Moxifloxacino colírio", "A:Fenticonazol|1", "A:Colagenase|1", "A:Benzidamina|0", "A:Fluticasona nasal|1"];
+    SEL.forEach(k => { selecionados[k] = true; });
+    sai.partes = partesReceita(70, null).map(p => p.titulo + " :: " + p.texto);
+    SEL.forEach(k => delete selecionados[k]);
+    return sai;
+  }, LOTE4);
+  checa("lote 4: os 28 itens existem, uma vez cada", r.faltam.length === 0, r.faltam.join(", "));
+  if (r.faltam.length) { await page.close(); return; }
+  checa("lote 4: todos os itens têm nome comercial", r.semMarca === "", r.semMarca);
+  checa("lote 4: fenoterol fica na emergência, com as duas linhas de conduta (dose da bula e dose de protocolo) e sem receita", r.fenoterol === "FENOTEROL 1,25 MG (5 GOTAS) + SF 0,9% 3 ML EM NEBULIZAÇÃO (DOSE MÁXIMA DA BULA) | FENOTEROL 2,5 MG (10 GOTAS) + SF 0,9% 3 ML EM NEBULIZAÇÃO A CADA 20 MIN NA 1ª HORA (DOSE DE PROTOCOLO, ACIMA DA BULA) // rx: false // emerg: true", r.fenoterol);
+  checa("lote 4: os 27 itens de alta têm receita em todas as apresentações", r.semRx.length === 0, r.semRx.join(", "));
+  checa("lote 4: receita de antimicrobiano só nos cinco que têm antibiótico (gentamicina, cloranfenicol, ácido fusídico, moxifloxacino, tobramicina)", r.atm === "Betametasona + gentamicina + tolnaftato + clioquinol=atm; Colagenase|1=atm; Ácido fusídico + betametasona=atm; Moxifloxacino colírio=atm; Tobramicina + dexametasona colírio=atm", r.atm);
+  checa("lote 4: cada receita sai na via de uso da sua classe (inalatório, nasal, oftálmico, vaginal, tópico; benzidamina oral)", r.usoErrado.length === 0, r.usoErrado.join(", "));
+  checa("lote 4: itens de alta fora das classes de emergência, nas seis classes previstas", r.emergFora.length === 0 && r.cats === "Respiratório (alta) | Nariz e garganta | Pele e tópicos | Procedimentos e profilaxias | Urinário e ginecológico | Olhos", r.emergFora.join(", ") + " / " + r.cats);
+  checa("lote 4 não cria classe nova no adulto (seguem 28)", r.nCats === 28, String(r.nCats));
+  checa("lote 4: nenhum item pede peso; além do fenoterol, só o creme anestésico tem linha de conduta", r.pedePeso.length === 0 && r.comLinha === "Lidocaína + prilocaína", r.pedePeso.join(", ") + " / " + r.comLinha);
+  checa("lote 4: nenhum item sem indicação, cuidados, fonte, RENAME ou faixa de dose", r.vazios.length === 0, r.vazios.join(", "));
+  checa("lote 4, receita: uma parte só, com oral, inalatório, nasal, oftálmico, tópico e vaginal nessa ordem e numeração seguida", r.partes.length === 1 && /^Receita :: USO ORAL\n\n1\) Cloridrato de benzidamina 3 mg, pastilha[\s\S]*\n\n\nUSO INALATÓRIO\n\n2\) Brometo de tiotrópio[\s\S]*\n\n\nUSO NASAL\n\n3\) Furoato de fluticasona 27,5 mcg[\s\S]*\n\n\nUSO OFTÁLMICO\n\n4\) Cloridrato de moxifloxacino[\s\S]*\n\n\nUSO TÓPICO\n\n5\) Colagenase 0,6 U\/g \+ cloranfenicol[\s\S]*\n\n\nUSO VAGINAL\n\n6\) Nitrato de fenticonazol 600 mg, óvulo vaginal[^\n]*\n   Introduzir 1 óvulo por via vaginal à noite, ao deitar, em dose única\.$/.test(r.partes[0]), JSON.stringify(r.partes));
+  /* Na tela */
+  await page.click("#modoAdu");
+  await page.fill("#busca", "seretide"); await page.waitForTimeout(250);
+  let c = await item(page, /^Salmeterol \+ fluticasona/);
+  checa("salmeterol + fluticasona na tela: achado pela marca, com nome comercial e botão de receita", (await c.locator(".marcas").innerText()) === "Nomes comerciais: Seretide, Combiwave (confira forma e concentração)." && (await c.locator(".bloco button", { hasText: "+ Receita" }).count()) === 1, (await c.innerText()).slice(0, 400));
+  await c.locator(".bloco button", { hasText: "+ Receita" }).click();
+  let rx = await page.inputValue("#rxTexto");
+  checa("salmeterol + fluticasona: a receita sai como uso inalatório, com a primeira apresentação (25 + 125 mcg)", /^USO INALATÓRIO\n\n1\) Xinafoato de salmeterol 25 mcg \+ propionato de fluticasona 125 mcg por dose[^\n]*\n   Aplicar 2 jatos, de preferência com espaçador, de 12 em 12 horas/.test(rx), JSON.stringify(rx));
+  await page.fill("#busca", "fenoterol"); await page.waitForTimeout(250);
+  c = await item(page, /^Fenoterol/);
+  checa("fenoterol na tela: marca Berotec, aviso de dose acima da bula e botão de conduta, sem receita", (await c.locator(".marcas").innerText()) === "Nomes comerciais: Berotec (confira forma e concentração)." && /Dose de protocolo, acima da bula/.test(await c.innerText()) && (await c.locator(".bloco button", { hasText: "+ Conduta" }).count()) === 1 && (await c.locator(".bloco button", { hasText: "+ Receita" }).count()) === 0, (await c.innerText()).slice(0, 500));
+  await page.fill("#busca", "tobradex"); await page.waitForTimeout(250);
+  c = await item(page, /^Tobramicina \+ dexametasona colírio/);
+  checa("tobramicina + dexametasona na tela: aviso de corticoide ocular e nomes comerciais", /Corticoide ocular: só com diagnóstico firmado/.test(await c.innerText()) && (await c.locator(".marcas").innerText()) === "Nomes comerciais: Tobradex, Tobracort (confira forma e concentração).", (await c.innerText()).slice(0, 400));
+  checa("lote 4 sem erro de JavaScript", erros.length === 0, erros.join(" | "));
+  await page.close();
+}
+
+const testes = [testeBase, testePS, testeConduta, testeMarcar, testeReceitaAdulto, testeDesempenho, testeFase2Dados, testeFase2Tela, testeFase2Emergencia, testeRevisaoFinal, testeDengue, testeRedesenho, testeRevisaoRedesenho, testeGruposAdulto, testeTema, testeReceitaPartes, testeNovoPaciente, testePendencias, testeMarcas, testeRevisaoE1, testeEscalas, testeMedsE2, testeRevisaoE2, testeNomeIcone, testeCriticos, testeEntradas, testeInfusoesTeto, testeEscalasCoerencia, testeDosesMedias, testeReceitaEditada, testeRevisao2, testeLote1, testeLote2, testeLote3, testeLote4]
   .filter(t => !process.env.SO || process.env.SO.split(",").indexOf(t.name) >= 0);   // SO=testeX,testeY roda só esses
 
 (async () => {

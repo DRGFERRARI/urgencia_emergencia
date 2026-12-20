@@ -1,0 +1,285 @@
+{
+ "adulto": {
+  "Fenoterol": {
+   "ind": "Crise de asma e exacerbação de DPOC, quando não há salbutamol.",
+   "obs": "A dose usada nos prontos-socorros brasileiros é maior que a da bula. Preferir o salbutamol quando houver. Taquicardia, tremor e hipocalemia. Associar ipratrópio na crise grave. Na DPOC, nebulizar com ar comprimido, não com oxigênio. Contraindicado na cardiomiopatia hipertrófica obstrutiva e nas taquiarritmias (bula); cautela na doença coronariana e no hipertireoidismo.",
+   "fonte": "bula Berotec (Boehringer); diretrizes da SBPT para o manejo da asma (2012).",
+   "nv": "dose de 10 gotas da diretriz da SBPT de 2012 (texto não reaberto neste lote).",
+   "apresPai": "Solução para nebulização (gotas) 5 mg/mL: 20 gotas por mL, 0,25 mg por gota",
+   "kg": false,
+   "marcas": "Berotec",
+   "obsAp": ""
+  },
+  "Salmeterol + fluticasona": {
+   "ind": "Manutenção da asma não controlada só com corticoide inalatório; DPOC com exacerbações.",
+   "obs": "Não serve para alívio da crise: manter um broncodilatador de ação curta para resgate. Enxaguar a boca após o uso (candidíase oral e rouquidão). Na DPOC, o corticoide inalatório aumenta o risco de pneumonia; o GOLD prefere o broncodilatador duplo e, havendo indicação de corticoide, a terapia tripla. Tremor, palpitação e cãibras. A bula traz dose para crianças a partir de 4 anos (2 jatos de 25 + 50 mcg de 12/12 h).",
+   "fonte": "bula Seretide Spray (GSK, cópia); GINA 2025; GOLD 2026.",
+   "nv": "posologia do pó (Diskus): a bula do Diskus não foi aberta.",
+   "apresPai": "",
+   "kg": false,
+   "marcas": "Seretide | Combiwave",
+   "obsAp": " |  |  | "
+  },
+  "Formoterol + beclometasona": {
+   "ind": "Asma em adultos: manutenção, ou manutenção e alívio com o mesmo inalador; DPOC com exacerbações.",
+   "obs": "A bula não recomenda o uso em crianças. A beclometasona deste produto é de partículas extrafinas, mais potente que a comum: não trocar jato por jato com outros sprays de beclometasona. Enxaguar a boca após o uso. Tremor e palpitação. Precisar do alívio todos os dias indica asma mal controlada.",
+   "fonte": "bula Fostair spray 6 + 100 mcg (Chiesi, cópia); GINA 2025.",
+   "nv": "se a apresentação de 6 + 200 mcg pode ser usada para alívio (bula dessa concentração não aberta).",
+   "apresPai": "Aerossol de 6 + 100 mcg por jato (120 doses); há também pó para inalação e a concentração de 6 + 200 mcg",
+   "kg": false,
+   "marcas": "Fostair",
+   "obsAp": ""
+  },
+  "Fluticasona + vilanterol": {
+   "ind": "Manutenção da asma a partir de 12 anos; DPOC em adultos.",
+   "obs": "Sempre no mesmo horário; não passar de 1 inalação por dia. Não serve para alívio da crise. Enxaguar a boca após o uso. Na DPOC, o corticoide inalatório aumenta o risco de pneumonia.",
+   "fonte": "bula Relvar Ellipta (GSK, cópia).",
+   "nv": "",
+   "apresPai": "",
+   "kg": false,
+   "marcas": "Relvar Ellipta",
+   "obsAp": " | "
+  },
+  "Tiotrópio": {
+   "ind": "Manutenção da DPOC; asma a partir de 6 anos, como adjuvante quando o corticoide inalatório com broncodilatador de longa ação não controla.",
+   "obs": "Não serve para alívio da crise. Boca seca é o efeito mais comum. Cautela no glaucoma de ângulo fechado, no aumento da próstata e na obstrução do colo da bexiga; não deixar a névoa atingir os olhos. Na asma, o benefício aparece depois de várias doses. Ensinar a montar o cartucho e a girar a base antes de cada uso.",
+   "fonte": "bula Spiriva Respimat (Boehringer, cópia); GOLD 2026; GINA 2025.",
+   "nv": "",
+   "apresPai": "Solução para inalação de 2,5 mcg por acionamento, com inalador Respimat (60 acionamentos = 30 dias)",
+   "kg": false,
+   "marcas": "Spiriva Respimat",
+   "obsAp": ""
+  },
+  "Umeclidínio + vilanterol": {
+   "ind": "Manutenção da DPOC com dois broncodilatadores de longa ação.",
+   "obs": "Não é para asma nem para alívio da crise. Boca seca, palpitação e tremor. Cautela no glaucoma de ângulo fechado, na retenção urinária e na doença cardíaca grave. Sem ajuste de dose no idoso, na insuficiência renal e na insuficiência hepática leve a moderada.",
+   "fonte": "bula Anoro Ellipta (GSK, cópia); GOLD 2026.",
+   "nv": "",
+   "apresPai": "Pó para inalação (Ellipta) de 62,5 + 25 mcg por dose (7 ou 30 doses)",
+   "kg": false,
+   "marcas": "Anoro Ellipta",
+   "obsAp": ""
+  },
+  "Tiotrópio + olodaterol": {
+   "ind": "Manutenção da DPOC com dois broncodilatadores de longa ação.",
+   "obs": "Não é para asma nem para alívio da crise. Boca seca, palpitação e tremor. Cautela no glaucoma de ângulo fechado, no aumento da próstata e na doença cardíaca; não deixar a névoa atingir os olhos. Uso com acompanhamento cuidadoso na insuficiência renal moderada a grave (bula).",
+   "fonte": "bula Spiolto (Boehringer, cópia); GOLD 2026.",
+   "nv": "",
+   "apresPai": "Solução para inalação de 2,5 + 2,5 mcg por acionamento, com inalador Respimat (60 acionamentos = 30 dias)",
+   "kg": false,
+   "marcas": "Spiolto",
+   "obsAp": ""
+  },
+  "Fluticasona + umeclidínio + vilanterol": {
+   "ind": "DPOC com exacerbações apesar do tratamento com dois broncodilatadores (terapia tripla em um inalador).",
+   "obs": "Não serve para alívio da crise. O benefício do corticoide inalatório na DPOC é maior com eosinófilos de 300/mm³ ou mais e pequeno abaixo de 100/mm³ (GOLD). Risco de pneumonia; enxaguar a boca após o uso. Cautela no glaucoma de ângulo fechado e na retenção urinária.",
+   "fonte": "bula Trelegy (GSK, cópia); GOLD 2026.",
+   "nv": "corte de eosinófilos do GOLD (relatório não reaberto neste lote).",
+   "apresPai": "Pó para inalação (Ellipta) de 100 + 62,5 + 25 mcg por dose (14 ou 30 doses)",
+   "kg": false,
+   "marcas": "Trelegy",
+   "obsAp": ""
+  },
+  "Fluticasona nasal": {
+   "ind": "Rinite alérgica.",
+   "obs": "Efeito pleno depois de alguns dias de uso regular. Epistaxe e irritação nasal: direcionar o jato para a parede lateral, longe do septo. Crianças: o propionato tem dose de bula de 4 a 11 anos (1 jato em cada narina 1 vez ao dia) e o furoato é indicado a partir de 2 anos.",
+   "fonte": "bulas Flixonase e Avamys (cópias).",
+   "nv": "dose pediátrica do furoato (trecho da bula não lido).",
+   "apresPai": "",
+   "kg": false,
+   "marcas": "Flixonase | Plurair | Avamys",
+   "obsAp": " | "
+  },
+  "Mometasona nasal": {
+   "ind": "Rinite alérgica; rinossinusite aguda a partir de 12 anos (adjuvante); pólipos nasais em adultos.",
+   "obs": "Efeito pleno depois de alguns dias de uso regular. Epistaxe e irritação nasal: direcionar o jato para a parede lateral, longe do septo. Agitar o frasco; antes do primeiro uso, acionar até sair um jato uniforme.",
+   "fonte": "bula Nasonex (Organon, cópia).",
+   "nv": "",
+   "apresPai": "Suspensão nasal de 50 mcg por jato (60 ou 120 doses)",
+   "kg": false,
+   "marcas": "Nasonex",
+   "obsAp": ""
+  },
+  "Benzidamina": {
+   "ind": "Dor de garganta, aftas e inflamações da boca; depois de procedimentos dentários.",
+   "obs": "Alívio dos sintomas; não trata a causa. Dormência passageira na boca. A pastilha não deve ser partida nem mastigada. Não confundir com a benzidamina de uso ginecológico (pó e solução concentrada).",
+   "fonte": "bula Flogoral pastilhas (Aché); tabela de preços da Anvisa (apresentações).",
+   "nv": "posologia do colutório e do spray (bulas não abertas).",
+   "apresPai": "",
+   "kg": false,
+   "marcas": "Flogoral | Ciflogex",
+   "obsAp": " | "
+  },
+  "Triancinolona em orabase": {
+   "ind": "Aftas e lesões inflamatórias ou ulceradas da boca por trauma.",
+   "obs": "Não esfregar: a pasta se desfaz e fica arenosa. Não usar em infecção da boca por fungo, vírus (herpes) ou bactéria. Sem melhora em 7 dias, reavaliar a lesão.",
+   "fonte": "bula Omcilon-A Orabase (cópia).",
+   "nv": "",
+   "apresPai": "Acetonida de triancinolona 1 mg/g em pasta para uso bucal (bisnaga de 10 g)",
+   "kg": false,
+   "marcas": "Omcilon-A Orabase",
+   "obsAp": ""
+  },
+  "Clotrimazol creme": {
+   "ind": "Micoses de pele (pés, corpo, virilha e dobras), candidíase cutânea e pitiríase versicolor.",
+   "obs": "Não parar quando os sintomas somem: completar o tempo de tratamento. Secar bem a pele antes de aplicar, sobretudo entre os dedos.",
+   "fonte": "bula Canesten creme (Bayer, cópia).",
+   "nv": "",
+   "apresPai": "Creme 1% (10 mg/g)",
+   "kg": false,
+   "marcas": "Canesten",
+   "obsAp": ""
+  },
+  "Cetoconazol + betametasona": {
+   "ind": "Micoses de pele com inflamação intensa (tinha inflamatória, candidíase de dobras, dermatite seborreica), por curto prazo.",
+   "obs": "Contém corticoide potente: não usar na face nem na área de fraldas, e não prolongar (atrofia, estrias, micose mascarada). Depois de ceder a inflamação, completar o tratamento com antifúngico sozinho. Em menores de 12 anos, pequenas quantidades (bula).",
+   "fonte": "bula Candicort (Aché, cópia).",
+   "nv": "",
+   "apresPai": "Cetoconazol 20 mg/g + dipropionato de betametasona 0,64 mg/g (0,5 mg/g de betametasona), creme ou pomada",
+   "kg": false,
+   "marcas": "Candicort",
+   "obsAp": ""
+  },
+  "Betametasona + gentamicina + tolnaftato + clioquinol": {
+   "ind": "Dermatoses inflamatórias com infecção por bactéria ou fungo, associada ou suspeita.",
+   "obs": "Com diagnóstico claro, preferir um agente só. Uso por curto prazo; não aplicar na face, em área extensa nem sob curativo fechado. O clioquinol mancha a roupa. Não usar nos olhos. Em área extensa ou pele lesada, a gentamicina pode ser absorvida.",
+   "fonte": "bula Quadriderm creme (cópia); IN Anvisa 360/2025 (gentamicina).",
+   "nv": "",
+   "apresPai": "Betametasona 0,5 mg/g (valerato) + gentamicina 1 mg/g + tolnaftato 10 mg/g + clioquinol 10 mg/g, creme ou pomada",
+   "kg": false,
+   "marcas": "Quadriderm",
+   "obsAp": ""
+  },
+  "Clobetasol": {
+   "ind": "Dermatoses que não respondem a corticoides menos potentes: psoríase em placas, líquen plano, lúpus discoide, eczema crônico espessado.",
+   "obs": "Corticoide de potência muito alta. Contraindicado em menores de 1 ano. Não usar na face, em dobras, na área de fraldas, em lesão infectada, na rosácea nem na acne. Menor área e menor tempo possíveis: atrofia, estrias e supressão do eixo com uso extenso ou sob oclusão.",
+   "fonte": "bula Psorex pomada (GSK, cópia).",
+   "nv": "",
+   "apresPai": "Propionato de clobetasol 0,05% (0,5 mg/g), creme ou pomada; há solução capilar",
+   "kg": false,
+   "marcas": "Psorex",
+   "obsAp": ""
+  },
+  "Mometasona creme": {
+   "ind": "Dermatites e eczemas (atópica, de contato) e psoríase.",
+   "obs": "Corticoide potente, de aplicação única diária. Curto prazo; cautela na face e em dobras. Não usar em lesão infectada.",
+   "fonte": "bula Elocom (cópia; a marca não tem mais registro ativo, há genéricos e similares).",
+   "nv": "idade mínima e duração máxima em crianças.",
+   "apresPai": "Furoato de mometasona 0,1% (1 mg/g), creme ou pomada",
+   "kg": false,
+   "marcas": "Topison",
+   "obsAp": ""
+  },
+  "Desonida": {
+   "ind": "Dermatites em áreas delicadas (face, pálpebras, dobras): seborreica, atópica e de contato.",
+   "obs": "Corticoide de baixa potência, o mais adequado para face e dobras; mesmo assim, por poucos dias. A bula do Adinos permite o uso a partir de 3 meses de idade. Não usar em lesão infectada, na rosácea nem na dermatite perioral.",
+   "fonte": "bula Adinos (Aché, cópia).",
+   "nv": "limite de 5 a 7 dias na face (prática, sem fonte aberta).",
+   "apresPai": "Creme ou gel creme 0,05% (0,5 mg/g); há loção",
+   "kg": false,
+   "marcas": "Adinos",
+   "obsAp": ""
+  },
+  "Colagenase": {
+   "ind": "Limpeza enzimática de feridas com tecido necrótico ou fibrina: úlceras de pressão e de perna, queimaduras.",
+   "obs": "Antes de aplicar, limpar com soro fisiológico e retirar o material solto; manter a ferida úmida. Detergentes, sabões, hexaclorofeno, soluções ácidas e antissépticos com metais pesados (prata, mercúrio) inativam a enzima. Proteger a pele em volta. Suspender quando não houver mais tecido desvitalizado. Não substitui o desbridamento cirúrgico da necrose extensa.",
+   "fonte": "bulas Kollagenase (Cristália) e Iruxol Mono (Abbott), cópias; IN Anvisa 360/2025 (cloranfenicol).",
+   "nv": "",
+   "apresPai": "",
+   "kg": false,
+   "marcas": "Kollagenase | Iruxol Mono | Iruxol",
+   "obsAp": " | "
+  },
+  "Polissulfato de mucopolissacarídeo": {
+   "ind": "Hematomas, contusões, flebite superficial e infiltração depois de punção venosa.",
+   "obs": "Não aplicar em ferida aberta, mucosas nem olhos. Na flebite, não massagear.",
+   "fonte": "tabela de preços da Anvisa (apresentações do Hirudoid).",
+   "nv": "posologia e contraindicações (bula não aberta).",
+   "apresPai": "Gel ou pomada de 3 mg/g e de 5 mg/g",
+   "kg": false,
+   "marcas": "Hirudoid | Topcoid",
+   "obsAp": ""
+  },
+  "Ácido fusídico + betametasona": {
+   "ind": "Eczema ou dermatite com infecção bacteriana secundária.",
+   "obs": "Curto prazo, para não selecionar estafilococo resistente. Não aplicar perto dos olhos, na acne, na rosácea nem em infecção só por fungo ou vírus. Sem infecção, usar o corticoide sozinho; sem inflamação, o antibiótico sozinho.",
+   "fonte": "bula Verutex B (LEO Pharma, cópia); IN Anvisa 360/2025.",
+   "nv": "limite de 2 semanas de uso (trecho da bula não lido).",
+   "apresPai": "Creme: ácido fusídico 20 mg/g + valerato de betametasona 1 mg/g",
+   "kg": false,
+   "marcas": "Verutex B",
+   "obsAp": ""
+  },
+  "Lidocaína + prilocaína": {
+   "ind": "Anestesia da pele íntegra antes de punção, coleta e pequenos procedimentos; mucosa genital do adulto.",
+   "obs": "O efeito depende do tempo de contato: aplicar pelo menos 1 hora antes, em camada espessa e sem espalhar. Não usar em ferida aberta (exceto úlcera de perna), perto dos olhos, no tímpano nem na mucosa genital de crianças. Risco de meta-hemoglobinemia, maior em lactentes pequenos, na deficiência de G6PD e com outros medicamentos que a provocam; contraindicado na meta-hemoglobinemia congênita ou idiopática. Palidez ou vermelhidão local passageiras.",
+   "fonte": "bula EMLA (Aspen, cópia).",
+   "nv": "risco maior na deficiência de G6PD (a bula lida cita a meta-hemoglobinemia congênita ou idiopática).",
+   "apresPai": "Creme de 25 mg/g + 25 mg/g (bisnaga de 5 g, com curativos oclusivos)",
+   "kg": false,
+   "marcas": "Emla | Medicaína",
+   "obsAp": ""
+  },
+  "Nistatina vaginal": {
+   "ind": "Candidíase vulvovaginal (alternativa ao miconazol).",
+   "obs": "Pode ser usada na gestação. Tratamento mais longo que o dos azóis. Manter durante a menstruação.",
+   "fonte": "PCDT de IST 2022 (Ministério da Saúde); tabela de preços da Anvisa (apresentação).",
+   "nv": "bula do creme vaginal (não aberta).",
+   "apresPai": "Creme vaginal de 25.000 UI/g (bisnaga de 60 g, com 14 aplicadores de 4 g = 100.000 UI)",
+   "kg": false,
+   "marcas": "Albistin | Micostalab | Neo Mistatin",
+   "obsAp": ""
+  },
+  "Clotrimazol vaginal": {
+   "ind": "Candidíase vulvovaginal.",
+   "obs": "Enfraquece preservativos e diafragmas de látex. Na gestação, preferir o esquema de 7 dias com azol tópico (CDC). Manter o tratamento durante a menstruação.",
+   "fonte": "tabela de preços da Anvisa (apresentações do Canesten vaginal); diretriz de IST do CDC (2021).",
+   "nv": "esquemas da bula brasileira (não aberta); os dias seguem o número de aplicadores de cada embalagem.",
+   "apresPai": "",
+   "kg": false,
+   "marcas": "Canesten | Gino-Canesten",
+   "obsAp": " |  | "
+  },
+  "Fenticonazol": {
+   "ind": "Candidíase vulvovaginal.",
+   "obs": "Pode danificar preservativos e diafragmas de látex. Gestantes não devem usar o aplicador sem orientação médica (bula).",
+   "fonte": "bulas Fentizol creme vaginal e óvulo (Aché, cópias).",
+   "nv": "",
+   "apresPai": "",
+   "kg": false,
+   "marcas": "Fentizol | Ginna | Vagicand",
+   "obsAp": " | "
+  },
+  "Moxifloxacino colírio": {
+   "ind": "Conjuntivite bacteriana.",
+   "obs": "Na conjuntivite comum, tobramicina ou gentamicina costumam bastar; guardar a quinolona para falha do primeiro tratamento ou usuário de lente de contato. Não usar lentes durante o tratamento. Usuário de lente com olho vermelho, dor e baixa de visão: encaminhar ao oftalmologista no mesmo dia (ceratite).",
+   "fonte": "bula Vigamox (Novartis, cópia); IN Anvisa 360/2025.",
+   "nv": "",
+   "apresPai": "Solução oftálmica 0,5% (5 mg/mL)",
+   "kg": false,
+   "marcas": "Vigamox",
+   "obsAp": ""
+  },
+  "Tobramicina + dexametasona colírio": {
+   "ind": "Inflamação ocular que responde a corticoide com infecção bacteriana ou risco dela, com diagnóstico firmado.",
+   "obs": "Tem corticoide: não iniciar em olho vermelho sem diagnóstico. Contraindicado na ceratite por herpes simples e em outras infecções virais da córnea e da conjuntiva, nas infecções por micobactérias e nas doenças fúngicas do olho (bula). O uso prolongado eleva a pressão intraocular e causa catarata: a bula manda não prescrever mais de 20 mL sem reexame. Agitar antes de usar; sem lentes de contato.",
+   "fonte": "bula Tobradex (Novartis); IN Anvisa 360/2025.",
+   "nv": "",
+   "apresPai": "Suspensão oftálmica de tobramicina 3 mg/mL + dexametasona 1 mg/mL (5 mL); há pomada oftálmica",
+   "kg": false,
+   "marcas": "Tobradex | Tobracort",
+   "obsAp": ""
+  },
+  "Cetotifeno colírio": {
+   "ind": "Conjuntivite alérgica.",
+   "obs": "Ardor passageiro ao pingar. Contém cloreto de benzalcônio: retirar as lentes de contato antes e recolocar depois de pelo menos 15 minutos. Compressas frias e lágrima artificial ajudam.",
+   "fonte": "bula Octifen (União Química, cópia).",
+   "nv": "",
+   "apresPai": "Solução oftálmica de 0,25 mg/mL (5 mL)",
+   "kg": false,
+   "marcas": "Octifen",
+   "obsAp": ""
+  }
+ },
+ "ped": {}
+}
