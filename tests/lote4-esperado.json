@@ -4,11 +4,11 @@
   "Fenoterol": {
    "cat": "Respiratório e anafilaxia",
    "via": "Inalatória",
-   "sus": "as gotas não constam na RENAME 2024 (só o aerossol de 100 mcg, no Especializado, para DPOC).",
+   "sus": "as gotas não constam na RENAME 2024 (só o aerossol de 100 mcg/dose, no Especializado; protocolos de asma e de DPOC).",
    "apres": "Solução para nebulização (gotas) 5 mg/mL: 20 gotas por mL, 0,25 mg por gota",
    "fx": [
-    "Bula: 2 gotas (0,5 mg) por dose; nos casos graves, em hospital, até 5 gotas (1,25 mg)",
-    "Prática de pronto-socorro (SBPT 2012): 10 gotas (2,5 mg) em 3–4 mL de SF, a cada 20 min na 1ª hora"
+    "Bula: 2 gotas (0,5 mg) por dose, em 3–4 mL de SF; nos casos graves, em hospital, até 5 gotas (1,25 mg) por dose; total de até 8 gotas (2 mg) por dia; repetir só após 4 h",
+    "Prática de pronto-socorro (SBPT 2012): 10 a 20 gotas (2,5–5 mg) diluídas em SF, a cada 20 min, 3 doses na 1ª hora"
    ],
    "tags": [
     "Dose de protocolo, acima da bula"
@@ -16,7 +16,7 @@
    "aps": [
     {
      "linhas": [
-      "FENOTEROL 1,25 MG (5 GOTAS) + SF 0,9% 3 ML EM NEBULIZAÇÃO (DOSE MÁXIMA DA BULA)",
+      "FENOTEROL 1,25 MG (5 GOTAS) + SF 0,9% 3 ML EM NEBULIZAÇÃO (MÁXIMO POR DOSE NA BULA; A BULA LIMITA O TOTAL A 8 GOTAS POR DIA, COM INTERVALO MÍNIMO DE 4 H)",
       "FENOTEROL 2,5 MG (10 GOTAS) + SF 0,9% 3 ML EM NEBULIZAÇÃO A CADA 20 MIN NA 1ª HORA (DOSE DE PROTOCOLO, ACIMA DA BULA)"
      ],
      "rx": null
@@ -26,12 +26,12 @@
   "Salmeterol + fluticasona": {
    "cat": "Respiratório (alta)",
    "via": "Inalatória",
-   "sus": "a associação não consta na RENAME 2024 (o salmeterol isolado consta no Especializado, para DPOC).",
-   "apres": "Spray 25 + 125 mcg/jato | Spray 25 + 50 mcg/jato | Spray 25 + 250 mcg/jato | Pó (Diskus) 50 + 250 mcg/dose",
+   "sus": "a associação não consta na RENAME 2024 (o salmeterol isolado, 50 mcg em pó, consta no Especializado; protocolos de asma e de DPOC).",
+   "apres": "Spray 25 + 125 mcg/jato | Spray 25 + 50 mcg/jato (só asma) | Spray 25 + 250 mcg/jato | Pó (Diskus) 50 + 250 mcg/dose",
    "fx": [
     "Spray, asma (a partir de 12 anos): 2 jatos de 12/12 h, de 25 + 50, 25 + 125 ou 25 + 250 mcg, conforme a gravidade",
     "Spray, DPOC: 2 jatos de 25 + 125 ou de 25 + 250 mcg, de 12/12 h",
-    "Pó (Diskus): 1 inalação de 12/12 h"
+    "Pó (Diskus): 1 inalação de 12/12 h, de 50 + 100, 50 + 250 ou 50 + 500 mcg, conforme a gravidade; na DPOC, 50 + 250 ou 50 + 500 mcg"
    ],
    "tags": [],
    "aps": [
@@ -87,9 +87,9 @@
    "sus": "não consta na RENAME 2024.",
    "apres": "Aerossol de 6 + 100 mcg por jato (120 doses); há também pó para inalação e a concentração de 6 + 200 mcg",
    "fx": [
-    "Manutenção (6 + 100 mcg): 1–2 inalações de 12/12 h; máx. 4 por dia",
-    "Manutenção e alívio (6 + 100 mcg): 1 inalação de 12/12 h e mais 1 se houver sintomas, podendo repetir; máx. 8 por dia, somando tudo",
-    "DPOC: 2 inalações de 12/12 h"
+    "Manutenção (6 + 100 mcg): 1–2 jatos de 12/12 h; máx. 4 por dia",
+    "Manutenção e alívio (6 + 100 mcg): 1 jato de 12/12 h e mais 1 se houver sintomas, podendo repetir depois de alguns minutos; máx. 8 por dia, somando tudo",
+    "DPOC (6 + 100 mcg): 2 jatos de 12/12 h"
    ],
    "tags": [],
    "aps": [
@@ -100,7 +100,7 @@
       "ctrl": "",
       "uso": "INALATÓRIO",
       "opc": [
-       "1 jato 12/12 h + alívio => Aplicar 1 jato de 12 em 12 horas, todos os dias, e mais 1 jato se houver falta de ar ou chiado (no máximo 8 jatos por dia, somando tudo). Se precisar de mais, procurar atendimento. Enxaguar a boca após o uso.",
+       "1 jato 12/12 h + alívio => Aplicar 1 jato de 12 em 12 horas, todos os dias, e mais 1 jato se houver falta de ar ou chiado; se não melhorar em alguns minutos, aplicar mais 1 jato (no máximo 8 jatos por dia, somando tudo). Se precisar de mais, procurar atendimento. Enxaguar a boca após o uso. Uso contínuo.",
        "2 jatos 12/12 h => Aplicar 2 jatos de 12 em 12 horas, todos os dias. Enxaguar a boca após o uso. Uso contínuo."
       ]
      }
@@ -155,11 +155,11 @@
     {
      "linhas": [],
      "rx": {
-      "nome": "Brometo de tiotrópio 2,5 mcg por dose, solução para inalação com inalador Respimat — 1 unidade",
+      "nome": "Brometo de tiotrópio 2,5 mcg por dose, solução para inalação, com inalador — 1 unidade",
       "ctrl": "",
       "uso": "INALATÓRIO",
       "opc": [
-       "2 acionamentos 1x/dia => Inalar 2 acionamentos seguidos 1 vez ao dia, sempre no mesmo horário. Não usar para alívio da crise. Uso contínuo."
+       "2 acionamentos 1x/dia => Fazer 2 acionamentos seguidos do inalador, inalando a cada um, 1 vez ao dia, sempre no mesmo horário. Não usar para alívio da crise. Uso contínuo."
       ]
      }
     }
@@ -201,11 +201,11 @@
     {
      "linhas": [],
      "rx": {
-      "nome": "Brometo de tiotrópio 2,5 mcg + cloridrato de olodaterol 2,5 mcg por dose, solução para inalação com inalador Respimat — 1 unidade",
+      "nome": "Brometo de tiotrópio 2,5 mcg + cloridrato de olodaterol 2,5 mcg por dose, solução para inalação, com inalador — 1 unidade",
       "ctrl": "",
       "uso": "INALATÓRIO",
       "opc": [
-       "2 acionamentos 1x/dia => Inalar 2 acionamentos seguidos 1 vez ao dia, sempre no mesmo horário. Não usar para alívio da crise. Uso contínuo."
+       "2 acionamentos 1x/dia => Fazer 2 acionamentos seguidos do inalador, inalando a cada um, 1 vez ao dia, sempre no mesmo horário. Não usar para alívio da crise. Uso contínuo."
       ]
      }
     }
@@ -241,7 +241,9 @@
    "apres": "Propionato 50 mcg/jato | Furoato 27,5 mcg/jato",
    "fx": [
     "Propionato 50 mcg/jato (a partir de 12 anos): 2 jatos em cada narina 1 vez ao dia, pela manhã; se preciso, de 12/12 h (máx. 4 jatos em cada narina por dia)",
-    "Furoato 27,5 mcg/jato (a partir de 12 anos): 2 jatos em cada narina 1 vez ao dia; depois do controle, 1 jato"
+    "Propionato, de 4 a 11 anos: 1 jato em cada narina 1 vez ao dia, pela manhã; se preciso, de 12/12 h (máx. 2 jatos em cada narina por dia)",
+    "Furoato 27,5 mcg/jato (a partir de 12 anos): 2 jatos em cada narina 1 vez ao dia; depois do controle, 1 jato",
+    "Furoato, de 2 a 11 anos: 1 jato em cada narina 1 vez ao dia; sem resposta, 2 jatos"
    ],
    "tags": [],
    "aps": [
@@ -252,8 +254,8 @@
       "ctrl": "",
       "uso": "NASAL",
       "opc": [
-       "2 jatos/narina 1x/dia => Aplicar 2 jatos em cada narina 1 vez ao dia, pela manhã.",
-       "1 jato/narina 1x/dia => Aplicar 1 jato em cada narina 1 vez ao dia, pela manhã."
+       "2 jatos/narina 1x/dia => Aplicar 2 jatos em cada narina 1 vez ao dia, pela manhã. Uso diário, mesmo sem sintomas, até a reavaliação.",
+       "1 jato/narina 1x/dia (4 a 11 anos) => Aplicar 1 jato em cada narina 1 vez ao dia, pela manhã. Uso diário, mesmo sem sintomas, até a reavaliação."
       ]
      }
     },
@@ -264,8 +266,8 @@
       "ctrl": "",
       "uso": "NASAL",
       "opc": [
-       "2 jatos/narina 1x/dia => Aplicar 2 jatos em cada narina 1 vez ao dia.",
-       "1 jato/narina 1x/dia => Aplicar 1 jato em cada narina 1 vez ao dia."
+       "2 jatos/narina 1x/dia => Aplicar 2 jatos em cada narina 1 vez ao dia. Uso diário, mesmo sem sintomas, até a reavaliação.",
+       "1 jato/narina 1x/dia (manutenção ou 2 a 11 anos) => Aplicar 1 jato em cada narina 1 vez ao dia. Uso diário, mesmo sem sintomas, até a reavaliação."
       ]
      }
     }
@@ -278,7 +280,8 @@
    "apres": "Suspensão nasal de 50 mcg por jato (60 ou 120 doses)",
    "fx": [
     "Rinite alérgica (a partir de 12 anos): 2 jatos em cada narina 1 vez ao dia; depois do controle, 1 jato; máx. 4 jatos em cada narina por dia",
-    "Rinossinusite aguda e pólipos: 2 jatos em cada narina de 12/12 h"
+    "Rinite alérgica (de 2 a 11 anos): 1 jato em cada narina 1 vez ao dia",
+    "Rinossinusite aguda e pólipos: 2 jatos em cada narina de 12/12 h; nos pólipos, depois do controle, 1 vez ao dia"
    ],
    "tags": [],
    "aps": [
@@ -289,8 +292,9 @@
       "ctrl": "",
       "uso": "NASAL",
       "opc": [
-       "2 jatos/narina 1x/dia => Aplicar 2 jatos em cada narina 1 vez ao dia, pela manhã.",
-       "2 jatos/narina 12/12 h (rinossinusite) => Aplicar 2 jatos em cada narina de 12 em 12 horas."
+       "2 jatos/narina 1x/dia => Aplicar 2 jatos em cada narina 1 vez ao dia. Uso diário, mesmo sem sintomas, até a reavaliação.",
+       "1 jato/narina 1x/dia (manutenção ou 2 a 11 anos) => Aplicar 1 jato em cada narina 1 vez ao dia. Uso diário, mesmo sem sintomas, até a reavaliação.",
+       "2 jatos/narina 12/12 h (rinossinusite ou pólipos) => Aplicar 2 jatos em cada narina de 12 em 12 horas, até o retorno. Sem melhora, retornar antes."
       ]
      }
     }
@@ -300,11 +304,11 @@
    "cat": "Nariz e garganta",
    "via": "Bucal",
    "sus": "não consta na RENAME 2024.",
-   "apres": "Pastilha 3 mg | Colutório 1,5 mg/mL",
+   "apres": "Pastilha 3 mg | Colutório 1,5 mg/mL | Spray 1,5 mg/mL",
    "fx": [
     "Pastilha 3 mg (a partir de 6 anos): dissolver 1 pastilha na boca, 2 ou mais vezes ao dia; máx. 10 por dia",
-    "Colutório 1,5 mg/mL: bochechar ou gargarejar 15 mL, 2 a 3 vezes ao dia, sem engolir",
-    "Spray 1,5 mg/mL: aplicar na garganta 2 a 6 vezes ao dia"
+    "Colutório 1,5 mg/mL: bochechar ou gargarejar 15 mL, puro ou diluído em um pouco de água, 2 a 3 ou mais vezes ao dia, sem engolir",
+    "Spray 1,5 mg/mL (a partir de 6 anos): 2–6 jatos por dia, divididos, nas áreas inflamadas da boca e da garganta; máx. 10 jatos por dia"
    ],
    "tags": [],
    "aps": [
@@ -324,9 +328,20 @@
      "rx": {
       "nome": "Cloridrato de benzidamina 1,5 mg/mL, colutório — 1 frasco",
       "ctrl": "",
-      "uso": "",
+      "uso": "TÓPICO",
       "opc": [
-       "Gargarejo 3x/dia => Gargarejar ou bochechar 15 mL (1 colher de sopa) 3 vezes ao dia, sem engolir, enquanto houver dor."
+       "Gargarejo 3x/dia => Bochechar ou gargarejar 15 mL (1 copo-medida e meio, ou 1 colher de sopa), puro ou diluído em um pouco de água, 3 vezes ao dia, e cuspir; não engolir. Usar enquanto houver dor; sem melhora em poucos dias, retornar."
+      ]
+     }
+    },
+    {
+     "linhas": [],
+     "rx": {
+      "nome": "Cloridrato de benzidamina 1,5 mg/mL, spray para a boca e a garganta — 1 frasco de 30 mL",
+      "ctrl": "",
+      "uso": "TÓPICO",
+      "opc": [
+       "2 jatos 3x/dia => Aplicar 2 jatos nas áreas inflamadas da boca ou da garganta 3 vezes ao dia, enquanto houver dor (no máximo 10 jatos por dia)."
       ]
      }
     }
@@ -338,7 +353,7 @@
    "sus": "não consta na RENAME 2024.",
    "apres": "Acetonida de triancinolona 1 mg/g em pasta para uso bucal (bisnaga de 10 g)",
    "fx": [
-    "Dose: pequena quantidade sobre a lesão, sem esfregar, até formar uma película, à noite, antes de dormir; nos casos mais intensos, 2 a 3 vezes ao dia, depois das refeições"
+    "Dose: pequena quantidade sobre a lesão, sem esfregar, até formar uma película, à noite, antes de dormir; nos casos mais intensos, 2 a 3 vezes ao dia, depois das refeições; sem melhora em 7 dias, reavaliar"
    ],
    "tags": [],
    "aps": [
@@ -350,7 +365,7 @@
       "uso": "TÓPICO",
       "opc": [
        "À noite por até 7 dias => Aplicar pequena quantidade sobre a lesão da boca, sem esfregar, à noite, antes de dormir, por até 7 dias.",
-       "3x/dia por até 7 dias => Aplicar pequena quantidade sobre a lesão da boca, sem esfregar, 3 vezes ao dia, depois das refeições e antes de dormir, por até 7 dias."
+       "3x/dia por até 7 dias => Aplicar pequena quantidade sobre a lesão da boca, sem esfregar, 3 vezes ao dia, depois das refeições, por até 7 dias."
       ]
      }
     }
@@ -386,7 +401,7 @@
    "sus": "não consta na RENAME 2024.",
    "apres": "Cetoconazol 20 mg/g + dipropionato de betametasona 0,64 mg/g (0,5 mg/g de betametasona), creme ou pomada",
    "fx": [
-    "Dose: aplicar fina camada 1 vez ao dia; nos casos graves, 2 vezes ao dia; no máximo 2 semanas"
+    "Dose: aplicar fina camada 1 vez ao dia; nos casos graves, 2 vezes ao dia; no máximo 2 semanas e 45 g por semana"
    ],
    "tags": [],
    "aps": [
@@ -408,16 +423,16 @@
    "cat": "Pele e tópicos",
    "via": "Tópica",
    "sus": "não consta na RENAME 2024.",
-   "apres": "Betametasona 0,5 mg/g (valerato) + gentamicina 1 mg/g + tolnaftato 10 mg/g + clioquinol 10 mg/g, creme ou pomada",
+   "apres": "Betametasona 0,5 mg/g (como valerato) + gentamicina 1 mg/g (como sulfato) + tolnaftato 10 mg/g + clioquinol 10 mg/g, creme ou pomada",
    "fx": [
-    "Dose: aplicar fina camada de 12/12 h ou de 8/8 h"
+    "Dose: aplicar fina camada de 12/12 h ou de 8/8 h (não passar de 3 aplicações ao dia)"
    ],
    "tags": [],
    "aps": [
     {
      "linhas": [],
      "rx": {
-      "nome": "Valerato de betametasona 0,5 mg/g + sulfato de gentamicina 1 mg/g + tolnaftato 10 mg/g + clioquinol 10 mg/g, creme",
+      "nome": "Betametasona 0,5 mg/g (como valerato) + gentamicina 1 mg/g (como sulfato) + tolnaftato 10 mg/g + clioquinol 10 mg/g, creme",
       "ctrl": "atm",
       "uso": "TÓPICO",
       "opc": [
@@ -430,10 +445,10 @@
   "Clobetasol": {
    "cat": "Pele e tópicos",
    "via": "Tópica",
-   "sus": "consta na RENAME 2024 (Especializado; protocolo de psoríase).",
+   "sus": "constam na RENAME 2024 o creme e a solução capilar (Especializado; protocolo de psoríase).",
    "apres": "Propionato de clobetasol 0,05% (0,5 mg/g), creme ou pomada; há solução capilar",
    "fx": [
-    "Dose: aplicar 1 a 2 vezes ao dia, por até 4 semanas; depois, espaçar ou trocar por corticoide menos potente"
+    "Dose: aplicar 1 a 2 vezes ao dia, por até 4 semanas; máx. 50 g por semana (creme: máx. 7 g por dia); depois, espaçar ou trocar por corticoide menos potente"
    ],
    "tags": [],
    "aps": [
@@ -479,7 +494,7 @@
    "cat": "Pele e tópicos",
    "via": "Tópica",
    "sus": "não consta na RENAME 2024.",
-   "apres": "Creme ou gel creme 0,05% (0,5 mg/g); há loção",
+   "apres": "Creme, pomada ou gel creme 0,05% (0,5 mg/g)",
    "fx": [
     "Adultos: aplicar 1 a 3 vezes ao dia",
     "Crianças: 1 vez ao dia"
@@ -504,7 +519,7 @@
    "cat": "Pele e tópicos",
    "via": "Tópica",
    "sus": "não consta na RENAME 2024.",
-   "apres": "Colagenase 0,6 U/g | Colagenase 0,6 U/g + cloranfenicol 1%",
+   "apres": "Pomada 0,6 U/g | Pomada 1,2 U/g | Pomada 0,6 U/g + cloranfenicol 1%",
    "fx": [
     "Dose: camada de cerca de 2 mm sobre a lesão, 1 vez ao dia (2 vezes, se preciso), com curativo"
    ],
@@ -517,7 +532,18 @@
       "ctrl": "",
       "uso": "TÓPICO",
       "opc": [
-       "1x/dia => Depois de limpar a ferida com soro fisiológico, aplicar camada de cerca de 2 mm sobre a área com tecido desvitalizado e cobrir com gaze, 1 vez ao dia, até a ferida ficar limpa."
+       "1x/dia => Depois de limpar a ferida com soro fisiológico, aplicar camada de cerca de 2 mm sobre a área com tecido desvitalizado e cobrir com gaze, 1 vez ao dia, até a ferida ficar limpa. Se não melhorar em 14 dias, retornar para reavaliação."
+      ]
+     }
+    },
+    {
+     "linhas": [],
+     "rx": {
+      "nome": "Colagenase 1,2 U/g, pomada",
+      "ctrl": "",
+      "uso": "TÓPICO",
+      "opc": [
+       "1x/dia => Depois de limpar a ferida com soro fisiológico, aplicar camada de cerca de 2 mm sobre a área com tecido desvitalizado e cobrir com gaze, 1 vez ao dia, até a ferida ficar limpa. Se não melhorar em 14 dias, retornar para reavaliação."
       ]
      }
     },
@@ -528,7 +554,7 @@
       "ctrl": "atm",
       "uso": "TÓPICO",
       "opc": [
-       "1x/dia => Depois de limpar a ferida com soro fisiológico, aplicar camada de cerca de 2 mm sobre a área com tecido desvitalizado e cobrir com gaze, 1 vez ao dia, até a ferida ficar limpa."
+       "1x/dia => Depois de limpar a ferida com soro fisiológico, aplicar camada de cerca de 2 mm sobre a área com tecido desvitalizado e cobrir com gaze, 1 vez ao dia, até a ferida ficar limpa. Se não melhorar em 14 dias, retornar para reavaliação."
       ]
      }
     }
@@ -540,7 +566,8 @@
    "sus": "não consta na RENAME 2024.",
    "apres": "Gel ou pomada de 3 mg/g e de 5 mg/g",
    "fx": [
-    "Dose: aplicar sobre a área 3 a 4 vezes ao dia, espalhando com suavidade"
+    "Dose: aplicar sobre a área 3 a 4 vezes ao dia ou mais, espalhando com suavidade",
+    "Duração: em geral 10 dias nas contusões e 1 a 2 semanas na inflamação de veias"
    ],
    "tags": [],
    "aps": [
@@ -588,7 +615,7 @@
    "fx": [
     "Pele (adulto): camada espessa, cerca de 1,5–2 g por 10 cm², sob curativo oclusivo, por no mínimo 1 h (máx. 5 h)",
     "Mucosa genital (adulto): 5–10 g por 5–10 min, sem oclusão",
-    "Crianças: cerca de 1 g por 10 cm², por 1 h; até 2 meses, máx. 1 g; de 3 a 11 meses, máx. 2 g; de 1 a 5 anos, máx. 10 g"
+    "Crianças: cerca de 1 g por 10 cm², por 1 h; até 2 meses, máx. 1 g em 10 cm² (não passar de 1 h); de 3 a 11 meses, máx. 2 g em 20 cm²; de 1 a 5 anos, máx. 10 g em 100 cm²; de 6 a 11 anos, máx. 20 g em 200 cm²"
    ],
    "tags": [],
    "aps": [
@@ -601,7 +628,7 @@
       "ctrl": "",
       "uso": "TÓPICO",
       "opc": [
-       "1 h antes do procedimento => Aplicar camada espessa do creme sobre a pele do local indicado, sem espalhar, e cobrir com o curativo oclusivo 1 hora antes do procedimento. Não aplicar em pele ferida."
+       "1 h antes do procedimento => Aplicar camada espessa do creme (cerca de 2 g, pouco menos da metade da bisnaga, para cada área de 3 x 3 cm) sobre a pele do local indicado, sem espalhar, e cobrir com o curativo oclusivo 1 hora antes do procedimento. Não aplicar em pele ferida."
       ]
      }
     }
@@ -718,7 +745,7 @@
    "sus": "não consta na RENAME 2024.",
    "apres": "Solução oftálmica 0,5% (5 mg/mL)",
    "fx": [
-    "Dose: 1 gota no olho afetado 3 vezes ao dia, por 7 dias"
+    "Dose (a partir de 1 ano): 1 gota no olho afetado 3 vezes ao dia, por 7 dias"
    ],
    "tags": [],
    "aps": [
@@ -777,7 +804,7 @@
       "ctrl": "",
       "uso": "OFTÁLMICO",
       "opc": [
-       "1 gota 2x/dia => Pingar 1 gota em cada olho 2 vezes ao dia, pela manhã e à noite."
+       "1 gota 2x/dia => Pingar 1 gota em cada olho 2 vezes ao dia, pela manhã e à noite, enquanto durarem os sintomas, até o retorno."
       ]
      }
     }

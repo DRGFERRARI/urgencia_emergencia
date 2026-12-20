@@ -2306,17 +2306,61 @@ async function testeLote4(browser) {
     sai.atm = L.ALTA.map(n => rxs(n).map((x, k) => x.ctrl ? n + (rxs(n).length > 1 ? "|" + k : "") + "=" + x.ctrl : "").filter(Boolean).join(";")).filter(Boolean).join("; ");
     /* Via de uso de cada receita, por classe */
     const USO = { "Respiratório (alta)": "INALATÓRIO", "Olhos": "OFTÁLMICO", "Urinário e ginecológico": "VAGINAL", "Pele e tópicos": "TÓPICO", "Procedimentos e profilaxias": "TÓPICO" };
-    sai.usoErrado = L.ALTA.filter(n => { const m0 = adu(n), esp = n === "Benzidamina" ? "ORAL" : n === "Triancinolona em orabase" ? "TÓPICO" : m0.cat === "Nariz e garganta" ? "NASAL" : USO[m0.cat]; return !rxs(n).every(x => (x.uso || "ORAL") === esp); });
+    sai.usoErrado = L.ALTA.filter(n => { const m0 = adu(n), esp = n === "Triancinolona em orabase" ? "TÓPICO" : m0.cat === "Nariz e garganta" ? "NASAL" : USO[m0.cat]; return !rxs(n).every((x, k) => (x.uso || "ORAL") === (n === "Benzidamina" ? (k === 0 ? "ORAL" : "TÓPICO") : esp)); });
     sai.emergFora = L.ALTA.filter(n => ehEmerg(adu(n).cat));
     sai.cats = L.ALTA.map(n => adu(n).cat).filter((c, k, a) => a.indexOf(c) === k).join(" | ");
     sai.nCats = ADULTO.map(m => m.cat).filter((c, k, a) => a.indexOf(c) === k).length;
     /* Nenhum item do lote depende do peso; só o creme anestésico tem linha de conduta além do fenoterol */
     sai.pedePeso = todos.filter(n => precisaPeso(adu(n)));
     sai.comLinha = L.ALTA.filter(n => temPS(adu(n))).join(", ");
-    /* Texto de receita não pode contradizer a faixa de dose: quem tem "1 vez ao dia" na faixa não sai com 12/12 h na receita, e o inverso */
     sai.vazios = todos.filter(n => { const m0 = adu(n); return !(m0.ind && m0.obs && m0.fonte && m0.sus && m0.fx && m0.fx.length); });
+    /* Texto de receita não pode contradizer a faixa de dose do próprio item. Vale mesmo quando a fotografia é regravada junto com o erro:
+       - as vezes por dia da receita estão entre as que a faixa admite ("12/12 h", "2 a 3 vezes ao dia", "a cada 4–6 h", "à noite");
+       - a quantidade por vez (jatos, inalações, acionamentos, gotas, pastilhas, aplicadores) está entre as que a faixa cita;
+       - a duração da receita não passa da maior duração que a faixa cita;
+       - o rótulo da opção anuncia a mesma frequência e a mesma duração do texto. */
+    const norm = t => t.replace(/(\d+) em \1 horas/g, "$1/$1 h"), dias = (q, u) => q * (/semana/.test(u) ? 7 : 1);
+    const admite = t => { const s = {}, add = (a, b) => { for (let v = Math.ceil(a); v <= Math.floor(b); v++) s[v] = 1; }, laco = (re, f) => { let m; while ((m = re.exec(t))) f(m); };
+      laco(/(\d+)\/\1 h/g, m => add(24 / m[1], 24 / m[1])); laco(/a cada (\d+)–(\d+) h/g, m => add(24 / m[2], 24 / m[1]));
+      laco(/(\d+) (?:a|ou) (\d+) vezes/g, m => add(+m[1], +m[2])); laco(/(\d+) ou mais vezes/g, m => add(+m[1], 24));
+      laco(/(\d+) vez(?:es)?(?: ao dia|, se preciso)/g, m => add(+m[1], +m[1])); if (/à noite|dose única/.test(t)) add(1, 1); return s; };
+    const maxDias = t => { let mx = 0, m; const re = /(\d+) (dias|semanas?)/g; while ((m = re.exec(t))) mx = Math.max(mx, dias(+m[1], m[2])); return mx; };
+    const porDia = t => { let m; return (m = /(\d+)\/\1 h/.exec(t)) ? 24 / m[1] : (m = /(\d+) vez(?:es)? ao dia/.exec(t)) ? +m[1] : /à noite|dose única/.test(t) ? 1 : null; };
+    const FAM = [/^(?:jatos?|inalaç(?:ão|ões)|doses?)$/, /^acionamentos?$/, /^gotas?$/, /^pastilhas?$/, /^aplicador(?:es)?$/], fam = p => FAM.findIndex(re => re.test(p));
+    const qtds = t => { const s = {}; let m; const re = /(?:(\d+)–)?(\d+) ([a-zçãõ]+)/g; while ((m = re.exec(t))) { const f = fam(m[3]); if (f >= 0) for (let v = +(m[1] || m[2]); v <= +m[2]; v++) s[f + ":" + v] = 1; } return s; };
+    const qtd1 = t => { let m; const re = /(\d+) ([a-zçãõ]+)/g; while ((m = re.exec(t))) if (fam(m[2]) >= 0) return [fam(m[2]) + ":" + m[1], m[0]]; return null; };
+    sai.incoerentes = []; sai.nOpc = 0; sai.nQtd = 0;
+    L.ALTA.forEach(n => { const fx = norm(adu(n).fx.map(x => x.join(": ")).join(" ; ")), adm = admite(fx), mxF = maxDias(fx), qF = qtds(fx);
+      rxs(n).forEach(x => x.opc.forEach(o => { sai.nOpc++; const t = norm(o[1]), fr = porDia(t), d = /por (?:até )?(\d+) (dias|semanas?)/.exec(t), q = qtd1(t);
+        const rot = o[0].replace(/(\d+)x\/dia/g, "$1 vezes ao dia").replace(/1 vezes/, "1 vez"), frR = /(\d+)\/\1 h|vez(?:es)? ao dia/.test(rot) ? porDia(rot) : null, dR = /(\d+) (dias|semanas?)/.exec(o[0]);
+        if (fr != null && !adm[fr]) sai.incoerentes.push(n + " [" + o[0] + "]: " + fr + "x/dia na receita; a faixa admite " + (Object.keys(adm).join(", ") || "nenhuma"));
+        if (q) { sai.nQtd++; if (!qF[q[0]]) sai.incoerentes.push(n + " [" + o[0] + "]: «" + q[1] + "» na receita não está na faixa de dose"); }
+        if (d && mxF && dias(+d[1], d[2]) > mxF) sai.incoerentes.push(n + " [" + o[0] + "]: " + d[0] + " na receita; a faixa cita no máximo " + mxF + " dias");
+        if (frR != null && fr != null && frR !== fr) sai.incoerentes.push(n + " [" + o[0] + "]: o rótulo diz " + frR + "x/dia e o texto " + fr + "x/dia");
+        if (dR && d && dias(+dR[1], dR[2]) !== dias(+d[1], d[2])) sai.incoerentes.push(n + " [" + o[0] + "]: rótulo e texto com durações diferentes");
+      })); });
+    /* Toda concentração do nome da receita (o que vem antes do travessão) aparece na apresentação que o cartão mostra; "1%" vale por "10 mg/g". */
+    const nums = t => { const s = {}; let m; const re = /(\d+(?:\.\d{3})*(?:,\d+)?)(%?)/g; while ((m = re.exec(t))) { s[m[1]] = 1; if (m[2]) s[String(Math.round(parseFloat(m[1].replace(",", ".")) * 10000) / 1000).replace(".", ",")] = 1; } return s; };
+    sai.concFora = [];
+    L.ALTA.forEach(n => { const m0 = adu(n); (m0.aps || [m0]).forEach(a => { const ap = m0.aps ? a.rot : m0.apres, na = nums(ap);
+      Object.keys(nums(a.rx.nome.split(" — ")[0])).forEach(v => { if (!na[v]) sai.concFora.push(n + ": «" + v + "» de «" + a.rx.nome.slice(0, 60) + "» não está em «" + ap.slice(0, 60) + "»"); }); }); });
+    /* A fotografia lê campos fixos do item. Um campo a mais (idade ou peso mínimos, que viram aviso no cartão) ou posto dentro de uma
+       apresentação (faixa, cuidados, via ou aviso próprios, que no cartão substituem os do item) passaria sem ser visto. */
+    const OK_ITEM = ["cat", "nome", "via", "apres", "sus", "fonte", "nv", "ind", "fx", "tags", "obs", "aps", "rx", "ps", "chave"], OK_AP = ["rot", "rx", "obsAp"], OK_RX = ["nome", "uso", "ctrl", "opc"];
+    sai.camposFora = [];
+    todos.forEach(n => { const m0 = adu(n), fora = (o, ok, onde) => Object.keys(o).forEach(k => { if (ok.indexOf(k) < 0) sai.camposFora.push(n + onde + ": " + k); });
+      fora(m0, OK_ITEM, ""); if (m0.rx) fora(m0.rx, OK_RX, " (receita)");
+      (m0.aps || []).forEach((a, k) => { fora(a, OK_AP, " (apresentação " + k + ")"); if (a.rx) fora(a.rx, OK_RX, " (receita da apresentação " + k + ")"); }); });
+    /* Os 27 itens de alta ficam juntos e na ordem revisada, sem item a mais no meio; o total do adulto diz se entrou item fora da lista do lote. */
+    const pos = L.ALTA.map(n => ADULTO.indexOf(adu(n)));
+    sai.foraDeOrdem = L.ALTA.filter((n, k) => k > 0 && pos[k] !== pos[k - 1] + 1);
+    sai.nAdulto = ADULTO.length;
+    sai.marcasOrfas = Object.keys(MARCAS).filter(k => !ADULTO.some(m => m.nome === k) && !MEDS.some(m => m.nome === k) && !TOPICOS.some(t => t[0] === k));
+    /* Nome comercial de duas palavras digitado inteiro acha o item, e só ele (a palavra curta sozinha não casa com marca) */
+    const acha = q => ADULTO.filter(m0 => casaBusca(q, m0.nome, textoItem(m0), marcasDe(m0).join(" "))).map(m0 => m0.nome).join("; ");
+    sai.buscaMarca = ["neo mistatin", "verutex b", "omcilon-a orabase", "relvar ellipta"].map(q => q + " = " + acha(q)).join(" | ");
     /* Receita real: um inalador, um colírio com antibiótico, um creme vaginal e um tópico, cada um na sua via */
-    const SEL = ["A:Tiotrópio", "A:Moxifloxacino colírio", "A:Fenticonazol|1", "A:Colagenase|1", "A:Benzidamina|0", "A:Fluticasona nasal|1"];
+    const SEL = ["A:Tiotrópio", "A:Moxifloxacino colírio", "A:Fenticonazol|1", "A:Colagenase|2", "A:Benzidamina|0", "A:Fluticasona nasal|1"];
     SEL.forEach(k => { selecionados[k] = true; });
     sai.partes = partesReceita(70, null).map(p => p.titulo + " :: " + p.texto);
     SEL.forEach(k => delete selecionados[k]);
@@ -2325,14 +2369,20 @@ async function testeLote4(browser) {
   checa("lote 4: os 28 itens existem, uma vez cada", r.faltam.length === 0, r.faltam.join(", "));
   if (r.faltam.length) { await page.close(); return; }
   checa("lote 4: todos os itens têm nome comercial", r.semMarca === "", r.semMarca);
-  checa("lote 4: fenoterol fica na emergência, com as duas linhas de conduta (dose da bula e dose de protocolo) e sem receita", r.fenoterol === "FENOTEROL 1,25 MG (5 GOTAS) + SF 0,9% 3 ML EM NEBULIZAÇÃO (DOSE MÁXIMA DA BULA) | FENOTEROL 2,5 MG (10 GOTAS) + SF 0,9% 3 ML EM NEBULIZAÇÃO A CADA 20 MIN NA 1ª HORA (DOSE DE PROTOCOLO, ACIMA DA BULA) // rx: false // emerg: true", r.fenoterol);
+  checa("lote 4: fenoterol fica na emergência, com as duas linhas de conduta (dose da bula e dose de protocolo) e sem receita", r.fenoterol === "FENOTEROL 1,25 MG (5 GOTAS) + SF 0,9% 3 ML EM NEBULIZAÇÃO (MÁXIMO POR DOSE NA BULA; A BULA LIMITA O TOTAL A 8 GOTAS POR DIA, COM INTERVALO MÍNIMO DE 4 H) | FENOTEROL 2,5 MG (10 GOTAS) + SF 0,9% 3 ML EM NEBULIZAÇÃO A CADA 20 MIN NA 1ª HORA (DOSE DE PROTOCOLO, ACIMA DA BULA) // rx: false // emerg: true", r.fenoterol);
   checa("lote 4: os 27 itens de alta têm receita em todas as apresentações", r.semRx.length === 0, r.semRx.join(", "));
-  checa("lote 4: receita de antimicrobiano só nos cinco que têm antibiótico (gentamicina, cloranfenicol, ácido fusídico, moxifloxacino, tobramicina)", r.atm === "Betametasona + gentamicina + tolnaftato + clioquinol=atm; Colagenase|1=atm; Ácido fusídico + betametasona=atm; Moxifloxacino colírio=atm; Tobramicina + dexametasona colírio=atm", r.atm);
-  checa("lote 4: cada receita sai na via de uso da sua classe (inalatório, nasal, oftálmico, vaginal, tópico; benzidamina oral)", r.usoErrado.length === 0, r.usoErrado.join(", "));
+  checa("lote 4: receita de antimicrobiano só nos cinco que têm antibiótico (gentamicina, cloranfenicol, ácido fusídico, moxifloxacino, tobramicina)", r.atm === "Betametasona + gentamicina + tolnaftato + clioquinol=atm; Colagenase|2=atm; Ácido fusídico + betametasona=atm; Moxifloxacino colírio=atm; Tobramicina + dexametasona colírio=atm", r.atm);
+  checa("lote 4: cada receita sai na via de uso da sua classe (inalatório, nasal, oftálmico, vaginal, tópico; benzidamina: pastilha oral, colutório e spray tópicos)", r.usoErrado.length === 0, r.usoErrado.join(", "));
   checa("lote 4: itens de alta fora das classes de emergência, nas seis classes previstas", r.emergFora.length === 0 && r.cats === "Respiratório (alta) | Nariz e garganta | Pele e tópicos | Procedimentos e profilaxias | Urinário e ginecológico | Olhos", r.emergFora.join(", ") + " / " + r.cats);
   checa("lote 4 não cria classe nova no adulto (seguem 28)", r.nCats === 28, String(r.nCats));
   checa("lote 4: nenhum item pede peso; além do fenoterol, só o creme anestésico tem linha de conduta", r.pedePeso.length === 0 && r.comLinha === "Lidocaína + prilocaína", r.pedePeso.join(", ") + " / " + r.comLinha);
   checa("lote 4: nenhum item sem indicação, cuidados, fonte, RENAME ou faixa de dose", r.vazios.length === 0, r.vazios.join(", "));
+  checa("lote 4: frequência, quantidade por vez e duração de cada opção de receita cabem na faixa de dose do item, e o rótulo da opção diz o mesmo que o texto", r.incoerentes.length === 0 && r.nOpc === 49 && r.nQtd === 28, r.nOpc + " opções, " + r.nQtd + " com quantidade; " + r.incoerentes.join(" || "));
+  checa("lote 4: as concentrações do nome de cada receita são as da apresentação mostrada no cartão", r.concFora.length === 0, r.concFora.join(" || "));
+  checa("lote 4: nenhum campo fora dos que a fotografia confere, nem campo do item posto dentro de uma apresentação", r.camposFora.length === 0, r.camposFora.join("; "));
+  checa("lote 4: os itens de alta ficam juntos e na ordem revisada, e o adulto segue com 340 itens (item novo entra na lista LOTE4 e na fotografia)", r.foraDeOrdem.length === 0 && r.nAdulto === 340, r.foraDeOrdem.join(", ") + " / " + r.nAdulto + " itens");
+  checa("lote 4: nenhuma chave de nome comercial sem item correspondente", r.marcasOrfas.length === 0, r.marcasOrfas.join(", "));
+  checa("lote 4: nome comercial de duas palavras digitado inteiro na busca acha o item, e só ele", r.buscaMarca === "neo mistatin = Nistatina vaginal | verutex b = Ácido fusídico + betametasona | omcilon-a orabase = Triancinolona em orabase | relvar ellipta = Fluticasona + vilanterol", r.buscaMarca);
   checa("lote 4, receita: uma parte só, com oral, inalatório, nasal, oftálmico, tópico e vaginal nessa ordem e numeração seguida", r.partes.length === 1 && /^Receita :: USO ORAL\n\n1\) Cloridrato de benzidamina 3 mg, pastilha[\s\S]*\n\n\nUSO INALATÓRIO\n\n2\) Brometo de tiotrópio[\s\S]*\n\n\nUSO NASAL\n\n3\) Furoato de fluticasona 27,5 mcg[\s\S]*\n\n\nUSO OFTÁLMICO\n\n4\) Cloridrato de moxifloxacino[\s\S]*\n\n\nUSO TÓPICO\n\n5\) Colagenase 0,6 U\/g \+ cloranfenicol[\s\S]*\n\n\nUSO VAGINAL\n\n6\) Nitrato de fenticonazol 600 mg, óvulo vaginal[^\n]*\n   Introduzir 1 óvulo por via vaginal à noite, ao deitar, em dose única\.$/.test(r.partes[0]), JSON.stringify(r.partes));
   /* Na tela */
   await page.click("#modoAdu");
