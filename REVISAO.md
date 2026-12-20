@@ -548,3 +548,67 @@ Não verificado em fonte:
 - Texto da GINA sobre sulfato de magnésio em crianças; Tabela 5 da AAP 2013 (os 3 dias de ceftriaxona vieram do protocolo do CHOP); texto original da RDC 877/2024 (a regra do zolpidem foi confirmada pela RDC 999/2025).
 - Bulas de Naramig, Lexotan, Seroquel, Zyprexa, Donaren, Amplictil, Neozine, Carbolitium, Gardenal, Prozac e Celestamine foram lidas em cópias de sites de farmácia, não no documento do fabricante.
 - Safari e iPhone real (os testes rodam em Chromium).
+
+# Lote 2 de medicamentos: antimicrobianos, emergência, alta, psiquiatria e Pediatria (20/12/2026)
+
+Origem: o mesmo pedido de 20/12 (ampliar o catálogo em lotes). Entram 45 itens; nenhuma classe nova (o adulto segue com 28).
+
+## Medicamentos novos
+
+- **Adulto, antibióticos injetáveis (10)**: gentamicina (5 mg/kg em dose única diária, com o intervalo pela depuração), amicacina (15 mg/kg, máx. 1,5 g), cefazolina, cefalotina, ampicilina, penicilina cristalina, aciclovir injetável (10 e 5 mg/kg, com frascos e diluição a no máximo 5 mg/mL), levofloxacino, fluconazol e azitromicina injetáveis. Todos com linha de conduta e sem receita.
+- **Adulto, emergência (6)**: sugamadex (16, 4 e 2 mg/kg), nalbufina, petidina, levetiracetam injetável no estado de mal (60 mg/kg, máx. 4.500 mg), terbutalina SC e glucagon.
+- **Adulto, alta (17)**: cefadroxila, nitazoxanida, tinidazol, itraconazol, domperidona, flunarizina, cetirizina, diosmina + hesperidina, policresuleno + cinchocaína (uso retal), racecadotrila, *Saccharomyces boulardii*, trimebutina e, em Psiquiatria, paroxetina, duloxetina, mirtazapina, bupropiona e aripiprazol.
+- **Pediatria (12)**: cefuroxima, cefadroxila, desloratadina, cetirizina, domperidona, budesonida em nebulização no crupe, levetiracetam no estado de mal, nitazoxanida, mebendazol, racecadotrila, escopolamina gotas e simeticona. A budesonida e o levetiracetam são de uso na unidade (linha de conduta); os demais têm receita.
+
+Receituário: cefadroxila em receita de antimicrobiano (duas vias); nitazoxanida, tinidazol e itraconazol em receita comum; os cinco psicotrópicos em controle especial (lista C1).
+
+## Revisão independente
+
+Três revisões separadas, feitas por sessões sem acesso à conversa: duas de conteúdo, em fontes (bulas de GSK, Blau, Cristália, Eurofarma, Pfizer, Takeda, Organon, Janssen e FQM; cópias de bulas em sites de farmácia; RENAME 2024; IN Anvisa 360/2025; RDC 1.023/2026), e uma do código.
+
+**Erro corrigido**
+
+- **Domperidona pediátrica**: o rascunho dava 0,25 mg/kg para qualquer criança. A bula brasileira só traz dose a partir de 12 anos e 35 kg (10 mg) e, abaixo de 35 kg, 0,25 mg/kg para quem tem 12 anos ou mais. Para menores de 12 anos com menos de 35 kg o cartão agora diz que não há dose de bula e a receita não gera volume.
+
+**Imprecisões corrigidas (cerca de 45)**, as principais:
+
+- RENAME: gentamicina e ampicilina injetáveis não constam (o rascunho dizia que constavam); fluconazol injetável consta no componente Estratégico.
+- Gentamicina e amicacina: a linha passou a dizer a condição de função renal; no obeso, aviso para digitar o peso ajustado. Aciclovir: no obeso, peso ideal.
+- Sugamadex: arredondamento mais fino (passos de 20, 10 e 5 mg), porque o de 20 mg tirava até 25% da dose de 2 mg/kg em pacientes leves; apresentação só de 200 mg/2 mL.
+- Cefuroxima pediátrica: 15 mg/kg de 12/12 h com teto de 500 mg por dose (bula de 2021); na amigdalite a bula usa 10 mg/kg (máx. 250 mg), dito na observação.
+- Racecadotrila pediátrica: faixas da bula (menos de 9 kg; 9 a 13; 14 a 27; mais de 27 kg), e o sachê de 30 mg não é oferecido abaixo de 3 anos.
+- Simeticona pediátrica: 3–5, 5–10 e 13 gotas (bula atual do Luftal), com aviso de que as gotas por mL mudam com a marca.
+- Mebendazol: comprimido de 100 mg (genéricos); aviso de que o comprimido de Pantelmin é de 500 mg.
+- Nitazoxanida: comprimido só a partir de 12 anos, no cartão e na receita.
+- Budesonida no crupe: marcada como fora de bula no Brasil; com a suspensão de 0,25 mg/mL, a linha manda dividir em duas nebulizações.
+- Levetiracetam: uso no estado de mal e dose de 60 mg/kg marcados como fora de bula no Brasil; diluição a no máximo 15 mg/mL na Pediatria.
+- Paroxetina (dose máxima por indicação), duloxetina (contraindicações), mirtazapina (15 mg só orodispersível), bupropiona (12/12 h e XL separados), aripiprazol (depressão como adjuvante, fora de bula).
+- Policresuleno + cinchocaína: retirada a concentração do supositório, que as fontes não confirmaram.
+- Marcas retiradas por não terem sido confirmadas: Itranax, Debridat, Paxil CR e Keppra injetável.
+
+**Código**: a revisão achou as faixas erradas da racecadotrila, o comprimido de nitazoxanida oferecido a criança pequena e a falta de aviso de peso no obeso, todos corrigidos; e mostrou que 15 de 26 alterações propositais passavam pelo teste do lote. O teste foi refeito.
+
+## Testes
+
+- `testeLote2` (30 verificações) confere o lote contra `tests/lote2-esperado.json`, que guarda o conteúdo revisado: classe, via, RENAME, apresentações, faixas de dose, linhas de conduta a 70 kg, receitas e, na Pediatria, cartão e receita em cada limite de idade e de peso. Uma mudança proposital pede conferir em fonte e corrigir o arquivo à mão.
+- Além da fotografia: varredura de 30 a 300 kg no adulto e de 3 a 150 kg na Pediatria (nenhuma dose acima da regra por kg nem do teto); cartão e receita com a mesma dose mês a mês de idade; faixas da racecadotrila; receituário; telas.
+- Conferido: 22 de 22 alterações propositais (tetos, limites de idade e de peso, mg/kg, classe, receituário, diluição, texto de faixa) fazem o teste falhar. Suíte inteira: 515 verificações.
+
+## Ficou como está
+
+- Cefadroxila pediátrica em cápsula: entre 47,5 e 49,5 kg nenhuma quantidade inteira de cápsulas cabe na faixa, e o app manda usar a suspensão. É o comportamento antigo do cálculo de comprimidos.
+- Nas suspensões, a receita arredonda o volume para baixo (0,5 mL), e o cartão mostra a conta exata (ex.: nitazoxanida 50 kg, 18,8 mL no cartão e 18,5 mL na receita). É anterior a este lote.
+- Sugamadex: o volume é mostrado com uma casa decimal (135 mg aparece como 1,4 mL).
+- Levetiracetam de adulto: o cartão mostra a conta exata e a linha de conduta arredonda para baixo em 100 mg (ex.: 65,5 kg, 3.930 mg no cartão e 3.900 mg na linha).
+- A busca por marca não acha nomes com pedaço curto ("Uni Vir", "Wellbutrin XL"); é limite antigo da busca.
+- Simeticona de adulto continua com 16 gotas; a bula atual do Luftal traz 13. Fica para o próximo lote, com fonte aberta.
+- A receita pediátrica não tem mecanismo de controle especial; por isso os anticonvulsivantes de manutenção da Pediatria ficaram de fora.
+- Próximos lotes: mais drogas de emergência, tópicos, inalatórios e cardiovasculares orais, anticonvulsivantes de manutenção na Pediatria.
+
+Não verificado em fonte:
+
+- Sugestão de um revisor de reduzir a cefazolina para 500 mg de 8/8 h acima de 75 anos: não confirmada e não aplicada.
+- Dose de glucagon na intoxicação por betabloqueador (livro-texto não aberto); teto de dose do ensaio ConSEPT; texto completo do nomograma de Hartford; diretrizes da IDSA de meningite e de pele; velocidade de 200 mg/h do fluconazol no rótulo.
+- Comercialização atual de algumas marcas (entre elas Cefamox); os artigos de Metcalf 1994 e da Cochrane 2016 sobre simeticona na cólica do lactente tiveram só a existência confirmada no PubMed, sem leitura do texto.
+- Várias bulas foram lidas em cópias de sites de farmácia, não no documento do fabricante.
+- Safari e iPhone real (os testes rodam em Chromium).

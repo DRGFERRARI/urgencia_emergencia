@@ -1820,18 +1820,78 @@ async function testeLote1(browser) {
 }
 
 /* ---------- Lote 2 (20/12/2026): antimicrobianos, emergência, alta, psiquiatria e Pediatria ---------- */
+/* LOTE2-FOTO-INICIO: a mesma função gera e confere tests/lote2-esperado.json */
+const LOTE2 = {
+  INJ: ["Gentamicina", "Amicacina", "Cefazolina", "Cefalotina", "Ampicilina", "Penicilina cristalina", "Aciclovir injetável", "Levofloxacino injetável", "Fluconazol injetável", "Azitromicina injetável"],
+  EMERG: ["Sugamadex", "Nalbufina", "Petidina (meperidina)", "Levetiracetam injetável — estado de mal", "Terbutalina", "Glucagon"],
+  ALTA: ["Cefadroxila", "Nitazoxanida", "Tinidazol", "Itraconazol", "Domperidona", "Flunarizina", "Cetirizina", "Diosmina + hesperidina", "Policresuleno + cinchocaína", "Racecadotrila", "Saccharomyces boulardii", "Trimebutina", "Paroxetina", "Duloxetina", "Mirtazapina", "Bupropiona", "Aripiprazol"],
+  /* Pediatria: nome -> pares [peso em kg, idade em meses] fotografados (limites de faixa incluídos) */
+  PED: {
+    "Cefuroxima": [[5, 2], [5, 3], [14, 36], [20, 72], [40, 130], [14, null]],
+    "Cefadroxila": [[14, 36], [30, 100], [48, 150], [50, 150], [14, null]],
+    "Desloratadina": [[20, 5], [20, 6], [20, 11], [20, 12], [20, 71], [20, 72], [20, 143], [20, 144], [20, null]],
+    "Cetirizina": [[20, 23], [20, 24], [20, 71], [20, 72], [20, 143], [20, 144], [20, null]],
+    "Domperidona": [[14, 36], [14, null], [30, 150], [34.9, 143], [34.9, 144], [35, 100], [40, 144], [50, null]],
+    "Budesonida nebulização — crupe": [[14, 36], [14, null]],
+    "Levetiracetam — estado de mal": [[15, 48], [75, 170], [100, 170], [15, null]],
+    "Nitazoxanida": [[10, 11], [14, 36], [50, 143], [50, 144], [80, 170], [50, null]],
+    "Mebendazol": [[8, 11], [14, 36], [14, null]],
+    "Racecadotrila": [[5, 2], [8.99, 12], [9, 12], [13.99, 60], [14, 60], [14, 30], [14, 35], [14, 36], [27, 100], [27.01, 100], [14, null]],
+    "Escopolamina gotas": [[20, 11], [20, 12], [20, 83], [20, 84], [20, null]],
+    "Simeticona": [[20, 23], [20, 24], [20, 144], [20, 145], [20, null]],
+  },
+};
+function fotoLote2(L) {
+  const adu = n => ADULTO.filter(x => x.nome === n)[0], ped = n => MEDS.filter(x => x.nome === n)[0];
+  const txt = t => typeof t === "function" ? t(70) : t;
+  const f = { emerg: CATS_EMERG.join(" | "), adulto: {}, ped: {} };
+  L.INJ.concat(L.EMERG, L.ALTA).forEach(n => {
+    const m0 = adu(n); if (!m0) return;
+    const ks = m0.aps ? m0.aps.map((a, k) => k) : [0], ch = chave(m0), antes = apSel[ch];
+    f.adulto[n] = { cat: m0.cat, via: m0.via, sus: m0.sus, apres: m0.aps ? m0.aps.map(a => a.rot).join(" | ") : m0.apres,
+      fx: (m0.fx || []).map(x => x.join(": ")), tags: m0.tags || [], aps: ks.map(k => {
+      apSel[ch] = k; const m = efetivo(m0), r = m.rx;
+      return { linhas: linhasPS(m, 70), rx: r ? { nome: r.nome, ctrl: r.ctrl || "", uso: r.uso || "", opc: r.opc.map(o => o[0] + " => " + txt(o[1])) } : null };
+    }) };
+    if (antes == null) delete apSel[ch]; else apSel[ch] = antes;
+  });
+  Object.keys(L.PED).forEach(n => {
+    const m0 = ped(n); if (!m0) return;
+    const ks = m0.aps ? m0.aps.map((a, k) => k) : [0];
+    f.ped[n] = { cat: m0.cat, via: m0.via, idadeMin: m0.idadeMin == null ? null : m0.idadeMin, tags: m0.tags || [], apres: m0.aps ? m0.aps.map(a => a.rot).join(" | ") : m0.apres, aps: ks.map(k => {
+      const o = {};
+      L.PED[n].forEach(x => {
+        apSel[n] = k; const m = efetivo(m0), w = x[0], i = x[1], p = { cartao: calcular(m, w, i).linhas.map(l => l.join(": ")).join(" | ") };
+        if (m.rx && m.rx.nome) { selecionados[n] = true; p.receita = gerarReceita(w, i).split("\n").slice(2).join(" // "); delete selecionados[n]; }
+        if (usoUnidadePed(m0)) p.conduta = linhasPSped(m, w, i);
+        o[w + " kg, " + (i == null ? "sem idade" : i + " m")] = p;
+      });
+      apSel[n] = 0; return o;
+    }) };
+  });
+  return f;
+}
+/* LOTE2-FOTO-FIM */
+
 async function testeLote2(browser) {
   const { page, erros } = await abrir(browser);
-  const r = await page.evaluate(() => {
+  /* 1) Fotografia: classe, via, RENAME, apresentações, faixas de dose, linhas de conduta, receitas e cartões
+        conferidos na revisão de 20/12/2026. Mudou de propósito? Conferir em fonte e corrigir o arquivo esperado à mão. */
+  const esperado = JSON.parse(require("fs").readFileSync(path.join(__dirname, "lote2-esperado.json"), "utf8"));
+  const foto = await page.evaluate(fotoLote2, LOTE2);
+  const plano = (o, p, sai) => { if (o !== null && typeof o === "object") Object.keys(o).forEach(k => plano(o[k], p + "/" + k, sai)); else sai[p] = String(o); return sai; };
+  const pe = plano(esperado, "", {}), pf = plano(foto, "", {});
+  const dif = Object.keys(pe).filter(k => pe[k] !== pf[k]).map(k => k + ": esperado «" + pe[k] + "», veio «" + pf[k] + "»").concat(Object.keys(pf).filter(k => !(k in pe)).map(k => k + ": a mais «" + pf[k] + "»"));
+  checa("lote 2: os 33 itens de adulto e os 12 de Pediatria batem com o conteúdo revisado (tests/lote2-esperado.json)", dif.length === 0 && Object.keys(pe).length > 600, dif.length + " diferença(s): " + dif.slice(0, 4).join(" || "));
+  checa("lote 2: as dez classes de emergência seguem as mesmas", foto.emerg === "PCR e arritmias | Drogas vasoativas | Intubação e sedação | Analgesia e sintomáticos | Cardiovascular | Neurológico | Respiratório e anafilaxia | Metabólico e eletrólitos | Antídotos e reversores | Sangramento", foto.emerg);
+  const r = await page.evaluate(L => {
     const sai = {};
     const adu = n => ADULTO.filter(x => x.nome === n)[0], ped = n => MEDS.filter(x => x.nome === n)[0];
     const la = (n, w, k) => { const m0 = adu(n); if (k != null) apSel[chave(m0)] = k; const l = linhasPS(efetivo(m0), w); delete apSel[chave(m0)]; return l; };
-    const lp = (n, k, w, i) => { const m0 = ped(n); apSel[chave(m0)] = k; const l = linhasPSped(efetivo(m0), w, i); apSel[chave(m0)] = 0; return l; };
-    const INJ = ["Gentamicina", "Amicacina", "Cefazolina", "Cefalotina", "Ampicilina", "Penicilina cristalina", "Aciclovir injetável", "Levofloxacino injetável", "Fluconazol injetável", "Azitromicina injetável"];
-    const EMERG = ["Sugamadex", "Nalbufina", "Petidina (meperidina)", "Levetiracetam injetável — estado de mal", "Terbutalina", "Glucagon"];
-    const ALTA = ["Cefadroxila", "Nitazoxanida", "Tinidazol", "Itraconazol", "Domperidona", "Flunarizina", "Cetirizina", "Diosmina + hesperidina", "Policresuleno + cinchocaína", "Racecadotrila", "Saccharomyces boulardii", "Trimebutina", "Paroxetina", "Duloxetina", "Mirtazapina", "Bupropiona", "Aripiprazol"];
-    const PED = ["Cefuroxima", "Cefadroxila", "Desloratadina", "Cetirizina", "Domperidona", "Budesonida nebulização — crupe", "Levetiracetam — estado de mal", "Nitazoxanida", "Mebendazol", "Racecadotrila", "Escopolamina gotas", "Simeticona"];
-    const todosAdu = INJ.concat(EMERG, ALTA);
+    const lp = (n, k, w, i) => { const m0 = ped(n); apSel[n] = k; const l = linhasPSped(efetivo(m0), w, i); apSel[n] = 0; return l; };
+    const rx = (n, k, w, i) => { apSel[n] = k; selecionados[n] = true; const t = gerarReceita(w, i); delete selecionados[n]; apSel[n] = 0; return t.split("\n").slice(2).join("\n"); };
+    const dose = (n, k, w, i) => { const m0 = ped(n); apSel[n] = k; const l = calcular(efetivo(m0), w, i).linhas.filter(x => x[0] === "Dose")[0]; apSel[n] = 0; return l ? l[1] : ""; };
+    const INJ = L.INJ, EMERG = L.EMERG, ALTA = L.ALTA, PED = Object.keys(L.PED), todosAdu = INJ.concat(EMERG, ALTA);
     sai.faltam = todosAdu.filter(n => !adu(n)).concat(PED.filter(n => !ped(n)).map(n => "ped: " + n));
     sai.semMarca = todosAdu.filter(n => adu(n) && !marcasDe(adu(n)).length).concat(PED.filter(n => ped(n) && !marcasDe(ped(n)).length));
     sai.semLinha = INJ.concat(EMERG).filter(n => !temPS(adu(n)));
@@ -1841,54 +1901,87 @@ async function testeLote2(browser) {
     sai.nCats = ADULTO.map(m => m.cat).filter((c, k, a) => a.indexOf(c) === k).length;
     const ctrl = n => { const m0 = adu(n); return m0.aps ? m0.aps.map(a => a.rx.ctrl || "").join() : m0.rx.ctrl || ""; };
     sai.ctrl = ALTA.map(n => n + "=" + ctrl(n)).join("; ");
-    /* Linhas por peso */
-    sai.genta = la("Gentamicina", 70); sai.amica = [la("Amicacina", 70)[0], la("Amicacina", 120)[0]];
-    sai.acic = la("Aciclovir injetável", 70); sai.suga = la("Sugamadex", 70);
-    sai.leve = [la("Levetiracetam injetável — estado de mal", 70)[0], la("Levetiracetam injetável — estado de mal", 90)[0]];
-    sai.semPeso = ["Gentamicina", "Amicacina", "Aciclovir injetável", "Sugamadex", "Levetiracetam injetável — estado de mal"].filter(n => la(n, null).length);
-    /* Varredura de 30 a 200 kg: nenhuma dose acima da regra por kg; aciclovir nunca acima de 5 mg/mL */
+    /* Tetos e arredondamentos fora dos 70 kg da fotografia */
+    sai.amica120 = la("Amicacina", 120)[0]; sai.leve90 = la("Levetiracetam injetável — estado de mal", 90)[0];
+    sai.suga = [39.9, 69.9].map(w => la("Sugamadex", w).map(l => / ([\d.,]+) MG \(([\d,]+) ML/.exec(l).slice(1).join("/")).join(" "));
+    sai.leveCartao = calcular(efetivo(adu("Levetiracetam injetável — estado de mal")), 70, null).linhas.map(l => l.join(": ")).join(" | ");
+    const PORKG = ["Gentamicina", "Amicacina", "Aciclovir injetável", "Sugamadex", "Levetiracetam injetável — estado de mal"];
+    sai.semPeso = PORKG.filter(n => la(n, null).length);
+    sai.semKg = PORKG.filter(n => !precisaPeso(adu(n)));
+    /* Varredura de 30 a 300 kg: nenhuma dose acima da regra por kg nem do teto, e nenhuma abaixo dela por um passo de arredondamento ou mais;
+       aciclovir nunca acima de 5 mg/mL e com frascos suficientes */
     sai.acima = [];
     const num = t => +t.replace(/\./g, "").replace(",", ".");
-    for (let w = 30; w <= 200; w += 0.5) {
-      [["Gentamicina", 5, Infinity], ["Amicacina", 15, 1500], ["Sugamadex", 16, Infinity], ["Levetiracetam injetável — estado de mal", 60, 4500]].forEach(x => {
-        const l = la(x[0], w)[0], d = num(/ ([\d.,]+) MG \(/.exec(l)[1]);
-        if (d > Math.min(x[1] * w, x[2]) + 1e-6 || d < Math.min(x[1] * w, x[2]) * 0.85) sai.acima.push(w + " kg: " + l);
+    const mg = l => num(/ ([\d.,]+) MG \(/.exec(l)[1]);
+    for (let w = 30; w <= 300; w += 0.5) {
+      [["Gentamicina", [5], Infinity, [20]], ["Amicacina", [15], 1500, [50]], ["Sugamadex", [16, 4, 2], Infinity, [20, 10, 5]], ["Levetiracetam injetável — estado de mal", [60], 4500, [100]]].forEach(x => {
+        const ls = la(x[0], w);
+        if (ls.length !== x[1].length) sai.acima.push(w + " kg: " + x[0] + " com " + ls.length + " linha(s)");
+        else ls.forEach((l, k) => { const d = mg(l), alvo = Math.min(x[1][k] * w, x[2]); if (d > alvo + 1e-6 || d <= alvo - x[3][k] + 1e-6) sai.acima.push(w + " kg: " + l); });
       });
       la("Aciclovir injetável", w).forEach((l, k) => {
-        const d = num(/ ([\d.,]+) MG \(/.exec(l)[1]), v = num(/SF 0,9% ([\d.,]+) ML/.exec(l)[1]), fr = +/= (\d+) FR/.exec(l)[1];
-        if (d > (k ? 5 : 10) * w + 1e-6 || d / (v + d / 25) > 5 || fr * 250 < d) sai.acima.push(w + " kg: " + l);
+        const d = mg(l), v = num(/SF 0,9% ([\d.,]+) ML/.exec(l)[1]), fr = +/= (\d+) FR/.exec(l)[1], alvo = (k ? 5 : 10) * w;
+        if (d > alvo + 1e-6 || d <= alvo - 25 + 1e-6 || d / (v + d / 25) > 5 || fr * 250 < d || (fr - 1) * 250 >= d) sai.acima.push(w + " kg: " + l);
       });
     }
-    /* Pediatria */
-    sai.bud = [lp("Budesonida nebulização — crupe", 0, 14, 36)[0], lp("Budesonida nebulização — crupe", 1, 14, null)[0]];
-    sai.levp = lp("Levetiracetam — estado de mal", 0, 15, 48).concat(lp("Levetiracetam — estado de mal", 0, 100, 170));
+    /* Pediatria: uso na unidade */
     sai.pedUnid = PED.filter(n => usoUnidadePed(ped(n)));
-    const rx = (n, k, w, i) => { apSel[n] = k; selecionados[n] = true; const t = gerarReceita(w, i); delete selecionados[n]; apSel[n] = 0; return t.split("\n").slice(2).join("\n"); };
-    sai.rx = {
-      cefu: rx("Cefuroxima", 0, 14, 36), cefad: rx("Cefadroxila", 0, 14, 36),
-      des: [rx("Desloratadina", 0, 14, 8), rx("Desloratadina", 0, 14, 36), rx("Desloratadina", 0, 30, 100), rx("Desloratadina", 1, 50, 160), rx("Desloratadina", 1, 14, 36)],
-      cet: [rx("Cetirizina", 0, 16, 48), rx("Cetirizina", 0, 30, 100), rx("Cetirizina", 0, 50, 160), rx("Cetirizina", 1, 16, 48)],
-      dom: [rx("Domperidona", 0, 14, 36), rx("Domperidona", 0, 50, 150)],
-      nita: [rx("Nitazoxanida", 0, 14, 36), rx("Nitazoxanida", 1, 50, 160)],
-      race: [8.9, 9, 12.9, 13, 26.9, 27].map(w => /Dar (\d sach\S+ de \d+ mg)/.exec(rx("Racecadotrila", 0, w, 36))[1]),
-      esc: [rx("Escopolamina gotas", 0, 14, 36), rx("Escopolamina gotas", 0, 30, 100)],
-      sim: [rx("Simeticona", 0, 6, 4), rx("Simeticona", 0, 60, 170)],
-    };
+    /* Pediatria, 3 a 150 kg: o volume da receita nunca passa da dose máxima por kg nem do teto, nem fica muito abaixo do alvo */
+    sai.pedAcima = [];
+    const mlRx = t => { const m = /Dar ([\d.,]+) mL/.exec(t); return m ? num(m[1]) : null; };
+    for (let w = 3; w <= 150; w += 0.5) {
+      [["Cefuroxima", 0, 50, 15, 15, 500], ["Cefadroxila", 0, 50, 15, 25, 1000], ["Cefadroxila", 1, 100, 15, 25, 1000], ["Nitazoxanida", 0, 20, 7.5, 7.5, 500]].forEach(x => {
+        const t = rx(x[0], x[1], w, 150), v = mlRx(t), d = v == null ? null : v * x[2], teto = Math.min(x[4] * w, x[5]), alvo = Math.min(x[3] * w, x[5]);
+        if (d == null || d > teto + 1e-6 || d < alvo * 0.8) sai.pedAcima.push(x[0] + " ap" + x[1] + " " + w + " kg: " + (d == null ? t : d + " mg"));
+      });
+      const ll = lp("Levetiracetam — estado de mal", 0, w, 150);
+      const al = [Math.min(40 * w, 4500), Math.min(60 * w, 4500)].filter((x, k, a) => a.indexOf(x) === k);   // com as duas doses no teto, sai uma linha só
+      if (ll.length !== al.length || ll.some((l, k) => mg(l) > al[k] + 1e-6 || mg(l) < al[k] * 0.9)) sai.pedAcima.push("Levetiracetam " + w + " kg: " + ll.join(" | "));
+      const td = rx("Domperidona", 0, w, 150), vd = mlRx(td);
+      const ad = w >= 35 ? 10 : 0.25 * w;   // a partir de 35 kg a bula dá 10 mg fixos; abaixo disso (≥ 12 anos), 0,25 mg/kg
+      if (vd == null || vd > ad + 1e-6 || vd <= ad - 0.1 - 1e-6) sai.pedAcima.push("Domperidona " + w + " kg: " + td);
+      /* Abaixo de 12 anos e de 35 kg a bula brasileira não tem dose: nem cartão nem receita podem dar volume */
+      if (w < 35 && (mlRx(rx("Domperidona", 0, w, 143)) != null || !/não usar/.test(dose("Domperidona", 0, w, 143)))) sai.pedAcima.push("Domperidona " + w + " kg, 11 anos: deu dose");
+    }
+    /* Pediatria: cartão e receita dizem a mesma dose em todas as idades (mês a mês) */
+    sai.desacordo = [];
+    for (let i = 1; i <= 216; i++) {
+      [["Desloratadina", 6], ["Cetirizina", 24]].forEach(x => {
+        const c = /^([\d,]+) mL/.exec(dose(x[0], 0, 20, i)), t = /Dar ([\d,]+) mL/.exec(rx(x[0], 0, 20, i));
+        if (!c || !t || c[1] !== t[1]) sai.desacordo.push(x[0] + " " + i + " m");
+        const cp = dose(x[0], 1, 20, i), tp = rx(x[0], 1, 20, i);
+        if (i < 144 ? /Tomar|^1 comprimido/.test(tp + cp) || !/usar/.test(tp) : !/^1 comprimido/.test(cp) || !/Tomar 1 comprimido/.test(tp)) sai.desacordo.push(x[0] + " comprimido " + i + " m");
+      });
+      [["Escopolamina gotas"], ["Simeticona"]].forEach(x => {
+        const c = /^(\d+)(?:–(\d+))? gotas/.exec(dose(x[0], 0, 20, i)), t = /Dar (\d+) gotas/.exec(rx(x[0], 0, 20, i));
+        if (!c || !t || +t[1] < +c[1] || +t[1] > +(c[2] || c[1])) sai.desacordo.push(x[0] + " " + i + " m");
+      });
+      const tn = rx("Nitazoxanida", 1, 50, i), cn = dose("Nitazoxanida", 1, 50, i);
+      if (i < 144 ? /Tomar/.test(tn) || !/não usar/.test(cn) : !/Tomar 1 comprimido/.test(tn) || !/^1 comprimido/.test(cn)) sai.desacordo.push("Nitazoxanida comprimido " + i + " m");
+    }
+    /* Racecadotrila: faixas de peso da bula, e nunca o sachê de 30 mg abaixo de 3 anos */
+    sai.race = [];
+    for (let w = 3; w <= 60; w += 0.25) [3, 30, 35, 36, 100, null].forEach(i => {
+      const c = /^\d sach\S+ de \d+ mg/.exec(dose("Racecadotrila", 0, w, i)), t = /Dar (\d sach\S+ de \d+ mg)/.exec(rx("Racecadotrila", 0, w, i));
+      const certo = w < 9 ? "1 sachê de 10 mg" : w < 14 || (i != null && i < 36) ? "2 sachês de 10 mg" : w <= 27 ? "1 sachê de 30 mg" : "2 sachês de 30 mg";
+      if (!c || !t || c[0] !== t[1] || t[1] !== certo || (i != null && i < 36 && /30 mg/.test(t[1]))) sai.race.push(w + " kg " + i + " m: " + (c && c[0]) + " / " + (t && t[1]));
+    });
     /* Varredura das receitas e dos cartões pediátricos novos, com e sem idade */
     sai.ruins = [];
     PED.forEach(n => { const m0 = ped(n); for (let k = 0; k < (m0.aps ? m0.aps.length : 1); k++) {
       [4, 8.5, 14, 22, 35, 60].forEach(w => [null, 2, 8, 30, 100, 160].forEach(i => {
-        apSel[chave(m0)] = k; const m = efetivo(m0);
+        apSel[n] = k; const m = efetivo(m0);
         const c = JSON.stringify(calcular(m, w, i).linhas);
         const t = m.rx && m.rx.nome ? rx(n, k, w, i) : "";
         if (/null|undefined|NaN|Infinity/.test(c + t) || (m.rx && m.rx.nome && !t)) sai.ruins.push(n + " ap" + k + " " + w + " kg " + i + " m: " + c + " / " + t);
-      })); apSel[chave(m0)] = 0; } });
+      })); apSel[n] = 0; } });
     /* Receita de adulto em partes */
-    ["A:Cefadroxila", "A:Duloxetina", "A:Policresuleno + cinchocaína", "A:Paroxetina|1", "A:Itraconazol"].forEach(k => { selecionados[k] = true; });
+    const SEL = ["A:Cefadroxila", "A:Duloxetina", "A:Policresuleno + cinchocaína", "A:Paroxetina|1", "A:Itraconazol"];
+    SEL.forEach(k => { selecionados[k] = true; });
     sai.partes = partesReceita(70, null).map(p => p.titulo + " :: " + p.texto);
-    ["A:Cefadroxila", "A:Duloxetina", "A:Policresuleno + cinchocaína", "A:Paroxetina|1", "A:Itraconazol"].forEach(k => delete selecionados[k]);
+    SEL.forEach(k => delete selecionados[k]);
     return sai;
-  });
+  }, LOTE2);
   checa("lote 2: os 33 itens de adulto e os 12 de Pediatria existem", r.faltam.length === 0, r.faltam.join(", "));
   checa("lote 2: todo item novo tem nome comercial", r.semMarca.length === 0, r.semMarca.join(", "));
   checa("lote 2: injetáveis e itens de emergência têm linha de conduta e não têm receita", r.semLinha.length === 0 && r.injComRx.length === 0, r.semLinha.concat(r.injComRx).join(", "));
@@ -1897,23 +1990,16 @@ async function testeLote2(browser) {
   checa("lote 2 não cria classe nova no adulto (seguem 28)", r.nCats === 28, String(r.nCats));
   checa("lote 2: receituário (cefadroxila em 2 vias; antiparasitários e antifúngico comuns; psicotrópicos em controle especial)",
     r.ctrl === "Cefadroxila=atm; Nitazoxanida=; Tinidazol=; Itraconazol=; Domperidona=; Flunarizina=; Cetirizina=; Diosmina + hesperidina=; Policresuleno + cinchocaína=; Racecadotrila=; Saccharomyces boulardii=; Trimebutina=; Paroxetina=c1,c1; Duloxetina=c1; Mirtazapina=c1; Bupropiona=c1; Aripiprazol=c1", r.ctrl);
-  checa("gentamicina 70 kg: 5 mg/kg arredondados para baixo, com volume e concentração", r.genta.length === 1 && r.genta[0] === "GENTAMICINA 340 MG (8,5 ML DA SOLUÇÃO DE 40 MG/ML; 5 MG/KG) + SF 0,9% [100 ML] EV EM 60 MIN, 1X/DIA", r.genta.join(" | "));
-  checa("amicacina: 15 mg/kg com teto de 1,5 g", r.amica[0] === "AMICACINA 1.050 MG (4,2 ML DA SOLUÇÃO DE 250 MG/ML; 15 MG/KG) + SF 0,9% 200 ML EV EM 60 MIN, 1X/DIA" && /^AMICACINA 1\.500 MG \(6 ML DA SOLUÇÃO DE 250 MG\/ML; MÁX\. 1\.500 MG\)/.test(r.amica[1]), r.amica.join(" | "));
-  checa("aciclovir 70 kg: 10 e 5 mg/kg, com frascos e diluição", r.acic.length === 2 && r.acic[0] === "ACICLOVIR 700 MG (28 ML DA SOLUÇÃO DE 25 MG/ML = 3 FR; 10 MG/KG) + SF 0,9% 250 ML EV EM 60 MIN, DE 8/8 H" && /^ACICLOVIR 350 MG \(14 ML DA SOLUÇÃO DE 25 MG\/ML = 2 FR; 5 MG\/KG\) \+ SF 0,9% 100 ML/.test(r.acic[1]), r.acic.join(" | "));
-  checa("sugamadex 70 kg: 16, 4 e 2 mg/kg, a dose plena primeiro", r.suga.length === 3 && r.suga[0] === "SUGAMADEX 1.120 MG (11,2 ML; 16 MG/KG) EV EM BÓLUS (10 S)" && /^SUGAMADEX 280 MG \(2,8 ML; 4 MG\/KG\)/.test(r.suga[1]) && /^SUGAMADEX 140 MG \(1,4 ML; 2 MG\/KG\)/.test(r.suga[2]), r.suga.join(" | "));
-  checa("levetiracetam de adulto: 60 mg/kg com teto de 4.500 mg", r.leve[0] === "LEVETIRACETAM 4.200 MG (42 ML; 60 MG/KG) + SF 0,9% 100 ML EV EM 10–15 MIN" && r.leve[1] === "LEVETIRACETAM 4.500 MG (45 ML; MÁX. 4.500 MG) + SF 0,9% 100 ML EV EM 10–15 MIN", r.leve.join(" | "));
-  checa("lote 2: linha por kg não aparece sem peso", r.semPeso.length === 0, r.semPeso.join(", "));
-  checa("lote 2, 30 a 200 kg: nenhuma linha passa da regra por kg nem do teto; aciclovir a no máximo 5 mg/mL e com frascos suficientes", r.acima.length === 0, r.acima.slice(0, 3).join(" | "));
-  checa("budesonida no crupe: 2 mg, com o volume de cada concentração", r.bud[0] === "BUDESONIDA NEBULIZAÇÃO 2 MG (4 ML DA SUSPENSÃO DE 0,5 MG/ML) INALATÓRIA, DOSE ÚNICA" && r.bud[1] === "BUDESONIDA NEBULIZAÇÃO 2 MG (8 ML DA SUSPENSÃO DE 0,25 MG/ML) INALATÓRIA, DOSE ÚNICA", r.bud.join(" | "));
-  checa("levetiracetam pediátrico: 40 e 60 mg/kg, teto de 4.500 mg e ordem de diluir", r.levp.length === 4 && r.levp[0] === "LEVETIRACETAM 600 MG (6 ML DA SOLUÇÃO DE 100 MG/ML) IV, DOSE ÚNICA — DILUIR EM SF 0,9% E INFUNDIR EM 5 A 15 MIN" && /^LEVETIRACETAM 900 MG \(9 ML/.test(r.levp[1]) && /^LEVETIRACETAM 4\.500 MG \(45 ML/.test(r.levp[3]), r.levp.join(" | "));
+  checa("amicacina 120 kg: teto de 1,5 g", /^AMICACINA 1\.500 MG \(6 ML DA SOLUÇÃO DE 250 MG\/ML; MÁX\. 1\.500 MG\)/.test(r.amica120), r.amica120);
+  checa("levetiracetam de adulto 90 kg: teto de 4.500 mg", r.leve90 === "LEVETIRACETAM 4.500 MG (45 ML; MÁX. 4.500 MG) + SF 0,9% 100 ML EV EM 10–15 MIN", r.leve90);
+  checa("levetiracetam de adulto 70 kg: o cartão mostra a mesma dose da linha (4.200 mg em 42 mL)", /4\.200 mg/.test(r.leveCartao) && /42 mL/.test(r.leveCartao), r.leveCartao);
+  checa("sugamadex: arredonda para baixo em passos de 20, 10 e 5 mg", r.suga[0] === "620/6,2 150/1,5 75/0,75" && r.suga[1] === "1.100/11 270/2,7 135/1,4", r.suga.join(" | "));
+  checa("lote 2: linha por kg não aparece sem peso e o item pede o peso", r.semPeso.length === 0 && r.semKg.length === 0, r.semPeso.concat(r.semKg).join(", "));
+  checa("lote 2, 30 a 300 kg: nenhuma linha passa da regra por kg nem do teto (nem fica um passo de arredondamento abaixo); aciclovir a no máximo 5 mg/mL e com os frascos certos", r.acima.length === 0, r.acima.length + ": " + r.acima.slice(0, 3).join(" | "));
   checa("lote 2, Pediatria: só a budesonida e o levetiracetam são de uso na unidade", r.pedUnid.join() === "Budesonida nebulização — crupe,Levetiracetam — estado de mal", r.pedUnid.join());
-  checa("cefuroxima e cefadroxila 14 kg: volume e total do frasco", /suspensão oral — 80 mL no total\n   Dar 4 mL por via oral de 12 em 12 horas, junto das refeições, por 10 dias\.$/.test(r.rx.cefu) && /Dar 4 mL por via oral de 12 em 12 horas por 10 dias\.$/.test(r.rx.cefad), r.rx.cefu + " | " + r.rx.cefad);
-  checa("desloratadina por idade: 2 mL, 2,5 mL, 5 mL, comprimido só a partir de 12 anos", /Dar 2 mL /.test(r.rx.des[0]) && /Dar 2,5 mL /.test(r.rx.des[1]) && /Dar 5 mL /.test(r.rx.des[2]) && /Tomar 1 comprimido /.test(r.rx.des[3]) && /\[usar o xarope em < 12 anos\]$/.test(r.rx.des[4]) && !/Tomar/.test(r.rx.des[4]), r.rx.des.join(" | "));
-  checa("cetirizina por idade: 2,5 e 5 mL de 12/12 h, 10 mL 1x/dia, comprimido só a partir de 12 anos", /Dar 2,5 mL por via oral de 12 em 12 horas/.test(r.rx.cet[0]) && /Dar 5 mL por via oral de 12 em 12 horas/.test(r.rx.cet[1]) && /Dar 10 mL por via oral 1 vez ao dia/.test(r.rx.cet[2]) && /\[usar a solução oral em < 12 anos\]$/.test(r.rx.cet[3]), r.rx.cet.join(" | "));
-  checa("domperidona pediátrica: 0,25 mg/kg com teto de 10 mg", /Dar 3,5 mL /.test(r.rx.dom[0]) && /Dar 10 mL /.test(r.rx.dom[1]), r.rx.dom.join(" | "));
-  checa("nitazoxanida: suspensão por kg e comprimido de 500 mg em dose fixa", /Dar 5 mL por via oral de 12 em 12 horas, junto das refeições, por 3 dias\.$/.test(r.rx.nita[0]) && /Tomar 1 comprimido por via oral de 12 em 12 horas, junto das refeições, por 3 dias\.$/.test(r.rx.nita[1]), r.rx.nita.join(" | "));
-  checa("racecadotrila: faixas de peso da bula (9, 13 e 27 kg)", r.rx.race.join("; ") === "1 sachê de 10 mg; 2 sachês de 10 mg; 2 sachês de 10 mg; 1 sachê de 30 mg; 1 sachê de 30 mg; 2 sachês de 30 mg", r.rx.race.join("; "));
-  checa("escopolamina e simeticona em gotas, por idade", /Dar 10 gotas /.test(r.rx.esc[0]) && /Dar 20 gotas /.test(r.rx.esc[1]) && /Dar 5 gotas /.test(r.rx.sim[0]) && /Dar 16 gotas /.test(r.rx.sim[1]), r.rx.esc.concat(r.rx.sim).join(" | "));
+  checa("lote 2, Pediatria, 3 a 150 kg: receita e conduta dentro da dose por kg e do teto; domperidona sem dose abaixo de 12 anos e 35 kg", r.pedAcima.length === 0, r.pedAcima.length + ": " + r.pedAcima.slice(0, 4).join(" | "));
+  checa("lote 2, Pediatria: cartão e receita dizem a mesma dose em todas as idades (desloratadina, cetirizina, escopolamina, simeticona, comprimido de nitazoxanida)", r.desacordo.length === 0, r.desacordo.length + ": " + r.desacordo.slice(0, 6).join(" | "));
+  checa("racecadotrila: faixas da bula (9, 14 e 27 kg) no cartão e na receita, sem sachê de 30 mg abaixo de 3 anos", r.race.length === 0, r.race.length + ": " + r.race.slice(0, 4).join(" | "));
   checa("lote 2, Pediatria: cartão e receita sem campo vazio, com e sem idade", r.ruins.length === 0, r.ruins.slice(0, 3).join(" | "));
   checa("lote 2, receita de adulto: antibiótico e antifúngico na parte comum, pomada como uso retal, psicotrópicos no controle especial",
     r.partes.length === 2 && /^Receita :: USO ORAL\n\n1\) Cefadroxila 500 mg, cápsula[\s\S]*2\) Itraconazol 100 mg, cápsula[\s\S]*USO RETAL\n\n3\) Policresuleno/.test(r.partes[0]) && /^Controle especial :: USO ORAL\n\n1\) Cloridrato de paroxetina 10 mg[\s\S]*2\) Cloridrato de duloxetina 30 mg/.test(r.partes[1]), JSON.stringify(r.partes));
@@ -1940,6 +2026,9 @@ async function testeLote2(browser) {
   await page.fill("#busca", "budesonida neb"); await page.waitForTimeout(250);
   c = await item(page, /^Budesonida nebulização — crupe/);
   checa("budesonida no crupe na tela: linha e botão de conduta, sem receita", /BUDESONIDA NEBULIZAÇÃO 2 MG \(4 ML/.test(await c.locator(".pslinha").innerText()) && (await c.locator(".bloco button", { hasText: "+ Conduta" }).count()) === 1 && (await c.locator(".bloco button", { hasText: "+ Receita" }).count()) === 0, (await c.innerText()).slice(0, 300));
+  await page.fill("#busca", "domperidona"); await page.waitForTimeout(250);
+  c = await item(page, /^Domperidona/);
+  checa("domperidona pediátrica na tela, 3 anos e 14 kg: o cartão diz que não há dose de bula", /sem dose de bula em < 12 anos com menos de 35 kg/.test(await c.innerText()), (await c.innerText()).slice(0, 300));
   await page.fill("#busca", "desloratadina"); await page.waitForTimeout(250);
   c = await item(page, /^Desloratadina/);
   checa("desloratadina pediátrica na tela: receita sim, conduta não", (await c.locator(".bloco button", { hasText: "+ Receita" }).count()) === 1 && (await c.locator(".bloco button", { hasText: "+ Conduta" }).count()) === 0 && /Desalex/.test(await c.innerText()), (await c.innerText()).slice(0, 300));
