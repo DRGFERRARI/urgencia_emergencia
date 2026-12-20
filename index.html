@@ -638,6 +638,44 @@ const MEDS = [
       { rot: "Suspensão 500 mg/5 mL (100 mg/mL)", conc: 100, rx: { nome: "Cefadroxila 500 mg/5 mL, suspensão oral" } },
       { rot: "Cápsula 500 mg", forma: "cápsula", mg: 500, rx: { nome: "Cefadroxila 500 mg, cápsula" } },
     ] },
+  /* ---------- Lote 6 (20/12/2026): antimicrobianos orais ---------- */
+  { cat: "Antibióticos VO", nome: "Cefaclor", via: "VO", idadeMin: 1,
+    modo: "dia", min: 20, max: 40, div: 3, maxDia: 1000, freq: "8/8 h",
+    obs: "Cefalosporina de 2ª geração. Bula: 20 mg/kg/dia nas infecções comuns e 40 mg/kg/dia na otite média e nos casos graves, máx. 1 g/dia; a suspensão de 250 mg/5 mL vai de 8 em 8 horas e a de 375 mg/5 mL, de 12 em 12 horas (o rótulo americano só prevê 12/12 h na otite média e na faringite). Tomar 1 hora antes ou 2 horas depois das refeições. Contraindicado em menores de 1 mês. Faringoamigdalite estreptocócica: 10 dias. Reação cruzada possível na alergia grave a penicilinas; reação semelhante à doença do soro é descrita em crianças.",
+    fonte: "Bula Ceclor suspensão (EMS Sigma Pharma); rótulo americano do cefaclor suspensão (DailyMed). Não consta na RENAME 2024.",
+    rx: { alvos: [[40, "40 mg/kg/dia — otite e casos graves"], [20, "20 mg/kg/dia — demais infecções"]], naFaixa: true, int: "de 8 em 8 horas", durs: [[10, "10 dias"], [7, "7 dias"]] },
+    aps: [
+      { rot: "Suspensão 250 mg/5 mL (50 mg/mL)", conc: 50, rx: { nome: "Cefaclor 250 mg/5 mL, suspensão oral" } },
+      { rot: "Suspensão 375 mg/5 mL (75 mg/mL)", conc: 75, div: 2, freq: "12/12 h", rx: { nome: "Cefaclor 375 mg/5 mL, suspensão oral", int: "de 12 em 12 horas" } },
+    ] },
+  { cat: "Antibióticos VO", nome: "Doxiciclina — febre maculosa", via: "VO", apres: "Comprimido solúvel de 100 mg",
+    fn: w => w < 45
+      ? [["Dose", fmt(Math.round(2.2 * w)) + " mg (2,2 mg/kg)"], ["Frequência", "12/12 h"],
+         ["Como dar", "dissolver 1 comprimido solúvel de 100 mg em 50 mL de água (2 mg/mL) e dar " + fmt(arred(1.1 * w)) + " mL; desprezar o resto"],
+         ["Duração", "em geral 7 dias; manter até completar 3 dias sem febre"]]
+      : [["Dose", "100 mg (1 comprimido; peso ≥ 45 kg)"], ["Frequência", "12/12 h"], ["Duração", "em geral 7 dias; manter até completar 3 dias sem febre"]],
+    tags: ["Suspeita de febre maculosa: começar já, em qualquer idade, sem esperar exame"],
+    obs: "Antimicrobiano de escolha em todo caso suspeito de febre maculosa, em qualquer idade e gravidade (Ministério da Saúde): abaixo de 45 kg, 2,2 mg/kg de 12/12 h; a partir de 45 kg, 100 mg de 12/12 h; o tratamento dura em geral 7 dias e é mantido até 3 dias depois do fim da febre (o que for mais longo). Caso grave (vômitos persistentes, rebaixamento, choque): via endovenosa, em internação. Notificação imediata. A bula contraindica a doxiciclina em menores de 8 anos (dentes e ossos); na febre maculosa o tratamento curto não justifica atrasar a primeira dose. A bula só descreve dissolver o comprimido inteiro em 50 mL de água: dar uma parte é adaptação; medir a água com seringa, mexer bem, aspirar logo e, se possível, dar a primeira dose no serviço. Pode ser dada com alimento ou leite se houver enjoo (a absorção muda pouco); separar de antiácidos e ferro; tomar com bastante água e não deitar logo depois (esofagite).",
+    fonte: "Ministério da Saúde: Nota Técnica de 2022 sobre o tratamento da febre maculosa e Nota Técnica nº 49/2026-CGZHA/DEDT/SVSA/MS; bula Vibramicina (Pfizer, cópia em agregador). RENAME 2024 (componente estratégico).",
+    nv: "Dar uma parte do comprimido dissolvido (a bula só diz que o comprimido solúvel pode ser dissolvido em 50 mL de água; não há estudo da uniformidade da dose assim); os 7 dias lidos como mínimo (a nota do Ministério diz \"rotineiramente por um período de sete dias, devendo ser mantida por três dias após o término da febre\").",
+    rx: { nome: "Doxiciclina 100 mg, comprimido solúvel", uso: "ORAL",
+      txt: w => (w < 45 ? "Dissolver 1 comprimido em 50 mL de água medidos com a seringa, mexer bem e dar " + fmt(arred(1.1 * w)) + " mL logo em seguida, por via oral, de 12 em 12 horas; desprezar o resto e preparar de novo a cada dose." : "Tomar 1 comprimido por via oral de 12 em 12 horas.") + " Manter por 7 dias e, se a febre demorar a ceder, até completar 3 dias sem febre (para 7 dias, 14 comprimidos). Dar com bastante água; pode ser com alimento ou leite se enjoar; não dar junto com antiácido ou ferro." } },
+  { cat: "Antibióticos VO", nome: "Rifampicina — contato de meningite", via: "VO", apres: "Suspensão 20 mg/mL (fornecida pelo SUS); cápsula 300 mg",
+    rx: { uso: "ORAL" },
+    aps: [
+      { rot: "Contato de doença meningocócica (2 dias)",
+        fn: (w, i) => { const k = i != null && i < 1 ? 5 : 10, d = Math.min(600, k * w);
+          return [["Dose", fmt(d) + " mg (" + k + " mg/kg" + (i == null ? "; 5 mg/kg se < 1 mês" : "") + ")"], ["Volume", fmt((d < 100 ? Math.round(d / 2) / 10 : Math.round(d / 10) / 2)) + " mL da suspensão de 20 mg/mL" + (d === 300 ? " (ou 1 cápsula de 300 mg)" : d === 600 ? " (ou 2 cápsulas de 300 mg)" : "")], ["Frequência", "12/12 h, por 2 dias (4 doses)"]]; },
+        rx: { nome: "Rifampicina 20 mg/mL, suspensão oral",
+          txt: (w, i) => { const d = Math.min(600, (i != null && i < 1 ? 5 : 10) * w); return (i == null ? "[dose para 1 mês ou mais; abaixo de 1 mês, metade] " : "") + "Dar " + fmt((d < 100 ? Math.round(d / 2) / 10 : Math.round(d / 10) / 2)) + " mL" + (d === 300 ? " (ou 1 cápsula de 300 mg)" : d === 600 ? " (ou 2 cápsulas de 300 mg)" : "") + " por via oral, em jejum, de 12 em 12 horas por 2 dias (4 doses)."; } } },
+      { rot: "Contato de doença invasiva por H. influenzae b (4 dias)",
+        fn: (w, i) => { const k = i != null && i < 1 ? 10 : 20, d = Math.min(600, k * w);
+          return [["Dose", fmt(d) + " mg (" + k + " mg/kg" + (i == null ? "; 10 mg/kg se < 1 mês" : "") + ")"], ["Volume", fmt((d < 100 ? Math.round(d / 2) / 10 : Math.round(d / 10) / 2)) + " mL da suspensão de 20 mg/mL" + (d === 300 ? " (ou 1 cápsula de 300 mg)" : d === 600 ? " (ou 2 cápsulas de 300 mg)" : "")], ["Frequência", "1x/dia, por 4 dias"]]; },
+        rx: { nome: "Rifampicina 20 mg/mL, suspensão oral",
+          txt: (w, i) => { const d = Math.min(600, (i != null && i < 1 ? 10 : 20) * w); return (i == null ? "[dose para 1 mês ou mais; abaixo de 1 mês, metade] " : "") + "Dar " + fmt((d < 100 ? Math.round(d / 2) / 10 : Math.round(d / 10) / 2)) + " mL" + (d === 300 ? " (ou 1 cápsula de 300 mg)" : d === 600 ? " (ou 2 cápsulas de 300 mg)" : "") + " por via oral, em jejum, 1 vez ao dia por 4 dias."; } } },
+    ],
+    obs: "Quimioprofilaxia dos contatos próximos, de preferência nas primeiras 48 horas; a indicação e a lista de contatos são definidas com a vigilância epidemiológica (notificação imediata). Doença meningocócica: 10 mg/kg (máx. 600 mg) de 12/12 h por 2 dias; menores de 1 mês, 5 mg/kg. Haemophilus influenzae b: 20 mg/kg (máx. 600 mg) 1 vez ao dia por 4 dias; menores de 1 mês, 10 mg/kg. Quem chega a 600 mg pode usar 2 cápsulas de 300 mg. Dar em jejum (30 min antes ou 2 horas depois das refeições). A suspensão não é vendida em farmácia: é fornecida pela vigilância (SUS); o Rifaldin só existe em cápsula de 300 mg. Gestante: a nota da SMS-SP não recomenda (usar ceftriaxona); o Guia do Ministério admite o uso, a critério médico. Cora de laranja a urina, as lágrimas e as lentes de contato; reduz o efeito do anticoncepcional hormonal.",
+    fonte: "Guia de Vigilância em Saúde, 6ª ed. revisada (Ministério da Saúde, 2024), Quadros 3 e 11; nota técnica de quimioprofilaxia das meningites da Secretaria Municipal da Saúde de São Paulo (07/11/2024); bula Rifaldin (cópia em agregador); tabela de preços da Anvisa. RENAME 2024 (componente estratégico)." },
   /* ---------- Antibióticos IV / IM ---------- */
   { cat: "Antibióticos IV/IM", nome: "Penicilina benzatina", via: "IM", apres: "Frasco 600.000 ou 1.200.000 UI",
     faixas: [ { ate: 20, txt: "600.000 UI" }, { ate: Infinity, txt: "1.200.000 UI" } ], freq: "dose única",
@@ -700,6 +738,77 @@ const MEDS = [
     modo: "dia", min: 100000, max: 250000, div: 4, un: "UI", maxDia: 24000000, freq: "6/6 h", alt: { div: 6, rot: "4/4 h" },
     obs: "Diluir até 50.000 UI/mL e infundir em 30–60 min. Contém potássio (cerca de 1 mEq por milhão de UI). O volume final após reconstituir varia entre marcas: calcular pelo rótulo.",
     fonte: "Bula Aricilina (Blau, profissional); RENAME 2024.", nv: "Teto de 24 milhões de UI/dia." },
+  /* ---------- Lote 6 (20/12/2026): antimicrobianos injetáveis ---------- */
+  { cat: "Antibióticos IV/IM", nome: "Cefazolina", via: "IV", apres: "Frasco 1 g + 10 mL de AD (≈ 94 mg/mL)", idadeMin: 1,
+    modo: "dia", min: 25, max: 100, div: 3, conc: 94, maxDia: 6000, freq: "8/8 h", alt: { div: 4, rot: "6/6 h" },
+    obs: "Bula (a partir de 1 mês): infecção leve a moderada, 25–50 mg/kg/dia; grave, 100 mg/kg/dia; em 3 ou 4 doses. Abaixo de 1 mês a bula traz 20 mg/kg a cada 8 ou 12 horas. Limite do adulto: 6 g/dia. Ajustar na insuficiência renal. A bula contraindica em quem já teve reação alérgica a penicilinas ou a outras cefalosporinas.",
+    fonte: "Bula Kefazol (ABL, cópia em agregador); rótulo americano da cefazolina (DailyMed). Não consta na RENAME 2024." },
+  { cat: "Antibióticos IV/IM", nome: "Cefepima", via: "IV", idadeMin: 2,
+    modo: "dose", min: 50, max: 50, maxDose: 2000, freq: "12/12 h",
+    tags: ["Neutropenia febril: a mesma dose a cada 8 horas"],
+    obs: "Cefalosporina de 4ª geração, com ação contra Pseudomonas. De 2 meses a 16 anos e até 40 kg: 50 mg/kg por dose a cada 12 horas; na neutropenia febril, a cada 8 horas; sem passar da dose do adulto (2 g). Infundir em cerca de 30 min. Ajustar na insuficiência renal: o acúmulo causa encefalopatia, mioclonia e convulsão.",
+    fonte: "Rótulo americano da cefepima (DailyMed); bula Maxcef (cópia em agregador: uso pediátrico acima de 2 meses, reconstituição e superdose). Não consta na RENAME 2024.",
+    nv: "Posologia pediátrica na bula brasileira do profissional (a cópia lida é a do paciente, sem doses).",
+    aps: [
+      { rot: "Frasco 1 g + 10 mL de AD (≈ 90 mg/mL)", conc: 90 },
+      { rot: "Frasco 2 g + 10 mL de AD (≈ 160 mg/mL)", conc: 160 },
+    ] },
+  { cat: "Antibióticos IV/IM", nome: "Ceftazidima", via: "IV", apres: "Frasco 1 g + 10 mL de AD", idadeMin: 2,
+    modo: "dia", min: 100, max: 150, div: 3, maxDia: 6000, freq: "8/8 h",
+    obs: "Cefalosporina de 3ª geração com ação contra Pseudomonas. Bula (acima de 2 meses): 30 a 100 mg/kg/dia em 2 ou 3 doses; nos casos graves (imunodeprimidos, fibrose cística, meningite), até 150 mg/kg/dia em 3 doses, máx. 6 g/dia. O cartão mostra a faixa de 100 a 150 mg/kg/dia. Recém-nascidos e menores de 2 meses: 25 a 60 mg/kg/dia em 2 doses. Ajustar na insuficiência renal.",
+    fonte: "Bula Fortaz (GSK, cópia em agregador); rótulo americano da ceftazidima (DailyMed). Não consta na RENAME 2024.",
+    nv: "Concentração depois de reconstituído (a cópia de bula lida não traz o volume final): calcular o volume pelo rótulo." },
+  { cat: "Antibióticos IV/IM", nome: "Cefotaxima", via: "IV", apres: "Frasco 1 g + 10 mL de AD (≈ 95 mg/mL)", idadeMin: 1,
+    modo: "dia", min: 100, max: 200, div: 4, conc: 95, maxDose: 2000, freq: "6/6 h", alt: { div: 3, rot: "8/8 h" },
+    tags: ["Volume calculado para 1 g reconstituído com 10 mL: com os 4 mL do diluente que vem na caixa a solução fica bem mais concentrada"],
+    obs: "Cefalosporina de 3ª geração; opção à ceftriaxona no lactente pequeno e quando há cálcio IV ou icterícia. Bula: até 12 anos e menos de 50 kg, 50 a 100 mg/kg/dia a cada 6 a 12 horas; infecções graves, 150 a 200 mg/kg/dia; a partir de 50 kg, dose de adulto. Recém-nascidos (rótulo americano): até 7 dias, 50 mg/kg a cada 12 horas; de 8 a 28 dias, 50 mg/kg a cada 8 horas. O cartão mostra a faixa de 100 a 200 mg/kg/dia. IV lenta em 3 a 5 min ou infusão: bólus em menos de 1 min por cateter central causou arritmia grave.",
+    fonte: "Bula Claforan (Sanofi, cópia em agregador); rótulo americano da cefotaxima (DailyMed: 1 g + 10 mL, 95 mg/mL); RENAME 2024 (frasco de 500 mg).",
+    nv: "Teto de 2 g por dose; preferência sobre a ceftriaxona no lactente pequeno; concentração com os 4 mL de diluente; bula brasileira do profissional (as cópias lidas são resumos de agregador)." },
+  { cat: "Antibióticos IV/IM", nome: "Vancomicina", via: "IV", apres: "Frasco 500 mg + 10 mL de AD (≈ 49 mg/mL)", idadeMin: 1,
+    modo: "dose", min: 10, max: 15, porIdade: i => i != null && i < 3 ? [10, 10] : [10, 15], conc: 49, maxDose: 750, freq: "6/6 h", psFim: "diluir a no máximo 5 mg/mL e infundir em pelo menos 60 min",
+    tags: ["Infundir em pelo menos 60 min, diluída a no máximo 5 mg/mL; nunca em bólus", "Abaixo de 3 meses: só 10 mg/kg (informe a idade)"],
+    obs: "Bula (de 1 mês a 12 anos): 10 mg/kg a cada 6 horas (ou 20 mg/kg a cada 12 horas). Na infecção grave por estafilococo resistente, a diretriz americana de 2020 parte de 60 a 80 mg/kg/dia a cada 6 a 8 horas (a partir de 3 meses), ajustada pelo nível sérico; a maioria das crianças não precisa de mais de 3 g/dia (máximo empírico habitual: 3,6 g/dia). O cartão vai de 10 a 15 mg/kg por dose (abaixo de 3 meses, só os 10 mg/kg da bula) e para em 750 mg por dose (3 g/dia). Recém-nascidos: dose inicial de 15 mg/kg e depois 10 mg/kg a cada 12 horas (1ª semana) ou a cada 8 horas (até 1 mês). Infusão rápida causa a síndrome do homem vermelho e hipotensão. Nefro e ototóxica: ajustar pela função renal.",
+    fonte: "Bula de cloridrato de vancomicina (cópia em agregador); rótulo americano da vancomicina (DailyMed); diretriz ASHP/IDSA/PIDS/SIDP de monitorização da vancomicina, 2020 (resumo executivo, doi:10.1093/jpids/piaa057). Não consta na RENAME 2024.",
+    nv: "Texto integral da diretriz de 2020 (lido só o resumo executivo)." },
+  { cat: "Antibióticos IV/IM", nome: "Meropenem", via: "IV", apres: "Frasco 500 mg + 10 mL ou 1 g + 20 mL de AD (≈ 50 mg/mL)", idadeMin: 3,
+    modo: "dose", min: 10, max: 20, conc: 50, maxDose: 1000, freq: "8/8 h",
+    obs: "Carbapenêmico: reservar para infecção grave ou por germe resistente. Bula (de 3 meses a 12 anos): 10 a 40 mg/kg a cada 8 horas, conforme a infecção; neutropenia febril, 20 mg/kg; meningite e fibrose cística, 40 mg/kg (ver o cartão próprio). Acima de 50 kg, dose de adulto. IV em bólus de cerca de 5 min ou infusão em 15 a 30 min. Reduz o nível do ácido valproico: evitar a associação. Ajustar na insuficiência renal.",
+    fonte: "Bula de meropeném (cópia em agregador); rótulo americano do meropenem (DailyMed). Não consta na RENAME 2024." },
+  { cat: "Antibióticos IV/IM", nome: "Meropenem — meningite", via: "IV", apres: "Frasco 500 mg + 10 mL ou 1 g + 20 mL de AD (≈ 50 mg/mL)", idadeMin: 3,
+    modo: "dose", min: 40, max: 40, conc: 50, maxDose: 2000, freq: "8/8 h",
+    obs: "Meningite e fibrose cística: 40 mg/kg a cada 8 horas, sem passar de 2 g por dose (dose do adulto na meningite). Preferir infusão em 15 a 30 min: há poucos dados de segurança do bólus de 40 mg/kg. Reduz o nível do ácido valproico.",
+    fonte: "Bula de meropeném (cópia em agregador); rótulo americano do meropenem (DailyMed). Não consta na RENAME 2024." },
+  { cat: "Antibióticos IV/IM", nome: "Piperacilina + tazobactam", via: "IV", apres: "Frasco 4,5 g (4 g de piperacilina + 0,5 g de tazobactam) + 20 mL (volume final ≈ 23 mL; ≈ 174 mg/mL de piperacilina)", idadeMin: 24,
+    modo: "dose", min: 100, max: 100, conc: 174, maxDose: 4000, freq: "8/8 h", psNome: "Piperacilina + tazobactam (dose em piperacilina)", psSol: "da solução do frasco de 4,5 g reconstituído com 20 mL",
+    tags: ["Dose escrita em piperacilina: 100 mg/kg = 112,5 mg/kg da associação"],
+    obs: "Bula brasileira: de 2 a 12 anos e até 40 kg, na infecção intra-abdominal, 100 mg de piperacilina + 12,5 mg de tazobactam por kg a cada 8 horas; na neutropenia febril, com menos de 50 kg, 80 mg + 10 mg por kg a cada 6 horas, junto com aminoglicosídeo. Acima disso, dose de adulto (frasco de 4,5 g). O rótulo americano aprova a partir de 2 meses: de 2 a 9 meses, 80 mg + 10 mg por kg a cada 8 horas. Infundir em 30 min. Ajustar na insuficiência renal.",
+    fonte: "Bula Tazocin (Pfizer, cópia em agregador: 20 mL de diluente e volume final de cerca de 23 mL); rótulo americano de piperacilina + tazobactam (DailyMed). Não consta na RENAME 2024." },
+  { cat: "Antibióticos IV/IM", nome: "Ampicilina + sulbactam", via: "IV", apres: "Frasco 1,5 g + 3,2 mL ou 3 g + 6,4 mL de AD (≈ 375 mg/mL da soma)", idadeMin: 1,
+    modo: "dia", min: 150, max: 300, porIdade: i => i != null && i < 12 ? [150, 150] : [150, 300], div: 4, conc: 375, maxDose: 3000, freq: "6/6 h", alt: { div: 3, rot: "8/8 h" },
+    tags: ["Dose escrita como a soma: 150 mg = 100 mg de ampicilina + 50 mg de sulbactam", "Menores de 1 ano: 150 mg/kg/dia (bula); 300 mg/kg/dia só a partir de 1 ano", "Recém-nascido: conta à parte (na 1ª semana de vida, 75 mg/kg/dia de 12/12 h)"],
+    obs: "Bula brasileira: recém-nascidos, lactentes e crianças, 150 mg/kg/dia (100 mg de ampicilina + 50 mg de sulbactam) a cada 6 ou 8 horas; na 1ª semana de vida, 75 mg/kg/dia de 12/12 h. O rótulo americano usa 300 mg/kg/dia a cada 6 horas a partir de 1 ano. Abaixo de 1 mês não há linha de conduta, e o número do cartão (150 mg/kg/dia) não vale para a 1ª semana de vida: o app não distingue os dias de vida. Máx. 12 g/dia (4 g de sulbactam). Diluir o volume calculado antes de infundir (15 a 30 min) ou fazer IV lenta em pelo menos 3 min.",
+    fonte: "Bula Unasyn injetável (Pfizer, cópia em agregador); rótulo americano de ampicilina + sulbactam (DailyMed). Não consta na RENAME 2024." },
+  { cat: "Antibióticos IV/IM", nome: "Amicacina", via: "IV / IM",
+    modo: "dia", min: 15, max: 15, div: 2, maxDia: 1500, freq: "12/12 h", alt: { div: 3, rot: "8/8 h" },
+    tags: ["Confira a ampola (50 ou 250 mg/mL); abaixo de 10 kg, usar a de 50 mg/mL"],
+    obs: "Bula: 15 mg/kg/dia em 2 ou 3 doses (7,5 mg/kg a cada 12 horas ou 5 mg/kg a cada 8 horas), máx. 1,5 g/dia; recém-nascidos, dose inicial de 10 mg/kg e depois 7,5 mg/kg a cada 12 horas. A dose única diária de 15 mg/kg é esquema de diretriz. Diluir e infundir em 30 a 60 min (lactentes, 1 a 2 horas). Nefro e ototóxica: ajustar pela função renal e, se possível, dosar o nível sérico.",
+    fonte: "Bula Amicilon (Blau, cópia em agregador); rótulo americano da amicacina (DailyMed); RENAME 2024 (ampola de 250 mg/mL, componente estratégico).",
+    nv: "Esquema de dose única diária em crianças.",
+    aps: [
+      { rot: "Ampola 250 mg/mL (500 mg/2 mL)", conc: 250 },
+      { rot: "Ampola 50 mg/mL (100 mg/2 mL)", conc: 50 },
+    ] },
+  { cat: "Antibióticos IV/IM", nome: "Metronidazol injetável", via: "IV", apres: "Bolsa 500 mg/100 mL (5 mg/mL)",
+    modo: "dose", min: 7.5, max: 7.5, conc: 5, maxDose: 500, freq: "8/8 h", psNome: "Metronidazol", psFim: "infundir em 20 a 60 min",
+    tags: ["A partir de 12 anos a bula dá 500 mg (1 bolsa) de 8/8 h sem falar em peso; o cartão mantém 7,5 mg/kg até o teto de 500 mg", "Menores de 4 meses: esquema próprio, com dose de ataque (ver observação)"],
+    obs: "Anaeróbios (infecção intra-abdominal, abscesso). Bula: menores de 12 anos, 7,5 mg/kg (1,5 mL/kg) a cada 8 horas; maiores de 12 anos, 500 mg (1 bolsa) a cada 8 horas, sem falar em peso. O cartão mantém 7,5 mg/kg com teto de 500 mg em qualquer idade, porque 500 mg num adolescente de 25 kg seriam 20 mg/kg por dose; o rótulo americano também calcula o adulto por peso (7,5 mg/kg a cada 6 horas, cerca de 500 mg para 70 kg). Infundir em 20 a 60 min (a bula brasileira manda 5 mL/min para a bolsa de 100 mL; o rótulo americano, 1 hora). Menores de 4 meses (rótulo americano, infecção intra-abdominal): ataque de 15 mg/kg e, 24 horas depois, 7,5 mg/kg a cada 12 horas (idade pós-menstrual de 23 a menos de 34 semanas), a cada 8 horas (34 a 40 semanas) ou a cada 6 horas (mais de 40 até 48 semanas). Passar para a via oral assim que possível.",
+    fonte: "Bula Flagyl injetável (cópia em agregador); rótulo americano do metronidazol injetável (DailyMed). Não consta na RENAME 2024 na forma injetável." },
+  { cat: "Antibióticos IV/IM", nome: "Aciclovir injetável", via: "IV", apres: "Frasco 250 mg + 10 mL de AD ou SF (25 mg/mL)",
+    modo: "dose", min: 5, max: 20, porIdade: i => i == null ? [5, 20] : i >= 144 ? [5, 10] : [10, 20], conc: 25, freq: "8/8 h", psNome: "Aciclovir", psFim: "diluir a no máximo 5 mg/mL e infundir em 1 hora",
+    tags: ["Menores de 12 anos: 10 a 20 mg/kg; a partir de 12 anos: 5 a 10 mg/kg (informe a idade)", "Infundir em 1 hora, diluído a no máximo 5 mg/mL", "Manter hidratado (risco de lesão renal); no obeso, calcular pelo peso ideal"],
+    obs: "Menores de 12 anos: 20 mg/kg na encefalite herpética (10 dias) e na varicela ou zóster do imunodeprimido (7 dias); 10 mg/kg no herpes simples de pele e mucosa do imunodeprimido (7 dias). A partir de 12 anos: 10 mg/kg e 5 mg/kg, nas mesmas situações. Sempre a cada 8 horas. Recém-nascido com herpes neonatal: o rótulo traz 10 mg/kg a cada 8 horas por 10 dias; diretrizes usam 20 mg/kg por 14 a 21 dias. A bula brasileira calcula pela superfície corporal de 3 meses a 12 anos (250 ou 500 mg/m² a cada 8 horas). No obeso, calcular pelo peso ideal. Ajustar na insuficiência renal.",
+    fonte: "Rótulo americano do aciclovir sódico injetável (DailyMed); bula Zovirax injetável (GSK, cópia em agregador). RENAME 2024.",
+    nv: "Dose de 20 mg/kg no herpes neonatal (diretriz não aberta)." },
 
   /* ---------- Anti-histamínicos ---------- */
   { cat: "Anti-histamínicos", nome: "Dexclorfeniramina", via: "VO", idadeMin: 24,
@@ -4368,7 +4477,7 @@ const usoUnidadePed = m0 => !m0.rx || m0.rx.uso === "INJETÁVEL" || !!m0.unid;
 /* Linhas de conduta da Pediatria, geradas da mesma conta que o cartão mostra (item já fundido por `efetivo`).
    Uma linha por via e por extremo da faixa de dose; fora da faixa de peso ou abaixo da idade ou do peso mínimos, nenhuma. */
 /* A linha deste item muda com a idade (idade mínima, via só IM no lactente, tabela por idade)? Sem idade, não há linha. */
-const psPedIdade = (m, w) => !!(m.idadeMin || m.soIM || (m.fn && JSON.stringify(m.fn(w, 6, m)) !== JSON.stringify(m.fn(w, 200, m))));
+const psPedIdade = (m, w) => !!(m.idadeMin || m.soIM || (m.porIdade && [0, 1, 3, 12, 24, 72, 143, 144, 200].some(x => JSON.stringify(m.porIdade(x)) !== JSON.stringify(m.porIdade(6)))) || (m.fn && JSON.stringify(m.fn(w, 6, m)) !== JSON.stringify(m.fn(w, 200, m))));
 function linhasPSped(m, w, i) {
   if (!w || w < 3 || w > 150) return [];
   if (i == null && psPedIdade(m, w)) return [];
@@ -4419,9 +4528,11 @@ function duracao(m) {
 }
 
 /* Volume da receita: arredonda para a seringa sem nunca passar do máximo da faixa.
-   Se meio mL para baixo tirar mais de 10% da dose, usa passos de 0,1 mL. */
-function volumeReceita(alvo, max) {
+   Se meio mL para baixo tirar mais de 10% da dose, usa passos de 0,1 mL.
+   min (só nas receitas marcadas com naFaixa): se o arredondamento cair mais de 5% abaixo do mínimo da faixa, usa passos de 0,1 mL e, se ainda faltar (volumes abaixo de 1 mL), sobe para o próximo 0,1 mL. */
+function volumeReceita(alvo, max, min) {
   let v = arred(alvo);
+  if (min != null && v < min * 0.95) { v = Math.round(alvo * 10) / 10; if (v < min * 0.95) v = Math.ceil(alvo * 10 - 1e-9) / 10; }
   if (v <= max * 1.0001) return v;
   v = Math.floor(max * 2 + 1e-9) / 2;
   if (alvo < 2 || v < alvo * 0.9) v = Math.floor(max * 10 + 1e-9) / 10;
@@ -4440,7 +4551,7 @@ function itemReceita(m, w, i) {
   if (m.mg) {
     const u = unidadesSolidas(m, f, dose);
     if (!u) return { titulo: rx.nome, texto: "[esta apresentação não se ajusta a " + fmt(w) + " kg — escolher forma líquida]" };
-    const tot = dur.dias && vezes ? Math.ceil(u * vezes * dur.dias) : null;
+    const tot = dur.dias && vezes ? Math.ceil(u * vezes * dur.dias - 1e-9) : null;
     return { titulo: rx.nome + (tot ? " — " + unidades(tot, m.forma) : ""), texto: "Tomar " + unidades(u, m.forma) + cauda };
   }
   const conc = m.conc || 1;
@@ -4451,8 +4562,8 @@ function itemReceita(m, w, i) {
     if (rx.maxGotas) g = Math.min(g, rx.maxGotas);
     return { titulo: rx.nome, texto: "Dar " + g + (g === 1 ? " gota" : " gotas") + cauda };
   }
-  const v = volumeReceita(dose / conc, f.b / conc);
-  const total = dur.dias && vezes ? Math.ceil(v * vezes * dur.dias) : null;
+  const v = volumeReceita(dose / conc, f.b / conc, rx.naFaixa ? f.a / conc : null);
+  const total = dur.dias && vezes ? Math.ceil(v * vezes * dur.dias - 1e-9) : null;
   return { titulo: rx.nome + (total ? " — " + fmt(total) + " mL no total" : ""), texto: "Dar " + fmt(v) + " mL" + cauda };
 }
 
@@ -4959,12 +5070,12 @@ const MARCAS = {
   "Valaciclovir": ["Valtrex"],
   "Nistatina oral": ["Canditrat"],
   "Ceftriaxona": ["Rocefin", "Triaxin"],
-  "Ampicilina + sulbactam": ["Unasyn"],
+  "Ampicilina + sulbactam": ["Ampctan", "Ulctam"],
   "Piperacilina + tazobactam": ["Tazocin"],
-  "Cefepima": ["Maxcef"],
-  "Meropenem": ["Meronem"],
-  "Vancomicina": ["Vancocina"],
-  "Metronidazol injetável": ["Flagyl"],
+  "Cefepima": ["Clocef", "Unifepim"],
+  "Meropenem": ["Meronem"], "Meropenem — meningite": ["Meronem"], "Cefaclor": ["Ceclor"], "Ceftazidima": ["Kefadim", "Ceftazidon", "Cefazima"], "Cefotaxima": ["Clafordil", "Cetazima"], "Doxiciclina — febre maculosa": ["Vibramicina"], "Rifampicina — contato de meningite": ["Rifaldin"],
+  "Vancomicina": ["Vancocina CP", "Vancoson", "Novamicin"],
+  "Metronidazol injetável": ["Metronack", "Hidazol", "Endonidazol"],
   "Ciprofloxacino injetável": ["Cipro"],
   "Prednisolona": ["Prelone", "Predsim"],
   "Beclometasona inalatória": ["Clenil"],
@@ -5062,10 +5173,9 @@ const MARCAS = {
   "Topiramato": ["Topamax", "Amato"],
   "Gabapentina": ["Neurontin", "Gabaneurin"],
   "Pregabalina": ["Lyrica", "Prebictal", "Dorene"],
-  "Amicacina": ["Amicilon"],
   "Cefazolina": ["Kefazol", "Fazolon"],
   "Cefalotina": ["Keflin Neutro"],
-  "Aciclovir injetável": ["Zovirax", "Uni Vir"],
+  "Aciclovir injetável": ["Uni-Vir"],
   "Levofloxacino injetável": ["Levotac"],
   "Fluconazol injetável": ["Zoltec"],
   "Azitromicina injetável": ["Zitromax IV"],

@@ -1,0 +1,204 @@
+{
+ "adulto": {},
+ "ped": {
+  "Cefaclor": {
+   "ind": "",
+   "obs": "Cefalosporina de 2ª geração. Bula: 20 mg/kg/dia nas infecções comuns e 40 mg/kg/dia na otite média e nos casos graves, máx. 1 g/dia; a suspensão de 250 mg/5 mL vai de 8 em 8 horas e a de 375 mg/5 mL, de 12 em 12 horas (o rótulo americano só prevê 12/12 h na otite média e na faringite). Tomar 1 hora antes ou 2 horas depois das refeições. Contraindicado em menores de 1 mês. Faringoamigdalite estreptocócica: 10 dias. Reação cruzada possível na alergia grave a penicilinas; reação semelhante à doença do soro é descrita em crianças.",
+   "fonte": "Bula Ceclor suspensão (EMS Sigma Pharma); rótulo americano do cefaclor suspensão (DailyMed). Não consta na RENAME 2024.",
+   "nv": "",
+   "apresPai": "",
+   "kg": false,
+   "marcas": "Ceclor",
+   "obsAp": " | ",
+   "regra": [
+    "20–40 mg/kg/dia ÷ 3 · máx. 1.000 mg/dia / 20–40 mg/kg/dia ÷ 3 · máx. 1.000 mg/dia / 20–40 mg/kg/dia ÷ 3 · máx. 1.000 mg/dia",
+    "20–40 mg/kg/dia ÷ 2 · máx. 1.000 mg/dia / 20–40 mg/kg/dia ÷ 2 · máx. 1.000 mg/dia / 20–40 mg/kg/dia ÷ 2 · máx. 1.000 mg/dia"
+   ]
+  },
+  "Doxiciclina — febre maculosa": {
+   "ind": "",
+   "obs": "Antimicrobiano de escolha em todo caso suspeito de febre maculosa, em qualquer idade e gravidade (Ministério da Saúde): abaixo de 45 kg, 2,2 mg/kg de 12/12 h; a partir de 45 kg, 100 mg de 12/12 h; o tratamento dura em geral 7 dias e é mantido até 3 dias depois do fim da febre (o que for mais longo). Caso grave (vômitos persistentes, rebaixamento, choque): via endovenosa, em internação. Notificação imediata. A bula contraindica a doxiciclina em menores de 8 anos (dentes e ossos); na febre maculosa o tratamento curto não justifica atrasar a primeira dose. A bula só descreve dissolver o comprimido inteiro em 50 mL de água: dar uma parte é adaptação; medir a água com seringa, mexer bem, aspirar logo e, se possível, dar a primeira dose no serviço. Pode ser dada com alimento ou leite se houver enjoo (a absorção muda pouco); separar de antiácidos e ferro; tomar com bastante água e não deitar logo depois (esofagite).",
+   "fonte": "Ministério da Saúde: Nota Técnica de 2022 sobre o tratamento da febre maculosa e Nota Técnica nº 49/2026-CGZHA/DEDT/SVSA/MS; bula Vibramicina (Pfizer, cópia em agregador). RENAME 2024 (componente estratégico).",
+   "nv": "Dar uma parte do comprimido dissolvido (a bula só diz que o comprimido solúvel pode ser dissolvido em 50 mL de água; não há estudo da uniformidade da dose assim); os 7 dias lidos como mínimo (a nota do Ministério diz \"rotineiramente por um período de sete dias, devendo ser mantida por três dias após o término da febre\").",
+   "apresPai": "Comprimido solúvel de 100 mg",
+   "kg": false,
+   "marcas": "Vibramicina",
+   "obsAp": "",
+   "regra": [
+    " /  / "
+   ]
+  },
+  "Rifampicina — contato de meningite": {
+   "ind": "",
+   "obs": "Quimioprofilaxia dos contatos próximos, de preferência nas primeiras 48 horas; a indicação e a lista de contatos são definidas com a vigilância epidemiológica (notificação imediata). Doença meningocócica: 10 mg/kg (máx. 600 mg) de 12/12 h por 2 dias; menores de 1 mês, 5 mg/kg. Haemophilus influenzae b: 20 mg/kg (máx. 600 mg) 1 vez ao dia por 4 dias; menores de 1 mês, 10 mg/kg. Quem chega a 600 mg pode usar 2 cápsulas de 300 mg. Dar em jejum (30 min antes ou 2 horas depois das refeições). A suspensão não é vendida em farmácia: é fornecida pela vigilância (SUS); o Rifaldin só existe em cápsula de 300 mg. Gestante: a nota da SMS-SP não recomenda (usar ceftriaxona); o Guia do Ministério admite o uso, a critério médico. Cora de laranja a urina, as lágrimas e as lentes de contato; reduz o efeito do anticoncepcional hormonal.",
+   "fonte": "Guia de Vigilância em Saúde, 6ª ed. revisada (Ministério da Saúde, 2024), Quadros 3 e 11; nota técnica de quimioprofilaxia das meningites da Secretaria Municipal da Saúde de São Paulo (07/11/2024); bula Rifaldin (cópia em agregador); tabela de preços da Anvisa. RENAME 2024 (componente estratégico).",
+   "nv": "",
+   "apresPai": "Suspensão 20 mg/mL (fornecida pelo SUS); cápsula 300 mg",
+   "kg": false,
+   "marcas": "Rifaldin",
+   "obsAp": " | ",
+   "regra": [
+    " /  / ",
+    " /  / "
+   ]
+  },
+  "Cefazolina": {
+   "ind": "",
+   "obs": "Bula (a partir de 1 mês): infecção leve a moderada, 25–50 mg/kg/dia; grave, 100 mg/kg/dia; em 3 ou 4 doses. Abaixo de 1 mês a bula traz 20 mg/kg a cada 8 ou 12 horas. Limite do adulto: 6 g/dia. Ajustar na insuficiência renal. A bula contraindica em quem já teve reação alérgica a penicilinas ou a outras cefalosporinas.",
+   "fonte": "Bula Kefazol (ABL, cópia em agregador); rótulo americano da cefazolina (DailyMed). Não consta na RENAME 2024.",
+   "nv": "",
+   "apresPai": "Frasco 1 g + 10 mL de AD (≈ 94 mg/mL)",
+   "kg": false,
+   "marcas": "Kefazol | Fazolon",
+   "obsAp": "",
+   "regra": [
+    "25–100 mg/kg/dia ÷ 3 · máx. 6.000 mg/dia / 25–100 mg/kg/dia ÷ 3 · máx. 6.000 mg/dia / 25–100 mg/kg/dia ÷ 3 · máx. 6.000 mg/dia"
+   ]
+  },
+  "Cefepima": {
+   "ind": "",
+   "obs": "Cefalosporina de 4ª geração, com ação contra Pseudomonas. De 2 meses a 16 anos e até 40 kg: 50 mg/kg por dose a cada 12 horas; na neutropenia febril, a cada 8 horas; sem passar da dose do adulto (2 g). Infundir em cerca de 30 min. Ajustar na insuficiência renal: o acúmulo causa encefalopatia, mioclonia e convulsão.",
+   "fonte": "Rótulo americano da cefepima (DailyMed); bula Maxcef (cópia em agregador: uso pediátrico acima de 2 meses, reconstituição e superdose). Não consta na RENAME 2024.",
+   "nv": "Posologia pediátrica na bula brasileira do profissional (a cópia lida é a do paciente, sem doses).",
+   "apresPai": "",
+   "kg": false,
+   "marcas": "Clocef | Unifepim",
+   "obsAp": " | ",
+   "regra": [
+    "50 mg/kg/dose · máx. 2.000 mg/dose / 50 mg/kg/dose · máx. 2.000 mg/dose / 50 mg/kg/dose · máx. 2.000 mg/dose",
+    "50 mg/kg/dose · máx. 2.000 mg/dose / 50 mg/kg/dose · máx. 2.000 mg/dose / 50 mg/kg/dose · máx. 2.000 mg/dose"
+   ]
+  },
+  "Ceftazidima": {
+   "ind": "",
+   "obs": "Cefalosporina de 3ª geração com ação contra Pseudomonas. Bula (acima de 2 meses): 30 a 100 mg/kg/dia em 2 ou 3 doses; nos casos graves (imunodeprimidos, fibrose cística, meningite), até 150 mg/kg/dia em 3 doses, máx. 6 g/dia. O cartão mostra a faixa de 100 a 150 mg/kg/dia. Recém-nascidos e menores de 2 meses: 25 a 60 mg/kg/dia em 2 doses. Ajustar na insuficiência renal.",
+   "fonte": "Bula Fortaz (GSK, cópia em agregador); rótulo americano da ceftazidima (DailyMed). Não consta na RENAME 2024.",
+   "nv": "Concentração depois de reconstituído (a cópia de bula lida não traz o volume final): calcular o volume pelo rótulo.",
+   "apresPai": "Frasco 1 g + 10 mL de AD",
+   "kg": false,
+   "marcas": "Kefadim | Ceftazidon | Cefazima",
+   "obsAp": "",
+   "regra": [
+    "100–150 mg/kg/dia ÷ 3 · máx. 6.000 mg/dia / 100–150 mg/kg/dia ÷ 3 · máx. 6.000 mg/dia / 100–150 mg/kg/dia ÷ 3 · máx. 6.000 mg/dia"
+   ]
+  },
+  "Cefotaxima": {
+   "ind": "",
+   "obs": "Cefalosporina de 3ª geração; opção à ceftriaxona no lactente pequeno e quando há cálcio IV ou icterícia. Bula: até 12 anos e menos de 50 kg, 50 a 100 mg/kg/dia a cada 6 a 12 horas; infecções graves, 150 a 200 mg/kg/dia; a partir de 50 kg, dose de adulto. Recém-nascidos (rótulo americano): até 7 dias, 50 mg/kg a cada 12 horas; de 8 a 28 dias, 50 mg/kg a cada 8 horas. O cartão mostra a faixa de 100 a 200 mg/kg/dia. IV lenta em 3 a 5 min ou infusão: bólus em menos de 1 min por cateter central causou arritmia grave.",
+   "fonte": "Bula Claforan (Sanofi, cópia em agregador); rótulo americano da cefotaxima (DailyMed: 1 g + 10 mL, 95 mg/mL); RENAME 2024 (frasco de 500 mg).",
+   "nv": "Teto de 2 g por dose; preferência sobre a ceftriaxona no lactente pequeno; concentração com os 4 mL de diluente; bula brasileira do profissional (as cópias lidas são resumos de agregador).",
+   "apresPai": "Frasco 1 g + 10 mL de AD (≈ 95 mg/mL)",
+   "kg": false,
+   "marcas": "Clafordil | Cetazima",
+   "obsAp": "",
+   "regra": [
+    "100–200 mg/kg/dia ÷ 4 · máx. 2.000 mg/dose / 100–200 mg/kg/dia ÷ 4 · máx. 2.000 mg/dose / 100–200 mg/kg/dia ÷ 4 · máx. 2.000 mg/dose"
+   ]
+  },
+  "Vancomicina": {
+   "ind": "",
+   "obs": "Bula (de 1 mês a 12 anos): 10 mg/kg a cada 6 horas (ou 20 mg/kg a cada 12 horas). Na infecção grave por estafilococo resistente, a diretriz americana de 2020 parte de 60 a 80 mg/kg/dia a cada 6 a 8 horas (a partir de 3 meses), ajustada pelo nível sérico; a maioria das crianças não precisa de mais de 3 g/dia (máximo empírico habitual: 3,6 g/dia). O cartão vai de 10 a 15 mg/kg por dose (abaixo de 3 meses, só os 10 mg/kg da bula) e para em 750 mg por dose (3 g/dia). Recém-nascidos: dose inicial de 15 mg/kg e depois 10 mg/kg a cada 12 horas (1ª semana) ou a cada 8 horas (até 1 mês). Infusão rápida causa a síndrome do homem vermelho e hipotensão. Nefro e ototóxica: ajustar pela função renal.",
+   "fonte": "Bula de cloridrato de vancomicina (cópia em agregador); rótulo americano da vancomicina (DailyMed); diretriz ASHP/IDSA/PIDS/SIDP de monitorização da vancomicina, 2020 (resumo executivo, doi:10.1093/jpids/piaa057). Não consta na RENAME 2024.",
+   "nv": "Texto integral da diretriz de 2020 (lido só o resumo executivo).",
+   "apresPai": "Frasco 500 mg + 10 mL de AD (≈ 49 mg/mL)",
+   "kg": false,
+   "marcas": "Vancocina CP | Vancoson | Novamicin",
+   "obsAp": "",
+   "regra": [
+    "10–15 mg/kg/dose · máx. 750 mg/dose / 10–15 mg/kg/dose · máx. 750 mg/dose / 10–15 mg/kg/dose · máx. 750 mg/dose"
+   ]
+  },
+  "Meropenem": {
+   "ind": "",
+   "obs": "Carbapenêmico: reservar para infecção grave ou por germe resistente. Bula (de 3 meses a 12 anos): 10 a 40 mg/kg a cada 8 horas, conforme a infecção; neutropenia febril, 20 mg/kg; meningite e fibrose cística, 40 mg/kg (ver o cartão próprio). Acima de 50 kg, dose de adulto. IV em bólus de cerca de 5 min ou infusão em 15 a 30 min. Reduz o nível do ácido valproico: evitar a associação. Ajustar na insuficiência renal.",
+   "fonte": "Bula de meropeném (cópia em agregador); rótulo americano do meropenem (DailyMed). Não consta na RENAME 2024.",
+   "nv": "",
+   "apresPai": "Frasco 500 mg + 10 mL ou 1 g + 20 mL de AD (≈ 50 mg/mL)",
+   "kg": false,
+   "marcas": "Meronem",
+   "obsAp": "",
+   "regra": [
+    "10–20 mg/kg/dose · máx. 1.000 mg/dose / 10–20 mg/kg/dose · máx. 1.000 mg/dose / 10–20 mg/kg/dose · máx. 1.000 mg/dose"
+   ]
+  },
+  "Meropenem — meningite": {
+   "ind": "",
+   "obs": "Meningite e fibrose cística: 40 mg/kg a cada 8 horas, sem passar de 2 g por dose (dose do adulto na meningite). Preferir infusão em 15 a 30 min: há poucos dados de segurança do bólus de 40 mg/kg. Reduz o nível do ácido valproico.",
+   "fonte": "Bula de meropeném (cópia em agregador); rótulo americano do meropenem (DailyMed). Não consta na RENAME 2024.",
+   "nv": "",
+   "apresPai": "Frasco 500 mg + 10 mL ou 1 g + 20 mL de AD (≈ 50 mg/mL)",
+   "kg": false,
+   "marcas": "Meronem",
+   "obsAp": "",
+   "regra": [
+    "40 mg/kg/dose · máx. 2.000 mg/dose / 40 mg/kg/dose · máx. 2.000 mg/dose / 40 mg/kg/dose · máx. 2.000 mg/dose"
+   ]
+  },
+  "Piperacilina + tazobactam": {
+   "ind": "",
+   "obs": "Bula brasileira: de 2 a 12 anos e até 40 kg, na infecção intra-abdominal, 100 mg de piperacilina + 12,5 mg de tazobactam por kg a cada 8 horas; na neutropenia febril, com menos de 50 kg, 80 mg + 10 mg por kg a cada 6 horas, junto com aminoglicosídeo. Acima disso, dose de adulto (frasco de 4,5 g). O rótulo americano aprova a partir de 2 meses: de 2 a 9 meses, 80 mg + 10 mg por kg a cada 8 horas. Infundir em 30 min. Ajustar na insuficiência renal.",
+   "fonte": "Bula Tazocin (Pfizer, cópia em agregador: 20 mL de diluente e volume final de cerca de 23 mL); rótulo americano de piperacilina + tazobactam (DailyMed). Não consta na RENAME 2024.",
+   "nv": "",
+   "apresPai": "Frasco 4,5 g (4 g de piperacilina + 0,5 g de tazobactam) + 20 mL (volume final ≈ 23 mL; ≈ 174 mg/mL de piperacilina)",
+   "kg": false,
+   "marcas": "Tazocin",
+   "obsAp": "",
+   "regra": [
+    "100 mg/kg/dose · máx. 4.000 mg/dose / 100 mg/kg/dose · máx. 4.000 mg/dose / 100 mg/kg/dose · máx. 4.000 mg/dose"
+   ]
+  },
+  "Ampicilina + sulbactam": {
+   "ind": "",
+   "obs": "Bula brasileira: recém-nascidos, lactentes e crianças, 150 mg/kg/dia (100 mg de ampicilina + 50 mg de sulbactam) a cada 6 ou 8 horas; na 1ª semana de vida, 75 mg/kg/dia de 12/12 h. O rótulo americano usa 300 mg/kg/dia a cada 6 horas a partir de 1 ano. Abaixo de 1 mês não há linha de conduta, e o número do cartão (150 mg/kg/dia) não vale para a 1ª semana de vida: o app não distingue os dias de vida. Máx. 12 g/dia (4 g de sulbactam). Diluir o volume calculado antes de infundir (15 a 30 min) ou fazer IV lenta em pelo menos 3 min.",
+   "fonte": "Bula Unasyn injetável (Pfizer, cópia em agregador); rótulo americano de ampicilina + sulbactam (DailyMed). Não consta na RENAME 2024.",
+   "nv": "",
+   "apresPai": "Frasco 1,5 g + 3,2 mL ou 3 g + 6,4 mL de AD (≈ 375 mg/mL da soma)",
+   "kg": false,
+   "marcas": "Ampctan | Ulctam",
+   "obsAp": "",
+   "regra": [
+    "150–300 mg/kg/dia ÷ 4 · máx. 3.000 mg/dose / 150–300 mg/kg/dia ÷ 4 · máx. 3.000 mg/dose / 150–300 mg/kg/dia ÷ 4 · máx. 3.000 mg/dose"
+   ]
+  },
+  "Amicacina": {
+   "ind": "",
+   "obs": "Bula: 15 mg/kg/dia em 2 ou 3 doses (7,5 mg/kg a cada 12 horas ou 5 mg/kg a cada 8 horas), máx. 1,5 g/dia; recém-nascidos, dose inicial de 10 mg/kg e depois 7,5 mg/kg a cada 12 horas. A dose única diária de 15 mg/kg é esquema de diretriz. Diluir e infundir em 30 a 60 min (lactentes, 1 a 2 horas). Nefro e ototóxica: ajustar pela função renal e, se possível, dosar o nível sérico.",
+   "fonte": "Bula Amicilon (Blau, cópia em agregador); rótulo americano da amicacina (DailyMed); RENAME 2024 (ampola de 250 mg/mL, componente estratégico).",
+   "nv": "Esquema de dose única diária em crianças.",
+   "apresPai": "",
+   "kg": false,
+   "marcas": "",
+   "obsAp": " | ",
+   "regra": [
+    "15 mg/kg/dia ÷ 2 · máx. 1.500 mg/dia / 15 mg/kg/dia ÷ 2 · máx. 1.500 mg/dia / 15 mg/kg/dia ÷ 2 · máx. 1.500 mg/dia",
+    "15 mg/kg/dia ÷ 2 · máx. 1.500 mg/dia / 15 mg/kg/dia ÷ 2 · máx. 1.500 mg/dia / 15 mg/kg/dia ÷ 2 · máx. 1.500 mg/dia"
+   ]
+  },
+  "Metronidazol injetável": {
+   "ind": "",
+   "obs": "Anaeróbios (infecção intra-abdominal, abscesso). Bula: menores de 12 anos, 7,5 mg/kg (1,5 mL/kg) a cada 8 horas; maiores de 12 anos, 500 mg (1 bolsa) a cada 8 horas, sem falar em peso. O cartão mantém 7,5 mg/kg com teto de 500 mg em qualquer idade, porque 500 mg num adolescente de 25 kg seriam 20 mg/kg por dose; o rótulo americano também calcula o adulto por peso (7,5 mg/kg a cada 6 horas, cerca de 500 mg para 70 kg). Infundir em 20 a 60 min (a bula brasileira manda 5 mL/min para a bolsa de 100 mL; o rótulo americano, 1 hora). Menores de 4 meses (rótulo americano, infecção intra-abdominal): ataque de 15 mg/kg e, 24 horas depois, 7,5 mg/kg a cada 12 horas (idade pós-menstrual de 23 a menos de 34 semanas), a cada 8 horas (34 a 40 semanas) ou a cada 6 horas (mais de 40 até 48 semanas). Passar para a via oral assim que possível.",
+   "fonte": "Bula Flagyl injetável (cópia em agregador); rótulo americano do metronidazol injetável (DailyMed). Não consta na RENAME 2024 na forma injetável.",
+   "nv": "",
+   "apresPai": "Bolsa 500 mg/100 mL (5 mg/mL)",
+   "kg": false,
+   "marcas": "Metronack | Hidazol | Endonidazol",
+   "obsAp": "",
+   "regra": [
+    "7,5 mg/kg/dose · máx. 500 mg/dose / 7,5 mg/kg/dose · máx. 500 mg/dose / 7,5 mg/kg/dose · máx. 500 mg/dose"
+   ]
+  },
+  "Aciclovir injetável": {
+   "ind": "",
+   "obs": "Menores de 12 anos: 20 mg/kg na encefalite herpética (10 dias) e na varicela ou zóster do imunodeprimido (7 dias); 10 mg/kg no herpes simples de pele e mucosa do imunodeprimido (7 dias). A partir de 12 anos: 10 mg/kg e 5 mg/kg, nas mesmas situações. Sempre a cada 8 horas. Recém-nascido com herpes neonatal: o rótulo traz 10 mg/kg a cada 8 horas por 10 dias; diretrizes usam 20 mg/kg por 14 a 21 dias. A bula brasileira calcula pela superfície corporal de 3 meses a 12 anos (250 ou 500 mg/m² a cada 8 horas). No obeso, calcular pelo peso ideal. Ajustar na insuficiência renal.",
+   "fonte": "Rótulo americano do aciclovir sódico injetável (DailyMed); bula Zovirax injetável (GSK, cópia em agregador). RENAME 2024.",
+   "nv": "Dose de 20 mg/kg no herpes neonatal (diretriz não aberta).",
+   "apresPai": "Frasco 250 mg + 10 mL de AD ou SF (25 mg/mL)",
+   "kg": false,
+   "marcas": "Uni-Vir",
+   "obsAp": "",
+   "regra": [
+    "5–20 mg/kg/dose / 10–20 mg/kg/dose / 10–20 mg/kg/dose"
+   ]
+  }
+ }
+}
