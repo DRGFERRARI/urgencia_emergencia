@@ -588,11 +588,24 @@ Três revisões separadas, feitas por sessões sem acesso à conversa: duas de c
 
 **Código**: a revisão achou as faixas erradas da racecadotrila, o comprimido de nitazoxanida oferecido a criança pequena e a falta de aviso de peso no obeso, todos corrigidos; e mostrou que 15 de 26 alterações propositais passavam pelo teste do lote. O teste foi refeito.
 
+## Segunda revisão independente (das correções)
+
+As correções acima foram aplicadas depois da primeira revisão; por isso uma quarta sessão, também sem acesso à conversa, reviu só essas correções (bulas de Motilium, Tiorfan, Zinnat, Luftal, Buscopan, Annita, Pantelmin, Antara IV, Garamicina, Amicilon, Bridion, Dolosal, Aricilina, Zovirax e Aropax; RENAME 2024). Não achou dose, teto nem limite de idade ou peso em desacordo com a fonte. Achou uma falha de código e sete imprecisões, todas corrigidas:
+
+- **Racecadotrila pediátrica sem idade digitada**: com 14 kg ou mais, o cartão e a receita davam o sachê de 30 mg sem aviso, e ele é contraindicado em menores de 3 anos. Agora, sem idade, os dois mostram as duas opções (sachê de 30 mg se 3 anos ou mais; 2 sachês de 10 mg se menos) e o aviso. A observação passou a dizer que os 2 sachês de 10 mg no menor de 3 anos com 14 kg ou mais são escolha do app (a bula não tem essa faixa).
+- Nitazoxanida em comprimido sem idade: o cartão passou a mostrar as duas opções, como a receita.
+- Gentamicina: a faixa de dose diz que os intervalos de 24, 36 e 48 h são os do protocolo de Hartford, descrito para 7 mg/kg, e que depois vale o nível sérico.
+- Levetiracetam: a diluição estava incoerente entre Pediatria (até 15 mg/mL) e Adulto (100 mL para até 4.500 mg). Os dois textos agora dizem o que cada fonte traz: bula, no máximo 15 mg/mL em 15 min; ensaio ESETT, solução de 50 mg/mL em 10 min (conferido no texto do artigo, [DOI 10.1056/NEJMoa1905795](https://doi.org/10.1056/NEJMoa1905795), via PubMed). A linha de adulto segue com 100 mL (cerca de 30 mg/mL nas doses altas), e a observação diz isso.
+- Cefuroxima em comprimido: a bula atual dos comprimidos (GSK, aberta agora) indica a partir de 6 anos; os comprimidos ganharam idade mínima de 6 anos, com aviso na receita abaixo disso. Ela também limita a criança a 250 mg de 12/12 h, enquanto a bula da suspensão vai a 500 mg de 12/12 h: o app segue a da suspensão e a observação aponta a diferença.
+- Penicilina cristalina: saiu a frase "infundir em 60 min" na hipercalemia, que não está na bula; entrou o que ela diz (30 a 60 min; monitorar potássio ou ECG acima de 10 mEq/h).
+- Sugamadex: prazos da bula para novo bloqueio (rocurônio 1,2 mg/kg após 5 min; rocurônio 0,6 mg/kg ou vecurônio 0,1 mg/kg após 4 h; 24 h na insuficiência renal leve a moderada ou depois de 16 mg/kg).
+- Domperidona: a restrição britânica de 2019 é para menores de 12 anos ou com menos de 35 kg (conferida no aviso da MHRA).
+
 ## Testes
 
-- `testeLote2` (30 verificações) confere o lote contra `tests/lote2-esperado.json`, que guarda o conteúdo revisado: classe, via, RENAME, apresentações, faixas de dose, linhas de conduta a 70 kg, receitas e, na Pediatria, cartão e receita em cada limite de idade e de peso. Uma mudança proposital pede conferir em fonte e corrigir o arquivo à mão.
+- `testeLote2` (31 verificações) confere o lote contra `tests/lote2-esperado.json`, que guarda o conteúdo revisado: classe, via, RENAME, apresentações, faixas de dose, linhas de conduta a 70 kg, receitas e, na Pediatria, cartão e receita em cada limite de idade e de peso. Uma mudança proposital pede conferir em fonte e corrigir o arquivo à mão.
 - Além da fotografia: varredura de 30 a 300 kg no adulto e de 3 a 150 kg na Pediatria (nenhuma dose acima da regra por kg nem do teto); cartão e receita com a mesma dose mês a mês de idade; faixas da racecadotrila; receituário; telas.
-- Conferido: 22 de 22 alterações propositais (tetos, limites de idade e de peso, mg/kg, classe, receituário, diluição, texto de faixa) fazem o teste falhar. Suíte inteira: 515 verificações.
+- Conferido: 27 de 27 alterações propositais (tetos, limites de idade e de peso, mg/kg, classe, receituário, diluição, texto de faixa, comportamento sem idade) fazem o teste falhar. Suíte inteira: 516 verificações.
 
 ## Ficou como está
 
@@ -601,6 +614,8 @@ Três revisões separadas, feitas por sessões sem acesso à conversa: duas de c
 - Sugamadex: o volume é mostrado com uma casa decimal (135 mg aparece como 1,4 mL).
 - Levetiracetam de adulto: o cartão mostra a conta exata e a linha de conduta arredonda para baixo em 100 mg (ex.: 65,5 kg, 3.930 mg no cartão e 3.900 mg na linha).
 - A busca por marca não acha nomes com pedaço curto ("Uni Vir", "Wellbutrin XL"); é limite antigo da busca.
+- Cefuroxima pediátrica em comprimido de 500 mg: o app aceita 500 mg de 12/12 h a partir de 6 anos quando o peso pede (bula da suspensão); a bula dos comprimidos limita a criança a 250 mg de 12/12 h. Decisão clínica de quem prescreve.
+- Paxil CR ficou fora das marcas: há indício de bula no site da GSK, que não foi aberta.
 - Simeticona de adulto continua com 16 gotas; a bula atual do Luftal traz 13. Fica para o próximo lote, com fonte aberta.
 - A receita pediátrica não tem mecanismo de controle especial; por isso os anticonvulsivantes de manutenção da Pediatria ficaram de fora.
 - Próximos lotes: mais drogas de emergência, tópicos, inalatórios e cardiovasculares orais, anticonvulsivantes de manutenção na Pediatria.
@@ -608,7 +623,11 @@ Três revisões separadas, feitas por sessões sem acesso à conversa: duas de c
 Não verificado em fonte:
 
 - Sugestão de um revisor de reduzir a cefazolina para 500 mg de 8/8 h acima de 75 anos: não confirmada e não aplicada.
-- Dose de glucagon na intoxicação por betabloqueador (livro-texto não aberto); teto de dose do ensaio ConSEPT; texto completo do nomograma de Hartford; diretrizes da IDSA de meningite e de pele; velocidade de 200 mg/h do fluconazol no rótulo.
+- Glucagon: a bula não abriu em nenhuma das revisões (vias, contraindicações e dose na intoxicação por betabloqueador ficaram sem conferência em fonte aberta).
+- Teto de dose do ensaio ConSEPT e diluição usada em ConSEPT e EcLiPSE; texto completo do nomograma de Hartford (só o resumo); diretrizes da IDSA de meningite e de pele; PCDT de IST e guia de leptospirose; velocidade de 200 mg/h do fluconazol no rótulo.
+- Bulas não abertas na segunda revisão (os textos corrigidos desses itens ficaram só com a primeira conferência): cetirizina, ampicilina injetável, cefazolina, levofloxacino, azitromicina IV, tinidazol, itraconazol, flunarizina, mirtazapina, bupropiona, aripiprazol, Proctyl, Daflon, desloratadina e cefadroxila.
+- Marcas vistas só em título de busca ou sem checagem na segunda revisão: Levotac injetável, Irritratil, Necamin, Terbutil injetável, Remeron Soltab, Menelat, Pondera, Keflin Neutro.
+- Bulas de Motilium, Antara IV e Bridion foram lidas por ferramenta que resume o PDF do fabricante, não pelo texto integral.
 - Comercialização atual de algumas marcas (entre elas Cefamox); os artigos de Metcalf 1994 e da Cochrane 2016 sobre simeticona na cólica do lactente tiveram só a existência confirmada no PubMed, sem leitura do texto.
 - Várias bulas foram lidas em cópias de sites de farmácia, não no documento do fabricante.
 - Safari e iPhone real (os testes rodam em Chromium).

@@ -8,7 +8,7 @@
    "apres": "Ampola 80 mg/2 mL (40 mg/mL); existem ampolas de 80 e 140 mg/mL: conferir o rótulo",
    "fx": [
     "Dose única diária: 5–7 mg/kg (Hartford: 7 mg/kg), em 60 min",
-    "Intervalo pela depuração de creatinina: ≥ 60 mL/min: a cada 24 h; 40–59: a cada 36 h; 20–39: a cada 48 h",
+    "Intervalo inicial pela depuração de creatinina (protocolo de Hartford, descrito para 7 mg/kg): ≥ 60 mL/min: a cada 24 h; 40–59: a cada 36 h; 20–39: a cada 48 h; depois, pelo nível sérico",
     "Esquema convencional (bula): 3–5 mg/kg/dia, divididos a cada 8 h",
     "Sinergia na endocardite: 1 mg/kg a cada 8 h"
    ],
@@ -772,7 +772,7 @@
    "via": "VO",
    "idadeMin": 3,
    "tags": [],
-   "apres": "Suspensão 250 mg/5 mL (50 mg/mL) | Comprimido 250 mg | Comprimido 500 mg",
+   "apres": "Suspensão 250 mg/5 mL (50 mg/mL) | Comprimido 250 mg (≥ 6 anos) | Comprimido 500 mg (≥ 6 anos)",
    "aps": [
     {
      "5 kg, 2 m": {
@@ -786,6 +786,10 @@
      "14 kg, 36 m": {
       "cartao": "Dose: 210 mg | Volume: 4,2 mL | Frequência: 12/12 h | Total/dia: 420 mg",
       "receita": "1) Axetilcefuroxima 250 mg/5 mL, suspensão oral — 80 mL no total //    Dar 4 mL por via oral de 12 em 12 horas, junto das refeições, por 10 dias."
+     },
+     "20 kg, 71 m": {
+      "cartao": "Dose: 300 mg | Volume: 6 mL | Frequência: 12/12 h | Total/dia: 600 mg",
+      "receita": "1) Axetilcefuroxima 250 mg/5 mL, suspensão oral — 120 mL no total //    Dar 6 mL por via oral de 12 em 12 horas, junto das refeições, por 10 dias."
      },
      "20 kg, 72 m": {
       "cartao": "Dose: 300 mg | Volume: 6 mL | Frequência: 12/12 h | Total/dia: 600 mg",
@@ -803,15 +807,19 @@
     {
      "5 kg, 2 m": {
       "cartao": "Dose: 75 mg | Unidades: não se ajusta a este peso — usar forma líquida | Frequência: 12/12 h | Total/dia: 150 mg",
-      "receita": "1) Axetilcefuroxima 250 mg, comprimido //    [esta apresentação não se ajusta a 5 kg — escolher forma líquida] //    [ATENÇÃO: abaixo da idade mínima (3 meses)]"
+      "receita": "1) Axetilcefuroxima 250 mg, comprimido //    [esta apresentação não se ajusta a 5 kg — escolher forma líquida] //    [ATENÇÃO: abaixo da idade mínima (6 anos)]"
      },
      "5 kg, 3 m": {
       "cartao": "Dose: 75 mg | Unidades: não se ajusta a este peso — usar forma líquida | Frequência: 12/12 h | Total/dia: 150 mg",
-      "receita": "1) Axetilcefuroxima 250 mg, comprimido //    [esta apresentação não se ajusta a 5 kg — escolher forma líquida]"
+      "receita": "1) Axetilcefuroxima 250 mg, comprimido //    [esta apresentação não se ajusta a 5 kg — escolher forma líquida] //    [ATENÇÃO: abaixo da idade mínima (6 anos)]"
      },
      "14 kg, 36 m": {
       "cartao": "Dose: 210 mg | Unidades: não se ajusta a este peso — usar forma líquida | Frequência: 12/12 h | Total/dia: 420 mg",
-      "receita": "1) Axetilcefuroxima 250 mg, comprimido //    [esta apresentação não se ajusta a 14 kg — escolher forma líquida]"
+      "receita": "1) Axetilcefuroxima 250 mg, comprimido //    [esta apresentação não se ajusta a 14 kg — escolher forma líquida] //    [ATENÇÃO: abaixo da idade mínima (6 anos)]"
+     },
+     "20 kg, 71 m": {
+      "cartao": "Dose: 300 mg | Unidades: não se ajusta a este peso — usar forma líquida | Frequência: 12/12 h | Total/dia: 600 mg",
+      "receita": "1) Axetilcefuroxima 250 mg, comprimido //    [esta apresentação não se ajusta a 20 kg — escolher forma líquida] //    [ATENÇÃO: abaixo da idade mínima (6 anos)]"
      },
      "20 kg, 72 m": {
       "cartao": "Dose: 300 mg | Unidades: não se ajusta a este peso — usar forma líquida | Frequência: 12/12 h | Total/dia: 600 mg",
@@ -829,15 +837,19 @@
     {
      "5 kg, 2 m": {
       "cartao": "Dose: 75 mg | Unidades: não se ajusta a este peso — usar forma líquida | Frequência: 12/12 h | Total/dia: 150 mg",
-      "receita": "1) Axetilcefuroxima 500 mg, comprimido //    [esta apresentação não se ajusta a 5 kg — escolher forma líquida] //    [ATENÇÃO: abaixo da idade mínima (3 meses)]"
+      "receita": "1) Axetilcefuroxima 500 mg, comprimido //    [esta apresentação não se ajusta a 5 kg — escolher forma líquida] //    [ATENÇÃO: abaixo da idade mínima (6 anos)]"
      },
      "5 kg, 3 m": {
       "cartao": "Dose: 75 mg | Unidades: não se ajusta a este peso — usar forma líquida | Frequência: 12/12 h | Total/dia: 150 mg",
-      "receita": "1) Axetilcefuroxima 500 mg, comprimido //    [esta apresentação não se ajusta a 5 kg — escolher forma líquida]"
+      "receita": "1) Axetilcefuroxima 500 mg, comprimido //    [esta apresentação não se ajusta a 5 kg — escolher forma líquida] //    [ATENÇÃO: abaixo da idade mínima (6 anos)]"
      },
      "14 kg, 36 m": {
       "cartao": "Dose: 210 mg | Unidades: não se ajusta a este peso — usar forma líquida | Frequência: 12/12 h | Total/dia: 420 mg",
-      "receita": "1) Axetilcefuroxima 500 mg, comprimido //    [esta apresentação não se ajusta a 14 kg — escolher forma líquida]"
+      "receita": "1) Axetilcefuroxima 500 mg, comprimido //    [esta apresentação não se ajusta a 14 kg — escolher forma líquida] //    [ATENÇÃO: abaixo da idade mínima (6 anos)]"
+     },
+     "20 kg, 71 m": {
+      "cartao": "Dose: 300 mg | Unidades: não se ajusta a este peso — usar forma líquida | Frequência: 12/12 h | Total/dia: 600 mg",
+      "receita": "1) Axetilcefuroxima 500 mg, comprimido //    [esta apresentação não se ajusta a 20 kg — escolher forma líquida] //    [ATENÇÃO: abaixo da idade mínima (6 anos)]"
      },
      "20 kg, 72 m": {
       "cartao": "Dose: 300 mg | Unidades: não se ajusta a este peso — usar forma líquida | Frequência: 12/12 h | Total/dia: 600 mg",
@@ -1181,29 +1193,29 @@
      "15 kg, 48 m": {
       "cartao": "Dose: 600 – 900 mg | Volume: 6 – 9 mL | Frequência: dose única",
       "conduta": [
-       "LEVETIRACETAM 600 MG (6 ML DA SOLUÇÃO DE 100 MG/ML) IV, DOSE ÚNICA — DILUIR EM SF 0,9% A NO MÁXIMO 15 MG/ML E INFUNDIR EM 5 A 15 MIN",
-       "LEVETIRACETAM 900 MG (9 ML DA SOLUÇÃO DE 100 MG/ML) IV, DOSE ÚNICA — DILUIR EM SF 0,9% A NO MÁXIMO 15 MG/ML E INFUNDIR EM 5 A 15 MIN"
+       "LEVETIRACETAM 600 MG (6 ML DA SOLUÇÃO DE 100 MG/ML) IV, DOSE ÚNICA — DILUIR EM SF 0,9% (BULA: ATÉ 15 MG/ML) E INFUNDIR EM 5 A 15 MIN",
+       "LEVETIRACETAM 900 MG (9 ML DA SOLUÇÃO DE 100 MG/ML) IV, DOSE ÚNICA — DILUIR EM SF 0,9% (BULA: ATÉ 15 MG/ML) E INFUNDIR EM 5 A 15 MIN"
       ]
      },
      "75 kg, 170 m": {
       "cartao": "Dose: 3.000 – 4.500 mg | Volume: 30 – 45 mL | Frequência: dose única",
       "conduta": [
-       "LEVETIRACETAM 3.000 MG (30 ML DA SOLUÇÃO DE 100 MG/ML) IV, DOSE ÚNICA — DILUIR EM SF 0,9% A NO MÁXIMO 15 MG/ML E INFUNDIR EM 5 A 15 MIN",
-       "LEVETIRACETAM 4.500 MG (45 ML DA SOLUÇÃO DE 100 MG/ML) IV, DOSE ÚNICA — DILUIR EM SF 0,9% A NO MÁXIMO 15 MG/ML E INFUNDIR EM 5 A 15 MIN"
+       "LEVETIRACETAM 3.000 MG (30 ML DA SOLUÇÃO DE 100 MG/ML) IV, DOSE ÚNICA — DILUIR EM SF 0,9% (BULA: ATÉ 15 MG/ML) E INFUNDIR EM 5 A 15 MIN",
+       "LEVETIRACETAM 4.500 MG (45 ML DA SOLUÇÃO DE 100 MG/ML) IV, DOSE ÚNICA — DILUIR EM SF 0,9% (BULA: ATÉ 15 MG/ML) E INFUNDIR EM 5 A 15 MIN"
       ]
      },
      "100 kg, 170 m": {
       "cartao": "Dose: 4.000 – 4.500 mg | Volume: 40 – 45 mL | Frequência: dose única",
       "conduta": [
-       "LEVETIRACETAM 4.000 MG (40 ML DA SOLUÇÃO DE 100 MG/ML) IV, DOSE ÚNICA — DILUIR EM SF 0,9% A NO MÁXIMO 15 MG/ML E INFUNDIR EM 5 A 15 MIN",
-       "LEVETIRACETAM 4.500 MG (45 ML DA SOLUÇÃO DE 100 MG/ML) IV, DOSE ÚNICA — DILUIR EM SF 0,9% A NO MÁXIMO 15 MG/ML E INFUNDIR EM 5 A 15 MIN"
+       "LEVETIRACETAM 4.000 MG (40 ML DA SOLUÇÃO DE 100 MG/ML) IV, DOSE ÚNICA — DILUIR EM SF 0,9% (BULA: ATÉ 15 MG/ML) E INFUNDIR EM 5 A 15 MIN",
+       "LEVETIRACETAM 4.500 MG (45 ML DA SOLUÇÃO DE 100 MG/ML) IV, DOSE ÚNICA — DILUIR EM SF 0,9% (BULA: ATÉ 15 MG/ML) E INFUNDIR EM 5 A 15 MIN"
       ]
      },
      "15 kg, sem idade": {
       "cartao": "Dose: 600 – 900 mg | Volume: 6 – 9 mL | Frequência: dose única",
       "conduta": [
-       "LEVETIRACETAM 600 MG (6 ML DA SOLUÇÃO DE 100 MG/ML) IV, DOSE ÚNICA — DILUIR EM SF 0,9% A NO MÁXIMO 15 MG/ML E INFUNDIR EM 5 A 15 MIN",
-       "LEVETIRACETAM 900 MG (9 ML DA SOLUÇÃO DE 100 MG/ML) IV, DOSE ÚNICA — DILUIR EM SF 0,9% A NO MÁXIMO 15 MG/ML E INFUNDIR EM 5 A 15 MIN"
+       "LEVETIRACETAM 600 MG (6 ML DA SOLUÇÃO DE 100 MG/ML) IV, DOSE ÚNICA — DILUIR EM SF 0,9% (BULA: ATÉ 15 MG/ML) E INFUNDIR EM 5 A 15 MIN",
+       "LEVETIRACETAM 900 MG (9 ML DA SOLUÇÃO DE 100 MG/ML) IV, DOSE ÚNICA — DILUIR EM SF 0,9% (BULA: ATÉ 15 MG/ML) E INFUNDIR EM 5 A 15 MIN"
       ]
      }
     }
@@ -1264,7 +1276,7 @@
       "receita": "1) Nitazoxanida 500 mg, comprimido revestido //    Tomar 1 comprimido por via oral de 12 em 12 horas, junto das refeições, por 3 dias."
      },
      "50 kg, sem idade": {
-      "cartao": "Dose: 1 comprimido (500 mg) | Frequência: 12/12 h por 3 dias",
+      "cartao": "≥ 12 anos: 1 comprimido (500 mg) | < 12 anos: usar a suspensão | Frequência: 12/12 h por 3 dias",
       "receita": "1) Nitazoxanida 500 mg, comprimido revestido //    [1 comprimido de 12 em 12 horas por 3 dias se ≥ 12 anos; abaixo disso, usar a suspensão]"
      }
     }
@@ -1324,11 +1336,11 @@
       "receita": "1) Racecadotrila, granulado (sachê) //    Dar 1 sachê de 30 mg por via oral de 8 em 8 horas, misturado em um pouco de água ou alimento, até cessar a diarreia (no máximo 7 dias). Manter o soro de reidratação oral."
      },
      "14 kg, 30 m": {
-      "cartao": "Dose: 2 sachês de 10 mg (o sachê de 30 mg é contraindicado em < 3 anos) | Frequência: 8/8 h, até cessar a diarreia (máx. 7 dias)",
+      "cartao": "Dose: 2 sachês de 10 mg | Atenção: o sachê de 30 mg é contraindicado em < 3 anos | Frequência: 8/8 h, até cessar a diarreia (máx. 7 dias)",
       "receita": "1) Racecadotrila, granulado (sachê) //    Dar 2 sachês de 10 mg por via oral de 8 em 8 horas, misturado em um pouco de água ou alimento, até cessar a diarreia (no máximo 7 dias). Manter o soro de reidratação oral."
      },
      "14 kg, 35 m": {
-      "cartao": "Dose: 2 sachês de 10 mg (o sachê de 30 mg é contraindicado em < 3 anos) | Frequência: 8/8 h, até cessar a diarreia (máx. 7 dias)",
+      "cartao": "Dose: 2 sachês de 10 mg | Atenção: o sachê de 30 mg é contraindicado em < 3 anos | Frequência: 8/8 h, até cessar a diarreia (máx. 7 dias)",
       "receita": "1) Racecadotrila, granulado (sachê) //    Dar 2 sachês de 10 mg por via oral de 8 em 8 horas, misturado em um pouco de água ou alimento, até cessar a diarreia (no máximo 7 dias). Manter o soro de reidratação oral."
      },
      "14 kg, 36 m": {
@@ -1343,9 +1355,17 @@
       "cartao": "Dose: 2 sachês de 30 mg | Frequência: 8/8 h, até cessar a diarreia (máx. 7 dias)",
       "receita": "1) Racecadotrila, granulado (sachê) //    Dar 2 sachês de 30 mg por via oral de 8 em 8 horas, misturado em um pouco de água ou alimento, até cessar a diarreia (no máximo 7 dias). Manter o soro de reidratação oral."
      },
+     "13.99 kg, sem idade": {
+      "cartao": "Dose: 2 sachês de 10 mg | Frequência: 8/8 h, até cessar a diarreia (máx. 7 dias)",
+      "receita": "1) Racecadotrila, granulado (sachê) //    Dar 2 sachês de 10 mg por via oral de 8 em 8 horas, misturado em um pouco de água ou alimento, até cessar a diarreia (no máximo 7 dias). Manter o soro de reidratação oral."
+     },
      "14 kg, sem idade": {
-      "cartao": "Dose: 1 sachê de 30 mg | Frequência: 8/8 h, até cessar a diarreia (máx. 7 dias)",
-      "receita": "1) Racecadotrila, granulado (sachê) //    Dar 1 sachê de 30 mg por via oral de 8 em 8 horas, misturado em um pouco de água ou alimento, até cessar a diarreia (no máximo 7 dias). Manter o soro de reidratação oral."
+      "cartao": "≥ 3 anos: 1 sachê de 30 mg | < 3 anos: 2 sachês de 10 mg | Atenção: o sachê de 30 mg é contraindicado em < 3 anos | Frequência: 8/8 h, até cessar a diarreia (máx. 7 dias)",
+      "receita": "1) Racecadotrila, granulado (sachê) //    Dar [1 sachê de 30 mg se ≥ 3 anos | 2 sachês de 10 mg se < 3 anos] por via oral de 8 em 8 horas, misturado em um pouco de água ou alimento, até cessar a diarreia (no máximo 7 dias). Manter o soro de reidratação oral."
+     },
+     "30 kg, sem idade": {
+      "cartao": "≥ 3 anos: 2 sachês de 30 mg | < 3 anos: 2 sachês de 10 mg | Atenção: o sachê de 30 mg é contraindicado em < 3 anos | Frequência: 8/8 h, até cessar a diarreia (máx. 7 dias)",
+      "receita": "1) Racecadotrila, granulado (sachê) //    Dar [2 sachês de 30 mg se ≥ 3 anos | 2 sachês de 10 mg se < 3 anos] por via oral de 8 em 8 horas, misturado em um pouco de água ou alimento, até cessar a diarreia (no máximo 7 dias). Manter o soro de reidratação oral."
      }
     }
    ]

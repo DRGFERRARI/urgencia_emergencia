@@ -1827,7 +1827,7 @@ const LOTE2 = {
   ALTA: ["Cefadroxila", "Nitazoxanida", "Tinidazol", "Itraconazol", "Domperidona", "Flunarizina", "Cetirizina", "Diosmina + hesperidina", "Policresuleno + cinchocaína", "Racecadotrila", "Saccharomyces boulardii", "Trimebutina", "Paroxetina", "Duloxetina", "Mirtazapina", "Bupropiona", "Aripiprazol"],
   /* Pediatria: nome -> pares [peso em kg, idade em meses] fotografados (limites de faixa incluídos) */
   PED: {
-    "Cefuroxima": [[5, 2], [5, 3], [14, 36], [20, 72], [40, 130], [14, null]],
+    "Cefuroxima": [[5, 2], [5, 3], [14, 36], [20, 71], [20, 72], [40, 130], [14, null]],
     "Cefadroxila": [[14, 36], [30, 100], [48, 150], [50, 150], [14, null]],
     "Desloratadina": [[20, 5], [20, 6], [20, 11], [20, 12], [20, 71], [20, 72], [20, 143], [20, 144], [20, null]],
     "Cetirizina": [[20, 23], [20, 24], [20, 71], [20, 72], [20, 143], [20, 144], [20, null]],
@@ -1836,7 +1836,7 @@ const LOTE2 = {
     "Levetiracetam — estado de mal": [[15, 48], [75, 170], [100, 170], [15, null]],
     "Nitazoxanida": [[10, 11], [14, 36], [50, 143], [50, 144], [80, 170], [50, null]],
     "Mebendazol": [[8, 11], [14, 36], [14, null]],
-    "Racecadotrila": [[5, 2], [8.99, 12], [9, 12], [13.99, 60], [14, 60], [14, 30], [14, 35], [14, 36], [27, 100], [27.01, 100], [14, null]],
+    "Racecadotrila": [[5, 2], [8.99, 12], [9, 12], [13.99, 60], [14, 60], [14, 30], [14, 35], [14, 36], [27, 100], [27.01, 100], [13.99, null], [14, null], [30, null]],
     "Escopolamina gotas": [[20, 11], [20, 12], [20, 83], [20, 84], [20, null]],
     "Simeticona": [[20, 23], [20, 24], [20, 144], [20, 145], [20, null]],
   },
@@ -1957,6 +1957,8 @@ async function testeLote2(browser) {
         if (!c || !t || +t[1] < +c[1] || +t[1] > +(c[2] || c[1])) sai.desacordo.push(x[0] + " " + i + " m");
       });
       const tn = rx("Nitazoxanida", 1, 50, i), cn = dose("Nitazoxanida", 1, 50, i);
+      const tc = rx("Cefuroxima", 1, 20, i);
+      if ((i < 72) !== /abaixo da idade mínima \(6 anos\)/.test(tc)) sai.desacordo.push("Cefuroxima comprimido " + i + " m");
       if (i < 144 ? /Tomar/.test(tn) || !/não usar/.test(cn) : !/Tomar 1 comprimido/.test(tn) || !/^1 comprimido/.test(cn)) sai.desacordo.push("Nitazoxanida comprimido " + i + " m");
     }
     /* Racecadotrila: faixas de peso da bula, e nunca o sachê de 30 mg abaixo de 3 anos */
@@ -1964,6 +1966,11 @@ async function testeLote2(browser) {
     for (let w = 3; w <= 60; w += 0.25) [3, 30, 35, 36, 100, null].forEach(i => {
       const c = /^\d sach\S+ de \d+ mg/.exec(dose("Racecadotrila", 0, w, i)), t = /Dar (\d sach\S+ de \d+ mg)/.exec(rx("Racecadotrila", 0, w, i));
       const certo = w < 9 ? "1 sachê de 10 mg" : w < 14 || (i != null && i < 36) ? "2 sachês de 10 mg" : w <= 27 ? "1 sachê de 30 mg" : "2 sachês de 30 mg";
+      if (i == null && w >= 14) {   // sem idade e com 14 kg ou mais: as duas opções, nunca o sachê de 30 mg sozinho
+        apSel["Racecadotrila"] = 0; const ls = calcular(efetivo(ped("Racecadotrila")), w, null).linhas.map(l => l.join(": ")).join(" | "), tt = rx("Racecadotrila", 0, w, null);
+        if (ls.indexOf("≥ 3 anos: " + certo + " | < 3 anos: 2 sachês de 10 mg | Atenção: o sachê de 30 mg é contraindicado em < 3 anos") !== 0 || tt.indexOf("Dar [" + certo + " se ≥ 3 anos | 2 sachês de 10 mg se < 3 anos] por via oral") < 0) sai.race.push(w + " kg sem idade: " + ls + " / " + tt);
+        return;
+      }
       if (!c || !t || c[0] !== t[1] || t[1] !== certo || (i != null && i < 36 && /30 mg/.test(t[1]))) sai.race.push(w + " kg " + i + " m: " + (c && c[0]) + " / " + (t && t[1]));
     });
     /* Varredura das receitas e dos cartões pediátricos novos, com e sem idade */
@@ -1998,8 +2005,9 @@ async function testeLote2(browser) {
   checa("lote 2, 30 a 300 kg: nenhuma linha passa da regra por kg nem do teto (nem fica um passo de arredondamento abaixo); aciclovir a no máximo 5 mg/mL e com os frascos certos", r.acima.length === 0, r.acima.length + ": " + r.acima.slice(0, 3).join(" | "));
   checa("lote 2, Pediatria: só a budesonida e o levetiracetam são de uso na unidade", r.pedUnid.join() === "Budesonida nebulização — crupe,Levetiracetam — estado de mal", r.pedUnid.join());
   checa("lote 2, Pediatria, 3 a 150 kg: receita e conduta dentro da dose por kg e do teto; domperidona sem dose abaixo de 12 anos e 35 kg", r.pedAcima.length === 0, r.pedAcima.length + ": " + r.pedAcima.slice(0, 4).join(" | "));
-  checa("lote 2, Pediatria: cartão e receita dizem a mesma dose em todas as idades (desloratadina, cetirizina, escopolamina, simeticona, comprimido de nitazoxanida)", r.desacordo.length === 0, r.desacordo.length + ": " + r.desacordo.slice(0, 6).join(" | "));
-  checa("racecadotrila: faixas da bula (9, 14 e 27 kg) no cartão e na receita, sem sachê de 30 mg abaixo de 3 anos", r.race.length === 0, r.race.length + ": " + r.race.slice(0, 4).join(" | "));
+  checa("lote 2, Pediatria: cartão e receita dizem a mesma dose em todas as idades (desloratadina, cetirizina, escopolamina, simeticona, comprimido de nitazoxanida; comprimido de cefuroxima só a partir de 6 anos)", r.desacordo.length === 0, r.desacordo.length + ": " + r.desacordo.slice(0, 6).join(" | "));
+  checa("racecadotrila: faixas da bula (9, 14 e 27 kg) no cartão e na receita, sem sachê de 30 mg abaixo de 3 anos nem sozinho quando falta a idade", r.race.length === 0, r.race.length + ": " + r.race.slice(0, 4).join(" | "));
+  checa("nitazoxanida em comprimido sem idade: cartão e receita mostram as duas opções", /^≥ 12 anos: 1 comprimido \(500 mg\) \| < 12 anos: usar a suspensão/.test(foto.ped["Nitazoxanida"].aps[1]["50 kg, sem idade"].cartao) && /\[1 comprimido de 12 em 12 horas por 3 dias se ≥ 12 anos; abaixo disso, usar a suspensão\]/.test(foto.ped["Nitazoxanida"].aps[1]["50 kg, sem idade"].receita), JSON.stringify(foto.ped["Nitazoxanida"] && foto.ped["Nitazoxanida"].aps[1]["50 kg, sem idade"]));
   checa("lote 2, Pediatria: cartão e receita sem campo vazio, com e sem idade", r.ruins.length === 0, r.ruins.slice(0, 3).join(" | "));
   checa("lote 2, receita de adulto: antibiótico e antifúngico na parte comum, pomada como uso retal, psicotrópicos no controle especial",
     r.partes.length === 2 && /^Receita :: USO ORAL\n\n1\) Cefadroxila 500 mg, cápsula[\s\S]*2\) Itraconazol 100 mg, cápsula[\s\S]*USO RETAL\n\n3\) Policresuleno/.test(r.partes[0]) && /^Controle especial :: USO ORAL\n\n1\) Cloridrato de paroxetina 10 mg[\s\S]*2\) Cloridrato de duloxetina 30 mg/.test(r.partes[1]), JSON.stringify(r.partes));

@@ -615,13 +615,13 @@ const MEDS = [
     ] },
   { cat: "Antibióticos VO", nome: "Cefuroxima", via: "VO",
     modo: "dia", min: 30, max: 30, div: 2, maxDose: 500, freq: "12/12 h", idadeMin: 3,
-    obs: "Dose calculada: 15 mg/kg duas vezes ao dia (máx. 500 mg por dose), que a bula indica na otite média, sinusite, pneumonia, infecção urinária e infecção de pele. Na amigdalite e na faringite a bula usa 10 mg/kg duas vezes ao dia (máx. 250 mg por dose). A partir de 3 meses. Dar junto de alimento. O comprimido não deve ser partido nem triturado. Opção na alergia não grave à penicilina. Na otite média que falhou com amoxicilina + clavulanato, a opção de diretriz é a ceftriaxona IM por 3 dias.",
-    fonte: "Bula Zinnat pó para suspensão (GSK, 2021) e Zinnat comprimidos (cópia). Não consta na RENAME 2024.",
+    obs: "Dose calculada: 15 mg/kg duas vezes ao dia (máx. 500 mg por dose), que a bula indica na otite média, sinusite, pneumonia, infecção urinária e infecção de pele. Na amigdalite e na faringite a bula usa 10 mg/kg duas vezes ao dia (máx. 250 mg por dose). A partir de 3 meses. Dar junto de alimento. Comprimidos: a bula indica a partir de 6 anos, não podem ser partidos nem triturados e, na criança, a bula dos comprimidos limita a 250 mg de 12 em 12 horas (a da suspensão vai a 500 mg de 12 em 12 horas). Opção na alergia não grave à penicilina. Na otite média que falhou com amoxicilina + clavulanato, a opção de diretriz é a ceftriaxona IM por 3 dias.",
+    fonte: "Bulas profissionais Zinnat pó para suspensão e Zinnat comprimidos (GSK, 2021). Não consta na RENAME 2024.",
     rx: { alvo: 30, int: "de 12 em 12 horas, junto das refeições", durs: [[10, "10 dias"], [7, "7 dias"], [5, "5 dias"]] },
     aps: [
       { rot: "Suspensão 250 mg/5 mL (50 mg/mL)", conc: 50, rx: { nome: "Axetilcefuroxima 250 mg/5 mL, suspensão oral" } },
-      { rot: "Comprimido 250 mg", forma: "comprimido", mg: 250, rx: { nome: "Axetilcefuroxima 250 mg, comprimido" } },
-      { rot: "Comprimido 500 mg", forma: "comprimido", mg: 500, rx: { nome: "Axetilcefuroxima 500 mg, comprimido" } },
+      { rot: "Comprimido 250 mg (≥ 6 anos)", forma: "comprimido", mg: 250, idadeMin: 72, rx: { nome: "Axetilcefuroxima 250 mg, comprimido" } },
+      { rot: "Comprimido 500 mg (≥ 6 anos)", forma: "comprimido", mg: 500, idadeMin: 72, rx: { nome: "Axetilcefuroxima 500 mg, comprimido" } },
     ] },
   { cat: "Antibióticos VO", nome: "Cefadroxila", via: "VO",
     modo: "dia", min: 25, max: 50, div: 2, maxDose: 1000, freq: "12/12 h",
@@ -860,7 +860,7 @@ const MEDS = [
       return i >= 144 ? [["Dose", kg], fr] : [["Dose", "não usar: sem dose de bula em < 12 anos com menos de 35 kg"]];
     },
     tags: ["Menor de 12 anos com menos de 35 kg: fora de bula"],
-    obs: "A bula brasileira (Motilium, 2023) indica a suspensão só a partir de 12 anos ou de 35 kg: em lactentes e crianças menores de 12 anos com menos de 35 kg a eficácia não foi estabelecida e não há dose de bula. A partir de 35 kg: 10 mg até 3 vezes ao dia. De 12 anos em diante com menos de 35 kg: 0,25 mg/kg até 3 vezes ao dia (bula: máx. 1 mg/kg/dia, sem passar de 35 mg/dia). Pelo menor tempo possível, no máximo 7 dias. Em dezembro de 2019 a agência britânica retirou a indicação em menores de 12 anos, depois de um ensaio na gastroenterite aguda sem benefício sobre placebo. Prolonga o QT: não associar a macrolídeos, azólicos ou outras drogas que prolongam o QT. Na criança com gastroenterite e vômitos, ver ondansetrona oral.",
+    obs: "A bula brasileira (Motilium, 2023) indica a suspensão só a partir de 12 anos ou de 35 kg: em lactentes e crianças menores de 12 anos com menos de 35 kg a eficácia não foi estabelecida e não há dose de bula. A partir de 35 kg: 10 mg até 3 vezes ao dia. De 12 anos em diante com menos de 35 kg: 0,25 mg/kg até 3 vezes ao dia (bula: máx. 1 mg/kg/dia, sem passar de 35 mg/dia). Pelo menor tempo possível, no máximo 7 dias. Em dezembro de 2019 a agência britânica (MHRA) restringiu a indicação a quem tem 12 anos ou mais e pelo menos 35 kg, depois de um ensaio em crianças sem benefício sobre placebo. Prolonga o QT: não associar a macrolídeos, azólicos ou outras drogas que prolongam o QT. Na criança com gastroenterite e vômitos, ver ondansetrona oral.",
     fonte: "Bulas Motilium suspensão (Janssen, 2023) e Peridal (Medley); MHRA Drug Safety Update, dezembro de 2019. Não consta na RENAME 2024.",
     rx: { nome: "Domperidona 1 mg/mL, suspensão oral",
       txt: (w, i) => {
@@ -1036,9 +1036,9 @@ const MEDS = [
     obs: "Bula: infundir em 10–15 min, sempre abaixo de 60 mg/min. Referências pediátricas limitam a 1 mg/kg/min: nesse limite, 20 mg/kg levam 20 min. Acima de 600 mg, os 60 mg/min também pedem mais de 10 min (1.000 mg: pelo menos 17 min). Na dúvida, o mais lento. Depressão respiratória e hipotensão, sobretudo após benzodiazepínico.",
     fonte: "Bula Fenocris (Cristália, profissional); RENAME 2024.", nv: "Teto de 1.000 mg; limite de 1 mg/kg/min (não consta na bula lida)." },
   { cat: "Emergência", nome: "Levetiracetam — estado de mal", via: "IV", apres: "Frasco-ampola 100 mg/mL (5 mL = 500 mg)",
-    modo: "dose", min: 40, max: 60, conc: 100, maxDose: 4500, freq: "dose única", psFim: "diluir em SF 0,9% a no máximo 15 mg/mL e infundir em 5 a 15 min",
+    modo: "dose", min: 40, max: 60, conc: 100, maxDose: 4500, freq: "dose única", psFim: "diluir em SF 0,9% (bula: até 15 mg/mL) e infundir em 5 a 15 min",
     tags: ["2ª linha, após benzodiazepínico", "Fora de bula no Brasil"],
-    obs: "Estado de mal que persiste após 2 doses de benzodiazepínico: alternativa à fenitoína e ao fenobarbital, com eficácia semelhante e menos hipotensão e arritmia. 60 mg/kg (máx. 4.500 mg) no algoritmo da AES e no ensaio ESETT; 40 mg/kg nos ensaios pediátricos ConSEPT e EcLiPSE (neste, máx. 2.500 mg). Diluir em SF 0,9% ou SG 5% até no máximo 15 mg/mL (bula) e infundir em 5 a 15 minutos. A bula brasileira só cobre a partir de 6 anos e não inclui o estado de mal. Ajustar a manutenção na insuficiência renal. Agitação e sonolência.",
+    obs: "Estado de mal que persiste após 2 doses de benzodiazepínico: alternativa à fenitoína e ao fenobarbital, com eficácia semelhante e menos hipotensão e arritmia. 60 mg/kg (máx. 4.500 mg) no algoritmo da AES e no ensaio ESETT; 40 mg/kg nos ensaios pediátricos ConSEPT e EcLiPSE (neste, máx. 2.500 mg). Diluir em SF 0,9% ou SG 5%: a bula pede no máximo 15 mg/mL e infusão em 15 minutos; no ESETT a solução era de 50 mg/mL, infundida em 10 minutos. Em doses altas, 15 mg/mL exige 200 a 300 mL de volume. A bula brasileira só cobre a partir de 6 anos e não inclui o estado de mal. Ajustar a manutenção na insuficiência renal. Agitação e sonolência.",
     fonte: "Algoritmo da AES 2016; ensaios ESETT (NEJM 2019), ConSEPT e EcLiPSE (Lancet 2019); bula Antara IV (Eurofarma). O injetável não consta na RENAME 2024.", nv: "Disponibilidade do injetável no serviço; teto de dose do ensaio ConSEPT." },
   { cat: "Emergência", nome: "Sulfato de magnésio — asma grave", via: "IV",
     modo: "dose", min: 50, max: 50, maxDose: 2000, freq: "dose única, em 20–60 min",
@@ -1175,7 +1175,8 @@ const MEDS = [
     aps: [
       { rot: "Pó para suspensão oral 20 mg/mL", conc: 20, rx: { nome: "Nitazoxanida 20 mg/mL, pó para suspensão oral" } },
       { rot: "Comprimido 500 mg (≥ 12 anos)", idadeMin: 144,
-        fn: (w, i) => i != null && i < 144 ? [["Dose", "não usar: comprimido só a partir de 12 anos (usar a suspensão)"]] : [["Dose", "1 comprimido (500 mg)"], ["Frequência", "12/12 h por 3 dias"]],
+        fn: (w, i) => i == null ? [["≥ 12 anos", "1 comprimido (500 mg)"], ["< 12 anos", "usar a suspensão"], ["Frequência", "12/12 h por 3 dias"]]
+          : i < 144 ? [["Dose", "não usar: comprimido só a partir de 12 anos (usar a suspensão)"]] : [["Dose", "1 comprimido (500 mg)"], ["Frequência", "12/12 h por 3 dias"]],
         rx: { nome: "Nitazoxanida 500 mg, comprimido revestido",
           txt: (w, i) => i == null ? "[1 comprimido de 12 em 12 horas por 3 dias se ≥ 12 anos; abaixo disso, usar a suspensão]" : i < 144 ? "[usar a suspensão em < 12 anos]" : "Tomar 1 comprimido por via oral de 12 em 12 horas, junto das refeições, por 3 dias." } },
     ] },
@@ -1187,11 +1188,16 @@ const MEDS = [
     rx: { nome: "Mebendazol 20 mg/mL, suspensão oral",
       txt: () => "Dar 5 mL por via oral de 12 em 12 horas por 3 dias." } },
   { cat: "Outros", nome: "Racecadotrila", via: "VO", apres: "Granulado em sachês de 10 mg e de 30 mg", idadeMin: 3,
-    fn: (w, i) => [["Dose", doseRace(w, i) + (i != null && i < 36 && w >= 14 ? " (o sachê de 30 mg é contraindicado em < 3 anos)" : "")], ["Frequência", "8/8 h, até cessar a diarreia (máx. 7 dias)"]],
-    obs: "Diarreia aguda, sempre junto da reidratação oral: 1,5 mg/kg por tomada, 3 vezes ao dia, pelas faixas de peso da bula (menos de 9 kg, 1 sachê de 10 mg; 9 a 13 kg, 2 sachês de 10 mg; 14 a 27 kg, 1 sachê de 30 mg; mais de 27 kg, 2 sachês de 30 mg). O sachê de 10 mg é para 3 a 35 meses; o de 30 mg é contraindicado em menores de 3 anos, e por isso o menor de 3 anos com 14 kg ou mais fica com 2 sachês de 10 mg. Antissecretor: não reduz a motilidade. Misturar o granulado em água ou em um pouco de alimento. Não usar na diarreia com sangue ou febre alta nem na diarreia por antibiótico.",
+    fn: (w, i) => {
+      const fr = ["Frequência", "8/8 h, até cessar a diarreia (máx. 7 dias)"], av = ["Atenção", "o sachê de 30 mg é contraindicado em < 3 anos"];
+      if (w < 14) return [["Dose", doseRace(w, i)], fr];
+      if (i == null) return [["≥ 3 anos", doseRace(w, 36)], ["< 3 anos", "2 sachês de 10 mg"], av, fr];
+      return i < 36 ? [["Dose", "2 sachês de 10 mg"], av, fr] : [["Dose", doseRace(w, i)], fr];
+    },
+    obs: "Diarreia aguda, sempre junto da reidratação oral: 1,5 mg/kg por tomada, 3 vezes ao dia, pelas faixas de peso da bula (menos de 9 kg, 1 sachê de 10 mg; 9 a 13 kg, 2 sachês de 10 mg; 14 a 27 kg, 1 sachê de 30 mg; mais de 27 kg, 2 sachês de 30 mg). O sachê de 10 mg é para 3 a 35 meses; o de 30 mg é contraindicado em menores de 3 anos, e por isso o menor de 3 anos com 14 kg ou mais fica com 2 sachês de 10 mg: é escolha deste app, porque a bula não traz faixa para esse caso, e a dose fica abaixo de 1,5 mg/kg. Com 14 kg ou mais e sem a idade digitada, o cartão e a receita mostram as duas opções. Antissecretor: não reduz a motilidade. Misturar o granulado em água ou em um pouco de alimento. Não usar na diarreia com sangue ou febre alta nem na diarreia por antibiótico.",
     fonte: "Bula Tiorfan granulado (cópia em farmácia). Não consta na RENAME 2024.",
     rx: { nome: "Racecadotrila, granulado (sachê)",
-      txt: (w, i) => "Dar " + doseRace(w, i) + " por via oral de 8 em 8 horas, misturado em um pouco de água ou alimento, até cessar a diarreia (no máximo 7 dias). Manter o soro de reidratação oral." } },
+      txt: (w, i) => "Dar " + (i == null && w >= 14 ? "[" + doseRace(w, 36) + " se ≥ 3 anos | 2 sachês de 10 mg se < 3 anos]" : doseRace(w, i)) + " por via oral de 8 em 8 horas, misturado em um pouco de água ou alimento, até cessar a diarreia (no máximo 7 dias). Manter o soro de reidratação oral." } },
   { cat: "Outros", nome: "Escopolamina gotas", via: "VO", apres: "Butilbrometo de escopolamina 10 mg/mL (20 gotas/mL; 0,5 mg/gota)",
     fn: (w, i) => {
       const fx = [["Lactentes", "10 gotas (5 mg)", "8/8 h"], ["1–6 anos", "10–20 gotas (5–10 mg)", "8/8 h"], ["> 6 anos", "20–40 gotas (10–20 mg)", "3 a 5x/dia"]];
@@ -1770,7 +1776,7 @@ const ADULTO = [
   { cat: "Intubação e sedação", nome: "Sugamadex", via: "IV", apres: "Frasco-ampola 200 mg/2 mL (100 mg/mL)", kg: true,
     fx: [["Reversão imediata (3 min após rocurônio 1,2 mg/kg; sem dados para vecurônio)", "16 mg/kg"], ["Bloqueio profundo (1–2 contagens pós-tetânicas)", "4 mg/kg"], ["Bloqueio moderado (reaparecimento de T2)", "2 mg/kg"]],
     ind: "Reversão do bloqueio neuromuscular por rocurônio ou vecurônio; resgate na situação “não intubo, não ventilo” após rocurônio.",
-    obs: "Bólus IV em 10 segundos, pelo peso real. Não reverte succinilcolina, atracúrio nem cisatracúrio. Não recomendado com depuração de creatinina < 30 mL/min. Bradicardia e anafilaxia. Reduz a eficácia do anticoncepcional hormonal (equivale a uma pílula esquecida; com método não oral, usar método adicional por 7 dias). Se for preciso bloquear de novo nas 24 h seguintes, preferir um bloqueador que não seja aminoesteroide.",
+    obs: "Bólus IV em 10 segundos, pelo peso real. Não reverte succinilcolina, atracúrio nem cisatracúrio. Não recomendado com depuração de creatinina < 30 mL/min. Bradicardia e anafilaxia. Reduz a eficácia do anticoncepcional hormonal (equivale a uma pílula esquecida; com método não oral, usar método adicional por 7 dias). Novo bloqueio depois da reversão com até 4 mg/kg (bula): rocurônio 1,2 mg/kg já após 5 min; rocurônio 0,6 mg/kg ou vecurônio 0,1 mg/kg só após 4 h. Esperar 24 h na insuficiência renal leve a moderada ou depois de 16 mg/kg. Antes desses prazos, usar um bloqueador que não seja aminoesteroide.",
     sus: SUS_H, fonte: "Bula profissional Bridion (MSD); bula de sugamadex (Blau)." },
   { cat: "Analgesia e sintomáticos", nome: "Nalbufina", via: "IV / IM / SC", apres: "Ampola 10 mg/mL (1 mL)",
     fx: [["Dose", "10 mg para 70 kg (0,14 mg/kg) IV, IM ou SC, a cada 3–6 h"], ["Máx.", "20 mg por dose e 160 mg/dia"]],
@@ -1787,7 +1793,7 @@ const ADULTO = [
   { cat: "Neurológico", nome: "Levetiracetam injetável — estado de mal", via: "IV", apres: "Frasco-ampola 500 mg/5 mL (100 mg/mL)",
     modo: "dose", min: 60, max: 60, conc: 100, maxDose: 4500, freq: "dose de ataque, em 10–15 min",
     ind: "Estado de mal epiléptico, após benzodiazepínico (2ª linha, alternativa à fenitoína).",
-    obs: "No ensaio ESETT teve a mesma eficácia de fosfenitoína e valproato. O uso no estado de mal e a dose de 60 mg/kg são fora de bula no Brasil. Diluir em 100 mL de SF 0,9% ou SG 5%. Poucas interações e pouco efeito hemodinâmico: boa opção em idosos, cardiopatas e hepatopatas. Agitação e sonolência. Manutenção: 500–1.500 mg a cada 12 h, ajustada pela função renal.",
+    obs: "No ensaio ESETT teve a mesma eficácia de fosfenitoína e valproato. O uso no estado de mal e a dose de 60 mg/kg são fora de bula no Brasil. Diluir em 100 mL de SF 0,9% ou SG 5%: em doses altas a solução fica perto de 30 mg/mL, acima dos 15 mg/mL da bula (que infunde em 15 min) e abaixo dos 50 mg/mL usados no ESETT (em 10 min). Poucas interações e pouco efeito hemodinâmico: boa opção em idosos, cardiopatas e hepatopatas. Agitação e sonolência. Manutenção: 500–1.500 mg a cada 12 h, ajustada pela função renal.",
     sus: "o injetável não consta na RENAME 2024 (comprimido e solução oral no componente Especializado); compra hospitalar.", fonte: "Algoritmo da AES 2016; ensaio ESETT (NEJM 2019); bula Antara IV (Eurofarma).", nv: "Disponibilidade do injetável no serviço." },
   { cat: "Respiratório e anafilaxia", nome: "Terbutalina", via: "SC", apres: "Ampola 0,5 mg/mL (1 mL)",
     fx: [["Dose", "0,25 mg (0,5 mL) SC; a bula admite até 0,5 mg (1 mL)"], ["Repetir", "após 15–30 min, se necessário; máx. 0,5 mg em 4 h"]],
@@ -3164,7 +3170,7 @@ const ADULTO_PS = [
     tags: ["No obeso, digitar o peso ajustado"],
     sus: "o injetável não consta na RENAME 2024 (só as formas oftálmicas, no Básico); compra hospitalar.", fonte: "bula Garamicina injetável (cópia); protocolos de dose estendida de aminoglicosídeos (Hartford; Stony Brook).", nv: "volume de diluente na dose única diária (a bula fixa no máximo 1 mg/mL para o esquema convencional; na linha, vem entre colchetes para confirmar).",
     ind: "Pielonefrite e infecção urinária complicada; sepse (associada a betalactâmico); doença inflamatória pélvica (com clindamicina); sinergia na endocardite.",
-    fx: [["Dose única diária", "5–7 mg/kg (Hartford: 7 mg/kg), em 60 min"], ["Intervalo pela depuração de creatinina", "≥ 60 mL/min: a cada 24 h; 40–59: a cada 36 h; 20–39: a cada 48 h"], ["Esquema convencional (bula)", "3–5 mg/kg/dia, divididos a cada 8 h"], ["Sinergia na endocardite", "1 mg/kg a cada 8 h"]],
+    fx: [["Dose única diária", "5–7 mg/kg (Hartford: 7 mg/kg), em 60 min"], ["Intervalo inicial pela depuração de creatinina (protocolo de Hartford, descrito para 7 mg/kg)", "≥ 60 mL/min: a cada 24 h; 40–59: a cada 36 h; 20–39: a cada 48 h; depois, pelo nível sérico"], ["Esquema convencional (bula)", "3–5 mg/kg/dia, divididos a cada 8 h"], ["Sinergia na endocardite", "1 mg/kg a cada 8 h"]],
     obs: "Nefrotóxica e ototóxica: ajustar pela depuração de creatinina e pelo nível sérico, e evitar outros nefrotóxicos. No obeso (peso a partir de 120% do ideal), usar o peso ajustado = ideal + 0,4 × (real − ideal); a bula manda usar a massa magra. Pode agravar a miastenia grave. Não usar dose única diária na gestação, na sinergia para endocardite, em grandes queimados (> 20%), na ascite, em diálise nem com depuração < 20 mL/min.",
     ps: [w => { const d = dPiso(w, 5, 20); return "Gentamicina " + fmt(d) + " mg (" + fmt(d / 40) + " mL da solução de 40 mg/mL; 5 mg/kg) + SF 0,9% [100 mL] EV em 60 min, a cada 24 h se depuração ≥ 60 mL/min (36 h se 40–59; 48 h se 20–39)"; }] },
   { cat: "Antibióticos injetáveis", nome: "Amicacina", via: "IV / IM", apres: "Ampola 500 mg/2 mL (250 mg/mL); também 100 mg/2 mL (50 mg/mL)", kg: true,
@@ -3196,7 +3202,7 @@ const ADULTO_PS = [
     sus: "consta na RENAME 2024 (componentes Básico e Estratégico).", fonte: "PCDT de IST 2022 (neurossífilis); Leptospirose: diagnóstico e manejo clínico (Ministério da Saúde, 2014); bula Aricilina (Blau); label americano (Pfizerpen).", nv: "dose na erisipela e na celulite graves (diretriz não aberta); volume final do frasco em outras marcas.",
     ind: "Neurossífilis; leptospirose grave; erisipela e celulite graves; meningite e endocardite por germe sensível.",
     fx: [["Neurossífilis", "18–24 milhões UI/dia: 3–4 milhões UI a cada 4 h, por 14 dias"], ["Leptospirose grave", "1,5 milhão UI a cada 6 h, por pelo menos 7 dias"], ["Erisipela e celulite graves", "2–4 milhões UI a cada 4–6 h"]],
-    obs: "Aricilina: 10 mL de água destilada no frasco de 5 milhões dão 12 mL (cerca de 416.000 UI/mL): 4 milhões UI = 9,6 mL; 3 milhões = 7,2 mL; 1,5 milhão = 3,6 mL. Outras marcas: conferir. Benzilpenicilina potássica: cada 1 milhão UI contém cerca de 1,7 mEq de potássio pelo label americano (a bula brasileira informa 1 mEq); cuidado na insuficiência renal e na hipercalemia, e nesses casos infundir em 60 min. Doses altas na insuficiência renal causam convulsão: ajustar. Contraindicada na alergia a penicilinas. Reação de Jarisch-Herxheimer na sífilis e na leptospirose.",
+    obs: "Aricilina: 10 mL de água destilada no frasco de 5 milhões dão 12 mL (cerca de 416.000 UI/mL): 4 milhões UI = 9,6 mL; 3 milhões = 7,2 mL; 1,5 milhão = 3,6 mL. Outras marcas: conferir. Benzilpenicilina potássica: cada 1 milhão UI contém cerca de 1,7 mEq de potássio pelo label americano (a bula brasileira informa 1 mEq); cuidado na insuficiência renal e na hipercalemia. A bula manda infundir em 30 a 60 min e monitorar potássio ou ECG se a infusão passar de 10 mEq de potássio por hora. Doses altas na insuficiência renal causam convulsão: ajustar. Contraindicada na alergia a penicilinas. Reação de Jarisch-Herxheimer na sífilis e na leptospirose.",
     ps: ["Penicilina cristalina 4.000.000 UI + SF 0,9% 100 mL EV em 30–60 min, de 4/4 h", "Penicilina cristalina 3.000.000 UI + SF 0,9% 100 mL EV em 30–60 min, de 4/4 h", "Penicilina cristalina 1.500.000 UI + SF 0,9% 100 mL EV em 30–60 min, de 6/6 h"] },
   { cat: "Antibióticos injetáveis", nome: "Aciclovir injetável", via: "IV", apres: "Frasco-ampola 250 mg (pó)", kg: true,
     tags: ["No obeso, digitar o peso ideal"],
