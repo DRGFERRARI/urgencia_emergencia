@@ -710,3 +710,88 @@ Não verificado em fonte:
 - Adulto, marcados no cartão como não verificados: fracionamento do nimodipino na hipotensão; tempo de ação da neostigmina na pseudo-obstrução; disponibilidade real da pralidoxima; concentração da ampola manipulada de azul de metileno; dose inicial menor de enalapril no idoso; cortes de potássio e de depuração da espironolactona; classificação de intensidade das estatinas; regra de 5 dias de heparina com a varfarina; teto de 40 mg de 12/12 h do nifedipino retard; pré-excitação como contraindicação da digoxina.
 - Várias bulas foram lidas em cópias de sites de farmácia, não no documento do fabricante.
 - Safari e iPhone real (os testes rodam em Chromium).
+
+# Lote 4 de medicamentos: inaladores de manutenção, fenoterol, nariz e garganta, pele, ginecológicos e colírios no adulto (20/12/2026)
+
+Origem: o mesmo pedido de 20/12 (ampliar o catálogo em lotes). Entram 28 itens, todos no adulto: 1 de emergência e 27 de alta. Nenhuma classe nova (o adulto segue com 28).
+
+## Medicamentos novos
+
+- **Emergência (1)**: fenoterol em gotas para nebulização, com a dose da bula e a dose de protocolo (SBPT 2012) em linhas de conduta separadas. Sem receita.
+- **Respiratório, alta (7)**: salmeterol + fluticasona (spray de 25 + 50, 25 + 125 e 25 + 250 mcg; pó de 50 + 250 mcg), formoterol + beclometasona, fluticasona + vilanterol, tiotrópio, umeclidínio + vilanterol, tiotrópio + olodaterol e fluticasona + umeclidínio + vilanterol.
+- **Nariz e garganta (4)**: fluticasona nasal (propionato e furoato), mometasona nasal, benzidamina (pastilha, colutório e spray) e triancinolona em orabase.
+- **Pele e tópicos (9)**: clotrimazol creme, cetoconazol + betametasona, betametasona + gentamicina + tolnaftato + clioquinol, clobetasol, mometasona creme, desonida, colagenase (0,6 U/g, 1,2 U/g e 0,6 U/g com cloranfenicol), polissulfato de mucopolissacarídeo e ácido fusídico + betametasona.
+- **Procedimentos (1)**: lidocaína + prilocaína creme, com linha de conduta e receita.
+- **Ginecológicos (3)**: nistatina vaginal, clotrimazol vaginal (creme 1%, creme 2% e comprimido de 500 mg) e fenticonazol (creme e óvulo).
+- **Olhos (3)**: moxifloxacino, tobramicina + dexametasona e cetotifeno.
+
+Receita de antimicrobiano nos cinco que têm antibiótico da lista da IN Anvisa 360/2025 (gentamicina, cloranfenicol, ácido fusídico, moxifloxacino, tobramicina). Os antifúngicos tópicos e vaginais não constam nessa lista.
+
+Ficaram de fora antes de escrever: cetoprofeno gel e clindamicina creme vaginal (sem produto com preço na Anvisa); deltametrina; dexpantenol e nistatina + óxido de zinco (vão para um lote da Pediatria).
+
+## Revisão independente
+
+Três revisões separadas, feitas por sessões sem acesso à conversa: inaladores e nariz/garganta, pele/ginecológicos/colírios (as duas em fontes) e código. Fontes abertas: bulas do fabricante (GSK: Seretide Spray e Diskus, Relvar, Anoro, Trelegy, Avamys, Psorex creme; Chiesi: Fostair 6 + 100 e 6 + 200; Daiichi Sankyo: Hirudoid; Boehringer: Berotec) e cópias de bula das demais; diretrizes da SBPT para asma de 2012 (Quadro 13); GOLD 2027 e GINA 2026, que são as edições vigentes; PCDT de IST de 2022 (Quadro 33); diretriz de IST do CDC de 2021; IN Anvisa 360/2025; RENAME 2024; cadastro e tabela de preços da Anvisa; rótulos americanos (DailyMed).
+
+Nenhuma dose, idade ou concentração numericamente errada. **Erros corrigidos (3)**:
+
+- **Desonida**: a indicação citava pálpebras; a bula proíbe o uso nos olhos e perto deles. Saiu da indicação e o aviso entrou nos cuidados.
+- **Colagenase**: o Iruxol Mono é de 1,2 U/g, não de 0,6. Entrou a apresentação de 1,2 U/g, e o cartão diz qual marca é qual.
+- **Clotrimazol vaginal**: o texto mandava manter o tratamento durante a menstruação; as bulas mandam concluir antes dela. Corrigido (a nistatina, ao contrário, é mantida, conforme a bula).
+
+**Imprecisões corrigidas**, as principais:
+
+- **Fenoterol**: a bula limita o total a 8 gotas por dia e o intervalo a 4 h; a dose de protocolo passou a "10 a 20 gotas (2,5–5 mg), 3 doses na 1ª hora", como no Quadro 13 da SBPT. O aviso de dose não verificada saiu, porque a diretriz foi aberta.
+- **Formoterol + beclometasona**: contraindicado para menores de 18 anos; a apresentação de 6 + 200 mcg é só de manutenção da asma, sem uso para alívio nem na DPOC.
+- **Inaladores de pó (Diskus e Ellipta)**: contraindicação na alergia grave à proteína do leite.
+- **Fluticasona + vilanterol**: indicação de DPOC restrita a VEF1 abaixo de 70% com exacerbações; teto de 100 + 25 mcg na insuficiência hepática moderada a grave.
+- **Corticoides nasais**: doses de criança na faixa (propionato de 4 a 11 anos, furoato e mometasona de 2 a 11 anos); as receitas dizem por quanto tempo usar.
+- **Benzidamina**: o colutório e o spray saem como uso tópico, com "não engolir"; a pastilha segue oral.
+- **Tópicos de pele**: tetos semanais do clobetasol (50 g; creme, 7 g por dia) e do cetoconazol + betametasona (45 g); idades mínimas (Quadriderm, 3 anos; mometasona creme, 2 anos); contraindicações que faltavam.
+- **Colagenase**: suspender se não houver melhora em 14 dias; contraindicações da associação com cloranfenicol.
+- **Lidocaína + prilocaína**: limites de quantidade e de área por idade, inclusive de 6 a 11 anos.
+- **Clotrimazol vaginal e fenticonazol**: textos de gestação refeitos conforme as bulas.
+- **Colírios**: idades mínimas (moxifloxacino, 1 ano; tobramicina + dexametasona, 2 anos).
+- **Citações**: GOLD 2026 e GINA 2025 trocadas por GOLD 2027 e GINA 2026 nos itens do lote, depois de conferido que o texto citado está nas edições novas.
+
+**Código**: nenhuma falha crítica ou alta; telas de 1366 e 390 px sem estouro. De 148 alterações propositais, 9 passavam pelo teste do lote; com a fotografia regravada junto com o erro, 15 de 16 passavam. O teste ganhou cinco verificações (receita × faixa de dose, concentração do nome da receita × apresentação, campos fora da fotografia, ordem e total de itens, marcas órfãs). A busca passou a achar nome comercial de duas palavras digitado inteiro ("neo mistatin", "verutex b", "dalacin c", "humulin r"), que antes não achava nada.
+
+## Segunda revisão independente (das correções)
+
+Duas sessões reviram só as correções: uma em fontes, outra no código. Nenhum erro de dose, concentração, idade ou contraindicação. A suíte foi rodada de novo por fora, com o mesmo resultado. Pontos tratados:
+
+- Formoterol + beclometasona: a frase sobre uso frequente do alívio estava atribuída ao GINA; quem a sustenta é a bula. Atribuição corrigida.
+- Corticoides nasais: as opções de receita com idade de criança saíram do cartão de adulto, porque a receita do adulto fica bloqueada abaixo de 30 kg. As doses de criança continuam na faixa, para consulta.
+- Benzidamina colutório: a receita fala em 15 mL (1 colher de sopa), sem o copo-medida, que muda de tamanho entre embalagens.
+- Clotrimazol vaginal e fenticonazol: redação de gestação ajustada à letra das bulas.
+- Mometasona nasal nos pólipos: depois do controle, 2 jatos em cada narina 1 vez ao dia.
+- Cetotifeno: a dose máxima está na própria bula do Octifen.
+- Polissulfato: "contusões" saiu da indicação (não está na bula).
+- Lidocaína + prilocaína: a opção de receita diz que a quantidade é de adulto.
+- Teste: de 143 alterações propositais, 139 faziam o teste falhar; as 4 restantes eram da busca e ganharam casos negativos. Entraram também rótulo × texto na quantidade e teto diário da receita × faixa.
+
+## Testes
+
+- `testeLote4` (25 verificações): fotografia do conteúdo em `tests/lote4-esperado.json` e dos textos em `tests/lote4-textos.json`; coerência entre receita e faixa de dose; via de uso de cada receita; antimicrobianos; busca por marca; receita real com seis vias de uso; três cartões na tela.
+- Suíte inteira: 568 verificações.
+
+## Ficou como está
+
+- As receitas do cartão de adulto são de adulto. Corticoide nasal, benzidamina e tópicos para criança ficam para um lote da Pediatria (hoje a Pediatria só tem budesonida nasal).
+- Busca: a frase de marca precisa ser a consulta inteira ("verutex b creme" não acha). Há proposta pronta de um revisor, não aplicada.
+- Em telas de 390 px o seletor fechado corta os rótulos longos de opção e a linha longa do fenoterol; o texto inteiro aparece na lista aberta e logo abaixo.
+- A marcação de antimicrobiano dos tópicos e colírios não muda a forma da receita (o app não tem modelo próprio para antimicrobiano); fica registrada no dado.
+- Outros itens do app, de lotes anteriores, ainda citam GINA 2025 e GOLD 2026: não foram relidos contra as edições novas.
+- O teste de coerência entre receita e faixa junta todas as linhas da faixa do item e não confere mL nem gramas. Mudança de texto continua pedindo conferência em fonte.
+- Cetoconazol + betametasona: a indicação segue a bula (inclui dermatite seborreica) e o cuidado de evitar a face é de prática.
+- Próximos lotes: tópicos, nasais e inalatórios de manutenção na Pediatria, mais antimicrobianos, infusões contínuas na Pediatria, anticonvulsivantes de manutenção na Pediatria, a correção da simeticona de adulto (16 gotas; a bula atual do Luftal traz 13) e as marcas Adenocard e Solu-Medrol.
+
+Não verificado em fonte:
+
+- Se as gotas de fenoterol seguem à venda: há registros ativos (Berotec e genéricos), mas a tabela de preços da Anvisa só traz o aerossol. A bula do Berotec lida é a do paciente, de 2015.
+- Idade mínima do colutório de benzidamina (a cópia lida é de um texto antigo); no spray, cada "nebulização" da bula foi lida como 1 jato.
+- Na RENAME 2024, o vínculo do fenoterol aerossol e do salmeterol com o protocolo de asma foi lido em tabela extraída do PDF, com as colunas achatadas.
+- Afirmações de prática, sem fonte aberta: preferir salbutamol ao fenoterol; guardar o moxifloxacino para falha ou usuário de lente; compressas frias e lágrima artificial na conjuntivite alérgica; evitar a face com cetoconazol + betametasona e com Quadriderm; classificação de potência da desonida.
+- Bulas de Tobracort, Micostalab, Combiwave e do creme vaginal de clotrimazol 1% de marca não foram abertas (o esquema de 6 dias veio do genérico). A diretriz do CDC foi lida no texto do PMC.
+- Versão vigente das bulas lidas em cópias de sites de farmácia (o Bulário da Anvisa não abre).
+- Safari e iPhone real (os testes rodam em Chromium).

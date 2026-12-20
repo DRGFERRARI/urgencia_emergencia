@@ -255,7 +255,7 @@
       "uso": "NASAL",
       "opc": [
        "2 jatos/narina 1x/dia => Aplicar 2 jatos em cada narina 1 vez ao dia, pela manhã. Uso diário, mesmo sem sintomas, até a reavaliação.",
-       "1 jato/narina 1x/dia (4 a 11 anos) => Aplicar 1 jato em cada narina 1 vez ao dia, pela manhã. Uso diário, mesmo sem sintomas, até a reavaliação."
+       "2 jatos/narina 12/12 h => Aplicar 2 jatos em cada narina de 12 em 12 horas (não passar disso), até o retorno."
       ]
      }
     },
@@ -267,7 +267,7 @@
       "uso": "NASAL",
       "opc": [
        "2 jatos/narina 1x/dia => Aplicar 2 jatos em cada narina 1 vez ao dia. Uso diário, mesmo sem sintomas, até a reavaliação.",
-       "1 jato/narina 1x/dia (manutenção ou 2 a 11 anos) => Aplicar 1 jato em cada narina 1 vez ao dia. Uso diário, mesmo sem sintomas, até a reavaliação."
+       "1 jato/narina 1x/dia (manutenção) => Aplicar 1 jato em cada narina 1 vez ao dia. Uso diário, mesmo sem sintomas, até a reavaliação."
       ]
      }
     }
@@ -281,7 +281,7 @@
    "fx": [
     "Rinite alérgica (a partir de 12 anos): 2 jatos em cada narina 1 vez ao dia; depois do controle, 1 jato; máx. 4 jatos em cada narina por dia",
     "Rinite alérgica (de 2 a 11 anos): 1 jato em cada narina 1 vez ao dia",
-    "Rinossinusite aguda e pólipos: 2 jatos em cada narina de 12/12 h; nos pólipos, depois do controle, 1 vez ao dia"
+    "Rinossinusite aguda e pólipos: 2 jatos em cada narina de 12/12 h; nos pólipos, depois do controle, 2 jatos em cada narina 1 vez ao dia"
    ],
    "tags": [],
    "aps": [
@@ -293,7 +293,7 @@
       "uso": "NASAL",
       "opc": [
        "2 jatos/narina 1x/dia => Aplicar 2 jatos em cada narina 1 vez ao dia. Uso diário, mesmo sem sintomas, até a reavaliação.",
-       "1 jato/narina 1x/dia (manutenção ou 2 a 11 anos) => Aplicar 1 jato em cada narina 1 vez ao dia. Uso diário, mesmo sem sintomas, até a reavaliação.",
+       "1 jato/narina 1x/dia (manutenção da rinite) => Aplicar 1 jato em cada narina 1 vez ao dia. Uso diário, mesmo sem sintomas, até a reavaliação.",
        "2 jatos/narina 12/12 h (rinossinusite ou pólipos) => Aplicar 2 jatos em cada narina de 12 em 12 horas, até o retorno. Sem melhora, retornar antes."
       ]
      }
@@ -330,7 +330,7 @@
       "ctrl": "",
       "uso": "TÓPICO",
       "opc": [
-       "Gargarejo 3x/dia => Bochechar ou gargarejar 15 mL (1 copo-medida e meio, ou 1 colher de sopa), puro ou diluído em um pouco de água, 3 vezes ao dia, e cuspir; não engolir. Usar enquanto houver dor; sem melhora em poucos dias, retornar."
+       "Gargarejo 3x/dia => Bochechar ou gargarejar 15 mL (1 colher de sopa), puro ou diluído em um pouco de água, 3 vezes ao dia, e cuspir; não engolir. Usar enquanto houver dor; sem melhora em poucos dias, retornar."
       ]
      }
     },
@@ -567,7 +567,7 @@
    "apres": "Gel ou pomada de 3 mg/g e de 5 mg/g",
    "fx": [
     "Dose: aplicar sobre a área 3 a 4 vezes ao dia ou mais, espalhando com suavidade",
-    "Duração: em geral 10 dias nas contusões e 1 a 2 semanas na inflamação de veias"
+    "Duração: em geral 10 dias nas lesões (hematomas) e 1 a 2 semanas na inflamação de veias"
    ],
    "tags": [],
    "aps": [
@@ -628,7 +628,7 @@
       "ctrl": "",
       "uso": "TÓPICO",
       "opc": [
-       "1 h antes do procedimento => Aplicar camada espessa do creme (cerca de 2 g, pouco menos da metade da bisnaga, para cada área de 3 x 3 cm) sobre a pele do local indicado, sem espalhar, e cobrir com o curativo oclusivo 1 hora antes do procedimento. Não aplicar em pele ferida."
+       "1 h antes do procedimento (adulto) => Aplicar camada espessa do creme (cerca de 2 g, pouco menos da metade da bisnaga, para cada área de 3 x 3 cm) sobre a pele do local indicado, sem espalhar, e cobrir com o curativo oclusivo 1 hora antes do procedimento. Não aplicar em pele ferida."
       ]
      }
     }

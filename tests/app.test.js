@@ -2338,6 +2338,11 @@ async function testeLote4(browser) {
         if (d && mxF && dias(+d[1], d[2]) > mxF) sai.incoerentes.push(n + " [" + o[0] + "]: " + d[0] + " na receita; a faixa cita no máximo " + mxF + " dias");
         if (frR != null && fr != null && frR !== fr) sai.incoerentes.push(n + " [" + o[0] + "]: o rótulo diz " + frR + "x/dia e o texto " + fr + "x/dia");
         if (dR && d && dias(+dR[1], dR[2]) !== dias(+d[1], d[2])) sai.incoerentes.push(n + " [" + o[0] + "]: rótulo e texto com durações diferentes");
+        /* O rótulo anuncia a mesma quantidade por vez do texto; o teto diário escrito na receita é o da faixa, e a dose vezes a frequência cabe nele. */
+        const qR = qtd1(o[0]), teto = /no máximo (\d+) [a-zçãõ]+ por dia/.exec(t);
+        if (qR && q && qR[0] !== q[0]) sai.incoerentes.push(n + " [" + o[0] + "]: o rótulo diz «" + qR[1] + "» e o texto «" + q[1] + "»");
+        if (teto && fx.indexOf("máx. " + teto[1] + " ") < 0) sai.incoerentes.push(n + " [" + o[0] + "]: «" + teto[0] + "» na receita não é o teto da faixa");
+        if (teto && q && fr != null && parseInt(q[1], 10) * fr > +teto[1]) sai.incoerentes.push(n + " [" + o[0] + "]: " + q[1] + " x " + fr + " ao dia passa do teto da própria receita (" + teto[1] + ")");
       })); });
     /* Toda concentração do nome da receita (o que vem antes do travessão) aparece na apresentação que o cartão mostra; "1%" vale por "10 mg/g". */
     const nums = t => { const s = {}; let m; const re = /(\d+(?:\.\d{3})*(?:,\d+)?)(%?)/g; while ((m = re.exec(t))) { s[m[1]] = 1; if (m[2]) s[String(Math.round(parseFloat(m[1].replace(",", ".")) * 10000) / 1000).replace(".", ",")] = 1; } return s; };
@@ -2359,6 +2364,8 @@ async function testeLote4(browser) {
     /* Nome comercial de duas palavras digitado inteiro acha o item, e só ele (a palavra curta sozinha não casa com marca) */
     const acha = q => ADULTO.filter(m0 => casaBusca(q, m0.nome, textoItem(m0), marcasDe(m0).join(" "))).map(m0 => m0.nome).join("; ");
     sai.buscaMarca = ["neo mistatin", "verutex b", "omcilon-a orabase", "relvar ellipta"].map(q => q + " = " + acha(q)).join(" | ");
+    /* A frase só vale no início de palavra da marca, com 4 letras ou mais, e nunca no texto do item; termo solto de 1 letra não casa com marca. */
+    sai.buscaNao = ["erutex b", "n o", "pomada 0"].map(q => q + " = " + acha(q)).join(" | ") + " | b acha Fenoterol: " + (acha("b").split("; ").indexOf("Fenoterol") >= 0);
     /* Receita real: um inalador, um colírio com antibiótico, um creme vaginal e um tópico, cada um na sua via */
     const SEL = ["A:Tiotrópio", "A:Moxifloxacino colírio", "A:Fenticonazol|1", "A:Colagenase|2", "A:Benzidamina|0", "A:Fluticasona nasal|1"];
     SEL.forEach(k => { selecionados[k] = true; });
@@ -2383,6 +2390,7 @@ async function testeLote4(browser) {
   checa("lote 4: os itens de alta ficam juntos e na ordem revisada, e o adulto segue com 340 itens (item novo entra na lista LOTE4 e na fotografia)", r.foraDeOrdem.length === 0 && r.nAdulto === 340, r.foraDeOrdem.join(", ") + " / " + r.nAdulto + " itens");
   checa("lote 4: nenhuma chave de nome comercial sem item correspondente", r.marcasOrfas.length === 0, r.marcasOrfas.join(", "));
   checa("lote 4: nome comercial de duas palavras digitado inteiro na busca acha o item, e só ele", r.buscaMarca === "neo mistatin = Nistatina vaginal | verutex b = Ácido fusídico + betametasona | omcilon-a orabase = Triancinolona em orabase | relvar ellipta = Fluticasona + vilanterol", r.buscaMarca);
+  checa("lote 4: a frase de marca só casa no início de palavra da marca, com 4 letras ou mais, e não no texto do item", r.buscaNao === "erutex b =  | n o =  | pomada 0 =  | b acha Fenoterol: false", r.buscaNao);
   checa("lote 4, receita: uma parte só, com oral, inalatório, nasal, oftálmico, tópico e vaginal nessa ordem e numeração seguida", r.partes.length === 1 && /^Receita :: USO ORAL\n\n1\) Cloridrato de benzidamina 3 mg, pastilha[\s\S]*\n\n\nUSO INALATÓRIO\n\n2\) Brometo de tiotrópio[\s\S]*\n\n\nUSO NASAL\n\n3\) Furoato de fluticasona 27,5 mcg[\s\S]*\n\n\nUSO OFTÁLMICO\n\n4\) Cloridrato de moxifloxacino[\s\S]*\n\n\nUSO TÓPICO\n\n5\) Colagenase 0,6 U\/g \+ cloranfenicol[\s\S]*\n\n\nUSO VAGINAL\n\n6\) Nitrato de fenticonazol 600 mg, óvulo vaginal[^\n]*\n   Introduzir 1 óvulo por via vaginal à noite, ao deitar, em dose única\.$/.test(r.partes[0]), JSON.stringify(r.partes));
   /* Na tela */
   await page.click("#modoAdu");

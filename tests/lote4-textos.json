@@ -4,7 +4,7 @@
    "ind": "Crise de asma e exacerbação de DPOC, quando não há salbutamol.",
    "obs": "A dose usada nos prontos-socorros brasileiros é maior que a da bula. Preferir o salbutamol quando houver. Taquicardia, tremor e hipocalemia. Associar ipratrópio na crise grave. Na DPOC, nebulizar com ar comprimido, não com oxigênio. Contraindicado na cardiomiopatia hipertrófica obstrutiva e nas taquiarritmias (bula); cautela na doença coronariana, no infarto recente, no diabetes descompensado e no hipertireoidismo.",
    "fonte": "bula Berotec (Boehringer); Diretrizes da SBPT para o Manejo da Asma 2012, Quadro 13 (adultos: 2,5–5 mg a cada 20 min, 3 doses).",
-   "nv": "se as gotas da marca Berotec seguem à venda (registro ativo, mas a tabela de preços da Anvisa só traz o aerossol).",
+   "nv": "se as gotas seguem à venda (há registros ativos do Berotec e de genéricos, mas a tabela de preços da Anvisa só traz o aerossol).",
    "apresPai": "Solução para nebulização (gotas) 5 mg/mL: 20 gotas por mL, 0,25 mg por gota",
    "kg": false,
    "marcas": "Berotec",
@@ -22,7 +22,7 @@
   },
   "Formoterol + beclometasona": {
    "ind": "Asma em adultos: manutenção, ou manutenção e alívio com o mesmo inalador; DPOC grave com exacerbações.",
-   "obs": "Contraindicado para menores de 18 anos (bula). A apresentação de 6 + 200 mcg é só de manutenção da asma (2 jatos de 12/12 h, máx. 4 por dia): não usar para alívio nem na DPOC. A beclometasona deste produto é de partículas extrafinas, mais potente que a comum: não trocar jato por jato com outros sprays de beclometasona. Enxaguar a boca após o uso. Tremor e palpitação. Uso frequente do alívio indica asma mal controlada: reavaliar o tratamento (GINA).",
+   "obs": "Contraindicado para menores de 18 anos (bula). A apresentação de 6 + 200 mcg é só de manutenção da asma (2 jatos de 12/12 h, máx. 4 por dia): não usar para alívio nem na DPOC. A beclometasona deste produto é de partículas extrafinas, mais potente que a comum: não trocar jato por jato com outros sprays de beclometasona. Enxaguar a boca após o uso. Tremor e palpitação. Precisar do alívio com frequência, todos os dias: reavaliar a asma e a dose de manutenção (bula).",
    "fonte": "bulas Fostair spray 6 + 100 mcg e 6 + 200 mcg (Chiesi); GINA 2026.",
    "nv": "",
    "apresPai": "Aerossol de 6 + 100 mcg por jato (120 doses); há também pó para inalação e a concentração de 6 + 200 mcg",
@@ -82,7 +82,7 @@
   },
   "Fluticasona nasal": {
    "ind": "Rinite alérgica.",
-   "obs": "Efeito pleno depois de alguns dias de uso regular. Epistaxe e irritação nasal: direcionar o jato para a parede lateral, longe do septo. O propionato é contraindicado em menores de 4 anos e o furoato em menores de 2 anos (bulas).",
+   "obs": "Efeito pleno depois de alguns dias de uso regular. Epistaxe e irritação nasal: direcionar o jato para a parede lateral, longe do septo. O propionato é contraindicado em menores de 4 anos e o furoato em menores de 2 anos (bulas). As receitas deste cartão são de adulto; as doses de criança estão na faixa acima.",
    "fonte": "bulas Flixonase (cópia) e Avamys (GSK).",
    "nv": "",
    "apresPai": "",
@@ -92,7 +92,7 @@
   },
   "Mometasona nasal": {
    "ind": "Rinite alérgica a partir de 2 anos; rinossinusite aguda a partir de 12 anos (adjuvante ao antibiótico); pólipos nasais em adultos.",
-   "obs": "Efeito máximo em 1 a 2 semanas de uso regular (bula). Epistaxe e irritação nasal: direcionar o jato para a parede lateral, longe do septo. Agitar o frasco; antes do primeiro uso, acionar até sair um jato uniforme. Contraindicada em menores de 2 anos.",
+   "obs": "Efeito máximo em 1 a 2 semanas de uso regular (bula). Epistaxe e irritação nasal: direcionar o jato para a parede lateral, longe do septo. Agitar o frasco; antes do primeiro uso, acionar até sair um jato uniforme. Contraindicada em menores de 2 anos. As receitas deste cartão são de adulto; a dose de criança está na faixa acima.",
    "fonte": "bula Nasonex (Organon, cópia).",
    "nv": "",
    "apresPai": "Suspensão nasal de 50 mcg por jato (60 ou 120 doses)",
@@ -103,8 +103,8 @@
   "Benzidamina": {
    "ind": "Dor de garganta, aftas e inflamações da boca; depois de procedimentos dentários.",
    "obs": "Alívio dos sintomas; não trata a causa. Dormência passageira na boca. A pastilha não deve ser partida nem mastigada. Não confundir com a benzidamina de uso ginecológico (pó e solução concentrada).",
-   "fonte": "bula Flogoral pastilhas (Aché); cópias das bulas do Flogoral colutório e do Ciflogex spray; tabela de preços da Anvisa (apresentações).",
-   "nv": "idade mínima do colutório (a bula atual do colutório não foi aberta).",
+   "fonte": "bula Flogoral pastilhas (Aché); cópias das bulas do Flogoral colutório (texto antigo) e do Ciflogex spray; tabela de preços da Anvisa (apresentações).",
+   "nv": "idade mínima do colutório (a cópia lida é de um texto antigo, que não traz idade).",
    "apresPai": "",
    "kg": false,
    "marcas": "Flogoral | Ciflogex",
@@ -171,7 +171,7 @@
    "obsAp": ""
   },
   "Desonida": {
-   "ind": "Dermatites em áreas delicadas (face, dobras): seborreica da face, atópica e outras dermatoses inflamatórias com coceira. Não aplicar nas pálpebras nem perto dos olhos.",
+   "ind": "Dermatites em áreas delicadas (face, dobras): seborreica da face, atópica e outras dermatoses inflamatórias com coceira.",
    "obs": "Corticoide de baixa potência, o mais adequado para face e dobras; mesmo assim, pelo menor tempo possível (a bula considera prolongado o uso por mais de 2 semanas). Não aplicar nas pálpebras nem perto dos olhos (bula). A bula do Adinos permite o uso a partir de 3 meses de idade. Não usar em lesões por vírus (herpes, varicela), tuberculose ou sífilis cutâneas (bula); evitar na rosácea e na dermatite perioral (prática).",
    "fonte": "bula Adinos gel creme (Aché, cópia).",
    "nv": "",
@@ -191,7 +191,7 @@
    "obsAp": " |  | "
   },
   "Polissulfato de mucopolissacarídeo": {
-   "ind": "Hematomas, contusões, flebite e tromboflebite superficiais, inclusive flebite após punção ou infusão venosa.",
+   "ind": "Hematomas, flebite e tromboflebite superficiais, inclusive flebite após punção ou infusão venosa.",
    "obs": "O gel contém álcool: não aplicar em ferida aberta. Não usar em mucosas nem nos olhos. Não recomendado na gestação nem na amamentação (bula).",
    "fonte": "bula profissional Hirudoid gel e pomada (Daiichi Sankyo).",
    "nv": "",
@@ -232,7 +232,7 @@
   },
   "Clotrimazol vaginal": {
    "ind": "Candidíase vulvovaginal.",
-   "obs": "Enfraquece preservativos e diafragmas de látex. Não fazer o tratamento durante a menstruação: concluir antes do início (bula). Gestação: a bula brasileira manda usar o comprimido ou a cápsula de 500 mg, inseridos sem aplicador, e só com orientação médica no 1º trimestre; o CDC prefere 7 dias de azol tópico.",
+   "obs": "Enfraquece preservativos e diafragmas de látex. Não fazer o tratamento durante a menstruação: concluir antes do início (bula). Gestação: a bula brasileira manda usar o comprimido ou a cápsula de 500 mg, inseridos sem aplicador, sempre com orientação médica (no 1º trimestre, só se o médico indicar); o CDC prefere 7 dias de azol tópico.",
    "fonte": "bulas Gino-Canesten 1 comprimido e Gino-Canesten 3 creme (Bayer) e clotrimazol creme vaginal 1% (EMS), cópias; diretriz de IST do CDC (2021).",
    "nv": "",
    "apresPai": "",
@@ -242,7 +242,7 @@
   },
   "Fenticonazol": {
    "ind": "Candidíase vulvovaginal.",
-   "obs": "Pode danificar preservativos e diafragmas de látex. Não recomendado na gestação (bula); se usado, sem aplicador e só com orientação médica. Não usar durante a menstruação. Contraindicado em crianças (bula).",
+   "obs": "Pode danificar preservativos e diafragmas de látex. Não recomendado na gestação (bula); se o médico indicar, a gestante só usa o aplicador com orientação médica. Não usar durante a menstruação. Contraindicado em crianças (bula).",
    "fonte": "bulas Fentizol creme vaginal e óvulo (Aché, cópias).",
    "nv": "",
    "apresPai": "",
@@ -273,7 +273,7 @@
   "Cetotifeno colírio": {
    "ind": "Conjuntivite alérgica.",
    "obs": "Ardor passageiro ao pingar. Contém cloreto de benzalcônio: retirar as lentes de contato antes e recolocar depois de pelo menos 15 minutos. Compressas frias e lágrima artificial ajudam.",
-   "fonte": "bula Octifen (União Química, cópia); dose máxima pela bula do Zaditen (referência, sem registro ativo).",
+   "fonte": "bula Octifen (União Química, cópia).",
    "nv": "",
    "apresPai": "Solução oftálmica de 0,25 mg/mL (5 mL)",
    "kg": false,
