@@ -2050,32 +2050,40 @@ async function testeLote2(browser) {
 /* ---------- Lote 3 (20/12/2026): sedação e emergência na Pediatria, emergência e cardiovasculares orais no adulto ---------- */
 /* LOTE3-INICIO: a fotografia usa a mesma função do lote 2 (fotoLote2) e confere tests/lote3-esperado.json */
 const LOTE3 = {
-  INJ: ["Olanzapina injetável", "Ziprasidona injetável"],
-  EMERG: ["Metaraminol", "Tiopental", "Ticagrelor", "Prasugrel", "Fondaparinux", "Nimodipino", "Neostigmina", "Pralidoxima", "Hidroxocobalamina", "Azul de metileno", "Complexo protrombínico"],
+  INJ: [],   // olanzapina e ziprasidona injetáveis saíram na revisão: não são vendidas no Brasil (como o fondaparinux)
+  EMERG: ["Metaraminol", "Tiopental", "Ticagrelor", "Prasugrel", "Nimodipino", "Neostigmina", "Pralidoxima", "Hidroxocobalamina", "Azul de metileno", "Complexo protrombínico"],
   ALTA: ["Atenolol", "Metoprolol succinato", "Carvedilol", "Enalapril", "Hidroclorotiazida", "Espironolactona", "Atorvastatina", "Sinvastatina", "Varfarina", "Apixabana", "Metildopa", "Nifedipino retard", "Hidralazina oral", "Digoxina", "Amiodarona oral"],
   /* Pediatria: nome -> pares [peso em kg, idade em meses] fotografados (limites de faixa e de teto incluídos) */
   PED: {
     "Fentanil": [[4, 2], [15, 48], [50, 150], [51, 150], [100, 170], [15, null]],
     "Cetamina": [[5, 2], [5, 3], [15, 48], [70, 170], [15, null]],
-    "Midazolam — sedação": [[8, 5], [8, 6], [20, 71], [20, 72], [60, 60], [70, 60], [70, 170], [20, null]],
+    "Midazolam — sedação": [[8, 5], [8, 6], [20, 71], [20, 72], [60, 60], [70, 60], [50, 155], [50, 156], [70, 170], [150, 150], [20, null], [150, null]],
     "Etomidato": [[4, 2], [15, 48], [70, 170], [15, null]],
     "Rocurônio": [[4, 2], [15, 48], [70, 170], [15, null]],
-    "Succinilcolina": [[4, 2], [9.9, 10], [10, 10], [15, 48], [70, 170], [15, null]],
+    "Succinilcolina": [[3.4, 1], [4, 2], [9.9, 10], [10, 10], [15, 48], [70, 170], [15, null]],
     "Atropina": [[3, 1], [5, 2], [15, 48], [25, 90], [30, 100], [15, null]],
     "Adenosina": [[4, 2], [15, 48], [60, 150], [70, 170], [15, null]],
-    "Amiodarona — PCR": [[4, 2], [15, 48], [60, 150], [70, 170], [15, null]],
+    "Amiodarona — PCR": [[4, 2], [15, 48], [30, 100], [60, 150], [70, 170], [15, null]],
     "Naloxona": [[4, 2], [15, 48], [20, 60], [70, 170], [15, null]],
     "Flumazenil": [[8, 11], [8, 12], [15, 48], [20, 60], [70, 170], [15, null]],
     "Gluconato de cálcio 10%": [[4, 2], [15, 48], [20, 60], [34, 100], [70, 170], [15, null]],
     "Bicarbonato de sódio 8,4%": [[4, 2], [15, 48], [50, 150], [70, 170], [15, null]],
     "Furosemida": [[4, 2], [15, 48], [20, 60], [70, 170], [15, null]],
     "Carvão ativado": [[4, 2], [15, 48], [50, 150], [70, 170], [15, null]],
-    "Dexametasona — crise de asma": [[4, 2], [10, 12], [15, 48], [26.7, 90], [70, 170], [15, null]],
+    "Dexametasona — crise de asma": [[4, 2], [10, 12], [15, 48], [20, 60], [26.7, 90], [40, 120], [70, 170], [15, null]],
     "Metilprednisolona": [[4, 2], [15, 48], [30, 100], [60, 150], [70, 170], [15, null]],
   },
 };
 /* LOTE3-FIM */
 
+function fotoTextosLote3(L) {
+  const adu = n => ADULTO.filter(x => x.nome === n)[0], ped = n => MEDS.filter(x => x.nome === n)[0], o = { adulto: {}, ped: {} };
+  const campos = m0 => ({ ind: m0.ind || "", obs: m0.obs || "", fonte: m0.fonte || "", nv: m0.nv || "", apresPai: m0.apres || "", kg: !!m0.kg, marcas: marcasDe(m0).join(" | "), obsAp: (m0.aps || []).map(a => a.obsAp || "").join(" | ") });
+  L.INJ.concat(L.EMERG, L.ALTA).forEach(n => { if (adu(n)) o.adulto[n] = campos(adu(n)); });
+  Object.keys(L.PED).forEach(n => { const m0 = ped(n); if (!m0) return; o.ped[n] = campos(m0);
+    o.ped[n].regra = (m0.aps || [0]).map((a, k) => [null, 48, 100].map(i => regra(efetivo(m0, k), i)).join(" / ")); });
+  return o;
+}
 async function testeLote3(browser) {
   const { page, erros } = await abrir(browser);
   /* 1) Fotografia do conteúdo revisado em 20/12/2026. Mudou de propósito? Conferir em fonte e corrigir o arquivo esperado à mão. */
@@ -2084,8 +2092,14 @@ async function testeLote3(browser) {
   const plano = (o, p, sai) => { if (o !== null && typeof o === "object") Object.keys(o).forEach(k => plano(o[k], p + "/" + k, sai)); else sai[p] = String(o); return sai; };
   const pe = plano(esperado, "", {}), pf = plano(foto, "", {});
   const dif = Object.keys(pe).filter(k => pe[k] !== pf[k]).map(k => k + ": esperado «" + pe[k] + "», veio «" + pf[k] + "»").concat(Object.keys(pf).filter(k => !(k in pe)).map(k => k + ": a mais «" + pf[k] + "»"));
-  checa("lote 3: os 28 itens de adulto e os 17 de Pediatria batem com o conteúdo revisado (tests/lote3-esperado.json)", dif.length === 0 && Object.keys(pe).length > 600, dif.length + " diferença(s) em " + Object.keys(pe).length + ": " + dif.slice(0, 4).join(" || "));
+  checa("lote 3: os 25 itens de adulto e os 17 de Pediatria batem com o conteúdo revisado (tests/lote3-esperado.json)", dif.length === 0 && Object.keys(pe).length > 600, dif.length + " diferença(s) em " + Object.keys(pe).length + ": " + dif.slice(0, 4).join(" || "));
   checa("lote 3: as dez classes de emergência seguem as mesmas", foto.emerg === "PCR e arritmias | Drogas vasoativas | Intubação e sedação | Analgesia e sintomáticos | Cardiovascular | Neurológico | Respiratório e anafilaxia | Metabólico e eletrólitos | Antídotos e reversores | Sangramento", foto.emerg);
+  /* 1b) Textos que a fotografia não cobre: indicação, cuidados, fonte, "não verificado", apresentação do item-pai, kg, nomes comerciais e regra do cartão */
+  const textos = await page.evaluate(fotoTextosLote3, LOTE3);
+  const textosEsp = JSON.parse(require("fs").readFileSync(path.join(__dirname, "lote3-textos.json"), "utf8"));
+  const pt = plano(textosEsp, "", {}), pv = plano(textos, "", {});
+  const difT = Object.keys(pt).filter(k => pt[k] !== pv[k]).map(k => k + ": esperado «" + pt[k].slice(0, 80) + "», veio «" + String(pv[k]).slice(0, 80) + "»").concat(Object.keys(pv).filter(k => !(k in pt)).map(k => k + ": a mais"));
+  checa("lote 3: indicação, cuidados, fonte, não verificado, nomes comerciais e regra do cartão batem com tests/lote3-textos.json", difT.length === 0 && Object.keys(pt).length > 300, difT.length + " diferença(s) em " + Object.keys(pt).length + ": " + difT.slice(0, 4).join(" || "));
   const r = await page.evaluate(L => {
     const sai = {};
     const adu = n => ADULTO.filter(x => x.nome === n)[0], ped = n => MEDS.filter(x => x.nome === n)[0];
@@ -2116,22 +2130,24 @@ async function testeLote3(browser) {
     const perto = (d, alvo) => Math.abs(d - alvo) <= passo(alvo) + 1e-9;
     sai.acima = [];
     for (let w = 30; w <= 300; w += 0.5) {
-      [["Tiopental", [3, 5], Infinity, 25], ["Neostigmina", [0.04], 5, 0.5], ["Azul de metileno", [1, 2], Infinity, 10]].forEach(x => {
+      [["Tiopental", [3, 5], 1000, 25, 25], ["Neostigmina", [0.04], 5, 0.5, 0.5], ["Azul de metileno", [1, 2], Infinity, 10, 10]].forEach(x => {   // [nome, mg/kg, teto, passo, concentração em mg/mL]
         const ls = la(x[0], w);
         if (ls.length !== x[1].length) sai.acima.push(w + " kg: " + x[0] + " com " + ls.length + " linha(s)");
-        else ls.forEach((l, k) => { const d = dose(l), alvo = Math.min(x[1][k] * w, x[2]); if (d > alvo + 1e-6 || d <= alvo - x[3] + 1e-6) sai.acima.push(w + " kg: " + l); });
+        else ls.forEach((l, k) => { const d = dose(l), alvo = Math.min(x[1][k] * w, x[2]), mv = /\(([\d.,]+) ML[; ]/.exec(l), v = mv ? num(mv[1]) : NaN;
+          if (d > alvo + 1e-6 || d <= alvo - x[3] + 1e-6) sai.acima.push(w + " kg: " + l);
+          if (!(Math.abs(v * x[4] - d) <= passo(v) * x[4] + 1e-9)) sai.acima.push(w + " kg, volume: " + l); });
       });
-      const pr = la("Pralidoxima", w), dp = pr.length === 1 ? dose(pr[0]) : NaN, ap = Math.min(Math.max(30 * w, 1000), 2000), fr = pr.length === 1 ? +/\((\d+) FR DE 200 MG\)/.exec(pr[0])[1] : 0;
+      const pr = la("Pralidoxima", w), dp = pr.length === 1 ? dose(pr[0]) : NaN, ap = Math.min(Math.max(30 * w, 1000), 2000), fr = pr.length === 1 ? +/\((\d+) FR DE 200 MG, CADA UM RECONSTITUÍDO EM 10 ML\)/.exec(pr[0])[1] : 0;
       if (!(dp >= 1000 && dp <= 2000 && dp <= Math.max(ap, 1000) + 1e-6 && dp > ap - 200 - 1e-6 && fr * 200 === dp)) sai.acima.push(w + " kg: " + pr.join(" | "));
       const cp = la("Complexo protrombínico", w);
       if (cp.length !== 3) sai.acima.push(w + " kg: complexo protrombínico com " + cp.length + " linha(s)");
-      else cp.forEach((l, k) => { const d = dose(l), alvo = [25, 35, 50][k] * Math.min(w, 100), fr = +/\((\d+) FR DE 500 UI/.exec(l)[1];
-        if (Math.abs(d - alvo) > 250 + 1e-6 || d > [2500, 3500, 5000][k] || fr * 500 !== d || (w > 100) !== /CALCULADO PARA 100 KG/.test(l)) sai.acima.push(w + " kg: " + l); });
+      else cp.forEach((l, k) => { const d = dose(l), alvo = [25, 35, 50][k] * Math.min(w, 100), fr = +/= (\d+) FR SE O FRASCO FOR DE 500 UI\)/.exec(l)[1];
+        if (Math.abs(d - alvo) > 250 + 1e-6 || d > [2500, 3500, 5000][k] || fr * 500 !== d || (w > 100) !== /CALCULADA PARA 100 KG/.test(l) || !new RegExp("\\(REGRA DE " + [25, 35, 50][k] + " UI/KG").test(l) || !/EV LENTO, MÁX\. 210 UI\/MIN$/.test(l)) sai.acima.push(w + " kg: " + l); });
     }
     /* Pediatria, 3 a 150 kg em várias idades: cada linha de conduta dentro da dose por kg e do teto, com o volume certo para a concentração */
     const REGRA = {   // [mínimo por kg, máximo por kg, teto da dose, piso da dose, concentração por apresentação]
       "Fentanil": i => [1, 2, 100, 0, [50]],
-      "Midazolam — sedação": i => i < 72 ? [0.05, 0.1, 6, 0, [1, 5]] : [0.025, 0.05, 10, 0, [1, 5]],
+      "Midazolam — sedação": i => i < 72 ? [0.05, 0.1, 6, 0, [1, 5]] : [0.025, 0.05, i < 156 ? 10 : 2.5, 0, [1, 5]],   // a partir de 13 anos, dose inicial de adulto (até 2,5 mg)
       "Etomidato": i => [0.3, 0.3, Infinity, 0, [2]],
       "Rocurônio": i => [1, 1.2, Infinity, 0, [10]],
       "Atropina": i => [0.02, 0.02, 0.5, 0.1, [0.25, 0.5]],
@@ -2148,7 +2164,7 @@ async function testeLote3(browser) {
     sai.pedAcima = [];
     const vol = l => { const m = /\(([\d.,]+) ML DA SOLUÇÃO DE ([\d.,]+) /.exec(l); return m ? [num(m[1]), num(m[2])] : null; };
     const erro = (n, k, w, i, t) => { if (sai.pedAcima.length < 40) sai.pedAcima.push(n + " ap" + k + " " + w + " kg " + i + " m: " + t); };
-    for (let w = 3; w <= 150; w += 0.5) [1, 2, 3, 5, 6, 11, 12, 71, 72, 150].forEach(i => {
+    for (let w = 3; w <= 150; w += 0.5) [1, 2, 3, 5, 6, 11, 12, 23, 24, 71, 72, 150, 155, 156, 200].forEach(i => {
       Object.keys(REGRA).forEach(n => { const g = REGRA[n](i); g[4].forEach((conc, k) => {
         const ls = lp(n, k, w, i), vias = ped(n).via.split(" / ").length;
         if (IDADE_MIN[n] && i < IDADE_MIN[n]) { if (ls.length) erro(n, k, w, i, "linha abaixo da idade mínima"); return; }
@@ -2165,18 +2181,25 @@ async function testeLote3(browser) {
         if (i < 3) { if (ls.length) erro("Cetamina", k, w, i, "linha abaixo de 3 meses"); return; }
         const d = ls.map(dose), via = ls.map(l => / (IV|IM), /.exec(l)[1]).join();
         if (ls.length !== 4 || via !== "IV,IV,IM,IM" || d.some((x, e) => !perto(x, g[e] * w)) || ls.some(l => { const v = vol(l); return !v || v[1] !== 50 || Math.abs(v[0] * 50 - dose(l)) > passo(dose(l)) + passo(v[0]) * 50 + 1e-9; }) || ls.slice(2).some(l => /IV EM|IV LENTO/.test(l))) erro("Cetamina", k, w, i, ls.join(" | ")); });
-      /* Succinilcolina: 2 mg/kg abaixo de 10 kg e 1,5 mg/kg a partir daí, arredondada para baixo ao mg */
+      /* Succinilcolina: 2 mg/kg abaixo de 10 kg e 1,5 mg/kg a partir daí, arredondada ao mg mais próximo (na sequência rápida o risco é a subdose) */
       [10, 50].forEach((conc, k) => { const ls = lp("Succinilcolina", k, w, i), alvo = (w < 10 ? 2 : 1.5) * w, d = ls.length === 1 ? dose(ls[0]) : NaN, v = ls.length === 1 ? vol(ls[0]) : null;
-        if (!(d <= alvo + 1e-6 && d > alvo - 1 - 1e-6) || !v || v[1] !== conc || Math.abs(v[0] * conc - d) > passo(v[0]) * conc + 1e-9 || !new RegExp("; " + (w < 10 ? "2" : "1,5") + " MG/KG\\)").test(ls[0])) erro("Succinilcolina", k, w, i, ls.join(" | ")); });
+        if (!(Math.abs(d - alvo) <= 0.5 + 1e-6) || !v || v[1] !== conc || Math.abs(v[0] * conc - d) > passo(v[0]) * conc + 1e-9 || !new RegExp("; " + (w < 10 ? "2" : "1,5") + " MG/KG\\)").test(ls[0])) erro("Succinilcolina", k, w, i, ls.join(" | ")); });
       /* Adenosina: 0,1 mg/kg (máx. 6 mg) e depois 0,2 mg/kg (máx. 12 mg) */
       [[0.1, 6], [0.2, 12]].forEach((g, k) => { const ls = lp("Adenosina", k, w, i), alvo = Math.min(g[0] * w, g[1]);
         if (ls.length !== 2 || ls.some(l => !perto(dose(l), alvo) || !vol(l) || vol(l)[1] !== 3 || Math.abs(vol(l)[0] * 3 - alvo) > passo(vol(l)[0]) * 3 + 1e-9)) erro("Adenosina", k, w, i, ls.join(" | ")); });
-      /* Dexametasona na asma: 0,6 mg/kg, máx. 16 mg; em comprimidos inteiros de 4 mg só quando ficam entre 85% e 110% da dose (regra geral do app), nunca acima de 16 mg */
-      const dx = lp("Dexametasona — crise de asma", 0, w, i), dl = lp("Dexametasona — crise de asma", 1, w, i), ad = Math.min(0.6 * w, 16);
-      const cabe = [4, 8, 12, 16].filter(x => x >= ad * 0.85 && x <= ad * 1.1 && Math.round(ad / 4) * 4 === x);
-      if (dx.length !== cabe.length || (dx.length === 1 && (dose(dx[0]) !== cabe[0] || !new RegExp("\\(" + cabe[0] / 4 + " COMPRIMIDOS?\\) VO,").test(dx[0])))) erro("Dexametasona — crise de asma", 0, w, i, dx.join(" | "));
-      if (dl.length !== 2 || dl.some(l => !perto(dose(l), ad) || !vol(l) || vol(l)[1] !== 4 || Math.abs(vol(l)[0] * 4 - ad) > passo(vol(l)[0]) * 4 + 1e-9)) erro("Dexametasona — crise de asma", 1, w, i, dl.join(" | "));
+      /* Dexametasona na asma: 0,3–0,6 mg/kg, máx. 12 mg (GINA 2026). Comprimidos inteiros de 4 mg só entre 85% do mínimo e 110% do máximo (regra geral do app), nunca acima de 12 mg */
+      const dx = lp("Dexametasona — crise de asma", 0, w, i), dl = lp("Dexametasona — crise de asma", 1, w, i), da = Math.min(0.3 * w, 12), db = Math.min(0.6 * w, 12);
+      const dc = dx.length === 1 ? dose(dx[0]) : null;
+      if (dx.length > 1 || (dc != null && (dc > 12 || dc % 4 !== 0 || dc < da * 0.85 - 1e-9 || dc > db * 1.1 + 1e-9 || !new RegExp("\\(" + dc / 4 + " COMPRIMIDOS?\\) VO,").test(dx[0]))) || (dc == null && [4, 8, 12].some(x => x >= da && x <= db))) erro("Dexametasona — crise de asma", 0, w, i, dx.join(" | "));
+      const dlim = [da, db].filter((x, e, a) => a.findIndex(y => fmt(y) === fmt(x)) === e);
+      if (dl.length !== dlim.length * 2 || dl.some(l => !dlim.some(x => perto(dose(l), x))) || dl.some(l => dose(l) > 12 || !vol(l) || vol(l)[1] !== 4 || Math.abs(vol(l)[0] * 4 - dose(l)) > passo(dose(l)) + passo(vol(l)[0]) * 4 + 1e-9) || dl.map(l => / (VO|IM), /.exec(l)[1]).sort().join() !== (dlim.length === 2 ? "IM,IM,VO,VO" : "IM,VO")) erro("Dexametasona — crise de asma", 1, w, i, dl.join(" | "));
+      /* Bicarbonato: a linha traz a diluição dos menores de 2 anos */
+      if (lp("Bicarbonato de sódio 8,4%", 0, w, i).some(l => !/EM < 2 ANOS, DILUIR 1:1/.test(l))) erro("Bicarbonato", 0, w, i, "sem a diluição");
+      /* Amiodarona: a linha avisa o teto de 150 mg das repetições */
+      if (lp("Amiodarona — PCR", 0, w, i).some(l => !/A 2ª E A 3ª COM MÁX\. 150 MG CADA/.test(l))) erro("Amiodarona", 0, w, i, "sem o teto das repetições");
     });
+    /* Midazolam: os dois tetos (6 mg antes dos 6 anos, 10 mg depois e sem idade) têm de ser alcançados em algum caso */
+    sai.midTeto = [[150, null], [150, 150], [70, 60], [60, 60], [70, 170]].map(x => { const c = calcular(efetivo(ped("Midazolam — sedação")), x[0], x[1]); return c.linhas[0][1] + (c.teto ? " (teto)" : ""); }).join(" | ");
     /* Sem peso não há linha; sem idade, só os itens cuja dose não depende dela */
     sai.semPesoPed = PED.filter(n => lp(n, 0, null, 48).length);
     sai.semIdade = PED.filter(n => !lp(n, 0, 15, null).length).join(", ");
@@ -2197,18 +2220,19 @@ async function testeLote3(browser) {
     SEL.forEach(k => delete selecionados[k]);
     return sai;
   }, LOTE3);
-  checa("lote 3: os 28 itens de adulto e os 17 de Pediatria existem, uma vez cada", r.faltam.length === 0, r.faltam.join(", "));
+  checa("lote 3: os 25 itens de adulto e os 17 de Pediatria existem, uma vez cada", r.faltam.length === 0, r.faltam.join(", "));
   if (r.faltam.length) { await page.close(); return; }
-  checa("lote 3: sem nome comercial só os vendidos como genérico ou solução hospitalar", r.semMarca === "Azul de metileno; ped: Gluconato de cálcio 10%; ped: Bicarbonato de sódio 8,4%; ped: Carvão ativado", r.semMarca);
+  checa("lote 3: sem nome comercial só os vendidos como genérico ou solução hospitalar e os dois sem produto registrado (nimodipino, pralidoxima)", r.semMarca === "Nimodipino; Pralidoxima; Azul de metileno; Digoxina; ped: Gluconato de cálcio 10%; ped: Bicarbonato de sódio 8,4%; ped: Carvão ativado", r.semMarca);
   checa("lote 3: injetáveis e itens de emergência têm linha de conduta e não têm receita", r.semLinha.length === 0 && r.injComRx.length === 0, r.semLinha.concat(r.injComRx).join(", "));
   checa("lote 3: cardiovasculares orais têm receita em todas as apresentações, nenhuma de controle especial", r.semRx.length === 0 && r.ctrl.length === 0, r.semRx.concat(r.ctrl).join(", "));
-  checa("lote 3: itens de emergência nas classes de emergência e os demais fora delas (Cardiovascular oral e Psiquiatria)", r.emergFora.length === 0 && r.catsAlta === "Cardiovascular oral | Psiquiatria", r.emergFora.join(", ") + " / " + r.catsAlta);
+  checa("lote 3: itens de emergência nas classes de emergência e os demais fora delas (Cardiovascular oral)", r.emergFora.length === 0 && r.catsAlta === "Cardiovascular oral", r.emergFora.join(", ") + " / " + r.catsAlta);
   checa("lote 3 não cria classe nova no adulto (seguem 28)", r.nCats === 28, String(r.nCats));
   checa("lote 3, Pediatria: classe nova de sedação e intubação, antes da Emergência", r.catsPed === "Analgésicos | Antibióticos VO | Antibióticos IV/IM | Anti-histamínicos | Antieméticos | Corticoides | Inalatórios | Respiratório | Sedação e intubação | Emergência | Hidratação | Outros" && r.iot === "Fentanil, Cetamina, Midazolam — sedação, Etomidato, Rocurônio, Succinilcolina", r.catsPed + " / " + r.iot);
   checa("lote 3, Pediatria: os 17 itens são de uso na unidade e não têm receita", r.pedSemUnid.length === 0, r.pedSemUnid.join(", "));
   checa("lote 3, adulto: linha por kg não aparece sem peso e o item pede o peso", r.semPeso.length === 0, r.semPeso.join(", "));
   checa("lote 3, adulto, 30 a 300 kg: tiopental, neostigmina, azul de metileno, pralidoxima e complexo protrombínico dentro da regra por kg, do teto e dos frascos", r.acima.length === 0, r.acima.length + ": " + r.acima.slice(0, 3).join(" | "));
   checa("lote 3, Pediatria, 3 a 150 kg: linhas de conduta dentro da dose por kg, do teto e da idade mínima, com o volume da concentração escolhida", r.pedAcima.length === 0, r.pedAcima.length + ": " + r.pedAcima.slice(0, 4).join(" | "));
+  checa("lote 3, Pediatria: tetos do midazolam (6 mg antes dos 6 anos; 10 mg de 6 a 12 anos e sem idade; 2,5 mg de dose inicial a partir de 13 anos)", r.midTeto === "3,8 – 10 mg (teto) | 3,8 – 7,5 mg | 3,5 – 6 mg (teto) | 3 – 6 mg | 1,8 – 2,5 mg (teto)", r.midTeto);
   checa("lote 3, Pediatria: sem peso não há linha; sem idade só fica sem linha o que depende dela (cetamina, midazolam, flumazenil)", r.semPesoPed.length === 0 && r.semIdade === "Cetamina, Midazolam — sedação, Flumazenil", r.semPesoPed.join(", ") + " / " + r.semIdade);
   checa("lote 3, Pediatria: linha de via IM, IO ou oral não traz instrução de via IV", r.viaTrocada.length === 0, r.viaTrocada.slice(0, 3).join(" | "));
   checa("lote 3, Pediatria: cartão e conduta sem campo vazio, com e sem idade", r.ruins.length === 0, r.ruins.slice(0, 3).join(" | "));
@@ -2218,7 +2242,7 @@ async function testeLote3(browser) {
   await page.fill("#peso", "15"); await page.selectOption("#idadeUn", "a"); await page.fill("#idade", "4");
   await page.fill("#busca", "fentanil"); await page.waitForTimeout(250);
   let c = await item(page, /^Fentanil/);
-  checa("fentanil pediátrico na tela: nome comercial, linha em mcg, botão de conduta e nenhuma receita", /Fentanest/.test(await c.innerText()) && /FENTANIL 15 MCG \(0,3 ML DA SOLUÇÃO DE 50 MCG\/ML\) IV/.test(await c.locator(".pslinha").first().innerText()) && (await c.locator(".bloco button", { hasText: "+ Conduta" }).count()) === 1 && (await c.locator(".bloco button", { hasText: "+ Receita" }).count()) === 0, (await c.innerText()).slice(0, 400));
+  checa("fentanil pediátrico na tela: nome comercial, linha em mcg, botão de conduta e nenhuma receita", (await c.locator(".marcas").innerText()) === "Nomes comerciais: Fentanest (confira forma e concentração)." && /FENTANIL 15 MCG \(0,3 ML DA SOLUÇÃO DE 50 MCG\/ML\) IV/.test(await c.locator(".pslinha").first().innerText()) && (await c.locator(".bloco button", { hasText: "+ Conduta" }).count()) === 1 && (await c.locator(".bloco button", { hasText: "+ Receita" }).count()) === 0, (await c.innerText()).slice(0, 400));
   await c.locator(".bloco button", { hasText: "+ Conduta" }).click();
   checa("fentanil pediátrico: a linha entra na conduta da Ficha", /FENTANIL 15 MCG \(0,3 ML DA SOLUÇÃO DE 50 MCG\/ML\) IV/.test(await page.evaluate(() => ficha.cd)), await page.evaluate(() => ficha.cd));
   await page.fill("#busca", ""); await page.waitForTimeout(150);
@@ -2231,10 +2255,10 @@ async function testeLote3(browser) {
   await page.fill("#peso", "70");
   await page.fill("#busca", "metaraminol"); await page.waitForTimeout(250);
   c = await item(page, /^Metaraminol/);
-  checa("metaraminol na tela: nome comercial, linha com a diluição e botão de conduta", /Aramin/.test(await c.innerText()) && /METARAMINOL 0,5 MG \(1 ML DA SOLUÇÃO DE 0,5 MG\/ML/.test(await c.locator(".pslinha").first().innerText()) && (await c.locator(".bloco button", { hasText: "+ Conduta" }).count()) === 1, (await c.innerText()).slice(0, 400));
+  checa("metaraminol na tela: nome comercial, linha com a diluição e botão de conduta", (await c.locator(".marcas").innerText()) === "Nomes comerciais: Aramin (confira forma e concentração)." && /METARAMINOL 0,5 MG \(1 ML DA SOLUÇÃO DE 0,5 MG\/ML/.test(await c.locator(".pslinha").first().innerText()) && (await c.locator(".bloco button", { hasText: "+ Conduta" }).count()) === 1, (await c.innerText()).slice(0, 400));
   await page.fill("#busca", "atenolol"); await page.waitForTimeout(250);
   c = await item(page, /^Atenolol/);
-  checa("atenolol na tela: nome comercial e botão de receita", /Atenol/.test(await c.innerText()) && (await c.locator(".bloco button", { hasText: "+ Receita" }).count()) === 1, (await c.innerText()).slice(0, 400));
+  checa("atenolol na tela: nome comercial e botão de receita", (await c.locator(".marcas").innerText()) === "Nomes comerciais: Angipress (confira forma e concentração)." && (await c.locator(".bloco button", { hasText: "+ Receita" }).count()) === 1, (await c.innerText()).slice(0, 400));
   await c.locator(".bloco button", { hasText: "+ Receita" }).click();
   const rx = await page.inputValue("#rxTexto");
   checa("atenolol: botão de receita gera o texto de uso oral", /^USO ORAL\n\n1\) Atenolol \d+ mg[^\n]*\n   Tomar 1 comprimido/.test(rx), JSON.stringify(rx));
