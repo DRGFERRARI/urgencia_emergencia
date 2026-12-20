@@ -439,7 +439,7 @@ Origem: os itens 6 a 9 e 11 a 24 da revisão geral de 14/12/2026 (o item 10 e os
 - **Vancomicina**: a linha diz os mg/kg reais e o motivo quando difere do pedido ("teto de 2.000 mg por dose" ou arredondamento a 250 mg).
 - **Hidroxizina**: a dose não ganha mais a folga de arredondamento que deixava passar do máximo por kg.
 - **Fenobarbital pediátrico**: texto refeito (bula do Fenocris: 15 a 20 mg/kg em 10 a 15 min, abaixo de 60 mg/min; o limite pediátrico de 1 mg/kg/min, que não está na bula, continua citado, e acima de 600 mg os 60 mg/min pedem mais de 10 min).
-- **Ceftriaxona**: o volume do preparo IV é identificado como "(preparo IV)", para não ser lido como volume IM.
+- **Ceftriaxona**: o volume do preparo IV é identificado como "(preparo IV)", para não ser lido como volume IM. (Em 20/12/2026 isso foi trocado: cada frasco diz no nome se é IV ou IM.)
 - **Soro de reidratação, Plano A**: volume após cada evacuação por idade (menor de 1 ano, 1 a 10 anos, acima de 10 anos), no cartão e na receita. O Plano C avisa que o cartaz do Ministério não fixa teto de volume.
 - **Receita e ficha editadas à mão**: o texto digitado só é refeito quando muda o que o site gera (item, apresentação, peso ou idade). Buscar ou abrir outro medicamento não apaga mais a edição. Ir à Ficha e voltar devolve a edição de cada painel.
 - **Ficha**: ALTA, INTERNAÇÃO e TRANSFERÊNCIA são excludentes (vale a última; clicar de novo tira), inclusive se o desfecho foi digitado em minúsculas ("alta"). A mesma linha não entra duas vezes na conduta pelos botões; o botão mostra "Já está na conduta". Para repetir de propósito (exames seriados), basta digitar na caixa.
@@ -478,3 +478,73 @@ Origem: duas das quatro doses que o resumo de 14/12 listava como não conferidas
 Continuam marcados como dose não verificada, sem linha de conduta: manitol (limite de osmolaridade e dose única de 0,5–1 g/kg) e bicarbonato fora do tricíclico (PCR por hipercalemia, acidose metabólica), porque a fonte lida trata só do tricíclico.
 
 Não verificado: a suíte do navegador (`node tests/app.test.js`) não rodou nesta entrega, porque o ambiente não baixa o Chromium; os três testes novos estão no arquivo. Os valores dos cartões foram conferidos executando o script da página fora do navegador, antes e depois da mudança.
+
+# Conduta e receita de injetáveis na Pediatria; lote 1 de medicamentos (20/12/2026)
+
+Origem: pedido de Gabriel em 20/12. Na aba Pediatria, os antimicrobianos injetáveis não tinham botão para a conduta nem para a receita (caso concreto: ceftriaxona IM na otite média aguda que falhou com amoxicilina + clavulanato). Além disso, faltavam várias drogas de uso frequente.
+
+## O defeito e a correção
+
+Causa: as linhas de conduta existiam só na aba Adulto (cada item traz as suas, escritas à mão). Na Pediatria nenhum item tinha o bloco "Na unidade", e os injetáveis, por não terem receita, ficavam sem botão nenhum.
+
+- **Linha de conduta na Pediatria**: todo item feito na unidade (injetáveis, nebulizações, hidratação, e também dipirona, paracetamol, ibuprofeno, prednisolona e salbutamol spray) ganhou o bloco "Na unidade" com "+ Conduta". A linha sai da mesma conta que o cartão mostra: dose, volume, de que solução é o volume, via e frequência. Há uma linha por via e por extremo da faixa de dose.
+- **Travas da linha**: sem peso não há linha; fora de 3 a 150 kg, abaixo da idade ou do peso mínimos, também não. Itens cuja dose depende da idade (idade mínima, dipirona só IM no lactente, Plano C, ipratrópio spray) pedem a idade antes de gerar a linha. Comprimido só gera linha por via oral. Em gotas, a dose escrita é a das gotas inteiras e não passa do máximo da faixa. A linha escolhida volta à primeira quando peso, idade ou apresentação mudam.
+- **Morfina**: a linha diz que o volume é da solução diluída e como diluir (a ampola é de 10 mg/mL; o volume sem esse aviso seria lido como dez vezes a dose).
+- **Midazolam na crise convulsiva**: por via IM e intranasal a linha usa só 0,2 mg/kg, como o cartão já dizia; a ampola de 1 mg/mL gera linha só para a via IV.
+- **Ceftriaxona pediátrica**: ganhou os frascos IM (1 g + 3,5 mL e 500 mg + 2 mL de lidocaína 1%), com teto de 1 g por aplicação; a linha não é gerada se a dose não cabe no frasco escolhido. A indicação "(preparo IV)" do volume saiu: agora cada frasco diz no nome se é IV ou IM. Ganhou também receita: 50 mg/kg (máx. 1 g) IM, 1 vez ao dia por 3 dias, ou dose única.
+- **Penicilina benzatina**: receita injetável na Pediatria (600.000 UI abaixo de 20 kg; 1.200.000 UI a partir de 20 kg) e no Adulto (1.200.000 UI; 2.400.000 UI em dose única ou semanal por 3 semanas).
+- **Ceftriaxona de adulto**: receita de 1 g IM por 3, 5 ou 7 dias, ou dose única.
+- **Receita**: novo grupo "USO INJETÁVEL", no fim da parte comum. Trocar para uma apresentação sem receita (frasco IV) avisa e retira o item. O filtro "Uso domiciliar" não lista os injetáveis.
+
+## Medicamentos novos
+
+Adulto (27), todos com apresentações, doses, cuidados, nomes comerciais, situação no SUS, linha de conduta quando cabe e receita no receituário certo:
+
+- **Alergia**: dexclorfeniramina + betametasona.
+- **Cefaleia e enxaqueca**: naratriptana.
+- **Psiquiatria** (classe nova, que recebeu também diazepam, clonazepam, haloperidol oral e midazolam IM): alprazolam, lorazepam, bromazepam, zolpidem, sertralina, fluoxetina, escitalopram, amitriptilina, nortriptilina, venlafaxina, trazodona, quetiapina, risperidona, olanzapina, clorpromazina oral, levomepromazina, carbonato de lítio.
+- **Neurologia** (classe nova): ácido valproico / valproato, carbamazepina, lamotrigina, fenobarbital oral, levetiracetam, topiramato, gabapentina, pregabalina.
+
+A antiga classe "Neurologia e psiquiatria" foi dividida nessas duas porque uma terceira classe não cabia no cabeçalho em telas de 1366 px.
+
+Pediatria: sulfato de magnésio na asma grave (50 mg/kg, máx. 2 g, em 20 a 60 min).
+
+Receituário: benzodiazepínicos e zolpidem em Notificação B (zolpidem em qualquer dose desde a RDC 877/2024); antidepressivos, antipsicóticos, lítio e anticonvulsivantes em controle especial, incluído o fenobarbital (lista B1 com adendo de receita de controle especial em duas vias); naratriptana e dexclorfeniramina + betametasona em receita comum.
+
+## Revisão independente
+
+Duas revisões separadas, feitas por sessões sem acesso à conversa.
+
+**Conferência em fontes** (bulas profissionais de Viatris, Janssen, GSK, Abbott, Cristália, Novartis e UCB; cópias de bulas em sites de farmácia; RENAME 2024; lista consolidada da Portaria 344 na RDC 999/2025; protocolos do CHOP e do Children's Minnesota). Achou 1 erro e 17 imprecisões, todos corrigidos:
+
+- **Carbamazepina**: a receita mandava tomar meio comprimido comum de 200 mg; a bula do Tegretol diz que o comprimido comum não deve ser partido para dar meia dose. A opção passou a ser 200 mg à noite por 7 dias e depois de 12/12 h; para 100 mg, a suspensão.
+- Contraindicações acrescentadas: topiramato (gravidez e mulher sem contracepção eficaz, na profilaxia de enxaqueca), fenobarbital (teratogenicidade, insuficiência renal grave), valproato (doença hepática, ciclo da ureia, porfiria, POLG), clorpromazina, levomepromazina e carbamazepina (medula óssea, porfiria, HLA-B*1502).
+- Zolpidem: apneia do sono e miastenia passaram de contraindicação a cautela, como na bula; entrou a contraindicação por comportamento complexo do sono prévio.
+- Lítio: litemias da bula (0,8–1,4 na mania; 0,6–1,2 na manutenção).
+- Amitriptilina: dose da bula (75 mg/dia) separada do início gradual, que é prática; os dois comprimidos constam na RENAME.
+- Venlafaxina e fluoxetina: retirados o intervalo de 4 dias, o fracionamento e a pimozida, que não estão nas bulas brasileiras abertas.
+- Naratriptana: máximo de 2,5 mg em 24 h na insuficiência renal ou hepática leve a moderada.
+- Lamotrigina: reinício da titulação após 5 meias-vidas; receita com opção para quem usa valproato.
+- Sulfato de magnésio pediátrico: bólus de SF junto da dose, como no protocolo citado; contraindicação na insuficiência renal grave; a GINA saiu das fontes, por não ter sido aberta.
+- Olanzapina, fenobarbital e levetiracetam: o que existe no SUS e na marca de referência.
+- Retirados por não terem sido confirmados em fonte: as marcas Alenthus XR e Quetros e a frase sobre lorazepam injetável.
+
+**Revisão do código** (113 mil combinações de item, apresentação, peso e idade; 549 cartões desenhados em 390 e 1.440 px). Não achou erro de conta. Achou os riscos da morfina, do midazolam, do frasco de ceftriaxona, da escolha guardada por posição e da idade em branco, todos corrigidos acima, e nove falhas que os testes novos não pegavam; os testes foram refeitos para pegá-las.
+
+## Ficou como está
+
+- Volumes sem teto em adolescentes pesados (glicose, expansão com SF, soro oral, Plano C): o cálculo já era assim no cartão; agora também vira linha de conduta. Não foi fixado teto por faltar fonte conferida.
+- Abaixo de 3,5 kg o arredondamento do cartão pode deixar mg e mL com até 14% de diferença (ex.: adrenalina diluída). É anterior a esta entrega.
+- A receita de ceftriaxona de adulto não tem a dose de 500 mg IM da gonorreia, que é feita na unidade (há linha de conduta).
+- No adulto convivem as classes "Neurologia" (pronto-socorro geral) e "Neurológico" (emergência).
+- A RDC 1.000/2025, em vigor desde 02/2026, mudou os modelos dos receituários controlados sem mudar a classificação das substâncias; o site não cita modelos.
+- Próximos lotes pedidos: antimicrobianos (orais e injetáveis), drogas de emergência, mais itens de prescrição domiciliar e de Pediatria.
+
+Não verificado em fonte:
+
+- Concentração do frasco IM de ceftriaxona depois de reconstituído (cerca de 250 e 225 mg/mL): estimada pelo volume de deslocamento do rótulo americano.
+- Volume máximo por local de injeção IM conforme a idade.
+- Carta da Anvisa de 06/2026 sobre topiramato na gravidez (o documento não abriu).
+- Texto da GINA sobre sulfato de magnésio em crianças; Tabela 5 da AAP 2013 (os 3 dias de ceftriaxona vieram do protocolo do CHOP); texto original da RDC 877/2024 (a regra do zolpidem foi confirmada pela RDC 999/2025).
+- Bulas de Naramig, Lexotan, Seroquel, Zyprexa, Donaren, Amplictil, Neozine, Carbolitium, Gardenal, Prozac e Celestamine foram lidas em cópias de sites de farmácia, não no documento do fabricante.
+- Safari e iPhone real (os testes rodam em Chromium).
