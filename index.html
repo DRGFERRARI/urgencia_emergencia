@@ -452,7 +452,7 @@ const tetoDipirona = w => w < 9 ? 125 : w < 16 ? 250 : w < 24 ? 375 : w < 31 ? 5
 
 const MEDS = [
   /* ---------- Analgésicos / antitérmicos ---------- */
-  { cat: "Analgésicos", nome: "Dipirona oral", via: "VO",
+  { cat: "Analgésicos", nome: "Dipirona oral", via: "VO", unid: true,
     modo: "dose", min: 10, max: 25, teto: tetoDipirona, freq: "6/6 h (máx. 4x/dia)", idadeMin: 3, pesoMin: 5,
     obs: "Teto de dose única por faixa de peso, conforme a tabela da bula (5–8 kg: 5 gotas; 9–15 kg: 10; 16–23 kg: 15; 24–30 kg: 20; 31–45 kg: 30; 46–53 kg: 35; acima: 40). A regra de “1 gota/kg” ultrapassa esse teto em vários pesos. Não usar em < 3 meses ou < 5 kg.",
     fonte: "Bula Novalgina (cópia em agregador); RENAME 2024.",
@@ -468,7 +468,7 @@ const MEDS = [
     soIM: 12,
     obs: "Via IV só a partir de 1 ano e de 9 kg; em menor de 1 ano ou de 5 a 8 kg, apenas IM. De 5 a 8 kg, no máximo 0,2 mL (100 mg) por dose. Não usar em < 3 meses ou < 5 kg. IV lento (≤ 1 mL/min), diluído; risco de hipotensão. Teto por faixa de peso da bula.",
     fonte: "Bula Novalgina injetável (cópia em agregador); RENAME 2024." },
-  { cat: "Analgésicos", nome: "Paracetamol", via: "VO",
+  { cat: "Analgésicos", nome: "Paracetamol", via: "VO", unid: true,
     modo: "dose", min: 10, max: 15, teto: (w, i) => adol(i) ? 1000 : 467, tetoIdade: true,
     freq: "4/4 a 6/6 h (máx. 5 doses/dia)",
     obs: "Máx. 75 mg/kg/dia, sem passar de 4 g/dia. Em < 12 anos o teto de bula é 35 gotas por dose. Existem três concentrações líquidas (200, 100 e 32 mg/mL): cite sempre a concentração na receita. Em < 2 anos ou < 11 kg a bula pede orientação médica.",
@@ -482,7 +482,7 @@ const MEDS = [
       { rot: "Comprimido 500 mg (≥ 12 anos)", forma: "comprimido", mg: 500, idadeMin: 144, rx: { nome: "Paracetamol 500 mg, comprimido" } },
       { rot: "Comprimido 750 mg (≥ 12 anos)", forma: "comprimido", mg: 750, idadeMin: 144, rx: { nome: "Paracetamol 750 mg, comprimido" } },
     ] },
-  { cat: "Analgésicos", nome: "Ibuprofeno", via: "VO",
+  { cat: "Analgésicos", nome: "Ibuprofeno", via: "VO", unid: true,
     modo: "dose", min: 5, max: 10, teto: (w, i) => adol(i) ? 400 : 200, tetoIdade: true, freq: "6/6 a 8/8 h", idadeMin: 6,
     obs: "Em < 12 anos: máx. 200 mg por dose e 800 mg por dia (bula). Evitar na suspeita de dengue, na desidratação, na doença renal e no sangramento. Existe também frasco de gotas a 200 mg/mL (adulto): não confundir.",
     fonte: "Bula Alivium (cópia em agregador); RENAME 2024.",
@@ -501,8 +501,8 @@ const MEDS = [
     obs: "A bula brasileira é de uso adulto e contraindica em < 18 anos: usar conforme protocolo do serviço. Entre 6 e 12 meses, iniciar com 0,05 mg/kg. IV lento, com monitorização; naloxona disponível.",
     fonte: "Bula Dimorf (Cristália); RCH Melbourne, Acute pain management.",
     aps: [
-      { rot: "Ampola 10 mg/mL — diluir 1 mL + 9 mL de SF = 1 mg/mL", conc: 1 },
-      { rot: "Ampola 1 mg/mL (2 mL) — sem diluir", conc: 1 },
+      { rot: "Ampola 10 mg/mL — diluir 1 mL + 9 mL de SF = 1 mg/mL", conc: 1, psSol: "da solução DILUÍDA: 1 mL da ampola de 10 mg/mL + 9 mL de SF = 1 mg/mL" },
+      { rot: "Ampola 1 mg/mL (2 mL) — sem diluir", conc: 1, psSol: "da ampola de 1 mg/mL, sem diluir" },
     ] },
 
   /* ---------- Antibióticos VO ---------- */
@@ -615,16 +615,25 @@ const MEDS = [
   /* ---------- Antibióticos IV / IM ---------- */
   { cat: "Antibióticos IV/IM", nome: "Penicilina benzatina", via: "IM", apres: "Frasco 600.000 ou 1.200.000 UI",
     faixas: [ { ate: 20, txt: "600.000 UI" }, { ate: Infinity, txt: "1.200.000 UI" } ], freq: "dose única",
+    rx: { uso: "INJETÁVEL", nome: "Benzilpenicilina benzatina 1.200.000 UI, frasco-ampola",
+      txt: w => "Aplicar " + (w < 20 ? "600.000 UI (metade do frasco de 1.200.000 UI)" : "1.200.000 UI (1 frasco)") + " por via intramuscular profunda, em dose única. Aplicar em serviço de saúde." },
     obs: "IM profunda. Corte de 20 kg conforme as Diretrizes Brasileiras de Febre Reumática; a bula usa 27 kg. Suspensão pronta de 1.200.000 UI em 4 mL: 600.000 UI = 2 mL.",
     fonte: "Diretrizes Brasileiras de Febre Reumática (SBC/SBP/SBR); bula Benzetacil (agregador); RENAME 2024." },
   { cat: "Antibióticos IV/IM", nome: "Ceftriaxona — dose padrão", via: "IV / IM",
-    modo: "dose", min: 50, max: 75, maxDose: 2000, freq: "1x/dia", volSuf: " (preparo IV)",
-    tags: ["O volume é do preparo IV; no IM, seguir o diluente do frasco IM"],
-    obs: "Bula: 20–80 mg/kg 1x/dia (15 dias a 12 anos). Doses ≥ 50 mg/kg: infundir em pelo menos 30 min. Não reconstituir nem diluir com Ringer ou soluções com cálcio; contraindicada no neonato que recebe cálcio IV. IM: diluir em lidocaína 1% sem vasoconstritor (volume conforme a bula do frasco).",
-    fonte: "Bula Ceftriona (Fresenius, profissional); RENAME 2024.", nv: "Diluição IM e dose IM única na OMA.",
+    modo: "dose", min: 50, max: 75, maxDose: 2000, freq: "1x/dia",
+    tags: ["Frasco IM (com lidocaína) nunca vai na veia"],
+    obs: "Bula: 20–80 mg/kg 1x/dia (15 dias a 12 anos). Otite média aguda: 50 mg/kg (máx. 1 g) IM ou IV em dose única; na falha de amoxicilina + clavulanato, 50 mg/kg 1x/dia por 3 dias. Doses ≥ 50 mg/kg por via IV: infundir em pelo menos 30 min. Não reconstituir nem diluir com Ringer ou soluções com cálcio; contraindicada no neonato que recebe cálcio IV. IM: o frasco IM traz lidocaína 1% como diluente (1 g em 3,5 mL; 500 mg em 2 mL), aplicação profunda no glúteo, no máximo 1 g por local e por aplicação (por isso os frascos IM têm teto de 1 g); se o volume for grande para a musculatura da criança, dividir em dois locais; afastar alergia à lidocaína.",
+    fonte: "Bula Ceftriona (Fresenius, profissional); bula ceftriaxona IM (Eurofarma); AAP 2013 e protocolo de otite média aguda do Children's Hospital of Philadelphia (otite); RENAME 2024.",
+    nv: "Concentração do frasco IM depois de reconstituído (aproximada pelo volume final da bula americana: cerca de 4 mL para 1 g e 2,2 mL para 500 mg).",
+    rx: { uso: "INJETÁVEL", durs: [[3, "3 dias — otite com falha do antibiótico oral"], [1, "dose única — otite sem via oral"]],
+      txt: (w, i, m) => { const d = Math.min(50 * w, 1000), dur = (m.rx.durs[durSel[m.nome] || 0] || m.rx.durs[0])[0];
+        if (d > m.fr) return "[dose de " + fmt(d) + " mg: usar o frasco de 1 g]";
+        return "Aplicar " + fmt(d) + " mg (" + fmt(Math.round(d / m.conc * 10) / 10) + " mL da solução: 1 frasco de " + (m.fr === 1000 ? "1 g" : "500 mg") + " dissolvido nos " + (m.fr === 1000 ? "3,5" : "2") + " mL do diluente) por via intramuscular profunda, " + (dur === 1 ? "em dose única" : "1 vez ao dia, por " + dur + " dias (" + dur + " frascos)") + ". Aplicar em serviço de saúde."; } },
     aps: [
-      { rot: "Frasco 1 g + 10 mL de AD (≈ 95 mg/mL)", conc: 95 },
-      { rot: "Frasco 500 mg + 5 mL de AD (≈ 96 mg/mL)", conc: 96 },
+      { rot: "IV: frasco 1 g + 10 mL de AD (≈ 95 mg/mL)", conc: 95, vias: ["IV"] },
+      { rot: "IV: frasco 500 mg + 5 mL de AD (≈ 96 mg/mL)", conc: 96, vias: ["IV"] },
+      { rot: "IM: frasco 1 g + 3,5 mL de lidocaína 1% (≈ 250 mg/mL)", conc: 250, vias: ["IM"], fr: 1000, maxDose: 1000, rx: { nome: "Ceftriaxona 1 g, pó para solução injetável intramuscular (com diluente de lidocaína 1%)" } },
+      { rot: "IM: frasco 500 mg + 2 mL de lidocaína 1% (≈ 225 mg/mL)", conc: 225, vias: ["IM"], fr: 500, maxDose: 1000, rx: { nome: "Ceftriaxona 500 mg, pó para solução injetável intramuscular (com diluente de lidocaína 1%)" } },
     ] },
   { cat: "Antibióticos IV/IM", nome: "Ceftriaxona — meningite / infecção grave", via: "IV",
     modo: "dia", min: 100, max: 100, div: 2, maxDose: 2000, freq: "12/12 h",
@@ -785,17 +794,17 @@ const MEDS = [
     fonte: "Bula Dramin B6 DL (cópia em agregador). Não consta na RENAME 2024." },
 
   /* ---------- Corticoides ---------- */
-  { cat: "Corticoides", nome: "Prednisolona / prednisona", via: "VO",
+  { cat: "Corticoides", nome: "Prednisolona / prednisona", via: "VO", unid: true,
     modo: "dose", min: 1, max: 2, freq: "1x/dia por 3–5 dias",
     teto: (w, i) => i != null ? (i < 24 ? 20 : i < 72 ? 30 : 40) : (w < 12 ? 20 : w < 20 ? 30 : 40),
     obs: "Asma (GINA): teto de 20 mg em < 2 anos, 30 mg de 2 a 5 anos e 40 mg de 6 a 11 anos. Sem idade informada, o teto é estimado pelo peso. Prednisona e prednisolona têm a mesma dose em mg.",
     fonte: "GINA 2026; RENAME 2024.",
     rx: { alvo: 1, vezes: 1, int: "1 vez ao dia, pela manhã", durs: [[5, "5 dias"], [3, "3 dias"]] },
     aps: [
-      { rot: "Prednisolona solução 3 mg/mL", conc: 3, rx: { nome: "Fosfato sódico de prednisolona 3 mg/mL, solução oral" } },
-      { rot: "Prednisolona solução 1 mg/mL", conc: 1, rx: { nome: "Fosfato sódico de prednisolona 1 mg/mL, solução oral" } },
-      { rot: "Prednisona comprimido 20 mg", forma: "comprimido", mg: 20, rx: { nome: "Prednisona 20 mg, comprimido" } },
-      { rot: "Prednisona comprimido 5 mg", forma: "comprimido", mg: 5, rx: { nome: "Prednisona 5 mg, comprimido" } },
+      { rot: "Prednisolona solução 3 mg/mL", conc: 3, psNome: "Prednisolona", rx: { nome: "Fosfato sódico de prednisolona 3 mg/mL, solução oral" } },
+      { rot: "Prednisolona solução 1 mg/mL", conc: 1, psNome: "Prednisolona", rx: { nome: "Fosfato sódico de prednisolona 1 mg/mL, solução oral" } },
+      { rot: "Prednisona comprimido 20 mg", forma: "comprimido", mg: 20, psNome: "Prednisona", rx: { nome: "Prednisona 20 mg, comprimido" } },
+      { rot: "Prednisona comprimido 5 mg", forma: "comprimido", mg: 5, psNome: "Prednisona", rx: { nome: "Prednisona 5 mg, comprimido" } },
     ] },
   { cat: "Corticoides", nome: "Dexametasona — crupe", via: "VO / IM / IV",
     modo: "dose", min: 0.15, max: 0.6, maxDose: 10, freq: "dose única",
@@ -812,7 +821,7 @@ const MEDS = [
     fonte: "SBPT 2012; protocolo de asma da SMSA-BH; BTS/SIGN; RENAME 2024.", nv: "Volume de diluente do frasco e uso na anafilaxia." },
 
   /* ---------- Inalatórios ---------- */
-  { cat: "Inalatórios", nome: "Salbutamol spray — crise", via: "Inalatória", apres: "100 mcg/jato, com espaçador (máscara em < 4–5 anos)",
+  { cat: "Inalatórios", nome: "Salbutamol spray — crise", via: "Inalatória", unid: true, apres: "100 mcg/jato, com espaçador (máscara em < 4–5 anos)",
     fn: w => { const j = Math.min(10, Math.max(4, Math.round(w / 3)));
       return [["Dose", j + " jatos (" + fmt(j * 100) + " mcg)"], ["Frequência", "a cada 20 min, até 3x na 1ª hora"]]; },
     obs: "1 jato a cada 2–3 kg, com mínimo de 4 e máximo de 10 jatos. GINA: 4 jatos (4–6 se moderada a grave) em ≤ 5 anos. Um jato por vez, agitando o frasco.",
@@ -912,7 +921,7 @@ const MEDS = [
     freq: "repetir a cada 5–15 min se necessário",
     obs: "Face anterolateral da coxa. Teto de 0,3 mg em crianças e de 0,5 mg em adolescentes e adultos.",
     fonte: "SBP, Guia Prático de Anafilaxia 2021; RENAME 2024." },
-  { cat: "Emergência", nome: "Adrenalina — PCR", via: "IV / IO", apres: "Diluir 1 ampola (1 mg) + 9 mL de SF = 0,1 mg/mL (1:10.000)",
+  { cat: "Emergência", nome: "Adrenalina — PCR", via: "IV / IO", apres: "Diluir 1 ampola (1 mg) + 9 mL de SF = 0,1 mg/mL (1:10.000)", psNome: "Adrenalina diluída 1:10.000",
     modo: "dose", min: 0.01, max: 0.01, conc: 0.1, maxDose: 1, freq: "a cada 3–5 min",
     obs: "Volume calculado para a solução DILUÍDA: 0,1 mL/kg. Flush de SF após cada dose.",
     fonte: "SBC, Atualização da Diretriz de RCP 2019." },
@@ -926,11 +935,12 @@ const MEDS = [
     fonte: "AES 2016 (texto da diretriz)." },
   { cat: "Emergência", nome: "Midazolam — crise convulsiva", via: "IM / IV / IN",
     modo: "dose", min: 0.1, max: 0.2, maxDose: 10, freq: "pode repetir 1x após 5–10 min", tags: ["Fora de bula"],
+    doseVia: { IM: [0.2, 0.2], IN: [0.2, 0.2] },
     obs: "Sem acesso: IM 0,2 mg/kg (AES: 5 mg de 13 a 40 kg; 10 mg acima de 40 kg) ou intranasal/bucal 0,2 mg/kg. IV: 0,1–0,2 mg/kg. Risco de depressão respiratória.",
     fonte: "AES 2016 (texto da diretriz); bula Dormire (Cristália).", nv: "Dose IV de 0,1–0,2 mg/kg.",
     aps: [
       { rot: "Ampola 5 mg/mL (3 mL = 15 mg; 10 mL = 50 mg)", conc: 5 },
-      { rot: "Ampola 1 mg/mL (5 mL)", conc: 1 },
+      { rot: "Ampola 1 mg/mL (5 mL) — só para a via IV", conc: 1, vias: ["IV"] },
     ] },
   { cat: "Emergência", nome: "Fenitoína — ataque", via: "IV", apres: "Ampola 50 mg/mL (5 mL = 250 mg)",
     modo: "dose", min: 20, max: 20, conc: 50, maxDose: 1000, freq: "dose de ataque",
@@ -941,17 +951,26 @@ const MEDS = [
     tags: ["Ampola de 200 mg/mL é IM: não usar no cálculo"],
     obs: "Bula: infundir em 10–15 min, sempre abaixo de 60 mg/min. Referências pediátricas limitam a 1 mg/kg/min: nesse limite, 20 mg/kg levam 20 min. Acima de 600 mg, os 60 mg/min também pedem mais de 10 min (1.000 mg: pelo menos 17 min). Na dúvida, o mais lento. Depressão respiratória e hipotensão, sobretudo após benzodiazepínico.",
     fonte: "Bula Fenocris (Cristália, profissional); RENAME 2024.", nv: "Teto de 1.000 mg; limite de 1 mg/kg/min (não consta na bula lida)." },
+  { cat: "Emergência", nome: "Sulfato de magnésio — asma grave", via: "IV",
+    modo: "dose", min: 50, max: 50, maxDose: 2000, freq: "dose única, em 20–60 min",
+    tags: ["Menor de 2 anos: pouca evidência", "Monitorar pressão arterial durante a infusão"],
+    obs: "Crise de asma grave sem resposta, na 1ª hora, a β2 inalado repetido, ipratrópio e corticoide sistêmico. Faixa descrita: 25–75 mg/kg; teto de 2 g. Diluir em SF 0,9% e infundir em 20 a 60 minutos (a via IV não aceita concentração acima de 20%; a ampola de 50% tem de ser diluída). Hipotensão e rubor durante a infusão: medir pressão e frequência cardíaca durante e por 1 hora depois; o protocolo citado recomenda dar junto um bólus de 10–20 mL/kg de SF (cautela se houver risco de sobrecarga). Fraqueza, arreflexia e depressão respiratória indicam intoxicação: parar e dar sal de cálcio injetável (gluconato de cálcio). A bula contraindica na insuficiência renal grave.",
+    fonte: "Protocolo de asma do Children's Minnesota (revisão de 10/2026); Irazuzta e Chiriboga, J Pediatr (Rio J) 2017; bula de sulfato de magnésio (Isofarma, cópia).", nv: "Recomendação da GINA (40–50 mg/kg, máx. 2 g, a partir de 2 anos): texto não aberto nesta conferência.",
+    aps: [
+      { rot: "MgSO₄ 10% (100 mg/mL; ampola 10 mL = 1 g)", conc: 100 },
+      { rot: "MgSO₄ 50% (500 mg/mL; ampola 10 mL = 5 g) — diluir antes", conc: 500, psFim: "diluir em SF 0,9% antes de infundir (no máximo 20%)" },
+    ] },
   { cat: "Emergência", nome: "Glicose — hipoglicemia", via: "IV / IO", un: "mL", modo: "dose",
     freq: "bólus; reavaliar a glicemia em 15 min",
     obs: "0,5–1 g/kg. No neonato e na hipoglicemia leve usa-se 2 mL/kg de SG 10% (0,2 g/kg). Preparar SG 10%: 1 parte de G50% + 4 partes de AD. Evitar G50% pura em crianças.",
     fonte: "SBC, Atualização da Diretriz de RCP 2019; RENAME 2024.", nv: "Dose de 2 mL/kg.",
     aps: [
-      { rot: "SG 10% (0,1 g/mL)", min: 5, max: 10 },
-      { rot: "SG 25% (0,25 g/mL)", min: 2, max: 4 },
+      { rot: "SG 10% (0,1 g/mL)", min: 5, max: 10, psNome: "Glicose 10%" },
+      { rot: "SG 25% (0,25 g/mL)", min: 2, max: 4, psNome: "Glicose 25%" },
     ] },
 
   /* ---------- Hidratação ---------- */
-  { cat: "Hidratação", nome: "Expansão volêmica — choque", via: "IV / IO", apres: "SF 0,9% ou Ringer lactato",
+  { cat: "Hidratação", nome: "Expansão volêmica — choque", via: "IV / IO", apres: "SF 0,9% ou Ringer lactato", psNome: "SF 0,9%",
     modo: "dose", min: 10, max: 20, un: "mL", freq: "em bólus; reavaliar e repetir",
     obs: "Reavaliar após cada alíquota (perfusão, ausculta, fígado). Na desidratação grave por diarreia, usar o Plano C.",
     fonte: "SBP 2021 (recomendações de PCR, resumindo a AHA 2020); RENAME 2024.", nv: "Tempo do bólus e volume reduzido na disfunção cardíaca." },
@@ -2122,13 +2141,22 @@ const ADULTO_PS = [
     ind: "Pneumonia comunitária, pielonefrite, meningite, infecção intra-abdominal (com metronidazol), gonorreia, doença inflamatória pélvica.",
     fx: [["Dose usual", "1–2 g IV 1 vez ao dia"], ["Meningite", "2 g IV a cada 12 h"], ["Gonorreia", "500 mg IM em dose única, mais azitromicina 1 g VO em dose única"], ["Pneumonia e pielonefrite", "1 g a cada 12 h ou 2 g 1 vez ao dia"]],
     obs: "Não misturar nem infundir com soluções que contenham cálcio (Ringer). A apresentação IM usa lidocaína 1% como diluente e nunca vai por via IV: afastar contraindicação à lidocaína; no máximo 1 g por local. Reação cruzada possível na alergia grave a penicilinas.",
-    ps: ["Ceftriaxona 1 g (1 fr) + AD 10 mL EV em 2–4 min", "Ceftriaxona 2 g (2 fr de 1 g) + SF 0,9% 100 mL EV em 30 min", "Ceftriaxona 1 g (1 fr IM) + lidocaína 1% 3,5 mL IM profunda", "Ceftriaxona 500 mg (1 fr IM) + lidocaína 1% 2 mL IM profunda"] },
+    ps: ["Ceftriaxona 1 g (1 fr) + AD 10 mL EV em 2–4 min", "Ceftriaxona 2 g (2 fr de 1 g) + SF 0,9% 100 mL EV em 30 min", "Ceftriaxona 1 g (1 fr IM) + lidocaína 1% 3,5 mL IM profunda", "Ceftriaxona 500 mg (1 fr IM) + lidocaína 1% 2 mL IM profunda"],
+    rx: { nome: "Ceftriaxona 1 g, pó para solução injetável intramuscular (com diluente de lidocaína 1%)", uso: "INJETÁVEL", ctrl: "atm", opc: [
+      ["1 g IM 1x/dia por 3 dias", "Aplicar 1 frasco (1 g), dissolvido no diluente próprio, por via intramuscular profunda, 1 vez ao dia, por 3 dias (3 frascos). Aplicar em serviço de saúde."],
+      ["1 g IM 1x/dia por 5 dias", "Aplicar 1 frasco (1 g), dissolvido no diluente próprio, por via intramuscular profunda, 1 vez ao dia, por 5 dias (5 frascos). Aplicar em serviço de saúde."],
+      ["1 g IM 1x/dia por 7 dias", "Aplicar 1 frasco (1 g), dissolvido no diluente próprio, por via intramuscular profunda, 1 vez ao dia, por 7 dias (7 frascos). Aplicar em serviço de saúde."],
+      ["1 g IM em dose única", "Aplicar 1 frasco (1 g), dissolvido no diluente próprio, por via intramuscular profunda, em dose única. Aplicar em serviço de saúde."]] } },
   { cat: "Antibióticos injetáveis", nome: "Penicilina benzatina", via: "IM", apres: "Frasco-ampola 1.200.000 UI (pó ou suspensão pronta de 4 mL)",
     sus: "consta na RENAME 2024 (Básico e Estratégico).", fonte: "PCDT de IST 2022; bula Benzetacil (cópia); IDSA 2012 (faringite).",
     ind: "Faringoamigdalite estreptocócica, profilaxia de febre reumática, sífilis.",
     fx: [["Faringoamigdalite", "1.200.000 UI IM em dose única"], ["Sífilis recente (primária, secundária, latente recente)", "2.400.000 UI IM em dose única (1.200.000 UI em cada glúteo)"], ["Sífilis tardia ou de duração ignorada", "2.400.000 UI IM por semana, por 3 semanas"]],
     obs: "IM profunda, nunca IV. Reação anafilática rara: ter adrenalina disponível. Na sífilis, pode ocorrer reação de Jarisch-Herxheimer.",
-    ps: ["Penicilina benzatina 1.200.000 UI (1 fr) IM profunda", "Penicilina benzatina 2.400.000 UI (2 fr; 1 em cada glúteo) IM profunda"] },
+    ps: ["Penicilina benzatina 1.200.000 UI (1 fr) IM profunda", "Penicilina benzatina 2.400.000 UI (2 fr; 1 em cada glúteo) IM profunda"],
+    rx: { nome: "Benzilpenicilina benzatina 1.200.000 UI, frasco-ampola", uso: "INJETÁVEL", ctrl: "atm", opc: [
+      ["1.200.000 UI em dose única", "Aplicar 1.200.000 UI (1 frasco) por via intramuscular profunda, em dose única. Aplicar em serviço de saúde."],
+      ["2.400.000 UI em dose única", "Aplicar 2.400.000 UI (2 frascos, 1 em cada glúteo) por via intramuscular profunda, em dose única. Aplicar em serviço de saúde."],
+      ["2.400.000 UI por semana, 3 semanas", "Aplicar 2.400.000 UI (2 frascos, 1 em cada glúteo) por via intramuscular profunda, 1 vez por semana, por 3 semanas (6 frascos). Aplicar em serviço de saúde."]] } },
   { cat: "Antibióticos injetáveis", nome: "Ampicilina + sulbactam", via: "IV", apres: "Frasco 3 g (2 g + 1 g); também 1,5 g",
     sus: "não consta na RENAME 2024; compra hospitalar.", fonte: "bula Unasyn injetável (cópia).", nv: "volume de diluente (a bula não fixa; na linha, vem entre colchetes para confirmar).",
     ind: "Pneumonia aspirativa, infecção de pele e partes moles, infecção intra-abdominal e ginecológica, mordeduras.",
@@ -2544,14 +2572,14 @@ const ADULTO_PS = [
     ] },
 
   /* ---------- Neurologia e psiquiatria ---------- */
-  { cat: "Neurologia e psiquiatria", nome: "Diazepam oral", via: "VO", apres: "Comprimidos de 5 e 10 mg",
+  { cat: "Psiquiatria", nome: "Diazepam oral", via: "VO", apres: "Comprimidos de 5 e 10 mg",
     sus: SUS_B, fonte: "bula de diazepam (cópia); Consenso sobre a Síndrome de Abstinência do Álcool (ABP); Portaria SVS/MS 344/1998, lista B1.",
     ind: "Crise de ansiedade, abstinência alcoólica leve a moderada, espasmo muscular (curto prazo).",
     fx: [["Ansiedade", "5–10 mg por dose"], ["Abstinência alcoólica, tratamento ambulatorial", "20 mg/dia, divididos, com retirada gradual em 1 semana"], ["Abstinência alcoólica, no hospital", "10–20 mg a cada hora, guiado pelos sintomas (escala CIWA-Ar)"]],
     obs: "Sedação e quedas, sobretudo em idosos (metade da dose). Depressão respiratória com álcool e opioides. Dependência: prescrever por poucos dias. Evitar na insuficiência hepática grave, na apneia do sono e na miastenia. Na abstinência alcoólica, associar tiamina.",
     ps: ["Diazepam 5 mg (1 cp de 5 mg) VO", "Diazepam 10 mg (1 cp de 10 mg) VO"],
     rx: { nome: "Diazepam 5 mg, comprimido", ctrl: "b1", opc: [["5 mg à noite por 5 dias", "Tomar 1 comprimido por via oral à noite por 5 dias. Não dirigir nem ingerir bebida alcoólica."], ["5 mg 12/12 h por 5 dias", "Tomar 1 comprimido por via oral de 12 em 12 horas por 5 dias. Não dirigir nem ingerir bebida alcoólica."]] } },
-  { cat: "Neurologia e psiquiatria", nome: "Clonazepam", via: "VO / sublingual",
+  { cat: "Psiquiatria", nome: "Clonazepam", via: "VO / sublingual",
     sus: "a solução oral de 2,5 mg/mL consta na RENAME 2024 (Básico); comprimidos e sublingual não.", fonte: "bula Rivotril (cópia); Portaria SVS/MS 344/1998, lista B1.",
     ind: "Crise de ansiedade e de pânico.",
     fx: [["Dose", "0,25–0,5 mg; pode repetir após 1 h"], ["Manutenção curta", "0,25 mg a cada 12 h, podendo subir; máx. usual 4 mg/dia"]],
@@ -2564,7 +2592,7 @@ const ADULTO_PS = [
       { rot: "Comprimidos de 0,5 e 2 mg", ps: ["Clonazepam 0,5 mg (1 cp de 0,5 mg) VO"],
         rx: { nome: "Clonazepam 0,5 mg, comprimido", ctrl: "b1", opc: [["0,5 mg à noite por 5 dias", "Tomar 1 comprimido por via oral à noite por 5 dias. Não dirigir nem ingerir bebida alcoólica."]] } },
     ] },
-  { cat: "Neurologia e psiquiatria", nome: "Haloperidol oral", via: "VO",
+  { cat: "Psiquiatria", nome: "Haloperidol oral", via: "VO",
     sus: SUS_B, fonte: "diretrizes brasileiras de agitação psicomotora (Baldaçara et al., Braz J Psychiatry 2019); bula de haloperidol (cópia); Portaria SVS/MS 344/1998, lista C1.",
     ind: "Agitação e sintomas psicóticos em paciente que aceita a via oral; delirium com agitação.",
     fx: [["Agitação", "5 mg (2,5 mg em quem nunca usou antipsicótico); repetir só após 8–12 h"], ["Idosos e delirium", "0,5–1 mg; máx. 5 mg/dia"], ["Máx.", "15 mg/dia"]],
@@ -2577,7 +2605,7 @@ const ADULTO_PS = [
       { rot: "Gotas 2 mg/mL (1 gota = 0,1 mg)", ps: ["Haloperidol 1 mg (10 gotas da solução de 2 mg/mL) VO", "Haloperidol 2,5 mg (25 gotas da solução de 2 mg/mL) VO"],
         rx: { nome: "Haloperidol 2 mg/mL, solução oral (gotas)", ctrl: "c1", opc: [["10 gotas à noite", "Tomar 10 gotas (1 mg) por via oral à noite, até a reavaliação."]] } },
     ] },
-  { cat: "Neurologia e psiquiatria", nome: "Midazolam IM — agitação", via: "IM", apres: "Ampolas de 15 mg/3 mL e 50 mg/10 mL (5 mg/mL); ampola de 5 mg/5 mL (1 mg/mL)",
+  { cat: "Psiquiatria", nome: "Midazolam IM — agitação", via: "IM", apres: "Ampolas de 15 mg/3 mL e 50 mg/10 mL (5 mg/mL); ampola de 5 mg/5 mL (1 mg/mL)",
     sus: "o injetável não consta na RENAME 2024; compra hospitalar.", fonte: "diretrizes brasileiras de agitação psicomotora (Baldaçara et al., 2019); bula Dormire (cópia).",
     ind: "Agitação psicomotora grave sem via oral, isolado ou associado ao haloperidol (uso fora de bula).",
     fx: [["Dose", "5 mg IM (2,5 mg em idosos e debilitados); pode repetir após 30 min"], ["Máx.", "15 mg"]],
@@ -2738,6 +2766,226 @@ const ADULTO_PS = [
     fx: [["Hemorragia digestiva alta (bula)", "80 mg IV em bólus; depois 8 mg/h em infusão contínua por 72 h"], ["Alternativa intermitente (ACG 2021)", "40 mg IV 2 a 4 vezes ao dia por 3 dias; o bólus inicial de 80 mg é opcional"], ["Outras indicações", "40 mg IV 1x/dia"]],
     obs: "Reconstituir cada frasco com os 10 mL do diluente. Bólus em no mínimo 2 min, ou diluído em 100 mL de SF 0,9% ou SG 5% em 15 min. Não misturar com outros medicamentos. Usar em até 12 h depois de reconstituído. Infusão de 8 mg/h (cálculo): 2 frascos (80 mg em 20 mL) + 100 mL de SF = 120 mL, a 12 mL/h; cada bolsa dura 10 h. A ESGE prefere a infusão contínua; a ACG aceita contínua ou intermitente. Não atrasa a endoscopia. Passar para via oral assim que possível.",
     ps: ["Pantoprazol 80 mg (2 fr, cada um em 10 mL do diluente) EV em bólus lento, em no mínimo 2 min", "Pantoprazol 80 mg (2 fr reconstituídos) + SF 0,9% 100 mL EV em BIC a 12 mL/h (8 mg/h) por 72 h, trocando a solução a cada 10 h", "Pantoprazol 40 mg (1 fr em 10 mL do diluente) EV em bólus lento, em no mínimo 2 min, de 12/12 h por 3 dias"] },
+
+  /* ---------- Lote de 20/12/2026: alergia, enxaqueca, psicotrópicos e anticonvulsivantes ---------- */
+  { cat: "Alergia", nome: "Dexclorfeniramina + betametasona", via: "VO",
+    sus: SUS_N, fonte: "bula Celestamine (cópia).",
+    ind: "Urticária, dermatite alérgica ou de contato, rinite alérgica e outras reações alérgicas que pedem corticoide por poucos dias.",
+    fx: [["Adultos e maiores de 12 anos", "1–2 comprimidos, ou 5–10 mL do xarope, 3 a 4 vezes ao dia"], ["Máx.", "8 comprimidos ou 40 mL do xarope por dia"]],
+    obs: "Associação de anti-histamínico sedativo com corticoide (betametasona 0,25 mg por comprimido): usar pelo menor tempo possível e reduzir a dose assim que houver melhora. Sedação: orientar a não dirigir. Cautela em diabetes, hipertensão, úlcera péptica, glaucoma e idosos. Contraindicada na infecção fúngica sistêmica e com IMAO. Em crianças, usar a aba Pediatria.",
+    aps: [
+      { rot: "Comprimido 2 mg + 0,25 mg", ps: ["Dexclorfeniramina 2 mg + betametasona 0,25 mg (1 cp) VO"],
+        rx: { nome: "Maleato de dexclorfeniramina 2 mg + betametasona 0,25 mg, comprimido", opc: [["1 cp de 8/8 h por 5 dias", "Tomar 1 comprimido por via oral de 8 em 8 horas por 5 dias. Pode causar sono: não dirigir."], ["1 cp de 12/12 h por 5 dias", "Tomar 1 comprimido por via oral de 12 em 12 horas por 5 dias. Pode causar sono: não dirigir."]] } },
+      { rot: "Xarope 2 mg + 0,25 mg por 5 mL",
+        rx: { nome: "Maleato de dexclorfeniramina 2 mg/5 mL + betametasona 0,25 mg/5 mL, xarope", opc: [["5 mL de 8/8 h por 5 dias", "Tomar 5 mL por via oral de 8 em 8 horas por 5 dias. Pode causar sono: não dirigir."]] } },
+    ] },
+  { cat: "Cefaleia e enxaqueca", nome: "Naratriptana", via: "VO", apres: "Comprimido revestido 2,5 mg",
+    sus: SUS_N, fonte: "bula Naramig (cópia).",
+    ind: "Crise de enxaqueca, com ou sem aura.",
+    fx: [["Dose", "2,5 mg no início da crise"], ["Se a dor aliviou e voltou", "repetir 2,5 mg após no mínimo 4 h"], ["Máx.", "5 mg (2 comprimidos) em 24 h"], ["Insuficiência renal ou hepática leve a moderada", "máx. 2,5 mg (1 comprimido) em 24 h"], ["Sem alívio com a 1ª dose", "não repetir na mesma crise"]],
+    obs: "Início de ação mais lento e efeito mais longo que o do sumatriptano, com menos recorrência. Contraindicada em doença coronariana, infarto prévio, vasoespasmo, AVC ou AIT prévios, doença arterial periférica, hipertensão não controlada, insuficiência renal ou hepática grave e com ergotamina ou outro triptano nas últimas 24 h. A bula não recomenda acima de 65 anos. Risco de síndrome serotoninérgica com outros serotoninérgicos.",
+    ps: ["Naratriptana 2,5 mg (1 cp) VO"],
+    rx: { nome: "Cloridrato de naratriptana 2,5 mg, comprimido revestido", opc: [["Na crise", "Tomar 1 comprimido por via oral no início da crise de enxaqueca. Se a dor melhorar e voltar, pode repetir após 4 horas; se a primeira dose não aliviar, não repetir. Não passar de 2 comprimidos em 24 horas."]] } },
+
+  /* ---------- Neurologia e psiquiatria: ansiolíticos e hipnóticos ---------- */
+  { cat: "Psiquiatria", nome: "Alprazolam", via: "VO", apres: "Comprimidos de 0,25, 0,5, 1 e 2 mg",
+    sus: SUS_N, fonte: "bula Frontal (cópia); Portaria SVS/MS 344/1998, lista B1.",
+    ind: "Crise de ansiedade e transtorno de pânico (curto prazo).",
+    fx: [["Ansiedade", "0,25–0,5 mg, 3 vezes ao dia; máx. 4 mg/dia"], ["Idosos e debilitados", "0,25 mg, 2 a 3 vezes ao dia"], ["Pânico", "0,5–1 mg ao deitar ou 0,5 mg 3 vezes ao dia, com aumento gradual"]],
+    obs: "Sedação e quedas, sobretudo em idosos. Depressão respiratória com álcool e opioides. Meia-vida curta: maior risco de dependência e de sintomas entre as doses; prescrever por poucos dias e retirar aos poucos. Contraindicado na miastenia grave e no glaucoma de ângulo fechado; evitar com cetoconazol e itraconazol.",
+    ps: ["Alprazolam 0,25 mg (1 cp de 0,25 mg) VO", "Alprazolam 0,5 mg (1 cp de 0,5 mg) VO"],
+    rx: { nome: "Alprazolam 0,5 mg, comprimido", ctrl: "b1", opc: [["0,5 mg à noite por 5 dias", "Tomar 1 comprimido por via oral à noite por 5 dias. Não dirigir nem ingerir bebida alcoólica."], ["0,5 mg 12/12 h por 5 dias", "Tomar 1 comprimido por via oral de 12 em 12 horas por 5 dias. Não dirigir nem ingerir bebida alcoólica."]] } },
+  { cat: "Psiquiatria", nome: "Lorazepam", via: "VO", apres: "Comprimidos de 1 e 2 mg",
+    sus: SUS_N, fonte: "bula Lorax (cópia); Portaria SVS/MS 344/1998, lista B1.",
+    ind: "Ansiedade e insônia associada à ansiedade (curto prazo). Opção de benzodiazepínico no idoso e no hepatopata, por não ter metabólito ativo.",
+    fx: [["Ansiedade", "2–3 mg/dia, divididos em 2 a 3 tomadas (faixa de 1 a 10 mg/dia)"], ["Insônia", "1–2 mg ao deitar"], ["Idosos e debilitados", "metade da dose inicial; não passar de 2 mg/dia"]],
+    obs: "Sedação e quedas. Depressão respiratória com álcool e opioides. Dependência: prescrever por poucos dias. A bula contraindica em menores de 12 anos.",
+    ps: ["Lorazepam 1 mg (1 cp de 1 mg) VO", "Lorazepam 2 mg (1 cp de 2 mg) VO"],
+    rx: { nome: "Lorazepam 1 mg, comprimido", ctrl: "b1", opc: [["1 mg à noite por 5 dias", "Tomar 1 comprimido por via oral à noite por 5 dias. Não dirigir nem ingerir bebida alcoólica."], ["1 mg 12/12 h por 5 dias", "Tomar 1 comprimido por via oral de 12 em 12 horas por 5 dias. Não dirigir nem ingerir bebida alcoólica."]] } },
+  { cat: "Psiquiatria", nome: "Bromazepam", via: "VO", apres: "Comprimidos de 3 e 6 mg",
+    sus: SUS_N, fonte: "bula Lexotan (cópia); Portaria SVS/MS 344/1998, lista B1.",
+    ind: "Ansiedade, tensão e agitação (curto prazo).",
+    fx: [["Dose usual", "1,5–3 mg, até 3 vezes ao dia"], ["Casos graves (em geral no hospital)", "6–12 mg, 2 a 3 vezes ao dia"], ["Idosos", "doses menores"]],
+    obs: "Sedação e quedas. Depressão respiratória com álcool e opioides. Dependência: prescrever por poucos dias. Contraindicado na insuficiência respiratória grave, na insuficiência hepática grave e na apneia do sono.",
+    ps: ["Bromazepam 3 mg (1 cp de 3 mg) VO"],
+    rx: { nome: "Bromazepam 3 mg, comprimido", ctrl: "b1", opc: [["3 mg à noite por 5 dias", "Tomar 1 comprimido por via oral à noite por 5 dias. Não dirigir nem ingerir bebida alcoólica."], ["1,5 mg 12/12 h por 5 dias", "Tomar meio comprimido por via oral de 12 em 12 horas por 5 dias. Não dirigir nem ingerir bebida alcoólica."]] } },
+  { cat: "Psiquiatria", nome: "Zolpidem", via: "VO / sublingual",
+    sus: SUS_N, fonte: "bula Stilnox (cópia); RDC Anvisa 877/2024 (zolpidem passa a exigir Notificação de Receita B em qualquer dose).",
+    ind: "Insônia, por curto prazo (no máximo 4 semanas, incluída a retirada).",
+    fx: [["Dose", "10 mg imediatamente antes de deitar, em dose única na noite"], ["Idosos, debilitados e insuficiência hepática", "5 mg"], ["Máx.", "10 mg por noite"]],
+    obs: "Tomar já na cama, com 7 a 8 horas de sono pela frente. Sonambulismo e comportamentos complexos durante o sono (dirigir, comer) e amnésia: suspender se ocorrerem. Dependência e abuso: receita por poucos dias. Não associar a álcool nem a outros sedativos. Contraindicado na insuficiência respiratória grave ou aguda, na insuficiência hepática grave e em quem já teve comportamento complexo do sono com zolpidem. Cautela na apneia do sono e na miastenia grave.",
+    aps: [
+      { rot: "Comprimido revestido 10 mg", rx: { nome: "Hemitartarato de zolpidem 10 mg, comprimido revestido", ctrl: "b1", opc: [["10 mg ao deitar por 7 dias", "Tomar 1 comprimido por via oral imediatamente antes de deitar por 7 dias. Não ingerir bebida alcoólica; não dirigir na manhã seguinte se houver sonolência."], ["5 mg ao deitar por 7 dias", "Tomar meio comprimido por via oral imediatamente antes de deitar por 7 dias. Não ingerir bebida alcoólica; não dirigir na manhã seguinte se houver sonolência."]] } },
+      { rot: "Comprimido sublingual 5 mg", rx: { nome: "Hemitartarato de zolpidem 5 mg, comprimido sublingual", ctrl: "b1", opc: [["5 mg ao deitar por 7 dias", "Colocar 1 comprimido sob a língua imediatamente antes de deitar por 7 dias. Não ingerir bebida alcoólica; não dirigir na manhã seguinte se houver sonolência."]] } },
+    ] },
+
+  /* ---------- Antidepressivos ---------- */
+  { cat: "Psiquiatria", nome: "Sertralina", via: "VO", apres: "Comprimidos revestidos de 25, 50 e 100 mg",
+    sus: SUS_N, fonte: "bula Zoloft (cópia); Portaria SVS/MS 344/1998, lista C1.",
+    ind: "Depressão, transtorno de pânico, transtorno de ansiedade social, TOC e estresse pós-traumático.",
+    fx: [["Depressão e TOC", "50 mg, 1 vez ao dia"], ["Pânico, ansiedade social e estresse pós-traumático", "começar com 25 mg/dia; após 1 semana, 50 mg/dia"], ["Ajuste", "aumentos de 50 mg com intervalo mínimo de 1 semana; máx. 200 mg/dia"]],
+    obs: "Efeito antidepressivo em 2 a 4 semanas; náusea, diarreia, insônia e piora inicial da ansiedade são comuns no começo. Vigiar ideação suicida no início, sobretudo em jovens. Não associar a IMAO (intervalo de 14 dias) nem a pimozida; risco de síndrome serotoninérgica com tramadol, triptanos e linezolida; aumenta o risco de sangramento com anti-inflamatórios e anticoagulantes. Hiponatremia em idosos. Não suspender de uma vez.",
+    rx: { nome: "Cloridrato de sertralina 50 mg, comprimido revestido", ctrl: "c1", opc: [["25 mg por 7 dias, depois 50 mg", "Tomar meio comprimido (25 mg) por via oral pela manhã por 7 dias; depois, 1 comprimido (50 mg) pela manhã, até a reavaliação. Não interromper por conta própria."], ["50 mg pela manhã", "Tomar 1 comprimido por via oral pela manhã, até a reavaliação. Não interromper por conta própria."]] } },
+  { cat: "Psiquiatria", nome: "Fluoxetina", via: "VO",
+    sus: "a cápsula de 20 mg consta na RENAME 2024 (componente Básico).", fonte: "bula Prozac (cópia); Portaria SVS/MS 344/1998, lista C1.",
+    ind: "Depressão, TOC, bulimia nervosa e transtorno disfórico pré-menstrual.",
+    fx: [["Depressão", "20 mg/dia, pela manhã"], ["Ajuste", "aumentar após algumas semanas se não houver resposta; doses acima de 80 mg/dia não foram avaliadas"], ["Bulimia", "60 mg/dia"]],
+    obs: "Meia-vida longa (metabólito ativo por semanas): a retirada é mais suave, mas as interações duram semanas depois de suspender. Inibe o CYP2D6: reduz o efeito do tamoxifeno e da codeína e eleva o nível de tricíclicos e de metoprolol. Não associar a IMAO nem a tioridazina (esperar 5 semanas depois de suspender a fluoxetina). Insônia e agitação: tomar pela manhã. Vigiar ideação suicida no início, sobretudo em jovens.",
+    aps: [
+      { rot: "Cápsula 20 mg", rx: { nome: "Cloridrato de fluoxetina 20 mg, cápsula", ctrl: "c1", opc: [["20 mg pela manhã", "Tomar 1 cápsula por via oral pela manhã, até a reavaliação. Não interromper por conta própria."]] } },
+      { rot: "Solução oral (gotas) 20 mg/mL", rx: { nome: "Cloridrato de fluoxetina 20 mg/mL, solução oral (gotas)", ctrl: "c1", opc: [["20 mg (1 mL) pela manhã", "Tomar 1 mL (20 mg), medido no conta-gotas ou na seringa do frasco, por via oral pela manhã, até a reavaliação. Não interromper por conta própria."]] } },
+    ] },
+  { cat: "Psiquiatria", nome: "Escitalopram", via: "VO",
+    sus: SUS_N, fonte: "bula Lexapro (cópia); Portaria SVS/MS 344/1998, lista C1.",
+    ind: "Depressão, transtorno de pânico, ansiedade generalizada, ansiedade social e TOC.",
+    fx: [["Depressão e ansiedade", "10 mg, 1 vez ao dia; máx. 20 mg/dia"], ["Pânico", "começar com 5 mg/dia na 1ª semana; depois 10 mg/dia"], ["Acima de 65 anos e insuficiência hepática", "começar com 5 mg/dia; máx. 10 mg/dia"]],
+    obs: "Prolonga o QT de forma dependente da dose: contraindicado no QT longo e com outras drogas que o prolongam; corrigir potássio e magnésio antes. Não associar a IMAO (intervalo de 14 dias). Náusea e piora inicial da ansiedade nas primeiras semanas; hiponatremia em idosos; sangramento com anti-inflamatórios e anticoagulantes. Não suspender de uma vez.",
+    aps: [
+      { rot: "Comprimidos revestidos de 10, 15 e 20 mg", rx: { nome: "Oxalato de escitalopram 10 mg, comprimido revestido", ctrl: "c1", opc: [["5 mg por 7 dias, depois 10 mg", "Tomar meio comprimido (5 mg) por via oral 1 vez ao dia por 7 dias; depois, 1 comprimido (10 mg) 1 vez ao dia, até a reavaliação. Não interromper por conta própria."], ["10 mg 1x/dia", "Tomar 1 comprimido por via oral 1 vez ao dia, até a reavaliação. Não interromper por conta própria."]] } },
+      { rot: "Gotas 20 mg/mL (1 gota = 1 mg)", rx: { nome: "Oxalato de escitalopram 20 mg/mL, solução oral (gotas)", ctrl: "c1", opc: [["5 gotas por 7 dias, depois 10 gotas", "Tomar 5 gotas (5 mg) por via oral 1 vez ao dia por 7 dias; depois, 10 gotas (10 mg) 1 vez ao dia, até a reavaliação. Não interromper por conta própria."]] } },
+    ] },
+  { cat: "Psiquiatria", nome: "Amitriptilina", via: "VO", apres: "Comprimidos de 25 e 75 mg",
+    sus: SUS_B, fonte: "bula Amytril (Cristália, profissional); Portaria SVS/MS 344/1998, lista C1.", nv: "início com 25 mg ao deitar na depressão e doses baixas para dor crônica e profilaxia de cefaleia (prática e uso fora de bula; a bula começa com 75 mg/dia).",
+    ind: "Depressão. Fora de bula: dor neuropática, fibromialgia e profilaxia de enxaqueca e de cefaleia tensional.",
+    fx: [["Depressão (bula, ambulatorial)", "75 mg/dia, divididos, ou 50–100 mg ao deitar; manutenção de 50–100 mg/dia; máx. 150 mg/dia"], ["Início gradual (prática)", "25 mg ao deitar, subindo a cada 3 a 7 dias"], ["Dor crônica e profilaxia de cefaleia (fora de bula)", "12,5–25 mg ao deitar (meio a 1 comprimido de 25 mg), subindo devagar até 25–75 mg"], ["Idosos e adolescentes (bula)", "10–50 mg/dia"]],
+    obs: "Efeitos anticolinérgicos (boca seca, constipação, retenção urinária, confusão em idosos), sedação, ganho de peso e hipotensão postural. Cardiotóxica na superdose: evitar em risco de suicídio e fornecer poucos comprimidos. Contraindicada no infarto recente, em bloqueios de condução e arritmias, no glaucoma de ângulo fechado e com IMAO. Pedir ECG acima de 40 anos ou com cardiopatia.",
+    rx: { nome: "Cloridrato de amitriptilina 25 mg, comprimido", ctrl: "c1", opc: [["25 mg ao deitar", "Tomar 1 comprimido por via oral à noite, ao deitar, até a reavaliação. Pode causar sono e boca seca."], ["12,5 mg ao deitar", "Tomar meio comprimido por via oral à noite, ao deitar, até a reavaliação. Pode causar sono e boca seca."]] } },
+  { cat: "Psiquiatria", nome: "Nortriptilina", via: "VO", apres: "Cápsulas de 10, 25, 50 e 75 mg",
+    sus: SUS_B, fonte: "bula Pamelor (cópia); Portaria SVS/MS 344/1998, lista C1.", nv: "uso na dor neuropática (fora de bula).",
+    ind: "Depressão. Fora de bula: dor neuropática. Tricíclico mais bem tolerado no idoso (menos hipotensão e efeito anticolinérgico que a amitriptilina).",
+    fx: [["Adultos", "25 mg, 3 a 4 vezes ao dia, ou a dose total 1 vez ao dia; máx. 150 mg/dia"], ["Idosos e adolescentes", "30–50 mg/dia, em dose única ou dividida"], ["Início prático", "10–25 mg ao deitar, subindo a cada 3 a 7 dias"]],
+    obs: "Mesmas cautelas dos tricíclicos: cardiotóxica na superdose, contraindicada no infarto recente e com IMAO; cautela em arritmias, glaucoma de ângulo fechado e retenção urinária.",
+    rx: { nome: "Cloridrato de nortriptilina 25 mg, cápsula", ctrl: "c1", opc: [["25 mg ao deitar", "Tomar 1 cápsula por via oral à noite, ao deitar, até a reavaliação."]] } },
+  { cat: "Psiquiatria", nome: "Venlafaxina", via: "VO", apres: "Cápsulas de liberação prolongada de 37,5, 75 e 150 mg",
+    sus: SUS_N, fonte: "bula Efexor XR (cópia); Portaria SVS/MS 344/1998, lista C1.",
+    ind: "Depressão, ansiedade generalizada, ansiedade social e transtorno de pânico.",
+    fx: [["Dose inicial", "75 mg, 1 vez ao dia, com alimento (37,5 mg/dia na 1ª semana no pânico ou se houver intolerância)"], ["Ajuste", "aumentar conforme a resposta; máx. 225 mg/dia"], ["Ansiedade social", "75 mg/dia; sem benefício demonstrado com doses maiores"]],
+    obs: "Eleva a pressão arterial de forma dependente da dose: medir antes e durante o uso. Síndrome de retirada intensa: nunca suspender de uma vez. Não associar a IMAO. Náusea, sudorese e insônia são comuns. Engolir a cápsula inteira. Reduzir a dose na insuficiência renal e na hepática.",
+    rx: { nome: "Cloridrato de venlafaxina 75 mg, cápsula de liberação prolongada", ctrl: "c1", opc: [["75 mg 1x/dia", "Tomar 1 cápsula por via oral 1 vez ao dia, junto com alimento, sem abrir nem mastigar, até a reavaliação. Não interromper por conta própria."]] } },
+  { cat: "Psiquiatria", nome: "Trazodona", via: "VO", apres: "Comprimidos de 50 e 100 mg; comprimido de liberação prolongada de 150 mg",
+    sus: SUS_N, fonte: "bula Donaren (cópia); Portaria SVS/MS 344/1998, lista C1.", nv: "dose baixa para insônia (uso fora de bula).",
+    ind: "Depressão, com ou sem ansiedade. Fora de bula: insônia, em dose baixa.",
+    fx: [["Depressão", "começar com 50–150 mg/dia, divididos, após as refeições; aumentar 50 mg/dia a cada 3 a 4 dias"], ["Máx. em ambulatório", "400 mg/dia"], ["Insônia (fora de bula)", "50–100 mg ao deitar"]],
+    obs: "Sedação e hipotensão postural (tomar a maior parte à noite; cuidado com quedas em idosos). Priapismo é raro, mas é emergência: orientar a procurar atendimento. Prolonga o QT. Não associar a IMAO.",
+    rx: { nome: "Cloridrato de trazodona 50 mg, comprimido", ctrl: "c1", opc: [["50 mg ao deitar", "Tomar 1 comprimido por via oral à noite, ao deitar, após um lanche, até a reavaliação. Levantar devagar da cama."]] } },
+
+  /* ---------- Antipsicóticos e estabilizadores do humor (mesma classe de filtro dos antidepressivos) ---------- */
+  { cat: "Psiquiatria", nome: "Quetiapina", via: "VO", apres: "Comprimidos revestidos de 25, 100 e 200 mg (liberação imediata)",
+    sus: "consta na RENAME 2024 (componente Especializado, para as indicações dos protocolos do Ministério da Saúde).", fonte: "bula Seroquel (cópia); Portaria SVS/MS 344/1998, lista C1.", nv: "dose baixa para insônia ou agitação no idoso (uso fora de bula).",
+    ind: "Esquizofrenia; episódios de mania e de depressão do transtorno bipolar.",
+    fx: [["Esquizofrenia (2 tomadas ao dia)", "50 mg no 1º dia, 100 mg no 2º, 200 mg no 3º e 300 mg no 4º; usual 300–450 mg/dia; máx. 750 mg/dia"], ["Mania (2 tomadas ao dia)", "100 mg no 1º dia, 200 mg no 2º, 300 mg no 3º e 400 mg no 4º; usual 400–800 mg/dia"], ["Idosos e insuficiência hepática", "começar com 25 mg/dia e subir 25–50 mg por dia"]],
+    obs: "Sedação e hipotensão postural, sobretudo no início e em idosos. Ganho de peso, hiperglicemia e dislipidemia. Prolonga o QT. Em idosos com demência, os antipsicóticos aumentam a mortalidade: usar só se indispensável, na menor dose e pelo menor tempo.",
+    ps: ["Quetiapina 25 mg (1 cp de 25 mg) VO", "Quetiapina 50 mg (2 cp de 25 mg) VO"],
+    rx: { nome: "Hemifumarato de quetiapina 25 mg, comprimido revestido", ctrl: "c1", opc: [["25 mg à noite", "Tomar 1 comprimido por via oral à noite, até a reavaliação. Levantar devagar da cama."], ["25 mg 12/12 h", "Tomar 1 comprimido por via oral de 12 em 12 horas, até a reavaliação. Levantar devagar da cama."]] } },
+  { cat: "Psiquiatria", nome: "Risperidona", via: "VO",
+    sus: "consta na RENAME 2024 (componente Especializado, para as indicações dos protocolos do Ministério da Saúde).", fonte: "bula Risperdal (cópia); diretrizes brasileiras de agitação psicomotora (Baldaçara et al., Braz J Psychiatry 2019); Portaria SVS/MS 344/1998, lista C1.",
+    ind: "Esquizofrenia e outras psicoses; mania; agitação em paciente que aceita a via oral.",
+    fx: [["Esquizofrenia", "2 mg/dia no 1º dia e 4 mg/dia no 2º (1 ou 2 tomadas); usual 4–6 mg/dia; máx. 16 mg/dia"], ["Idosos e insuficiência renal ou hepática", "0,5 mg, 2 vezes ao dia, com aumentos de 0,5 mg"], ["Agitação (diretriz brasileira)", "2 mg por via oral"]],
+    obs: "Sintomas extrapiramidais acima de 6 mg/dia, hiperprolactinemia, hipotensão postural no início e ganho de peso. Em idosos com demência, os antipsicóticos aumentam a mortalidade e o risco de AVC. Prolonga o QT.",
+    aps: [
+      { rot: "Comprimidos de 1, 2 e 3 mg", ps: ["Risperidona 2 mg (1 cp de 2 mg) VO", "Risperidona 1 mg (1 cp de 1 mg) VO"],
+        rx: { nome: "Risperidona 1 mg, comprimido revestido", ctrl: "c1", opc: [["1 mg à noite", "Tomar 1 comprimido por via oral à noite, até a reavaliação."], ["1 mg 12/12 h", "Tomar 1 comprimido por via oral de 12 em 12 horas, até a reavaliação."]] } },
+      { rot: "Solução oral 1 mg/mL", ps: ["Risperidona 2 mg (2 mL da solução de 1 mg/mL) VO", "Risperidona 1 mg (1 mL da solução de 1 mg/mL) VO"],
+        rx: { nome: "Risperidona 1 mg/mL, solução oral", ctrl: "c1", opc: [["1 mL à noite", "Tomar 1 mL (1 mg) por via oral à noite, até a reavaliação."], ["0,5 mL 12/12 h", "Tomar 0,5 mL (0,5 mg) por via oral de 12 em 12 horas, até a reavaliação."]] } },
+    ] },
+  { cat: "Psiquiatria", nome: "Olanzapina", via: "VO", apres: "Comprimidos de 2,5, 5 e 10 mg",
+    sus: "consta na RENAME 2024 (componente Especializado, para as indicações dos protocolos do Ministério da Saúde).", fonte: "bula Zyprexa (cópia); diretrizes brasileiras de agitação psicomotora (Baldaçara et al., 2019); Portaria SVS/MS 344/1998, lista C1.",
+    ind: "Esquizofrenia; mania; agitação em paciente que aceita a via oral.",
+    fx: [["Esquizofrenia", "10 mg, 1 vez ao dia; faixa de 5–20 mg/dia"], ["Mania", "15 mg/dia em monoterapia (10 mg/dia em associação)"], ["Idosos, mulheres não fumantes e insuficiência hepática", "considerar começar com 5 mg/dia"], ["Agitação (diretriz brasileira)", "10 mg por via oral"]],
+    obs: "Ganho de peso, hiperglicemia e dislipidemia importantes; sedação e hipotensão postural. No SUS só há os comprimidos de 5 e 10 mg. Não associar a benzodiazepínico injetável (depressão cardiorrespiratória). Em idosos com demência, os antipsicóticos aumentam a mortalidade e o risco de AVC.",
+    ps: ["Olanzapina 10 mg (1 cp de 10 mg) VO", "Olanzapina 5 mg (1 cp de 5 mg) VO"],
+    rx: { nome: "Olanzapina 5 mg, comprimido", ctrl: "c1", opc: [["5 mg à noite", "Tomar 1 comprimido por via oral à noite, até a reavaliação."], ["10 mg à noite", "Tomar 2 comprimidos (10 mg) por via oral à noite, até a reavaliação."]] } },
+  { cat: "Psiquiatria", nome: "Clorpromazina oral", via: "VO",
+    sus: SUS_B, fonte: "bula Amplictil (cópia); Portaria SVS/MS 344/1998, lista C1.",
+    ind: "Psicoses e agitação; soluço persistente; náusea e vômito refratários.",
+    fx: [["Adultos", "começar com 25–100 mg, repetidos 3 a 4 vezes ao dia se preciso; ajustar pela resposta"], ["Idosos", "1/3 a 1/2 da dose"], ["Soluço persistente", "25–50 mg, 3 a 4 vezes ao dia"]],
+    obs: "Sedação e hipotensão postural importantes; efeitos anticolinérgicos; sintomas extrapiramidais; prolonga o QT; baixa o limiar convulsivo; fotossensibilidade. Contraindicada no glaucoma de ângulo fechado, no risco de retenção urinária (próstata), com levodopa, no coma por álcool ou barbitúrico, na depressão grave do sistema nervoso central e na doença cardiovascular grave. Em idosos com demência, os antipsicóticos aumentam a mortalidade.",
+    aps: [
+      { rot: "Comprimidos de 25 e 100 mg", ps: ["Clorpromazina 25 mg (1 cp de 25 mg) VO"],
+        rx: { nome: "Cloridrato de clorpromazina 25 mg, comprimido", ctrl: "c1", opc: [["25 mg à noite", "Tomar 1 comprimido por via oral à noite, até a reavaliação. Levantar devagar da cama."], ["25 mg 8/8 h", "Tomar 1 comprimido por via oral de 8 em 8 horas, até a reavaliação. Levantar devagar da cama."]] } },
+      { rot: "Gotas 40 mg/mL (1 gota = 1 mg)", ps: ["Clorpromazina 25 mg (25 gotas da solução de 40 mg/mL) VO"],
+        rx: { nome: "Cloridrato de clorpromazina 40 mg/mL, solução oral (gotas)", ctrl: "c1", opc: [["25 gotas à noite", "Tomar 25 gotas (25 mg) por via oral à noite, até a reavaliação. Levantar devagar da cama."]] } },
+    ] },
+  { cat: "Psiquiatria", nome: "Levomepromazina", via: "VO",
+    sus: SUS_N, fonte: "bula Neozine (cópia); Portaria SVS/MS 344/1998, lista C1.", nv: "dose baixa noturna para insônia e agitação (prática corrente, fora do esquema da bula).",
+    ind: "Psicoses com agitação e ansiedade intensa; sedação; adjuvante na dor crônica.",
+    fx: [["Psiquiatria", "começar com 25–50 mg/dia, em 2 a 4 tomadas; aumentar aos poucos até 150–250 mg/dia"], ["Sedação noturna (prática)", "5–25 mg ao deitar"]],
+    obs: "É o antipsicótico mais sedativo e o que mais causa hipotensão postural: primeira dose com o paciente deitado; cuidado com quedas em idosos. Efeitos anticolinérgicos, prolongamento do QT e redução do limiar convulsivo. Contraindicada no glaucoma de ângulo fechado, no risco de retenção urinária, com antecedente de agranulocitose, no 1º trimestre da gestação, na amamentação e com outras drogas que causam torsades de pointes. Em idosos com demência, os antipsicóticos aumentam a mortalidade.",
+    aps: [
+      { rot: "Comprimidos de 25 e 100 mg", ps: ["Levomepromazina 25 mg (1 cp de 25 mg) VO"],
+        rx: { nome: "Maleato de levomepromazina 25 mg, comprimido", ctrl: "c1", opc: [["25 mg à noite", "Tomar 1 comprimido por via oral à noite, ao deitar, até a reavaliação. Levantar devagar da cama."]] } },
+      { rot: "Gotas 40 mg/mL (1 gota = 1 mg)", ps: ["Levomepromazina 10 mg (10 gotas da solução de 40 mg/mL) VO"],
+        rx: { nome: "Cloridrato de levomepromazina 40 mg/mL, solução oral (gotas)", ctrl: "c1", opc: [["10 gotas à noite", "Tomar 10 gotas (10 mg), diluídas em água, por via oral à noite, ao deitar, até a reavaliação. Levantar devagar da cama."]] } },
+    ] },
+  { cat: "Psiquiatria", nome: "Carbonato de lítio", via: "VO", apres: "Comprimido 300 mg; comprimido de liberação prolongada 450 mg",
+    sus: "o comprimido de 300 mg consta na RENAME 2024 (componente Básico).", fonte: "bula Carbolitium (cópia); Portaria SVS/MS 344/1998, lista C1.",
+    ind: "Mania e manutenção do transtorno bipolar; potencialização de antidepressivo.",
+    fx: [["Mania aguda", "600 mg, 3 vezes ao dia (litemia de 0,8–1,4 mEq/L, pela bula)"], ["Manutenção", "300 mg, 3 a 4 vezes ao dia (litemia de 0,6–1,2 mEq/L, pela bula)"], ["Litemia", "colher 12 h após a última dose, 5 a 7 dias depois de cada ajuste"]],
+    obs: "Janela terapêutica estreita. Intoxicação (tremor grosseiro, vômito, diarreia, ataxia, confusão) é favorecida por desidratação, dieta sem sal, diuréticos tiazídicos, anti-inflamatórios e inibidores da ECA ou bloqueadores da angiotensina. No pronto-socorro: não iniciar sem função renal, eletrólitos e TSH, e sem seguimento garantido; em quem já usa, dosar a litemia se houver sintomas. Teratogênico (anomalia de Ebstein). Hipotireoidismo e diabetes insípido nefrogênico no uso crônico.",
+    rx: { nome: "Carbonato de lítio 300 mg, comprimido", ctrl: "c1", opc: [["300 mg 12/12 h", "Tomar 1 comprimido por via oral de 12 em 12 horas, até a reavaliação. Manter boa ingestão de água e de sal; não usar anti-inflamatórios."], ["300 mg 8/8 h", "Tomar 1 comprimido por via oral de 8 em 8 horas, até a reavaliação. Manter boa ingestão de água e de sal; não usar anti-inflamatórios."]] } },
+
+  /* ---------- Anticonvulsivantes ---------- */
+  { cat: "Neurologia", nome: "Ácido valproico / valproato de sódio", via: "VO",
+    sus: SUS_B, fonte: "bulas Depakene (cópia) e Depakote (Abbott, profissional); Portaria SVS/MS 344/1998, lista C1.",
+    ind: "Epilepsia (crises generalizadas e focais); mania; profilaxia de enxaqueca (divalproato).",
+    fx: [["Epilepsia", "começar com 10–15 mg/kg/dia; aumentar 5–10 mg/kg/dia por semana; máx. 60 mg/kg/dia"], ["Doses acima de 250 mg/dia", "dividir em 2 a 3 tomadas"], ["Mania (divalproato)", "750 mg/dia, divididos, com aumento rápido conforme a resposta"]],
+    obs: "Teratogênico (defeitos do tubo neural e prejuízo do desenvolvimento): não iniciar em mulher que pode engravidar sem contracepção eficaz e sem alternativa; na profilaxia de enxaqueca é contraindicado na gravidez e na mulher em idade fértil sem contracepção eficaz. Contraindicado na doença hepática significativa, nos distúrbios do ciclo da ureia, na porfiria e nas doenças mitocondriais por mutação POLG. Hepatotoxicidade, pancreatite, trombocitopenia, hiperamonemia, ganho de peso e tremor. Eleva o nível da lamotrigina (reduzir a dose dela à metade) e do fenobarbital; os carbapenêmicos derrubam o nível do valproato. Tomar com alimento.",
+    aps: [
+      { rot: "Cápsula 250 mg (ácido valproico)", rx: { nome: "Ácido valproico 250 mg, cápsula", ctrl: "c1", opc: [["250 mg 12/12 h", "Tomar 1 cápsula por via oral de 12 em 12 horas, após as refeições, até a reavaliação."], ["250 mg 8/8 h", "Tomar 1 cápsula por via oral de 8 em 8 horas, após as refeições, até a reavaliação."]] } },
+      { rot: "Comprimido revestido 500 mg (valproato de sódio)", rx: { nome: "Valproato de sódio 500 mg, comprimido revestido", ctrl: "c1", opc: [["500 mg 12/12 h", "Tomar 1 comprimido por via oral de 12 em 12 horas, após as refeições, até a reavaliação."]] } },
+      { rot: "Xarope 50 mg/mL (250 mg/5 mL)", rx: { nome: "Valproato de sódio 50 mg/mL, xarope", ctrl: "c1", opc: [["5 mL 12/12 h", "Tomar 5 mL (250 mg) por via oral de 12 em 12 horas, após as refeições, até a reavaliação."]] } },
+    ] },
+  { cat: "Neurologia", nome: "Carbamazepina", via: "VO",
+    sus: SUS_B, fonte: "bula Tegretol (cópia); Portaria SVS/MS 344/1998, lista C1.",
+    ind: "Epilepsia focal e crises tônico-clônicas; neuralgia do trigêmeo; mania.",
+    fx: [["Epilepsia", "começar com 100–200 mg, 1 a 2 vezes ao dia; subir aos poucos até 400 mg, 2 a 3 vezes ao dia; máx. 1.600–2.000 mg/dia"], ["Neuralgia do trigêmeo", "200–400 mg/dia no início; usual 200 mg, 3 a 4 vezes ao dia; máx. 1.200 mg/dia; idosos: 100 mg, 2 vezes ao dia"]],
+    obs: "Tontura, diplopia, ataxia e sonolência no início (subir devagar). Hiponatremia, sobretudo em idosos. Reações cutâneas graves (Stevens-Johnson) nas primeiras semanas, com risco maior em portadores do HLA-B*1502 (ascendência asiática); leucopenia e hepatotoxicidade. Indutor enzimático forte: reduz o efeito de anticoncepcionais orais, varfarina e outros anticonvulsivantes. Piora crises de ausência e mioclônicas. Teratogênica. Contraindicada no bloqueio atrioventricular, com antecedente de depressão da medula óssea ou de porfiria hepática e com IMAO. O comprimido comum não deve ser partido para dar meia dose (a bula só admite metade no de liberação prolongada): para 100 mg, usar a suspensão.",
+    aps: [
+      { rot: "Comprimidos de 200 e 400 mg", rx: { nome: "Carbamazepina 200 mg, comprimido", ctrl: "c1", opc: [["200 mg à noite por 7 dias, depois 12/12 h", "Tomar 1 comprimido por via oral à noite por 7 dias; depois, 1 comprimido de 12 em 12 horas, até a reavaliação. Engolir o comprimido inteiro."], ["200 mg 12/12 h", "Tomar 1 comprimido por via oral de 12 em 12 horas, até a reavaliação. Engolir o comprimido inteiro."]] } },
+      { rot: "Suspensão oral 20 mg/mL (2%)", rx: { nome: "Carbamazepina 20 mg/mL, suspensão oral", ctrl: "c1", opc: [["5 mL 12/12 h", "Tomar 5 mL (100 mg) por via oral de 12 em 12 horas, até a reavaliação. Agitar o frasco antes de usar."]] } },
+    ] },
+  { cat: "Neurologia", nome: "Lamotrigina", via: "VO", apres: "Comprimidos de 25, 50 e 100 mg",
+    sus: "consta na RENAME 2024 (componente Especializado, para as indicações dos protocolos do Ministério da Saúde).", fonte: "bula Lamictal (cópia); Portaria SVS/MS 344/1998, lista C1.",
+    ind: "Epilepsia focal e generalizada; prevenção de episódios depressivos do transtorno bipolar.",
+    fx: [["Monoterapia", "25 mg/dia por 2 semanas; 50 mg/dia por mais 2 semanas; depois subir 50–100 mg a cada 1 a 2 semanas; manutenção de 100–200 mg/dia"], ["Com valproato", "metade: 25 mg em dias alternados por 2 semanas; 25 mg/dia por mais 2 semanas"], ["Com indutor (carbamazepina, fenitoína, fenobarbital), sem valproato", "50 mg/dia por 2 semanas; 100 mg/dia, em 2 tomadas, por mais 2 semanas"]],
+    obs: "Erupção cutânea grave (Stevens-Johnson) nas primeiras 8 semanas, mais provável com dose inicial alta, subida rápida ou valproato junto: nunca acelerar a titulação e mandar suspender e voltar diante de qualquer erupção. Parada por mais de 5 meias-vidas (cerca de 5 dias em monoterapia; menos com indutor, mais com valproato): recomeçar a titulação do início. Anticoncepcional com estrogênio reduz o nível da lamotrigina.",
+    rx: { nome: "Lamotrigina 25 mg, comprimido", ctrl: "c1", opc: [["25 mg 1x/dia por 14 dias (sem valproato)", "Tomar 1 comprimido por via oral 1 vez ao dia por 14 dias; a dose seguinte será definida na consulta de retorno. Suspender e procurar atendimento se surgirem manchas na pele, feridas na boca ou febre."], ["25 mg em dias alternados por 14 dias (com valproato)", "Tomar 1 comprimido por via oral em dias alternados (um dia sim, um dia não) por 14 dias; a dose seguinte será definida na consulta de retorno. Suspender e procurar atendimento se surgirem manchas na pele, feridas na boca ou febre."]] } },
+  { cat: "Neurologia", nome: "Fenobarbital oral", via: "VO",
+    sus: "o comprimido de 100 mg e as gotas de 40 mg/mL constam na RENAME 2024 (componente Básico); o comprimido de 50 mg não.", fonte: "bula Gardenal (cópia); Portaria SVS/MS 344/1998 (lista B1, com adendo que manda dispensar o fenobarbital com receita de controle especial em duas vias).",
+    ind: "Epilepsia (crises tônico-clônicas e focais).",
+    fx: [["Adultos", "2–3 mg/kg/dia (em geral 100–200 mg/dia), em dose única à noite ou dividida"], ["Crianças", "3–4 mg/kg/dia (aba Pediatria para a dose de ataque)"]],
+    obs: "Sedação, lentificação e, em idosos e crianças, agitação paradoxal. Indutor enzimático: reduz o efeito de anticoncepcionais orais, varfarina e outros anticonvulsivantes. Dependência; a retirada brusca precipita crises. Teratogênico: a bula pede contracepção eficaz durante o uso e por 2 meses depois, e o anticoncepcional hormonal perde efeito (preferir método não hormonal). Contraindicado na porfiria e na insuficiência respiratória, hepática ou renal grave. Potencializa álcool e outros depressores.",
+    aps: [
+      { rot: "Comprimidos de 50 e 100 mg", rx: { nome: "Fenobarbital 100 mg, comprimido", ctrl: "c1", opc: [["100 mg à noite", "Tomar 1 comprimido por via oral à noite, até a reavaliação. Não interromper por conta própria; não ingerir bebida alcoólica."]] } },
+      { rot: "Gotas 40 mg/mL (1 gota = 1 mg)", rx: { nome: "Fenobarbital 40 mg/mL, solução oral (gotas)", ctrl: "c1", opc: [["50 gotas à noite", "Tomar 50 gotas (50 mg), diluídas em água, por via oral à noite, até a reavaliação. Não interromper por conta própria."]] } },
+    ] },
+  { cat: "Neurologia", nome: "Levetiracetam", via: "VO",
+    sus: "consta na RENAME 2024 (componente Especializado, para as indicações dos protocolos do Ministério da Saúde).", fonte: "bula Keppra (cópia); Portaria SVS/MS 344/1998, lista C1.",
+    ind: "Epilepsia focal, mioclônica e tônico-clônica generalizada. Poucas interações: opção no idoso, no hepatopata e em quem usa muitos remédios.",
+    fx: [["Dose inicial", "250–500 mg, 2 vezes ao dia"], ["Ajuste", "aumentos de 500 mg, 2 vezes ao dia, a cada 2 a 4 semanas; máx. 1.500 mg, 2 vezes ao dia"], ["Insuficiência renal", "reduzir conforme a depuração de creatinina"]],
+    obs: "Irritabilidade, agressividade, depressão e, raramente, psicose: perguntar por sintomas psiquiátricos. Sonolência e tontura. Não suspender de uma vez. O comprimido de 500 mg existe como genérico e como Etira; a marca Keppra só tem 250 e 750 mg.",
+    aps: [
+      { rot: "Comprimidos revestidos de 250, 500 e 750 mg", rx: { nome: "Levetiracetam 500 mg, comprimido revestido", ctrl: "c1", opc: [["500 mg 12/12 h", "Tomar 1 comprimido por via oral de 12 em 12 horas, até a reavaliação. Não interromper por conta própria."]] } },
+      { rot: "Solução oral 100 mg/mL", rx: { nome: "Levetiracetam 100 mg/mL, solução oral", ctrl: "c1", opc: [["5 mL 12/12 h", "Tomar 5 mL (500 mg) por via oral de 12 em 12 horas, até a reavaliação. Não interromper por conta própria."]] } },
+    ] },
+  { cat: "Neurologia", nome: "Topiramato", via: "VO", apres: "Comprimidos de 25, 50 e 100 mg",
+    sus: "consta na RENAME 2024 (componente Especializado, para as indicações dos protocolos do Ministério da Saúde).", fonte: "bula Topamax (Janssen, profissional); Portaria SVS/MS 344/1998, lista C1.", nv: "carta da Anvisa de 06/2026 com novas restrições ao topiramato na gravidez (o documento não abriu nesta conferência).",
+    ind: "Epilepsia; profilaxia de enxaqueca.",
+    fx: [["Profilaxia de enxaqueca", "25 mg à noite na 1ª semana; aumentar 25 mg/dia por semana; alvo de 100 mg/dia, em 2 tomadas"], ["Epilepsia (monoterapia)", "25 mg à noite na 1ª semana; aumentar 25–50 mg/dia a cada 1 a 2 semanas; usual 100–200 mg/dia, em 2 tomadas"]],
+    obs: "Na profilaxia de enxaqueca, a bula CONTRAINDICA na gravidez e em mulher que pode engravidar sem método contraceptivo altamente eficaz; contraindicado também na amamentação. Teratogênico (fenda labial, baixo peso); acima de 200 mg/dia reduz o efeito do anticoncepcional oral. Parestesias, perda de peso, lentificação e dificuldade para achar palavras. Cálculo renal (orientar hidratação), acidose metabólica e, raramente, miopia aguda com glaucoma de ângulo fechado (dor ocular e visão turva: suspender).",
+    rx: { nome: "Topiramato 25 mg, comprimido revestido", ctrl: "c1", opc: [["25 mg à noite", "Tomar 1 comprimido por via oral à noite, até a reavaliação. Beber bastante água ao longo do dia."]] } },
+  { cat: "Neurologia", nome: "Gabapentina", via: "VO", apres: "Cápsulas de 300 e 400 mg",
+    sus: "consta na RENAME 2024 (componente Especializado, para as indicações dos protocolos do Ministério da Saúde).", fonte: "bula Neurontin (cópia); Portaria SVS/MS 344/1998, lista C1.",
+    ind: "Dor neuropática (neuralgia pós-herpética, neuropatia diabética); epilepsia focal (adjuvante).",
+    fx: [["Titulação", "300 mg 1 vez no 1º dia, 2 vezes no 2º e 3 vezes no 3º"], ["Usual", "900–1.800 mg/dia, em 3 tomadas; máx. 3.600 mg/dia"], ["Insuficiência renal", "reduzir conforme a depuração de creatinina"], ["Idosos", "começar com 300 mg à noite e subir mais devagar"]],
+    obs: "Sonolência, tontura e ataxia (quedas em idosos); edema periférico. Depressão respiratória quando associada a opioides ou em doença pulmonar. Potencial de abuso. Não suspender de uma vez. Antiácidos reduzem a absorção: separar por 2 horas.",
+    rx: { nome: "Gabapentina 300 mg, cápsula", ctrl: "c1", opc: [["Titulação até 300 mg 8/8 h", "Tomar 1 cápsula por via oral à noite no 1º dia; 1 cápsula de 12 em 12 horas no 2º dia; a partir do 3º dia, 1 cápsula de 8 em 8 horas, até a reavaliação. Pode causar sono e tontura."], ["300 mg à noite", "Tomar 1 cápsula por via oral à noite, até a reavaliação. Pode causar sono e tontura."]] } },
+  { cat: "Neurologia", nome: "Pregabalina", via: "VO", apres: "Cápsulas de 75 e 150 mg",
+    sus: SUS_N, fonte: "bula Lyrica (cópia); Portaria SVS/MS 344/1998, lista C1.",
+    ind: "Dor neuropática, fibromialgia, ansiedade generalizada e epilepsia focal (adjuvante).",
+    fx: [["Dose inicial", "75 mg, 2 vezes ao dia"], ["Ajuste", "150 mg, 2 vezes ao dia, após 3 a 7 dias; máx. 300 mg, 2 vezes ao dia"], ["Insuficiência renal", "reduzir conforme a depuração de creatinina"], ["Idosos", "começar com 75 mg à noite"]],
+    obs: "Tontura e sonolência (quedas em idosos), edema periférico, ganho de peso e visão turva. Depressão respiratória quando associada a opioides ou em doença pulmonar. Potencial de abuso e dependência. Retirar ao longo de pelo menos 1 semana.",
+    rx: { nome: "Pregabalina 75 mg, cápsula", ctrl: "c1", opc: [["75 mg à noite por 3 dias, depois 12/12 h", "Tomar 1 cápsula por via oral à noite por 3 dias; depois, 1 cápsula de 12 em 12 horas, até a reavaliação. Pode causar sono e tontura."], ["75 mg 12/12 h", "Tomar 1 cápsula por via oral de 12 em 12 horas, até a reavaliação. Pode causar sono e tontura."]] } },
 ];
 /* FASE2-FIM */
 const CATS_EMERG = ADULTO.map(m => m.cat).filter((c, k, a) => a.indexOf(c) === k);
@@ -3068,6 +3316,7 @@ const chaveInf = m => chave(m) + "|" + (apSel[chave(m)] || 0);
 /* Texto da dose desejada: o que foi digitado; se nada foi digitado e a infusão tem dose única (mínimo = máximo), essa dose. */
 const doseInf = m => { const t = infSel[chaveInf(m)]; return t != null ? t : m.inf.min === m.inf.max ? fmt3(m.inf.min) : ""; };
 const psSel = {};    // chave do medicamento -> índice da linha de conduta escolhida
+const psAssin = {};  // Pediatria: peso, idade e apresentação em que a linha foi escolhida; se mudarem, a escolha volta à primeira linha
 
 function fmt3(n) { return n.toLocaleString("pt-BR", { maximumSignificantDigits: 3 }); }
 function fmtPeso(n) { return n.toLocaleString("pt-BR", { maximumFractionDigits: 2 }); }   // o peso como foi digitado (150,01 não vira 150)
@@ -3098,6 +3347,48 @@ function linhasPS(m, w) {
     out.push(m.inf.ps + " EV em BIC a " + (ok ? fmt(Math.min(v, teto)) + " mL/h (" + dito + ")" : "___ mL/h"));
   }
   return out.map(t => t.toLocaleUpperCase("pt-BR"));
+}
+/* Pediatria: o item é feito na unidade? Os sem receita (injetáveis, nebulizações, hidratação venosa),
+   os de receita injetável (aplicados na unidade ou no posto) e os marcados com `unid`. */
+const usoUnidadePed = m0 => !m0.rx || m0.rx.uso === "INJETÁVEL" || !!m0.unid;
+/* Linhas de conduta da Pediatria, geradas da mesma conta que o cartão mostra (item já fundido por `efetivo`).
+   Uma linha por via e por extremo da faixa de dose; fora da faixa de peso ou abaixo da idade ou do peso mínimos, nenhuma. */
+/* A linha deste item muda com a idade (idade mínima, via só IM no lactente, tabela por idade)? Sem idade, não há linha. */
+const psPedIdade = (m, w) => !!(m.idadeMin || m.soIM || (m.fn && JSON.stringify(m.fn(w, 6, m)) !== JSON.stringify(m.fn(w, 200, m))));
+function linhasPSped(m, w, i) {
+  if (!w || w < 3 || w > 150) return [];
+  if (i == null && psPedIdade(m, w)) return [];
+  if ((m.idadeMin && i < m.idadeMin) || (m.pesoMin && w < m.pesoMin)) return [];
+  const nome = m.psNome || m.nome.split(" — ")[0], fim = m.psFim ? " — " + m.psFim : "", out = [];
+  let vias = m.vias || m.via.split(" / ");
+  if (m.soIM && (i < m.soIM || w < 9)) vias = vias.filter(v => v === "IM");
+  if (m.fn || m.faixas || m.min == null) {
+    const ls = calcular(m, w, i).linhas, d = ls.filter(l => l[0] === "Dose")[0], fq = ls.filter(l => l[0] === "Frequência")[0], freq = fq ? fq[1] : m.freq;
+    if (d && /não usar/.test(d[1])) return [];
+    vias.forEach(v => out.push((d ? nome + " " + d[1] + " " + v + (freq ? ", " + freq : "")
+      : m.nome + ": " + ls.map(l => l[0] + " " + l[1]).join("; ") + " " + v) + fim));
+  } else {
+    const un = m.un || "mg";
+    vias.forEach(v => {
+      /* doseVia: faixa própria de uma via (midazolam IM e intranasal usam só 0,2 mg/kg). */
+      const mv = m.doseVia && m.doseVia[v] ? Object.assign({}, m, { min: m.doseVia[v][0], max: m.doseVia[v][1] }) : m;
+      const f = faixaDose(mv, w, i);
+      let partes = [];
+      if (m.mg) {   // forma sólida: só por via oral, na unidade que cabe na faixa
+        const u = v === "VO" ? unidadesSolidas(mv, f, doseAlvo(mv, w, f)) : null;
+        if (u) partes = [fmt(u * m.mg) + " " + un + " (" + unidades(u, m.forma) + ")"];
+      } else if (m.gotas && m.conc) {   // gotas: a dose escrita é a das gotas inteiras, sem sair da faixa
+        const hi = Math.floor(f.b / m.conc * m.gotas + 1e-9), lo = Math.min(Math.max(1, Math.ceil(f.a / m.conc * m.gotas - 1e-9)), hi);
+        if (hi >= 1) partes = (lo === hi ? [hi] : [lo, hi]).map(g => g + (g === 1 ? " gota" : " gotas") + " (" + fmt(g / m.gotas * m.conc) + " " + un + "; solução de " + fmt(m.conc) + " " + un + "/mL)");
+      } else {
+        let doses = fmt(f.a) === fmt(f.b) ? [f.a] : [f.a, f.b];
+        if (m.fr) doses = doses.filter(d => d <= m.fr * 1.0001);   // a dose tem de caber no frasco escolhido
+        partes = doses.map(d => fmt(d) + " " + un + (m.conc ? " (" + fmt(d / m.conc) + " mL " + (m.psSol || "da solução de " + fmt(m.conc) + " " + un + "/mL") + ")" : ""));
+      }
+      partes.forEach(t => out.push(nome + " " + t + " " + v + (m.freq ? ", " + m.freq : "") + fim));
+    });
+  }
+  return out.map(t => t.toLocaleUpperCase("pt-BR")).filter((t, k, a) => a.indexOf(t) === k);
 }
 /* O item tem alguma linha de prescrição, em qualquer apresentação? */
 function temPS(m0) {
@@ -3162,10 +3453,12 @@ function instrucaoRx(m, ch) { const rx = m.rx; return rx.opc ? (rx.opc[opSel[ch]
 /* Partes da receita, na ordem em que são coladas no sistema do hospital: a comum (com os antimicrobianos),
    a de controle especial e uma para cada benzodiazepínico. Cada parte: { id, titulo (só para a tela), texto }. */
 function partesReceita(w, i) {
-  const ordem = ["ORAL", "INALATÓRIO", "NASAL", "OFTÁLMICO", "OTOLÓGICO", "TÓPICO", "VAGINAL", "RETAL"], comuns = [], c1 = [], b1 = [];
+  const ordem = ["ORAL", "INALATÓRIO", "NASAL", "OFTÁLMICO", "OTOLÓGICO", "TÓPICO", "VAGINAL", "RETAL", "INJETÁVEL"], comuns = [], c1 = [], b1 = [];
   MEDS.forEach(m0 => {
     if (!m0.rx || !selecionados[m0.nome]) return;
-    const m = efetivo(m0), it = itemReceita(m, w, i);
+    const m = efetivo(m0);
+    if (!m.rx.nome) return;   // apresentação sem receita (frasco de uso venoso)
+    const it = itemReceita(m, w, i);
     if (m.idadeMin && i != null && i < m.idadeMin) it.texto += "\n   [ATENÇÃO: abaixo da idade mínima (" + idadeTxt(m.idadeMin) + ")]";
     if (m.pesoMin && w && w < m.pesoMin) it.texto += "\n   [ATENÇÃO: abaixo do peso mínimo (" + fmt(m.pesoMin) + " kg)]";
     it.uso = m.rx.uso || "ORAL"; comuns.push(it);
@@ -3726,7 +4019,33 @@ const MARCAS = {
   "Polimixina B + neomicina + fluocinolona + lidocaína": ["Otosynalar"],
   "Enoxaparina — profilaxia de TEV": ["Clexane", "Versa", "Enoxalow"],
   "Fenitoína — manutenção": ["Hidantal", "Fenital"],
-  "Pantoprazol injetável": ["Pantozol"]
+  "Pantoprazol injetável": ["Pantozol"],
+  "Naratriptana": ["Naramig"],
+  "Alprazolam": ["Frontal", "Apraz"],
+  "Lorazepam": ["Lorax"],
+  "Bromazepam": ["Lexotan", "Somalium"],
+  "Zolpidem": ["Stilnox", "Lioram", "Patz SL"],
+  "Sertralina": ["Zoloft", "Assert", "Tolrest"],
+  "Fluoxetina": ["Prozac", "Daforin", "Fluxene"],
+  "Escitalopram": ["Lexapro", "Exodus", "Reconter"],
+  "Amitriptilina": ["Amytril"],
+  "Nortriptilina": ["Pamelor"],
+  "Venlafaxina": ["Efexor XR", "Venlift OD"],
+  "Trazodona": ["Donaren", "Donaren Retard"],
+  "Quetiapina": ["Seroquel"],
+  "Risperidona": ["Risperdal", "Zargus"],
+  "Olanzapina": ["Zyprexa", "Axonium"],
+  "Clorpromazina oral": ["Amplictil", "Longactil"],
+  "Levomepromazina": ["Neozine", "Levozine"],
+  "Carbonato de lítio": ["Carbolitium", "Carbolitium CR"],
+  "Ácido valproico / valproato de sódio": ["Depakene", "Depakote", "Valpakine"],
+  "Carbamazepina": ["Tegretol", "Tegretol CR"],
+  "Lamotrigina": ["Lamictal", "Lamitor", "Neural"],
+  "Fenobarbital oral": ["Gardenal", "Fenocris"],
+  "Levetiracetam": ["Keppra", "Etira"],
+  "Topiramato": ["Topamax", "Amato"],
+  "Gabapentina": ["Neurontin", "Gabaneurin"],
+  "Pregabalina": ["Lyrica", "Prebictal", "Dorene"]
 };
 /* MARCAS-FIM */
 const marcasDe = m => MARCAS[m.nome] || [];
@@ -3855,8 +4174,11 @@ function cartao(m0, w, i, pesoOk) {
     card.appendChild(seletor(m0.aps.map(a => a.rot), apSel[chave(m)] || 0, "Apresentação de " + m.nome, k => {
       /* Na Pediatria a receita é marcada pelo medicamento: trocar a apresentação trocaria o texto da receita sem aviso. */
       if (modoApp === "ped" && selecionados[m0.nome] && k !== (apSel[chave(m)] || 0) &&
-          !window.confirm("Este item já está na receita. Trocar a receita para “" + m0.aps[k].rot + "”?\n\nA dose e o volume da receita serão recalculados para essa apresentação. Cancelar mantém a apresentação atual.")) { render(); return; }
-      apSel[chave(m)] = k; if (modoApp === "ped") durSel[m.nome] = 0; render(); }));
+          !window.confirm(efetivo(m0, k).rx.nome ? "Este item já está na receita. Trocar a receita para “" + m0.aps[k].rot + "”?\n\nA dose e o volume da receita serão recalculados para essa apresentação. Cancelar mantém a apresentação atual."
+            : "Este item está na receita, e “" + m0.aps[k].rot + "” não tem receita.\n\nOK: trocar a apresentação e retirar o item da receita. Cancelar mantém a apresentação atual.")) { render(); return; }
+      apSel[chave(m)] = k; if (modoApp === "ped") durSel[m.nome] = 0;
+      if (modoApp === "ped" && selecionados[m0.nome] && !efetivo(m0).rx.nome) delete selecionados[m0.nome];   // a apresentação nova não tem receita
+      render(); }));
     if (r) card.appendChild(el("div", "apres", r));
   } else card.appendChild(el("div", "apres", m.apres + (r ? " — " + r : "")));
   if (marcasDe(m0).length) card.appendChild(el("div", "apres marcas", "Nomes comerciais: " + marcasDe(m0).join(", ") + " (confira forma e concentração)."));
@@ -3925,11 +4247,29 @@ function cartao(m0, w, i, pesoOk) {
       else if (!ls.length) b.appendChild(el("span", "tag warn", "Esta apresentação não tem linha de conduta"));
     }
   }
+  if (modoApp === "ped" && usoUnidadePed(m0)) {
+    const b = bloco("Na unidade");
+    const k = "P:" + chave(m), ls = pesoOk ? linhasPSped(m, w, i) : [], pv = el("div", "pslinha");
+    /* A escolha é guardada por posição: com outro peso, idade ou apresentação a mesma posição seria outra dose ou outra via. */
+    const assin = w + "|" + i + "|" + (apSel[chave(m)] || 0);
+    if (psAssin[k] !== assin) { psAssin[k] = assin; delete psSel[k]; }
+    const escolhida = () => ls[Math.min(psSel[k] || 0, ls.length - 1)] || "";
+    if (ls.length > 1) { const sp = seletor(ls, Math.min(psSel[k] || 0, ls.length - 1), "Linha para a conduta", n => { psSel[k] = n; pv.textContent = escolhida(); }); sp.className = "ps"; b.appendChild(sp); }
+    if (ls.length) { pv.textContent = escolhida(); b.appendChild(pv); }
+    const bc = el("button", "btn", "+ Conduta"); bc.type = "button"; bc.disabled = !ls.length;
+    bc.onclick = () => { const l = escolhida(); if (!l) return; bc.textContent = addConduta(l) ? "Adicionado à conduta ✓" : "Já está na conduta"; setTimeout(() => { bc.textContent = "+ Conduta"; }, 2000); };
+    b.appendChild(bc);
+    if (!ls.length) b.appendChild(el("span", "tag warn", !pesoOk ? "Digite o peso (3 a 150 kg) para gerar a linha da conduta"
+      : i == null && psPedIdade(m, w) ? "Informe a idade para gerar a linha da conduta"
+      : m.fr ? "A dose não cabe neste frasco ou está fora da idade ou do peso mínimos: sem linha de conduta"
+      : "Sem linha de conduta para este peso, idade ou apresentação"));
+    else b.appendChild(el("div", "nota", "A linha usa a dose calculada acima; confira e ajuste na Ficha se precisar."));
+  }
   if (m.rx) {
     const b = bloco("Para casa");
     if (m.rx.alvos)
       b.appendChild(seletor(m.rx.alvos.map(d => "Receita: " + d[1]), alvoSel[m.nome] || 0, "Dose na receita", k => { alvoSel[m.nome] = k; render(); }));
-    if (m.rx.durs && m.rx.durs.length > 1)
+    if (m.rx.durs && m.rx.durs.length > 1 && m.rx.nome)
       b.appendChild(seletor(m.rx.durs.map(d => "Receita: " + d[1]), durSel[m.nome] || 0, "Duração na receita", k => { durSel[m.nome] = k; render(); }));
     const ch = chaveRx(m0);
     if (m.rx.opc && m.rx.opc.length > 1)
@@ -4034,7 +4374,7 @@ function render() {
   const grupos = [];
   if (!soCategorias) catsMed().forEach(cat => {
     if (catAtual !== "Todos" && catAtual !== DOMI && catAtual !== cat) return;
-    const itens = listaAtual().filter(m => m.cat === cat && (catAtual !== DOMI || m.rx) &&
+    const itens = listaAtual().filter(m => m.cat === cat && (catAtual !== DOMI || (m.rx && m.rx.uso !== "INJETÁVEL")) &&
       (!q || casaBusca(q, m.nome, textoItem(m), marcasDe(m).join(" "))));
     if (itens.length) grupos.push({ cat: cat, itens: itens.map(m => ({ id: chave(m), m: m })) });
   });
