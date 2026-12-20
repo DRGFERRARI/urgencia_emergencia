@@ -452,7 +452,7 @@ const tetoDipirona = w => w < 9 ? 125 : w < 16 ? 250 : w < 24 ? 375 : w < 31 ? 5
 
 const MEDS = [
   /* ---------- Analgésicos / antitérmicos ---------- */
-  { cat: "Analgésicos", nome: "Dipirona oral", via: "VO",
+  { cat: "Analgésicos", nome: "Dipirona oral", via: "VO", unid: true,
     modo: "dose", min: 10, max: 25, teto: tetoDipirona, freq: "6/6 h (máx. 4x/dia)", idadeMin: 3, pesoMin: 5,
     obs: "Teto de dose única por faixa de peso, conforme a tabela da bula (5–8 kg: 5 gotas; 9–15 kg: 10; 16–23 kg: 15; 24–30 kg: 20; 31–45 kg: 30; 46–53 kg: 35; acima: 40). A regra de “1 gota/kg” ultrapassa esse teto em vários pesos. Não usar em < 3 meses ou < 5 kg.",
     fonte: "Bula Novalgina (cópia em agregador); RENAME 2024.",
@@ -468,7 +468,7 @@ const MEDS = [
     soIM: 12,
     obs: "Via IV só a partir de 1 ano e de 9 kg; em menor de 1 ano ou de 5 a 8 kg, apenas IM. De 5 a 8 kg, no máximo 0,2 mL (100 mg) por dose. Não usar em < 3 meses ou < 5 kg. IV lento (≤ 1 mL/min), diluído; risco de hipotensão. Teto por faixa de peso da bula.",
     fonte: "Bula Novalgina injetável (cópia em agregador); RENAME 2024." },
-  { cat: "Analgésicos", nome: "Paracetamol", via: "VO",
+  { cat: "Analgésicos", nome: "Paracetamol", via: "VO", unid: true,
     modo: "dose", min: 10, max: 15, teto: (w, i) => adol(i) ? 1000 : 467, tetoIdade: true,
     freq: "4/4 a 6/6 h (máx. 5 doses/dia)",
     obs: "Máx. 75 mg/kg/dia, sem passar de 4 g/dia. Em < 12 anos o teto de bula é 35 gotas por dose. Existem três concentrações líquidas (200, 100 e 32 mg/mL): cite sempre a concentração na receita. Em < 2 anos ou < 11 kg a bula pede orientação médica.",
@@ -482,7 +482,7 @@ const MEDS = [
       { rot: "Comprimido 500 mg (≥ 12 anos)", forma: "comprimido", mg: 500, idadeMin: 144, rx: { nome: "Paracetamol 500 mg, comprimido" } },
       { rot: "Comprimido 750 mg (≥ 12 anos)", forma: "comprimido", mg: 750, idadeMin: 144, rx: { nome: "Paracetamol 750 mg, comprimido" } },
     ] },
-  { cat: "Analgésicos", nome: "Ibuprofeno", via: "VO",
+  { cat: "Analgésicos", nome: "Ibuprofeno", via: "VO", unid: true,
     modo: "dose", min: 5, max: 10, teto: (w, i) => adol(i) ? 400 : 200, tetoIdade: true, freq: "6/6 a 8/8 h", idadeMin: 6,
     obs: "Em < 12 anos: máx. 200 mg por dose e 800 mg por dia (bula). Evitar na suspeita de dengue, na desidratação, na doença renal e no sangramento. Existe também frasco de gotas a 200 mg/mL (adulto): não confundir.",
     fonte: "Bula Alivium (cópia em agregador); RENAME 2024.",
@@ -615,16 +615,25 @@ const MEDS = [
   /* ---------- Antibióticos IV / IM ---------- */
   { cat: "Antibióticos IV/IM", nome: "Penicilina benzatina", via: "IM", apres: "Frasco 600.000 ou 1.200.000 UI",
     faixas: [ { ate: 20, txt: "600.000 UI" }, { ate: Infinity, txt: "1.200.000 UI" } ], freq: "dose única",
+    rx: { uso: "INJETÁVEL", nome: "Benzilpenicilina benzatina 1.200.000 UI, frasco-ampola",
+      txt: w => "Aplicar " + (w < 20 ? "600.000 UI (metade do frasco de 1.200.000 UI)" : "1.200.000 UI (1 frasco)") + " por via intramuscular profunda, em dose única. Aplicar em serviço de saúde." },
     obs: "IM profunda. Corte de 20 kg conforme as Diretrizes Brasileiras de Febre Reumática; a bula usa 27 kg. Suspensão pronta de 1.200.000 UI em 4 mL: 600.000 UI = 2 mL.",
     fonte: "Diretrizes Brasileiras de Febre Reumática (SBC/SBP/SBR); bula Benzetacil (agregador); RENAME 2024." },
   { cat: "Antibióticos IV/IM", nome: "Ceftriaxona — dose padrão", via: "IV / IM",
-    modo: "dose", min: 50, max: 75, maxDose: 2000, freq: "1x/dia", volSuf: " (preparo IV)",
-    tags: ["O volume é do preparo IV; no IM, seguir o diluente do frasco IM"],
-    obs: "Bula: 20–80 mg/kg 1x/dia (15 dias a 12 anos). Doses ≥ 50 mg/kg: infundir em pelo menos 30 min. Não reconstituir nem diluir com Ringer ou soluções com cálcio; contraindicada no neonato que recebe cálcio IV. IM: diluir em lidocaína 1% sem vasoconstritor (volume conforme a bula do frasco).",
-    fonte: "Bula Ceftriona (Fresenius, profissional); RENAME 2024.", nv: "Diluição IM e dose IM única na OMA.",
+    modo: "dose", min: 50, max: 75, maxDose: 2000, freq: "1x/dia",
+    tags: ["Frasco IM (com lidocaína) nunca vai na veia"],
+    obs: "Bula: 20–80 mg/kg 1x/dia (15 dias a 12 anos). Otite média aguda: 50 mg/kg (máx. 1 g) IM ou IV em dose única; na falha de amoxicilina + clavulanato, 50 mg/kg 1x/dia por 3 dias. Doses ≥ 50 mg/kg por via IV: infundir em pelo menos 30 min. Não reconstituir nem diluir com Ringer ou soluções com cálcio; contraindicada no neonato que recebe cálcio IV. IM: o frasco IM traz lidocaína 1% como diluente (1 g em 3,5 mL; 500 mg em 2 mL), aplicação profunda no glúteo, no máximo 1 g por local; afastar alergia à lidocaína.",
+    fonte: "Bula Ceftriona (Fresenius, profissional); bula ceftriaxona IM (Eurofarma); AAP 2013 e protocolo de otite média aguda do Children's Hospital of Philadelphia (otite); RENAME 2024.",
+    nv: "Concentração do frasco IM depois de reconstituído (aproximada pelo volume final da bula americana: cerca de 4 mL para 1 g e 2,2 mL para 500 mg).",
+    rx: { uso: "INJETÁVEL", durs: [[3, "3 dias — otite com falha do antibiótico oral"], [1, "dose única — otite sem via oral"]],
+      txt: (w, i, m) => { const d = Math.min(50 * w, 1000), dur = (m.rx.durs[durSel[m.nome] || 0] || m.rx.durs[0])[0];
+        if (d > m.fr) return "[dose de " + fmt(d) + " mg: usar o frasco de 1 g]";
+        return "Aplicar " + fmt(d) + " mg (" + fmt(Math.round(d / m.conc * 10) / 10) + " mL da solução: 1 frasco de " + (m.fr === 1000 ? "1 g" : "500 mg") + " dissolvido nos " + (m.fr === 1000 ? "3,5" : "2") + " mL do diluente) por via intramuscular profunda, " + (dur === 1 ? "em dose única" : "1 vez ao dia, por " + dur + " dias (" + dur + " frascos)") + ". Aplicar em serviço de saúde."; } },
     aps: [
-      { rot: "Frasco 1 g + 10 mL de AD (≈ 95 mg/mL)", conc: 95 },
-      { rot: "Frasco 500 mg + 5 mL de AD (≈ 96 mg/mL)", conc: 96 },
+      { rot: "IV: frasco 1 g + 10 mL de AD (≈ 95 mg/mL)", conc: 95, vias: ["IV"] },
+      { rot: "IV: frasco 500 mg + 5 mL de AD (≈ 96 mg/mL)", conc: 96, vias: ["IV"] },
+      { rot: "IM: frasco 1 g + 3,5 mL de lidocaína 1% (≈ 250 mg/mL)", conc: 250, vias: ["IM"], fr: 1000, rx: { nome: "Ceftriaxona 1 g, pó para solução injetável intramuscular (com diluente de lidocaína 1%)" } },
+      { rot: "IM: frasco 500 mg + 2 mL de lidocaína 1% (≈ 225 mg/mL)", conc: 225, vias: ["IM"], fr: 500, rx: { nome: "Ceftriaxona 500 mg, pó para solução injetável intramuscular (com diluente de lidocaína 1%)" } },
     ] },
   { cat: "Antibióticos IV/IM", nome: "Ceftriaxona — meningite / infecção grave", via: "IV",
     modo: "dia", min: 100, max: 100, div: 2, maxDose: 2000, freq: "12/12 h",
@@ -785,7 +794,7 @@ const MEDS = [
     fonte: "Bula Dramin B6 DL (cópia em agregador). Não consta na RENAME 2024." },
 
   /* ---------- Corticoides ---------- */
-  { cat: "Corticoides", nome: "Prednisolona / prednisona", via: "VO",
+  { cat: "Corticoides", nome: "Prednisolona / prednisona", via: "VO", unid: true,
     modo: "dose", min: 1, max: 2, freq: "1x/dia por 3–5 dias",
     teto: (w, i) => i != null ? (i < 24 ? 20 : i < 72 ? 30 : 40) : (w < 12 ? 20 : w < 20 ? 30 : 40),
     obs: "Asma (GINA): teto de 20 mg em < 2 anos, 30 mg de 2 a 5 anos e 40 mg de 6 a 11 anos. Sem idade informada, o teto é estimado pelo peso. Prednisona e prednisolona têm a mesma dose em mg.",
@@ -812,7 +821,7 @@ const MEDS = [
     fonte: "SBPT 2012; protocolo de asma da SMSA-BH; BTS/SIGN; RENAME 2024.", nv: "Volume de diluente do frasco e uso na anafilaxia." },
 
   /* ---------- Inalatórios ---------- */
-  { cat: "Inalatórios", nome: "Salbutamol spray — crise", via: "Inalatória", apres: "100 mcg/jato, com espaçador (máscara em < 4–5 anos)",
+  { cat: "Inalatórios", nome: "Salbutamol spray — crise", via: "Inalatória", unid: true, apres: "100 mcg/jato, com espaçador (máscara em < 4–5 anos)",
     fn: w => { const j = Math.min(10, Math.max(4, Math.round(w / 3)));
       return [["Dose", j + " jatos (" + fmt(j * 100) + " mcg)"], ["Frequência", "a cada 20 min, até 3x na 1ª hora"]]; },
     obs: "1 jato a cada 2–3 kg, com mínimo de 4 e máximo de 10 jatos. GINA: 4 jatos (4–6 se moderada a grave) em ≤ 5 anos. Um jato por vez, agitando o frasco.",
@@ -912,7 +921,7 @@ const MEDS = [
     freq: "repetir a cada 5–15 min se necessário",
     obs: "Face anterolateral da coxa. Teto de 0,3 mg em crianças e de 0,5 mg em adolescentes e adultos.",
     fonte: "SBP, Guia Prático de Anafilaxia 2021; RENAME 2024." },
-  { cat: "Emergência", nome: "Adrenalina — PCR", via: "IV / IO", apres: "Diluir 1 ampola (1 mg) + 9 mL de SF = 0,1 mg/mL (1:10.000)",
+  { cat: "Emergência", nome: "Adrenalina — PCR", via: "IV / IO", apres: "Diluir 1 ampola (1 mg) + 9 mL de SF = 0,1 mg/mL (1:10.000)", psNome: "Adrenalina diluída 1:10.000",
     modo: "dose", min: 0.01, max: 0.01, conc: 0.1, maxDose: 1, freq: "a cada 3–5 min",
     obs: "Volume calculado para a solução DILUÍDA: 0,1 mL/kg. Flush de SF após cada dose.",
     fonte: "SBC, Atualização da Diretriz de RCP 2019." },
@@ -946,12 +955,12 @@ const MEDS = [
     obs: "0,5–1 g/kg. No neonato e na hipoglicemia leve usa-se 2 mL/kg de SG 10% (0,2 g/kg). Preparar SG 10%: 1 parte de G50% + 4 partes de AD. Evitar G50% pura em crianças.",
     fonte: "SBC, Atualização da Diretriz de RCP 2019; RENAME 2024.", nv: "Dose de 2 mL/kg.",
     aps: [
-      { rot: "SG 10% (0,1 g/mL)", min: 5, max: 10 },
-      { rot: "SG 25% (0,25 g/mL)", min: 2, max: 4 },
+      { rot: "SG 10% (0,1 g/mL)", min: 5, max: 10, psNome: "Glicose 10%" },
+      { rot: "SG 25% (0,25 g/mL)", min: 2, max: 4, psNome: "Glicose 25%" },
     ] },
 
   /* ---------- Hidratação ---------- */
-  { cat: "Hidratação", nome: "Expansão volêmica — choque", via: "IV / IO", apres: "SF 0,9% ou Ringer lactato",
+  { cat: "Hidratação", nome: "Expansão volêmica — choque", via: "IV / IO", apres: "SF 0,9% ou Ringer lactato", psNome: "SF 0,9%",
     modo: "dose", min: 10, max: 20, un: "mL", freq: "em bólus; reavaliar e repetir",
     obs: "Reavaliar após cada alíquota (perfusão, ausculta, fígado). Na desidratação grave por diarreia, usar o Plano C.",
     fonte: "SBP 2021 (recomendações de PCR, resumindo a AHA 2020); RENAME 2024.", nv: "Tempo do bólus e volume reduzido na disfunção cardíaca." },
@@ -2122,13 +2131,22 @@ const ADULTO_PS = [
     ind: "Pneumonia comunitária, pielonefrite, meningite, infecção intra-abdominal (com metronidazol), gonorreia, doença inflamatória pélvica.",
     fx: [["Dose usual", "1–2 g IV 1 vez ao dia"], ["Meningite", "2 g IV a cada 12 h"], ["Gonorreia", "500 mg IM em dose única, mais azitromicina 1 g VO em dose única"], ["Pneumonia e pielonefrite", "1 g a cada 12 h ou 2 g 1 vez ao dia"]],
     obs: "Não misturar nem infundir com soluções que contenham cálcio (Ringer). A apresentação IM usa lidocaína 1% como diluente e nunca vai por via IV: afastar contraindicação à lidocaína; no máximo 1 g por local. Reação cruzada possível na alergia grave a penicilinas.",
-    ps: ["Ceftriaxona 1 g (1 fr) + AD 10 mL EV em 2–4 min", "Ceftriaxona 2 g (2 fr de 1 g) + SF 0,9% 100 mL EV em 30 min", "Ceftriaxona 1 g (1 fr IM) + lidocaína 1% 3,5 mL IM profunda", "Ceftriaxona 500 mg (1 fr IM) + lidocaína 1% 2 mL IM profunda"] },
+    ps: ["Ceftriaxona 1 g (1 fr) + AD 10 mL EV em 2–4 min", "Ceftriaxona 2 g (2 fr de 1 g) + SF 0,9% 100 mL EV em 30 min", "Ceftriaxona 1 g (1 fr IM) + lidocaína 1% 3,5 mL IM profunda", "Ceftriaxona 500 mg (1 fr IM) + lidocaína 1% 2 mL IM profunda"],
+    rx: { nome: "Ceftriaxona 1 g, pó para solução injetável intramuscular (com diluente de lidocaína 1%)", uso: "INJETÁVEL", ctrl: "atm", opc: [
+      ["1 g IM 1x/dia por 3 dias", "Aplicar 1 frasco (1 g), dissolvido no diluente próprio, por via intramuscular profunda, 1 vez ao dia, por 3 dias (3 frascos). Aplicar em serviço de saúde."],
+      ["1 g IM 1x/dia por 5 dias", "Aplicar 1 frasco (1 g), dissolvido no diluente próprio, por via intramuscular profunda, 1 vez ao dia, por 5 dias (5 frascos). Aplicar em serviço de saúde."],
+      ["1 g IM 1x/dia por 7 dias", "Aplicar 1 frasco (1 g), dissolvido no diluente próprio, por via intramuscular profunda, 1 vez ao dia, por 7 dias (7 frascos). Aplicar em serviço de saúde."],
+      ["1 g IM em dose única", "Aplicar 1 frasco (1 g), dissolvido no diluente próprio, por via intramuscular profunda, em dose única. Aplicar em serviço de saúde."]] } },
   { cat: "Antibióticos injetáveis", nome: "Penicilina benzatina", via: "IM", apres: "Frasco-ampola 1.200.000 UI (pó ou suspensão pronta de 4 mL)",
     sus: "consta na RENAME 2024 (Básico e Estratégico).", fonte: "PCDT de IST 2022; bula Benzetacil (cópia); IDSA 2012 (faringite).",
     ind: "Faringoamigdalite estreptocócica, profilaxia de febre reumática, sífilis.",
     fx: [["Faringoamigdalite", "1.200.000 UI IM em dose única"], ["Sífilis recente (primária, secundária, latente recente)", "2.400.000 UI IM em dose única (1.200.000 UI em cada glúteo)"], ["Sífilis tardia ou de duração ignorada", "2.400.000 UI IM por semana, por 3 semanas"]],
     obs: "IM profunda, nunca IV. Reação anafilática rara: ter adrenalina disponível. Na sífilis, pode ocorrer reação de Jarisch-Herxheimer.",
-    ps: ["Penicilina benzatina 1.200.000 UI (1 fr) IM profunda", "Penicilina benzatina 2.400.000 UI (2 fr; 1 em cada glúteo) IM profunda"] },
+    ps: ["Penicilina benzatina 1.200.000 UI (1 fr) IM profunda", "Penicilina benzatina 2.400.000 UI (2 fr; 1 em cada glúteo) IM profunda"],
+    rx: { nome: "Benzilpenicilina benzatina 1.200.000 UI, frasco-ampola", uso: "INJETÁVEL", ctrl: "atm", opc: [
+      ["1.200.000 UI em dose única", "Aplicar 1.200.000 UI (1 frasco) por via intramuscular profunda, em dose única. Aplicar em serviço de saúde."],
+      ["2.400.000 UI em dose única", "Aplicar 2.400.000 UI (2 frascos, 1 em cada glúteo) por via intramuscular profunda, em dose única. Aplicar em serviço de saúde."],
+      ["2.400.000 UI por semana, 3 semanas", "Aplicar 2.400.000 UI (2 frascos, 1 em cada glúteo) por via intramuscular profunda, 1 vez por semana, por 3 semanas (6 frascos). Aplicar em serviço de saúde."]] } },
   { cat: "Antibióticos injetáveis", nome: "Ampicilina + sulbactam", via: "IV", apres: "Frasco 3 g (2 g + 1 g); também 1,5 g",
     sus: "não consta na RENAME 2024; compra hospitalar.", fonte: "bula Unasyn injetável (cópia).", nv: "volume de diluente (a bula não fixa; na linha, vem entre colchetes para confirmar).",
     ind: "Pneumonia aspirativa, infecção de pele e partes moles, infecção intra-abdominal e ginecológica, mordeduras.",
@@ -3099,6 +3117,31 @@ function linhasPS(m, w) {
   }
   return out.map(t => t.toLocaleUpperCase("pt-BR"));
 }
+/* Pediatria: o item é feito na unidade? Os sem receita (injetáveis, nebulizações, hidratação venosa),
+   os de receita injetável (aplicados na unidade ou no posto) e os marcados com `unid`. */
+const usoUnidadePed = m0 => !m0.rx || m0.rx.uso === "INJETÁVEL" || !!m0.unid;
+/* Linhas de conduta da Pediatria, geradas da mesma conta que o cartão mostra (item já fundido por `efetivo`).
+   Uma linha por via e por extremo da faixa de dose; fora da faixa de peso ou abaixo da idade ou do peso mínimos, nenhuma. */
+function linhasPSped(m, w, i) {
+  if (!w || w < 3 || w > 150) return [];
+  if ((m.idadeMin && i != null && i < m.idadeMin) || (m.pesoMin && w < m.pesoMin)) return [];
+  const nome = m.psNome || m.nome.split(" — ")[0], out = [];
+  let vias = m.vias || m.via.split(" / ");
+  if (m.soIM && ((i != null && i < m.soIM) || w < 9)) vias = vias.filter(v => v === "IM");
+  if (m.fn || m.faixas || m.min == null) {
+    const ls = calcular(m, w, i).linhas, d = ls.filter(l => l[0] === "Dose")[0], fq = ls.filter(l => l[0] === "Frequência")[0];
+    if (d && /não usar/.test(d[1])) return [];
+    vias.forEach(v => out.push(d ? nome + " " + d[1] + " " + v + (fq ? ", " + fq[1] : "")
+      : m.nome + ": " + ls.map(l => l[0] + " " + l[1]).join("; ") + " " + v));
+  } else {
+    const f = faixaDose(m, w, i), un = m.un || "mg";
+    let doses = fmt(f.a) === fmt(f.b) ? [f.a] : [f.a, f.b], forma = null;
+    if (m.mg) { const u = unidadesSolidas(m, f, doseAlvo(m, w, f)); if (!u) return []; doses = [u * m.mg]; forma = unidades(u, m.forma); vias = vias.filter(v => v === "VO"); }
+    vias.forEach(v => doses.forEach(d => out.push(nome + " " + fmt(d) + " " + un +
+      (forma ? " (" + forma + ")" : m.conc ? " (" + fmt(d / m.conc) + " mL" + (m.gotas ? " = " + Math.round(d / m.conc * m.gotas) + " gotas" : "") + ")" : "") + " " + v + (m.freq ? ", " + m.freq : ""))));
+  }
+  return out.map(t => t.toLocaleUpperCase("pt-BR"));
+}
 /* O item tem alguma linha de prescrição, em qualquer apresentação? */
 function temPS(m0) {
   if (m0.nvDose) return false;
@@ -3162,10 +3205,12 @@ function instrucaoRx(m, ch) { const rx = m.rx; return rx.opc ? (rx.opc[opSel[ch]
 /* Partes da receita, na ordem em que são coladas no sistema do hospital: a comum (com os antimicrobianos),
    a de controle especial e uma para cada benzodiazepínico. Cada parte: { id, titulo (só para a tela), texto }. */
 function partesReceita(w, i) {
-  const ordem = ["ORAL", "INALATÓRIO", "NASAL", "OFTÁLMICO", "OTOLÓGICO", "TÓPICO", "VAGINAL", "RETAL"], comuns = [], c1 = [], b1 = [];
+  const ordem = ["ORAL", "INALATÓRIO", "NASAL", "OFTÁLMICO", "OTOLÓGICO", "TÓPICO", "VAGINAL", "RETAL", "INJETÁVEL"], comuns = [], c1 = [], b1 = [];
   MEDS.forEach(m0 => {
     if (!m0.rx || !selecionados[m0.nome]) return;
-    const m = efetivo(m0), it = itemReceita(m, w, i);
+    const m = efetivo(m0);
+    if (!m.rx.nome) return;   // apresentação sem receita (frasco de uso venoso)
+    const it = itemReceita(m, w, i);
     if (m.idadeMin && i != null && i < m.idadeMin) it.texto += "\n   [ATENÇÃO: abaixo da idade mínima (" + idadeTxt(m.idadeMin) + ")]";
     if (m.pesoMin && w && w < m.pesoMin) it.texto += "\n   [ATENÇÃO: abaixo do peso mínimo (" + fmt(m.pesoMin) + " kg)]";
     it.uso = m.rx.uso || "ORAL"; comuns.push(it);
@@ -3856,7 +3901,9 @@ function cartao(m0, w, i, pesoOk) {
       /* Na Pediatria a receita é marcada pelo medicamento: trocar a apresentação trocaria o texto da receita sem aviso. */
       if (modoApp === "ped" && selecionados[m0.nome] && k !== (apSel[chave(m)] || 0) &&
           !window.confirm("Este item já está na receita. Trocar a receita para “" + m0.aps[k].rot + "”?\n\nA dose e o volume da receita serão recalculados para essa apresentação. Cancelar mantém a apresentação atual.")) { render(); return; }
-      apSel[chave(m)] = k; if (modoApp === "ped") durSel[m.nome] = 0; render(); }));
+      apSel[chave(m)] = k; if (modoApp === "ped") durSel[m.nome] = 0;
+      if (modoApp === "ped" && selecionados[m0.nome] && !efetivo(m0).rx.nome) delete selecionados[m0.nome];   // a apresentação nova não tem receita
+      render(); }));
     if (r) card.appendChild(el("div", "apres", r));
   } else card.appendChild(el("div", "apres", m.apres + (r ? " — " + r : "")));
   if (marcasDe(m0).length) card.appendChild(el("div", "apres marcas", "Nomes comerciais: " + marcasDe(m0).join(", ") + " (confira forma e concentração)."));
@@ -3924,6 +3971,18 @@ function cartao(m0, w, i, pesoOk) {
       if (wPs == null && psPorPeso(m)) b.appendChild(el("span", "tag warn", ls.length ? "Há linhas por kg: digite o peso (30 a 300 kg)" : "Digite o peso (30 a 300 kg) para gerar a linha da conduta"));
       else if (!ls.length) b.appendChild(el("span", "tag warn", "Esta apresentação não tem linha de conduta"));
     }
+  }
+  if (modoApp === "ped" && usoUnidadePed(m0)) {
+    const b = bloco("Na unidade");
+    const k = "P:" + chave(m), ls = pesoOk ? linhasPSped(m, w, i) : [], pv = el("div", "pslinha");
+    const escolhida = () => ls[Math.min(psSel[k] || 0, ls.length - 1)] || "";
+    if (ls.length > 1) { const sp = seletor(ls, Math.min(psSel[k] || 0, ls.length - 1), "Linha para a conduta", n => { psSel[k] = n; pv.textContent = escolhida(); }); sp.className = "ps"; b.appendChild(sp); }
+    if (ls.length) { pv.textContent = escolhida(); b.appendChild(pv); }
+    const bc = el("button", "btn", "+ Conduta"); bc.type = "button"; bc.disabled = !ls.length;
+    bc.onclick = () => { const l = escolhida(); if (!l) return; bc.textContent = addConduta(l) ? "Adicionado à conduta ✓" : "Já está na conduta"; setTimeout(() => { bc.textContent = "+ Conduta"; }, 2000); };
+    b.appendChild(bc);
+    if (!ls.length) b.appendChild(el("span", "tag warn", !pesoOk ? "Digite o peso (3 a 150 kg) para gerar a linha da conduta" : "Sem linha de conduta para este peso, idade ou apresentação"));
+    else b.appendChild(el("div", "nota", "A linha usa a dose calculada acima; confira e ajuste na Ficha se precisar."));
   }
   if (m.rx) {
     const b = bloco("Para casa");
