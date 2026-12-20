@@ -255,7 +255,7 @@ async function testeFase2Dados(browser) {
         const textos = rx.opc ? rx.opc.map(o => o[1]) : [rx.txt];
         if (rx.opc && rx.opc.some(o => !o[0])) ruins.push(m.nome + ": opção de receita sem rótulo");
         textos.forEach(t => { const v = typeof t === "function" ? t(70) : t; if (!v || typeof v !== "string" || /undefined|NaN/.test(v)) ruins.push(m.nome + ": texto de receita ruim: " + v); });
-        if (rx.uso && ["ORAL", "INALATÓRIO", "NASAL", "OFTÁLMICO", "OTOLÓGICO", "TÓPICO", "VAGINAL", "RETAL"].indexOf(rx.uso) < 0) ruins.push(m.nome + ": uso desconhecido " + rx.uso);
+        if (rx.uso && ["ORAL", "INALATÓRIO", "NASAL", "OFTÁLMICO", "OTOLÓGICO", "TÓPICO", "VAGINAL", "RETAL", "INJETÁVEL"].indexOf(rx.uso) < 0) ruins.push(m.nome + ": uso desconhecido " + rx.uso);
         if (rx.ctrl && !(rx.ctrl in CTRL_ROT)) ruins.push(m.nome + ": receituário desconhecido " + rx.ctrl);
         if (ATM.test(rx.nome) && !/bacitracina/i.test(rx.nome) && rx.ctrl !== "atm") ruins.push(m.nome + ": antimicrobiano sem receita em 2 vias");
         if (!ATM.test(rx.nome) && SIMPLES.test(rx.nome) && rx.ctrl) ruins.push(m.nome + ": receita simples marcada como especial");
@@ -1509,8 +1509,8 @@ async function testeDosesMedias(browser) {
   checa("vancomicina: a linha mostra os mg/kg da dose realmente escrita (40 kg: 750 mg = 18,8 mg/kg)", r.ruins.length === 0 && /750 mg \(18,8 mg\/kg\)/.test(r.l40), r.ruins.slice(0, 4).join(" || ") + " " + r.l40);
   r = await page.evaluate(() => { const m = ADULTO.filter(x => x.nome === "Vancomicina")[0]; return [m.ps[1](35), m.ps[1](150), m.ps[0](130), m.ps[0](32)]; });
   checa("vancomicina fora da faixa diz o motivo: arredondamento (35 kg) ou teto por dose (150 kg; ataque em 130 kg)", /500 mg \(14,2 mg\/kg: abaixo de 15 mg\/kg pelo arredondamento/.test(r[0]) && /2\.000 mg \(13,3 mg\/kg: teto de 2\.000 mg por dose\)/.test(r[1]) && /3\.000 mg \(ataque, 23 mg\/kg: teto de 3\.000 mg por dose\)/.test(r[2]) && /750 mg \(ataque, 23,4 mg\/kg: abaixo de 25/.test(r[3]), JSON.stringify(r));
-  r = await page.evaluate(() => { const l = calcular(efetivo(MEDS.filter(x => x.nome === "Ceftriaxona — dose padrão")[0]), 15, 60).linhas; return l.filter(x => x[0] === "Volume")[0][1]; });
-  checa("ceftriaxona IV/IM: o volume diz que é do preparo IV", /preparo IV/.test(r), r);
+  r = await page.evaluate(() => MEDS.filter(x => x.nome === "Ceftriaxona — dose padrão")[0].aps.map(a => a.rot.slice(0, 3) + a.vias.join()).join(" "));
+  checa("ceftriaxona IV/IM: cada frasco diz a via a que serve (o volume IV e o IM não se confundem)", r === "IV:IV IV:IV IM:IM IM:IM", r);
   await page.fill("#peso", "12");
   const sro = async (v, un) => { await page.fill("#idade", v); await page.selectOption("#idadeUn", un); await page.fill("#busca", "plano a"); await page.waitForTimeout(250); return (await page.locator("#rol .it .rs").first().innerText()); };
   const s2 = await sro("2", "a"), s6 = await sro("6", "m"), s11 = await sro("11", "a"), s105 = await sro("10,5", "a"), s1 = await sro("12", "m"), s11m = await sro("11", "m");
@@ -1682,13 +1682,89 @@ async function testeRevisao2(browser) {
 }
 
 
-const testes = [testeBase, testePS, testeConduta, testeMarcar, testeReceitaAdulto, testeDesempenho, testeFase2Dados, testeFase2Tela, testeFase2Emergencia, testeRevisaoFinal, testeDengue, testeRedesenho, testeRevisaoRedesenho, testeGruposAdulto, testeTema, testeReceitaPartes, testeNovoPaciente, testePendencias, testeMarcas, testeRevisaoE1, testeEscalas, testeMedsE2, testeRevisaoE2, testeNomeIcone, testeCriticos, testeEntradas, testeInfusoesTeto, testeEscalasCoerencia, testeDosesMedias, testeReceitaEditada, testeRevisao2]
+/* ---------- Lote de 20/12: conduta e receita injetável na Pediatria; itens novos ---------- */
+async function testeLote1(browser) {
+  const { page, erros } = await abrir(browser);
+  /* Pediatria: antimicrobiano injetável com botão de conduta e de receita */
+  let c = await item(page, /^Ceftriaxona — dose padrão/);
+  checa("ceftriaxona pediátrica sem peso: botão de conduta existe e fica desligado, com aviso", await c.locator(".bloco button", { hasText: "+ Conduta" }).isDisabled() && /Digite o peso/.test(await c.innerText()));
+  await page.fill("#peso", "14"); await page.selectOption("#idadeUn", "a"); await page.fill("#idade", "3");
+  c = await item(page, /^Ceftriaxona — dose padrão/);
+  await c.locator("select").first().selectOption({ index: 2 });
+  c = page.locator("#det .card.med");
+  checa("ceftriaxona IM 14 kg: linha de conduta com dose e volume do frasco IM", (await c.locator(".pslinha").innerText()) === "CEFTRIAXONA 700 MG (2,8 ML) IM, 1X/DIA", await c.locator(".pslinha").innerText());
+  await c.locator(".bloco button", { hasText: "+ Conduta" }).click();
+  checa("ceftriaxona IM: a linha entra na conduta da Ficha", /\nCEFTRIAXONA 700 MG \(2,8 ML\) IM, 1X\/DIA$/.test(await page.evaluate(() => ficha.cd)), await page.evaluate(() => ficha.cd));
+  await c.locator(".bloco button", { hasText: "+ Receita" }).click();
+  let rx = await page.inputValue("#rxTexto");
+  checa("ceftriaxona IM na receita: uso injetável, 50 mg/kg por 3 dias", rx === "USO INJETÁVEL\n\n1) Ceftriaxona 1 g, pó para solução injetável intramuscular (com diluente de lidocaína 1%)\n   Aplicar 700 mg (2,8 mL da solução: 1 frasco de 1 g dissolvido nos 3,5 mL do diluente) por via intramuscular profunda, 1 vez ao dia, por 3 dias (3 frascos). Aplicar em serviço de saúde.", JSON.stringify(rx));
+  page.once("dialog", d => d.accept());
+  await page.locator("#det .card.med select").first().selectOption({ index: 0 });
+  rx = await page.inputValue("#rxTexto");
+  checa("trocar para o frasco IV tira a ceftriaxona da receita e não deixa item sem nome", !/undefined/.test(rx) && !/Ceftriaxona/.test(rx) && !(await page.evaluate(() => !!selecionados["Ceftriaxona — dose padrão"])), JSON.stringify(rx));
+  checa("frasco IV: linha de conduta venosa", /^CEFTRIAXONA 700 MG \(7,4 ML\) IV, 1X\/DIA$/.test(await page.locator("#det .card.med .pslinha").innerText()), await page.locator("#det .card.med .pslinha").innerText());
+  const r = await page.evaluate(() => {
+    const ped = n => MEDS.filter(x => x.nome === n)[0], sai = {};
+    const lin = (n, k, w, i) => { const m0 = ped(n); apSel[chave(m0)] = k; const l = linhasPSped(efetivo(m0), w, i); apSel[chave(m0)] = 0; return l; };
+    sai.todos = MEDS.filter(usoUnidadePed).filter(m0 => !linhasPSped(efetivo(m0), 20, 72).length).map(m0 => m0.nome);
+    sai.dexaCp = lin("Dexametasona — crupe", MEDS.filter(x => x.nome === "Dexametasona — crupe")[0].aps.findIndex(a => a.mg), 14, 36);
+    sai.dipi7 = lin("Dipirona injetável", 0, 7, 5);
+    sai.dipi4 = lin("Dipirona injetável", 0, 4, 2);
+    sai.mg14 = lin("Sulfato de magnésio — asma grave", 0, 14, 36); sai.mg50 = lin("Sulfato de magnésio — asma grave", 1, 50, 120);
+    sai.benz = lin("Penicilina benzatina", 0, 25, 96);
+    sai.fora = lin("Ampicilina", 0, 200, 96).length + lin("Ampicilina", 0, 2, 1).length;
+    selecionados["Penicilina benzatina"] = true; sai.rxBenz = gerarReceita(14, 36); delete selecionados["Penicilina benzatina"];
+    /* Adulto */
+    const adu = n => ADULTO.filter(x => x.nome === n)[0];
+    const nomes = ["Dexclorfeniramina + betametasona", "Naratriptana", "Alprazolam", "Lorazepam", "Bromazepam", "Zolpidem", "Sertralina", "Fluoxetina", "Escitalopram", "Amitriptilina", "Nortriptilina", "Venlafaxina", "Trazodona", "Quetiapina", "Risperidona", "Olanzapina", "Clorpromazina oral", "Levomepromazina", "Carbonato de lítio", "Ácido valproico / valproato de sódio", "Carbamazepina", "Lamotrigina", "Fenobarbital oral", "Levetiracetam", "Topiramato", "Gabapentina", "Pregabalina"];
+    sai.faltam = nomes.filter(n => !adu(n));
+    sai.semMarca = nomes.filter(n => adu(n) && !marcasDe(adu(n)).length);
+    sai.semRx = nomes.filter(n => { const m0 = adu(n); return m0 && !(m0.aps ? m0.aps.every(a => a.rx && a.rx.nome && a.rx.opc.length) : m0.rx && m0.rx.nome && m0.rx.opc.length); });
+    const ctrl = n => { const m0 = adu(n); return m0.aps ? m0.aps.map(a => a.rx.ctrl).join() : m0.rx.ctrl; };
+    sai.ctrl = { zolp: ctrl("Zolpidem"), alpra: ctrl("Alprazolam"), sert: ctrl("Sertralina"), feno: ctrl("Fenobarbital oral"), nara: ctrl("Naratriptana") };
+    selecionados["A:Ceftriaxona"] = true; selecionados["A:Zolpidem|0"] = true; selecionados["A:Sertralina"] = true;
+    sai.partes = partesReceita(70, null).map(p => p.titulo + " :: " + p.texto);
+    ["A:Ceftriaxona", "A:Zolpidem|0", "A:Sertralina"].forEach(k => delete selecionados[k]);
+    return sai;
+  });
+  checa("todo item pediátrico de uso na unidade gera linha de conduta com 20 kg e 6 anos", r.todos.length === 0, r.todos.join(", "));
+  checa("comprimido só gera linha por via oral", r.dexaCp.length > 0 && r.dexaCp.every(l => / VO,/.test(l)), r.dexaCp.join(" | "));
+  checa("dipirona injetável com 7 kg e 5 meses: só linhas IM, com o teto de 100 mg", r.dipi7.length === 2 && r.dipi7.every(l => / IM,/.test(l)) && /100 MG \(0,2 ML\)/.test(r.dipi7[1]), r.dipi7.join(" | "));
+  checa("abaixo da idade e do peso mínimos não há linha de conduta", r.dipi4.length === 0, r.dipi4.join(" | "));
+  checa("peso fora da faixa pediátrica não gera linha", r.fora === 0);
+  checa("sulfato de magnésio 14 kg: 700 mg = 7 mL a 10%", r.mg14.length === 1 && r.mg14[0] === "SULFATO DE MAGNÉSIO 700 MG (7 ML) IV, DOSE ÚNICA, EM 20–60 MIN", r.mg14.join(" | "));
+  checa("sulfato de magnésio 50 kg: teto de 2 g = 4 mL a 50%", r.mg50[0] === "SULFATO DE MAGNÉSIO 2.000 MG (4 ML) IV, DOSE ÚNICA, EM 20–60 MIN", r.mg50.join(" | "));
+  checa("penicilina benzatina 25 kg: 1.200.000 UI na conduta", r.benz[0] === "PENICILINA BENZATINA 1.200.000 UI IM, DOSE ÚNICA", r.benz.join(" | "));
+  checa("penicilina benzatina 14 kg na receita: 600.000 UI, uso injetável", /^USO INJETÁVEL\n\n1\) Benzilpenicilina benzatina[^\n]*\n   Aplicar 600\.000 UI \(metade do frasco/.test(r.rxBenz), JSON.stringify(r.rxBenz));
+  checa("os 27 itens novos de adulto existem", r.faltam.length === 0, r.faltam.join(", "));
+  checa("itens novos com nome comercial", r.semMarca.length === 0, r.semMarca.join(", "));
+  checa("itens novos com receita em todas as apresentações", r.semRx.length === 0, r.semRx.join(", "));
+  checa("receituário: zolpidem e alprazolam em Notificação B; sertralina e fenobarbital em controle especial; naratriptana comum", r.ctrl.zolp === "b1,b1" && r.ctrl.alpra === "b1" && r.ctrl.sert === "c1" && r.ctrl.feno === "c1,c1" && !r.ctrl.nara, JSON.stringify(r.ctrl));
+  checa("receita de adulto: ceftriaxona IM na parte comum como uso injetável; sertralina no controle especial; zolpidem na Notificação B",
+    r.partes.length === 3 && /^Receita :: USO INJETÁVEL\n\n1\) Ceftriaxona 1 g/.test(r.partes[0]) && /^Controle especial :: USO ORAL\n\n1\) Cloridrato de sertralina/.test(r.partes[1]) && /^Notificação B :: USO ORAL\n\n1\) Hemitartarato de zolpidem/.test(r.partes[2]), JSON.stringify(r.partes));
+  /* Adulto na tela: item novo abre, tem receita e marca */
+  page.once("dialog", d => d.accept()); await page.click("#novoPac");
+  await page.click("#modoAdu");
+  await page.fill("#busca", "naratriptana"); await page.waitForTimeout(250);
+  c = await item(page, /^Naratriptana/);
+  checa("naratriptana: cartão com nome comercial, linha de conduta e receita", /Naramig/.test(await c.innerText()) && (await c.locator(".bloco button", { hasText: "+ Conduta" }).count()) === 1 && (await c.locator(".bloco button", { hasText: "+ Receita" }).count()) === 1);
+  await page.fill("#busca", "ceftriaxona"); await page.waitForTimeout(250);
+  c = await item(page, /^Ceftriaxona/);
+  await c.locator(".bloco button", { hasText: "+ Receita" }).click();
+  rx = await page.inputValue("#rxTexto");
+  checa("ceftriaxona de adulto: botão de receita gera o texto injetável", /^USO INJETÁVEL\n\n1\) Ceftriaxona 1 g[^\n]*\n   Aplicar 1 frasco \(1 g\)[^\n]*por 3 dias/.test(rx), JSON.stringify(rx));
+  checa("lote de 20/12 sem erro de JavaScript", erros.length === 0, erros.join(" | "));
+  await page.close();
+}
+
+
+const testes = [testeBase, testePS, testeConduta, testeMarcar, testeReceitaAdulto, testeDesempenho, testeFase2Dados, testeFase2Tela, testeFase2Emergencia, testeRevisaoFinal, testeDengue, testeRedesenho, testeRevisaoRedesenho, testeGruposAdulto, testeTema, testeReceitaPartes, testeNovoPaciente, testePendencias, testeMarcas, testeRevisaoE1, testeEscalas, testeMedsE2, testeRevisaoE2, testeNomeIcone, testeCriticos, testeEntradas, testeInfusoesTeto, testeEscalasCoerencia, testeDosesMedias, testeReceitaEditada, testeRevisao2, testeLote1]
   .filter(t => !process.env.SO || process.env.SO.split(",").indexOf(t.name) >= 0);   // SO=testeX,testeY roda só esses
 
 (async () => {
   const browser = await chromium.launch();
   for (const t of testes) {
-    try { await t(browser); } catch (e) { falhas.push(t.name + ": exceção — " + e.message.split("\n")[0]); total++; }
+    try { await t(browser); } catch (e) { falhas.push(t.name + ": exceção — " + e.message.split("\n")[0] + (process.env.PILHA ? " @ " + (e.stack.match(/app\.test\.js:\d+/g) || []).join(" ") : "")); total++; }
   }
   await browser.close();
   if (falhas.length) { console.log("FALHOU " + falhas.length + " de " + total + ":\n- " + falhas.join("\n- ")); process.exit(1); }
