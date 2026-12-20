@@ -795,3 +795,82 @@ Não verificado em fonte:
 - Bulas de Tobracort, Micostalab, Combiwave e do creme vaginal de clotrimazol 1% de marca não foram abertas (o esquema de 6 dias veio do genérico). A diretriz do CDC foi lida no texto do PMC.
 - Versão vigente das bulas lidas em cópias de sites de farmácia (o Bulário da Anvisa não abre).
 - Safari e iPhone real (os testes rodam em Chromium).
+
+# Lote 5 de medicamentos: inaladores de manutenção, nasais, colírios, pele e tópicos na Pediatria; simeticona de adulto (20/12/2026)
+
+Origem: o mesmo pedido de 20/12 (ampliar o catálogo em lotes). Entram 16 itens na Pediatria (que passa a 111) e 3 tópicos (o cartão de tópicos passa a 13), todos com receita. Uma classe nova na Pediatria, "Olhos, ouvidos e pele". O adulto segue com 340 itens e 28 classes; muda só a simeticona.
+
+## Medicamentos novos
+
+- **Analgésicos (1)**: cetoprofeno gotas (20 mg/mL, 1 gota = 1 mg), a partir de 1 ano.
+- **Anti-histamínicos (1)**: fexofenadina (suspensão de 6 mg/mL a partir de 6 meses; comprimidos de 120 e 180 mg a partir de 12 anos).
+- **Respiratório (8)**: beclometasona spray de manutenção; fluticasona spray de manutenção; salmeterol + fluticasona (spray 25 + 50 mcg e pó 50 + 100 mcg); formoterol + budesonida 6 + 100 mcg; montelucaste (sachê de 4 mg, mastigáveis de 4 e 5 mg e comprimido de 10 mg, cada um com a sua faixa de idade); ambroxol (xarope pediátrico e adulto); mometasona nasal; fluticasona nasal (furoato e propionato).
+- **Olhos, ouvidos e pele (6)**: tobramicina colírio, cetotifeno colírio, ciprofloxacino + hidrocortisona otológico, lidocaína + prilocaína creme (limite de quantidade, área e tempo por idade), desonida creme e mometasona creme.
+- **Tópicos (3)**: óxido de zinco + vitaminas A e D, dexpantenol 5% e mupirocina 2%.
+- **Simeticona de adulto**: o cartão dava 16 gotas, que é a dose do Flagass (30 gotas/mL). Agora traz o número de gotas de cada marca (Luftal, 13; Flagass, 16; Mylicon, 7), com uma opção de receita para o Luftal e outra para o Flagass.
+
+Idade mínima de bula em cada item e em cada apresentação: abaixo dela, o cartão mostra a etiqueta vermelha e a receita sai com o aviso. Apresentação fora da faixa de idade (montelucaste, ambroxol, comprimidos de fexofenadina) não gera dose: o cartão e a receita dizem qual é a apresentação da idade.
+
+Marcas trocadas na lista de nomes comerciais: Fluibron saiu do ambroxol (só existe em gotas e solução para inalação) e Fexodane saiu da fexofenadina (registro inativo).
+
+Ficaram de fora antes de escrever: sulfato ferroso, polietilenoglicol, aciclovir oral e Saccharomyces boulardii pediátrico (para um lote de uso domiciliar); montelucaste no adulto.
+
+## Revisão independente
+
+Três revisões separadas, feitas por sessões sem acesso à conversa: respiratórios e nasais, orais/olhos/pele/tópicos (as duas em fontes) e código. Fontes abertas: bulas do fabricante (GSK: Flixotide Spray, Seretide Spray e Diskus, Avamys, Bactroban) e cópias de bula das demais (Profenid Gotas, Allegra e Allegra Pediátrico, Clenil HFA, Symbicort Turbuhaler, Alenia, Vannair, Foraseq, Singulair, Mucosolvan, Nasonex, Plurair, Flixonase, Tobrex, Octifen, Otociriax, EMLA, Adinos, Topison, Hipoglós, Luftal, Flagass, Mylicon); GINA 2026; IN Anvisa 360/2025; RENAME 2024; cadastro e tabela de preços da Anvisa; rótulos americanos (DailyMed).
+
+Nenhuma dose, idade mínima ou limite de faixa errado. **Imprecisões corrigidas**, as principais:
+
+- **Cetoprofeno**: contraindicado em menores de 1 ano e na suspeita de dengue (bula de 2023), agora com etiqueta no cartão; a dose de 12 a 17 anos aparece como dose de adulto.
+- **Fexofenadina**: a bula dá 15 mg até 2 anos ou até 10,5 kg; o corte de peso entrou no cálculo. Entraram o intervalo de 2 horas para antiácido e o aviso de suco de fruta e refeição gordurosa.
+- **Formoterol + budesonida**: o cartão passou a se chamar "6 + 100 mcg" e a dizer o que vale para cada marca (Alenia é cápsula e só tem dose fixa; Vannair é aerossol com outra dose; Foraseq não tem essa concentração). A frase da GINA 2026 ficou como está no documento ("uma das opções preferenciais" de 6 a 11 anos).
+- **Corticoides inalados e nasais**: aviso de redução da velocidade de crescimento; lactose nos inaladores de pó; máscara abaixo de 4 anos e dose acima de 16 anos na fluticasona spray.
+- **Ambroxol**: a regra de 0,5 mg/kg da bula aparece ao lado da dose fixa abaixo de 2 anos; avisos de sorbitol e de lesão de pele.
+- **Lidocaína + prilocaína**: tempo de aplicação por idade.
+- **Desonida**: indicação conforme a bula; o Adinos gel creme contém proteína do leite.
+- **Mupirocina**: indicação da bula (impetigo, foliculite, furunculose) e cautela com a base de polietilenoglicol.
+- **Simeticona**: número de gotas por marca, em vez de trocar 16 por 13.
+
+**Código**: nenhuma falha alta; telas de 1366 e 390 px sem estouro. De 278 alterações propositais, 8 passavam pelo teste do lote; com a fotografia regravada junto com o erro, passavam 59. Por isso o teste ganhou listas escritas à mão, independentes da fotografia.
+
+## Segunda revisão independente (das correções)
+
+Duas sessões reviram só as correções: uma em fontes, outra no código, com 523 alterações propositais. Nenhum erro de dose, idade, unidade ou contraindicação. Pontos tratados:
+
+- Cetoprofeno: a bula não manda evitar na varicela; ela diz que o remédio pode mascarar infecção. O texto passou a dizer isso, com "evitar na varicela" marcado como prudência.
+- Lidocaína + prilocaína: a comparação com o rótulo americano estava invertida para 3 a 11 meses (ele admite 4 horas; a bula brasileira, cerca de 1 hora). Reescrita. A receita de 3 a 11 meses passou a dizer quando retirar o creme.
+- Fluticasona nasal: a redução para 1 jato depois do controle só está na bula do furoato (Avamys).
+- Ambroxol: o cartão dizia "acima de 12 anos" e avisava "idade mínima: 13 anos" no mesmo lugar. Ficou "a partir de 13 anos" em tudo. Na regra por peso, os mg passaram a ser calculados a partir do mL arredondado (antes saía "7 mg (2,5 mL)").
+- Fluticasona spray sem idade informada: faltava a faixa acima de 16 anos.
+- Tópicos: "contém lanolina e óleo de amendoim" é a fórmula do Hipoglós, e o texto agora diz isso; na mupirocina, "pele queimada" saiu (não está na bula).
+- Teste: com a fotografia regravada junto com o erro, 59 de 469 alterações ainda passavam (frases dos cuidados, via trocada junto com a classe, erros em pesos e idades fora da amostra). Entraram mais frases de segurança por inteiro, a lista de classe, via e uso, a lista das idades em que cartão ou receita mudam, e a conta por peso refeita de 3 a 60 kg. Dez alterações propositais nas correções desta rodada: todas detectadas por lista escrita à mão.
+
+## Testes
+
+- `testeLote5` (30 verificações): fotografia do conteúdo em `tests/lote5-esperado.json` e dos textos em `tests/lote5-textos.json`; 107 linhas de cartão e receita escritas por inteiro; apresentações, títulos, avisos, marcas, frases dos cuidados e tópicos em listas escritas à mão; idade mínima com aviso só abaixo dela; varredura de 0 a 17 anos em 8 pesos; degraus de idade; contas por peso; busca por marca; receita real por via de uso; checagens de tela (classe nova, busca por marca, etiqueta de idade mínima, filtro de uso domiciliar e cartão de tópicos).
+- Suíte inteira: 598 verificações.
+
+## Ficou como está
+
+- Os títulos de receita do cetotifeno e do ciprofloxacino + hidrocortisona seguem o padrão dos cartões de adulto (sal e concentração), não a letra do rótulo.
+- Alenia aparece nos nomes comerciais do formoterol + budesonida 6 + 100 mcg sem ressalva na lista; a ressalva (cápsula, só dose fixa) está nos cuidados.
+- Simeticona da Pediatria: segue com as gotas do Luftal e "outras marcas: conferir"; o limite de 12 anos usa regra diferente da dos itens novos; "após as mamadas ou refeições" não está na bula do Luftal.
+- Fexofenadina abaixo de 6 meses e cetoprofeno abaixo de 1 ano: o cartão mostra a dose ao lado da etiqueta vermelha, como nos demais itens do app.
+- Cetoprofeno de 12 a 17 anos com pouco peso: a receita sai com 50 gotas; o lembrete de considerar 25 gotas está nos cuidados.
+- Busca: "desonida" abre primeiro a budesonida (a busca acha pedaço de palavra); "olhos", "ouvido" e "pele" acham a classe inteira.
+- A varredura receita × cartão aceita o número em qualquer linha do cartão; as listas escritas à mão é que fixam o texto.
+- O gerador das fotografias não fica no repositório. Mudança de texto continua pedindo conferência em fonte e regravação consciente.
+- Próximos lotes: mais antimicrobianos; infusões contínuas na Pediatria; anticonvulsivantes de manutenção na Pediatria; uso domiciliar (sulfato ferroso, polietilenoglicol, aciclovir oral, S. boulardii); montelucaste no adulto; marcas Adenocard e Solu-Medrol; itens antigos que ainda citam GINA 2025 e GOLD 2026.
+
+Não verificado em fonte:
+
+- Regras do app, sem bula que as traga: teto de 25 gotas de cetoprofeno de 1 a 6 anos, dose de adulto de 12 a 17 anos e 3 dias de uso; durações de receita (fexofenadina 7 dias, ambroxol 5 dias, desonida e mometasona creme 7 dias, tobramicina 7 dias com pausa no sono); uso do xarope pediátrico de ambroxol até completar 13 anos.
+- Beclometasona spray: idade mínima e idade em que passa a valer a dose de adulto (a bula lida não traz).
+- Venda atual do sachê com a marca Singulair Baby (na tabela de preços, o sachê de 4 mg aparece como Montelair, Piemonte e genéricos) e bula do Flixonase no registro atual.
+- Aviso de crescimento da mometasona nasal: está como efeito de classe; a bula do paciente do Nasonex não o traz.
+- Hipoglós aparece como registro inativo nos dados abertos da Anvisa, embora tenha preço na tabela. Fórmula das outras pomadas de óxido de zinco + vitaminas A e D não vista.
+- Idade mínima da desonida em outras marcas e genéricos (os 3 meses são da bula do Adinos).
+- Bula profissional do Profenid Gotas (foi lida a do paciente, de 2023); posologia nas bulas de Altiva, Allexofedrin, Montelair, Piemonte e dos dexpantenóis (conferidas existência e apresentação).
+- Afirmações de prática: compressas frias e lágrima artificial na conjuntivite alérgica; manter o ouvido seco na otite externa; "evitar na varicela" do cetoprofeno; não usar mupirocina em área extensa.
+- Versão vigente das bulas lidas em cópias de sites de farmácia (o Bulário da Anvisa não abre).
+- Safari e iPhone real (os testes rodam em Chromium).

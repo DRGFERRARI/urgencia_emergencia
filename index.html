@@ -440,6 +440,11 @@
    ==================================================================== */
 
 const adol = i => i != null && i >= 144;          // 12 anos ou mais (idade informada)
+/* Montelucaste: cada apresentação vale para uma faixa de idade [lo, hi) em meses; fora dela, o cartão e a receita dizem qual usar. */
+const monteIdade = i => i < 6 ? "não usar abaixo de 6 meses" : i < 24 ? "sachê de granulado de 4 mg" : i < 72 ? "sachê de granulado ou comprimido mastigável de 4 mg" : i < 180 ? "comprimido mastigável de 5 mg" : "comprimido de 10 mg";
+const monteAp = (rot, lo, hi, dose, nome, texto) => ({ rot: rot, idadeMin: lo,
+  fn: (w, i) => i != null && (i < lo || i >= hi) ? [["Dose", "nesta idade: " + monteIdade(i)]] : [["Dose", dose], ["Frequência", "1x/dia, à noite"]],
+  rx: { nome: nome, txt: (w, i) => i != null && (i < lo || i >= hi) ? "[apresentação fora da faixa de idade; nesta idade: " + monteIdade(i) + "]" : (i == null ? "[só " + rot.replace(/^.*\(|\)$/g, "") + "] " : "") + texto } });
 /* Vancomicina em múltiplos de 250 mg: o primeiro que cabe na faixa de a–b mg/kg; se nenhum couber, o mais próximo de a mg/kg. */
 const vancoDose = (w, a, b, max) => { let d = Math.ceil(a * w / 250 - 1e-9) * 250; if (d > b * w) d = Math.round(a * w / 250) * 250; return Math.min(Math.max(d, 250), max); };
 /* Os mg/kg da dose escrita; quando ela fica abaixo da faixa, diz por quê (teto por dose ou arredondamento ao frasco). */
@@ -1017,6 +1022,133 @@ const MEDS = [
         rx: { nome: "Budesonida 100 mcg/dose, suspensão nasal — 1 frasco", txt: () => "Aplicar 1 jato em cada narina 1 vez ao dia, pela manhã. [bula: até 1 jato em cada narina de 12 em 12 horas]" } },
     ] },
 
+  /* ---------- Lote 5 (20/12/2026): uso domiciliar — dor, alergia, manutenção da asma, rinite e mucolítico ---------- */
+  { cat: "Analgésicos", nome: "Cetoprofeno gotas", via: "VO", idadeMin: 12, apres: "Solução oral 20 mg/mL (20 gotas/mL; 1 gota = 1 mg)",
+    fn: (w, i) => {
+      const g = Math.min(25, Math.round(w)), kg = g + " gotas (" + g + " mg)";
+      if (i == null) return [["1–6 anos (1 gota/kg)", kg], ["7–11 anos", "25 gotas (25 mg)"], ["≥ 12 anos (dose de adulto)", "50 gotas (50 mg)"], ["Frequência", "a cada 6–8 h"]];
+      return [[i < 144 ? "Dose" : "Dose (de adulto)", i < 84 ? kg : i < 144 ? "25 gotas (25 mg)" : "50 gotas (50 mg)"], ["Frequência", "a cada 6–8 h"]];
+    },
+    tags: ["Contraindicado na suspeita de dengue (bula)"],
+    obs: "Dose de bula: acima de 1 ano, 1 gota por kg; de 7 a 11 anos, 25 gotas; adulto, 50 gotas; a cada 6 ou 8 horas (no adulto, máx. 300 mg/dia). De 1 a 6 anos o app limita a dose a 25 gotas, que é a dose fixa da faixa seguinte. A bula não define a dose de 12 a 17 anos: o app usa a de adulto; em adolescente de baixo peso, considerar 25 gotas. Dar diluído em um pouco de água. Contraindicado em menores de 1 ano e na suspeita de dengue, pelo risco de sangramento (bula). Pode mascarar sinais de infecção e atrasar o tratamento (a bula cita pneumonia bacteriana e infecção de pele na varicela): por prudência, evitar na varicela e reavaliar se a febre ou a dor persistirem. Como todo anti-inflamatório: evitar na desidratação e na doença renal, na úlcera ou sangramento digestivo e na asma ou alergia desencadeada por AAS ou anti-inflamatórios; usar pelo menor tempo possível.",
+    fonte: "Bula Profenid Gotas (Sanofi; cópias em agregador e em farmácia, texto aprovado em 2023). Não consta na RENAME 2024.",
+    nv: "Teto de 25 gotas de 1 a 6 anos (regra do app; a bula só traz 1 gota por kg), dose de 12 a 17 anos (a bula só traz a de adulto) e duração (a receita usa até 3 dias).",
+    rx: { nome: "Cetoprofeno 20 mg/mL, solução oral (gotas)",
+      txt: (w, i) => { const g = Math.min(25, Math.round(w));
+        return "Dar " + (i == null ? "[" + g + " gotas se 1–6 anos | 25 gotas se 7–11 anos | 50 gotas se ≥ 12 anos]" : (i < 84 ? g : i < 144 ? 25 : 50) + " gotas") + ", diluídas em um pouco de água, por via oral de 8 em 8 horas, se dor, por até 3 dias."; } } },
+  { cat: "Anti-histamínicos", nome: "Fexofenadina", via: "VO", idadeMin: 6,
+    obs: "Dose fixa de bula: de 6 meses a 2 anos incompletos (ou até 10,5 kg), 15 mg de 12/12 h, só para urticária; de 2 a 11 anos (ou acima de 10,5 kg), 30 mg de 12/12 h, para rinite alérgica ou urticária. O app dá 15 mg sempre que a criança tem menos de 2 anos ou pesa até 10,5 kg. A partir de 12 anos, comprimido de 120 mg (rinite) ou de 180 mg (urticária) 1 vez ao dia. Não sedativa. Não dar com suco de frutas nem com refeição gordurosa; antiácido com alumínio ou magnésio, só com 2 horas de intervalo. Contraindicada abaixo de 2 anos na rinite alérgica e abaixo de 6 meses na urticária; os comprimidos, abaixo de 12 anos (bulas).",
+    fonte: "Bulas Allegra Pediátrico e Allegra comprimidos (Sanofi; cópias em agregador e em farmácia). Não consta na RENAME 2024.",
+    nv: "Duração (a receita usa 7 dias).",
+    rx: {},
+    aps: [
+      { rot: "Suspensão oral 6 mg/mL",
+        fn: (w, i) => i == null ? [["6 meses a < 2 anos (só urticária), ou até 10,5 kg", "15 mg (2,5 mL), 12/12 h"], ["2–11 anos, com mais de 10,5 kg", "30 mg (5 mL), 12/12 h"]]
+          : i >= 144 ? [["Dose", "a partir de 12 anos: usar o comprimido"]]
+          : [[i < 24 ? "Dose (nesta idade, só urticária)" : w <= 10.5 ? "Dose (até 10,5 kg)" : "Dose", i < 24 || w <= 10.5 ? "15 mg (2,5 mL)" : "30 mg (5 mL)"], ["Frequência", "12/12 h"]],
+        rx: { nome: "Cloridrato de fexofenadina 6 mg/mL, suspensão oral",
+          txt: (w, i) => i != null && i >= 144 ? "[≥ 12 anos: usar o comprimido de 120 ou de 180 mg, 1 vez ao dia]" :
+            "Dar " + (i == null ? "[2,5 mL se 6 meses a < 2 anos ou até 10,5 kg | 5 mL se 2–11 anos com mais de 10,5 kg]" : i < 24 || w <= 10.5 ? "2,5 mL" : "5 mL") + " por via oral de 12 em 12 horas por 7 dias. Agitar o frasco antes de usar." } },
+      { rot: "Comprimido 120 mg (≥ 12 anos)", idadeMin: 144, fn: () => [["Dose", "1 comprimido (120 mg)"], ["Frequência", "1x/dia"]],
+        rx: { nome: "Cloridrato de fexofenadina 120 mg, comprimido", txt: (w, i) => (i == null ? "[só a partir de 12 anos] " : "") + "Tomar 1 comprimido por via oral 1 vez ao dia por 7 dias." } },
+      { rot: "Comprimido 180 mg (≥ 12 anos)", idadeMin: 144, fn: () => [["Dose", "1 comprimido (180 mg)"], ["Frequência", "1x/dia"]],
+        rx: { nome: "Cloridrato de fexofenadina 180 mg, comprimido", txt: (w, i) => (i == null ? "[só a partir de 12 anos] " : "") + "Tomar 1 comprimido por via oral 1 vez ao dia por 7 dias." } },
+    ] },
+  { cat: "Respiratório", nome: "Beclometasona spray — manutenção", via: "Inalatória", apres: "Aerossol de 50 mcg por jato (200 doses), com espaçador",
+    fn: () => [["Dose inicial", "2 jatos (100 mcg) de 12/12 h"], ["Teto de bula na criança", "8 jatos por dia (400 mcg), em 2 a 4 tomadas"]],
+    obs: "Manutenção da asma (corticoide inalatório); não serve para alívio da crise. O efeito aparece em 2 a 3 semanas de uso regular (bula). Usar com espaçador e enxaguar a boca após cada uso. Depois do controle, reduzir para a menor dose eficaz: na GINA 2026, a dose baixa de 6 a 11 anos é de 100–200 mcg/dia e, em menores de 6 anos, de 100 mcg/dia (com dados a partir de 5 anos). O corticoide inalatório pode reduzir a velocidade de crescimento. Só a apresentação de 50 mcg é pediátrica: a bula proíbe em crianças as de 200 e de 250 mcg. No adulto, a dose inicial de bula é de 4 jatos de 12/12 h.",
+    fonte: "Bula Clenil HFA (Chiesi, cópia em agregador); GINA 2026 (doses de corticoide inalatório); RENAME 2024 (beclometasona 50 mcg/dose, aerossol).",
+    nv: "Idade mínima e idade em que passa a valer a dose de adulto (a bula lida não traz).",
+    rx: { nome: "Dipropionato de beclometasona 50 mcg/dose, aerossol oral — 1 frasco", uso: "INALATÓRIO",
+      txt: () => "Aplicar 2 jatos, com espaçador, de 12 em 12 horas, todos os dias, mesmo sem sintomas. Enxaguar a boca após o uso. Não serve para alívio da crise. Uso contínuo até a reavaliação." } },
+  { cat: "Respiratório", nome: "Fluticasona spray — manutenção", via: "Inalatória", idadeMin: 12, apres: "Aerossol de 50 mcg por jato (120 doses), com espaçador",
+    fn: (w, i) => i == null ? [["1 a 4 anos", "2 jatos (100 mcg) de 12/12 h"], ["4 a 16 anos", "1 a 4 jatos (50–200 mcg) de 12/12 h"], ["> 16 anos", "100 a 1.000 mcg de 12/12 h"]]
+      : [[i < 204 ? "Dose" : "Dose (> 16 anos)", i < 48 ? "2 jatos (100 mcg)" : i < 204 ? "1 a 4 jatos (50–200 mcg), conforme a gravidade" : "100 a 1.000 mcg, conforme a gravidade (2 jatos ou mais; para doses altas, usar o spray de 250 mcg)"], ["Frequência", "12/12 h"]],
+    obs: "Manutenção da asma (corticoide inalatório); não serve para alívio da crise. Doses de bula: de 1 a 4 anos, 100 mcg de 12/12 h; de 4 a 16 anos, 50 a 200 mcg de 12/12 h; acima de 16 anos, 100 a 1.000 mcg de 12/12 h. A bula cita os 4 anos nas duas faixas: o app usa a faixa de 4 a 16 anos a partir dos 4 anos completos. Na GINA 2026, a dose baixa de 6 a 11 anos é de 50–100 mcg/dia e, em menores de 6 anos, de 50 mcg/dia (com dados a partir de 4 anos): a dose de bula de 1 a 4 anos (200 mcg/dia) é 4 vezes isso. Usar com espaçador (de 1 a 4 anos, espaçador com máscara), enxaguar a boca após o uso e reduzir para a menor dose eficaz. Pode reduzir a velocidade de crescimento. Existe também com 250 mcg por jato, para doses altas.",
+    fonte: "Bula Flixotide Spray (GSK); GINA 2026 (doses de corticoide inalatório). Não consta na RENAME 2024.",
+    rx: { nome: "Propionato de fluticasona 50 mcg/dose, aerossol oral — 1 frasco", uso: "INALATÓRIO",
+      txt: (w, i) => "Aplicar " + (i == null ? "[2 jatos, com espaçador e máscara, se 1 a 3 anos | 1 jato, com espaçador, de 4 a 16 anos (bula: 1 a 4 jatos) | 2 jatos, com espaçador, se > 16 anos]" : i < 48 ? "2 jatos, com espaçador e máscara" : i < 204 ? "1 jato, com espaçador" : "2 jatos, com espaçador") + ", de 12 em 12 horas, todos os dias, mesmo sem sintomas." +
+        (i == null || i < 48 ? "" : i < 204 ? " [bula: de 1 a 4 jatos por vez, conforme a gravidade]" : " [bula, acima de 16 anos: 100 a 1.000 mcg por vez, conforme a gravidade]") + " Enxaguar a boca após o uso. Não serve para alívio da crise. Uso contínuo até a reavaliação." } },
+  { cat: "Respiratório", nome: "Salmeterol + fluticasona", via: "Inalatória", idadeMin: 48,
+    obs: "Asma não controlada só com corticoide inalatório, a partir de 4 anos. Em crianças a bula só prevê a menor concentração: spray de 25 + 50 mcg ou pó de 50 + 100 mcg. Não serve para alívio da crise: manter o salbutamol. O pó (Diskus) contém lactose: contraindicado na alergia grave à proteína do leite. Enxaguar a boca após o uso. A dose de bula (fluticasona 200 mcg/dia) é dose média na GINA 2026 para 6 a 11 anos; pode reduzir a velocidade de crescimento (bula). A partir de 12 anos valem as doses de adulto, com concentrações maiores conforme a gravidade.",
+    fonte: "Bulas Seretide Spray e Seretide Diskus (GSK); GINA 2026 (doses de corticoide inalatório). A associação não consta na RENAME 2024.",
+    rx: { uso: "INALATÓRIO" },
+    aps: [
+      { rot: "Spray 25 + 50 mcg/jato, com espaçador", fn: () => [["Dose", "2 jatos (50 + 100 mcg)"], ["Frequência", "12/12 h"]],
+        rx: { nome: "Xinafoato de salmeterol 25 mcg + propionato de fluticasona 50 mcg por dose, aerossol oral — 1 frasco",
+          txt: () => "Aplicar 2 jatos, com espaçador, de 12 em 12 horas, todos os dias, mesmo sem sintomas. Enxaguar a boca após o uso. Não usar para alívio da crise. Uso contínuo até a reavaliação." } },
+      { rot: "Pó (Diskus) 50 + 100 mcg/dose", fn: () => [["Dose", "1 inalação (50 + 100 mcg)"], ["Frequência", "12/12 h"]],
+        rx: { nome: "Xinafoato de salmeterol 50 mcg + propionato de fluticasona 100 mcg por dose, pó para inalação — 1 inalador",
+          txt: () => "Fazer 1 inalação de 12 em 12 horas, todos os dias, mesmo sem sintomas. Enxaguar a boca após o uso. Não usar para alívio da crise. Uso contínuo até a reavaliação." } },
+    ] },
+  { cat: "Respiratório", nome: "Formoterol + budesonida 6 + 100 mcg", via: "Inalatória", idadeMin: 48, apres: "Pó para inalação de 6 + 100 mcg por dose (inalador multidose)",
+    fn: (w, i) => {
+      const cr = [["Manutenção em dose fixa", "1–2 inalações de 12/12 h (máx. 4 por dia)"], ["Manutenção e alívio com o mesmo inalador", "1 inalação 1x/dia + 1 inalação se sintomas; no máximo 4 de uma vez; mais de 4 por dia só por pouco tempo (até 8)"]];
+      const ad = [["Manutenção em dose fixa", "1–2 inalações, 1 ou 2 vezes ao dia"], ["Manutenção e alívio com o mesmo inalador", "2 inalações por dia + 1 inalação se sintomas; no máximo 6 de uma vez; mais de 8 por dia só por pouco tempo (até 12)"]];
+      if (i == null) return cr.map(l => ["4–11 anos: " + l[0].toLowerCase(), l[1]]).concat(ad.map(l => ["≥ 12 anos: " + l[0].toLowerCase(), l[1]]));
+      return adol(i) ? ad : cr;
+    },
+    obs: "Asma não controlada só com corticoide inalatório, a partir de 4 anos (bula do Symbicort Turbuhaler). O inalador de pó exige inspiração forte e rápida: conferir se a criança consegue usá-lo. Enxaguar a boca após o uso. Tremor e palpitação; pode reduzir a velocidade de crescimento (bula). Contém lactose, que pode ter resíduo de proteína do leite. Na manutenção em dose fixa, manter o salbutamol para alívio. A bula traz os dois esquemas a partir de 4 anos; na GINA 2026, manutenção e alívio com o mesmo inalador é uma das opções preferenciais dos 6 aos 11 anos (etapas 3 e 4) e, a partir de 12 anos, a dose usual desse esquema é com 6 + 200 mcg. De 4 a 11 anos, a apresentação de 6 + 200 mcg só entra em dose fixa (1 inalação de 12/12 h) e a de 12 + 400 mcg não foi estudada. As doses deste cartão são as do Symbicort Turbuhaler 6 + 100 mcg. O Alenia 6 + 100 mcg é cápsula com inalador (a partir de 4 anos; a bula só traz dose fixa, de 1 cápsula 1 ou 2 vezes ao dia, máx. 4 por dia). Vannair e Symbicort spray são aerossóis, com outra posologia (Vannair, de 6 a 11 anos: 2 jatos de 12/12 h); o Foraseq não tem 6 + 100 mcg.",
+    fonte: "Bula Symbicort Turbuhaler (AstraZeneca, cópia em agregador); bulas Alenia, Vannair e Foraseq (cópias); GINA 2026. A apresentação de 6 + 100 mcg não consta na RENAME 2024 (constam as de 6 + 200 e 12 + 400 mcg, no Componente Especializado).",
+    rx: { nome: "Fumarato de formoterol 6 mcg + budesonida 100 mcg por dose, pó para inalação — 1 inalador", uso: "INALATÓRIO",
+      txt: () => "Fazer 1 inalação de 12 em 12 horas, todos os dias, mesmo sem sintomas. Enxaguar a boca após o uso. Manter o salbutamol para alívio das crises. Uso contínuo até a reavaliação." } },
+  { cat: "Respiratório", nome: "Montelucaste", via: "VO",
+    obs: "Antileucotrieno, 1 vez ao dia (na asma, à noite). Asma a partir de 6 meses e rinite alérgica a partir de 2 anos (bula). Na asma é menos eficaz que o corticoide inalatório e não serve para a crise. Alterações de comportamento e de humor (agitação, agressividade, pesadelos, depressão, ideias suicidas) podem ocorrer: orientar a família a suspender e avisar o médico. Na rinite alérgica, reservar para quem não respondeu ou não tolera as outras opções (alerta do FDA, 2020). Os comprimidos mastigáveis contêm fenilalanina. O granulado pode ser dado direto na boca ou misturado a uma colher de alimento pastoso, de leite materno ou de fórmula, frios ou em temperatura ambiente, e deve ser dado em até 15 minutos.",
+    fonte: "Bulas Singulair e Singulair Baby (Organon, cópias em agregador e em farmácia); GINA 2026; FDA, comunicado de segurança de 2020 (efeitos neuropsiquiátricos). Não consta na RENAME 2024.",
+    nv: "Venda atual do sachê com a marca Singulair Baby (na tabela de preços da Anvisa, o sachê de 4 mg aparece como Montelair, Piemonte e genéricos).",
+    rx: {},
+    aps: [
+      monteAp("Sachê de granulado 4 mg (6 meses a 5 anos)", 6, 72, "1 sachê (4 mg)", "Montelucaste de sódio 4 mg, granulado (sachê)",
+        "Dar o conteúdo de 1 sachê por via oral 1 vez ao dia, à noite, direto na boca ou misturado a uma colher de alimento pastoso frio ou em temperatura ambiente. Dar logo depois de abrir o sachê. Uso contínuo até a reavaliação."),
+      monteAp("Comprimido mastigável 4 mg (2 a 5 anos)", 24, 72, "1 comprimido mastigável (4 mg)", "Montelucaste de sódio 4 mg, comprimido mastigável",
+        "Dar 1 comprimido para mastigar, por via oral, 1 vez ao dia, à noite. Uso contínuo até a reavaliação."),
+      monteAp("Comprimido mastigável 5 mg (6 a 14 anos)", 72, 180, "1 comprimido mastigável (5 mg)", "Montelucaste de sódio 5 mg, comprimido mastigável",
+        "Dar 1 comprimido para mastigar, por via oral, 1 vez ao dia, à noite. Uso contínuo até a reavaliação."),
+      monteAp("Comprimido 10 mg (a partir de 15 anos)", 180, Infinity, "1 comprimido (10 mg)", "Montelucaste de sódio 10 mg, comprimido revestido",
+        "Tomar 1 comprimido por via oral 1 vez ao dia, à noite. Uso contínuo até a reavaliação."),
+    ] },
+  { cat: "Respiratório", nome: "Ambroxol", via: "VO",
+    obs: "Mucolítico. Dose fixa de bula por idade; a bula também permite calcular 0,5 mg/kg por dose, 3 vezes ao dia. Abaixo de 2 anos, a bula só admite o uso com prescrição médica; em lactente pequeno a dose fixa passa de 0,5 mg/kg por dose, e o cartão mostra as duas contas. A bula do xarope adulto fala em maiores de 12 anos e a do pediátrico vai até 12 anos: o app usa o pediátrico até completar 13 anos. Contém sorbitol: não usar na intolerância à frutose; pode ter leve efeito laxativo. Interromper se surgir lesão de pele ou de mucosa (reações cutâneas graves são raras).",
+    fonte: "Bulas Mucosolvan xarope pediátrico e xarope adulto (cópias em agregador). Não consta na RENAME 2024.",
+    nv: "Duração (a receita usa 5 dias).",
+    rx: {},
+    aps: [
+      { rot: "Xarope pediátrico 15 mg/5 mL (3 mg/mL)",
+        fn: (w, i) => i == null ? [["< 2 anos", "7,5 mg (2,5 mL), 2x/dia"], ["2–5 anos", "7,5 mg (2,5 mL), 3x/dia"], ["6–12 anos", "15 mg (5 mL), 3x/dia"]]
+          : i >= 156 ? [["Dose", "a partir de 13 anos: usar o xarope adulto"]]
+          : [["Dose", i < 72 ? "7,5 mg (2,5 mL)" : "15 mg (5 mL)"], ["Frequência", i < 24 ? "2x/dia" : "3x/dia"]].concat(i < 24 ? [["Pela regra de 0,5 mg/kg (bula)", fmt(Math.round(arred(w / 6) * 30) / 10) + " mg (" + fmt(arred(w / 6)) + " mL), 3x/dia"]] : []),
+        rx: { nome: "Cloridrato de ambroxol 15 mg/5 mL, xarope pediátrico",
+          txt: (w, i) => i != null && i >= 156 ? "[a partir de 13 anos: usar o xarope adulto]" :
+            "Dar " + (i == null ? "[2,5 mL de 12 em 12 horas se < 2 anos | 2,5 mL de 8 em 8 horas se 2–5 anos | 5 mL de 8 em 8 horas se 6–12 anos], por via oral," : (i < 72 ? "2,5 mL" : "5 mL") + " por via oral " + (i < 24 ? "de 12 em 12 horas" : "de 8 em 8 horas")) + " por 5 dias." } },
+      { rot: "Xarope adulto 30 mg/5 mL (a partir de 13 anos)", idadeMin: 156, fn: () => [["Dose", "30 mg (5 mL)"], ["Frequência", "3x/dia"]],
+        rx: { nome: "Cloridrato de ambroxol 30 mg/5 mL, xarope adulto", txt: (w, i) => (i == null ? "[só a partir de 13 anos] " : "") + "Tomar 5 mL por via oral 3 vezes ao dia por 5 dias." } },
+    ] },
+  { cat: "Respiratório", nome: "Mometasona spray nasal", via: "Nasal", idadeMin: 24, apres: "Suspensão nasal de 50 mcg por jato (60 ou 120 doses)",
+    fn: (w, i) => i == null ? [["2–11 anos", "1 jato em cada narina 1x/dia"], ["≥ 12 anos", "2 jatos em cada narina 1x/dia"]]
+      : [["Dose", (adol(i) ? "2 jatos" : "1 jato") + " em cada narina"], ["Frequência", "1x/dia"]],
+    obs: "Rinite alérgica a partir de 2 anos; contraindicada em menores de 2 anos (bula). A partir de 12 anos, depois do controle, reduzir para 1 jato em cada narina. Efeito máximo em 1 a 2 semanas de uso regular. Agitar o frasco e direcionar o jato para a parede lateral do nariz, longe do septo (epistaxe e irritação). Crianças aplicam com ajuda de um adulto. O corticoide nasal pode reduzir a velocidade de crescimento: usar a menor dose eficaz.",
+    fonte: "Bula Nasonex (Organon, cópia em agregador). Não consta na RENAME 2024.",
+    nv: "Aviso de crescimento na bula do paciente (está aqui como efeito de classe dos corticoides nasais).",
+    rx: { nome: "Furoato de mometasona 50 mcg/dose, suspensão nasal — 1 frasco", uso: "NASAL",
+      txt: (w, i) => "Aplicar " + (i == null ? "[1 jato se 2–11 anos | 2 jatos se ≥ 12 anos]" : adol(i) ? "2 jatos" : "1 jato") + " em cada narina 1 vez ao dia. Uso diário, mesmo sem sintomas, até a reavaliação." } },
+  { cat: "Respiratório", nome: "Fluticasona spray nasal", via: "Nasal", idadeMin: 24,
+    obs: "Rinite alérgica. O furoato é contraindicado em menores de 2 anos e o propionato em menores de 4 anos (bulas). Furoato de 2 a 11 anos: 1 jato em cada narina 1 vez ao dia; sem resposta, 2 jatos, voltando a 1 depois do controle. Propionato de 4 a 11 anos: 1 jato em cada narina 1 vez ao dia, pela manhã; se preciso, de 12/12 h (máx. 2 jatos em cada narina por dia). A partir de 12 anos, 2 jatos em cada narina 1 vez ao dia; no furoato, depois do controle, 1 jato pode bastar na manutenção (bula do Avamys). Direcionar o jato para a parede lateral do nariz, longe do septo. O corticoide nasal pode reduzir a velocidade de crescimento: usar a menor dose eficaz.",
+    fonte: "Bulas Avamys (GSK), Plurair (Libbs) e Flixonase (cópia da bula do registro antigo, da GSK). Não consta na RENAME 2024.",
+    nv: "Bula do Flixonase no registro atual (outro fabricante).",
+    rx: { uso: "NASAL" },
+    aps: [
+      { rot: "Furoato 27,5 mcg/jato (≥ 2 anos)",
+        fn: (w, i) => i == null ? [["2–11 anos", "1 jato em cada narina 1x/dia (sem resposta, 2 jatos)"], ["≥ 12 anos", "2 jatos em cada narina 1x/dia"]]
+          : [["Dose", adol(i) ? "2 jatos em cada narina" : "1 jato em cada narina (sem resposta, 2 jatos)"], ["Frequência", "1x/dia"]],
+        rx: { nome: "Furoato de fluticasona 27,5 mcg/dose, suspensão nasal — 1 frasco",
+          txt: (w, i) => "Aplicar " + (i == null ? "[1 jato se 2–11 anos | 2 jatos se ≥ 12 anos]" : adol(i) ? "2 jatos" : "1 jato") + " em cada narina 1 vez ao dia. Uso diário, mesmo sem sintomas, até a reavaliação." } },
+      { rot: "Propionato 50 mcg/jato (≥ 4 anos)", idadeMin: 48,
+        fn: (w, i) => i == null ? [["4–11 anos", "1 jato em cada narina 1x/dia (máx. 2 jatos em cada narina por dia)"], ["≥ 12 anos", "2 jatos em cada narina 1x/dia (máx. 4 jatos em cada narina por dia)"]]
+          : [["Dose", (adol(i) ? "2 jatos" : "1 jato") + " em cada narina"], ["Frequência", "1x/dia, pela manhã"], ["Máx.", (adol(i) ? "4 jatos" : "2 jatos") + " em cada narina por dia"]],
+        rx: { nome: "Propionato de fluticasona 50 mcg/dose, suspensão nasal — 1 frasco",
+          txt: (w, i) => "Aplicar " + (i == null ? "[1 jato se 4–11 anos | 2 jatos se ≥ 12 anos]" : adol(i) ? "2 jatos" : "1 jato") + " em cada narina 1 vez ao dia, pela manhã. Uso diário, mesmo sem sintomas, até a reavaliação." } },
+    ] },
+
   /* ---------- Sedação e intubação (lote 3, 20/12/2026) ---------- */
   { cat: "Sedação e intubação", nome: "Fentanil", via: "IV", un: "mcg", apres: "Ampola de 2 ou 5 mL e frasco-ampola de 10 mL (50 mcg/mL)",
     modo: "dose", min: 1, max: 2, conc: 50, maxDose: 100, freq: "lento, em 1–2 min; pode repetir após 5 min",
@@ -1330,6 +1462,54 @@ const MEDS = [
     fonte: "Bula Luftal gotas (2019, cópia em farmácia); bula Mylicon; Metcalf et al., Pediatrics 1994; revisão Cochrane 2016 (cólica do lactente). Não consta na RENAME 2024.",
     rx: { nome: "Simeticona 75 mg/mL, emulsão oral (gotas)",
       txt: (w, i) => "Dar " + (i == null ? "[4 gotas se lactente | 8 gotas se até 12 anos | 13 gotas se > 12 anos]" : i < 24 ? "4 gotas" : i <= 144 ? "8 gotas" : "13 gotas") + " por via oral 3 vezes ao dia, após as mamadas ou refeições, se gases. [doses para 25 gotas/mL (Luftal); outras marcas: conferir]" } },
+
+  /* ---------- Olhos, ouvidos e pele (lote 5, 20/12/2026): itens com idade mínima de bula ---------- */
+  { cat: "Olhos, ouvidos e pele", nome: "Tobramicina colírio", via: "Oftálmica", idadeMin: 2, apres: "Solução oftálmica 0,3% (3 mg/mL)",
+    fn: () => [["Dose", "1–2 gotas no olho afetado a cada 4 h"], ["Casos graves", "2 gotas de hora em hora até melhorar; depois, espaçar"]],
+    obs: "Conjuntivite bacteriana. A bula permite o uso a partir de 2 meses. Não encostar o bico do frasco no olho.",
+    fonte: "Bula Tobrex (cópia em agregador); IN Anvisa 360/2025 (retenção de receita). Não consta na RENAME 2024.",
+    nv: "Duração de 7 dias e pausa durante o sono (a bula diz só a cada 4 horas).",
+    rx: { nome: "Tobramicina 3 mg/mL, solução oftálmica — 1 frasco", uso: "OFTÁLMICO",
+      txt: () => "Pingar 1 gota no olho afetado de 4 em 4 horas (enquanto acordado) por 7 dias. Não encostar o bico do frasco no olho." } },
+  { cat: "Olhos, ouvidos e pele", nome: "Cetotifeno colírio", via: "Oftálmica", idadeMin: 36, apres: "Solução oftálmica de 0,25 mg/mL (5 mL)",
+    fn: () => [["Dose", "1 gota em cada olho 2 vezes ao dia, pela manhã e à noite"], ["Máx.", "4 vezes ao dia"]],
+    obs: "Conjuntivite alérgica, a partir de 3 anos (bula). Ardor passageiro ao pingar. Compressas frias e lágrima artificial ajudam.",
+    fonte: "Bula Octifen (União Química, cópia em agregador). Não consta na RENAME 2024.",
+    rx: { nome: "Fumarato de cetotifeno 0,25 mg/mL, solução oftálmica — 1 frasco", uso: "OFTÁLMICO",
+      txt: () => "Pingar 1 gota em cada olho 2 vezes ao dia, pela manhã e à noite, enquanto durarem os sintomas, até o retorno." } },
+  { cat: "Olhos, ouvidos e pele", nome: "Ciprofloxacino + hidrocortisona otológico", via: "Otológica", idadeMin: 12, apres: "Suspensão otológica de 2 mg/mL + 10 mg/mL",
+    fn: () => [["Dose", "3 gotas no ouvido afetado"], ["Frequência", "12/12 h, por 7 dias"]],
+    obs: "Otite externa aguda. Contraindicada em menores de 1 ano, na perfuração timpânica, suspeita ou confirmada, e na otite média (bula). Agitar o frasco antes de usar; pingar com a criança deitada de lado, com o ouvido afetado para cima. Manter o ouvido seco.",
+    fonte: "Bula Otociriax (Farmoquímica, cópia em agregador); IN Anvisa 360/2025 (retenção de receita). Não consta na RENAME 2024.",
+    rx: { nome: "Cloridrato de ciprofloxacino 2 mg/mL + hidrocortisona 10 mg/mL, suspensão otológica — 1 frasco", uso: "OTOLÓGICO",
+      txt: () => "Agitar o frasco e pingar 3 gotas no ouvido afetado de 12 em 12 horas por 7 dias. Não molhar o ouvido." } },
+  { cat: "Olhos, ouvidos e pele", nome: "Lidocaína + prilocaína", via: "Tópica", apres: "Creme de 25 mg/g + 25 mg/g (bisnaga de 5 g, com curativos oclusivos)",
+    fn: (w, i) => {
+      const fx = [["0–2 meses", "até 1 g em 10 cm²; não passar de 1 h"], ["3–11 meses", "até 2 g em 20 cm²; cerca de 1 h"], ["1–5 anos", "até 10 g em 100 cm²; de 1 a 5 h"], ["6–11 anos", "até 20 g em 200 cm²; de 1 a 5 h"]];
+      if (i == null) return fx.concat([["Como aplicar", "camada espessa, cerca de 1 g por 10 cm², sob curativo oclusivo, 1 h antes"]]);
+      if (i >= 144) return [["Dose (≥ 12 anos)", "camada espessa, cerca de 1,5–2 g por 10 cm², sob curativo oclusivo, por no mínimo 1 h (máx. 5 h)"]];
+      return [["Dose máxima", fx[i < 3 ? 0 : i < 12 ? 1 : i < 72 ? 2 : 3][1]], ["Como aplicar", "camada espessa, cerca de 1 g por 10 cm², sob curativo oclusivo, 1 h antes"]];
+    },
+    tags: ["Prematuros (< 37 semanas): não usar"],
+    obs: "Anestesia da pele íntegra antes de punção, coleta e pequenos procedimentos. O efeito depende do tempo de contato: aplicar 1 hora antes, em camada espessa e sem espalhar. Na dermatite atópica, antes da curetagem de molusco, 30 minutos. No rótulo americano, o tempo máximo é de 4 horas a partir de 3 meses (aqui: cerca de 1 hora de 3 a 11 meses e até 5 horas de 1 a 11 anos), a criança de 6 anos fica no limite de 10 g e, se o peso for menor que 5 kg, 10 kg ou 20 kg, vale o limite da faixa de idade anterior. Não usar em ferida aberta, no ouvido com tímpano perfurado nem na mucosa genital de crianças; cuidado perto dos olhos. Risco de meta-hemoglobinemia, maior em lactentes pequenos, na deficiência de G6PD e com outros medicamentos que a provocam; contraindicado na meta-hemoglobinemia congênita ou idiopática. Não usar em prematuros (menos de 37 semanas) nem em menores de 1 ano que recebam medicamentos indutores de meta-hemoglobina.",
+    fonte: "Bula EMLA (Aspen, cópia em agregador); rótulo americano do creme de lidocaína + prilocaína (DailyMed). Não consta na RENAME 2024.",
+    rx: { nome: "Lidocaína 25 mg/g + prilocaína 25 mg/g, creme — 1 bisnaga de 5 g", uso: "TÓPICO",
+      txt: (w, i) => "Aplicar camada espessa do creme sobre a pele do local indicado, sem espalhar, e cobrir com o curativo oclusivo 1 hora antes do procedimento. " +
+        (i == null ? "[quantidade máxima: 1 g até 2 meses | 2 g de 3 a 11 meses | 10 g de 1 a 5 anos | 20 g de 6 a 11 anos] "
+          : i < 3 ? "Usar no máximo 1 g (um quinto da bisnaga) e retirar depois de 1 hora. " : i < 12 ? "Usar no máximo 2 g (menos da metade da bisnaga) e retirar depois de cerca de 1 hora. " : "") +
+        "Não aplicar em pele ferida." } },
+  { cat: "Olhos, ouvidos e pele", nome: "Desonida creme", via: "Tópica", idadeMin: 3, apres: "Creme, pomada ou gel creme 0,05% (0,5 mg/g)",
+    fn: () => [["Dose", "fina camada 1 vez ao dia"]],
+    obs: "Dermatite atópica, dermatite seborreica da face e outras dermatoses inflamatórias com coceira (bula). Corticoide de baixa potência; mesmo assim, pelo menor tempo possível (a bula considera prolongado o uso por mais de 2 semanas) e com cuidado redobrado em face, dobras e em crianças, que absorvem mais. A bula do Adinos permite o uso a partir de 3 meses de idade e, em crianças, 1 aplicação ao dia. Não aplicar nas pálpebras nem perto dos olhos. Não usar em lesões por vírus (herpes, varicela). O Adinos gel creme contém lactose e proteína do leite: evitar na alergia à proteína do leite de vaca.",
+    fonte: "Bula Adinos gel creme (Aché, cópia em agregador). Não consta na RENAME 2024.",
+    nv: "Duração (a receita usa 7 dias) e idade mínima das outras marcas e dos genéricos (os 3 meses são da bula do Adinos).",
+    rx: { nome: "Desonida 0,5 mg/g, creme", uso: "TÓPICO", txt: () => "Aplicar fina camada na área afetada 1 vez ao dia por 7 dias." } },
+  { cat: "Olhos, ouvidos e pele", nome: "Mometasona creme", via: "Tópica", idadeMin: 24, apres: "Furoato de mometasona 0,1% (1 mg/g), creme ou pomada",
+    fn: () => [["Dose", "fina camada 1 vez ao dia, sem curativo fechado"]],
+    obs: "Dermatites e eczemas (atópica, de contato). Corticoide de potência média a alta, de aplicação única diária. Contraindicado em menores de 2 anos (bula do Topison); em crianças, não passar de 3 semanas (rótulo americano). Curto prazo; evitar face, dobras e área de fraldas. Não usar em lesão infectada.",
+    fonte: "Bula Topison creme (Libbs, cópia em agregador); rótulo americano da mometasona creme (DailyMed). Não consta na RENAME 2024.",
+    nv: "Duração (a receita usa 7 dias).",
+    rx: { nome: "Furoato de mometasona 1 mg/g, creme", uso: "TÓPICO", txt: () => "Aplicar fina camada na área afetada 1 vez ao dia por 7 dias." } },
 ];
 
 /* [nome, descrição, grupo da receita, texto da receita] */
@@ -1340,9 +1520,15 @@ const TOPICOS = [
    "TÓPICO", "Aplicar no couro cabeludo e nos cabelos limpos e úmidos, deixar agir por 10 minutos e enxaguar. Remover as lêndeas com pente fino. Repetir após 7 dias."],
   ["Nistatina + óxido de zinco pomada (100.000 UI/g + 200 mg/g)", "Dermatite de fraldas por Candida: após o banho e a cada troca de fralda. Não consta na RENAME; alternativa da RENAME: miconazol 2%.",
    "TÓPICO", "Aplicar fina camada na área afetada após o banho e a cada troca de fralda, até a melhora."],
+  ["Óxido de zinco + vitaminas A e D pomada", "Proteção da pele contra assaduras (dermatite de fraldas): camada generosa a cada troca de fralda, sobre a pele limpa. O Hipoglós contém lanolina e óleo de amendoim.",
+   "TÓPICO", "Aplicar uma camada sobre a pele limpa da área das fraldas a cada troca."],
+  ["Dexpantenol 5% pomada", "Prevenção e tratamento da dermatite de fraldas: uma camada a cada troca de fralda, sobre a pele limpa. Sem restrição de idade na bula.",
+   "TÓPICO", "Aplicar uma camada sobre a pele limpa da área das fraldas a cada troca."],
   ["Miconazol creme 2%", "Dermatofitoses e candidíase cutânea: 2x/dia por 2–4 semanas (posologia não verificada em bula).",
    "TÓPICO", "Aplicar fina camada na área afetada 2 vezes ao dia por 14 dias."],
   ["Neomicina + bacitracina pomada", "Feridas superficiais e impetigo localizado: 2–5x/dia, por no máximo 8–10 dias. Não usar em prematuros, recém-nascidos e lactentes; evitar áreas extensas.",
+   "TÓPICO", "Aplicar fina camada na lesão, após limpeza com água e sabão, 3 vezes ao dia por 7 dias."],
+  ["Mupirocina 2% pomada", "Impetigo localizado, foliculite e furunculose: até 3x/dia, por no máximo 10 dias. Lesões extensas ou múltiplas pedem antibiótico oral. Não usar dentro do nariz nem em feridas abertas extensas (a base de polietilenoglicol é absorvida; cautela na doença renal).",
    "TÓPICO", "Aplicar fina camada na lesão, após limpeza com água e sabão, 3 vezes ao dia por 7 dias."],
   ["Sulfadiazina de prata 1% creme", "Queimaduras: camada fina 1x/dia (2x se muito exsudativa). Contraindicada em < 2 meses; evitar a região dos olhos.",
    "TÓPICO", "Aplicar camada fina sobre a queimadura, após limpeza, 1 vez ao dia, e cobrir com gaze."],
@@ -2240,13 +2426,13 @@ const ADULTO_PS = [
     ps: ["Hidróxido de alumínio + magnésio 10 mL VO"],
     rx: { nome: "Hidróxido de alumínio + hidróxido de magnésio, suspensão oral", opc: [["10 mL após as refeições e ao deitar", "Tomar 10 mL por via oral 1 hora após as refeições e ao deitar, se azia ou queimação."]] } },
   { cat: "Gastrointestinal", nome: "Simeticona", via: "VO",
-    sus: SUS_N, fonte: "bulas Luftal e Flagass (cópias).",
+    sus: SUS_N, fonte: "bulas Luftal, Flagass e Mylicon (cópias).",
     ind: "Excesso de gases e distensão abdominal.",
-    fx: [["Gotas 75 mg/mL", "13 a 16 gotas (conforme a marca), 3 vezes ao dia"], ["Cápsula 125 mg", "1 cápsula até 4 vezes ao dia"], ["Máx.", "500 mg/dia"]],
+    fx: [["Gotas 75 mg/mL", "3 vezes ao dia; o número de gotas muda com a marca: Luftal (25 gotas/mL), 13 gotas; Flagass (30 gotas/mL), 16 gotas; Mylicon (11 a 12 gotas/mL), 7 gotas"], ["Cápsula 125 mg", "1 cápsula até 4 vezes ao dia"], ["Máx.", "500 mg/dia"]],
     obs: "Não é absorvida; sem contraindicações relevantes além de obstrução ou perfuração intestinal.",
     aps: [
-      { rot: "Gotas 75 mg/mL", ps: ["Simeticona 16 gotas VO"],
-        rx: { nome: "Simeticona 75 mg/mL, emulsão oral (gotas)", opc: [["16 gotas 3x/dia", "Tomar 16 gotas por via oral 3 vezes ao dia, após as refeições."]] } },
+      { rot: "Gotas 75 mg/mL", ps: ["Simeticona 13 gotas VO (Luftal; Flagass: 16 gotas; Mylicon: 7 gotas)"],
+        rx: { nome: "Simeticona 75 mg/mL, emulsão oral (gotas)", opc: [["13 gotas 3x/dia (Luftal)", "Tomar 13 gotas por via oral 3 vezes ao dia, após as refeições. [dose do Luftal (25 gotas/mL); Flagass: 16 gotas; Mylicon: 7 gotas]"], ["16 gotas 3x/dia (Flagass)", "Tomar 16 gotas por via oral 3 vezes ao dia, após as refeições. [dose do Flagass (30 gotas/mL); Luftal: 13 gotas; Mylicon: 7 gotas]"]] } },
       { rot: "Cápsula gelatinosa 125 mg", ps: ["Simeticona 125 mg (1 cáps) VO"],
         rx: { nome: "Simeticona 125 mg, cápsula gelatinosa", opc: [["3x/dia após as refeições", "Tomar 1 cápsula por via oral 3 vezes ao dia, após as refeições."]] } },
     ] },
@@ -4784,10 +4970,10 @@ const MARCAS = {
   "Beclometasona inalatória": ["Clenil"],
   "Budesonida inalatória": ["Busonid Caps", "Miflonide"],
   "Formoterol + budesonida": ["Alenia", "Symbicort", "Foraseq", "Vannair"],
-  "Ambroxol": ["Mucosolvan", "Fluibron"],
+  "Ambroxol": ["Mucosolvan"],
   "Levodropropizina": ["Antux", "Percof", "Zyplo"],
   "Desloratadina": ["Desalex", "Esalerg"],
-  "Fexofenadina": ["Allegra", "Altiva", "Fexodane", "Allexofedrin"],
+  "Fexofenadina": ["Allegra", "Altiva", "Allexofedrin"],
   "Prometazina oral": ["Fenergan", "Pamergan"],
   "Difenidramina injetável": ["Difenidrin"],
   "Soro fisiológico nasal": ["Rinosoro", "Maresis", "Salsep"],
@@ -4965,6 +5151,19 @@ const MARCAS = {
   "Moxifloxacino colírio": ["Vigamox"],
   "Tobramicina + dexametasona colírio": ["Tobradex", "Tobracort"],
   "Cetotifeno colírio": ["Octifen"],
+  /* Lote 5 (20/12/2026): Pediatria */
+  "Cetoprofeno gotas": ["Profenid", "Cetofenid"],
+  "Beclometasona spray — manutenção": ["Clenil HFA"],
+  "Fluticasona spray — manutenção": ["Flixotide"],
+  "Montelucaste": ["Singulair", "Montelair", "Piemonte"],
+  "Formoterol + budesonida 6 + 100 mcg": ["Symbicort Turbuhaler", "Alenia"],
+  "Mometasona spray nasal": ["Nasonex"],
+  "Fluticasona spray nasal": ["Avamys", "Flixonase", "Plurair"],
+  "Ciprofloxacino + hidrocortisona otológico": ["Otociriax"],
+  "Desonida creme": ["Adinos"],
+  "Mupirocina 2% pomada": ["Bactroban", "Bacrocin"],
+  "Óxido de zinco + vitaminas A e D pomada": ["Hipoglós"],
+  "Dexpantenol 5% pomada": ["Bepantriz", "Cicatenol", "Depantex"],
 };
 /* MARCAS-FIM */
 const marcasDe = m => MARCAS[m.nome] || [];
