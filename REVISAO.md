@@ -631,3 +631,82 @@ Não verificado em fonte:
 - Comercialização atual de algumas marcas (entre elas Cefamox); os artigos de Metcalf 1994 e da Cochrane 2016 sobre simeticona na cólica do lactente tiveram só a existência confirmada no PubMed, sem leitura do texto.
 - Várias bulas foram lidas em cópias de sites de farmácia, não no documento do fabricante.
 - Safari e iPhone real (os testes rodam em Chromium).
+
+# Lote 3 de medicamentos: sedação e emergência na Pediatria, emergência e cardiovasculares orais no adulto (20/12/2026)
+
+Origem: o mesmo pedido de 20/12 (ampliar o catálogo em lotes). Entram 42 itens: 17 na Pediatria e 25 no adulto. A Pediatria ganha a classe "Sedação e intubação"; o adulto segue com 28 classes. Este lote não traz tópicos nem inalatórios de adulto, que ficam para o próximo.
+
+## Medicamentos novos
+
+- **Pediatria, sedação e intubação (6)**: fentanil (1–2 mcg/kg, máx. 100 mcg), cetamina (duas apresentações com doses próprias: escetamina e racêmica, IV e IM), midazolam para sedação (dose inicial por idade, com o total da bula), etomidato (0,3 mg/kg), rocurônio (1–1,2 mg/kg) e succinilcolina (2 mg/kg abaixo de 10 kg; 1,5 mg/kg a partir de 10 kg).
+- **Pediatria, emergência (9)**: atropina, adenosina, amiodarona na PCR, naloxona, flumazenil, gluconato de cálcio 10%, bicarbonato de sódio 8,4%, furosemida e carvão ativado.
+- **Pediatria, corticoides (2)**: dexametasona na crise de asma (0,3–0,6 mg/kg, máx. 12 mg, por 1 ou 2 dias) e metilprednisolona (1–2 mg/kg, máx. 60 mg).
+- **Adulto, emergência (10)**: metaraminol, tiopental, ticagrelor, prasugrel, nimodipino, neostigmina, pralidoxima, hidroxocobalamina, azul de metileno e complexo protrombínico.
+- **Adulto, cardiovascular oral (15)**: atenolol, succinato de metoprolol, carvedilol, enalapril, hidroclorotiazida, espironolactona, atorvastatina, sinvastatina, varfarina, apixabana, metildopa, nifedipino retard, hidralazina oral, digoxina e amiodarona oral. Todos com receita comum.
+
+Todos os itens da Pediatria são de uso na unidade (linha de conduta, sem receita).
+
+## Revisão independente
+
+Quatro revisões separadas, feitas por sessões sem acesso à conversa: Pediatria, emergência do adulto, cardiovasculares orais (as três em fontes) e código. Fontes abertas: GINA 2026; diretrizes da AHA de 2025 (suporte avançado pediátrico); RENAME 2024; cadastro de medicamentos e tabela de preços da Anvisa (dados abertos, dez/2026); bulas de Ketamin, Selozok, carvedilol EMS, Beriplex P/N, Lasix e outras; bula alemã do Ketanest S; resumos europeus (EMA) e rótulos da FDA; diretrizes da SBC.
+
+**Itens retirados (3)**, por não terem produto à venda no Brasil (sem registro ativo nem preço na Anvisa): fondaparinux, olanzapina injetável e ziprasidona injetável.
+
+**Erros corrigidos**, os principais:
+
+- **Dexametasona na asma (Pediatria)**: teto de 12 mg por dose, conforme a GINA 2026 (o rascunho ia além).
+- **Amiodarona na PCR (Pediatria)**: 5 mg/kg (máx. 300 mg) na primeira dose; a segunda e a terceira, no máximo 150 mg cada.
+- **Midazolam (Pediatria)**: os tetos de 6 e 10 mg são do total somado das doses, não de cada dose; a partir de 13 anos vale a dose inicial de adulto (até 2,5 mg).
+- **Cetamina (Pediatria)**: o produto vendido no Brasil (Ketamin) é escetamina, com o dobro da potência; o item foi separado em duas apresentações, e o texto do rascunho descrevia a racêmica.
+- **Azul de metileno**: total de 7 mg/kg, e de 4 mg/kg na intoxicação por dapsona ou anilina.
+- **Complexo protrombínico**: os frascos são de 500, 600 ou 1.000 UI conforme a marca; a linha diz a regra em UI/kg e o número de frascos só para o de 500 UI.
+- **Tiopental**: contraindicado no choque; teto de 1 g.
+- **Pralidoxima**: a diretriz brasileira de 2018 não recomenda oximas, e não há produto registrado; os dois avisos estão no cartão.
+- **Nimodipino**: sem produto registrado no Brasil (aviso no cartão; sem marca).
+- **Ticagrelor**: texto sobre o pré-tratamento corrigido.
+- **Receitas**: carvedilol (comprimido de 3,125 mg, sem partir), succinato de metoprolol (comprimido de 25 mg) e apixabana (opção da fibrilação atrial primeiro).
+- **Marcas retiradas** por não constarem como ativas na Anvisa: Atenol, Coreg, Ictus, Eupressin, Zocor, Coumadin, Adalat Retard, Adalat Oros, Arixtra, Nimotop, Oxigen, Contrathion, Zyprexa IM e Geodon IM.
+
+**Código**: nenhuma falha crítica. A revisão aplicou 138 alterações propositais; 21 passavam pelo teste do lote. O teste foi reforçado (fotografia dos textos, tetos do midazolam, marcas na tela, volume nas linhas de adulto).
+
+## Segunda revisão independente (das correções)
+
+Uma quinta sessão reviu só as correções. Não achou regressão de código. De 44 alterações propositais, 42 faziam o teste falhar (as duas restantes, no rótulo da linha do tiopental, ganharam verificação). Apontou 14 pontos, tratados assim:
+
+- Cetamina: a bula alemã do Ketanest S traz 2–4 mg/kg IM; os 2–2,5 mg/kg IM do app são metade da dose da racêmica. O texto agora diz isso, e o ponto está em "não verificado".
+- Cetamina racêmica: sem registro ativo nem preço na Anvisa; a apresentação ficou, com esse aviso no rótulo, para o caso de o frasco do hospital ser racêmico.
+- Midazolam 5 mg/mL: abaixo de 15 kg o app não calcula mais essa ampola (a bula manda usar 1 mg/mL).
+- Carvedilol: a proibição de partir o comprimido está na bula do genérico EMS, não em todas; texto ajustado.
+- Hidroclorotiazida: a receita trazia um recado ao prescritor; foi para a observação.
+- Furosemida (Pediatria): a velocidade por kg vem da monografia do Perth Children's Hospital, agora citada.
+- Metilprednisolona: o álcool benzílico está no diluente do Solu-Medrol, não em todas as marcas.
+- Nifedipino de liberação em 24 h: sem produto registrado (só há 10 e 20 mg na tabela de preços).
+- Azul de metileno, complexo protrombínico e dexametasona: textos de "não verificado" e de via acertados.
+
+## Testes
+
+- `testeLote3` (27 verificações): fotografia do conteúdo em `tests/lote3-esperado.json` (doses, linhas de conduta, receitas) e dos textos em `tests/lote3-textos.json` (indicação, observação, fonte, marcas). Mudança proposital pede conferir em fonte e atualizar os arquivos.
+- Varreduras: adulto de 30 a 300 kg (dose nunca acima da regra por kg nem do teto, e volume coerente com a concentração); Pediatria de 3 a 150 kg em 15 idades (dose, teto, idade mínima, volume, uma linha por via).
+- Suíte inteira: 543 verificações.
+
+## Ficou como está
+
+- Hidroxocobalamina segue com a marca Cyanokit, embora sem registro nem preço na Anvisa: o fornecimento é pelo Ministério da Saúde, e a observação explica.
+- Midazolam sem idade digitada: o cartão mostra a faixa mais larga, com teto de 10 mg.
+- Complexo protrombínico: a dose é arredondada para o frasco de 500 UI mais próximo (pode ficar até 250 UI acima da regra), calculada para no máximo 100 kg.
+- Succinilcolina: o corte de 10 kg entre 2 e 1,5 mg/kg é escolha do app (as fontes falam em lactentes e crianças pequenas).
+- Volumes menores que 0,2 mL: o aviso de diluir está na observação de cada item; não há regra geral no cálculo.
+- Marcas Adenocard e Solu-Medrol, de itens anteriores a este lote, aparecem como inativas ou fora da tabela de preços da Anvisa. Não foram mexidas aqui.
+- Itens de adulto que dependem do peso mostram a caixa de resultado vazia enquanto o peso não é digitado (comportamento antigo).
+- Próximos lotes: tópicos e inalatórios de adulto, mais antimicrobianos, infusões contínuas na Pediatria, anticonvulsivantes de manutenção na Pediatria e a correção da simeticona de adulto (16 gotas; a bula atual do Luftal traz 13).
+
+Não verificado em fonte:
+
+- Dose IM da escetamina de 2–2,5 mg/kg (escolha do app; a bula alemã traz 2–4 mg/kg).
+- Segunda e terceira doses de amiodarona na PCR pediátrica com máximo de 150 mg: lidas na página da AHA por ferramenta que resume o texto, não no PDF.
+- Dose fixa de 2.000 UI de complexo protrombínico (ACC 2020): lida em extrato; frasco de 1.000 UI do Beriplex não visto na bula; tabela por INR nas bulas do Octaplex e do Prothromplex.
+- Cardioversão sincronizada de 0,5–1 J/kg subindo a 2 J/kg (texto da adenosina) e a frase de que o prasugrel não deve ser partido: nenhuma revisão abriu a fonte.
+- Pediatria, marcados no cartão como não verificados: teto de 100 mcg do fentanil; corte de 10 kg e 1,5 mg/kg da succinilcolina; dose baixa de titulação da naloxona; texto da bula do flumazenil; limite de 100 mg/kg e teto de 2 g do gluconato de cálcio; furosemida acima da bula (1–2 mg/kg, até 40 mg); solução injetável de dexametasona por via oral e via IM; teto de 60 mg da metilprednisolona.
+- Adulto, marcados no cartão como não verificados: fracionamento do nimodipino na hipotensão; tempo de ação da neostigmina na pseudo-obstrução; disponibilidade real da pralidoxima; concentração da ampola manipulada de azul de metileno; dose inicial menor de enalapril no idoso; cortes de potássio e de depuração da espironolactona; classificação de intensidade das estatinas; regra de 5 dias de heparina com a varfarina; teto de 40 mg de 12/12 h do nifedipino retard; pré-excitação como contraindicação da digoxina.
+- Várias bulas foram lidas em cópias de sites de farmácia, não no documento do fabricante.
+- Safari e iPhone real (os testes rodam em Chromium).
