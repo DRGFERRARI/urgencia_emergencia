@@ -450,6 +450,8 @@ const D7 = [[7, "7 dias"], [10, "10 dias — faringoamigdalite estreptocócica"]
 /* Teto de dose única da dipirona por faixa de peso (tabela da bula, em mg). */
 const tetoDipirona = w => w < 9 ? 125 : w < 16 ? 250 : w < 24 ? 375 : w < 31 ? 500 : w < 46 ? 750 : w < 54 ? 875 : 1000;
 
+/* Racecadotrila em sachês, pelas faixas de peso da bula; o sachê de 30 mg é contraindicado em menores de 3 anos. */
+const doseRace = (w, i) => w < 9 ? "1 sachê de 10 mg" : w < 14 || (i != null && i < 36) ? "2 sachês de 10 mg" : w <= 27 ? "1 sachê de 30 mg" : "2 sachês de 30 mg";
 const MEDS = [
   /* ---------- Analgésicos / antitérmicos ---------- */
   { cat: "Analgésicos", nome: "Dipirona oral", via: "VO", unid: true,
@@ -611,7 +613,26 @@ const MEDS = [
       { rot: "Comprimido 250 mg", forma: "comprimido", mg: 250, rx: { nome: "Metronidazol 250 mg, comprimido" } },
       { rot: "Comprimido 400 mg", forma: "comprimido", mg: 400, rx: { nome: "Metronidazol 400 mg, comprimido" } },
     ] },
-
+  { cat: "Antibióticos VO", nome: "Cefuroxima", via: "VO",
+    modo: "dia", min: 30, max: 30, div: 2, maxDose: 500, freq: "12/12 h", idadeMin: 3,
+    obs: "Dose calculada: 15 mg/kg duas vezes ao dia (máx. 500 mg por dose), que a bula indica na otite média, sinusite, pneumonia, infecção urinária e infecção de pele. Na amigdalite e na faringite a bula usa 10 mg/kg duas vezes ao dia (máx. 250 mg por dose). A partir de 3 meses. Dar junto de alimento. Comprimidos: a bula indica a partir de 6 anos, não podem ser partidos nem triturados e, na criança, a bula dos comprimidos limita a 250 mg de 12 em 12 horas (a da suspensão vai a 500 mg de 12 em 12 horas). Opção na alergia não grave à penicilina. Na otite média que falhou com amoxicilina + clavulanato, a opção de diretriz é a ceftriaxona IM por 3 dias.",
+    fonte: "Bulas profissionais Zinnat pó para suspensão e Zinnat comprimidos (GSK, 2021). Não consta na RENAME 2024.",
+    rx: { alvo: 30, int: "de 12 em 12 horas, junto das refeições", durs: [[10, "10 dias"], [7, "7 dias"], [5, "5 dias"]] },
+    aps: [
+      { rot: "Suspensão 250 mg/5 mL (50 mg/mL)", conc: 50, rx: { nome: "Axetilcefuroxima 250 mg/5 mL, suspensão oral" } },
+      { rot: "Comprimido 250 mg (≥ 6 anos)", forma: "comprimido", mg: 250, idadeMin: 72, rx: { nome: "Axetilcefuroxima 250 mg, comprimido" } },
+      { rot: "Comprimido 500 mg (≥ 6 anos)", forma: "comprimido", mg: 500, idadeMin: 72, rx: { nome: "Axetilcefuroxima 500 mg, comprimido" } },
+    ] },
+  { cat: "Antibióticos VO", nome: "Cefadroxila", via: "VO",
+    modo: "dia", min: 25, max: 50, div: 2, maxDose: 1000, freq: "12/12 h",
+    obs: "25 a 50 mg/kg/dia, divididos de 12 em 12 horas. Faringoamigdalite estreptocócica: 10 dias. Reação cruzada possível na alergia grave a penicilinas. Ajustar na insuficiência renal.",
+    fonte: "Bula Cefamox (cópia em agregador); bula de cefadroxila (Eurofarma, 2025). Não consta na RENAME 2024.",
+    rx: { alvo: 30, int: "de 12 em 12 horas", durs: [[10, "10 dias"], [7, "7 dias"]] },
+    aps: [
+      { rot: "Suspensão 250 mg/5 mL (50 mg/mL)", conc: 50, rx: { nome: "Cefadroxila 250 mg/5 mL, suspensão oral" } },
+      { rot: "Suspensão 500 mg/5 mL (100 mg/mL)", conc: 100, rx: { nome: "Cefadroxila 500 mg/5 mL, suspensão oral" } },
+      { rot: "Cápsula 500 mg", forma: "cápsula", mg: 500, rx: { nome: "Cefadroxila 500 mg, cápsula" } },
+    ] },
   /* ---------- Antibióticos IV / IM ---------- */
   { cat: "Antibióticos IV/IM", nome: "Penicilina benzatina", via: "IM", apres: "Frasco 600.000 ou 1.200.000 UI",
     faixas: [ { ate: 20, txt: "600.000 UI" }, { ate: Infinity, txt: "1.200.000 UI" } ], freq: "dose única",
@@ -715,6 +736,44 @@ const MEDS = [
       { rot: "Xarope 2 mg/mL", conc: 2, rx: { nome: "Cloridrato de hidroxizina 2 mg/mL, solução oral" } },
       { rot: "Comprimido 25 mg", forma: "comprimido", mg: 25, rx: { nome: "Cloridrato de hidroxizina 25 mg, comprimido" } },
     ] },
+  { cat: "Anti-histamínicos", nome: "Desloratadina", via: "VO", idadeMin: 6,
+    fn: (w, i, m) => {
+      const fx = [["6–11 meses", 1], ["1–5 anos", 1.25], ["6–11 anos", 2.5], ["≥ 12 anos", 5]];
+      const mgTxt = mg => String(mg).replace(".", ",") + " mg";
+      const txt = mg => m.mg ? (mg === 5 ? "1 comprimido (5 mg)" : "usar o xarope (" + mgTxt(mg) + ")") : fmt(mg / m.conc) + " mL (" + mgTxt(mg) + ")";
+      if (i == null) return fx.map(f => [f[0], txt(f[1])]).concat([["Frequência", "1x/dia"]]);
+      return [["Dose", txt(i < 12 ? 1 : i < 72 ? 1.25 : i < 144 ? 2.5 : 5)], ["Frequência", "1x/dia"]];
+    },
+    obs: "Dose fixa de bula por idade, 1 vez ao dia. A partir de 6 meses. Pouco sedativa.",
+    fonte: "Bula profissional de desloratadina xarope e comprimidos (Organon, 2025). Não consta na RENAME 2024.",
+    rx: { txt: (w, i, m) => {
+      const d = i == null ? null : i < 12 ? 1 : i < 72 ? 1.25 : i < 144 ? 2.5 : 5;
+      if (m.mg) return d == null ? "[1 comprimido 1 vez ao dia se ≥ 12 anos; abaixo disso, usar o xarope]" : d === 5 ? "Tomar 1 comprimido por via oral 1 vez ao dia por 5 dias." : "[usar o xarope em < 12 anos]";
+      return "Dar " + (d == null ? "[2 mL se 6–11 meses | 2,5 mL se 1–5 anos | 5 mL se 6–11 anos | 10 mL se ≥ 12 anos]" : fmt(d / m.conc) + " mL") + " por via oral 1 vez ao dia por 5 dias.";
+    } },
+    aps: [
+      { rot: "Xarope 0,5 mg/mL", conc: 0.5, rx: { nome: "Desloratadina 0,5 mg/mL, xarope" } },
+      { rot: "Comprimido 5 mg (≥ 12 anos)", forma: "comprimido", mg: 5, rx: { nome: "Desloratadina 5 mg, comprimido" } },
+    ] },
+  { cat: "Anti-histamínicos", nome: "Cetirizina", via: "VO", idadeMin: 24,
+    fn: (w, i, m) => {
+      const fx = [["2–5 anos", 2.5, "12/12 h"], ["6–11 anos", 5, "12/12 h"], ["≥ 12 anos", 10, "1x/dia"]];
+      const txt = mg => m.mg ? (mg === 10 ? "1 comprimido (10 mg)" : "usar a solução (" + fmt(mg) + " mg)") : fmt(mg / m.conc) + " mL (" + fmt(mg) + " mg)";
+      if (i == null) return fx.map(f => [f[0], txt(f[1]) + ", " + f[2]]);
+      const f = fx[i < 72 ? 0 : i < 144 ? 1 : 2];
+      return [["Dose", txt(f[1])], ["Frequência", f[2]]];
+    },
+    obs: "Dose fixa de bula por idade: 2,5 mg de 12/12 h (2–5 anos), 5 mg de 12/12 h (6–11 anos) e 10 mg 1 vez ao dia (≥ 12 anos). Pode causar sonolência. Reduzir a dose na insuficiência renal.",
+    fonte: "Bula profissional Zyrtec solução oral (GSK, 2021) e comprimidos. Não consta na RENAME 2024.",
+    rx: { txt: (w, i, m) => {
+      const k = i == null ? null : i < 72 ? 0 : i < 144 ? 1 : 2;
+      if (m.mg) return k == null ? "[1 comprimido 1 vez ao dia se ≥ 12 anos; abaixo disso, usar a solução]" : k === 2 ? "Tomar 1 comprimido por via oral 1 vez ao dia por 5 dias." : "[usar a solução oral em < 12 anos]";
+      return "Dar " + (k == null ? "[2,5 mL de 12 em 12 horas se 2–5 anos | 5 mL de 12 em 12 horas se 6–11 anos | 10 mL 1 vez ao dia se ≥ 12 anos]" : k === 0 ? "2,5 mL por via oral de 12 em 12 horas" : k === 1 ? "5 mL por via oral de 12 em 12 horas" : "10 mL por via oral 1 vez ao dia") + " por 5 dias.";
+    } },
+    aps: [
+      { rot: "Solução oral 1 mg/mL", conc: 1, rx: { nome: "Dicloridrato de cetirizina 1 mg/mL, solução oral" } },
+      { rot: "Comprimido 10 mg (≥ 12 anos)", forma: "comprimido", mg: 10, rx: { nome: "Dicloridrato de cetirizina 10 mg, comprimido" } },
+    ] },
   { cat: "Anti-histamínicos", nome: "Prometazina", via: "IM", apres: "Ampola 25 mg/mL (2 mL = 50 mg por ampola)",
     modo: "dose", min: 0.25, max: 0.5, conc: 25, teto: (w, i) => adol(i) ? 25 : 12.5, tetoIdade: true,
     freq: "dose única; repetir em 6–8 h se necessário", idadeMin: 24, tags: ["Fora de bula em crianças"],
@@ -792,7 +851,24 @@ const MEDS = [
     modo: "dose", min: 1.25, max: 1.25, conc: 3, maxDose: 30, freq: "6/6 h", idadeMin: 24,
     obs: "Somente IV: diluir em 10 mL de SF e injetar em pelo menos 2 min. Teto de 1 ampola (30 mg) por dose. A apresentação IM (50 mg/mL) é outra e não tem dose pediátrica.",
     fonte: "Bula Dramin B6 DL (cópia em agregador). Não consta na RENAME 2024." },
-
+  { cat: "Antieméticos", nome: "Domperidona", via: "VO", apres: "Suspensão oral 1 mg/mL",
+    fn: (w, i) => {
+      const fr = ["Frequência", "até 8/8 h, 15–30 min antes das refeições"];
+      if (w >= 35) return [["Dose", "10 mg (10 mL)"], fr];
+      const d = Math.floor(0.25 * w * 10 + 1e-9) / 10, kg = fmt(d) + " mg (" + fmt(d) + " mL)";
+      if (i == null) return [["≥ 12 anos", kg], ["< 12 anos", "sem dose de bula (menos de 35 kg)"], fr];
+      return i >= 144 ? [["Dose", kg], fr] : [["Dose", "não usar: sem dose de bula em < 12 anos com menos de 35 kg"]];
+    },
+    tags: ["Menor de 12 anos com menos de 35 kg: fora de bula"],
+    obs: "A bula brasileira (Motilium, 2023) indica a suspensão só a partir de 12 anos ou de 35 kg: em lactentes e crianças menores de 12 anos com menos de 35 kg a eficácia não foi estabelecida e não há dose de bula. A partir de 35 kg: 10 mg até 3 vezes ao dia. De 12 anos em diante com menos de 35 kg: 0,25 mg/kg até 3 vezes ao dia (bula: máx. 1 mg/kg/dia, sem passar de 35 mg/dia). Pelo menor tempo possível, no máximo 7 dias. Em dezembro de 2019 a agência britânica (MHRA) restringiu a indicação a quem tem 12 anos ou mais e pelo menos 35 kg, depois de um ensaio em crianças sem benefício sobre placebo. Prolonga o QT: não associar a macrolídeos, azólicos ou outras drogas que prolongam o QT. Na criança com gastroenterite e vômitos, ver ondansetrona oral.",
+    fonte: "Bulas Motilium suspensão (Janssen, 2023) e Peridal (Medley); MHRA Drug Safety Update, dezembro de 2019. Não consta na RENAME 2024.",
+    rx: { nome: "Domperidona 1 mg/mL, suspensão oral",
+      txt: (w, i) => {
+        const fim = " por via oral de 8 em 8 horas, 15 a 30 minutos antes das refeições, se náuseas ou vômitos, por até 3 dias.";
+        if (w >= 35) return "Dar 10 mL" + fim;
+        if (i == null) return "[informe a idade: abaixo de 12 anos com menos de 35 kg não há dose de bula]";
+        return i < 144 ? "[sem dose de bula em < 12 anos com menos de 35 kg]" : "Dar " + fmt(Math.floor(0.25 * w * 10 + 1e-9) / 10) + " mL" + fim;
+      } } },
   /* ---------- Corticoides ---------- */
   { cat: "Corticoides", nome: "Prednisolona / prednisona", via: "VO", unid: true,
     modo: "dose", min: 1, max: 2, freq: "1x/dia por 3–5 dias",
@@ -850,7 +926,15 @@ const MEDS = [
     modo: "dose", min: 0.5, max: 0.5, conc: 1, maxDose: 5, freq: "dose única; repetir só com monitorização",
     obs: "Crupe moderado a grave ou estridor em repouso. As diretrizes usam dose fixa de 5 mL para qualquer peso; a regra de 0,5 mL/kg (máx. 5 mL) é mais conservadora. Observar por 2–4 h (efeito rebote) e associar dexametasona. Necessidade de repetir indica internação.",
     fonte: "Canadian Paediatric Society; Alberta 2008; RCH Melbourne; RENAME 2024.", nv: "Regra de 0,5 mL/kg." },
-
+  { cat: "Inalatórios", nome: "Budesonida nebulização — crupe", via: "Inalatória",
+    fn: (w, i, m) => [["Dose", "2 mg (" + fmt(2 / m.conc) + " mL da suspensão de " + fmt(m.conc) + " mg/mL)"], ["Frequência", "dose única"]],
+    tags: ["Crupe: fora de bula no Brasil"],
+    obs: "Crupe: alternativa quando o corticoide oral não é tolerado ou é contraindicado. A dexametasona continua sendo a 1ª escolha, e a Canadian Paediatric Society prefere a dexametasona IM quando a via oral não é possível. Dose fixa de 2 mg para qualquer peso, em uma nebulização ou em duas de 1 mg com 30 minutos de intervalo. Pode ser nebulizada junto da adrenalina. Não usar nebulizador ultrassônico.",
+    fonte: "TREKK (recomendações para crupe); bula britânica do Pulmicort Respules (crupe: 2 mg); bula Pulmicort suspensão para nebulização (AstraZeneca, cópia); Canadian Paediatric Society (crupe). A suspensão para nebulização não consta na RENAME 2024.",
+    aps: [
+      { rot: "Suspensão para nebulização 0,5 mg/mL (flaconete 2 mL = 1 mg)", conc: 0.5 },
+      { rot: "Suspensão para nebulização 0,25 mg/mL (flaconete 2 mL = 0,5 mg)", conc: 0.25, psFim: "em duas nebulizações de 4 mL, com 30 min de intervalo" },
+    ] },
   /* ---------- Respiratório (uso domiciliar) ---------- */
   { cat: "Respiratório", nome: "Acetilcisteína", via: "VO", idadeMin: 24,
     obs: "Dose fixa de bula por idade (regra geral de bula: 9–15 mg/kg/dia; pode ser dobrada a critério médico). Formas agudas: 5 a 10 dias. CONTRAINDICADA em < 2 anos. Não associar a antitussígenos; em asmáticos, suspender se houver broncoespasmo. Antibiótico oral: dar com 2 horas de intervalo. Xarope aberto vale 14 dias.",
@@ -951,6 +1035,11 @@ const MEDS = [
     tags: ["Ampola de 200 mg/mL é IM: não usar no cálculo"],
     obs: "Bula: infundir em 10–15 min, sempre abaixo de 60 mg/min. Referências pediátricas limitam a 1 mg/kg/min: nesse limite, 20 mg/kg levam 20 min. Acima de 600 mg, os 60 mg/min também pedem mais de 10 min (1.000 mg: pelo menos 17 min). Na dúvida, o mais lento. Depressão respiratória e hipotensão, sobretudo após benzodiazepínico.",
     fonte: "Bula Fenocris (Cristália, profissional); RENAME 2024.", nv: "Teto de 1.000 mg; limite de 1 mg/kg/min (não consta na bula lida)." },
+  { cat: "Emergência", nome: "Levetiracetam — estado de mal", via: "IV", apres: "Frasco-ampola 100 mg/mL (5 mL = 500 mg)",
+    modo: "dose", min: 40, max: 60, conc: 100, maxDose: 4500, freq: "dose única", psFim: "diluir em SF 0,9% (bula: até 15 mg/mL) e infundir em 5 a 15 min",
+    tags: ["2ª linha, após benzodiazepínico", "Fora de bula no Brasil"],
+    obs: "Estado de mal que persiste após 2 doses de benzodiazepínico: alternativa à fenitoína e ao fenobarbital, com eficácia semelhante e menos hipotensão e arritmia. 60 mg/kg (máx. 4.500 mg) no algoritmo da AES e no ensaio ESETT; 40 mg/kg nos ensaios pediátricos ConSEPT e EcLiPSE (neste, máx. 2.500 mg). Diluir em SF 0,9% ou SG 5%: a bula pede no máximo 15 mg/mL e infusão em 15 minutos; no ESETT a solução era de 50 mg/mL, infundida em 10 minutos. Em doses altas, 15 mg/mL exige 200 a 300 mL de volume. A bula brasileira só cobre a partir de 6 anos e não inclui o estado de mal. Ajustar a manutenção na insuficiência renal. Agitação e sonolência.",
+    fonte: "Algoritmo da AES 2016; ensaios ESETT (NEJM 2019), ConSEPT e EcLiPSE (Lancet 2019); bula Antara IV (Eurofarma). O injetável não consta na RENAME 2024.", nv: "Disponibilidade do injetável no serviço; teto de dose do ensaio ConSEPT." },
   { cat: "Emergência", nome: "Sulfato de magnésio — asma grave", via: "IV",
     modo: "dose", min: 50, max: 50, maxDose: 2000, freq: "dose única, em 20–60 min",
     tags: ["Menor de 2 anos: pouca evidência", "Monitorar pressão arterial durante a infusão"],
@@ -1078,6 +1167,59 @@ const MEDS = [
     fonte: "Bulas de nistatina Cristália e EMS; RENAME 2024.",
     rx: { nome: "Nistatina 100.000 UI/mL, suspensão oral",
       txt: w => "Aplicar " + (w < 10 ? "0,5 a 1 mL" : "2 mL") + " em cada lado da boca 4 vezes ao dia, após as mamadas ou refeições, mantendo por 48 horas após a melhora." } },
+  { cat: "Outros", nome: "Nitazoxanida", via: "VO",
+    modo: "dose", min: 7.5, max: 7.5, maxDose: 500, freq: "12/12 h por 3 dias", idadeMin: 12,
+    obs: "7,5 mg/kg (0,375 mL/kg da suspensão) de 12 em 12 horas por 3 dias, junto de alimento. A partir de 1 ano; comprimido de 500 mg a partir de 12 anos. Gastroenterite por rotavírus e norovírus, giardíase, amebíase e helmintíases. Contraindicada na doença hepática ou renal (bula). Pode deixar a urina amarelo-esverdeada.",
+    fonte: "Bula profissional Annita pó para suspensão e comprimidos (FQM). Não consta na RENAME 2024.",
+    rx: { alvo: 7.5, int: "de 12 em 12 horas, junto das refeições", durs: [[3, "3 dias"]] },
+    aps: [
+      { rot: "Pó para suspensão oral 20 mg/mL", conc: 20, rx: { nome: "Nitazoxanida 20 mg/mL, pó para suspensão oral" } },
+      { rot: "Comprimido 500 mg (≥ 12 anos)", idadeMin: 144,
+        fn: (w, i) => i == null ? [["≥ 12 anos", "1 comprimido (500 mg)"], ["< 12 anos", "usar a suspensão"], ["Frequência", "12/12 h por 3 dias"]]
+          : i < 144 ? [["Dose", "não usar: comprimido só a partir de 12 anos (usar a suspensão)"]] : [["Dose", "1 comprimido (500 mg)"], ["Frequência", "12/12 h por 3 dias"]],
+        rx: { nome: "Nitazoxanida 500 mg, comprimido revestido",
+          txt: (w, i) => i == null ? "[1 comprimido de 12 em 12 horas por 3 dias se ≥ 12 anos; abaixo disso, usar a suspensão]" : i < 144 ? "[usar a suspensão em < 12 anos]" : "Tomar 1 comprimido por via oral de 12 em 12 horas, junto das refeições, por 3 dias." } },
+    ] },
+  { cat: "Outros", nome: "Mebendazol", via: "VO", apres: "Suspensão 20 mg/mL (100 mg/5 mL); comprimido 100 mg (genéricos e Necamin)", idadeMin: 12,
+    faixas: [ { ate: Infinity, txt: "100 mg (5 mL da suspensão ou 1 comprimido de 100 mg)" } ], freq: "12/12 h por 3 dias",
+    tags: ["O comprimido de Pantelmin é de 500 mg, em dose única: não confundir"],
+    obs: "Infestações por nematódeos (áscaris, tricuríase, ancilostomídeos, oxiúros): 100 mg de 12 em 12 horas por 3 dias, para qualquer peso e idade. Não usar em menores de 1 ano (relato de convulsão); entre 1 e 2 anos, só se o benefício justificar o risco.",
+    fonte: "Bula Pantelmin suspensão (Janssen, 2018); bula Necamin (cópia). Não consta na RENAME 2024.",
+    rx: { nome: "Mebendazol 20 mg/mL, suspensão oral",
+      txt: () => "Dar 5 mL por via oral de 12 em 12 horas por 3 dias." } },
+  { cat: "Outros", nome: "Racecadotrila", via: "VO", apres: "Granulado em sachês de 10 mg e de 30 mg", idadeMin: 3,
+    fn: (w, i) => {
+      const fr = ["Frequência", "8/8 h, até cessar a diarreia (máx. 7 dias)"], av = ["Atenção", "o sachê de 30 mg é contraindicado em < 3 anos"];
+      if (w < 14) return [["Dose", doseRace(w, i)], fr];
+      if (i == null) return [["≥ 3 anos", doseRace(w, 36)], ["< 3 anos", "2 sachês de 10 mg"], av, fr];
+      return i < 36 ? [["Dose", "2 sachês de 10 mg"], av, fr] : [["Dose", doseRace(w, i)], fr];
+    },
+    obs: "Diarreia aguda, sempre junto da reidratação oral: 1,5 mg/kg por tomada, 3 vezes ao dia, pelas faixas de peso da bula (menos de 9 kg, 1 sachê de 10 mg; 9 a 13 kg, 2 sachês de 10 mg; 14 a 27 kg, 1 sachê de 30 mg; mais de 27 kg, 2 sachês de 30 mg). O sachê de 10 mg é para 3 a 35 meses; o de 30 mg é contraindicado em menores de 3 anos, e por isso o menor de 3 anos com 14 kg ou mais fica com 2 sachês de 10 mg: é escolha deste app, porque a bula não traz faixa para esse caso, e a dose fica abaixo de 1,5 mg/kg. Com 14 kg ou mais e sem a idade digitada, o cartão e a receita mostram as duas opções. Antissecretor: não reduz a motilidade. Misturar o granulado em água ou em um pouco de alimento. Não usar na diarreia com sangue ou febre alta nem na diarreia por antibiótico.",
+    fonte: "Bula Tiorfan granulado (cópia em farmácia). Não consta na RENAME 2024.",
+    rx: { nome: "Racecadotrila, granulado (sachê)",
+      txt: (w, i) => "Dar " + (i == null && w >= 14 ? "[" + doseRace(w, 36) + " se ≥ 3 anos | 2 sachês de 10 mg se < 3 anos]" : doseRace(w, i)) + " por via oral de 8 em 8 horas, misturado em um pouco de água ou alimento, até cessar a diarreia (no máximo 7 dias). Manter o soro de reidratação oral." } },
+  { cat: "Outros", nome: "Escopolamina gotas", via: "VO", apres: "Butilbrometo de escopolamina 10 mg/mL (20 gotas/mL; 0,5 mg/gota)",
+    fn: (w, i) => {
+      const fx = [["Lactentes", "10 gotas (5 mg)", "8/8 h"], ["1–6 anos", "10–20 gotas (5–10 mg)", "8/8 h"], ["> 6 anos", "20–40 gotas (10–20 mg)", "3 a 5x/dia"]];
+      if (i == null) return fx.map(f => [f[0], f[1] + ", " + f[2]]);
+      const f = fx[i < 12 ? 0 : i < 84 ? 1 : 2];
+      return [["Dose", f[1]], ["Frequência", f[2]]];
+    },
+    obs: "Cólica abdominal. Dose de bula por idade. Não usar na dor abdominal a esclarecer nem na criança com diarreia aguda ou persistente. Contraindicada em megacólon, estenose mecânica do trato gastrointestinal, íleo paralítico ou obstrutivo e miastenia grave; cautela no glaucoma de ângulo fechado. A forma composta (com dipirona) tem outra concentração: esta dose vale só para a escopolamina simples.",
+    fonte: "Bula Buscopan gotas e Buscopan Pediátrico (2021). Não consta na RENAME 2024.",
+    rx: { nome: "Butilbrometo de escopolamina 10 mg/mL, solução oral (gotas)",
+      txt: (w, i) => "Dar " + (i == null ? "[10 gotas se até 6 anos | 20 gotas se > 6 anos]" : i < 84 ? "10 gotas" : "20 gotas") + " por via oral de 8 em 8 horas, se cólica, por até 3 dias." } },
+  { cat: "Outros", nome: "Simeticona", via: "VO", apres: "Gotas 75 mg/mL (Luftal: 25 gotas/mL; 3 mg/gota)",
+    fn: (w, i) => {
+      const fx = [["Lactentes", "3–5 gotas"], ["Até 12 anos", "5–10 gotas"], ["> 12 anos", "13 gotas"]];
+      if (i == null) return fx.concat([["Frequência", "3x/dia"]]);
+      return [["Dose", fx[i < 24 ? 0 : i <= 144 ? 1 : 2][1]], ["Frequência", "3x/dia"]];
+    },
+    tags: ["Gotas por mL variam com a marca: conferir"],
+    obs: "Excesso de gases. Dose da bula do Luftal por idade, 3 vezes ao dia. O número de gotas por mL muda com a marca (Luftal: 25 gotas/mL; Mylicon: 11 a 12 gotas/mL, com doses de 2–3, 3–5 e 7 gotas): conferir o produto. Não é absorvida. Na cólica do lactente, ensaio controlado e revisão Cochrane não mostraram benefício sobre placebo.",
+    fonte: "Bula Luftal gotas (2019, cópia em farmácia); bula Mylicon; Metcalf et al., Pediatrics 1994; revisão Cochrane 2016 (cólica do lactente). Não consta na RENAME 2024.",
+    rx: { nome: "Simeticona 75 mg/mL, emulsão oral (gotas)",
+      txt: (w, i) => "Dar " + (i == null ? "[4 gotas se lactente | 8 gotas se até 12 anos | 13 gotas se > 12 anos]" : i < 24 ? "4 gotas" : i <= 144 ? "8 gotas" : "13 gotas") + " por via oral 3 vezes ao dia, após as mamadas ou refeições, se gases. [doses para 25 gotas/mL (Luftal); outras marcas: conferir]" } },
 ];
 
 /* [nome, descrição, grupo da receita, texto da receita] */
@@ -1629,6 +1771,42 @@ const ADULTO = [
     ind: "Hemorragia digestiva alta varicosa (alternativa à terlipressina), por 2–5 dias.",
     obs: "A bula brasileira usa 25 mcg/h; as diretrizes, 50 mcg/h. Monitorar a glicemia (hiper ou hipoglicemia). Bradicardia.",
     sus: "consta na RENAME 2024 só para acromegalia (Especializado); no hospital, compra hospitalar.", fonte: "Bula Sandostatin (cópia); Baveno VII." },
+
+  /* ================= Lote 2 (20/12/2026): itens de emergência ================= */
+  { cat: "Intubação e sedação", nome: "Sugamadex", via: "IV", apres: "Frasco-ampola 200 mg/2 mL (100 mg/mL)", kg: true,
+    fx: [["Reversão imediata (3 min após rocurônio 1,2 mg/kg; sem dados para vecurônio)", "16 mg/kg"], ["Bloqueio profundo (1–2 contagens pós-tetânicas)", "4 mg/kg"], ["Bloqueio moderado (reaparecimento de T2)", "2 mg/kg"]],
+    ind: "Reversão do bloqueio neuromuscular por rocurônio ou vecurônio; resgate na situação “não intubo, não ventilo” após rocurônio.",
+    obs: "Bólus IV em 10 segundos, pelo peso real. Não reverte succinilcolina, atracúrio nem cisatracúrio. Não recomendado com depuração de creatinina < 30 mL/min. Bradicardia e anafilaxia. Reduz a eficácia do anticoncepcional hormonal (equivale a uma pílula esquecida; com método não oral, usar método adicional por 7 dias). Novo bloqueio depois da reversão com até 4 mg/kg (bula): rocurônio 1,2 mg/kg já após 5 min; rocurônio 0,6 mg/kg ou vecurônio 0,1 mg/kg só após 4 h. Esperar 24 h na insuficiência renal leve a moderada ou depois de 16 mg/kg. Antes desses prazos, usar um bloqueador que não seja aminoesteroide.",
+    sus: SUS_H, fonte: "Bula profissional Bridion (MSD); bula de sugamadex (Blau)." },
+  { cat: "Analgesia e sintomáticos", nome: "Nalbufina", via: "IV / IM / SC", apres: "Ampola 10 mg/mL (1 mL)",
+    fx: [["Dose", "10 mg para 70 kg (0,14 mg/kg) IV, IM ou SC, a cada 3–6 h"], ["Máx.", "20 mg por dose e 160 mg/dia"]],
+    ind: "Dor moderada a intensa.",
+    obs: "Agonista-antagonista opioide: pode precipitar abstinência em usuário crônico de opioide e reduz o efeito de morfina e fentanil. A depressão respiratória tem efeito-teto, mas existe: monitorar. Sedação, tontura, náusea. Reduzir em idosos e na insuficiência renal ou hepática. Antídoto: naloxona.",
+    sus: SUS_H, fonte: "Bula profissional Nubain (Cristália).",
+    ps: ["Nalbufina 10 mg (1 amp) EV lento", "Nalbufina 10 mg (1 amp) IM"] },
+  { cat: "Analgesia e sintomáticos", nome: "Petidina (meperidina)", via: "IM / SC / IV", apres: "Ampola 50 mg/mL (2 mL = 100 mg)",
+    fx: [["IM ou SC", "25–150 mg por dose"], ["IV lenta", "25–100 mg, diluída"], ["Intervalo e máx.", "a cada 3–4 h; máx. 500 mg/dia"]],
+    ind: "Dor intensa, quando não há morfina; tremores pós-anestésicos (fora de bula).",
+    obs: "Opioide de 2ª escolha: o metabólito normeperidina é neurotóxico (tremor, mioclonia, convulsão) e se acumula na insuficiência renal, em idosos e com doses repetidas; evitar nesses casos e não usar por mais de 48 h. Contraindicada com IMAO nos últimos 14 dias (síndrome serotoninérgica grave), na lactação e na insuficiência respiratória grave; evitar com outros serotoninérgicos (antidepressivos, tramadol, linezolida). Não é melhor que a morfina na cólica biliar. Depressão respiratória e hipotensão. Antídoto: naloxona (não reverte a neurotoxicidade da normeperidina).",
+    sus: SUS_H, fonte: "Bula profissional Dolosal (Cristália).",
+    ps: ["Petidina 50 mg (1 mL = 1/2 amp) IM", "Petidina 100 mg (1 amp de 2 mL) IM", "Petidina 50 mg (1 mL = 1/2 amp) + SF 0,9% 9 mL EV lento em 2–3 min"] },
+  { cat: "Neurológico", nome: "Levetiracetam injetável — estado de mal", via: "IV", apres: "Frasco-ampola 500 mg/5 mL (100 mg/mL)",
+    modo: "dose", min: 60, max: 60, conc: 100, maxDose: 4500, freq: "dose de ataque, em 10–15 min",
+    ind: "Estado de mal epiléptico, após benzodiazepínico (2ª linha, alternativa à fenitoína).",
+    obs: "No ensaio ESETT teve a mesma eficácia de fosfenitoína e valproato. O uso no estado de mal e a dose de 60 mg/kg são fora de bula no Brasil. Diluir em 100 mL de SF 0,9% ou SG 5%: em doses altas a solução fica perto de 30 mg/mL, acima dos 15 mg/mL da bula (que infunde em 15 min) e abaixo dos 50 mg/mL usados no ESETT (em 10 min). Poucas interações e pouco efeito hemodinâmico: boa opção em idosos, cardiopatas e hepatopatas. Agitação e sonolência. Manutenção: 500–1.500 mg a cada 12 h, ajustada pela função renal.",
+    sus: "o injetável não consta na RENAME 2024 (comprimido e solução oral no componente Especializado); compra hospitalar.", fonte: "Algoritmo da AES 2016; ensaio ESETT (NEJM 2019); bula Antara IV (Eurofarma).", nv: "Disponibilidade do injetável no serviço." },
+  { cat: "Respiratório e anafilaxia", nome: "Terbutalina", via: "SC", apres: "Ampola 0,5 mg/mL (1 mL)",
+    fx: [["Dose", "0,25 mg (0,5 mL) SC; a bula admite até 0,5 mg (1 mL)"], ["Repetir", "após 15–30 min, se necessário; máx. 0,5 mg em 4 h"]],
+    ind: "Broncoespasmo grave quando a via inalatória não é possível ou não é tolerada.",
+    obs: "A via inalatória é superior e tem menos efeitos adversos: a via subcutânea é exceção e não substitui o β2 inalado. Taquicardia, tremor, hipocalemia, hiperglicemia e aumento do lactato. Cautela em coronariopatas, arritmias e hipertireoidismo.",
+    sus: SUS_H, fonte: "Bula profissional de sulfato de terbutalina injetável (Fresenius Kabi); label FDA.",
+    ps: ["Terbutalina 0,25 mg (0,5 mL = 1/2 amp) SC"] },
+  { cat: "Metabólico e eletrólitos", nome: "Glucagon", via: "IM / SC / IV", apres: "Frasco 1 mg (pó) + seringa com 1 mL de diluente",
+    fx: [["Hipoglicemia grave sem acesso venoso", "1 mg IM ou SC, dose única"], ["Intoxicação por betabloqueador ou bloqueador de canal de cálcio (fora de bula)", "3–5 mg IV em 3–5 min (até 10 mg); se houver resposta, infusão de 2–5 mg/h (há referências com 5–10 mg/h)"]],
+    ind: "Hipoglicemia grave sem acesso venoso; intoxicação por betabloqueador (bradicardia e hipotensão refratárias).",
+    obs: "Efeito em cerca de 10 min. Depende do glicogênio hepático: pouco eficaz em etilistas, desnutridos, jejum prolongado e insuficiência adrenal; nesses casos e se não houver resposta, glicose IV. Vômitos são frequentes: deixar em decúbito lateral. Ao despertar, oferecer carboidrato. Contraindicado no feocromocitoma; cautela no insulinoma e no glucagonoma. Aumenta o efeito da varfarina. A bula brasileira prevê só as vias SC e IM: o uso IV na intoxicação é fora de bula, consome vários frascos e tem benefício transitório.",
+    sus: SUS_H, fonte: "Bula GlucaGen HypoKit (Novo Nordisk, cópia de 2010); monografia de antídotos do Quebec (glucagon).", nv: "dose na intoxicação conforme o Goldfrank (livro não aberto).",
+    ps: ["Glucagon 1 mg (1 fr + diluente) IM", "Glucagon 1 mg (1 fr + diluente) SC"] },
 ];
 /* FASE2-INICIO — pronto-socorro geral e alta: consulta, linha de conduta e receita */
 const SUS_N = "não consta na RENAME 2024.";
@@ -2986,6 +3164,184 @@ const ADULTO_PS = [
     fx: [["Dose inicial", "75 mg, 2 vezes ao dia"], ["Ajuste", "150 mg, 2 vezes ao dia, após 3 a 7 dias; máx. 300 mg, 2 vezes ao dia"], ["Insuficiência renal", "reduzir conforme a depuração de creatinina"], ["Idosos", "começar com 75 mg à noite"]],
     obs: "Tontura e sonolência (quedas em idosos), edema periférico, ganho de peso e visão turva. Depressão respiratória quando associada a opioides ou em doença pulmonar. Potencial de abuso e dependência. Retirar ao longo de pelo menos 1 semana.",
     rx: { nome: "Pregabalina 75 mg, cápsula", ctrl: "c1", opc: [["75 mg à noite por 3 dias, depois 12/12 h", "Tomar 1 cápsula por via oral à noite por 3 dias; depois, 1 cápsula de 12 em 12 horas, até a reavaliação. Pode causar sono e tontura."], ["75 mg 12/12 h", "Tomar 1 cápsula por via oral de 12 em 12 horas, até a reavaliação. Pode causar sono e tontura."]] } },
+
+  /* ================= Lote 2 (20/12/2026): antimicrobianos, alta e psiquiatria ================= */
+  { cat: "Antibióticos injetáveis", nome: "Gentamicina", via: "IV / IM", apres: "Ampola 80 mg/2 mL (40 mg/mL); existem ampolas de 80 e 140 mg/mL: conferir o rótulo", kg: true,
+    tags: ["No obeso, digitar o peso ajustado"],
+    sus: "o injetável não consta na RENAME 2024 (só as formas oftálmicas, no Básico); compra hospitalar.", fonte: "bula Garamicina injetável (cópia); protocolos de dose estendida de aminoglicosídeos (Hartford; Stony Brook).", nv: "volume de diluente na dose única diária (a bula fixa no máximo 1 mg/mL para o esquema convencional; na linha, vem entre colchetes para confirmar).",
+    ind: "Pielonefrite e infecção urinária complicada; sepse (associada a betalactâmico); doença inflamatória pélvica (com clindamicina); sinergia na endocardite.",
+    fx: [["Dose única diária", "5–7 mg/kg (Hartford: 7 mg/kg), em 60 min"], ["Intervalo inicial pela depuração de creatinina (protocolo de Hartford, descrito para 7 mg/kg)", "≥ 60 mL/min: a cada 24 h; 40–59: a cada 36 h; 20–39: a cada 48 h; depois, pelo nível sérico"], ["Esquema convencional (bula)", "3–5 mg/kg/dia, divididos a cada 8 h"], ["Sinergia na endocardite", "1 mg/kg a cada 8 h"]],
+    obs: "Nefrotóxica e ototóxica: ajustar pela depuração de creatinina e pelo nível sérico, e evitar outros nefrotóxicos. No obeso (peso a partir de 120% do ideal), usar o peso ajustado = ideal + 0,4 × (real − ideal); a bula manda usar a massa magra. Pode agravar a miastenia grave. Não usar dose única diária na gestação, na sinergia para endocardite, em grandes queimados (> 20%), na ascite, em diálise nem com depuração < 20 mL/min.",
+    ps: [w => { const d = dPiso(w, 5, 20); return "Gentamicina " + fmt(d) + " mg (" + fmt(d / 40) + " mL da solução de 40 mg/mL; 5 mg/kg) + SF 0,9% [100 mL] EV em 60 min, a cada 24 h se depuração ≥ 60 mL/min (36 h se 40–59; 48 h se 20–39)"; }] },
+  { cat: "Antibióticos injetáveis", nome: "Amicacina", via: "IV / IM", apres: "Ampola 500 mg/2 mL (250 mg/mL); também 100 mg/2 mL (50 mg/mL)", kg: true,
+    tags: ["No obeso, digitar o peso ajustado"],
+    sus: "consta na RENAME 2024 (componente Estratégico); no hospital geral, compra hospitalar.", fonte: "bula Novamin (cópia); bula Amicilon (Blau).",
+    ind: "Infecção grave por Gram-negativo resistente à gentamicina; pielonefrite por germe produtor de betalactamase de espectro estendido; sepse (associada).",
+    fx: [["Dose", "15 mg/kg/dia, 1 vez ao dia ou divididos a cada 12 h"], ["Máx.", "1,5 g/dia"]],
+    obs: "Nefrotóxica e ototóxica: ajustar pela depuração de creatinina e pelo nível sérico. Dose única diária só com depuração ≥ 50 mL/min (bula); abaixo disso, fracionar e ajustar. No obeso, calcular pelo peso ajustado, sem passar de 1,5 g/dia. IV: diluir em 100–200 mL e infundir em 30–60 min. Pode agravar a miastenia grave.",
+    ps: [w => { const d = dPiso(w, 15, 50, 1500); return "Amicacina " + fmt(d) + " mg (" + fmt(d / 250) + " mL da solução de 250 mg/mL; " + (15 * w > 1500 ? "máx. 1.500 mg" : "15 mg/kg") + ") + SF 0,9% 200 mL EV em 60 min, 1x/dia (se depuração ≥ 50 mL/min)"; }] },
+  { cat: "Antibióticos injetáveis", nome: "Cefazolina", via: "IV / IM", apres: "Frasco-ampola 1 g (pó)",
+    sus: SUS_H, fonte: "bulas Fazolon (Blau) e Kefazol (cópia); diretriz ASHP/IDSA/SIS/SHEA de profilaxia cirúrgica (2013).",
+    ind: "Profilaxia cirúrgica; infecção de pele e partes moles; infecção por estafilococo sensível à meticilina; pielonefrite por germe sensível.",
+    fx: [["Infecção moderada a grave", "1–2 g a cada 8 h (bula: 500 mg–1 g a cada 6–8 h; limite de 6 g/dia, raramente até 12 g/dia)"], ["Profilaxia cirúrgica", "2 g IV até 60 min antes da incisão (3 g se ≥ 120 kg); repetir a cada 4 h de cirurgia ou se o sangramento passar de 1.500 mL"]],
+    obs: "Reação cruzada possível na alergia grave a penicilinas. Ajustar na insuficiência renal. IV direta em 3–5 min (1 g em 10 mL de água destilada) ou infusão em 30 min.",
+    ps: ["Cefazolina 1 g (1 fr) + AD 10 mL EV lento em 3–5 min", "Cefazolina 2 g (2 fr) + SF 0,9% 100 mL EV em 30 min"] },
+  { cat: "Antibióticos injetáveis", nome: "Cefalotina", via: "IV / IM", apres: "Frasco-ampola 1 g (pó)",
+    sus: SUS_H, fonte: "bula Keflin Neutro (cópia).",
+    ind: "Infecção de pele e partes moles; infecção por estafilococo sensível à meticilina; profilaxia cirúrgica (alternativa à cefazolina).",
+    fx: [["Dose usual", "500 mg–1 g a cada 4–6 h"], ["Infecção grave", "2 g a cada 4 h; máx. 12 g/dia"]],
+    obs: "Meia-vida curta: exige doses a cada 4–6 h. A via IM é possível (reconstituir com 5 mL), mas dolorosa. Reação cruzada possível na alergia grave a penicilinas. Ajustar na insuficiência renal. Flebite com uso prolongado.",
+    ps: ["Cefalotina 1 g (1 fr) + AD 10 mL EV lento em 3–5 min", "Cefalotina 2 g (2 fr) + SF 0,9% 100 mL EV em 30 min"] },
+  { cat: "Antibióticos injetáveis", nome: "Ampicilina", via: "IV / IM", apres: "Frascos de 500 mg e 1 g (pó)",
+    sus: SUS_H, fonte: "bulas Cilinon (Blau) e Amplacilina (Eurofarma); CDC (estreptococo do grupo B).", nv: "dose de 2 g a cada 4 h na meningite conforme a IDSA (diretriz não aberta; está dentro da faixa de 8–14 g/dia da bula).",
+    ind: "Meningite com risco de Listeria (> 50 anos, gestante, imunossuprimido), associada à ceftriaxona; infecção por enterococo; profilaxia de estreptococo do grupo B no parto; corioamnionite (com gentamicina).",
+    fx: [["Dose usual", "1–2 g a cada 6 h (bula: 250–500 mg a cada 6 h, com doses maiores nas infecções graves)"], ["Meningite e endocardite", "2 g a cada 4 h (bula na meningite: 8–14 g/dia)"], ["Estreptococo do grupo B no parto", "2 g de ataque; depois 1 g a cada 4 h até o nascimento"]],
+    obs: "Contraindicada na alergia a penicilinas. Exantema frequente na mononucleose. Ajustar na insuficiência renal. Se for IV direta, tem de ser lenta (3–5 min para 500 mg; 10–15 min para 1 g): injeção rápida pode causar convulsão. Não misturar com aminoglicosídeo na mesma seringa ou bolsa.",
+    ps: ["Ampicilina 1 g (1 fr de 1 g) + SF 0,9% 100 mL EV em 30 min", "Ampicilina 2 g (2 fr de 1 g) + SF 0,9% 100 mL EV em 30 min"] },
+  { cat: "Antibióticos injetáveis", nome: "Penicilina cristalina", via: "IV", apres: "Frasco-ampola 5.000.000 UI (pó)",
+    sus: "consta na RENAME 2024 (componentes Básico e Estratégico).", fonte: "PCDT de IST 2022 (neurossífilis); Leptospirose: diagnóstico e manejo clínico (Ministério da Saúde, 2014); bula Aricilina (Blau); label americano (Pfizerpen).", nv: "dose na erisipela e na celulite graves (diretriz não aberta); volume final do frasco em outras marcas.",
+    ind: "Neurossífilis; leptospirose grave; erisipela e celulite graves; meningite e endocardite por germe sensível.",
+    fx: [["Neurossífilis", "18–24 milhões UI/dia: 3–4 milhões UI a cada 4 h, por 14 dias"], ["Leptospirose grave", "1,5 milhão UI a cada 6 h, por pelo menos 7 dias"], ["Erisipela e celulite graves", "2–4 milhões UI a cada 4–6 h"]],
+    obs: "Aricilina: 10 mL de água destilada no frasco de 5 milhões dão 12 mL (cerca de 416.000 UI/mL): 4 milhões UI = 9,6 mL; 3 milhões = 7,2 mL; 1,5 milhão = 3,6 mL. Outras marcas: conferir. Benzilpenicilina potássica: cada 1 milhão UI contém cerca de 1,7 mEq de potássio pelo label americano (a bula brasileira informa 1 mEq); cuidado na insuficiência renal e na hipercalemia. A bula manda infundir em 30 a 60 min e monitorar potássio ou ECG se a infusão passar de 10 mEq de potássio por hora. Doses altas na insuficiência renal causam convulsão: ajustar. Contraindicada na alergia a penicilinas. Reação de Jarisch-Herxheimer na sífilis e na leptospirose.",
+    ps: ["Penicilina cristalina 4.000.000 UI + SF 0,9% 100 mL EV em 30–60 min, de 4/4 h", "Penicilina cristalina 3.000.000 UI + SF 0,9% 100 mL EV em 30–60 min, de 4/4 h", "Penicilina cristalina 1.500.000 UI + SF 0,9% 100 mL EV em 30–60 min, de 6/6 h"] },
+  { cat: "Antibióticos injetáveis", nome: "Aciclovir injetável", via: "IV", apres: "Frasco-ampola 250 mg (pó)", kg: true,
+    tags: ["No obeso, digitar o peso ideal"],
+    sus: SUS_B, fonte: "bula profissional Zovirax injetável (GSK); IDSA 2008 (encefalite).",
+    ind: "Encefalite herpética; herpes-zóster disseminado ou no imunossuprimido; varicela grave; herpes simples grave.",
+    fx: [["Encefalite herpética e zóster no imunossuprimido", "10 mg/kg a cada 8 h (encefalite: 14–21 dias pela IDSA; a bula traz 10 dias)"], ["Herpes simples grave", "5 mg/kg a cada 8 h"]],
+    obs: "Reconstituir cada frasco de 250 mg com 10 mL de água destilada ou SF (25 mg/mL), diluir a no máximo 5 mg/mL e infundir em pelo menos 1 hora. Hidratar bem: nefropatia por cristais. Ajustar na insuficiência renal; neurotoxicidade em idosos e renais. No obeso, calcular pelo peso ideal. Solução alcalina: o extravasamento causa lesão. Na suspeita de encefalite, não atrasar a primeira dose.",
+    ps: [w => { const d = dPiso(w, 10, 25); return "Aciclovir " + fmt(d) + " mg (" + fmt(d / 25) + " mL da solução de 25 mg/mL = " + Math.ceil(d / 250) + " fr; 10 mg/kg) + SF 0,9% " + (d <= 1250 ? 250 : 500) + " mL EV em 60 min, de 8/8 h"; },
+         w => { const d = dPiso(w, 5, 25); return "Aciclovir " + fmt(d) + " mg (" + fmt(d / 25) + " mL da solução de 25 mg/mL = " + Math.ceil(d / 250) + " fr; 5 mg/kg) + SF 0,9% " + (d <= 500 ? 100 : 250) + " mL EV em 60 min, de 8/8 h"; }] },
+  { cat: "Antibióticos injetáveis", nome: "Levofloxacino injetável", via: "IV", apres: "Bolsa 500 mg/100 mL (5 mg/mL); também 750 mg/150 mL",
+    sus: SUS_INJ, fonte: "bula profissional Levotac (Cristália); bula de levofloxacino injetável (Eurofarma); ATS/IDSA 2019.",
+    ind: "Pneumonia comunitária internada (monoterapia fora da UTI ou alergia a betalactâmico); pielonefrite e infecção urinária complicada, quando não há via oral.",
+    fx: [["Dose", "500 mg 1 vez ao dia"], ["Pneumonia e infecção grave", "750 mg 1 vez ao dia"]],
+    obs: "Infundir 500 mg em pelo menos 60 min e 750 mg em pelo menos 90 min (hipotensão com infusão rápida). Mesmos alertas das quinolonas (tendão, aorta, QT, hipoglicemia, miastenia). Pode mascarar tuberculose. Ajustar com depuração < 50 mL/min.",
+    ps: ["Levofloxacino 500 mg (1 bolsa de 100 mL) EV em 60 min", "Levofloxacino 750 mg (150 mL da solução de 5 mg/mL) EV em 90 min"] },
+  { cat: "Antibióticos injetáveis", nome: "Fluconazol injetável", via: "IV", apres: "Bolsa ou frasco 200 mg/100 mL (2 mg/mL)",
+    sus: "consta na RENAME 2024 (componente Estratégico); no hospital geral, compra hospitalar.", fonte: "bula profissional Zoltec solução para infusão (Pfizer); IDSA 2016 (candidíase).", nv: "limite de 200 mg/hora (label americano, não aberto).",
+    ind: "Candidemia e candidíase invasiva no paciente estável e sem uso prévio de azólico; candidíase esofágica sem via oral.",
+    fx: [["Candidemia (IDSA)", "ataque de 800 mg (12 mg/kg); depois 400 mg (6 mg/kg) 1 vez ao dia"], ["Candidíase esofágica", "200–400 mg 1 vez ao dia"]],
+    obs: "Doses de diretriz, maiores que as da bula (400 mg no 1º dia e 200–400 mg/dia). Infundir a no máximo 200 mg/hora (label americano; a bula brasileira permite até 10 mL/min). Prolonga o QT. Inibe CYP2C9 e 3A4: aumenta varfarina, sulfonilureias e fenitoína. Reduzir a dose à metade com depuração < 50 mL/min, após o ataque. A biodisponibilidade oral é alta: passar para a via oral assim que possível.",
+    ps: ["Fluconazol 800 mg (4 bolsas de 100 mL) EV em 4 h (ataque)", "Fluconazol 400 mg (2 bolsas de 100 mL) EV em 2 h", "Fluconazol 200 mg (1 bolsa de 100 mL) EV em 60 min"] },
+  { cat: "Antibióticos injetáveis", nome: "Azitromicina injetável", via: "IV", apres: "Frasco-ampola 500 mg (pó)",
+    sus: SUS_INJ, fonte: "bula profissional Zitromax IV (Pfizer); ATS/IDSA 2019.",
+    ind: "Pneumonia comunitária internada, associada a betalactâmico; doença inflamatória pélvica.",
+    fx: [["Dose", "500 mg 1 vez ao dia, por pelo menos 2 dias (doença inflamatória pélvica: 1–2 dias); depois, via oral"]],
+    obs: "Reconstituir o frasco com 4,8 mL de água destilada (100 mg/mL) e diluir: 250 mL (2 mg/mL) em 1 hora, ou 500 mL (1 mg/mL) em 3 horas. Nunca em bólus nem por via IM. Prolonga o QT. Dor e flebite no local da infusão.",
+    ps: ["Azitromicina 500 mg (1 fr + AD 4,8 mL) + SF 0,9% 250 mL EV em 60 min"] },
+
+  { cat: "Anti-infecciosos orais", nome: "Cefadroxila", via: "VO", apres: "Cápsula 500 mg",
+    sus: SUS_N, fonte: "bula Cefamox (cópia); bula de cefadroxila (Eurofarma, 2025).",
+    ind: "Infecção de pele e partes moles, faringoamigdalite, infecção urinária baixa.",
+    fx: [["Pele e faringoamigdalite", "1 g/dia: 500 mg a cada 12 h, ou 1 g 1 vez ao dia"], ["Infecção urinária", "1–2 g/dia, em 1 ou 2 tomadas"]],
+    obs: "Mesmo espectro da cefalexina, com a vantagem de 2 tomadas ao dia. Reação cruzada possível na alergia grave a penicilinas. Ajustar na insuficiência renal.",
+    ps: ["Cefadroxila 500 mg (1 cáps) VO"],
+    rx: { nome: "Cefadroxila 500 mg, cápsula", ctrl: "atm", opc: [["12/12 h por 7 dias", "Tomar 1 cápsula por via oral de 12 em 12 horas por 7 dias."], ["12/12 h por 10 dias", "Tomar 1 cápsula por via oral de 12 em 12 horas por 10 dias."]] } },
+  { cat: "Anti-infecciosos orais", nome: "Nitazoxanida", via: "VO", apres: "Comprimido revestido 500 mg",
+    sus: SUS_N, fonte: "bula profissional Annita (FQM).",
+    ind: "Gastroenterite por rotavírus e norovírus; giardíase, amebíase e helmintíases intestinais.",
+    fx: [["Dose", "500 mg a cada 12 h por 3 dias, junto de alimento"]],
+    obs: "Contraindicada na doença hepática ou renal (bula). Pode deixar a urina amarelo-esverdeada, sem significado clínico. Náusea e dor abdominal. O comprimido não deve ser partido.",
+    rx: { nome: "Nitazoxanida 500 mg, comprimido revestido", opc: [["12/12 h por 3 dias", "Tomar 1 comprimido por via oral de 12 em 12 horas, junto das refeições, por 3 dias."]] } },
+  { cat: "Anti-infecciosos orais", nome: "Tinidazol", via: "VO", apres: "Comprimido revestido 500 mg",
+    sus: SUS_N, fonte: "bula Pletil (Pfizer).",
+    ind: "Tricomoníase, vaginose bacteriana, giardíase e amebíase.",
+    fx: [["Tricomoníase, vaginose e giardíase", "2 g (4 comprimidos) em dose única"], ["Amebíase intestinal", "2 g 1 vez ao dia por 2–3 dias"]],
+    obs: "Não ingerir álcool durante o tratamento e por 3 dias depois (efeito tipo dissulfiram). Gosto metálico. Contraindicado no 1º trimestre da gestação, na lactação, nas discrasias sanguíneas e na doença neurológica orgânica. Na tricomoníase, tratar a parceria. O PCDT de IST trata a tricomoníase com metronidazol; o tinidazol é a alternativa de bula.",
+    rx: { nome: "Tinidazol 500 mg, comprimido revestido", opc: [["2 g em dose única", "Tomar 4 comprimidos (2 g) por via oral em dose única, após a refeição. Não ingerir bebida alcoólica por 3 dias."]] } },
+  { cat: "Anti-infecciosos orais", nome: "Itraconazol", via: "VO", apres: "Cápsula 100 mg",
+    sus: "consta na RENAME 2024 (componentes Básico e Estratégico).", fonte: "bula profissional Sporanox (Janssen, 2026); PCDT de IST 2022.",
+    ind: "Candidíase vulvovaginal (alternativa), pitiríase versicolor, tinha do corpo e crural, esporotricose.",
+    fx: [["Candidíase vaginal", "200 mg a cada 12 h por 1 dia"], ["Pitiríase versicolor", "200 mg 1 vez ao dia por 7 dias"], ["Tinha do corpo e crural", "100 mg 1 vez ao dia por 15 dias"], ["Esporotricose cutânea", "100–200 mg/dia por 3 a 6 meses"]],
+    obs: "Tomar logo após uma refeição (a cápsula precisa de acidez gástrica: omeprazol e antiácidos reduzem a absorção). Inibidor potente do CYP3A4: contraindicado com sinvastatina, lovastatina, domperidona, ergotamina e outros. Contraindicado na insuficiência cardíaca e na gestação. Hepatotoxicidade.",
+    rx: { nome: "Itraconazol 100 mg, cápsula", opc: [["Candidíase vaginal: 2 cápsulas 12/12 h por 1 dia", "Tomar 2 cápsulas (200 mg) por via oral de 12 em 12 horas, logo após as refeições, por 1 dia."], ["Pitiríase versicolor: 2 cápsulas 1x/dia por 7 dias", "Tomar 2 cápsulas (200 mg) por via oral 1 vez ao dia, logo após a refeição, por 7 dias."], ["Tinha: 1 cápsula 1x/dia por 15 dias", "Tomar 1 cápsula por via oral 1 vez ao dia, logo após a refeição, por 15 dias."]] } },
+
+  { cat: "Náusea, vômito e vertigem", nome: "Domperidona", via: "VO", apres: "Comprimido 10 mg; suspensão oral 1 mg/mL",
+    sus: SUS_N, fonte: "bulas Motilium (Janssen, 2023) e Peridal (Medley); revisão de segurança da EMA (2014).",
+    ind: "Náusea e vômitos; dispepsia com esvaziamento gástrico lento.",
+    fx: [["Dose", "10 mg até 3 vezes ao dia, 15–30 min antes das refeições"], ["Máx.", "30 mg/dia (EMA; a bula brasileira admite até 40 mg/dia), pelo menor tempo possível, em geral até 7 dias"]],
+    obs: "Prolonga o QT, com relato de arritmia ventricular e morte súbita, sobretudo acima de 30 mg/dia e em maiores de 60 anos. Contraindicada com QT longo, cardiopatia relevante, distúrbio eletrolítico, insuficiência hepática moderada a grave e junto de inibidores potentes do CYP3A4 (claritromicina, eritromicina, cetoconazol, itraconazol) ou de outras drogas que prolongam o QT. Contraindicada também no prolactinoma e na hemorragia, obstrução ou perfuração gastrointestinal. Causa menos reação extrapiramidal que metoclopramida e bromoprida.",
+    ps: ["Domperidona 10 mg (1 cp) VO"],
+    rx: { nome: "Domperidona 10 mg, comprimido", opc: [["8/8 h antes das refeições, por até 5 dias", "Tomar 1 comprimido por via oral de 8 em 8 horas, 15 a 30 minutos antes das refeições, se náuseas ou vômitos, por até 5 dias."]] } },
+  { cat: "Náusea, vômito e vertigem", nome: "Flunarizina", via: "VO", apres: "Comprimido 10 mg",
+    sus: SUS_N, fonte: "bula Vertix (Aché); bula Sibelium (cópia antiga).",
+    ind: "Vertigem de origem vestibular (sintomático, por tempo curto); profilaxia de enxaqueca.",
+    fx: [["Dose", "10 mg à noite"], ["Maiores de 65 anos", "5 mg à noite (gotas de 5 mg/mL; nem todo comprimido pode ser partido)"]],
+    obs: "Sonolência e ganho de peso. Com uso prolongado causa parkinsonismo e depressão, sobretudo em idosos: contraindicada na doença de Parkinson, em antecedente de sintomas extrapiramidais e na depressão. Reavaliar em 1 a 2 meses e suspender se não houver resposta. Não trata a crise aguda; na vertigem posicional paroxística benigna, o tratamento é a manobra de reposição, e o supressor vestibular atrasa a compensação.",
+    rx: { nome: "Dicloridrato de flunarizina 10 mg, comprimido", opc: [["1 comprimido à noite por 30 dias", "Tomar 1 comprimido por via oral à noite, ao deitar, por 30 dias."]] } },
+  { cat: "Alergia", nome: "Cetirizina", via: "VO", apres: "Comprimido 10 mg; solução oral 1 mg/mL",
+    sus: SUS_N, fonte: "bula profissional Zyrtec (GSK, 2025).",
+    ind: "Urticária, rinite alérgica, prurido.",
+    fx: [["Dose", "10 mg 1 vez ao dia"]],
+    obs: "Pode causar sonolência. Depuração de creatinina de 30–49 mL/min: 5 mg/dia; abaixo de 30: 5 mg a cada 2 dias; contraindicada na doença renal terminal (abaixo de 10 mL/min).",
+    rx: { nome: "Dicloridrato de cetirizina 10 mg, comprimido", opc: [["1x/dia por 7 dias", "Tomar 1 comprimido por via oral 1 vez ao dia por 7 dias."]] } },
+  { cat: "Gastrointestinal", nome: "Diosmina + hesperidina", via: "VO", apres: "Comprimido 450 mg + 50 mg (500 mg); também 900 mg + 100 mg (1.000 mg)",
+    sus: SUS_N, fonte: "bula Daflon (Servier, 2019).",
+    ind: "Crise hemorroidária; sintomas da doença venosa crônica.",
+    fx: [["Crise hemorroidária", "6 comprimidos de 500 mg ao dia por 4 dias; depois 4 ao dia por 3 dias"], ["Doença venosa crônica", "2 comprimidos de 500 mg ao dia (ou 1 de 1.000 mg)"]],
+    obs: "Tomar junto das refeições. Associar fibras, líquidos e banho de assento morno. Sangramento retal em maiores de 45 anos ou com sinais de alarme pede investigação.",
+    rx: { nome: "Diosmina 450 mg + hesperidina 50 mg, comprimido revestido", opc: [["Crise hemorroidária (7 dias)", "Tomar 3 comprimidos por via oral de 12 em 12 horas, junto das refeições, por 4 dias; depois, 2 comprimidos de 12 em 12 horas por mais 3 dias."], ["Doença venosa: 12/12 h por 30 dias", "Tomar 1 comprimido por via oral de 12 em 12 horas, junto das refeições, por 30 dias."]] } },
+  { cat: "Gastrointestinal", nome: "Policresuleno + cinchocaína", via: "Retal", apres: "Pomada retal 50 mg/g + 10 mg/g, com aplicador; também em supositório",
+    sus: SUS_N, fonte: "bula profissional Proctyl (Takeda, 2025).",
+    ind: "Hemorroidas, fissura anal e prurido anal.",
+    fx: [["Pomada", "aplicar 2 a 3 vezes ao dia, após evacuar e fazer a higiene"], ["Supositório", "1 supositório 2 a 3 vezes ao dia; após a melhora, 1 vez ao dia"]],
+    obs: "Uso por tempo curto: reavaliar se passar de 7 dias. Após a melhora, 1 vez ao dia. Ardor local no início. Associar fibras, líquidos e banho de assento morno.",
+    rx: { nome: "Policresuleno 50 mg/g + cloridrato de cinchocaína 10 mg/g, pomada retal", uso: "RETAL", opc: [["2 a 3 vezes ao dia por 7 dias", "Aplicar a pomada na região anal, com o aplicador, 2 a 3 vezes ao dia, após evacuar e fazer a higiene, por 7 dias."]] } },
+  { cat: "Gastrointestinal", nome: "Racecadotrila", via: "VO", apres: "Cápsula 100 mg",
+    sus: SUS_N, fonte: "bula Tiorfan (cópia em farmácia).",
+    ind: "Diarreia aguda, junto da reidratação.",
+    fx: [["Dose", "100 mg a cada 8 h, até cessar a diarreia; máx. 7 dias e 400 mg/dia"]],
+    obs: "Antissecretor: não reduz a motilidade intestinal. Não substitui a reidratação. Não usar na diarreia com sangue ou febre alta. Angioedema: cautela em quem usa inibidor da ECA.",
+    ps: ["Racecadotrila 100 mg (1 cáps) VO"],
+    rx: { nome: "Racecadotrila 100 mg, cápsula", opc: [["8/8 h até cessar a diarreia (máx. 7 dias)", "Tomar 1 cápsula por via oral de 8 em 8 horas, até cessar a diarreia, por no máximo 7 dias."]] } },
+  { cat: "Gastrointestinal", nome: "Saccharomyces boulardii", via: "VO", apres: "Cápsula ou sachê de 200 mg; também cápsula de 100 mg",
+    sus: SUS_N, fonte: "bula Floratil (Merck).",
+    ind: "Diarreia aguda e diarreia associada a antibiótico (adjuvante).",
+    fx: [["Dose", "200 mg a cada 12 h"]],
+    obs: "Adjuvante: não substitui a reidratação. Não usar em portadores de cateter venoso central (relato de fungemia; bula); por prudência, evitar também em imunossuprimidos graves. Não tomar com líquidos quentes, gelados ou bebida alcoólica; antifúngicos orais reduzem a ação.",
+    rx: { nome: "Saccharomyces boulardii 200 mg, cápsula", opc: [["12/12 h por 5 dias", "Tomar 1 cápsula por via oral de 12 em 12 horas por 5 dias."]] } },
+  { cat: "Gastrointestinal", nome: "Trimebutina", via: "VO", apres: "Cápsula mole 200 mg",
+    sus: SUS_N, fonte: "bula profissional Trimeb (Eurofarma, 2025).",
+    ind: "Dor e cólica abdominal funcional, síndrome do intestino irritável, dispepsia funcional.",
+    fx: [["Dose", "200 mg, 2 a 3 vezes ao dia, antes das refeições"]],
+    obs: "Regulador da motilidade, bem tolerado. Não usar na dor abdominal a esclarecer. Contraindicada em menores de 12 anos; evitar no 1º trimestre da gestação.",
+    ps: ["Trimebutina 200 mg (1 cáps) VO"],
+    rx: { nome: "Maleato de trimebutina 200 mg, cápsula mole", opc: [["8/8 h antes das refeições, por 7 dias", "Tomar 1 cápsula por via oral de 8 em 8 horas, antes das refeições, por 7 dias."], ["12/12 h antes das refeições, por 7 dias", "Tomar 1 cápsula por via oral de 12 em 12 horas, antes das refeições, por 7 dias."]] } },
+
+  { cat: "Psiquiatria", nome: "Paroxetina", via: "VO",
+    sus: SUS_N, fonte: "bula profissional Aropax (GSK, 2025); bula Pondera (Eurofarma); Portaria SVS/MS 344/1998, lista C1.",
+    ind: "Depressão, transtorno de pânico, ansiedade generalizada, ansiedade social, TOC e estresse pós-traumático.",
+    fx: [["Depressão e ansiedade", "20 mg, 1 vez ao dia, pela manhã"], ["Pânico", "começar com 10 mg/dia; alvo de 40 mg/dia"], ["TOC", "começar com 20 mg/dia; alvo de 40 mg/dia"], ["Ajuste", "aumentos de 10 mg por semana; máx. 50 mg/dia (60 mg só no TOC); 40 mg em idosos; na insuficiência renal grave ou hepática, 20 mg/dia"]],
+    obs: "É o inibidor de recaptação de serotonina mais sedativo e anticolinérgico, com mais ganho de peso, disfunção sexual e síndrome de retirada: reduzir devagar. Inibe muito o CYP2D6 (reduz o efeito do tamoxifeno; aumenta tricíclicos e metoprolol). Evitar na gestação. Não associar a IMAO (intervalo de 14 dias); risco de síndrome serotoninérgica com tramadol, triptanos e linezolida. Vigiar ideação suicida no início, sobretudo em jovens.",
+    aps: [
+      { rot: "Comprimido revestido 20 mg", rx: { nome: "Cloridrato de paroxetina 20 mg, comprimido revestido", ctrl: "c1", opc: [["20 mg pela manhã", "Tomar 1 comprimido por via oral pela manhã, até a reavaliação. Não interromper por conta própria."]] } },
+      { rot: "Comprimido revestido 10 mg", rx: { nome: "Cloridrato de paroxetina 10 mg, comprimido revestido", ctrl: "c1", opc: [["10 mg por 7 dias, depois 20 mg", "Tomar 1 comprimido (10 mg) por via oral pela manhã por 7 dias; depois, 2 comprimidos (20 mg) pela manhã, até a reavaliação. Não interromper por conta própria."]] } },
+    ] },
+  { cat: "Psiquiatria", nome: "Duloxetina", via: "VO", apres: "Cápsulas de liberação retardada de 30 e 60 mg",
+    sus: SUS_N, fonte: "bula Cymbalta (Lilly, 2018); Portaria SVS/MS 344/1998, lista C1.",
+    ind: "Depressão, ansiedade generalizada, dor neuropática diabética, fibromialgia e dor musculoesquelética crônica.",
+    fx: [["Dose", "60 mg, 1 vez ao dia"], ["Início", "30 mg/dia por 1 semana (2 semanas em idosos), para reduzir a náusea"], ["Máx.", "120 mg/dia"]],
+    obs: "Náusea, boca seca, sudorese, constipação e aumento da pressão arterial. Hepatotoxicidade: evitar em etilistas e hepatopatas. Depuração de creatinina < 30 mL/min: a bula brasileira pede cautela e início com 30 mg (a europeia contraindica). Cautela no glaucoma de ângulo fechado. Não associar a IMAO (intervalo de 14 dias); risco de síndrome serotoninérgica e de sangramento. Ciprofloxacino e fluvoxamina aumentam muito o nível. Engolir a cápsula inteira. Reduzir devagar.",
+    rx: { nome: "Cloridrato de duloxetina 30 mg, cápsula de liberação retardada", ctrl: "c1", opc: [["30 mg por 7 dias, depois 60 mg", "Tomar 1 cápsula (30 mg) por via oral 1 vez ao dia por 7 dias; depois, 2 cápsulas (60 mg) 1 vez ao dia, até a reavaliação. Engolir a cápsula inteira. Não interromper por conta própria."], ["30 mg 1x/dia", "Tomar 1 cápsula por via oral 1 vez ao dia, até a reavaliação. Engolir a cápsula inteira. Não interromper por conta própria."]] } },
+  { cat: "Psiquiatria", nome: "Mirtazapina", via: "VO", apres: "Comprimidos orodispersíveis de 15, 30 e 45 mg; revestidos de 30 e 45 mg",
+    sus: SUS_N, fonte: "bulas Remeron Soltab (Organon), Menelat e Razapina; Portaria SVS/MS 344/1998, lista C1.",
+    ind: "Depressão, sobretudo com insônia, perda de apetite ou perda de peso.",
+    fx: [["Dose inicial", "15 mg à noite"], ["Ajuste", "15–45 mg/dia, à noite; reavaliar em 2–4 semanas antes de aumentar"]],
+    obs: "Sedação (maior nas doses baixas) e aumento de apetite e peso. Pouca náusea e pouca disfunção sexual. Agranulocitose rara: febre e dor de garganta pedem hemograma. Não associar a IMAO (intervalo de 14 dias). Cautela na insuficiência renal e hepática. Reduzir devagar.",
+    rx: { nome: "Mirtazapina 15 mg, comprimido orodispersível", ctrl: "c1", opc: [["15 mg à noite", "Colocar 1 comprimido sobre a língua e deixar dissolver, à noite, ao deitar, até a reavaliação. Não interromper por conta própria."], ["30 mg à noite", "Colocar 2 comprimidos (30 mg) sobre a língua e deixar dissolver, à noite, ao deitar, até a reavaliação. Não interromper por conta própria."]] } },
+  { cat: "Psiquiatria", nome: "Bupropiona", via: "VO", apres: "Comprimidos de liberação prolongada: 150 mg (12/12 h) e 150 ou 300 mg (XL, 1 vez ao dia)",
+    sus: "consta na RENAME 2024 (componente Estratégico, programa de tabagismo).", fonte: "bulas profissionais Zyban e Wellbutrin XL (GSK); PCDT do tabagismo (2020); Portaria SVS/MS 344/1998, lista C1.",
+    ind: "Depressão; cessação do tabagismo.",
+    fx: [["Depressão (XL, de 24 h)", "150 mg pela manhã; se necessário, 300 mg pela manhã"], ["Tabagismo (comprimido de 12 h)", "150 mg pela manhã por 3 dias; depois 150 mg 2 vezes ao dia, com intervalo mínimo de 8 h, por 12 semanas (PCDT; a bula pede pelo menos 7 semanas); marcar a parada do cigarro para a 2ª semana"], ["Máx.", "300 mg/dia"]],
+    obs: "Reduz o limiar convulsivo de forma dependente da dose: contraindicada na epilepsia, na bulimia e anorexia nervosa, na abstinência de álcool ou de benzodiazepínico, em tumor do sistema nervoso central e com IMAO. Insônia (evitar a dose à noite), boca seca, cefaleia e aumento da pressão arterial. Não causa disfunção sexual nem ganho de peso. Inibe o CYP2D6. Engolir inteiro, sem partir nem mastigar.",
+    rx: { nome: "Cloridrato de bupropiona 150 mg, comprimido de liberação prolongada", ctrl: "c1", opc: [["150 mg pela manhã", "Tomar 1 comprimido por via oral pela manhã, até a reavaliação. Engolir inteiro, sem partir nem mastigar."], ["Tabagismo: 150 mg por 3 dias, depois 2x/dia", "Tomar 1 comprimido por via oral pela manhã por 3 dias; depois, 1 comprimido pela manhã e 1 à tarde (pelo menos 8 horas depois), por 12 semanas. Engolir inteiro, sem partir nem mastigar. Parar de fumar na 2ª semana de tratamento. [usar o comprimido de liberação em 12 horas, não o XL de 24 horas]"]] } },
+  { cat: "Psiquiatria", nome: "Aripiprazol", via: "VO", apres: "Comprimidos de 10, 15, 20 e 30 mg",
+    sus: SUS_N, fonte: "bulas Abilify (cópia) e Aristab (Aché); Portaria SVS/MS 344/1998, lista C1.",
+    ind: "Esquizofrenia; mania e manutenção no transtorno bipolar tipo I.",
+    fx: [["Esquizofrenia", "10–15 mg, 1 vez ao dia; faixa de 10–30 mg/dia"], ["Mania", "15 mg, 1 vez ao dia; até 30 mg/dia"], ["Ajuste", "aumentos com intervalo mínimo de 2 semanas"]],
+    obs: "Acatisia, insônia, náusea e cefaleia. Pouco ganho de peso, pouca sedação e pouco efeito sobre QT e prolactina. Transtorno do controle de impulsos (jogo, compras). Idosos com demência: maior mortalidade. Reduzir a dose com inibidores potentes do CYP3A4 ou do CYP2D6 (fluoxetina, paroxetina) e aumentar com indutores (carbamazepina).",
+    rx: { nome: "Aripiprazol 10 mg, comprimido", ctrl: "c1", opc: [["10 mg 1x/dia", "Tomar 1 comprimido por via oral 1 vez ao dia, pela manhã, até a reavaliação. Não interromper por conta própria."]] } },
 ];
 /* FASE2-FIM */
 const CATS_EMERG = ADULTO.map(m => m.cat).filter((c, k, a) => a.indexOf(c) === k);
@@ -3018,6 +3374,9 @@ const psTerli = (mlPorMg, forma, unid) => w => { const d = w < 50 ? 1 : w <= 70 
 const psNac = (k, i, t) => w => { const q = Math.min(w, 100), v = w < 40 ? [100, 250, 500] : [200, 500, "1.000"];
   return "Acetilcisteína " + fmt(k * q) + " mg (" + fmt(k * q / 100) + " mL = " + Math.ceil(k * q / 300) + " amp) + SG 5% " + v[i] + " mL EV em " + t; };
 const PS_ADULTO = {
+  /* Lote 2 */
+  "Sugamadex": [psKg("Sugamadex", 16, 20, 100, "EV em bólus (10 s)"), psKg("Sugamadex", 4, 10, 100, "EV em bólus (10 s)"), psKg("Sugamadex", 2, 5, 100, "EV em bólus (10 s)")],
+  "Levetiracetam injetável — estado de mal": [psKg("Levetiracetam", 60, 100, 100, "+ SF 0,9% 100 mL EV em 10–15 min", 4500)],
   "Lidocaína": [psKg("Lidocaína 2% sem vasoconstritor", 1, 10, 20, "EV em bólus"), psKg("Lidocaína 2% sem vasoconstritor", 1.5, 10, 20, "EV em bólus")],
   "Verapamil injetável": ["Verapamil 2,5 mg (1 mL = 1/2 amp) EV em 2 min", "Verapamil 5 mg (1 amp) EV em 2 min"],
   "Deslanosídeo": ["Deslanosídeo 0,4 mg (1 amp) EV lento"],
@@ -4045,7 +4404,41 @@ const MARCAS = {
   "Levetiracetam": ["Keppra", "Etira"],
   "Topiramato": ["Topamax", "Amato"],
   "Gabapentina": ["Neurontin", "Gabaneurin"],
-  "Pregabalina": ["Lyrica", "Prebictal", "Dorene"]
+  "Pregabalina": ["Lyrica", "Prebictal", "Dorene"],
+  "Amicacina": ["Amicilon"],
+  "Cefazolina": ["Kefazol", "Fazolon"],
+  "Cefalotina": ["Keflin Neutro"],
+  "Aciclovir injetável": ["Zovirax", "Uni Vir"],
+  "Levofloxacino injetável": ["Levotac"],
+  "Fluconazol injetável": ["Zoltec"],
+  "Azitromicina injetável": ["Zitromax IV"],
+  "Cefadroxila": ["Cefamox"],
+  "Nitazoxanida": ["Annita", "Azox"],
+  "Tinidazol": ["Pletil", "Amplium"],
+  "Itraconazol": ["Sporanox", "Traxonol"],
+  "Glucagon": ["GlucaGen HypoKit"],
+  "Terbutalina": ["Terbutil"],
+  "Nalbufina": ["Nubain"],
+  "Petidina (meperidina)": ["Dolosal"],
+  "Levetiracetam injetável — estado de mal": ["Antara IV"],
+  "Levetiracetam — estado de mal": ["Antara IV"],
+  "Sugamadex": ["Bridion"],
+  "Domperidona": ["Motilium", "Peridal", "Domperix"],
+  "Flunarizina": ["Vertix", "Flunarin", "Sibelium"],
+  "Cetirizina": ["Zyrtec", "Zetalerg"],
+  "Diosmina + hesperidina": ["Daflon", "Diosmin", "Venaflon", "Perivasc"],
+  "Policresuleno + cinchocaína": ["Proctyl"],
+  "Racecadotrila": ["Tiorfan", "Avide"],
+  "Saccharomyces boulardii": ["Floratil", "Repoflor"],
+  "Trimebutina": ["Digedrat", "Trimeb", "Irritratil"],
+  "Paroxetina": ["Pondera", "Aropax", "Cebrilin"],
+  "Duloxetina": ["Cymbalta", "Velija", "Cymbi", "Dual"],
+  "Mirtazapina": ["Remeron Soltab", "Menelat", "Razapina"],
+  "Bupropiona": ["Wellbutrin XL", "Zyban", "Zetron", "Bup"],
+  "Aripiprazol": ["Abilify", "Aristab"],
+  "Mebendazol": ["Pantelmin", "Necamin"],
+  "Budesonida nebulização — crupe": ["Pulmicort"],
+  "Escopolamina gotas": ["Buscopan"]
 };
 /* MARCAS-FIM */
 const marcasDe = m => MARCAS[m.nome] || [];
