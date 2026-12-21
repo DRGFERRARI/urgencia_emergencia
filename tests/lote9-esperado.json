@@ -1,0 +1,506 @@
+{
+ "emerg": "PCR e arritmias | Drogas vasoativas | Intubação e sedação | Analgesia e sintomáticos | Cardiovascular | Neurológico | Respiratório e anafilaxia | Metabólico e eletrólitos | Antídotos e reversores | Sangramento",
+ "adulto": {},
+ "ped": {
+  "Adrenalina — infusão contínua": {
+   "cat": "Infusão contínua",
+   "via": "IV contínuo",
+   "idadeMin": null,
+   "tags": [
+    "Usar a ampola de 1 mg/mL: não serve a Adren Ped 0,1 mg/mL",
+    "Bomba de infusão; conferir preparo e vazão com outra pessoa",
+    "Extravasamento causa necrose: vigiar o acesso"
+   ],
+   "apres": "Veia periférica: 2 mg em 122 mL (16,4 mcg/mL) | Seringa de 50 mL por faixa de peso (acesso central)",
+   "aps": [
+    {
+     "3 kg, 2 m": {
+      "cartao": "Preparo: 2 mg (2 mL = 2 ampolas de 1 mg/mL) + 120 mL de SG 5% ou SF 0,9% = 122 mL (16,4 mcg/mL; o protocolo arredonda para 16) | Dose inicial (0,05–0,1 mcg/kg/min): 0,55 a 1,1 mL/h | Acima de 0,1 mcg/kg/min: passar para acesso central e para a solução em seringa | Conversão: 1 mL/h = 0,0911 mcg/kg/min",
+      "conduta": [
+       "ADRENALINA 2 MG (2 ML) + SG 5% 120 ML EV EM BIC A 0,55 ML/H (0,05 MCG/KG/MIN; 3 KG)",
+       "ADRENALINA 2 MG (2 ML) + SG 5% 120 ML EV EM BIC A 1,1 ML/H (0,1 MCG/KG/MIN; 3 KG)"
+      ]
+     },
+     "4.5 kg, 4 m": {
+      "cartao": "Preparo: 2 mg (2 mL = 2 ampolas de 1 mg/mL) + 120 mL de SG 5% ou SF 0,9% = 122 mL (16,4 mcg/mL; o protocolo arredonda para 16) | Dose inicial (0,05–0,1 mcg/kg/min): 0,82 a 1,6 mL/h | Acima de 0,1 mcg/kg/min: passar para acesso central e para a solução em seringa | Conversão: 1 mL/h = 0,0607 mcg/kg/min",
+      "conduta": [
+       "ADRENALINA 2 MG (2 ML) + SG 5% 120 ML EV EM BIC A 0,82 ML/H (0,05 MCG/KG/MIN; 4,5 KG)",
+       "ADRENALINA 2 MG (2 ML) + SG 5% 120 ML EV EM BIC A 1,6 ML/H (0,1 MCG/KG/MIN; 4,5 KG)"
+      ]
+     },
+     "5 kg, 8 m": {
+      "cartao": "Preparo: 2 mg (2 mL = 2 ampolas de 1 mg/mL) + 120 mL de SG 5% ou SF 0,9% = 122 mL (16,4 mcg/mL; o protocolo arredonda para 16) | Dose inicial (0,05–0,1 mcg/kg/min): 0,92 a 1,8 mL/h | Acima de 0,1 mcg/kg/min: passar para acesso central e para a solução em seringa | Conversão: 1 mL/h = 0,0546 mcg/kg/min",
+      "conduta": [
+       "ADRENALINA 2 MG (2 ML) + SG 5% 120 ML EV EM BIC A 0,92 ML/H (0,05 MCG/KG/MIN; 5 KG)",
+       "ADRENALINA 2 MG (2 ML) + SG 5% 120 ML EV EM BIC A 1,8 ML/H (0,1 MCG/KG/MIN; 5 KG)"
+      ]
+     },
+     "10 kg, 24 m": {
+      "cartao": "Preparo: 2 mg (2 mL = 2 ampolas de 1 mg/mL) + 120 mL de SG 5% ou SF 0,9% = 122 mL (16,4 mcg/mL; o protocolo arredonda para 16) | Dose inicial (0,05–0,1 mcg/kg/min): 1,8 a 3,7 mL/h | Acima de 0,1 mcg/kg/min: passar para acesso central e para a solução em seringa | Conversão: 1 mL/h = 0,0273 mcg/kg/min",
+      "conduta": [
+       "ADRENALINA 2 MG (2 ML) + SG 5% 120 ML EV EM BIC A 1,8 ML/H (0,05 MCG/KG/MIN; 10 KG)",
+       "ADRENALINA 2 MG (2 ML) + SG 5% 120 ML EV EM BIC A 3,7 ML/H (0,1 MCG/KG/MIN; 10 KG)"
+      ]
+     },
+     "20 kg, 72 m": {
+      "cartao": "Preparo: 2 mg (2 mL = 2 ampolas de 1 mg/mL) + 120 mL de SG 5% ou SF 0,9% = 122 mL (16,4 mcg/mL; o protocolo arredonda para 16) | Dose inicial (0,05–0,1 mcg/kg/min): 3,7 a 7,3 mL/h | Acima de 0,1 mcg/kg/min: passar para acesso central e para a solução em seringa | Conversão: 1 mL/h = 0,0137 mcg/kg/min",
+      "conduta": [
+       "ADRENALINA 2 MG (2 ML) + SG 5% 120 ML EV EM BIC A 3,7 ML/H (0,05 MCG/KG/MIN; 20 KG)",
+       "ADRENALINA 2 MG (2 ML) + SG 5% 120 ML EV EM BIC A 7,3 ML/H (0,1 MCG/KG/MIN; 20 KG)"
+      ]
+     },
+     "20.5 kg, 80 m": {
+      "cartao": "Preparo: 2 mg (2 mL = 2 ampolas de 1 mg/mL) + 120 mL de SG 5% ou SF 0,9% = 122 mL (16,4 mcg/mL; o protocolo arredonda para 16) | Dose inicial (0,05–0,1 mcg/kg/min): 3,8 a 7,5 mL/h | Acima de 0,1 mcg/kg/min: passar para acesso central e para a solução em seringa | Conversão: 1 mL/h = 0,0133 mcg/kg/min",
+      "conduta": [
+       "ADRENALINA 2 MG (2 ML) + SG 5% 120 ML EV EM BIC A 3,8 ML/H (0,05 MCG/KG/MIN; 20,5 KG)",
+       "ADRENALINA 2 MG (2 ML) + SG 5% 120 ML EV EM BIC A 7,5 ML/H (0,1 MCG/KG/MIN; 20,5 KG)"
+      ]
+     },
+     "40 kg, 150 m": {
+      "cartao": "Preparo: 2 mg (2 mL = 2 ampolas de 1 mg/mL) + 120 mL de SG 5% ou SF 0,9% = 122 mL (16,4 mcg/mL; o protocolo arredonda para 16) | Dose inicial (0,05–0,1 mcg/kg/min): 7,3 a 14,6 mL/h | Acima de 0,1 mcg/kg/min: passar para acesso central e para a solução em seringa | Conversão: 1 mL/h = 0,00683 mcg/kg/min",
+      "conduta": [
+       "ADRENALINA 2 MG (2 ML) + SG 5% 120 ML EV EM BIC A 7,3 ML/H (0,05 MCG/KG/MIN; 40 KG)",
+       "ADRENALINA 2 MG (2 ML) + SG 5% 120 ML EV EM BIC A 14,6 ML/H (0,1 MCG/KG/MIN; 40 KG)"
+      ]
+     },
+     "12 kg, sem idade": {
+      "cartao": "Preparo: 2 mg (2 mL = 2 ampolas de 1 mg/mL) + 120 mL de SG 5% ou SF 0,9% = 122 mL (16,4 mcg/mL; o protocolo arredonda para 16) | Dose inicial (0,05–0,1 mcg/kg/min): 2,2 a 4,4 mL/h | Acima de 0,1 mcg/kg/min: passar para acesso central e para a solução em seringa | Conversão: 1 mL/h = 0,0228 mcg/kg/min",
+      "conduta": [
+       "ADRENALINA 2 MG (2 ML) + SG 5% 120 ML EV EM BIC A 2,2 ML/H (0,05 MCG/KG/MIN; 12 KG)",
+       "ADRENALINA 2 MG (2 ML) + SG 5% 120 ML EV EM BIC A 4,4 ML/H (0,1 MCG/KG/MIN; 12 KG)"
+      ]
+     }
+    },
+    {
+     "3 kg, 2 m": {
+      "cartao": "Preparo: 1 mg (1 mL da ampola de 1 mg/mL) + 49 mL de SG 5% = 50 mL (20 mcg/mL) | Dose inicial (0,05–0,1 mcg/kg/min): 0,45 a 0,9 mL/h | Faixa (0,1–1 mcg/kg/min): 0,9 a 9 mL/h | Conversão: 1 mL/h = 0,111 mcg/kg/min",
+      "conduta": [
+       "ADRENALINA 1 MG (1 ML) + SG 5% 49 ML EV EM BIC A 0,45 ML/H (0,05 MCG/KG/MIN; 3 KG)",
+       "ADRENALINA 1 MG (1 ML) + SG 5% 49 ML EV EM BIC A 0,9 ML/H (0,1 MCG/KG/MIN; 3 KG)"
+      ]
+     },
+     "4.5 kg, 4 m": {
+      "cartao": "Preparo: 1 mg (1 mL da ampola de 1 mg/mL) + 49 mL de SG 5% = 50 mL (20 mcg/mL) | Dose inicial (0,05–0,1 mcg/kg/min): 0,68 a 1,4 mL/h | Faixa (0,1–1 mcg/kg/min): 1,4 a 13,5 mL/h | Conversão: 1 mL/h = 0,0741 mcg/kg/min",
+      "conduta": [
+       "ADRENALINA 1 MG (1 ML) + SG 5% 49 ML EV EM BIC A 0,68 ML/H (0,05 MCG/KG/MIN; 4,5 KG)",
+       "ADRENALINA 1 MG (1 ML) + SG 5% 49 ML EV EM BIC A 1,4 ML/H (0,1 MCG/KG/MIN; 4,5 KG)"
+      ]
+     },
+     "5 kg, 8 m": {
+      "cartao": "Preparo: 4 mg (4 mL da ampola de 1 mg/mL) + 46 mL de SG 5% = 50 mL (80 mcg/mL) | Dose inicial (0,05–0,1 mcg/kg/min): 0,19 a 0,38 mL/h | Faixa (0,1–1 mcg/kg/min): 0,38 a 3,8 mL/h | Conversão: 1 mL/h = 0,267 mcg/kg/min",
+      "conduta": [
+       "ADRENALINA 4 MG (4 ML) + SG 5% 46 ML EV EM BIC A 0,19 ML/H (0,05 MCG/KG/MIN; 5 KG)",
+       "ADRENALINA 4 MG (4 ML) + SG 5% 46 ML EV EM BIC A 0,38 ML/H (0,1 MCG/KG/MIN; 5 KG)"
+      ]
+     },
+     "10 kg, 24 m": {
+      "cartao": "Preparo: 4 mg (4 mL da ampola de 1 mg/mL) + 46 mL de SG 5% = 50 mL (80 mcg/mL) | Dose inicial (0,05–0,1 mcg/kg/min): 0,38 a 0,75 mL/h | Faixa (0,1–1 mcg/kg/min): 0,75 a 7,5 mL/h | Conversão: 1 mL/h = 0,133 mcg/kg/min",
+      "conduta": [
+       "ADRENALINA 4 MG (4 ML) + SG 5% 46 ML EV EM BIC A 0,38 ML/H (0,05 MCG/KG/MIN; 10 KG)",
+       "ADRENALINA 4 MG (4 ML) + SG 5% 46 ML EV EM BIC A 0,75 ML/H (0,1 MCG/KG/MIN; 10 KG)"
+      ]
+     },
+     "20 kg, 72 m": {
+      "cartao": "Preparo: 4 mg (4 mL da ampola de 1 mg/mL) + 46 mL de SG 5% = 50 mL (80 mcg/mL) | Dose inicial (0,05–0,1 mcg/kg/min): 0,75 a 1,5 mL/h | Faixa (0,1–1 mcg/kg/min): 1,5 a 15 mL/h | Conversão: 1 mL/h = 0,0667 mcg/kg/min",
+      "conduta": [
+       "ADRENALINA 4 MG (4 ML) + SG 5% 46 ML EV EM BIC A 0,75 ML/H (0,05 MCG/KG/MIN; 20 KG)",
+       "ADRENALINA 4 MG (4 ML) + SG 5% 46 ML EV EM BIC A 1,5 ML/H (0,1 MCG/KG/MIN; 20 KG)"
+      ]
+     },
+     "20.5 kg, 80 m": {
+      "cartao": "Preparo: 8 mg (8 mL da ampola de 1 mg/mL) + 42 mL de SG 5% = 50 mL (160 mcg/mL) | Dose inicial (0,05–0,1 mcg/kg/min): 0,38 a 0,77 mL/h | Faixa (0,1–1 mcg/kg/min): 0,77 a 7,7 mL/h | Conversão: 1 mL/h = 0,13 mcg/kg/min",
+      "conduta": [
+       "ADRENALINA 8 MG (8 ML) + SG 5% 42 ML EV EM BIC A 0,38 ML/H (0,05 MCG/KG/MIN; 20,5 KG)",
+       "ADRENALINA 8 MG (8 ML) + SG 5% 42 ML EV EM BIC A 0,77 ML/H (0,1 MCG/KG/MIN; 20,5 KG)"
+      ]
+     },
+     "40 kg, 150 m": {
+      "cartao": "Preparo: 8 mg (8 mL da ampola de 1 mg/mL) + 42 mL de SG 5% = 50 mL (160 mcg/mL) | Dose inicial (0,05–0,1 mcg/kg/min): 0,75 a 1,5 mL/h | Faixa (0,1–1 mcg/kg/min): 1,5 a 15 mL/h | Conversão: 1 mL/h = 0,0667 mcg/kg/min",
+      "conduta": [
+       "ADRENALINA 8 MG (8 ML) + SG 5% 42 ML EV EM BIC A 0,75 ML/H (0,05 MCG/KG/MIN; 40 KG)",
+       "ADRENALINA 8 MG (8 ML) + SG 5% 42 ML EV EM BIC A 1,5 ML/H (0,1 MCG/KG/MIN; 40 KG)"
+      ]
+     },
+     "12 kg, sem idade": {
+      "cartao": "Preparo: 4 mg (4 mL da ampola de 1 mg/mL) + 46 mL de SG 5% = 50 mL (80 mcg/mL) | Dose inicial (0,05–0,1 mcg/kg/min): 0,45 a 0,9 mL/h | Faixa (0,1–1 mcg/kg/min): 0,9 a 9 mL/h | Conversão: 1 mL/h = 0,111 mcg/kg/min",
+      "conduta": [
+       "ADRENALINA 4 MG (4 ML) + SG 5% 46 ML EV EM BIC A 0,45 ML/H (0,05 MCG/KG/MIN; 12 KG)",
+       "ADRENALINA 4 MG (4 ML) + SG 5% 46 ML EV EM BIC A 0,9 ML/H (0,1 MCG/KG/MIN; 12 KG)"
+      ]
+     }
+    }
+   ]
+  },
+  "Noradrenalina": {
+   "cat": "Infusão contínua",
+   "via": "IV contínuo",
+   "idadeMin": null,
+   "tags": [
+    "Bomba de infusão; conferir preparo e vazão com outra pessoa",
+    "Extravasamento causa necrose: vigiar o acesso"
+   ],
+   "apres": "Veia periférica: 1 mg em 131 mL (7,6 mcg/mL) | Seringa de 50 mL por faixa de peso (acesso central)",
+   "aps": [
+    {
+     "3 kg, 2 m": {
+      "cartao": "Preparo: 1 mg (1 mL da ampola de 4 mg/4 mL) + 130 mL de SG 5% = 131 mL (7,6 mcg/mL; o protocolo arredonda para 8) | Dose inicial (0,05–0,1 mcg/kg/min): 1,2 a 2,4 mL/h | Acima de 0,1 mcg/kg/min: passar para acesso central e para a solução em seringa | Conversão: 1 mL/h = 0,0424 mcg/kg/min",
+      "conduta": [
+       "NORADRENALINA 1 MG (1 ML) + SG 5% 130 ML EV EM BIC A 1,2 ML/H (0,05 MCG/KG/MIN; 3 KG)",
+       "NORADRENALINA 1 MG (1 ML) + SG 5% 130 ML EV EM BIC A 2,4 ML/H (0,1 MCG/KG/MIN; 3 KG)"
+      ]
+     },
+     "5 kg, 8 m": {
+      "cartao": "Preparo: 1 mg (1 mL da ampola de 4 mg/4 mL) + 130 mL de SG 5% = 131 mL (7,6 mcg/mL; o protocolo arredonda para 8) | Dose inicial (0,05–0,1 mcg/kg/min): 2 a 3,9 mL/h | Acima de 0,1 mcg/kg/min: passar para acesso central e para a solução em seringa | Conversão: 1 mL/h = 0,0254 mcg/kg/min",
+      "conduta": [
+       "NORADRENALINA 1 MG (1 ML) + SG 5% 130 ML EV EM BIC A 2 ML/H (0,05 MCG/KG/MIN; 5 KG)",
+       "NORADRENALINA 1 MG (1 ML) + SG 5% 130 ML EV EM BIC A 3,9 ML/H (0,1 MCG/KG/MIN; 5 KG)"
+      ]
+     },
+     "10 kg, 24 m": {
+      "cartao": "Preparo: 1 mg (1 mL da ampola de 4 mg/4 mL) + 130 mL de SG 5% = 131 mL (7,6 mcg/mL; o protocolo arredonda para 8) | Dose inicial (0,05–0,1 mcg/kg/min): 3,9 a 7,9 mL/h | Acima de 0,1 mcg/kg/min: passar para acesso central e para a solução em seringa | Conversão: 1 mL/h = 0,0127 mcg/kg/min",
+      "conduta": [
+       "NORADRENALINA 1 MG (1 ML) + SG 5% 130 ML EV EM BIC A 3,9 ML/H (0,05 MCG/KG/MIN; 10 KG)",
+       "NORADRENALINA 1 MG (1 ML) + SG 5% 130 ML EV EM BIC A 7,9 ML/H (0,1 MCG/KG/MIN; 10 KG)"
+      ]
+     },
+     "20 kg, 72 m": {
+      "cartao": "Preparo: 1 mg (1 mL da ampola de 4 mg/4 mL) + 130 mL de SG 5% = 131 mL (7,6 mcg/mL; o protocolo arredonda para 8) | Dose inicial (0,05–0,1 mcg/kg/min): 7,9 a 15,7 mL/h | Acima de 0,1 mcg/kg/min: passar para acesso central e para a solução em seringa | Conversão: 1 mL/h = 0,00636 mcg/kg/min",
+      "conduta": [
+       "NORADRENALINA 1 MG (1 ML) + SG 5% 130 ML EV EM BIC A 7,9 ML/H (0,05 MCG/KG/MIN; 20 KG)",
+       "NORADRENALINA 1 MG (1 ML) + SG 5% 130 ML EV EM BIC A 15,7 ML/H (0,1 MCG/KG/MIN; 20 KG)"
+      ]
+     },
+     "25 kg, 96 m": {
+      "cartao": "Preparo: 1 mg (1 mL da ampola de 4 mg/4 mL) + 130 mL de SG 5% = 131 mL (7,6 mcg/mL; o protocolo arredonda para 8) | Dose inicial (0,05–0,1 mcg/kg/min): 9,8 a 19,7 mL/h | Acima de 0,1 mcg/kg/min: passar para acesso central e para a solução em seringa | Conversão: 1 mL/h = 0,00509 mcg/kg/min",
+      "conduta": [
+       "NORADRENALINA 1 MG (1 ML) + SG 5% 130 ML EV EM BIC A 9,8 ML/H (0,05 MCG/KG/MIN; 25 KG)",
+       "NORADRENALINA 1 MG (1 ML) + SG 5% 130 ML EV EM BIC A 19,7 ML/H (0,1 MCG/KG/MIN; 25 KG)"
+      ]
+     },
+     "40 kg, 150 m": {
+      "cartao": "Preparo: 1 mg (1 mL da ampola de 4 mg/4 mL) + 130 mL de SG 5% = 131 mL (7,6 mcg/mL; o protocolo arredonda para 8) | Dose inicial (0,05–0,1 mcg/kg/min): 15,7 a 31,4 mL/h | Acima de 0,1 mcg/kg/min: passar para acesso central e para a solução em seringa | Conversão: 1 mL/h = 0,00318 mcg/kg/min",
+      "conduta": [
+       "NORADRENALINA 1 MG (1 ML) + SG 5% 130 ML EV EM BIC A 15,7 ML/H (0,05 MCG/KG/MIN; 40 KG)",
+       "NORADRENALINA 1 MG (1 ML) + SG 5% 130 ML EV EM BIC A 31,4 ML/H (0,1 MCG/KG/MIN; 40 KG)"
+      ]
+     },
+     "12 kg, sem idade": {
+      "cartao": "Preparo: 1 mg (1 mL da ampola de 4 mg/4 mL) + 130 mL de SG 5% = 131 mL (7,6 mcg/mL; o protocolo arredonda para 8) | Dose inicial (0,05–0,1 mcg/kg/min): 4,7 a 9,4 mL/h | Acima de 0,1 mcg/kg/min: passar para acesso central e para a solução em seringa | Conversão: 1 mL/h = 0,0106 mcg/kg/min",
+      "conduta": [
+       "NORADRENALINA 1 MG (1 ML) + SG 5% 130 ML EV EM BIC A 4,7 ML/H (0,05 MCG/KG/MIN; 12 KG)",
+       "NORADRENALINA 1 MG (1 ML) + SG 5% 130 ML EV EM BIC A 9,4 ML/H (0,1 MCG/KG/MIN; 12 KG)"
+      ]
+     }
+    },
+    {
+     "3 kg, 2 m": {
+      "cartao": "Preparo: 1 mg (1 mL da ampola de 4 mg/4 mL) + 49 mL de SG 5% = 50 mL (20 mcg/mL) | Dose inicial (0,05–0,1 mcg/kg/min): 0,45 a 0,9 mL/h | Faixa (0,05–2 mcg/kg/min): 0,45 a 18 mL/h | Conversão: 1 mL/h = 0,111 mcg/kg/min",
+      "conduta": [
+       "NORADRENALINA 1 MG (1 ML) + SG 5% 49 ML EV EM BIC A 0,45 ML/H (0,05 MCG/KG/MIN; 3 KG)",
+       "NORADRENALINA 1 MG (1 ML) + SG 5% 49 ML EV EM BIC A 0,9 ML/H (0,1 MCG/KG/MIN; 3 KG)"
+      ]
+     },
+     "5 kg, 8 m": {
+      "cartao": "Preparo: 4 mg (4 mL da ampola de 4 mg/4 mL) + 46 mL de SG 5% = 50 mL (80 mcg/mL) | Dose inicial (0,05–0,1 mcg/kg/min): 0,19 a 0,38 mL/h | Faixa (0,05–2 mcg/kg/min): 0,19 a 7,5 mL/h | Conversão: 1 mL/h = 0,267 mcg/kg/min",
+      "conduta": [
+       "NORADRENALINA 4 MG (4 ML) + SG 5% 46 ML EV EM BIC A 0,19 ML/H (0,05 MCG/KG/MIN; 5 KG)",
+       "NORADRENALINA 4 MG (4 ML) + SG 5% 46 ML EV EM BIC A 0,38 ML/H (0,1 MCG/KG/MIN; 5 KG)"
+      ]
+     },
+     "10 kg, 24 m": {
+      "cartao": "Preparo: 4 mg (4 mL da ampola de 4 mg/4 mL) + 46 mL de SG 5% = 50 mL (80 mcg/mL) | Dose inicial (0,05–0,1 mcg/kg/min): 0,38 a 0,75 mL/h | Faixa (0,05–2 mcg/kg/min): 0,38 a 15 mL/h | Conversão: 1 mL/h = 0,133 mcg/kg/min",
+      "conduta": [
+       "NORADRENALINA 4 MG (4 ML) + SG 5% 46 ML EV EM BIC A 0,38 ML/H (0,05 MCG/KG/MIN; 10 KG)",
+       "NORADRENALINA 4 MG (4 ML) + SG 5% 46 ML EV EM BIC A 0,75 ML/H (0,1 MCG/KG/MIN; 10 KG)"
+      ]
+     },
+     "20 kg, 72 m": {
+      "cartao": "Preparo: 4 mg (4 mL da ampola de 4 mg/4 mL) + 46 mL de SG 5% = 50 mL (80 mcg/mL) | Dose inicial (0,05–0,1 mcg/kg/min): 0,75 a 1,5 mL/h | Faixa (0,05–2 mcg/kg/min): 0,75 a 30 mL/h | Vazão alta: no teto da dose (30 mL/h) os 50 mL preparados duram menos de 2 horas: rever a concentração com o protocolo do serviço | Conversão: 1 mL/h = 0,0667 mcg/kg/min",
+      "conduta": [
+       "NORADRENALINA 4 MG (4 ML) + SG 5% 46 ML EV EM BIC A 0,75 ML/H (0,05 MCG/KG/MIN; 20 KG)",
+       "NORADRENALINA 4 MG (4 ML) + SG 5% 46 ML EV EM BIC A 1,5 ML/H (0,1 MCG/KG/MIN; 20 KG)"
+      ]
+     },
+     "25 kg, 96 m": {
+      "cartao": "Preparo: 8 mg (8 mL da ampola de 4 mg/4 mL) + 42 mL de SG 5% = 50 mL (160 mcg/mL) | Dose inicial (0,05–0,1 mcg/kg/min): 0,47 a 0,94 mL/h | Faixa (0,05–2 mcg/kg/min): 0,47 a 18,8 mL/h | Conversão: 1 mL/h = 0,107 mcg/kg/min",
+      "conduta": [
+       "NORADRENALINA 8 MG (8 ML) + SG 5% 42 ML EV EM BIC A 0,47 ML/H (0,05 MCG/KG/MIN; 25 KG)",
+       "NORADRENALINA 8 MG (8 ML) + SG 5% 42 ML EV EM BIC A 0,94 ML/H (0,1 MCG/KG/MIN; 25 KG)"
+      ]
+     },
+     "40 kg, 150 m": {
+      "cartao": "Preparo: 8 mg (8 mL da ampola de 4 mg/4 mL) + 42 mL de SG 5% = 50 mL (160 mcg/mL) | Dose inicial (0,05–0,1 mcg/kg/min): 0,75 a 1,5 mL/h | Faixa (0,05–2 mcg/kg/min): 0,75 a 30 mL/h | Vazão alta: no teto da dose (30 mL/h) os 50 mL preparados duram menos de 2 horas: rever a concentração com o protocolo do serviço | Conversão: 1 mL/h = 0,0667 mcg/kg/min",
+      "conduta": [
+       "NORADRENALINA 8 MG (8 ML) + SG 5% 42 ML EV EM BIC A 0,75 ML/H (0,05 MCG/KG/MIN; 40 KG)",
+       "NORADRENALINA 8 MG (8 ML) + SG 5% 42 ML EV EM BIC A 1,5 ML/H (0,1 MCG/KG/MIN; 40 KG)"
+      ]
+     },
+     "12 kg, sem idade": {
+      "cartao": "Preparo: 4 mg (4 mL da ampola de 4 mg/4 mL) + 46 mL de SG 5% = 50 mL (80 mcg/mL) | Dose inicial (0,05–0,1 mcg/kg/min): 0,45 a 0,9 mL/h | Faixa (0,05–2 mcg/kg/min): 0,45 a 18 mL/h | Conversão: 1 mL/h = 0,111 mcg/kg/min",
+      "conduta": [
+       "NORADRENALINA 4 MG (4 ML) + SG 5% 46 ML EV EM BIC A 0,45 ML/H (0,05 MCG/KG/MIN; 12 KG)",
+       "NORADRENALINA 4 MG (4 ML) + SG 5% 46 ML EV EM BIC A 0,9 ML/H (0,1 MCG/KG/MIN; 12 KG)"
+      ]
+     }
+    }
+   ]
+  },
+  "Dopamina": {
+   "cat": "Infusão contínua",
+   "via": "IV contínuo",
+   "idadeMin": null,
+   "tags": [
+    "Só se não houver adrenalina nem noradrenalina",
+    "Extravasamento causa necrose: vigiar o acesso"
+   ],
+   "apres": "Ampola de 50 mg/10 mL (5 mg/mL)",
+   "aps": [
+    {
+     "3 kg, 2 m": {
+      "cartao": "Preparo: 160 mg (32 mL) + 18 mL de SG 5% = 50 mL (3,2 mg/mL) | Dose inicial (5 mcg/kg/min): 0,28 mL/h | Faixa (5–20 mcg/kg/min): 0,28 a 1,1 mL/h | Conversão: 1 mL/h = 17,8 mcg/kg/min",
+      "conduta": [
+       "DOPAMINA 160 MG (32 ML) + SG 5% 18 ML EV EM BIC A 0,28 ML/H (5 MCG/KG/MIN; 3 KG)"
+      ]
+     },
+     "12 kg, 36 m": {
+      "cartao": "Preparo: 160 mg (32 mL) + 18 mL de SG 5% = 50 mL (3,2 mg/mL) | Dose inicial (5 mcg/kg/min): 1,1 mL/h | Faixa (5–20 mcg/kg/min): 1,1 a 4,5 mL/h | Conversão: 1 mL/h = 4,44 mcg/kg/min",
+      "conduta": [
+       "DOPAMINA 160 MG (32 ML) + SG 5% 18 ML EV EM BIC A 1,1 ML/H (5 MCG/KG/MIN; 12 KG)"
+      ]
+     },
+     "40 kg, 150 m": {
+      "cartao": "Preparo: 160 mg (32 mL) + 18 mL de SG 5% = 50 mL (3,2 mg/mL) | Dose inicial (5 mcg/kg/min): 3,8 mL/h | Faixa (5–20 mcg/kg/min): 3,8 a 15 mL/h | Conversão: 1 mL/h = 1,33 mcg/kg/min",
+      "conduta": [
+       "DOPAMINA 160 MG (32 ML) + SG 5% 18 ML EV EM BIC A 3,8 ML/H (5 MCG/KG/MIN; 40 KG)"
+      ]
+     },
+     "12 kg, sem idade": {
+      "cartao": "Preparo: 160 mg (32 mL) + 18 mL de SG 5% = 50 mL (3,2 mg/mL) | Dose inicial (5 mcg/kg/min): 1,1 mL/h | Faixa (5–20 mcg/kg/min): 1,1 a 4,5 mL/h | Conversão: 1 mL/h = 4,44 mcg/kg/min",
+      "conduta": [
+       "DOPAMINA 160 MG (32 ML) + SG 5% 18 ML EV EM BIC A 1,1 ML/H (5 MCG/KG/MIN; 12 KG)"
+      ]
+     }
+    }
+   ]
+  },
+  "Dobutamina": {
+   "cat": "Infusão contínua",
+   "via": "IV contínuo",
+   "idadeMin": null,
+   "tags": [
+    "Inotrópico: pode baixar a pressão"
+   ],
+   "apres": "Ampola de 250 mg/20 mL (12,5 mg/mL)",
+   "aps": [
+    {
+     "3 kg, 2 m": {
+      "cartao": "Preparo: 250 mg (20 mL = 1 ampola) + 30 mL de SG 5% = 50 mL (5 mg/mL) | Dose inicial (5 mcg/kg/min): 0,18 mL/h | Faixa (5–20 mcg/kg/min): 0,18 a 0,72 mL/h | Conversão: 1 mL/h = 27,8 mcg/kg/min",
+      "conduta": [
+       "DOBUTAMINA 250 MG (20 ML) + SG 5% 30 ML EV EM BIC A 0,18 ML/H (5 MCG/KG/MIN; 3 KG)"
+      ]
+     },
+     "8 kg, 12 m": {
+      "cartao": "Preparo: 250 mg (20 mL = 1 ampola) + 30 mL de SG 5% = 50 mL (5 mg/mL) | Dose inicial (5 mcg/kg/min): 0,48 mL/h | Faixa (5–20 mcg/kg/min): 0,48 a 1,9 mL/h | Conversão: 1 mL/h = 10,4 mcg/kg/min",
+      "conduta": [
+       "DOBUTAMINA 250 MG (20 ML) + SG 5% 30 ML EV EM BIC A 0,48 ML/H (5 MCG/KG/MIN; 8 KG)"
+      ]
+     },
+     "40 kg, 150 m": {
+      "cartao": "Preparo: 250 mg (20 mL = 1 ampola) + 30 mL de SG 5% = 50 mL (5 mg/mL) | Dose inicial (5 mcg/kg/min): 2,4 mL/h | Faixa (5–20 mcg/kg/min): 2,4 a 9,6 mL/h | Conversão: 1 mL/h = 2,08 mcg/kg/min",
+      "conduta": [
+       "DOBUTAMINA 250 MG (20 ML) + SG 5% 30 ML EV EM BIC A 2,4 ML/H (5 MCG/KG/MIN; 40 KG)"
+      ]
+     },
+     "12 kg, sem idade": {
+      "cartao": "Preparo: 250 mg (20 mL = 1 ampola) + 30 mL de SG 5% = 50 mL (5 mg/mL) | Dose inicial (5 mcg/kg/min): 0,72 mL/h | Faixa (5–20 mcg/kg/min): 0,72 a 2,9 mL/h | Conversão: 1 mL/h = 6,94 mcg/kg/min",
+      "conduta": [
+       "DOBUTAMINA 250 MG (20 ML) + SG 5% 30 ML EV EM BIC A 0,72 ML/H (5 MCG/KG/MIN; 12 KG)"
+      ]
+     }
+    }
+   ]
+  },
+  "Milrinona": {
+   "cat": "Infusão contínua",
+   "via": "IV contínuo",
+   "idadeMin": null,
+   "tags": [
+    "Vasodilata: pode baixar a pressão",
+    "Bula: não usar na criança com insuficiência renal"
+   ],
+   "apres": "Ampola de 10 mL (1 mg/mL)",
+   "aps": [
+    {
+     "3 kg, 2 m": {
+      "cartao": "Preparo: 10 mg (10 mL = 1 ampola) + 40 mL de SG 5% ou SF 0,9% = 50 mL (200 mcg/mL) | Ataque (pode ser omitido se hipotensão): 50 mcg/kg = 0,15 mg = 0,75 mL da solução de 200 mcg/mL, em 30 a 60 min, de seringa à parte | Dose inicial (0,25 mcg/kg/min): 0,23 mL/h | Faixa (0,25–0,75 mcg/kg/min): 0,23 a 0,68 mL/h | Conversão: 1 mL/h = 1,11 mcg/kg/min",
+      "conduta": [
+       "MILRINONA 10 MG (10 ML) + SG 5% 40 ML EV EM BIC A 0,23 ML/H (0,25 MCG/KG/MIN; 3 KG)"
+      ]
+     },
+     "15 kg, 48 m": {
+      "cartao": "Preparo: 10 mg (10 mL = 1 ampola) + 40 mL de SG 5% ou SF 0,9% = 50 mL (200 mcg/mL) | Ataque (pode ser omitido se hipotensão): 50 mcg/kg = 0,75 mg = 3,8 mL da solução de 200 mcg/mL, em 30 a 60 min, de seringa à parte | Dose inicial (0,25 mcg/kg/min): 1,1 mL/h | Faixa (0,25–0,75 mcg/kg/min): 1,1 a 3,4 mL/h | Conversão: 1 mL/h = 0,222 mcg/kg/min",
+      "conduta": [
+       "MILRINONA 10 MG (10 ML) + SG 5% 40 ML EV EM BIC A 1,1 ML/H (0,25 MCG/KG/MIN; 15 KG)"
+      ]
+     },
+     "40 kg, 150 m": {
+      "cartao": "Preparo: 10 mg (10 mL = 1 ampola) + 40 mL de SG 5% ou SF 0,9% = 50 mL (200 mcg/mL) | Ataque (pode ser omitido se hipotensão): 50 mcg/kg = 2 mg = 10 mL da solução de 200 mcg/mL, em 30 a 60 min, de seringa à parte | Dose inicial (0,25 mcg/kg/min): 3 mL/h | Faixa (0,25–0,75 mcg/kg/min): 3 a 9 mL/h | Conversão: 1 mL/h = 0,0833 mcg/kg/min",
+      "conduta": [
+       "MILRINONA 10 MG (10 ML) + SG 5% 40 ML EV EM BIC A 3 ML/H (0,25 MCG/KG/MIN; 40 KG)"
+      ]
+     },
+     "12 kg, sem idade": {
+      "cartao": "Preparo: 10 mg (10 mL = 1 ampola) + 40 mL de SG 5% ou SF 0,9% = 50 mL (200 mcg/mL) | Ataque (pode ser omitido se hipotensão): 50 mcg/kg = 0,6 mg = 3 mL da solução de 200 mcg/mL, em 30 a 60 min, de seringa à parte | Dose inicial (0,25 mcg/kg/min): 0,9 mL/h | Faixa (0,25–0,75 mcg/kg/min): 0,9 a 2,7 mL/h | Conversão: 1 mL/h = 0,278 mcg/kg/min",
+      "conduta": [
+       "MILRINONA 10 MG (10 ML) + SG 5% 40 ML EV EM BIC A 0,9 ML/H (0,25 MCG/KG/MIN; 12 KG)"
+      ]
+     }
+    }
+   ]
+  },
+  "Midazolam — infusão contínua": {
+   "cat": "Infusão contínua",
+   "via": "IV contínuo",
+   "idadeMin": null,
+   "tags": [
+    "Só em paciente intubado e ventilado"
+   ],
+   "apres": "Ampola de 5 mg/mL (3 mL = 15 mg; 10 mL = 50 mg) ou de 1 mg/mL (5 mL = 5 mg)",
+   "aps": [
+    {
+     "4 kg, 3 m": {
+      "cartao": "Preparo: 50 mg (10 mL da ampola de 5 mg/mL) + 40 mL de SG 5% ou SF 0,9% = 50 mL (1 mg/mL) | Dose inicial (0,06 mg/kg/h): 0,24 mL/h | Conversão: 1 mL/h = 0,25 mg/kg/h",
+      "conduta": [
+       "MIDAZOLAM 50 MG (10 ML) + SF 0,9% 40 ML EV EM BIC A 0,24 ML/H (0,06 MG/KG/H; 4 KG)"
+      ]
+     },
+     "12 kg, 24 m": {
+      "cartao": "Preparo: 50 mg (10 mL da ampola de 5 mg/mL) + 40 mL de SG 5% ou SF 0,9% = 50 mL (1 mg/mL) | Dose inicial (0,06–0,12 mg/kg/h): 0,72 a 1,4 mL/h | Conversão: 1 mL/h = 0,0833 mg/kg/h",
+      "conduta": [
+       "MIDAZOLAM 50 MG (10 ML) + SF 0,9% 40 ML EV EM BIC A 0,72 ML/H (0,06 MG/KG/H; 12 KG)",
+       "MIDAZOLAM 50 MG (10 ML) + SF 0,9% 40 ML EV EM BIC A 1,4 ML/H (0,12 MG/KG/H; 12 KG)"
+      ]
+     },
+     "40 kg, 150 m": {
+      "cartao": "Preparo: 50 mg (10 mL da ampola de 5 mg/mL) + 40 mL de SG 5% ou SF 0,9% = 50 mL (1 mg/mL) | Dose inicial (0,06–0,12 mg/kg/h): 2,4 a 4,8 mL/h | Conversão: 1 mL/h = 0,025 mg/kg/h",
+      "conduta": [
+       "MIDAZOLAM 50 MG (10 ML) + SF 0,9% 40 ML EV EM BIC A 2,4 ML/H (0,06 MG/KG/H; 40 KG)",
+       "MIDAZOLAM 50 MG (10 ML) + SF 0,9% 40 ML EV EM BIC A 4,8 ML/H (0,12 MG/KG/H; 40 KG)"
+      ]
+     },
+     "12 kg, sem idade": {
+      "cartao": "Preparo: 50 mg (10 mL da ampola de 5 mg/mL) + 40 mL de SG 5% ou SF 0,9% = 50 mL (1 mg/mL) | Dose inicial (0,06 mg/kg/h): 0,72 mL/h | Acima de 6 meses (até 0,12 mg/kg/h): até 1,4 mL/h | Conversão: 1 mL/h = 0,0833 mg/kg/h",
+      "conduta": [
+       "MIDAZOLAM 50 MG (10 ML) + SF 0,9% 40 ML EV EM BIC A 0,72 ML/H (0,06 MG/KG/H; 12 KG)"
+      ]
+     }
+    }
+   ]
+  },
+  "Fentanil — infusão contínua": {
+   "cat": "Infusão contínua",
+   "via": "IV contínuo",
+   "idadeMin": null,
+   "tags": [
+    "Só com via aérea segura e monitorização contínua"
+   ],
+   "apres": "Ampola de 2 ou 5 mL e frasco-ampola de 10 mL (50 mcg/mL)",
+   "aps": [
+    {
+     "3 kg, 2 m": {
+      "cartao": "Preparo: 500 mcg (10 mL) + 40 mL de SG 5% ou SF 0,9% = 50 mL (10 mcg/mL) | Dose inicial (0,5–1 mcg/kg/h): 0,15 a 0,3 mL/h | Faixa (0,5–5 mcg/kg/h): 0,15 a 1,5 mL/h | Conversão: 1 mL/h = 3,33 mcg/kg/h",
+      "conduta": [
+       "FENTANIL 500 MCG (10 ML) + SF 0,9% 40 ML EV EM BIC A 0,15 ML/H (0,5 MCG/KG/H; 3 KG)",
+       "FENTANIL 500 MCG (10 ML) + SF 0,9% 40 ML EV EM BIC A 0,3 ML/H (1 MCG/KG/H; 3 KG)"
+      ]
+     },
+     "8 kg, 12 m": {
+      "cartao": "Preparo: 500 mcg (10 mL) + 40 mL de SG 5% ou SF 0,9% = 50 mL (10 mcg/mL) | Dose inicial (0,5–1 mcg/kg/h): 0,4 a 0,8 mL/h | Faixa (0,5–5 mcg/kg/h): 0,4 a 4 mL/h | Conversão: 1 mL/h = 1,25 mcg/kg/h",
+      "conduta": [
+       "FENTANIL 500 MCG (10 ML) + SF 0,9% 40 ML EV EM BIC A 0,4 ML/H (0,5 MCG/KG/H; 8 KG)",
+       "FENTANIL 500 MCG (10 ML) + SF 0,9% 40 ML EV EM BIC A 0,8 ML/H (1 MCG/KG/H; 8 KG)"
+      ]
+     },
+     "10 kg, 24 m": {
+      "cartao": "Preparo: 500 mcg (10 mL) + 40 mL de SG 5% ou SF 0,9% = 50 mL (10 mcg/mL) | Dose inicial (0,5–1 mcg/kg/h): 0,5 a 1 mL/h | Faixa (0,5–5 mcg/kg/h): 0,5 a 5 mL/h | Conversão: 1 mL/h = 1 mcg/kg/h",
+      "conduta": [
+       "FENTANIL 500 MCG (10 ML) + SF 0,9% 40 ML EV EM BIC A 0,5 ML/H (0,5 MCG/KG/H; 10 KG)",
+       "FENTANIL 500 MCG (10 ML) + SF 0,9% 40 ML EV EM BIC A 1 ML/H (1 MCG/KG/H; 10 KG)"
+      ]
+     },
+     "10.5 kg, 30 m": {
+      "cartao": "Preparo: puro, sem diluir: 2.500 mcg em 50 mL (50 mcg/mL) | Dose inicial (0,5–1 mcg/kg/h): 0,11 a 0,21 mL/h | Faixa (0,5–5 mcg/kg/h): 0,11 a 1,1 mL/h | Conversão: 1 mL/h = 4,76 mcg/kg/h",
+      "conduta": [
+       "FENTANIL 2.500 MCG (50 ML, PURO) EV EM BIC A 0,11 ML/H (0,5 MCG/KG/H; 10,5 KG)",
+       "FENTANIL 2.500 MCG (50 ML, PURO) EV EM BIC A 0,21 ML/H (1 MCG/KG/H; 10,5 KG)"
+      ]
+     },
+     "30 kg, 108 m": {
+      "cartao": "Preparo: puro, sem diluir: 2.500 mcg em 50 mL (50 mcg/mL) | Dose inicial (0,5–1 mcg/kg/h): 0,3 a 0,6 mL/h | Faixa (0,5–5 mcg/kg/h): 0,3 a 3 mL/h | Conversão: 1 mL/h = 1,67 mcg/kg/h",
+      "conduta": [
+       "FENTANIL 2.500 MCG (50 ML, PURO) EV EM BIC A 0,3 ML/H (0,5 MCG/KG/H; 30 KG)",
+       "FENTANIL 2.500 MCG (50 ML, PURO) EV EM BIC A 0,6 ML/H (1 MCG/KG/H; 30 KG)"
+      ]
+     },
+     "12 kg, sem idade": {
+      "cartao": "Preparo: puro, sem diluir: 2.500 mcg em 50 mL (50 mcg/mL) | Dose inicial (0,5–1 mcg/kg/h): 0,12 a 0,24 mL/h | Faixa (0,5–5 mcg/kg/h): 0,12 a 1,2 mL/h | Conversão: 1 mL/h = 4,17 mcg/kg/h",
+      "conduta": [
+       "FENTANIL 2.500 MCG (50 ML, PURO) EV EM BIC A 0,12 ML/H (0,5 MCG/KG/H; 12 KG)",
+       "FENTANIL 2.500 MCG (50 ML, PURO) EV EM BIC A 0,24 ML/H (1 MCG/KG/H; 12 KG)"
+      ]
+     }
+    }
+   ]
+  },
+  "Insulina regular — cetoacidose": {
+   "cat": "Infusão contínua",
+   "via": "IV contínuo",
+   "idadeMin": null,
+   "tags": [
+    "Sem bólus",
+    "Começar 1 hora depois de iniciar a hidratação venosa",
+    "Potássio abaixo de 3,5 mmol/L: repor antes de ligar a insulina"
+   ],
+   "apres": "Frasco de 100 U/mL",
+   "aps": [
+    {
+     "4 kg, 3 m": {
+      "cartao": "Preparo: 10 U (0,1 mL, medido em seringa de insulina) + SF 0,9% até 50 mL (0,2 U/mL) | Dose inicial (0,05–0,1 U/kg/h): 1 a 2 mL/h | Conversão: 1 mL/h = 0,05 U/kg/h",
+      "conduta": [
+       "INSULINA REGULAR 10 U + SF 0,9% ATÉ 50 ML EV EM BIC A 1 ML/H (0,05 U/KG/H; 4 KG)",
+       "INSULINA REGULAR 10 U + SF 0,9% ATÉ 50 ML EV EM BIC A 2 ML/H (0,1 U/KG/H; 4 KG)"
+      ]
+     },
+     "5 kg, 8 m": {
+      "cartao": "Preparo: 50 U (0,5 mL, medido em seringa de insulina) + SF 0,9% até 50 mL (1 U/mL) | Dose inicial (0,05–0,1 U/kg/h): 0,25 a 0,5 mL/h | Conversão: 1 mL/h = 0,2 U/kg/h",
+      "conduta": [
+       "INSULINA REGULAR 50 U + SF 0,9% ATÉ 50 ML EV EM BIC A 0,25 ML/H (0,05 U/KG/H; 5 KG)",
+       "INSULINA REGULAR 50 U + SF 0,9% ATÉ 50 ML EV EM BIC A 0,5 ML/H (0,1 U/KG/H; 5 KG)"
+      ]
+     },
+     "20 kg, 72 m": {
+      "cartao": "Preparo: 50 U (0,5 mL, medido em seringa de insulina) + SF 0,9% até 50 mL (1 U/mL) | Dose inicial (0,05–0,1 U/kg/h): 1 a 2 mL/h | Conversão: 1 mL/h = 0,05 U/kg/h",
+      "conduta": [
+       "INSULINA REGULAR 50 U + SF 0,9% ATÉ 50 ML EV EM BIC A 1 ML/H (0,05 U/KG/H; 20 KG)",
+       "INSULINA REGULAR 50 U + SF 0,9% ATÉ 50 ML EV EM BIC A 2 ML/H (0,1 U/KG/H; 20 KG)"
+      ]
+     },
+     "40 kg, 150 m": {
+      "cartao": "Preparo: 50 U (0,5 mL, medido em seringa de insulina) + SF 0,9% até 50 mL (1 U/mL) | Dose inicial (0,05–0,1 U/kg/h): 2 a 4 mL/h | Conversão: 1 mL/h = 0,025 U/kg/h",
+      "conduta": [
+       "INSULINA REGULAR 50 U + SF 0,9% ATÉ 50 ML EV EM BIC A 2 ML/H (0,05 U/KG/H; 40 KG)",
+       "INSULINA REGULAR 50 U + SF 0,9% ATÉ 50 ML EV EM BIC A 4 ML/H (0,1 U/KG/H; 40 KG)"
+      ]
+     },
+     "12 kg, sem idade": {
+      "cartao": "Preparo: 50 U (0,5 mL, medido em seringa de insulina) + SF 0,9% até 50 mL (1 U/mL) | Dose inicial (0,05–0,1 U/kg/h): 0,6 a 1,2 mL/h | Conversão: 1 mL/h = 0,0833 U/kg/h",
+      "conduta": [
+       "INSULINA REGULAR 50 U + SF 0,9% ATÉ 50 ML EV EM BIC A 0,6 ML/H (0,05 U/KG/H; 12 KG)",
+       "INSULINA REGULAR 50 U + SF 0,9% ATÉ 50 ML EV EM BIC A 1,2 ML/H (0,1 U/KG/H; 12 KG)"
+      ]
+     }
+    }
+   ]
+  }
+ }
+}

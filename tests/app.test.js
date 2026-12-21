@@ -2229,7 +2229,7 @@ async function testeLote3(browser) {
   checa("lote 3: cardiovasculares orais têm receita em todas as apresentações, nenhuma de controle especial", r.semRx.length === 0 && r.ctrl.length === 0, r.semRx.concat(r.ctrl).join(", "));
   checa("lote 3: itens de emergência nas classes de emergência e os demais fora delas (Cardiovascular oral)", r.emergFora.length === 0 && r.catsAlta === "Cardiovascular oral", r.emergFora.join(", ") + " / " + r.catsAlta);
   checa("lote 3 não cria classe nova no adulto (seguem 28)", r.nCats === 28, String(r.nCats));
-  checa("lote 3, Pediatria: classe nova de sedação e intubação, antes da Emergência", r.catsPed === "Analgésicos | Antibióticos VO | Antibióticos IV/IM | Anti-histamínicos | Antieméticos | Corticoides | Inalatórios | Respiratório | Sedação e intubação | Emergência | Hidratação | Outros | Olhos, ouvidos e pele" && r.iot === "Fentanil, Cetamina, Midazolam — sedação, Etomidato, Rocurônio, Succinilcolina", r.catsPed + " / " + r.iot);
+  checa("lote 3, Pediatria: classe nova de sedação e intubação, antes da Emergência (a de infusão contínua veio no lote 9)", r.catsPed === "Analgésicos | Antibióticos VO | Antibióticos IV/IM | Anti-histamínicos | Antieméticos | Corticoides | Inalatórios | Respiratório | Sedação e intubação | Emergência | Infusão contínua | Hidratação | Outros | Olhos, ouvidos e pele" && r.iot === "Fentanil, Cetamina, Midazolam — sedação, Etomidato, Rocurônio, Succinilcolina", r.catsPed + " / " + r.iot);
   checa("lote 3, Pediatria: os 17 itens são de uso na unidade e não têm receita", r.pedSemUnid.length === 0, r.pedSemUnid.join(", "));
   checa("tiopental: o rótulo da linha troca de 5 mg/kg para máx. 1 g só quando a regra passa de 1 g", r.tioRotulo === "5 MG/KG | MÁX. 1 G", r.tioRotulo);
   checa("lote 3, adulto: linha por kg não aparece sem peso e o item pede o peso", r.semPeso.length === 0, r.semPeso.join(", "));
@@ -2720,7 +2720,7 @@ async function testeLote5(browser) {
   checa("lote 5: todos os itens têm nome comercial, cuidados, fonte e situação na RENAME", r.semMarca.length === 0 && r.vazios.length === 0, r.semMarca.concat(r.vazios).join(", "));
   checa("lote 5: os itens ficam em Analgésicos, Anti-histamínicos, Respiratório e na classe nova, que entra depois de Outros", r.cats === "Analgésicos | Anti-histamínicos | Respiratório | Olhos, ouvidos e pele" && /\| Outros \| Olhos, ouvidos e pele$/.test(r.catsMed), r.cats + " / " + r.catsMed);
   checa("lote 5: a classe nova tem os 6 itens revisados, na ordem", r.novaClasse === "Tobramicina colírio; Cetotifeno colírio; Ciprofloxacino + hidrocortisona otológico; Lidocaína + prilocaína; Desonida creme; Mometasona creme", r.novaClasse);
-  checa("lote 5: a Pediatria tem 131 itens (111 até o lote 5, mais os 15 do lote 6 e os 5 do lote 8) e 13 tópicos, e o adulto tem 358 (340 até o lote 6, mais os 14 do lote 7 e os 4 do lote 8)", r.nMeds === 131 && r.nTop === 13 && r.nAdulto === 358, r.nMeds + " / " + r.nTop + " / " + r.nAdulto);
+  checa("lote 5: a Pediatria tem 139 itens (111 até o lote 5, mais os 15 do lote 6, os 5 do lote 8 e os 8 do lote 9) e 13 tópicos, e o adulto tem 358 (340 até o lote 6, mais os 14 do lote 7 e os 4 do lote 8)", r.nMeds === 139 && r.nTop === 13 && r.nAdulto === 358, r.nMeds + " / " + r.nTop + " / " + r.nAdulto);
   checa("lote 5: todos os itens aparecem em Uso domiciliar", r.domi.length === 0, r.domi.join(", "));
   checa("lote 5: os 3 tópicos têm descrição, grupo TÓPICO, texto de receita e nome comercial", r.top === "true,true,true", r.top);
   checa("lote 5: nenhuma chave de nome comercial sem item correspondente", r.marcasOrfas.length === 0, r.marcasOrfas.join(", "));
@@ -3070,8 +3070,8 @@ async function testeLote6(browser) {
   checa("lote 6: cartão, conduta e receita só mudam nas idades da lista de degraus", r.degraus.length === 0, r.degraus.slice(0, 6).join(" || "));
   checa("lote 6: os 12 injetáveis não têm receita e ganham botão de conduta; os 3 orais têm receita de uso oral e não ganham botão de conduta", r.estr.length === 0, r.estr.join(", "));
   checa("lote 6: os 3 orais ficam juntos depois da cefadroxila e os 12 injetáveis depois da penicilina cristalina, antes dos anti-histamínicos", r.ordem === "true,true,true,true,true,true,true,true,true,true,true,true,true,true,true / Cefadroxila; Penicilina benzatina; Penicilina cristalina; Dexclorfeniramina", r.ordem);
-  checa("lote 6: nenhuma classe nova na Pediatria", r.cats === "Antibióticos VO | Antibióticos IV/IM // Analgésicos | Antibióticos VO | Antibióticos IV/IM | Anti-histamínicos | Antieméticos | Corticoides | Inalatórios | Respiratório | Sedação e intubação | Emergência | Hidratação | Outros | Olhos, ouvidos e pele", r.cats);
-  checa("lote 6: a Pediatria passa a 126 itens (131 com os 5 do lote 8); tópicos (13) não mudam e o adulto tem 358 (340 até o lote 6, mais os 14 do lote 7 e os 4 do lote 8; item novo entra na lista do seu lote e na fotografia)", r.n === "131/13/358", r.n);
+  checa("lote 6: nenhuma classe nova na Pediatria (a de infusão contínua veio no lote 9)", r.cats === "Antibióticos VO | Antibióticos IV/IM // Analgésicos | Antibióticos VO | Antibióticos IV/IM | Anti-histamínicos | Antieméticos | Corticoides | Inalatórios | Respiratório | Sedação e intubação | Emergência | Infusão contínua | Hidratação | Outros | Olhos, ouvidos e pele", r.cats);
+  checa("lote 6: a Pediatria passa a 126 itens (139 com os 5 do lote 8 e os 8 do lote 9); tópicos (13) não mudam e o adulto tem 358 (340 até o lote 6, mais os 14 do lote 7 e os 4 do lote 8; item novo entra na lista do seu lote e na fotografia)", r.n === "139/13/358", r.n);
   checa("lote 6: nenhuma chave de nome comercial sem item correspondente", r.marcasOrfas.length === 0, r.marcasOrfas.join(", "));
   checa("lote 6: a receita do cefaclor avisa a idade mínima abaixo de 1 mês, e só abaixo", r.aviso === "true,false", r.aviso);
   checa("lote 6: a busca na Pediatria acha cada item pelo nome comercial com registro ativo (e não acha mais por Flagyl, Zovirax e Amicilon nos injetáveis)", r.busca === "ceclor = Cefaclor | vibramicina = Doxiciclina — febre maculosa | rifaldin = Rifampicina — contato de meningite | kefazol = Cefazolina | clocef = Cefepima | kefadim = Ceftazidima | clafordil = Cefotaxima | vancoson = Vancomicina | meronem = Meropenem; Meropenem — meningite | tazocin = Piperacilina + tazobactam | ampctan = Ampicilina + sulbactam | metronack = Metronidazol injetável | uni-vir = Aciclovir injetável | flagyl = Metronidazol — giardíase; Metronidazol — amebíase | zovirax =  | amicilon = ", r.busca);
@@ -3382,7 +3382,7 @@ async function testeLote7(browser) {
   checa("lote 7: volume entre colchetes só na polimixina B, que declara o que não foi verificado; imipenem e sulfametoxazol + trimetoprima declaram outro ponto", r.colchete === "Polimixina B" && r.nv === "Imipenem + cilastatina | Polimixina B | Sulfametoxazol + trimetoprima injetável", r.colchete + " / " + r.nv);
   checa("lote 7: nenhum campo fora dos que a fotografia e as listas conferem", r.camposFora.length === 0, r.camposFora.join("; "));
   checa("lote 7: os injetáveis entram juntos depois da azitromicina injetável e os orais depois do itraconazol, na ordem revisada", r.ordem === "Azitromicina injetável >  // Itraconazol > ", r.ordem);
-  checa("lote 7: o adulto passa de 340 para 354 itens (358 com os 4 do lote 8), sem classe nova (28); Pediatria (131 com o lote 8) e tópicos (13) não mudam (item novo entra na lista LOTE7 e na fotografia)", r.n === "131/13/358" && r.nCats === 28, r.n + " / " + r.nCats);
+  checa("lote 7: o adulto passa de 340 para 354 itens (358 com os 4 do lote 8), sem classe nova (28); Pediatria (139 com os lotes 8 e 9) e tópicos (13) não mudam (item novo entra na lista LOTE7 e na fotografia)", r.n === "139/13/358" && r.nCats === 28, r.n + " / " + r.nCats);
   checa("lote 7: nenhuma chave de nome comercial sem item correspondente", r.marcasOrfas.length === 0, r.marcasOrfas.join(", "));
   checa("lote 7: a busca pelo nome comercial acha o item certo (Avalox só no comprimido; Zyvox só na bolsa; Adiloz só no comprimido)", r.busca === "invanz = Ertapenem | targocid = Teicoplanina | zyvox = Linezolida injetável | adiloz = Linezolida | polixil b = Polimixina B | bac-sulfitrin = Sulfametoxazol + trimetoprima injetável | avalox = Moxifloxacino | doclaxin = Amoxicilina + clavulanato injetável | keroxime = Cefuroxima injetável | tiepem = Imipenem + cilastatina | kefadim = Ceftazidima | clafordil = Cefotaxima | moxicris = Moxifloxacino injetável | teiplan = Teicoplanina", r.busca);
   checa("lote 7, sulfametoxazol + trimetoprima de 30 a 300 kg: dose em meias ampolas, mL, ampolas, mg/kg/dia e glicose batem com a conta refeita; pneumocistose nunca abaixo de 15 nem acima de 20 mg/kg/dia, com aviso quando passa de 960 mg/dia; urinária entre 8 e 10 mg/kg/dia de 40 kg até o teto de 480 mg por dose (abaixo de 40 kg a meia ampola não deixa: a linha mostra o valor real)", r.smx.length === 0 && r.nSmx === 1082, r.nSmx + " linhas; " + r.smx.slice(0, 4).join(" || "));
@@ -3718,7 +3718,7 @@ async function testeLote8(browser) {
   checa("lote 8: os 4 itens de adulto ficam fora das classes de emergência, têm receita de uso oral sem controle especial, não têm linha de conduta nem dependem do peso", r.emerg.length === 0 && r.comLinha.length === 0 && r.semRx.length === 0 && r.usoFora.length === 0 && r.pedePeso.length === 0, [r.emerg, r.comLinha, r.semRx, r.usoFora, r.pedePeso].map(x => x.join(", ")).join(" / "));
   checa("lote 8: nenhum item sem indicação, cuidados, fonte, RENAME ou faixa de dose, e nenhum campo fora dos que as listas conferem", r.vazios.length === 0 && r.camposFora.length === 0, r.vazios.join(", ") + " / " + r.camposFora.join("; "));
   checa("lote 8: posição na lista (ferro e ácido fólico depois do levonorgestrel; macrogol depois da lactulose; montelucaste depois da levodropropizina; na Pediatria, eritromicina e penicilina V depois da azitromicina, S. boulardii depois do zinco, ferro e macrogol depois da lactulose)", r.ordem === "Levonorgestrel | Ácido fólico | Lactulose | Bisacodil | Levodropropizina | Azitromicina | Penicilina V | Zinco | Lactulose | Macrogol 3350", r.ordem);
-  checa("lote 8: o adulto passa de 354 para 358 itens e a Pediatria de 126 para 131, sem classe nova (28 e 13); tópicos (13) não mudam (item novo entra na lista LOTE8 e na fotografia)", r.n === "131/13/358" && r.nCats === "28/13", r.n + " / " + r.nCats);
+  checa("lote 8: o adulto passa de 354 para 358 itens e a Pediatria de 126 para 131, sem classe nova (28 e 13; 139 itens e 14 classes na Pediatria com o lote 9); tópicos (13) não mudam (item novo entra na lista LOTE8 e na fotografia)", r.n === "139/13/358" && r.nCats === "28/14", r.n + " / " + r.nCats);
   checa("lote 8: nenhuma chave de nome comercial sem item correspondente", r.marcasOrfas.length === 0, r.marcasOrfas.join(", "));
   checa("lote 8: a busca do adulto acha pelo nome comercial e pela indicação", r.busca === "muvinlax = Macrogol 3350 | endofolin = Ácido fólico | furp-sulfato ferroso = Sulfato ferroso | singulair = Montelucaste | anemia ferropriva = Sulfato ferroso | constipação = Lactulose; Macrogol 3350; Bisacodil; Óleo mineral; Enema de fosfato de sódio; Supositório de glicerina", r.busca);
   checa("lote 8, receita do adulto: os quatro itens saem em uma parte só, como uso oral, na ordem da lista", r.partes.length === 1 && r.partes[0] === "Receita :: USO ORAL\n\n1) Macrogol 3350 com eletrólitos, pó para solução oral — envelope de 14 g\n   Dissolver 1 envelope em meio copo de água (125 mL) e tomar por via oral 1 vez ao dia, logo após o preparo. Ajustar a dose até obter fezes pastosas.\n\n2) Montelucaste de sódio 10 mg, comprimido revestido\n   Tomar 1 comprimido por via oral 1 vez ao dia, à noite. Não usar para alívio da crise. Uso contínuo até a reavaliação.\n\n3) Sulfato ferroso, comprimido revestido com 40 mg de ferro elementar\n   Tomar 2 comprimidos por via oral 1 vez ao dia, de preferência com o estômago vazio e com 2 horas de intervalo de outros medicamentos. As fezes ficam escuras. Uso contínuo até a reavaliação com hemograma.\n\n4) Ácido fólico 0,2 mg/mL, solução oral\n   Tomar 2 mL por via oral 1 vez ao dia, até a 12ª semana de gestação.", JSON.stringify(r.partes));
@@ -3744,8 +3744,330 @@ async function testeLote8(browser) {
   await page.close();
 }
 /* LOTE8-FIM */
+/* LOTE9-INICIO: infusão contínua na Pediatria. 8 itens na classe nova "Infusão contínua" (adrenalina, noradrenalina, dopamina,
+   dobutamina, milrinona, midazolam, fentanil e insulina regular), cada um com preparo, vazão em mL/h e linha de conduta.
+   A fotografia usa fotoLote2 e fotoTextosLote3 e confere tests/lote9-esperado.json e tests/lote9-textos.json. */
+const LOTE9 = {
+  INJ: [], EMERG: [], ALTA: [],
+  PED: { "Adrenalina — infusão contínua": [[3, 2], [4.5, 4], [5, 8], [10, 24], [20, 72], [20.5, 80], [40, 150], [12, null]],
+         "Noradrenalina": [[3, 2], [5, 8], [10, 24], [20, 72], [25, 96], [40, 150], [12, null]],
+         "Dopamina": [[3, 2], [12, 36], [40, 150], [12, null]],
+         "Dobutamina": [[3, 2], [8, 12], [40, 150], [12, null]],
+         "Milrinona": [[3, 2], [15, 48], [40, 150], [12, null]],
+         "Midazolam — infusão contínua": [[4, 3], [12, 24], [40, 150], [12, null]],
+         "Fentanil — infusão contínua": [[3, 2], [8, 12], [10, 24], [10.5, 30], [30, 108], [12, null]],
+         "Insulina regular — cetoacidose": [[4, 3], [5, 8], [20, 72], [40, 150], [12, null]] },
+};
+/* Escrito à mão a partir das fontes lidas em 21/12/2026: [classe, via, apresentação ou preparos, nomes comerciais]. */
+const LOTE9_PED = {
+  "Adrenalina — infusão contínua": ["Infusão contínua", "IV contínuo", "Veia periférica: 2 mg em 122 mL (16,4 mcg/mL) | Seringa de 50 mL por faixa de peso (acesso central)", "Adren, Efrinalin"],
+  "Noradrenalina": ["Infusão contínua", "IV contínuo", "Veia periférica: 1 mg em 131 mL (7,6 mcg/mL) | Seringa de 50 mL por faixa de peso (acesso central)", "Hyponor"],
+  "Dopamina": ["Infusão contínua", "IV contínuo", "Ampola de 50 mg/10 mL (5 mg/mL)", "Dopacris"],
+  "Dobutamina": ["Infusão contínua", "IV contínuo", "Ampola de 250 mg/20 mL (12,5 mg/mL)", "Dobtan"],
+  "Milrinona": ["Infusão contínua", "IV contínuo", "Ampola de 10 mL (1 mg/mL)", "Primacor"],
+  "Midazolam — infusão contínua": ["Infusão contínua", "IV contínuo", "Ampola de 5 mg/mL (3 mL = 15 mg; 10 mL = 50 mg) ou de 1 mg/mL (5 mL = 5 mg)", "Dormonid, Dormire, Dormium"],
+  "Fentanil — infusão contínua": ["Infusão contínua", "IV contínuo", "Ampola de 2 ou 5 mL e frasco-ampola de 10 mL (50 mcg/mL)", "Fentanest"],
+  "Insulina regular — cetoacidose": ["Infusão contínua", "IV contínuo", "Frasco de 100 U/mL", "Humulin R, Novolin R"],
+};
+/* Tabela escrita à mão, independente do aplicativo: para cada item e preparo, a massa posta na solução, o volume final, a unidade,
+   a dose inicial e a faixa. A vazão esperada sai daqui: dose × peso × (60, se por minuto) ÷ (massa ÷ volume).
+   mcg: massa em microgramas (ou em mg no midazolam, em U na insulina); banda: [peso máximo inclusive, massa]. */
+const LOTE9_TAB = [
+  ["Adrenalina — infusão contínua", 0, "min", [[150, 2000]], 122, [0.05, 0.1], null],          /* HC-UFMG 2025: 2 mL + 120 mL */
+  ["Adrenalina — infusão contínua", 1, "min", [[4.99, 1000], [20, 4000], [150, 8000]], 50, [0.05, 0.1], [0.1, 1]],   /* Birmingham 2023: 1, 4 e 8 mg em 50 mL; PALS 2025: 0,1 a 1 */
+  ["Noradrenalina", 0, "min", [[150, 1000]], 131, [0.05, 0.1], null],                           /* HC-UFMG 2025: 1 mL + 130 mL */
+  ["Noradrenalina", 1, "min", [[4.99, 1000], [20, 4000], [150, 8000]], 50, [0.05, 0.1], [0.05, 2]],   /* PALS 2025: 0,05 a 2 */
+  ["Dopamina", 0, "min", [[150, 160000]], 50, [5, 5], [5, 20]],                                 /* Birmingham 2023: 160 mg em 50 mL; 5 a 20 */
+  ["Dobutamina", 0, "min", [[150, 250000]], 50, [5, 5], [5, 20]],                               /* Birmingham 2023: 250 mg em 50 mL; bula: 5 a 20 */
+  ["Milrinona", 0, "min", [[150, 10000]], 50, [0.25, 0.25], [0.25, 0.75]],                      /* Birmingham 2023: 10 mg em 50 mL; bula: 0,25 a 0,75 */
+  ["Midazolam — infusão contínua", 0, "h", [[150, 50]], 50, [0.06, 0.12], null],                /* bula Dormire: 0,06 a 0,12 mg/kg/h acima de 6 meses */
+  ["Fentanil — infusão contínua", 0, "h", [[10, 500], [150, 2500]], 50, [0.5, 1], [0.5, 5]],    /* Birmingham 2023: 500 mcg/50 mL até 10 kg; puro acima */
+  ["Insulina regular — cetoacidose", 0, "h", [[4.99, 10], [150, 50]], 50, [0.05, 0.1], null],   /* ISPAD 2022: 0,05 a 0,1 U/kg/h; 50 U em 50 mL */
+];
+/* Contas feitas à mão: [item, preparo, peso, idade em meses, "cartao" ou "ps", texto esperado]. */
+const LOTE9_CONTAS = [
+  /* adrenalina em veia periférica: 2.000 mcg ÷ 122 mL = 16,39 mcg/mL; 10 kg: 0,05 × 10 × 60 = 30 mcg/h ÷ 16,39 = 1,83; 0,1: 3,66 */
+  ["Adrenalina — infusão contínua", 0, 10, 24, "cartao", "Preparo: 2 mg (2 mL = 2 ampolas de 1 mg/mL) + 120 mL de SG 5% ou SF 0,9% = 122 mL (16,4 mcg/mL; o protocolo arredonda para 16) | Dose inicial (0,05–0,1 mcg/kg/min): 1,8 a 3,7 mL/h | Acima de 0,1 mcg/kg/min: passar para acesso central e para a solução em seringa | Conversão: 1 mL/h = 0,0273 mcg/kg/min"],
+  ["Adrenalina — infusão contínua", 0, 10, 24, "ps", "ADRENALINA 2 MG (2 ML) + SG 5% 120 ML EV EM BIC A 1,8 ML/H (0,05 MCG/KG/MIN; 10 KG) // ADRENALINA 2 MG (2 ML) + SG 5% 120 ML EV EM BIC A 3,7 ML/H (0,1 MCG/KG/MIN; 10 KG)"],
+  /* seringa: 4,5 kg usa 1 mg em 50 mL (20 mcg/mL): 0,05 × 4,5 × 60 = 13,5 ÷ 20 = 0,675 → 0,68; 0,1: 1,35 → 1,4; 1: 13,5 */
+  ["Adrenalina — infusão contínua", 1, 4.5, 4, "cartao", "Preparo: 1 mg (1 mL da ampola de 1 mg/mL) + 49 mL de SG 5% = 50 mL (20 mcg/mL) | Dose inicial (0,05–0,1 mcg/kg/min): 0,68 a 1,4 mL/h | Faixa (0,1–1 mcg/kg/min): 1,4 a 13,5 mL/h | Conversão: 1 mL/h = 0,0741 mcg/kg/min"],
+  /* 5 kg já usa 4 mg (80 mcg/mL): 15 ÷ 80 = 0,1875 → 0,19; 0,1: 0,375 → 0,38; 1: 3,75 → 3,8 */
+  ["Adrenalina — infusão contínua", 1, 5, 8, "cartao", "Preparo: 4 mg (4 mL da ampola de 1 mg/mL) + 46 mL de SG 5% = 50 mL (80 mcg/mL) | Dose inicial (0,05–0,1 mcg/kg/min): 0,19 a 0,38 mL/h | Faixa (0,1–1 mcg/kg/min): 0,38 a 3,8 mL/h | Conversão: 1 mL/h = 0,267 mcg/kg/min"],
+  /* 20 kg ainda 4 mg: 60 ÷ 80 = 0,75; 1,5; 15. 20,5 kg passa a 8 mg (160 mcg/mL): 61,5 ÷ 160 = 0,384 → 0,38; 0,77; 7,7 */
+  ["Adrenalina — infusão contínua", 1, 20, 72, "cartao", "Preparo: 4 mg (4 mL da ampola de 1 mg/mL) + 46 mL de SG 5% = 50 mL (80 mcg/mL) | Dose inicial (0,05–0,1 mcg/kg/min): 0,75 a 1,5 mL/h | Faixa (0,1–1 mcg/kg/min): 1,5 a 15 mL/h | Conversão: 1 mL/h = 0,0667 mcg/kg/min"],
+  ["Adrenalina — infusão contínua", 1, 20.5, 80, "cartao", "Preparo: 8 mg (8 mL da ampola de 1 mg/mL) + 42 mL de SG 5% = 50 mL (160 mcg/mL) | Dose inicial (0,05–0,1 mcg/kg/min): 0,38 a 0,77 mL/h | Faixa (0,1–1 mcg/kg/min): 0,77 a 7,7 mL/h | Conversão: 1 mL/h = 0,13 mcg/kg/min"],
+  ["Adrenalina — infusão contínua", 1, 20.5, 80, "ps", "ADRENALINA 8 MG (8 ML) + SG 5% 42 ML EV EM BIC A 0,38 ML/H (0,05 MCG/KG/MIN; 20,5 KG) // ADRENALINA 8 MG (8 ML) + SG 5% 42 ML EV EM BIC A 0,77 ML/H (0,1 MCG/KG/MIN; 20,5 KG)"],
+  /* noradrenalina em veia periférica: 1.000 ÷ 131 = 7,634 mcg/mL; 20 kg: 60 ÷ 7,634 = 7,86 → 7,9; 0,1: 15,72 → 15,7 */
+  ["Noradrenalina", 0, 20, 72, "cartao", "Preparo: 1 mg (1 mL da ampola de 4 mg/4 mL) + 130 mL de SG 5% = 131 mL (7,6 mcg/mL; o protocolo arredonda para 8) | Dose inicial (0,05–0,1 mcg/kg/min): 7,9 a 15,7 mL/h | Acima de 0,1 mcg/kg/min: passar para acesso central e para a solução em seringa | Conversão: 1 mL/h = 0,00636 mcg/kg/min"],
+  ["Noradrenalina", 0, 20, 72, "ps", "NORADRENALINA 1 MG (1 ML) + SG 5% 130 ML EV EM BIC A 7,9 ML/H (0,05 MCG/KG/MIN; 20 KG) // NORADRENALINA 1 MG (1 ML) + SG 5% 130 ML EV EM BIC A 15,7 ML/H (0,1 MCG/KG/MIN; 20 KG)"],
+  /* seringa, 25 kg (8 mg, 160 mcg/mL): 75 ÷ 160 = 0,469 → 0,47; 0,1: 0,9375 → 0,94; 2: 3.000 ÷ 160 = 18,75 → 18,8 */
+  ["Noradrenalina", 1, 25, 96, "cartao", "Preparo: 8 mg (8 mL da ampola de 4 mg/4 mL) + 42 mL de SG 5% = 50 mL (160 mcg/mL) | Dose inicial (0,05–0,1 mcg/kg/min): 0,47 a 0,94 mL/h | Faixa (0,05–2 mcg/kg/min): 0,47 a 18,8 mL/h | Conversão: 1 mL/h = 0,107 mcg/kg/min"],
+  ["Noradrenalina", 1, 25, 96, "ps", "NORADRENALINA 8 MG (8 ML) + SG 5% 42 ML EV EM BIC A 0,47 ML/H (0,05 MCG/KG/MIN; 25 KG) // NORADRENALINA 8 MG (8 ML) + SG 5% 42 ML EV EM BIC A 0,94 ML/H (0,1 MCG/KG/MIN; 25 KG)"],
+  /* dopamina 12 kg (3.200 mcg/mL): 5 × 12 × 60 = 3.600 ÷ 3.200 = 1,125 → 1,1; 20: 4,5 */
+  ["Dopamina", 0, 12, 36, "cartao", "Preparo: 160 mg (32 mL) + 18 mL de SG 5% = 50 mL (3,2 mg/mL) | Dose inicial (5 mcg/kg/min): 1,1 mL/h | Faixa (5–20 mcg/kg/min): 1,1 a 4,5 mL/h | Conversão: 1 mL/h = 4,44 mcg/kg/min"],
+  ["Dopamina", 0, 12, 36, "ps", "DOPAMINA 160 MG (32 ML) + SG 5% 18 ML EV EM BIC A 1,1 ML/H (5 MCG/KG/MIN; 12 KG)"],
+  /* dobutamina 8 kg (5.000 mcg/mL): 5 × 8 × 60 = 2.400 ÷ 5.000 = 0,48; 20: 1,92 → 1,9 */
+  ["Dobutamina", 0, 8, 12, "cartao", "Preparo: 250 mg (20 mL = 1 ampola) + 30 mL de SG 5% = 50 mL (5 mg/mL) | Dose inicial (5 mcg/kg/min): 0,48 mL/h | Faixa (5–20 mcg/kg/min): 0,48 a 1,9 mL/h | Conversão: 1 mL/h = 10,4 mcg/kg/min"],
+  ["Dobutamina", 0, 8, 12, "ps", "DOBUTAMINA 250 MG (20 ML) + SG 5% 30 ML EV EM BIC A 0,48 ML/H (5 MCG/KG/MIN; 8 KG)"],
+  /* milrinona 15 kg (200 mcg/mL): ataque 50 × 15 = 750 mcg = 0,75 mg; 0,25 × 15 × 60 = 225 ÷ 200 = 1,125 → 1,1; 0,75: 3,375 → 3,4 */
+  ["Milrinona", 0, 15, 48, "cartao", "Preparo: 10 mg (10 mL = 1 ampola) + 40 mL de SG 5% ou SF 0,9% = 50 mL (200 mcg/mL) | Ataque (pode ser omitido se hipotensão): 50 mcg/kg = 0,75 mg = 3,8 mL da solução de 200 mcg/mL, em 30 a 60 min, de seringa à parte | Dose inicial (0,25 mcg/kg/min): 1,1 mL/h | Faixa (0,25–0,75 mcg/kg/min): 1,1 a 3,4 mL/h | Conversão: 1 mL/h = 0,222 mcg/kg/min"],
+  ["Milrinona", 0, 15, 48, "ps", "MILRINONA 10 MG (10 ML) + SG 5% 40 ML EV EM BIC A 1,1 ML/H (0,25 MCG/KG/MIN; 15 KG)"],
+  /* midazolam (1 mg/mL): 12 kg, 2 anos: 0,06 × 12 = 0,72; 0,12 × 12 = 1,44 → 1,4. 4 kg, 3 meses: só 0,06 × 4 = 0,24. Sem idade: só 0,06, com o teto de 0,12 à parte */
+  ["Midazolam — infusão contínua", 0, 12, 24, "cartao", "Preparo: 50 mg (10 mL da ampola de 5 mg/mL) + 40 mL de SG 5% ou SF 0,9% = 50 mL (1 mg/mL) | Dose inicial (0,06–0,12 mg/kg/h): 0,72 a 1,4 mL/h | Conversão: 1 mL/h = 0,0833 mg/kg/h"],
+  ["Midazolam — infusão contínua", 0, 12, 24, "ps", "MIDAZOLAM 50 MG (10 ML) + SF 0,9% 40 ML EV EM BIC A 0,72 ML/H (0,06 MG/KG/H; 12 KG) // MIDAZOLAM 50 MG (10 ML) + SF 0,9% 40 ML EV EM BIC A 1,4 ML/H (0,12 MG/KG/H; 12 KG)"],
+  ["Midazolam — infusão contínua", 0, 4, 3, "cartao", "Preparo: 50 mg (10 mL da ampola de 5 mg/mL) + 40 mL de SG 5% ou SF 0,9% = 50 mL (1 mg/mL) | Dose inicial (0,06 mg/kg/h): 0,24 mL/h | Conversão: 1 mL/h = 0,25 mg/kg/h"],
+  ["Midazolam — infusão contínua", 0, 4, 3, "ps", "MIDAZOLAM 50 MG (10 ML) + SF 0,9% 40 ML EV EM BIC A 0,24 ML/H (0,06 MG/KG/H; 4 KG)"],
+  ["Midazolam — infusão contínua", 0, 12, null, "cartao", "Preparo: 50 mg (10 mL da ampola de 5 mg/mL) + 40 mL de SG 5% ou SF 0,9% = 50 mL (1 mg/mL) | Dose inicial (0,06 mg/kg/h): 0,72 mL/h | Acima de 6 meses (até 0,12 mg/kg/h): até 1,4 mL/h | Conversão: 1 mL/h = 0,0833 mg/kg/h"],
+  ["Midazolam — infusão contínua", 0, 12, null, "ps", "MIDAZOLAM 50 MG (10 ML) + SF 0,9% 40 ML EV EM BIC A 0,72 ML/H (0,06 MG/KG/H; 12 KG)"],
+  /* fentanil: 8 kg diluído (10 mcg/mL): 0,5 × 8 = 4 ÷ 10 = 0,4; 1: 0,8; 5: 4. 10 kg ainda diluído; 10,5 kg puro (50 mcg/mL): 5,25 ÷ 50 = 0,105 → 0,11 (JavaScript: 10,5 → 11); 30 kg: 0,3; 0,6; 3 */
+  ["Fentanil — infusão contínua", 0, 8, 12, "cartao", "Preparo: 500 mcg (10 mL) + 40 mL de SG 5% ou SF 0,9% = 50 mL (10 mcg/mL) | Dose inicial (0,5–1 mcg/kg/h): 0,4 a 0,8 mL/h | Faixa (0,5–5 mcg/kg/h): 0,4 a 4 mL/h | Conversão: 1 mL/h = 1,25 mcg/kg/h"],
+  ["Fentanil — infusão contínua", 0, 10, 24, "ps", "FENTANIL 500 MCG (10 ML) + SF 0,9% 40 ML EV EM BIC A 0,5 ML/H (0,5 MCG/KG/H; 10 KG) // FENTANIL 500 MCG (10 ML) + SF 0,9% 40 ML EV EM BIC A 1 ML/H (1 MCG/KG/H; 10 KG)"],
+  ["Fentanil — infusão contínua", 0, 30, 108, "cartao", "Preparo: puro, sem diluir: 2.500 mcg em 50 mL (50 mcg/mL) | Dose inicial (0,5–1 mcg/kg/h): 0,3 a 0,6 mL/h | Faixa (0,5–5 mcg/kg/h): 0,3 a 3 mL/h | Conversão: 1 mL/h = 1,67 mcg/kg/h"],
+  ["Fentanil — infusão contínua", 0, 30, 108, "ps", "FENTANIL 2.500 MCG (50 ML, PURO) EV EM BIC A 0,3 ML/H (0,5 MCG/KG/H; 30 KG) // FENTANIL 2.500 MCG (50 ML, PURO) EV EM BIC A 0,6 ML/H (1 MCG/KG/H; 30 KG)"],
+  /* insulina: 20 kg (1 U/mL): 0,05 × 20 = 1 mL/h; 0,1: 2. 4 kg (0,2 U/mL): 0,2 ÷ 0,2 = 1; 0,4 ÷ 0,2 = 2. 5 kg já usa 1 U/mL: 0,25; 0,5 */
+  ["Insulina regular — cetoacidose", 0, 20, 72, "cartao", "Preparo: 50 U (0,5 mL, medido em seringa de insulina) + SF 0,9% até 50 mL (1 U/mL) | Dose inicial (0,05–0,1 U/kg/h): 1 a 2 mL/h | Conversão: 1 mL/h = 0,05 U/kg/h"],
+  ["Insulina regular — cetoacidose", 0, 20, 72, "ps", "INSULINA REGULAR 50 U + SF 0,9% ATÉ 50 ML EV EM BIC A 1 ML/H (0,05 U/KG/H; 20 KG) // INSULINA REGULAR 50 U + SF 0,9% ATÉ 50 ML EV EM BIC A 2 ML/H (0,1 U/KG/H; 20 KG)"],
+  ["Insulina regular — cetoacidose", 0, 4, 3, "cartao", "Preparo: 10 U (0,1 mL, medido em seringa de insulina) + SF 0,9% até 50 mL (0,2 U/mL) | Dose inicial (0,05–0,1 U/kg/h): 1 a 2 mL/h | Conversão: 1 mL/h = 0,05 U/kg/h"],
+  ["Insulina regular — cetoacidose", 0, 5, 8, "ps", "INSULINA REGULAR 50 U + SF 0,9% ATÉ 50 ML EV EM BIC A 0,25 ML/H (0,05 U/KG/H; 5 KG) // INSULINA REGULAR 50 U + SF 0,9% ATÉ 50 ML EV EM BIC A 0,5 ML/H (0,1 U/KG/H; 5 KG)"],
 
-const testes = [testeBase, testePS, testeConduta, testeMarcar, testeReceitaAdulto, testeDesempenho, testeFase2Dados, testeFase2Tela, testeFase2Emergencia, testeRevisaoFinal, testeDengue, testeRedesenho, testeRevisaoRedesenho, testeGruposAdulto, testeTema, testeReceitaPartes, testeNovoPaciente, testePendencias, testeMarcas, testeRevisaoE1, testeEscalas, testeMedsE2, testeRevisaoE2, testeNomeIcone, testeCriticos, testeEntradas, testeInfusoesTeto, testeEscalasCoerencia, testeDosesMedias, testeReceitaEditada, testeRevisao2, testeLote1, testeLote2, testeLote3, testeLote4, testeLote5, testeLote6, testeLote7, testeLote8]
+  /* Segunda rodada (21/12/2026), contas à mão. Adrenalina em seringa, 100 kg (8 mg, 160 mcg/mL): 0,05 × 100 × 60 = 300 ÷ 160 = 1,875 → 1,9; 0,1: 3,75 → 3,8; 1: 37,5 mL/h, e 50 ÷ 37,5 = 1,3 h (aviso). 160 ÷ 6.000 = 0,0267 */
+  ["Adrenalina — infusão contínua", 1, 100, 150, "cartao", "Preparo: 8 mg (8 mL da ampola de 1 mg/mL) + 42 mL de SG 5% = 50 mL (160 mcg/mL) | Dose inicial (0,05–0,1 mcg/kg/min): 1,9 a 3,8 mL/h | Faixa (0,1–1 mcg/kg/min): 3,8 a 37,5 mL/h | Vazão alta: no teto da dose (37,5 mL/h) os 50 mL preparados duram menos de 2 horas: rever a concentração com o protocolo do serviço | Acima de 40 kg: a referência usa a dose de adulto (1 a 10 mcg/min); a conta por kg pode passar disso: conferir | Conversão: 1 mL/h = 0,0267 mcg/kg/min"],
+  /* noradrenalina em seringa, 4,5 kg (1 mg, 20 mcg/mL): 13,5 ÷ 20 = 0,675 → 0,68; 0,1: 1,35 → 1,4; 2: 540 ÷ 20 = 27 mL/h, e 50 ÷ 27 = 1,85 h (aviso); sem linha de adulto */
+  ["Noradrenalina", 1, 4.5, 4, "cartao", "Preparo: 1 mg (1 mL da ampola de 4 mg/4 mL) + 49 mL de SG 5% = 50 mL (20 mcg/mL) | Dose inicial (0,05–0,1 mcg/kg/min): 0,68 a 1,4 mL/h | Faixa (0,05–2 mcg/kg/min): 0,68 a 27 mL/h | Vazão alta: no teto da dose (27 mL/h) os 50 mL preparados duram menos de 2 horas: rever a concentração com o protocolo do serviço | Conversão: 1 mL/h = 0,0741 mcg/kg/min"],
+  /* noradrenalina em veia periférica, 100 kg (7,634 mcg/mL): 300 ÷ 7,634 = 39,3; 600 ÷ 7,634 = 78,6 mL/h, e 131 ÷ 78,6 = 1,7 h (aviso). 7,634 ÷ 6.000 = 0,00127 */
+  ["Noradrenalina", 0, 100, 150, "cartao", "Preparo: 1 mg (1 mL da ampola de 4 mg/4 mL) + 130 mL de SG 5% = 131 mL (7,6 mcg/mL; o protocolo arredonda para 8) | Dose inicial (0,05–0,1 mcg/kg/min): 39,3 a 78,6 mL/h | Acima de 0,1 mcg/kg/min: passar para acesso central e para a solução em seringa | Vazão alta: no teto da dose (78,6 mL/h) os 131 mL preparados duram menos de 2 horas: rever a concentração com o protocolo do serviço | Acima de 40 kg: a referência usa a dose de adulto (2 a 30 mcg/min); a conta por kg pode passar disso: conferir | Conversão: 1 mL/h = 0,00127 mcg/kg/min"],
+  /* fentanil puro, 45 kg: 22,5 ÷ 50 = 0,45; 45 ÷ 50 = 0,9; 225 ÷ 50 = 4,5; 50 ÷ 45 = 1,11 */
+  ["Fentanil — infusão contínua", 0, 45, 150, "cartao", "Preparo: puro, sem diluir: 2.500 mcg em 50 mL (50 mcg/mL) | Dose inicial (0,5–1 mcg/kg/h): 0,45 a 0,9 mL/h | Faixa (0,5–5 mcg/kg/h): 0,45 a 4,5 mL/h | Acima de 40 kg: a referência usa a dose de adulto (50 a 150 mcg/h); a conta por kg pode passar disso: conferir | Conversão: 1 mL/h = 1,11 mcg/kg/h"],
+  /* midazolam, 22,5 kg: 0,06 × 22,5 = 1,35 → 1,4 (meio exato sobe); 0,12 × 22,5 = 2,7 */
+  ["Midazolam — infusão contínua", 0, 22.5, 24, "ps", "MIDAZOLAM 50 MG (10 ML) + SF 0,9% 40 ML EV EM BIC A 1,4 ML/H (0,06 MG/KG/H; 22,5 KG) // MIDAZOLAM 50 MG (10 ML) + SF 0,9% 40 ML EV EM BIC A 2,7 ML/H (0,12 MG/KG/H; 22,5 KG)"],
+];
+/* Trechos dos cuidados que vêm das fontes: dose, quando usar, acesso e avisos de bula. */
+const LOTE9_OBS = {
+  "Adrenalina — infusão contínua": ["Dose de 0,1 a 1 mcg/kg/min, titulada pelo efeito (PALS 2025)", "começa com 0,05 a 0,1 mcg/kg/min e titula a cada 15 minutos", "adrenalina ou noradrenalina são a primeira droga", "a diretriz de 2026 não define preferência e cita a adrenalina quando há disfunção do miocárdio", "a diretriz sugere iniciar em veia periférica", "na fossa antecubital ou mais proximal, com a solução diluída e até 0,1 mcg/kg/min", "a de 1 mg em 50 mL é aceita em veia periférica na emergência"],
+  "Noradrenalina": ["As doses e os preparos são em base", "Dose de 0,05 a 2 mcg/kg/min, titulada pelo efeito (PALS 2025)", "começa com 0,05 a 0,1 mcg/kg/min e titula a cada 15 minutos até a pressão alvo", "na fossa antecubital ou mais proximal, com a solução diluída e até 0,1 mcg/kg/min", "Diluir em SG 5%", "segurança e eficácia em crianças não foram estabelecidas", "pressão de pulso ampla"],
+  "Dopamina": ["fica para quando não há adrenalina nem noradrenalina (PALS 2025", "Dose de 2 a 20 mcg/kg/min", "o padrão do Birmingham usa 5 a 20", "A solução de 3,2 mg/mL pode correr em veia periférica na emergência", "a segurança em crianças não foi estabelecida"],
+  "Dobutamina": ["em crianças, geralmente 5 a 20 mcg/kg/min", "queda da pressão por vasodilatação", "corrigir a hipovolemia antes", "A solução de 5 mg/mL é para acesso central", "Não misturar com bicarbonato"],
+  "Milrinona": ["Manutenção de 0,25 a 0,75 mcg/kg/min", "Ataque de 50 mcg/kg em 30 a 60 minutos (bula: 50 a 75 mcg/kg; PALS: 50 mcg/kg em 10 a 60 minutos)", "pode ser omitido se houver hipotensão", "uso pediátrico por até 35 horas", "não recomendada na criança com insuficiência renal", "o risco de plaquetopenia cresce com o tempo de infusão", "risco de hemorragia intraventricular", "pode retardar o fechamento do canal arterial", "a diretriz de sepse de 2026 não faz recomendação sobre inodilatadores"],
+  "Midazolam — infusão contínua": ["Sedação contínua do paciente intubado e ventilado (bula)", "ataque de 0,05 a 0,2 mg/kg em pelo menos 2 a 3 minutos e manutenção de 0,06 a 0,12 mg/kg/h (1 a 2 mcg/kg/min)", "ajustada em passos de 25%", "Até 6 meses: iniciar com 0,06 mg/kg/h (0,03 mg/kg/h no prematuro com 32 semanas ou menos), sem dose de ataque no recém-nascido", "Abaixo de 15 kg a bula não recomenda solução acima de 1 mg/mL", "sobretudo depois de 24 horas", "Não tem efeito analgésico"],
+  "Fentanil — infusão contínua": ["Dose de 0,5 a 5 mcg/kg/h (padrão do Birmingham; outra referência usa 1 a 5)", "Até 10 kg, diluir para 10 mcg/mL; acima de 10 kg, usar puro (50 mcg/mL)", "ter naloxona à mão", "não estabelece a segurança abaixo de 2 anos e não traz dose de infusão contínua em crianças"],
+  "Insulina regular — cetoacidose": ["começar a insulina 1 hora depois de iniciar a hidratação venosa, com 0,05 a 0,1 U/kg/h de insulina regular; não dar bólus", "A dose de 0,05 U/kg/h pode ser considerada com pH acima de 7,15", "50 U em 50 mL de SF 0,9% (1 U/mL); lavar o equipo com a solução antes de ligar ao paciente", "Quando a glicemia cair para cerca de 250 a 300 mg/dL, ou antes se cair depressa, acrescentar glicose 5% ao soro", "15 a 30 minutos antes de desligar a infusão", "Abaixo de 5 kg o app usa a solução de 0,2 U/mL (padrão do Birmingham)"],
+};
+/* Um trecho da fonte, um do que o item declara como não verificado e as etiquetas, escritos à mão. */
+const LOTE9_NV = {
+  "Adrenalina — infusão contínua": ["HC-UFMG/Ebserh, protocolo de sepse em pediatria PRT.UCA.034 (07/2025)", "o PALS foi lido por ferramenta que resume o texto", "Usar a ampola de 1 mg/mL: não serve a Adren Ped 0,1 mg/mL | Bomba de infusão; conferir preparo e vazão com outra pessoa | Extravasamento causa necrose: vigiar o acesso"],
+  "Noradrenalina": ["Cruz Vermelha Americana, PALS — choque séptico pediátrico (2025)", "Dupla checagem do preparo (prática corrente); estabilidade das soluções", "Bomba de infusão; conferir preparo e vazão com outra pessoa | Extravasamento causa necrose: vigiar o acesso"],
+  "Dopamina": ["Birmingham Children's Hospital, padrões de infusão contínua da UTI pediátrica (2023)", "Dose inicial de 5 mcg/kg/min (piso da faixa do Birmingham)", "Só se não houver adrenalina nem noradrenalina | Extravasamento causa necrose: vigiar o acesso"],
+  "Dobutamina": ["Bulas Dobtan e cloridrato de dobutamina (cópias em agregador)", "Dose inicial de 5 mcg/kg/min (piso da faixa de bula para crianças)", "Inotrópico: pode baixar a pressão"],
+  "Milrinona": ["Bula Primacor (Sanofi, cópia em agregador)", "A bula foi lida em cópia de agregador", "Vasodilata: pode baixar a pressão | Bula: não usar na criança com insuficiência renal"],
+  "Midazolam — infusão contínua": ["Bula Dormire (Cristália, profissional)", "Infusão no estado de mal epiléptico refratário (não incluída: exige diretriz própria)", "Só em paciente intubado e ventilado"],
+  "Fentanil — infusão contínua": ["University of North Carolina, guia de infusões da UTI pediátrica (2014)", "Dose inicial de 0,5 a 1 mcg/kg/h (piso das duas referências)", "Só com via aérea segura e monitorização contínua"],
+  "Insulina regular — cetoacidose": ["ISPAD, Clinical Practice Consensus Guidelines 2022", "Existe a edição de 2026 do ISPAD (Glaser e cols., Horm Res Paediatr 2026), da qual só o resumo foi lido", "Sem bólus | Começar 1 hora depois de iniciar a hidratação venosa | Potássio abaixo de 3,5 mmol/L: repor antes de ligar a insulina"],
+};
+/* Revisão independente do lote 9. Tabelas escritas à mão a partir do diff do lote e das apresentações (bulas e RENAME), sem copiar a saída do aplicativo.
+   LOTE9_PREP: [item, preparo, massa por mL na ampola ou no frasco (na unidade do preparo), unidade do preparo, quantas unidades de massa da dose
+   cabem em uma do preparo (mg → mcg = 1000), "min" ou "h", faixas de peso]. Cada faixa: [peso máximo inclusive, massa posta na solução,
+   volume de diluente (null = completar até o volume final; 0 = puro), volume final, diluente escrito no cartão, diluente escrito na conduta].
+   Contas: adrenalina 1 mg/mL (2 mg = 2 mL; 2 + 120 = 122 mL; 1 + 49, 4 + 46 e 8 + 42 = 50 mL); noradrenalina base 1 mg/mL (1 + 130 = 131 mL);
+   dopamina 5 mg/mL (160 mg = 32 mL; 32 + 18 = 50); dobutamina 12,5 mg/mL (250 mg = 20 mL; 20 + 30 = 50); milrinona 1 mg/mL (10 mg = 10 mL; 10 + 40 = 50);
+   midazolam 5 mg/mL (50 mg = 10 mL; 10 + 40 = 50); fentanil 50 mcg/mL (500 mcg = 10 mL; 10 + 40 = 50; 2.500 mcg = 50 mL, puro);
+   insulina 100 U/mL (10 U = 0,1 mL; 50 U = 0,5 mL; completar até 50 mL). */
+const LOTE9_CATEC = [[4.99, 1, 49, 50, "SG 5%", "SG 5%"], [20, 4, 46, 50, "SG 5%", "SG 5%"], [150, 8, 42, 50, "SG 5%", "SG 5%"]];
+const LOTE9_PREP = [
+  ["Adrenalina — infusão contínua", 0, 1, "mg", 1000, "min", [[150, 2, 120, 122, "SG 5% ou SF 0,9%", "SG 5%"]]],
+  ["Adrenalina — infusão contínua", 1, 1, "mg", 1000, "min", LOTE9_CATEC],
+  ["Noradrenalina", 0, 1, "mg", 1000, "min", [[150, 1, 130, 131, "SG 5%", "SG 5%"]]],
+  ["Noradrenalina", 1, 1, "mg", 1000, "min", LOTE9_CATEC],
+  ["Dopamina", 0, 5, "mg", 1000, "min", [[150, 160, 18, 50, "SG 5%", "SG 5%"]]],
+  ["Dobutamina", 0, 12.5, "mg", 1000, "min", [[150, 250, 30, 50, "SG 5%", "SG 5%"]]],
+  ["Milrinona", 0, 1, "mg", 1000, "min", [[150, 10, 40, 50, "SG 5% ou SF 0,9%", "SG 5%"]]],
+  ["Midazolam — infusão contínua", 0, 5, "mg", 1, "h", [[150, 50, 40, 50, "SG 5% ou SF 0,9%", "SF 0,9%"]]],
+  ["Fentanil — infusão contínua", 0, 50, "mcg", 1, "h", [[10, 500, 40, 50, "SG 5% ou SF 0,9%", "SF 0,9%"], [150, 2500, 0, 50, "", ""]]],
+  ["Insulina regular — cetoacidose", 0, 100, "U", 1, "h", [[4.99, 10, null, 50, "SF 0,9%", "SF 0,9%"], [150, 50, null, 50, "SF 0,9%", "SF 0,9%"]]],
+];
+/* Pesos da varredura: de 3 a 150 kg de meio em meio quilo, mais os vizinhos das trocas de solução (5, 10 e 20 kg). */
+const LOTE9_PESOS = (() => { const p = []; for (let w = 3; w <= 150; w += 0.5) p.push(w); return p.concat([4.6, 4.99, 5.01, 10.01, 10.4, 20.01, 20.4, 149.99]); })();
+/* Frases dos cuidados que a lista LOTE9_OBS não cobria (um mutante que as apagava ou trocava o número passava com a fotografia regravada). */
+const LOTE9_OBS_MAIS = {
+  "Adrenalina — infusão contínua": ["Choque que não responde ao volume.", "As soluções em seringa de 50 mL são para acesso central", "Não misturar nem correr na mesma via de bicarbonato: a adrenalina é destruída em solução alcalina (bulas).", "Os preparos usam a ampola de 1 mL com 1 mg (1 mg/mL, 1:1.000)", "Adren Ped, de 0,1 mg/mL em ampola de 5 mL, dez vezes mais fraca, que não serve para estes preparos", "enquanto se obtém acesso central (HC-UFMG); evitar a mão e as veias distais, onde o extravasamento é mais frequente (diretriz de 2026)", "Monitorar pressão arterial, frequência cardíaca, perfusão, glicemia e lactato."],
+  "Noradrenalina": ["As soluções em seringa de 50 mL são para acesso central.", "Ampola de 4 mL com 4 mg de noradrenalina base: o rótulo diz 2 mg/mL de hemitartarato, que equivalem a 1 mg/mL de base.", "evitar a mão e as veias distais, onde o extravasamento é mais frequente (diretriz de 2026)", "Diluir em SG 5% e proteger da luz; não misturar com soluções alcalinas.", "Reduzir a dose aos poucos, sem retirada abrupta.", "No extravasamento, a bula indica fentolamina."],
+  "Dopamina": ["a diretriz de 2020 já recomendava as duas em vez da dopamina", "Taquiarritmia é o efeito adverso mais frequente.", "Não misturar com bicarbonato nem com outras soluções alcalinas (perde o efeito), nem com furosemida ou insulina (bula)."],
+  "Dobutamina": ["Baixo débito cardíaco (a bula diz insuficiência cardíaca aguda).", "em veia periférica só enquanto não houver acesso central."],
+  "Milrinona": ["Disfunção do miocárdio com má perfusão que persiste apesar das outras drogas vasoativas (PALS 2025;", "Acesso central de preferência.", "Diluir em SG 5% ou SF 0,9%; não diluir em bicarbonato e não correr furosemida nem bumetanida na mesma via (precipita)."],
+  "Midazolam — infusão contínua": ["Acima de 6 meses: ataque", "No paciente instável, titular em pequenos incrementos: causa hipotensão.", "(a do app tem 1 mg/mL; com a ampola de 1 mg/mL, usar 50 mL sem diluir)", "Não misturar com bicarbonato nem com outras soluções alcalinas (precipita)."],
+  "Fentanil — infusão contínua": ["Analgesia e sedação contínuas, em geral no paciente intubado.", "Depressão respiratória, rigidez torácica com bólus rápido e tolerância com o uso prolongado", "o padrão admite usar a solução de 10 mcg/mL em qualquer peso, o que facilita o ajuste na criança de 10 a 20 kg (o app não calcula essa opção)"],
+  "Insulina regular — cetoacidose": ["Cetoacidose diabética (ISPAD 2022):", "(pode ser preciso 10% ou 12,5%)", "(regular: 1 a 2 horas antes)", "Dosar o potássio antes de ligar a insulina: se estiver abaixo de 3,5 mmol/L, adiar a insulina e repor potássio primeiro (sem passar de 0,5 mmol/kg/h), com monitor cardíaco; no mais, repor conforme o protocolo de cetoacidose.", "Medir a glicemia capilar a cada hora.", "Não correr a insulina em cateter central, salvo se for o único acesso."],
+};
+/* Fonte e "não verificado" por inteiro: [fonte, não verificado]. */
+const LOTE9_FONTE = {
+  "Adrenalina — infusão contínua": ["Cruz Vermelha Americana, PALS — choque séptico pediátrico (2025); Surviving Sepsis Campaign, diretriz pediátrica de 2026 (sumário executivo); HC-UFMG/Ebserh, protocolo de sepse em pediatria PRT.UCA.034 (07/2025); Birmingham Children's Hospital, padrões de infusão contínua da UTI pediátrica (2023); University of North Carolina, guia de infusões da UTI pediátrica (2014; dose de adulto); bulas Adren (cópia em agregador) e Efrinalin (Blau, profissional); tabela de preços da Anvisa (apresentações); RENAME 2024.",
+    "Itens de monitorização e dupla checagem do preparo (prática corrente, não lidos nas fontes citadas); estabilidade das soluções; o PALS foi lido por ferramenta que resume o texto."],
+  "Noradrenalina": ["Cruz Vermelha Americana, PALS — choque séptico pediátrico (2025); Surviving Sepsis Campaign, diretriz pediátrica de 2026 (sumário executivo); HC-UFMG/Ebserh, protocolo de sepse em pediatria PRT.UCA.034 (07/2025); Birmingham Children's Hospital, padrões de infusão contínua da UTI pediátrica (2023); University of North Carolina, guia de infusões da UTI pediátrica (2014; dose de adulto); bula Hyponor (cópia em agregador); RENAME 2024.",
+    "Dupla checagem do preparo (prática corrente); estabilidade das soluções; o PALS foi lido por ferramenta que resume o texto."],
+  "Dopamina": ["Cruz Vermelha Americana, PALS — choque séptico pediátrico (2025); Birmingham Children's Hospital, padrões de infusão contínua da UTI pediátrica (2023); bulas Dopacris e dopamina Hipolabor (cópias em agregador); RENAME 2024.",
+    "Dose inicial de 5 mcg/kg/min (piso da faixa do Birmingham); taquiarritmia como efeito mais frequente."],
+  "Dobutamina": ["Bulas Dobtan e cloridrato de dobutamina (cópias em agregador); Birmingham Children's Hospital, padrões de infusão contínua da UTI pediátrica (2023); RENAME 2024.",
+    "Dose inicial de 5 mcg/kg/min (piso da faixa de bula para crianças); as bulas foram lidas em cópia resumida de agregador."],
+  "Milrinona": ["Bula Primacor (Sanofi, cópia em agregador); Cruz Vermelha Americana, PALS — choque séptico pediátrico (2025); Birmingham Children's Hospital, padrões de infusão contínua da UTI pediátrica (2023). Não consta na RENAME 2024.",
+    "A bula foi lida em cópia de agregador; o PALS, por ferramenta que resume o texto."],
+  "Midazolam — infusão contínua": ["Bula Dormire (Cristália, profissional); Birmingham Children's Hospital, padrões de infusão contínua da UTI pediátrica (2023); University of North Carolina, guia de infusões da UTI pediátrica (2014; dose de adulto). O injetável não consta na RENAME 2024.",
+    "Infusão no estado de mal epiléptico refratário (não incluída: exige diretriz própria); a frase sobre não ter efeito analgésico é farmacologia básica, não lida nas fontes citadas."],
+  "Fentanil — infusão contínua": ["Birmingham Children's Hospital, padrões de infusão contínua da UTI pediátrica (2023); University of North Carolina, guia de infusões da UTI pediátrica (2014); bula Fentanest (Cristália, cópia em agregador). O injetável não consta na RENAME 2024.",
+    "Dose inicial de 0,5 a 1 mcg/kg/h (piso das duas referências); a restrição ao paciente intubado ou com via aérea segura é prática corrente, não lida nas fontes citadas."],
+  "Insulina regular — cetoacidose": ["ISPAD, Clinical Practice Consensus Guidelines 2022: diabetic ketoacidosis and hyperglycemic hyperosmolar state (Glaser e cols., Pediatr Diabetes 2022); Birmingham Children's Hospital, padrões de infusão contínua da UTI pediátrica (2023); RENAME 2024.",
+    "Existe a edição de 2026 do ISPAD (Glaser e cols., Horm Res Paediatr 2026), da qual só o resumo foi lido: ele cita insulina basal precoce durante a infusão e opções para cetoacidose leve, e não menciona mudança na dose da infusão; a edição de 2022 foi lida na tradução francesa oficial; intervalo de 1 a 2 horas da insulina regular subcutânea na transição; reposição de potássio (o app não calcula)."],
+};
+async function testeLote9(browser) {
+  const { page, erros } = await abrir(browser);
+  const plano = (o, p, sai) => { if (o !== null && typeof o === "object") Object.keys(o).forEach(k => plano(o[k], p + "/" + k, sai)); else sai[p] = String(o); return sai; };
+  const compara = (arq, foto, minimo, nome) => {
+    const pe = plano(JSON.parse(require("fs").readFileSync(path.join(__dirname, arq), "utf8")), "", {}), pf = plano(foto, "", {});
+    const dif = Object.keys(pe).filter(k => pe[k] !== pf[k]).map(k => k + ": esperado «" + pe[k].slice(0, 90) + "», veio «" + String(pf[k]).slice(0, 90) + "»").concat(Object.keys(pf).filter(k => !(k in pe)).map(k => k + ": a mais «" + pf[k].slice(0, 60) + "»"));
+    checa(nome + " (tests/" + arq + ")", dif.length === 0 && Object.keys(pe).length > minimo, dif.length + " diferença(s) em " + Object.keys(pe).length + ": " + dif.slice(0, 4).join(" || "));
+  };
+  compara("lote9-esperado.json", await page.evaluate(fotoLote2, LOTE9), 60, "lote 9: classe, via, apresentações e cartões dos 8 itens batem com o conteúdo revisado");
+  compara("lote9-textos.json", await page.evaluate(fotoTextosLote3, LOTE9), 30, "lote 9: cuidados, fonte, não verificado e nomes comerciais batem com o conteúdo revisado");
+  const r = await page.evaluate(([L, PEDX, TAB, CONTAS, OBS, NV, PREP, PESOS, OBSM, FONTE]) => {
+    const sai = {}, ped = n => MEDS.filter(x => x.nome === n)[0], PED = Object.keys(L.PED);
+    sai.faltam = PED.filter(n => MEDS.filter(x => x.nome === n).length !== 1);
+    if (sai.faltam.length) return sai;
+    const ef = (n, k) => efetivo(ped(n), ped(n).aps ? k : null);
+    const cartao = (n, k, w, i) => calcular(ef(n, k), w, i).linhas.map(l => l.join(": ")).join(" | ");
+    const ps = (n, k, w, i) => linhasPSped(ef(n, k), w, i).join(" // ");
+    sai.ped = [];
+    PED.forEach(n => { const m0 = ped(n), e = PEDX[n] || [], v = [m0.cat, m0.via, m0.aps ? m0.aps.map(a => a.rot).join(" | ") : m0.apres, marcasDe(m0).join(", ")];
+      ["classe", "via", "apresentação", "nomes comerciais"].forEach((c, k) => { if (v[k] !== e[k]) sai.ped.push(n + " (" + c + "): veio «" + String(v[k]).slice(0, 160) + "»"); }); });
+    sai.nPed = Object.keys(PEDX).length;
+    sai.contas = []; sai.nContas = CONTAS.length;
+    CONTAS.forEach(c => { const v = c[4] === "ps" ? ps(c[0], c[1], c[2], c[3]) : cartao(c[0], c[1], c[2], c[3]); if (v !== c[5]) sai.contas.push(c[0] + " [" + c[1] + "] " + c[2] + " kg, " + c[3] + " m (" + c[4] + "): veio «" + v + "»"); });
+    /* Varredura de 3 a 150 kg: a vazão do cartão e da linha de conduta sai da tabela escrita à mão, não da fórmula do aplicativo. */
+    const vzT = v => (v < 1 ? Math.round(Number((v * 100).toFixed(6))) / 100 : Math.round(Number((v * 10).toFixed(6))) / 10).toLocaleString("pt-BR")   /* meio exato sobe: 1,35 → 1,4 */, num = t => parseFloat(String(t).replace(/\./g, "").replace(",", "."));
+    sai.var = []; sai.nVar = 0;
+    const ADU = { "Adrenalina — infusão contínua": "1 a 10 mcg/min", "Noradrenalina": "2 a 30 mcg/min", "Midazolam — infusão contínua": "1 a 10 mg/h", "Fentanil — infusão contínua": "50 a 150 mcg/h" };   /* UNC 2014, coluna de adulto (> 40 kg) */
+    TAB.forEach(t => { const n = t[0], k = t[1], porMin = t[2] === "min" ? 60 : 1;
+      PESOS.forEach(w => [3, 8, 150].forEach(i => { sai.nVar++;
+        const massa = t[3].filter(b => w <= b[0])[0][1], conc = massa / t[4];
+        const ini = n === "Midazolam — infusão contínua" && i < 6 ? [0.06, 0.06] : t[5];
+        const c = cartao(n, k, w, i), p = ps(n, k, w, i), onde = n + " [" + k + "] " + w + " kg, " + i + " m: ";
+        const esp = d => vzT(d * w * porMin / conc);
+        const mi = /Dose inicial \([^)]*\): ([\d.,]+)(?: a ([\d.,]+))? mL\/h/.exec(c), mf = /Faixa \([^)]*\): ([\d.,]+) a ([\d.,]+) mL\/h/.exec(c);
+        if (!mi || mi[1] !== esp(ini[0]) || (ini[0] === ini[1] ? mi[2] != null : mi[2] !== esp(ini[1]))) sai.var.push(onde + "dose inicial «" + (mi ? mi[0] : c.slice(0, 80)) + "», esperado " + esp(ini[0]) + " a " + esp(ini[1]));
+        if (t[6] ? !mf || mf[1] !== esp(t[6][0]) || mf[2] !== esp(t[6][1]) : !!mf) sai.var.push(onde + "faixa «" + (mf ? mf[0] : "sem faixa") + "»");
+        /* a linha de conduta repete o preparo e a vazão do cartão, uma linha por dose inicial */
+        const lp = p.split(" // "), doses = ini[0] === ini[1] ? [ini[0]] : ini;
+        if (lp.length !== doses.length) sai.var.push(onde + lp.length + " linha(s) de conduta");
+        doses.forEach((d, q) => { const ml = / EV EM BIC A ([\d.,]+) ML\/H \(([\d.,]+) /.exec(lp[q] || ""); if (!ml || ml[1] !== esp(d) || Math.abs(num(ml[2]) - d) > 1e-9 || !new RegExp("; " + w.toLocaleString("pt-BR", { maximumFractionDigits: 2 }).replace(".", "\\.") + " KG\\)$").test(lp[q])) sai.var.push(onde + "conduta «" + (lp[q] || "") + "»"); });
+        /* aviso de vazão alta: no teto da dose, o volume preparado dura menos de 2 horas; linha de adulto só acima de 40 kg, com a dose escrita à mão */
+        const teto = (t[6] || ini)[1] * w * porMin / conc, ma = /Vazão alta: no teto da dose \(([\d.,]+) mL\/h\) os (\d+) mL preparados duram menos de 2 horas/.exec(c);
+        if ((t[4] / teto < 2) !== !!ma || (ma && (ma[1] !== vzT(teto) || +ma[2] !== t[4]))) sai.var.push(onde + "vazão alta «" + (ma ? ma[0] : "sem aviso") + "» com teto de " + teto.toFixed(2) + " mL/h em " + t[4] + " mL");
+        const fa = "Acima de 40 kg: a referência usa a dose de adulto (" + ADU[n] + "); a conta por kg pode passar disso: conferir";
+        if ((c.indexOf(fa) >= 0) !== (!!ADU[n] && w > 40) || (!ADU[n] && /Acima de 40 kg/.test(c))) sai.var.push(onde + "linha de adulto");
+        /* a vazão arredondada nunca foge mais de 6% da dose pedida (abaixo de 0,1 mL/h a bomba não programa) */
+        const v0 = num(esp(ini[0])), real = v0 * conc / (w * porMin);
+        if (v0 < 0.1 || Math.abs(real - ini[0]) / ini[0] > 0.06) sai.var.push(onde + "vazão de " + v0 + " mL/h dá " + real.toFixed(4) + " e não " + ini[0]);
+      }));
+    });
+    /* Preparo, por conta independente: o volume tirado da ampola é a massa ÷ a concentração da ampola; ampola + diluente = volume final;
+       a concentração escrita é a massa ÷ o volume final; a linha "Conversão" sai da mesma concentração; a linha de conduta repete massa, volume e diluente. */
+    sai.prep = []; sai.nPrep = 0;
+    const perto = (a, b, tol) => a != null && !isNaN(a) && Math.abs(a - b) <= Math.abs(b) * tol + 1e-9;
+    PREP.forEach(t => { const n = t[0], k = t[1], amp = t[2], un = t[3], fat = t[4], porMin = t[5] === "min" ? 60 : 1;
+      PESOS.forEach(w => { sai.nPrep++;
+        const bd = t[6].filter(b => w <= b[0])[0], massa = bd[1], dil = bd[2], fim = bd[3], vol = massa / amp, onde = n + " [" + k + "] " + w + " kg: ";
+        const c = cartao(n, k, w, 24), pr = c.split(" | ")[0], erro = x => sai.prep.push(onde + x + " em «" + pr + "»");
+        if (dil != null && dil > 0 && Math.abs(vol + dil - fim) > 1e-9) erro("tabela do teste: " + vol + " + " + dil + " ≠ " + fim);
+        const mm = /^Preparo: (puro, sem diluir: )?([\d.,]+) (mg|mcg|U)\b/.exec(pr);
+        if (!mm || num(mm[2]) !== massa || mm[3] !== un || !!mm[1] !== (dil === 0)) erro("massa (esperado " + massa + " " + un + ")");
+        if (dil === 0) { const mp = / em ([\d,]+) mL \(/.exec(pr); if (!mp || num(mp[1]) !== fim || Math.abs(vol - fim) > 1e-9) erro("volume do puro (esperado " + fim + " mL)"); }
+        else { const mv = /^Preparo: [\d.,]+ (?:mg|mcg|U) \(([\d,]+) mL[^)]*\)/.exec(pr); if (!mv || Math.abs(num(mv[1]) - vol) > 1e-9) erro("volume da ampola (esperado " + vol + " mL)");
+          const md = dil == null ? /\) \+ (SF 0,9%|SG 5%|SG 5% ou SF 0,9%) até ([\d,]+) mL \(/.exec(pr) : /\) \+ ([\d,]+) mL de (SF 0,9%|SG 5%|SG 5% ou SF 0,9%) = ([\d,]+) mL \(/.exec(pr);
+          if (!md || (dil == null ? md[1] !== bd[4] || num(md[2]) !== fim : num(md[1]) !== dil || md[2] !== bd[4] || num(md[3]) !== fim)) erro("diluente ou volume final (esperado " + (dil == null ? "até " : dil + " mL, total de ") + fim + " mL de " + bd[4] + ")"); }
+        const mc = /\(([\d,]+) (mcg|mg|U)\/mL(?:; o protocolo arredonda para \d+)?\)$/.exec(pr), real = massa / fim;   // concentração escrita, com até 1% de arredondamento (2 mg em 122 mL = 16,39, escrito 16,4)
+        if (!mc || !perto(num(mc[1]) / (mc[2] !== un && mc[2] === "mcg" ? 1000 : 1), real, 0.01) || (mc[2] !== un && !(un === "mg" && mc[2] === "mcg"))) erro("concentração escrita (esperado " + real + " " + un + "/mL)");
+        const cv = /Conversão: 1 mL\/h = ([\d.,]+) (\S+)$/.exec(c);
+        if (!cv || !perto(num(cv[1]) * w * porMin, real * fat, 0.006)) erro("conversão «" + (cv ? cv[0] : "") + "» (esperado " + real * fat / (w * porMin) + ")");
+        const lp = ps(n, k, w, 24).split(" // ");
+        lp.forEach(l => { const ml = /^.+? ([\d.,]+) (MG|MCG|U)(?: \(([\d,]+) ML(, PURO)?\))?(?: \+ (SG 5%|SF 0,9%) (ATÉ )?([\d,]+) ML)? EV EM BIC A /.exec(l);
+          const ok = ml && num(ml[1]) === massa && ml[2] === un.toUpperCase() && (dil === 0 ? !!ml[4] && num(ml[3]) === fim && !ml[5]
+            : !ml[4] && ml[5] === bd[5] && (dil == null ? !!ml[6] && num(ml[7]) === fim && ml[3] == null : !ml[6] && num(ml[7]) === dil && Math.abs(num(ml[3]) - vol) < 1e-9));
+          if (!ok) sai.prep.push(onde + "conduta «" + l + "»"); });
+      });
+    });
+    sai.apNor = ped("Noradrenalina").apres; sai.apAdr = ped("Adrenalina — infusão contínua").apres;   /* a apresentação do item com dois preparos só estava na fotografia */
+    sai.fonte = []; sai.nFonte = Object.keys(FONTE).length;
+    PED.forEach(n => { const m0 = ped(n), e = FONTE[n] || []; if (m0.fonte !== e[0]) sai.fonte.push(n + " (fonte): «" + m0.fonte + "»"); if (m0.nv !== e[1]) sai.fonte.push(n + " (não verificado): «" + m0.nv + "»"); });
+    /* Limites: sem linha de conduta fora de 3 a 150 kg; adrenalina e noradrenalina em veia periférica nunca mostram dose acima de 0,1 */
+    sai.lim = [];
+    PED.forEach(n => (ped(n).aps || [null]).forEach((a, k) => { [2.9, 150.5].forEach(w => { if (ps(n, k, w, 24)) sai.lim.push(n + " [" + k + "] tem conduta com " + w + " kg"); }); }));
+    ["Adrenalina — infusão contínua", "Noradrenalina"].forEach(n => { [3, 10, 40, 100].forEach(w => { const c = cartao(n, 0, w, 24); if (/Faixa/.test(c) || !/Acima de 0,1 mcg\/kg\/min: passar para acesso central e para a solução em seringa/.test(c)) sai.lim.push(n + " periférica " + w + " kg: «" + c + "»"); }); });
+    /* midazolam: até 6 meses e sem idade só 0,06 mg/kg/h; a linha de 0,12 só com idade a partir de 6 meses */
+    [[5, 5.9, 1], [5, 6, 2], [5, null, 1], [30, 150, 2]].forEach(x => { const q = ps("Midazolam — infusão contínua", 0, x[0], x[1]).split(" // ").length; if (q !== x[2]) sai.lim.push("midazolam " + x[0] + " kg, " + x[1] + " m: " + q + " linha(s)"); });
+    /* milrinona: ataque de 50 mcg/kg em mg e em mL da solução preparada, de 200 mcg/mL (0,25 mL/kg) */
+    PESOS.forEach(w => { const m = /50 mcg\/kg = ([\d.,]+) mg = ([\d.,]+) mL da solução de 200 mcg\/mL, em 30 a 60 min, de seringa à parte/.exec(cartao("Milrinona", 0, w, 24)); if (!m || Math.abs(num(m[1]) - 0.05 * w) > 0.005 * Math.max(1, 0.05 * w) + 1e-9 || Math.abs(num(m[2]) - 0.25 * w) > (0.25 * w < 1 ? 0.005 : 0.05) + 1e-9) sai.lim.push("milrinona " + w + " kg: ataque «" + (m ? m[0] : "") + "»"); });
+    sai.obs = []; sai.nObs = 0;
+    Object.keys(OBS).forEach(n => OBS[n].concat(OBSM[n] || []).forEach(t => { sai.nObs++; if (ped(n).obs.indexOf(t) < 0) sai.obs.push(n + ": falta «" + t + "»"); }));
+    sai.semObs = PED.filter(n => !OBS[n]);
+    sai.nv = []; sai.nNv = Object.keys(NV).length;
+    PED.forEach(n => { const m0 = ped(n), e = NV[n] || [];
+      if ((m0.fonte || "").indexOf(e[0]) < 0) sai.nv.push(n + " (fonte)"); if ((m0.nv || "").indexOf(e[1]) < 0) sai.nv.push(n + " (não verificado)"); if ((m0.tags || []).join(" | ") !== e[2]) sai.nv.push(n + " (etiquetas): «" + (m0.tags || []).join(" | ") + "»"); });
+    sai.vazios = PED.filter(n => { const m0 = ped(n); return !m0.obs || !m0.fonte || !m0.nv || m0.rx || !usoUnidadePed(m0); });
+    const nomes = MEDS.map(m => m.nome), pos = n => nomes.indexOf(n);
+    sai.ordem = pos("Glicose — hipoglicemia") + 1 === pos(PED[0]) && PED.every((n, k) => pos(n) === pos(PED[0]) + k) && pos(PED[7]) + 1 === pos("Expansão volêmica — choque");
+    const cats = []; MEDS.forEach(m => { if (cats.indexOf(m.cat) < 0) cats.push(m.cat); });
+    sai.n = MEDS.length + "/" + TOPICOS.length + "/" + ADULTO.length; sai.cats = cats.length + ": " + cats.join(", ");
+    sai.fun = [0.994, 0.995, 0.105, 0.145, 1.25, 1.35, 18.75, 1234.56].map(vzInf).join(" ; ");
+    /* logo abaixo do meio não sobe: 0,14499 → 0,14; 0,33499 → 0,33; 1,3499 → 1,3; 27,4499 → 27,4 (a folga do arredondamento é só para o meio exato) */
+    sai.fun2 = [0.14499, 0.33499, 1.3499, 27.4499].map(vzInf).join(" ; ");
+    /* linha de adulto: nada em 40 kg; aparece em 40,01 e 40,1 kg (UNC 2014: coluna de adulto para > 40 kg), nos 6 preparos que a têm */
+    [["Adrenalina — infusão contínua", 0, "1 a 10 mcg/min"], ["Adrenalina — infusão contínua", 1, "1 a 10 mcg/min"], ["Noradrenalina", 0, "2 a 30 mcg/min"], ["Noradrenalina", 1, "2 a 30 mcg/min"], ["Midazolam — infusão contínua", 0, "1 a 10 mg/h"], ["Fentanil — infusão contínua", 0, "50 a 150 mcg/h"]].forEach(x => {
+      [[40, false], [40.01, true], [40.1, true]].forEach(y => { if ((cartao(x[0], x[1], y[0], 150).indexOf("Acima de 40 kg: a referência usa a dose de adulto (" + x[2] + "); a conta por kg pode passar disso: conferir") >= 0) !== y[1]) sai.lim.push(x[0] + " [" + x[1] + "] " + y[0] + " kg: linha de adulto"); }); });
+    sai.marcasOrfas = Object.keys(MARCAS).filter(k => !MEDS.some(m => m.nome === k) && !ADULTO.some(m => m.nome === k) && !TOPICOS.some(t => t[0] === k));
+    return sai;
+  }, [LOTE9, LOTE9_PED, LOTE9_TAB, LOTE9_CONTAS, LOTE9_OBS, LOTE9_NV, LOTE9_PREP, LOTE9_PESOS, LOTE9_OBS_MAIS, LOTE9_FONTE]);
+  checa("lote 9: os 8 itens existem, uma vez cada", r.faltam.length === 0, r.faltam.join(", "));
+  if (r.faltam.length) { await page.close(); return; }
+  checa("lote 9: classe, via, apresentações e nomes comerciais iguais ao escrito à mão", r.ped.length === 0 && r.nPed === 8, r.ped.slice(0, 4).join(" || "));
+  checa("lote 9: cartões e linhas de conduta iguais às contas feitas à mão (36 casos)", r.contas.length === 0 && r.nContas === 36, r.nContas + " casos; " + r.contas.slice(0, 3).join(" || "));
+  checa("lote 9, de 3 a 150 kg: a vazão do cartão e a da linha de conduta saem da massa, do volume e da dose escritos à mão para cada preparo, com as trocas de solução por peso (5 e 20 kg nas catecolaminas; 10 kg no fentanil; 5 kg na insulina), e nunca fogem mais de 6% da dose", r.var.length === 0 && r.nVar === 9090, r.nVar + " contas; " + r.var.slice(0, 4).join(" || "));
+  checa("lote 9: sem linha de conduta fora de 3 a 150 kg; veia periférica só até 0,1 mcg/kg/min; midazolam com 0,12 mg/kg/h só a partir de 6 meses; ataque da milrinona de 50 mcg/kg", r.lim.length === 0, r.lim.slice(0, 4).join(" || "));
+  checa("lote 9: doses, indicação, acesso e avisos de bula seguem nos cuidados dos 8 itens", r.obs.length === 0 && r.nObs === 84 && r.semObs.length === 0, r.nObs + " trechos; " + r.obs.slice(0, 5).join(" || ") + " / " + r.semObs.join(", "));
+  checa("lote 9: fonte principal, o que cada item declara como não verificado e as etiquetas seguem como escritos à mão", r.nv.length === 0 && r.nNv === 8, r.nv.join(", "));
+  checa("lote 9, de 3 a 150 kg: em cada preparo, o volume tirado da ampola, o diluente, o volume final, a concentração escrita e a linha de conversão batem com a conta feita a partir da concentração da ampola; a linha de conduta repete massa, volume e diluente", r.prep.length === 0 && r.nPrep === 3030, r.nPrep + " contas; " + r.prep.slice(0, 4).join(" || "));
+  checa("lote 9: fonte e não verificado dos 8 itens iguais, por inteiro, ao escrito à mão; a noradrenalina declara a ampola de 4 mg de base em 4 mL", r.fonte.length === 0 && r.nFonte === 8 && r.apNor === "Ampola de 4 mL com 4 mg de noradrenalina (norepinefrina) base (1 mg/mL; 8 mg de hemitartarato)" && r.apAdr === "Ampola de 1 mL com 1 mg de adrenalina (epinefrina), 1 mg/mL (1:1.000)", r.fonte.slice(0, 3).join(" || ") + " / " + r.apNor);
+  checa("lote 9: nenhum item sem cuidados, fonte ou não verificado; nenhum tem receita e todos são de uso na unidade", r.vazios.length === 0, r.vazios.join(", "));
+  checa("lote 9: os 8 itens ficam juntos, depois da glicose da hipoglicemia e antes da expansão volêmica", r.ordem === true, String(r.ordem));
+  checa("lote 9: a Pediatria passa de 131 para 139 itens, com a classe nova Infusão contínua (14 classes); adulto (358) e tópicos (13) não mudam", r.n === "139/13/358" && r.cats === "14: Analgésicos, Antibióticos VO, Antibióticos IV/IM, Anti-histamínicos, Antieméticos, Corticoides, Inalatórios, Respiratório, Sedação e intubação, Emergência, Infusão contínua, Hidratação, Outros, Olhos, ouvidos e pele", r.n + " / " + r.cats);
+  checa("lote 9: vzInf usa duas casas abaixo de 1 mL/h e uma acima, e o meio exato sobe (0,145 → 0,15; 1,35 → 1,4)", r.fun === "0,99 ; 1 ; 0,11 ; 0,15 ; 1,3 ; 1,4 ; 18,8 ; 1.234,6" && r.fun2 === "0,14 ; 0,33 ; 1,3 ; 27,4", r.fun + " / " + r.fun2);
+  checa("lote 9: nenhuma chave de nome comercial sem item correspondente", r.marcasOrfas.length === 0, r.marcasOrfas.join(", "));
+  /* Na tela */
+  await page.click("#modoPed"); await page.fill("#peso", "10"); await page.selectOption("#idadeUn", "a"); await page.fill("#idade", "2");
+  await page.fill("#busca", "hyponor"); await page.waitForTimeout(250);
+  let c = await item(page, /^Noradrenalina/);
+  let t = await c.innerText();
+  checa("noradrenalina na tela (10 kg, 2 anos): achada pela marca, com preparo em veia periférica, vazão inicial e linha de conduta", (await c.locator(".marcas").innerText()) === "Nomes comerciais: Hyponor (confira forma e concentração)." && /1 mg \(1 mL da ampola de 4 mg\/4 mL\) \+ 130 mL de SG 5% = 131 mL/.test(t) && /3,9 a 7,9 mL\/h/.test(t) && (await c.locator(".pslinha").innerText()) === "NORADRENALINA 1 MG (1 ML) + SG 5% 130 ML EV EM BIC A 3,9 ML/H (0,05 MCG/KG/MIN; 10 KG)" && (await c.locator(".bloco button", { hasText: "+ Receita" }).count()) === 0, t.replace(/\n/g, " | ").slice(0, 500));
+  const ops = await c.locator("select.ps option").allInnerTexts();
+  checa("noradrenalina: a caixa de escolha da linha de conduta mostra só a vazão e a dose de cada opção, que é o que muda entre elas", ops.join(" | ") === "3,9 ML/H (0,05 MCG/KG/MIN; 10 KG) | 7,9 ML/H (0,1 MCG/KG/MIN; 10 KG)", ops.join(" | "));
+  await c.locator(".bloco button", { hasText: "+ Conduta" }).click();
+  const cond = await page.evaluate(() => document.body.innerText);
+  checa("noradrenalina: o botão de conduta leva a linha com preparo e vazão para a conduta", /NORADRENALINA 1 MG \(1 ML\) \+ SG 5% 130 ML EV EM BIC A 3,9 ML\/H \(0,05 MCG\/KG\/MIN; 10 KG\)/.test(cond), cond.slice(0, 200));
+  await page.fill("#busca", "insulina regular"); await page.waitForTimeout(250);
+  c = await item(page, /^Insulina regular — cetoacidose/);
+  t = await c.innerText();
+  checa("insulina regular na tela (10 kg): etiquetas de sem bólus e de começar 1 hora depois da hidratação, 0,5 a 1 mL/h da solução de 1 U/mL", /Sem bólus/.test(t) && /Começar 1 hora depois de iniciar a hidratação venosa/.test(t) && /Potássio abaixo de 3,5 mmol\/L: repor antes de ligar a insulina/.test(t) && /0,5 a 1 mL\/h/.test(t) && /50 U \(0,5 mL, medido em seringa de insulina\)/.test(t), t.replace(/\n/g, " | ").slice(0, 400));
+  for (const [q, n] of [["norepinefrina", "Noradrenalina"], ["epinefrina", "Adrenalina — infusão contínua"]]) {
+    await page.fill("#busca", q); await page.waitForTimeout(250);
+    const achou = await page.evaluate(n => [].some.call(document.querySelectorAll("#rol .it .nm"), e => e.innerText.indexOf(n) === 0), n);
+    checa("lote 9: a busca por «" + q + "» acha " + n, achou === true, String(achou));
+  }
+  await page.fill("#busca", ""); await page.fill("#peso", ""); await page.waitForTimeout(250);
+  await page.setViewportSize({ width: 1366, height: 768 });
+  const larg = await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth);
+  checa("lote 9: com 14 classes a página da Pediatria não ganha rolagem horizontal em 1366 px", larg === true, String(larg));
+  checa("lote 9 sem erro de JavaScript", erros.length === 0, erros.join(" | "));
+  await page.close();
+}
+/* LOTE9-FIM */
+
+const testes = [testeBase, testePS, testeConduta, testeMarcar, testeReceitaAdulto, testeDesempenho, testeFase2Dados, testeFase2Tela, testeFase2Emergencia, testeRevisaoFinal, testeDengue, testeRedesenho, testeRevisaoRedesenho, testeGruposAdulto, testeTema, testeReceitaPartes, testeNovoPaciente, testePendencias, testeMarcas, testeRevisaoE1, testeEscalas, testeMedsE2, testeRevisaoE2, testeNomeIcone, testeCriticos, testeEntradas, testeInfusoesTeto, testeEscalasCoerencia, testeDosesMedias, testeReceitaEditada, testeRevisao2, testeLote1, testeLote2, testeLote3, testeLote4, testeLote5, testeLote6, testeLote7, testeLote8, testeLote9]
   .filter(t => !process.env.SO || process.env.SO.split(",").indexOf(t.name) >= 0);   // SO=testeX,testeY roda só esses
 
 (async () => {
