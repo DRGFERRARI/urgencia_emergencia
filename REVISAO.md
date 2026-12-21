@@ -1117,7 +1117,7 @@ Nenhum erro novo. Ajustado: redação da linha "Acima de 40 kg" (lia-se como per
 - A conversão de 1 mL/h em dose fica difícil de ler em pesos altos (0,00127 mcg/kg/min).
 - Ficaram de fora: terbutalina IV (bula e referências divergem), alprostadil (apresentação brasileira diferente), midazolam no estado de mal refratário, vasopressina, morfina e cetamina em infusão.
 - O gerador das fotografias não fica no repositório.
-- Próximos lotes: anticonvulsivantes de manutenção na Pediatria; aciclovir oral e secnidazol na Pediatria; simeticona da Pediatria; marcas herdadas com registro inativo (Adenocard, Solu-Medrol); itens antigos que citam GINA 2025 e GOLD 2026.
+- Próximos lotes: simeticona da Pediatria; marcas herdadas com registro inativo (Adenocard, Solu-Medrol); itens antigos que citam GINA 2025 e GOLD 2026.
 
 Não verificado em fonte:
 
@@ -1126,4 +1126,60 @@ Não verificado em fonte:
 - Bulas de adrenalina (Adren), noradrenalina, dopamina, dobutamina, milrinona e fentanil: cópias de agregador, não a bula oficial da Anvisa.
 - Estabilidade das soluções, compatibilidade em Y entre as drogas e resolução das bombas de infusão.
 - Intervalo de 1 a 2 horas da insulina regular subcutânea na transição.
+- Safari e iPhone real (os testes rodam em Chromium).
+
+# Lote 10 de medicamentos: anticonvulsivantes, aciclovir oral e secnidazol na Pediatria (21/12/2026)
+
+Origem: o mesmo pedido de 20/12. Entram 8 itens na Pediatria (de 139 a 147), com a classe nova "Neurologia" (15 classes). Adulto (358) e tópicos (13) não mudam, salvo dois nomes comerciais com registro inativo retirados.
+
+## Medicamentos novos
+
+- **Neurologia** (receita de controle especial, separada da comum, até 3 substâncias por receita): **fenobarbital** (gotas 40 mg/mL e comprimido 100 mg), **valproato** (xarope 50 mg/mL e cápsula 250 mg), **carbamazepina** (suspensão 20 mg/mL), **levetiracetam** (solução 100 mg/mL; dose de adulto a partir de 50 kg) e **oxcarbazepina** (suspensão 60 mg/mL).
+- **Outros** (receita comum): **aciclovir na varicela** (20 mg/kg 4x/dia por 5 dias, máx. 800 mg; a partir de 2 anos), **aciclovir na gengivoestomatite herpética** (15 mg/kg 5x/dia por 7 dias, máx. 200 mg por dose) e **secnidazol** (30 mg/kg em dose única, máx. 2 g).
+- O cartão mostra a faixa de manutenção; a receita sai com a **dose de início**, com teto: carbamazepina 60 mg/dia abaixo de 4 anos, 100 mg/dia de 4 a 11 anos (ou sem idade) e 200 mg/dia a partir de 12 anos; oxcarbazepina 600 mg/dia; fenobarbital 100 mg/dia.
+- Comprimido e cápsula de anticonvulsivante só entram na receita a até 25% da dose escolhida (campo `rx.perto`); fora disso, o cartão manda usar a forma líquida.
+- **Código**: `partesReceita` passou a separar os itens da Pediatria por tipo de receita; `porIdade(i, peso)`; `rx.maxAlvo` e `tetoAlvo` (teto da dose da receita, também no arredondamento do volume e das gotas); campo `marcas` no item, para quando a Pediatria e o adulto têm o mesmo nome e formas diferentes.
+- **Fontes**: bulas Gardenal, Depakene, Tegretol (inclusive a profissional de 11/2025, comprimidos), Keppra, Trileptal, Secnidazol EMS e aciclovir Sandoz (profissional); PCDT de Epilepsia (Portaria Conjunta nº 17/2018, alterada em 2021; a página oficial ainda mostra esta versão); Guia de Vigilância em Saúde, 6ª edição revisada (2024); rótulo americano do aciclovir suspensão; Amir e cols., BMJ 1997 (doi:10.1136/bmj.314.7097.1800, só o resumo); RENAME 2024; RDC Anvisa nº 999/2025 (listas da Portaria 344/98); registros e tabela de preços da Anvisa.
+- **Nomes comerciais** (registro ativo em 21/12/2026): Gardenal, Fenocris; Depakene, Epilenil, Lavie; Tegretol, Uni-Carbamaz; Keppra, Etira; Trileptal, Oxcarb; HPMix (única suspensão de aciclovir), Zovirax (só comprimido). A suspensão de secnidazol só existe como genérico.
+
+## Revisão independente
+
+Dois revisores (conteúdo em fontes; código com 110 mutações). Corrigido:
+
+- **Doses de início acima da bula em peso alto** (carbamazepina até 510 mg/dia, oxcarbazepina até 1.000 mg/dia, fenobarbital até 300 mg/dia no primeiro dia): entraram os tetos acima.
+- **Valproato**: a bula do Depakene contraindica abaixo de 10 anos (agora em etiqueta e nos cuidados, com o uso pelo PCDT declarado fora de bula); deficiência de carnitina, carbapenêmicos, trombocitopenia, hiperamonemia.
+- **Aciclovir**: bula brasileira só acima de 6 anos e sem a varicela; varicela com idade mínima de 2 anos; frase do Guia citada como está (é ambígua quanto à idade); ajuste renal; o teto de 200 mg da gengivoestomatite passou a citar a bula.
+- Carbamazepina: contraindicações e avisos da bula profissional (bloqueio AV, depressão medular, tricíclicos, HLA-B*1502 e HLA-A*3101, agranulocitose, piora de ausência e mioclonia); o comprimido saiu do cartão pediátrico (fica no adulto).
+- Fenobarbital (vitamina D nas gotas, etanol, reações cutâneas), levetiracetam (comportamento, ideação suicida; aviso na receita sem idade abaixo de 10 kg), oxcarbazepina (reações cutâneas), secnidazol (gravidez e amamentação).
+- Marcas: Tecnid e Valpakine (inativos) saíram, também do adulto; Depakote (divalproato) e Tegretol CR saíram do cartão pediátrico.
+- RENAME: o comprimido de aciclovir 200 mg e a cápsula de valproato constam.
+- Código: "Dose máxima atingida" acendia por arredondamento no levetiracetam (79 e 82,5 kg); 5 verificações antigas (lotes 3, 5 e 6) não previam a classe nova.
+
+## Segunda revisão independente (das correções)
+
+Nenhum erro de conta; nenhum item antigo mudou além das duas marcas. Ajustado: frase do aciclovir abaixo de 2 anos (lia-se como indicação de venoso para todo lactente); aviso na linha "Unidades" quando o comprimido de fenobarbital fica abaixo da faixa do cartão; teto de 60 mg/dia da carbamazepina abaixo de 4 anos; Lavie e Uni-Carbamaz. Quatro lacunas de teste fechadas (borda dos 12 anos, aviso do levetiracetam, marcas do adulto, frases do "não verificado").
+
+## Testes
+
+- `testeLote10` (33 verificações): fotografias em `tests/lote10-esperado.json` e `tests/lote10-textos.json`; 62 contas feitas à mão; varredura de 3 a 100 kg da receita líquida contra tabela escrita à mão (4.485 contas); forma sólida "se e somente se" (585 contas); levetiracetam sem "Dose máxima" espúria (4.413 pesos); receita com os 8 itens em 3 partes; 123 trechos dos cuidados; fontes; telas em 390 e 1366 px.
+- Contagens dos lotes 3, 5, 6, 8 e 9 passaram a 147 itens e 15 classes.
+- Suíte inteira: 743 verificações.
+
+## Ficou como está
+
+- Acima de cerca de 33 kg, o cartão do fenobarbital mostra a faixa da criança (3 a 4 mg/kg/dia), maior que a do adulto; a receita fica em 100 mg/dia. O mesmo descompasso (receita abaixo do cartão) vale para carbamazepina e oxcarbazepina, explicado nos cuidados.
+- Valproato: a receita segue a dose inicial por kg da bula (15 mg/kg/dia), que em peso alto passa dos 250 mg/dia do PCDT.
+- A partir de 50 kg a linha de regra do levetiracetam continua "20–60 mg/kg/dia" (a etiqueta explica a dose de adulto).
+- Abaixo de 2 mL o passo de 0,1 mL pode subir a dose em até 20% (carbamazepina em 3 kg).
+- A substância, para o limite de 3 por receita de controle especial, é a primeira palavra do nome ("acido" no valproato).
+- Ficaram de fora: lamotrigina, topiramato, etossuximida, clobazam e fenitoína oral na Pediatria.
+- Próximos lotes: simeticona da Pediatria; marcas herdadas com registro inativo (Adenocard, Solu-Medrol); itens antigos que citam GINA 2025 e GOLD 2026.
+
+Não verificado em fonte:
+
+- Se há PCDT de Epilepsia posterior ao de 2018/2021 em elaboração.
+- Texto integral do ensaio da gengivoestomatite (só o resumo; não se sabe se usou teto por dose).
+- Bula brasileira da suspensão de aciclovir 40 mg/mL (lida só a do paciente, pelo revisor); bulas profissionais do Trileptal e da suspensão do Tegretol.
+- Recomendação americana de origem da frase do Guia sobre varicela (idade de 12 anos).
+- Idade mínima do secnidazol (a bula não traz).
 - Safari e iPhone real (os testes rodam em Chromium).

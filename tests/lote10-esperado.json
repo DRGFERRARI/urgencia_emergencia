@@ -1,0 +1,381 @@
+{
+ "emerg": "PCR e arritmias | Drogas vasoativas | Intubação e sedação | Analgesia e sintomáticos | Cardiovascular | Neurológico | Respiratório e anafilaxia | Metabólico e eletrólitos | Antídotos e reversores | Sangramento",
+ "adulto": {},
+ "ped": {
+  "Fenobarbital oral": {
+   "cat": "Neurologia",
+   "via": "VO",
+   "idadeMin": null,
+   "tags": [
+    "Receita de controle especial",
+    "Não suspender de uma vez"
+   ],
+   "apres": "Gotas 40 mg/mL (1 gota = 1 mg) | Comprimido 100 mg",
+   "aps": [
+    {
+     "4 kg, 3 m": {
+      "cartao": "Dose: 12 – 16 mg | Volume: 0,3 – 0,4 mL | Gotas: 12 – 16 gotas | Frequência: 1x/dia, à noite | Total/dia: 12 – 16 mg",
+      "receita": "1) Fenobarbital 40 mg/mL, solução oral (gotas) //    Dar 12 gotas por via oral 1 vez ao dia, à noite. Uso contínuo: não interromper sem orientação médica."
+     },
+     "12 kg, 36 m": {
+      "cartao": "Dose: 36 – 48 mg | Volume: 0,9 – 1,2 mL | Gotas: 36 – 48 gotas | Frequência: 1x/dia, à noite | Total/dia: 36 – 48 mg",
+      "receita": "1) Fenobarbital 40 mg/mL, solução oral (gotas) //    Dar 36 gotas por via oral 1 vez ao dia, à noite. Uso contínuo: não interromper sem orientação médica."
+     },
+     "30 kg, 108 m": {
+      "cartao": "Dose: 90 – 120 mg | Volume: 2,3 – 3 mL | Gotas: 90 – 120 gotas | Frequência: 1x/dia, à noite | Total/dia: 90 – 120 mg",
+      "receita": "1) Fenobarbital 40 mg/mL, solução oral (gotas) //    Dar 90 gotas por via oral 1 vez ao dia, à noite. Uso contínuo: não interromper sem orientação médica."
+     },
+     "110 kg, 200 m": {
+      "cartao": "Dose: 300 mg | Volume: 7,5 mL | Gotas: 300 gotas | Frequência: 1x/dia, à noite | Total/dia: 300 mg",
+      "receita": "1) Fenobarbital 40 mg/mL, solução oral (gotas) //    Dar 100 gotas por via oral 1 vez ao dia, à noite. Uso contínuo: não interromper sem orientação médica."
+     },
+     "12 kg, sem idade": {
+      "cartao": "Dose: 36 – 48 mg | Volume: 0,9 – 1,2 mL | Gotas: 36 – 48 gotas | Frequência: 1x/dia, à noite | Total/dia: 36 – 48 mg",
+      "receita": "1) Fenobarbital 40 mg/mL, solução oral (gotas) //    Dar 36 gotas por via oral 1 vez ao dia, à noite. Uso contínuo: não interromper sem orientação médica."
+     }
+    },
+    {
+     "4 kg, 3 m": {
+      "cartao": "Dose: 12 – 16 mg | Unidades: não se ajusta a este peso — usar forma líquida | Frequência: 1x/dia, à noite | Total/dia: 12 – 16 mg",
+      "receita": "1) Fenobarbital 100 mg, comprimido //    [esta apresentação não se ajusta a 4 kg — escolher forma líquida]"
+     },
+     "12 kg, 36 m": {
+      "cartao": "Dose: 36 – 48 mg | Unidades: não se ajusta a este peso — usar forma líquida | Frequência: 1x/dia, à noite | Total/dia: 36 – 48 mg",
+      "receita": "1) Fenobarbital 100 mg, comprimido //    [esta apresentação não se ajusta a 12 kg — escolher forma líquida]"
+     },
+     "30 kg, 108 m": {
+      "cartao": "Dose: 90 – 120 mg | Unidades: 1 comprimido (100 mg) | Frequência: 1x/dia, à noite | Total/dia: 90 – 120 mg",
+      "receita": "1) Fenobarbital 100 mg, comprimido //    Tomar 1 comprimido por via oral 1 vez ao dia, à noite. Uso contínuo: não interromper sem orientação médica."
+     },
+     "110 kg, 200 m": {
+      "cartao": "Dose: 300 mg | Unidades: 1 comprimido (100 mg) — dose de início da receita, abaixo desta faixa | Frequência: 1x/dia, à noite | Total/dia: 300 mg",
+      "receita": "1) Fenobarbital 100 mg, comprimido //    Tomar 1 comprimido por via oral 1 vez ao dia, à noite. Uso contínuo: não interromper sem orientação médica."
+     },
+     "12 kg, sem idade": {
+      "cartao": "Dose: 36 – 48 mg | Unidades: não se ajusta a este peso — usar forma líquida | Frequência: 1x/dia, à noite | Total/dia: 36 – 48 mg",
+      "receita": "1) Fenobarbital 100 mg, comprimido //    [esta apresentação não se ajusta a 12 kg — escolher forma líquida]"
+     }
+    }
+   ]
+  },
+  "Ácido valproico / valproato de sódio": {
+   "cat": "Neurologia",
+   "via": "VO",
+   "idadeMin": null,
+   "tags": [
+    "Receita de controle especial",
+    "Bula: contraindicado abaixo de 10 anos",
+    "Menor de 2 anos: risco maior de hepatotoxicidade fatal",
+    "Evitar em meninas e adolescentes que possam engravidar"
+   ],
+   "apres": "Xarope 50 mg/mL (250 mg/5 mL) | Cápsula 250 mg (ácido valproico)",
+   "aps": [
+    {
+     "8 kg, 12 m": {
+      "cartao": "Dose: 40 – 240 mg | Volume: 0,8 – 4,8 mL | Frequência: 12/12 h | Total/dia: 80 – 480 mg",
+      "receita": "1) Valproato de sódio 50 mg/mL, xarope //    Dar 1,2 mL por via oral de 12 em 12 horas, após as refeições. Uso contínuo: não interromper sem orientação médica."
+     },
+     "20 kg, 72 m": {
+      "cartao": "Dose: 100 – 600 mg | Volume: 2 – 12 mL | Frequência: 12/12 h | Total/dia: 200 – 1.200 mg",
+      "receita": "1) Valproato de sódio 50 mg/mL, xarope //    Dar 3 mL por via oral de 12 em 12 horas, após as refeições. Uso contínuo: não interromper sem orientação médica."
+     },
+     "35 kg, 120 m": {
+      "cartao": "Dose: 175 – 1.050 mg | Volume: 3,5 – 21 mL | Frequência: 12/12 h | Total/dia: 350 – 2.100 mg",
+      "receita": "1) Valproato de sódio 50 mg/mL, xarope //    Dar 5,5 mL por via oral de 12 em 12 horas, após as refeições. Uso contínuo: não interromper sem orientação médica."
+     },
+     "60 kg, 180 m": {
+      "cartao": "Dose: 300 – 1.500 mg | Volume: 6 – 30 mL | Frequência: 12/12 h | Total/dia: 600 – 3.000 mg",
+      "receita": "1) Valproato de sódio 50 mg/mL, xarope //    Dar 9 mL por via oral de 12 em 12 horas, após as refeições. Uso contínuo: não interromper sem orientação médica."
+     },
+     "12 kg, sem idade": {
+      "cartao": "Dose: 60 – 360 mg | Volume: 1,2 – 7,2 mL | Frequência: 12/12 h | Total/dia: 120 – 720 mg",
+      "receita": "1) Valproato de sódio 50 mg/mL, xarope //    Dar 1,8 mL por via oral de 12 em 12 horas, após as refeições. Uso contínuo: não interromper sem orientação médica."
+     }
+    },
+    {
+     "8 kg, 12 m": {
+      "cartao": "Dose: 40 – 240 mg | Unidades: não se ajusta a este peso — usar forma líquida | Frequência: 12/12 h | Total/dia: 80 – 480 mg",
+      "receita": "1) Ácido valproico 250 mg, cápsula //    [esta apresentação não se ajusta a 8 kg — escolher forma líquida]"
+     },
+     "20 kg, 72 m": {
+      "cartao": "Dose: 100 – 600 mg | Unidades: não se ajusta a este peso — usar forma líquida | Frequência: 12/12 h | Total/dia: 200 – 1.200 mg",
+      "receita": "1) Ácido valproico 250 mg, cápsula //    [esta apresentação não se ajusta a 20 kg — escolher forma líquida]"
+     },
+     "35 kg, 120 m": {
+      "cartao": "Dose: 175 – 1.050 mg | Unidades: 1 cápsula (250 mg) | Frequência: 12/12 h | Total/dia: 350 – 2.100 mg",
+      "receita": "1) Ácido valproico 250 mg, cápsula //    Tomar 1 cápsula por via oral de 12 em 12 horas, após as refeições. Uso contínuo: não interromper sem orientação médica."
+     },
+     "60 kg, 180 m": {
+      "cartao": "Dose: 300 – 1.500 mg | Unidades: 2 cápsulas (500 mg) | Frequência: 12/12 h | Total/dia: 600 – 3.000 mg",
+      "receita": "1) Ácido valproico 250 mg, cápsula //    Tomar 2 cápsulas por via oral de 12 em 12 horas, após as refeições. Uso contínuo: não interromper sem orientação médica."
+     },
+     "12 kg, sem idade": {
+      "cartao": "Dose: 60 – 360 mg | Unidades: não se ajusta a este peso — usar forma líquida | Frequência: 12/12 h | Total/dia: 120 – 720 mg",
+      "receita": "1) Ácido valproico 250 mg, cápsula //    [esta apresentação não se ajusta a 12 kg — escolher forma líquida]"
+     }
+    }
+   ]
+  },
+  "Carbamazepina": {
+   "cat": "Neurologia",
+   "via": "VO",
+   "idadeMin": 1,
+   "tags": [
+    "Receita de controle especial",
+    "Erupção na pele: suspender e reavaliar",
+    "Pode piorar crises de ausência e mioclônicas"
+   ],
+   "apres": "Suspensão oral 20 mg/mL (2%)",
+   "aps": [
+    {
+     "3.5 kg, 0.5 m": {
+      "cartao": "Dose: 5,8 – 23,3 mg | Volume: 0,29 – 1,2 mL | Frequência: 8/8 h | Total/dia: 17,5 – 70 mg",
+      "receita": "1) Carbamazepina 20 mg/mL, suspensão oral //    Dar 0,3 mL por via oral de 8 em 8 horas, durante ou após as refeições. Uso contínuo: não interromper sem orientação médica. //    [ATENÇÃO: abaixo da idade mínima (1 mês)]"
+     },
+     "18 kg, 60 m": {
+      "cartao": "Dose: 30 – 120 mg | Volume: 1,5 – 6 mL | Frequência: 8/8 h | Total/dia: 90 – 360 mg",
+      "receita": "1) Carbamazepina 20 mg/mL, suspensão oral //    Dar 1,5 mL por via oral de 8 em 8 horas, durante ou após as refeições. Uso contínuo: não interromper sem orientação médica."
+     },
+     "40 kg, 144 m": {
+      "cartao": "Dose: 66,7 – 267 mg | Volume: 3,3 – 13,3 mL | Frequência: 8/8 h | Total/dia: 200 – 800 mg",
+      "receita": "1) Carbamazepina 20 mg/mL, suspensão oral //    Dar 3 mL por via oral de 8 em 8 horas, durante ou após as refeições. Uso contínuo: não interromper sem orientação médica."
+     },
+     "60 kg, 180 m": {
+      "cartao": "Dose: 100 – 333 mg | Volume: 5 – 16,7 mL | Frequência: 8/8 h | Total/dia: 300 – 1.000 mg",
+      "receita": "1) Carbamazepina 20 mg/mL, suspensão oral //    Dar 3 mL por via oral de 8 em 8 horas, durante ou após as refeições. Uso contínuo: não interromper sem orientação médica."
+     },
+     "12 kg, sem idade": {
+      "cartao": "Dose: 20 – 80 mg | Volume: 1 – 4 mL | Frequência: 8/8 h | Total/dia: 60 – 240 mg",
+      "receita": "1) Carbamazepina 20 mg/mL, suspensão oral //    Dar 1 mL por via oral de 8 em 8 horas, durante ou após as refeições. Uso contínuo: não interromper sem orientação médica."
+     }
+    }
+   ]
+  },
+  "Levetiracetam": {
+   "cat": "Neurologia",
+   "via": "VO",
+   "idadeMin": 1,
+   "tags": [
+    "Receita de controle especial",
+    "A partir de 50 kg: dose de adulto"
+   ],
+   "apres": "Solução oral 100 mg/mL",
+   "aps": [
+    {
+     "5 kg, 4 m": {
+      "cartao": "Dose: 35 – 105 mg | Volume: 0,35 – 1,1 mL | Frequência: 12/12 h | Total/dia: 70 – 210 mg",
+      "receita": "1) Levetiracetam 100 mg/mL, solução oral //    Dar 0,4 mL por via oral de 12 em 12 horas. Uso contínuo: não interromper sem orientação médica."
+     },
+     "8 kg, 6 m": {
+      "cartao": "Dose: 80 – 240 mg | Volume: 0,8 – 2,4 mL | Frequência: 12/12 h | Total/dia: 160 – 480 mg",
+      "receita": "1) Levetiracetam 100 mg/mL, solução oral //    Dar 0,8 mL por via oral de 12 em 12 horas. Uso contínuo: não interromper sem orientação médica."
+     },
+     "12 kg, 36 m": {
+      "cartao": "Dose: 120 – 360 mg | Volume: 1,2 – 3,6 mL | Frequência: 12/12 h | Total/dia: 240 – 720 mg",
+      "receita": "1) Levetiracetam 100 mg/mL, solução oral //    Dar 1,2 mL por via oral de 12 em 12 horas. Uso contínuo: não interromper sem orientação médica."
+     },
+     "49.5 kg, 150 m": {
+      "cartao": "Dose: 495 – 1.485 mg | Volume: 5 – 14,9 mL | Frequência: 12/12 h | Total/dia: 990 – 2.970 mg",
+      "receita": "1) Levetiracetam 100 mg/mL, solução oral //    Dar 5 mL por via oral de 12 em 12 horas. Uso contínuo: não interromper sem orientação médica."
+     },
+     "50 kg, 150 m": {
+      "cartao": "Dose: 500 – 1.500 mg | Volume: 5 – 15 mL | Frequência: 12/12 h | Total/dia: 1.000 – 3.000 mg",
+      "receita": "1) Levetiracetam 100 mg/mL, solução oral //    Dar 5 mL por via oral de 12 em 12 horas. Uso contínuo: não interromper sem orientação médica."
+     },
+     "80 kg, 200 m": {
+      "cartao": "Dose: 500 – 1.500 mg | Volume: 5 – 15 mL | Frequência: 12/12 h | Total/dia: 1.000 – 3.000 mg",
+      "receita": "1) Levetiracetam 100 mg/mL, solução oral //    Dar 5 mL por via oral de 12 em 12 horas. Uso contínuo: não interromper sem orientação médica."
+     },
+     "12 kg, sem idade": {
+      "cartao": "Dose: 120 – 360 mg | Volume: 1,2 – 3,6 mL | Frequência: 12/12 h | Total/dia: 240 – 720 mg",
+      "receita": "1) Levetiracetam 100 mg/mL, solução oral //    Dar 1,2 mL por via oral de 12 em 12 horas. Uso contínuo: não interromper sem orientação médica."
+     }
+    }
+   ]
+  },
+  "Oxcarbazepina": {
+   "cat": "Neurologia",
+   "via": "VO",
+   "idadeMin": 1,
+   "tags": [
+    "Receita de controle especial",
+    "Alergia à carbamazepina: 1 em 4 reage também"
+   ],
+   "apres": "Suspensão oral 60 mg/mL",
+   "aps": [
+    {
+     "5 kg, 3 m": {
+      "cartao": "Dose: 20 – 115 mg | Volume: 0,33 – 1,9 mL | Frequência: 12/12 h | Total/dia: 40 – 230 mg",
+      "receita": "1) Oxcarbazepina 60 mg/mL, suspensão oral //    Dar 0,3 mL por via oral de 12 em 12 horas. Uso contínuo: não interromper sem orientação médica."
+     },
+     "25 kg, 96 m": {
+      "cartao": "Dose: 100 – 575 mg | Volume: 1,7 – 9,6 mL | Frequência: 12/12 h | Total/dia: 200 – 1.150 mg",
+      "receita": "1) Oxcarbazepina 60 mg/mL, suspensão oral //    Dar 1,7 mL por via oral de 12 em 12 horas. Uso contínuo: não interromper sem orientação médica."
+     },
+     "60 kg, 180 m": {
+      "cartao": "Dose: 240 – 1.200 mg | Volume: 4 – 20 mL | Frequência: 12/12 h | Total/dia: 480 – 2.400 mg",
+      "receita": "1) Oxcarbazepina 60 mg/mL, suspensão oral //    Dar 4 mL por via oral de 12 em 12 horas. Uso contínuo: não interromper sem orientação médica."
+     },
+     "12 kg, sem idade": {
+      "cartao": "Dose: 48 – 276 mg | Volume: 0,8 – 4,6 mL | Frequência: 12/12 h | Total/dia: 96 – 552 mg",
+      "receita": "1) Oxcarbazepina 60 mg/mL, suspensão oral //    Dar 0,8 mL por via oral de 12 em 12 horas. Uso contínuo: não interromper sem orientação médica."
+     }
+    }
+   ]
+  },
+  "Aciclovir — varicela": {
+   "cat": "Outros",
+   "via": "VO",
+   "idadeMin": 24,
+   "tags": [
+    "Não é rotina na criança saudável: ver indicações",
+    "Começar nas primeiras 24 horas do exantema"
+   ],
+   "apres": "Suspensão 40 mg/mL (200 mg/5 mL) | Comprimido 200 mg | Comprimido 400 mg",
+   "aps": [
+    {
+     "10 kg, 24 m": {
+      "cartao": "Dose: 200 mg | Volume: 5 mL | Frequência: 6/6 h por 5 dias | Total/dia: 800 mg",
+      "receita": "1) Aciclovir 40 mg/mL, suspensão oral — 100 mL no total //    Dar 5 mL por via oral de 6 em 6 horas por 5 dias."
+     },
+     "12 kg, 36 m": {
+      "cartao": "Dose: 240 mg | Volume: 6 mL | Frequência: 6/6 h por 5 dias | Total/dia: 960 mg",
+      "receita": "1) Aciclovir 40 mg/mL, suspensão oral — 120 mL no total //    Dar 6 mL por via oral de 6 em 6 horas por 5 dias."
+     },
+     "20 kg, 72 m": {
+      "cartao": "Dose: 400 mg | Volume: 10 mL | Frequência: 6/6 h por 5 dias | Total/dia: 1.600 mg",
+      "receita": "1) Aciclovir 40 mg/mL, suspensão oral — 200 mL no total //    Dar 10 mL por via oral de 6 em 6 horas por 5 dias."
+     },
+     "45 kg, 150 m": {
+      "cartao": "Dose: 800 mg | Volume: 20 mL | Frequência: 6/6 h por 5 dias | Total/dia: 3.200 mg",
+      "receita": "1) Aciclovir 40 mg/mL, suspensão oral — 400 mL no total //    Dar 20 mL por via oral de 6 em 6 horas por 5 dias."
+     },
+     "12 kg, sem idade": {
+      "cartao": "Dose: 240 mg | Volume: 6 mL | Frequência: 6/6 h por 5 dias | Total/dia: 960 mg",
+      "receita": "1) Aciclovir 40 mg/mL, suspensão oral — 120 mL no total //    Dar 6 mL por via oral de 6 em 6 horas por 5 dias."
+     }
+    },
+    {
+     "10 kg, 24 m": {
+      "cartao": "Dose: 200 mg | Unidades: 1 comprimido (200 mg) | Frequência: 6/6 h por 5 dias | Total/dia: 800 mg",
+      "receita": "1) Aciclovir 200 mg, comprimido — 20 comprimidos //    Tomar 1 comprimido por via oral de 6 em 6 horas por 5 dias."
+     },
+     "12 kg, 36 m": {
+      "cartao": "Dose: 240 mg | Unidades: não se ajusta a este peso — usar forma líquida | Frequência: 6/6 h por 5 dias | Total/dia: 960 mg",
+      "receita": "1) Aciclovir 200 mg, comprimido //    [esta apresentação não se ajusta a 12 kg — escolher forma líquida]"
+     },
+     "20 kg, 72 m": {
+      "cartao": "Dose: 400 mg | Unidades: 2 comprimidos (400 mg) | Frequência: 6/6 h por 5 dias | Total/dia: 1.600 mg",
+      "receita": "1) Aciclovir 200 mg, comprimido — 40 comprimidos //    Tomar 2 comprimidos por via oral de 6 em 6 horas por 5 dias."
+     },
+     "45 kg, 150 m": {
+      "cartao": "Dose: 800 mg | Unidades: 4 comprimidos (800 mg) | Frequência: 6/6 h por 5 dias | Total/dia: 3.200 mg",
+      "receita": "1) Aciclovir 200 mg, comprimido — 80 comprimidos //    Tomar 4 comprimidos por via oral de 6 em 6 horas por 5 dias."
+     },
+     "12 kg, sem idade": {
+      "cartao": "Dose: 240 mg | Unidades: não se ajusta a este peso — usar forma líquida | Frequência: 6/6 h por 5 dias | Total/dia: 960 mg",
+      "receita": "1) Aciclovir 200 mg, comprimido //    [esta apresentação não se ajusta a 12 kg — escolher forma líquida]"
+     }
+    },
+    {
+     "10 kg, 24 m": {
+      "cartao": "Dose: 200 mg | Unidades: não se ajusta a este peso — usar forma líquida | Frequência: 6/6 h por 5 dias | Total/dia: 800 mg",
+      "receita": "1) Aciclovir 400 mg, comprimido //    [esta apresentação não se ajusta a 10 kg — escolher forma líquida]"
+     },
+     "12 kg, 36 m": {
+      "cartao": "Dose: 240 mg | Unidades: não se ajusta a este peso — usar forma líquida | Frequência: 6/6 h por 5 dias | Total/dia: 960 mg",
+      "receita": "1) Aciclovir 400 mg, comprimido //    [esta apresentação não se ajusta a 12 kg — escolher forma líquida]"
+     },
+     "20 kg, 72 m": {
+      "cartao": "Dose: 400 mg | Unidades: 1 comprimido (400 mg) | Frequência: 6/6 h por 5 dias | Total/dia: 1.600 mg",
+      "receita": "1) Aciclovir 400 mg, comprimido — 20 comprimidos //    Tomar 1 comprimido por via oral de 6 em 6 horas por 5 dias."
+     },
+     "45 kg, 150 m": {
+      "cartao": "Dose: 800 mg | Unidades: 2 comprimidos (800 mg) | Frequência: 6/6 h por 5 dias | Total/dia: 3.200 mg",
+      "receita": "1) Aciclovir 400 mg, comprimido — 40 comprimidos //    Tomar 2 comprimidos por via oral de 6 em 6 horas por 5 dias."
+     },
+     "12 kg, sem idade": {
+      "cartao": "Dose: 240 mg | Unidades: não se ajusta a este peso — usar forma líquida | Frequência: 6/6 h por 5 dias | Total/dia: 960 mg",
+      "receita": "1) Aciclovir 400 mg, comprimido //    [esta apresentação não se ajusta a 12 kg — escolher forma líquida]"
+     }
+    }
+   ]
+  },
+  "Aciclovir — gengivoestomatite herpética": {
+   "cat": "Outros",
+   "via": "VO",
+   "idadeMin": 12,
+   "tags": [
+    "Começar nas primeiras 72 horas"
+   ],
+   "apres": "Suspensão 40 mg/mL (200 mg/5 mL) | Comprimido 200 mg",
+   "aps": [
+    {
+     "8 kg, 11 m": {
+      "cartao": "Dose: 120 mg | Volume: 3 mL | Frequência: 5x/dia por 7 dias | Total/dia: 600 mg",
+      "receita": "1) Aciclovir 40 mg/mL, suspensão oral — 105 mL no total //    Dar 3 mL por via oral 5 vezes ao dia (a cada 4 horas, sem a dose da madrugada), por 7 dias. //    [ATENÇÃO: abaixo da idade mínima (1 ano)]"
+     },
+     "12 kg, 36 m": {
+      "cartao": "Dose: 180 mg | Volume: 4,5 mL | Frequência: 5x/dia por 7 dias | Total/dia: 900 mg",
+      "receita": "1) Aciclovir 40 mg/mL, suspensão oral — 158 mL no total //    Dar 4,5 mL por via oral 5 vezes ao dia (a cada 4 horas, sem a dose da madrugada), por 7 dias."
+     },
+     "20 kg, 72 m": {
+      "cartao": "Dose: 200 mg | Volume: 5 mL | Frequência: 5x/dia por 7 dias | Total/dia: 1.000 mg",
+      "receita": "1) Aciclovir 40 mg/mL, suspensão oral — 175 mL no total //    Dar 5 mL por via oral 5 vezes ao dia (a cada 4 horas, sem a dose da madrugada), por 7 dias."
+     },
+     "12 kg, sem idade": {
+      "cartao": "Dose: 180 mg | Volume: 4,5 mL | Frequência: 5x/dia por 7 dias | Total/dia: 900 mg",
+      "receita": "1) Aciclovir 40 mg/mL, suspensão oral — 158 mL no total //    Dar 4,5 mL por via oral 5 vezes ao dia (a cada 4 horas, sem a dose da madrugada), por 7 dias."
+     }
+    },
+    {
+     "8 kg, 11 m": {
+      "cartao": "Dose: 120 mg | Unidades: não se ajusta a este peso — usar forma líquida | Frequência: 5x/dia por 7 dias | Total/dia: 600 mg",
+      "receita": "1) Aciclovir 200 mg, comprimido //    [esta apresentação não se ajusta a 8 kg — escolher forma líquida] //    [ATENÇÃO: abaixo da idade mínima (1 ano)]"
+     },
+     "12 kg, 36 m": {
+      "cartao": "Dose: 180 mg | Unidades: não se ajusta a este peso — usar forma líquida | Frequência: 5x/dia por 7 dias | Total/dia: 900 mg",
+      "receita": "1) Aciclovir 200 mg, comprimido //    [esta apresentação não se ajusta a 12 kg — escolher forma líquida]"
+     },
+     "20 kg, 72 m": {
+      "cartao": "Dose: 200 mg | Unidades: 1 comprimido (200 mg) | Frequência: 5x/dia por 7 dias | Total/dia: 1.000 mg",
+      "receita": "1) Aciclovir 200 mg, comprimido — 35 comprimidos //    Tomar 1 comprimido por via oral 5 vezes ao dia (a cada 4 horas, sem a dose da madrugada), por 7 dias."
+     },
+     "12 kg, sem idade": {
+      "cartao": "Dose: 180 mg | Unidades: não se ajusta a este peso — usar forma líquida | Frequência: 5x/dia por 7 dias | Total/dia: 900 mg",
+      "receita": "1) Aciclovir 200 mg, comprimido //    [esta apresentação não se ajusta a 12 kg — escolher forma líquida]"
+     }
+    }
+   ]
+  },
+  "Secnidazol": {
+   "cat": "Outros",
+   "via": "VO",
+   "idadeMin": null,
+   "tags": [
+    "Frasco de 15 mL serve até 15 kg; o de 30 mL, até 30 kg"
+   ],
+   "apres": "Pó para suspensão oral 30 mg/mL (frascos de 15 e de 30 mL)",
+   "aps": [
+    {
+     "12 kg, 36 m": {
+      "cartao": "Dose: 360 mg | Volume: 12 mL | Frequência: dose única | Total/dia: 360 mg",
+      "receita": "1) Secnidazol 30 mg/mL, pó para suspensão oral //    Dar 12 mL por via oral em dose única, à noite, após a refeição."
+     },
+     "30 kg, 108 m": {
+      "cartao": "Dose: 900 mg | Volume: 30 mL | Frequência: dose única | Total/dia: 900 mg",
+      "receita": "1) Secnidazol 30 mg/mL, pó para suspensão oral //    Dar 30 mL por via oral em dose única, à noite, após a refeição."
+     },
+     "70 kg, 200 m": {
+      "cartao": "Dose: 2.000 mg | Volume: 66,7 mL | Frequência: dose única | Total/dia: 2.000 mg",
+      "receita": "1) Secnidazol 30 mg/mL, pó para suspensão oral //    Dar 66,5 mL por via oral em dose única, à noite, após a refeição."
+     },
+     "12 kg, sem idade": {
+      "cartao": "Dose: 360 mg | Volume: 12 mL | Frequência: dose única | Total/dia: 360 mg",
+      "receita": "1) Secnidazol 30 mg/mL, pó para suspensão oral //    Dar 12 mL por via oral em dose única, à noite, após a refeição."
+     }
+    }
+   ]
+  }
+ }
+}

@@ -2229,7 +2229,7 @@ async function testeLote3(browser) {
   checa("lote 3: cardiovasculares orais têm receita em todas as apresentações, nenhuma de controle especial", r.semRx.length === 0 && r.ctrl.length === 0, r.semRx.concat(r.ctrl).join(", "));
   checa("lote 3: itens de emergência nas classes de emergência e os demais fora delas (Cardiovascular oral)", r.emergFora.length === 0 && r.catsAlta === "Cardiovascular oral", r.emergFora.join(", ") + " / " + r.catsAlta);
   checa("lote 3 não cria classe nova no adulto (seguem 28)", r.nCats === 28, String(r.nCats));
-  checa("lote 3, Pediatria: classe nova de sedação e intubação, antes da Emergência (a de infusão contínua veio no lote 9)", r.catsPed === "Analgésicos | Antibióticos VO | Antibióticos IV/IM | Anti-histamínicos | Antieméticos | Corticoides | Inalatórios | Respiratório | Sedação e intubação | Emergência | Infusão contínua | Hidratação | Outros | Olhos, ouvidos e pele" && r.iot === "Fentanil, Cetamina, Midazolam — sedação, Etomidato, Rocurônio, Succinilcolina", r.catsPed + " / " + r.iot);
+  checa("lote 3, Pediatria: classe nova de sedação e intubação, antes da Emergência (a de infusão contínua veio no lote 9 e a de neurologia no lote 10)", r.catsPed === "Analgésicos | Antibióticos VO | Antibióticos IV/IM | Anti-histamínicos | Antieméticos | Corticoides | Inalatórios | Respiratório | Sedação e intubação | Emergência | Infusão contínua | Hidratação | Outros | Neurologia | Olhos, ouvidos e pele" && r.iot === "Fentanil, Cetamina, Midazolam — sedação, Etomidato, Rocurônio, Succinilcolina", r.catsPed + " / " + r.iot);
   checa("lote 3, Pediatria: os 17 itens são de uso na unidade e não têm receita", r.pedSemUnid.length === 0, r.pedSemUnid.join(", "));
   checa("tiopental: o rótulo da linha troca de 5 mg/kg para máx. 1 g só quando a regra passa de 1 g", r.tioRotulo === "5 MG/KG | MÁX. 1 G", r.tioRotulo);
   checa("lote 3, adulto: linha por kg não aparece sem peso e o item pede o peso", r.semPeso.length === 0, r.semPeso.join(", "));
@@ -2718,9 +2718,9 @@ async function testeLote5(browser) {
   checa("lote 5: de 0 a 17 anos e em 8 pesos, cartão e receita sem texto quebrado, e a quantidade e a frequência da receita estão no cartão da mesma idade", r.varre.length === 0 && r.nVarre === 24 * 217 * 8 && r.nQtd === 30480 && r.nFreq === 33840, r.nVarre + " casos, " + r.nQtd + " quantidades, " + r.nFreq + " frequências; " + r.varre.slice(0, 4).join(" || "));
   checa("lote 5: toda apresentação tem receita, na via de uso do item (oral, inalatório, nasal, oftálmico, otológico, tópico)", r.semRx.length === 0 && r.uso.length === 0, r.semRx.concat(r.uso).join(", "));
   checa("lote 5: todos os itens têm nome comercial, cuidados, fonte e situação na RENAME", r.semMarca.length === 0 && r.vazios.length === 0, r.semMarca.concat(r.vazios).join(", "));
-  checa("lote 5: os itens ficam em Analgésicos, Anti-histamínicos, Respiratório e na classe nova, que entra depois de Outros", r.cats === "Analgésicos | Anti-histamínicos | Respiratório | Olhos, ouvidos e pele" && /\| Outros \| Olhos, ouvidos e pele$/.test(r.catsMed), r.cats + " / " + r.catsMed);
+  checa("lote 5: os itens ficam em Analgésicos, Anti-histamínicos, Respiratório e na classe nova, que é a última e entra depois de Outros (a Neurologia do lote 10 fica entre as duas)", r.cats === "Analgésicos | Anti-histamínicos | Respiratório | Olhos, ouvidos e pele" && /\| Outros \| Neurologia \| Olhos, ouvidos e pele$/.test(r.catsMed), r.cats + " / " + r.catsMed);
   checa("lote 5: a classe nova tem os 6 itens revisados, na ordem", r.novaClasse === "Tobramicina colírio; Cetotifeno colírio; Ciprofloxacino + hidrocortisona otológico; Lidocaína + prilocaína; Desonida creme; Mometasona creme", r.novaClasse);
-  checa("lote 5: a Pediatria tem 139 itens (111 até o lote 5, mais os 15 do lote 6, os 5 do lote 8 e os 8 do lote 9) e 13 tópicos, e o adulto tem 358 (340 até o lote 6, mais os 14 do lote 7 e os 4 do lote 8)", r.nMeds === 139 && r.nTop === 13 && r.nAdulto === 358, r.nMeds + " / " + r.nTop + " / " + r.nAdulto);
+  checa("lote 5: a Pediatria tem 147 itens (111 até o lote 5, mais os 15 do lote 6, os 5 do lote 8, os 8 do lote 9 e os 8 do lote 10) e 13 tópicos, e o adulto tem 358 (340 até o lote 6, mais os 14 do lote 7 e os 4 do lote 8)", r.nMeds === 147 && r.nTop === 13 && r.nAdulto === 358, r.nMeds + " / " + r.nTop + " / " + r.nAdulto);
   checa("lote 5: todos os itens aparecem em Uso domiciliar", r.domi.length === 0, r.domi.join(", "));
   checa("lote 5: os 3 tópicos têm descrição, grupo TÓPICO, texto de receita e nome comercial", r.top === "true,true,true", r.top);
   checa("lote 5: nenhuma chave de nome comercial sem item correspondente", r.marcasOrfas.length === 0, r.marcasOrfas.join(", "));
@@ -2730,7 +2730,7 @@ async function testeLote5(browser) {
   /* Na tela */
   await page.click("#modoPed"); await page.fill("#peso", "20"); await page.fill("#idade", "5");
   const chips = await page.locator("#chips .chip").allInnerTexts();
-  checa("lote 5 na tela: a classe Olhos, ouvidos e pele aparece entre Outros e Tópicos", chips.indexOf("Olhos, ouvidos e pele") === chips.indexOf("Outros") + 1 && chips.indexOf("Tópicos") === chips.indexOf("Olhos, ouvidos e pele") + 1, chips.join(" | "));
+  checa("lote 5 na tela: a classe Olhos, ouvidos e pele aparece depois de Outros e de Neurologia (lote 10) e logo antes de Tópicos", chips.indexOf("Neurologia") === chips.indexOf("Outros") + 1 && chips.indexOf("Olhos, ouvidos e pele") === chips.indexOf("Neurologia") + 1 && chips.indexOf("Tópicos") === chips.indexOf("Olhos, ouvidos e pele") + 1, chips.join(" | "));
   await page.locator("#chips .chip", { hasText: "Olhos, ouvidos e pele" }).click(); await page.waitForTimeout(250);
   const itens = await page.locator("#rol .it .nm").allInnerTexts();
   checa("lote 5 na tela: a classe nova lista os 6 itens", itens.join("; ") === "Tobramicina colírio; Cetotifeno colírio; Ciprofloxacino + hidrocortisona otológico; Lidocaína + prilocaína; Desonida creme; Mometasona creme", itens.join("; "));
@@ -3070,11 +3070,11 @@ async function testeLote6(browser) {
   checa("lote 6: cartão, conduta e receita só mudam nas idades da lista de degraus", r.degraus.length === 0, r.degraus.slice(0, 6).join(" || "));
   checa("lote 6: os 12 injetáveis não têm receita e ganham botão de conduta; os 3 orais têm receita de uso oral e não ganham botão de conduta", r.estr.length === 0, r.estr.join(", "));
   checa("lote 6: os 3 orais ficam juntos depois da cefadroxila e os 12 injetáveis depois da penicilina cristalina, antes dos anti-histamínicos", r.ordem === "true,true,true,true,true,true,true,true,true,true,true,true,true,true,true / Cefadroxila; Penicilina benzatina; Penicilina cristalina; Dexclorfeniramina", r.ordem);
-  checa("lote 6: nenhuma classe nova na Pediatria (a de infusão contínua veio no lote 9)", r.cats === "Antibióticos VO | Antibióticos IV/IM // Analgésicos | Antibióticos VO | Antibióticos IV/IM | Anti-histamínicos | Antieméticos | Corticoides | Inalatórios | Respiratório | Sedação e intubação | Emergência | Infusão contínua | Hidratação | Outros | Olhos, ouvidos e pele", r.cats);
-  checa("lote 6: a Pediatria passa a 126 itens (139 com os 5 do lote 8 e os 8 do lote 9); tópicos (13) não mudam e o adulto tem 358 (340 até o lote 6, mais os 14 do lote 7 e os 4 do lote 8; item novo entra na lista do seu lote e na fotografia)", r.n === "139/13/358", r.n);
+  checa("lote 6: nenhuma classe nova na Pediatria (a de infusão contínua veio no lote 9 e a de neurologia no lote 10)", r.cats === "Antibióticos VO | Antibióticos IV/IM // Analgésicos | Antibióticos VO | Antibióticos IV/IM | Anti-histamínicos | Antieméticos | Corticoides | Inalatórios | Respiratório | Sedação e intubação | Emergência | Infusão contínua | Hidratação | Outros | Neurologia | Olhos, ouvidos e pele", r.cats);
+  checa("lote 6: a Pediatria passa a 126 itens (147 com os 5 do lote 8, os 8 do lote 9 e os 8 do lote 10); tópicos (13) não mudam e o adulto tem 358 (340 até o lote 6, mais os 14 do lote 7 e os 4 do lote 8; item novo entra na lista do seu lote e na fotografia)", r.n === "147/13/358", r.n);
   checa("lote 6: nenhuma chave de nome comercial sem item correspondente", r.marcasOrfas.length === 0, r.marcasOrfas.join(", "));
   checa("lote 6: a receita do cefaclor avisa a idade mínima abaixo de 1 mês, e só abaixo", r.aviso === "true,false", r.aviso);
-  checa("lote 6: a busca na Pediatria acha cada item pelo nome comercial com registro ativo (e não acha mais por Flagyl, Zovirax e Amicilon nos injetáveis)", r.busca === "ceclor = Cefaclor | vibramicina = Doxiciclina — febre maculosa | rifaldin = Rifampicina — contato de meningite | kefazol = Cefazolina | clocef = Cefepima | kefadim = Ceftazidima | clafordil = Cefotaxima | vancoson = Vancomicina | meronem = Meropenem; Meropenem — meningite | tazocin = Piperacilina + tazobactam | ampctan = Ampicilina + sulbactam | metronack = Metronidazol injetável | uni-vir = Aciclovir injetável | flagyl = Metronidazol — giardíase; Metronidazol — amebíase | zovirax =  | amicilon = ", r.busca);
+  checa("lote 6: a busca na Pediatria acha cada item pelo nome comercial com registro ativo (e não acha mais por Flagyl, Zovirax e Amicilon nos injetáveis: Zovirax só acha o aciclovir oral do lote 10)", r.busca === "ceclor = Cefaclor | vibramicina = Doxiciclina — febre maculosa | rifaldin = Rifampicina — contato de meningite | kefazol = Cefazolina | clocef = Cefepima | kefadim = Ceftazidima | clafordil = Cefotaxima | vancoson = Vancomicina | meronem = Meropenem; Meropenem — meningite | tazocin = Piperacilina + tazobactam | ampctan = Ampicilina + sulbactam | metronack = Metronidazol injetável | uni-vir = Aciclovir injetável | flagyl = Metronidazol — giardíase; Metronidazol — amebíase | zovirax = Aciclovir — varicela; Aciclovir — gengivoestomatite herpética | amicilon = ", r.busca);
   checa("lote 6, receita: os 3 orais saem numa parte só, de uso oral, com numeração seguida", r.partes.length === 1 && /^Receita :: USO ORAL\n\n1\) Cefaclor 250 mg\/5 mL, suspensão oral — 150 mL no total\n   Dar 5 mL por via oral de 8 em 8 horas por 10 dias\.\n\n2\) Doxiciclina 100 mg, comprimido solúvel\n   Dissolver 1 comprimido em 50 mL de água medidos com a seringa, mexer bem e dar 22 mL logo em seguida, por via oral, de 12 em 12 horas; desprezar o resto e preparar de novo a cada dose\. Manter por 7 dias e, se a febre demorar a ceder, até completar 3 dias sem febre \(para 7 dias, 14 comprimidos\)\.[^\n]*\n\n3\) Rifampicina 20 mg\/mL, suspensão oral\n   Dar 10 mL por via oral, em jejum, de 12 em 12 horas por 2 dias \(4 doses\)\.$/.test(r.partes[0]), JSON.stringify(r.partes));
   /* Na tela */
   await page.click("#modoPed"); await page.fill("#peso", "20"); await page.selectOption("#idadeUn", "a"); await page.fill("#idade", "6");
@@ -3382,7 +3382,7 @@ async function testeLote7(browser) {
   checa("lote 7: volume entre colchetes só na polimixina B, que declara o que não foi verificado; imipenem e sulfametoxazol + trimetoprima declaram outro ponto", r.colchete === "Polimixina B" && r.nv === "Imipenem + cilastatina | Polimixina B | Sulfametoxazol + trimetoprima injetável", r.colchete + " / " + r.nv);
   checa("lote 7: nenhum campo fora dos que a fotografia e as listas conferem", r.camposFora.length === 0, r.camposFora.join("; "));
   checa("lote 7: os injetáveis entram juntos depois da azitromicina injetável e os orais depois do itraconazol, na ordem revisada", r.ordem === "Azitromicina injetável >  // Itraconazol > ", r.ordem);
-  checa("lote 7: o adulto passa de 340 para 354 itens (358 com os 4 do lote 8), sem classe nova (28); Pediatria (139 com os lotes 8 e 9) e tópicos (13) não mudam (item novo entra na lista LOTE7 e na fotografia)", r.n === "139/13/358" && r.nCats === 28, r.n + " / " + r.nCats);
+  checa("lote 7: o adulto passa de 340 para 354 itens (358 com os 4 do lote 8), sem classe nova (28); Pediatria (147 com os lotes 8, 9 e 10) e tópicos (13) não mudam (item novo entra na lista LOTE7 e na fotografia)", r.n === "147/13/358" && r.nCats === 28, r.n + " / " + r.nCats);
   checa("lote 7: nenhuma chave de nome comercial sem item correspondente", r.marcasOrfas.length === 0, r.marcasOrfas.join(", "));
   checa("lote 7: a busca pelo nome comercial acha o item certo (Avalox só no comprimido; Zyvox só na bolsa; Adiloz só no comprimido)", r.busca === "invanz = Ertapenem | targocid = Teicoplanina | zyvox = Linezolida injetável | adiloz = Linezolida | polixil b = Polimixina B | bac-sulfitrin = Sulfametoxazol + trimetoprima injetável | avalox = Moxifloxacino | doclaxin = Amoxicilina + clavulanato injetável | keroxime = Cefuroxima injetável | tiepem = Imipenem + cilastatina | kefadim = Ceftazidima | clafordil = Cefotaxima | moxicris = Moxifloxacino injetável | teiplan = Teicoplanina", r.busca);
   checa("lote 7, sulfametoxazol + trimetoprima de 30 a 300 kg: dose em meias ampolas, mL, ampolas, mg/kg/dia e glicose batem com a conta refeita; pneumocistose nunca abaixo de 15 nem acima de 20 mg/kg/dia, com aviso quando passa de 960 mg/dia; urinária entre 8 e 10 mg/kg/dia de 40 kg até o teto de 480 mg por dose (abaixo de 40 kg a meia ampola não deixa: a linha mostra o valor real)", r.smx.length === 0 && r.nSmx === 1082, r.nSmx + " linhas; " + r.smx.slice(0, 4).join(" || "));
@@ -3718,7 +3718,7 @@ async function testeLote8(browser) {
   checa("lote 8: os 4 itens de adulto ficam fora das classes de emergência, têm receita de uso oral sem controle especial, não têm linha de conduta nem dependem do peso", r.emerg.length === 0 && r.comLinha.length === 0 && r.semRx.length === 0 && r.usoFora.length === 0 && r.pedePeso.length === 0, [r.emerg, r.comLinha, r.semRx, r.usoFora, r.pedePeso].map(x => x.join(", ")).join(" / "));
   checa("lote 8: nenhum item sem indicação, cuidados, fonte, RENAME ou faixa de dose, e nenhum campo fora dos que as listas conferem", r.vazios.length === 0 && r.camposFora.length === 0, r.vazios.join(", ") + " / " + r.camposFora.join("; "));
   checa("lote 8: posição na lista (ferro e ácido fólico depois do levonorgestrel; macrogol depois da lactulose; montelucaste depois da levodropropizina; na Pediatria, eritromicina e penicilina V depois da azitromicina, S. boulardii depois do zinco, ferro e macrogol depois da lactulose)", r.ordem === "Levonorgestrel | Ácido fólico | Lactulose | Bisacodil | Levodropropizina | Azitromicina | Penicilina V | Zinco | Lactulose | Macrogol 3350", r.ordem);
-  checa("lote 8: o adulto passa de 354 para 358 itens e a Pediatria de 126 para 131, sem classe nova (28 e 13; 139 itens e 14 classes na Pediatria com o lote 9); tópicos (13) não mudam (item novo entra na lista LOTE8 e na fotografia)", r.n === "139/13/358" && r.nCats === "28/14", r.n + " / " + r.nCats);
+  checa("lote 8: o adulto passa de 354 para 358 itens e a Pediatria de 126 para 131, sem classe nova (28 e 13; 147 itens e 15 classes na Pediatria com os lotes 9 e 10); tópicos (13) não mudam (item novo entra na lista LOTE8 e na fotografia)", r.n === "147/13/358" && r.nCats === "28/15", r.n + " / " + r.nCats);
   checa("lote 8: nenhuma chave de nome comercial sem item correspondente", r.marcasOrfas.length === 0, r.marcasOrfas.join(", "));
   checa("lote 8: a busca do adulto acha pelo nome comercial e pela indicação", r.busca === "muvinlax = Macrogol 3350 | endofolin = Ácido fólico | furp-sulfato ferroso = Sulfato ferroso | singulair = Montelucaste | anemia ferropriva = Sulfato ferroso | constipação = Lactulose; Macrogol 3350; Bisacodil; Óleo mineral; Enema de fosfato de sódio; Supositório de glicerina", r.busca);
   checa("lote 8, receita do adulto: os quatro itens saem em uma parte só, como uso oral, na ordem da lista", r.partes.length === 1 && r.partes[0] === "Receita :: USO ORAL\n\n1) Macrogol 3350 com eletrólitos, pó para solução oral — envelope de 14 g\n   Dissolver 1 envelope em meio copo de água (125 mL) e tomar por via oral 1 vez ao dia, logo após o preparo. Ajustar a dose até obter fezes pastosas.\n\n2) Montelucaste de sódio 10 mg, comprimido revestido\n   Tomar 1 comprimido por via oral 1 vez ao dia, à noite. Não usar para alívio da crise. Uso contínuo até a reavaliação.\n\n3) Sulfato ferroso, comprimido revestido com 40 mg de ferro elementar\n   Tomar 2 comprimidos por via oral 1 vez ao dia, de preferência com o estômago vazio e com 2 horas de intervalo de outros medicamentos. As fezes ficam escuras. Uso contínuo até a reavaliação com hemograma.\n\n4) Ácido fólico 0,2 mg/mL, solução oral\n   Tomar 2 mL por via oral 1 vez ao dia, até a 12ª semana de gestação.", JSON.stringify(r.partes));
@@ -4035,7 +4035,7 @@ async function testeLote9(browser) {
   checa("lote 9: fonte e não verificado dos 8 itens iguais, por inteiro, ao escrito à mão; a noradrenalina declara a ampola de 4 mg de base em 4 mL", r.fonte.length === 0 && r.nFonte === 8 && r.apNor === "Ampola de 4 mL com 4 mg de noradrenalina (norepinefrina) base (1 mg/mL; 8 mg de hemitartarato)" && r.apAdr === "Ampola de 1 mL com 1 mg de adrenalina (epinefrina), 1 mg/mL (1:1.000)", r.fonte.slice(0, 3).join(" || ") + " / " + r.apNor);
   checa("lote 9: nenhum item sem cuidados, fonte ou não verificado; nenhum tem receita e todos são de uso na unidade", r.vazios.length === 0, r.vazios.join(", "));
   checa("lote 9: os 8 itens ficam juntos, depois da glicose da hipoglicemia e antes da expansão volêmica", r.ordem === true, String(r.ordem));
-  checa("lote 9: a Pediatria passa de 131 para 139 itens, com a classe nova Infusão contínua (14 classes); adulto (358) e tópicos (13) não mudam", r.n === "139/13/358" && r.cats === "14: Analgésicos, Antibióticos VO, Antibióticos IV/IM, Anti-histamínicos, Antieméticos, Corticoides, Inalatórios, Respiratório, Sedação e intubação, Emergência, Infusão contínua, Hidratação, Outros, Olhos, ouvidos e pele", r.n + " / " + r.cats);
+  checa("lote 9: a Pediatria passa de 131 para 139 itens, com a classe nova Infusão contínua (14 classes; 147 itens e 15 classes com o lote 10, que traz Neurologia); adulto (358) e tópicos (13) não mudam", r.n === "147/13/358" && r.cats === "15: Analgésicos, Antibióticos VO, Antibióticos IV/IM, Anti-histamínicos, Antieméticos, Corticoides, Inalatórios, Respiratório, Sedação e intubação, Emergência, Infusão contínua, Hidratação, Outros, Neurologia, Olhos, ouvidos e pele", r.n + " / " + r.cats);
   checa("lote 9: vzInf usa duas casas abaixo de 1 mL/h e uma acima, e o meio exato sobe (0,145 → 0,15; 1,35 → 1,4)", r.fun === "0,99 ; 1 ; 0,11 ; 0,15 ; 1,3 ; 1,4 ; 18,8 ; 1.234,6" && r.fun2 === "0,14 ; 0,33 ; 1,3 ; 27,4", r.fun + " / " + r.fun2);
   checa("lote 9: nenhuma chave de nome comercial sem item correspondente", r.marcasOrfas.length === 0, r.marcasOrfas.join(", "));
   /* Na tela */
@@ -4061,13 +4061,305 @@ async function testeLote9(browser) {
   await page.fill("#busca", ""); await page.fill("#peso", ""); await page.waitForTimeout(250);
   await page.setViewportSize({ width: 1366, height: 768 });
   const larg = await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth);
-  checa("lote 9: com 14 classes a página da Pediatria não ganha rolagem horizontal em 1366 px", larg === true, String(larg));
+  checa("lote 9: com 14 classes (15 com o lote 10) a página da Pediatria não ganha rolagem horizontal em 1366 px", larg === true, String(larg));
   checa("lote 9 sem erro de JavaScript", erros.length === 0, erros.join(" | "));
   await page.close();
 }
 /* LOTE9-FIM */
+/* LOTE10-INICIO: anticonvulsivantes de manutenção, aciclovir oral e secnidazol na Pediatria. 8 itens: classe nova "Neurologia"
+   (fenobarbital, valproato, carbamazepina, levetiracetam e oxcarbazepina, todos em receita de controle especial) e, em "Outros",
+   aciclovir na varicela, aciclovir na gengivoestomatite herpética e secnidazol.
+   A fotografia usa fotoLote2 e fotoTextosLote3 e confere tests/lote10-esperado.json e tests/lote10-textos.json. */
+const LOTE10 = {
+  INJ: [], EMERG: [], ALTA: [],
+  PED: { "Fenobarbital oral": [[4, 3], [12, 36], [30, 108], [110, 200], [12, null]],
+         "Ácido valproico / valproato de sódio": [[8, 12], [20, 72], [35, 120], [60, 180], [12, null]],
+         "Carbamazepina": [[3.5, 0.5], [18, 60], [40, 144], [60, 180], [12, null]],
+         "Levetiracetam": [[5, 4], [8, 6], [12, 36], [49.5, 150], [50, 150], [80, 200], [12, null]],
+         "Oxcarbazepina": [[5, 3], [25, 96], [60, 180], [12, null]],
+         "Aciclovir — varicela": [[10, 24], [12, 36], [20, 72], [45, 150], [12, null]],
+         "Aciclovir — gengivoestomatite herpética": [[8, 11], [12, 36], [20, 72], [12, null]],
+         "Secnidazol": [[12, 36], [30, 108], [70, 200], [12, null]] },
+};
+/* Escrito à mão a partir das fontes lidas em 21/12/2026: [classe, via, apresentações, nomes comerciais, etiquetas, idade mínima em meses, controle da receita]. */
+const LOTE10_PED = {
+  "Fenobarbital oral": ["Neurologia", "VO", "Gotas 40 mg/mL (1 gota = 1 mg) | Comprimido 100 mg", "Gardenal, Fenocris", "Receita de controle especial | Não suspender de uma vez", null, "c1"],
+  "Ácido valproico / valproato de sódio": ["Neurologia", "VO", "Xarope 50 mg/mL (250 mg/5 mL) | Cápsula 250 mg (ácido valproico)", "Depakene, Epilenil, Lavie", "Receita de controle especial | Bula: contraindicado abaixo de 10 anos | Menor de 2 anos: risco maior de hepatotoxicidade fatal | Evitar em meninas e adolescentes que possam engravidar", null, "c1"],
+  "Carbamazepina": ["Neurologia", "VO", "Suspensão oral 20 mg/mL (2%)", "Tegretol, Uni-Carbamaz", "Receita de controle especial | Erupção na pele: suspender e reavaliar | Pode piorar crises de ausência e mioclônicas", 1, "c1"],
+  "Levetiracetam": ["Neurologia", "VO", "Solução oral 100 mg/mL", "Keppra, Etira", "Receita de controle especial | A partir de 50 kg: dose de adulto", 1, "c1"],
+  "Oxcarbazepina": ["Neurologia", "VO", "Suspensão oral 60 mg/mL", "Trileptal, Oxcarb", "Receita de controle especial | Alergia à carbamazepina: 1 em 4 reage também", 1, "c1"],
+  "Aciclovir — varicela": ["Outros", "VO", "Suspensão 40 mg/mL (200 mg/5 mL) | Comprimido 200 mg | Comprimido 400 mg", "HPMix, Zovirax", "Não é rotina na criança saudável: ver indicações | Começar nas primeiras 24 horas do exantema", 24, null],
+  "Aciclovir — gengivoestomatite herpética": ["Outros", "VO", "Suspensão 40 mg/mL (200 mg/5 mL) | Comprimido 200 mg", "HPMix, Zovirax", "Começar nas primeiras 72 horas", 12, null],
+  "Secnidazol": ["Outros", "VO", "Pó para suspensão oral 30 mg/mL (frascos de 15 e de 30 mL)", "", "Frasco de 15 mL serve até 15 kg; o de 30 mL, até 30 kg", null, null],
+};
+/* Contas feitas à mão: [item, apresentação, peso, idade em meses, opção de dose da receita, "c" = cartão ou "rx" = receita, esperado]. */
+const U10 = " Uso contínuo: não interromper sem orientação médica.";
+const LOTE10_CONTAS = [
+  ["Fenobarbital oral", 0, 12, 36, 0, "c", "Dose: 36 – 48 mg | Volume: 0,9 – 1,2 mL | Gotas: 36 – 48 gotas | Frequência: 1x/dia, à noite | Total/dia: 36 – 48 mg"],   /* 3 a 4 mg/kg/dia; 40 mg/mL; 1 gota = 1 mg */
+  ["Fenobarbital oral", 0, 12, 36, 0, "rx", "Fenobarbital 40 mg/mL, solução oral (gotas) => Dar 36 gotas por via oral 1 vez ao dia, à noite." + U10],
+  ["Fenobarbital oral", 0, 110, 200, 0, "rx", "Fenobarbital 40 mg/mL, solução oral (gotas) => Dar 100 gotas por via oral 1 vez ao dia, à noite." + U10],   /* a receita para em 100 mg/dia */
+  ["Fenobarbital oral", 0, 30, 108, 0, "rx", "Fenobarbital 40 mg/mL, solução oral (gotas) => Dar 90 gotas por via oral 1 vez ao dia, à noite." + U10],   /* 3 × 30 = 90 mg */
+  ["Fenobarbital oral", 1, 60, 180, 0, "c", "Dose: 180 – 240 mg | Unidades: 1 comprimido (100 mg) — dose de início da receita, abaixo desta faixa | Frequência: 1x/dia, à noite | Total/dia: 180 – 240 mg"],   /* faixa da criança; a unidade sai da dose da receita (100 mg) */
+  ["Fenobarbital oral", 1, 60, 180, 0, "rx", "Fenobarbital 100 mg, comprimido => Tomar 1 comprimido por via oral 1 vez ao dia, à noite." + U10],
+  ["Fenobarbital oral", 1, 25, 96, 0, "rx", "Fenobarbital 100 mg, comprimido => [esta apresentação não se ajusta a 25 kg — escolher forma líquida]"],   /* 75 mg pedidos: 100 mg ficam 33% acima */
+  ["Fenobarbital oral", 1, 30, 108, 0, "rx", "Fenobarbital 100 mg, comprimido => Tomar 1 comprimido por via oral 1 vez ao dia, à noite." + U10],   /* 90 a 120 mg */
+  ["Fenobarbital oral", 1, 12, 36, 0, "rx", "Fenobarbital 100 mg, comprimido => [esta apresentação não se ajusta a 12 kg — escolher forma líquida]"],
+  ["Ácido valproico / valproato de sódio", 0, 20, 72, 0, "c", "Dose: 100 – 600 mg | Volume: 2 – 12 mL | Frequência: 12/12 h | Total/dia: 200 – 1.200 mg"],   /* 10 a 60 mg/kg/dia em 2 tomadas */
+  ["Ácido valproico / valproato de sódio", 0, 20, 72, 0, "rx", "Valproato de sódio 50 mg/mL, xarope => Dar 3 mL por via oral de 12 em 12 horas, após as refeições." + U10],   /* 15 × 20 ÷ 2 = 150 mg */
+  ["Ácido valproico / valproato de sódio", 0, 20, 72, 1, "rx", "Valproato de sódio 50 mg/mL, xarope => Dar 2 mL por via oral de 12 em 12 horas, após as refeições." + U10],   /* 10 × 20 ÷ 2 = 100 mg */
+  ["Ácido valproico / valproato de sódio", 0, 70, 200, 0, "c", "Dose: 350 – 1.500 mg | Volume: 7 – 30 mL | Frequência: 12/12 h | Total/dia: 700 – 3.000 mg"],   /* teto de 3.000 mg/dia */
+  ["Ácido valproico / valproato de sódio", 1, 35, 120, 0, "rx", "Ácido valproico 250 mg, cápsula => Tomar 1 cápsula por via oral de 12 em 12 horas, após as refeições." + U10],   /* 262,5 mg pedidos, 250 mg dados */
+  ["Ácido valproico / valproato de sódio", 1, 20, 72, 0, "rx", "Ácido valproico 250 mg, cápsula => [esta apresentação não se ajusta a 20 kg — escolher forma líquida]"],   /* 150 mg pedidos: 250 mg seriam 25 mg/kg/dia */
+  ["Carbamazepina", null, 18, 60, 0, "c", "Dose: 30 – 120 mg | Volume: 1,5 – 6 mL | Frequência: 8/8 h | Total/dia: 90 – 360 mg"],   /* 5 a 20 mg/kg/dia em 3 tomadas */
+  ["Carbamazepina", null, 18, 60, 0, "rx", "Carbamazepina 20 mg/mL, suspensão oral => Dar 1,5 mL por via oral de 8 em 8 horas, durante ou após as refeições." + U10],   /* 5 × 18 ÷ 3 = 30 mg */
+  ["Carbamazepina", null, 30, 100, 0, "rx", "Carbamazepina 20 mg/mL, suspensão oral => Dar 1,6 mL por via oral de 8 em 8 horas, durante ou após as refeições." + U10],   /* 50 mg pedidos; até 11 anos, 100 mg/dia = 33,3 mg (1,67 mL), sem arredondar para cima */
+  ["Carbamazepina", null, 30, null, 0, "rx", "Carbamazepina 20 mg/mL, suspensão oral => Dar 1,6 mL por via oral de 8 em 8 horas, durante ou após as refeições." + U10],   /* sem idade: o teto menor */
+  ["Carbamazepina", null, 60, 180, 0, "c", "Dose: 100 – 333 mg | Volume: 5 – 16,7 mL | Frequência: 8/8 h | Total/dia: 300 – 1.000 mg"],   /* teto de 1.000 mg/dia */
+  ["Carbamazepina", null, 60, 180, 0, "rx", "Carbamazepina 20 mg/mL, suspensão oral => Dar 3 mL por via oral de 8 em 8 horas, durante ou após as refeições." + U10],   /* 12 anos ou mais: 200 mg/dia = 66,7 mg (3,33 mL); meio mL abaixo dá 3 mL */
+  /* abaixo de 4 anos a bula inicia com 20 a 60 mg/dia: teto de 20 mg por tomada */
+  ["Carbamazepina", null, 15, 47, 0, "rx", "Carbamazepina 20 mg/mL, suspensão oral => Dar 1 mL por via oral de 8 em 8 horas, durante ou após as refeições." + U10],   /* 25 mg pedidos, 20 mg dados */
+  ["Carbamazepina", null, 15, 48, 0, "rx", "Carbamazepina 20 mg/mL, suspensão oral => Dar 1,3 mL por via oral de 8 em 8 horas, durante ou após as refeições." + U10],   /* 4 anos: 25 mg = 1,25 mL */
+  ["Carbamazepina", null, 8, 12, 0, "rx", "Carbamazepina 20 mg/mL, suspensão oral => Dar 0,7 mL por via oral de 8 em 8 horas, durante ou após as refeições." + U10],   /* 13,3 mg */
+  /* borda dos 12 anos (144 meses): com 30 kg, 5 mg/kg/dia = 50 mg por tomada; até 143 meses o teto é 33,3 mg, a partir de 144 meses é 66,7 mg */
+  ["Carbamazepina", null, 30, 143, 0, "rx", "Carbamazepina 20 mg/mL, suspensão oral => Dar 1,6 mL por via oral de 8 em 8 horas, durante ou após as refeições." + U10],   /* 11 anos e 11 meses: ainda 100 mg/dia */
+  ["Carbamazepina", null, 30, 144, 0, "rx", "Carbamazepina 20 mg/mL, suspensão oral => Dar 2,5 mL por via oral de 8 em 8 horas, durante ou após as refeições." + U10],   /* 12 anos: 50 mg cabem nos 200 mg/dia */
+  /* bordas da trava de 25% da forma sólida (a conta é: unidades × mg contra a dose pedida) */
+  ["Ácido valproico / valproato de sódio", 1, 40, 144, 1, "rx", "Ácido valproico 250 mg, cápsula => Tomar 1 cápsula por via oral de 12 em 12 horas, após as refeições." + U10],   /* 200 mg pedidos, 250 mg dados: exatamente 25% acima, ainda serve */
+  ["Ácido valproico / valproato de sódio", 1, 44, 150, 0, "rx", "Ácido valproico 250 mg, cápsula => Tomar 1 cápsula por via oral de 12 em 12 horas, após as refeições." + U10],   /* 330 mg pedidos, 250 mg dados: 24,2% abaixo */
+  ["Ácido valproico / valproato de sódio", 1, 45, 150, 0, "rx", "Ácido valproico 250 mg, cápsula => [esta apresentação não se ajusta a 45 kg — escolher forma líquida]"],   /* 337,5 mg pedidos: 1 cápsula fica 25,9% abaixo */
+  ["Ácido valproico / valproato de sódio", 1, 39, 144, 1, "rx", "Ácido valproico 250 mg, cápsula => [esta apresentação não se ajusta a 39 kg — escolher forma líquida]"],   /* 195 mg pedidos: 1 cápsula fica 28,2% acima */
+  ["Fenobarbital oral", 1, 27, 100, 0, "rx", "Fenobarbital 100 mg, comprimido => Tomar 1 comprimido por via oral 1 vez ao dia, à noite." + U10],   /* 81 mg pedidos: 23,5% acima */
+  ["Fenobarbital oral", 1, 26.5, 100, 0, "rx", "Fenobarbital 100 mg, comprimido => [esta apresentação não se ajusta a 26,5 kg — escolher forma líquida]"],   /* 79,5 mg pedidos: 25,8% acima */
+  ["Levetiracetam", null, 5, 4, 0, "c", "Dose: 35 – 105 mg | Volume: 0,35 – 1,1 mL | Frequência: 12/12 h | Total/dia: 70 – 210 mg"],   /* menos de 6 meses: 7 a 21 mg/kg por tomada; 1,05 mL aparece como 1,1 */
+  ["Levetiracetam", null, 5, 4, 0, "rx", "Levetiracetam 100 mg/mL, solução oral => Dar 0,4 mL por via oral de 12 em 12 horas." + U10],
+  /* aviso da receita sem idade: só abaixo de 10 kg e só quando a idade falta */
+  ["Levetiracetam", null, 9.5, null, 0, "rx", "Levetiracetam 100 mg/mL, solução oral => Dar 1 mL por via oral de 12 em 12 horas." + U10 + "\n   [idade não informada: abaixo de 6 meses a dose inicial é de 7 mg/kg por tomada]"],   /* 95 mg = 0,95 mL */
+  ["Levetiracetam", null, 10, null, 0, "rx", "Levetiracetam 100 mg/mL, solução oral => Dar 1 mL por via oral de 12 em 12 horas." + U10],   /* 10 kg: sem aviso */
+  ["Levetiracetam", null, 9.5, 4, 0, "rx", "Levetiracetam 100 mg/mL, solução oral => Dar 0,7 mL por via oral de 12 em 12 horas." + U10],   /* com idade (4 meses): 7 mg/kg = 66,5 mg, sem aviso */
+  ["Levetiracetam", null, 12, 36, 0, "c", "Dose: 120 – 360 mg | Volume: 1,2 – 3,6 mL | Frequência: 12/12 h | Total/dia: 240 – 720 mg"],   /* 10 a 30 mg/kg por tomada */
+  ["Levetiracetam", null, 12, 36, 0, "rx", "Levetiracetam 100 mg/mL, solução oral => Dar 1,2 mL por via oral de 12 em 12 horas." + U10],
+  ["Levetiracetam", null, 49.5, 150, 0, "rx", "Levetiracetam 100 mg/mL, solução oral => Dar 5 mL por via oral de 12 em 12 horas." + U10],
+  ["Levetiracetam", null, 50, 150, 0, "c", "Dose: 500 – 1.500 mg | Volume: 5 – 15 mL | Frequência: 12/12 h | Total/dia: 1.000 – 3.000 mg"],   /* a partir de 50 kg, dose de adulto */
+  ["Levetiracetam", null, 80, 200, 0, "c", "Dose: 500 – 1.500 mg | Volume: 5 – 15 mL | Frequência: 12/12 h | Total/dia: 1.000 – 3.000 mg"],
+  ["Levetiracetam", null, 80, 200, 0, "rx", "Levetiracetam 100 mg/mL, solução oral => Dar 5 mL por via oral de 12 em 12 horas." + U10],
+  ["Oxcarbazepina", null, 25, 96, 0, "c", "Dose: 100 – 575 mg | Volume: 1,7 – 9,6 mL | Frequência: 12/12 h | Total/dia: 200 – 1.150 mg"],   /* 8 a 46 mg/kg/dia em 2 tomadas; 60 mg/mL */
+  ["Oxcarbazepina", null, 25, 96, 0, "rx", "Oxcarbazepina 60 mg/mL, suspensão oral => Dar 1,7 mL por via oral de 12 em 12 horas." + U10],
+  ["Oxcarbazepina", null, 25, 96, 1, "rx", "Oxcarbazepina 60 mg/mL, suspensão oral => Dar 2 mL por via oral de 12 em 12 horas." + U10],   /* 125 mg = 2,08 mL */
+  ["Oxcarbazepina", null, 60, 180, 0, "c", "Dose: 240 – 1.200 mg | Volume: 4 – 20 mL | Frequência: 12/12 h | Total/dia: 480 – 2.400 mg"],   /* teto de 2.400 mg/dia */
+  ["Oxcarbazepina", null, 80, 200, 0, "rx", "Oxcarbazepina 60 mg/mL, suspensão oral => Dar 5 mL por via oral de 12 em 12 horas." + U10],   /* 320 mg pedidos; dose inicial do adulto, 300 mg */
+  ["Oxcarbazepina", null, 70, 200, 1, "rx", "Oxcarbazepina 60 mg/mL, suspensão oral => Dar 5 mL por via oral de 12 em 12 horas." + U10],   /* 350 mg pedidos */
+  ["Aciclovir — varicela", 0, 12, 36, 0, "c", "Dose: 240 mg | Volume: 6 mL | Frequência: 6/6 h por 5 dias | Total/dia: 960 mg"],   /* 20 mg/kg por dose */
+  ["Aciclovir — varicela", 0, 12, 36, 0, "rx", "Aciclovir 40 mg/mL, suspensão oral — 120 mL no total => Dar 6 mL por via oral de 6 em 6 horas por 5 dias."],
+  ["Aciclovir — varicela", 0, 45, 150, 0, "rx", "Aciclovir 40 mg/mL, suspensão oral — 400 mL no total => Dar 20 mL por via oral de 6 em 6 horas por 5 dias."],   /* teto de 800 mg */
+  ["Aciclovir — varicela", 1, 10, 24, 0, "rx", "Aciclovir 200 mg, comprimido — 20 comprimidos => Tomar 1 comprimido por via oral de 6 em 6 horas por 5 dias."],
+  ["Aciclovir — varicela", 2, 20, 72, 0, "rx", "Aciclovir 400 mg, comprimido — 20 comprimidos => Tomar 1 comprimido por via oral de 6 em 6 horas por 5 dias."],
+  ["Aciclovir — varicela", 2, 45, 150, 0, "rx", "Aciclovir 400 mg, comprimido — 40 comprimidos => Tomar 2 comprimidos por via oral de 6 em 6 horas por 5 dias."],
+  ["Aciclovir — gengivoestomatite herpética", 0, 12, 36, 0, "c", "Dose: 180 mg | Volume: 4,5 mL | Frequência: 5x/dia por 7 dias | Total/dia: 900 mg"],   /* 15 mg/kg por dose */
+  ["Aciclovir — gengivoestomatite herpética", 0, 12, 36, 0, "rx", "Aciclovir 40 mg/mL, suspensão oral — 158 mL no total => Dar 4,5 mL por via oral 5 vezes ao dia (a cada 4 horas, sem a dose da madrugada), por 7 dias."],
+  ["Aciclovir — gengivoestomatite herpética", 0, 20, 72, 0, "rx", "Aciclovir 40 mg/mL, suspensão oral — 175 mL no total => Dar 5 mL por via oral 5 vezes ao dia (a cada 4 horas, sem a dose da madrugada), por 7 dias."],   /* teto de 200 mg */
+  ["Aciclovir — gengivoestomatite herpética", 1, 20, 72, 0, "rx", "Aciclovir 200 mg, comprimido — 35 comprimidos => Tomar 1 comprimido por via oral 5 vezes ao dia (a cada 4 horas, sem a dose da madrugada), por 7 dias."],
+  ["Secnidazol", null, 12, 36, 0, "c", "Dose: 360 mg | Volume: 12 mL | Frequência: dose única | Total/dia: 360 mg"],   /* 30 mg/kg = 1 mL/kg */
+  ["Secnidazol", null, 12, 36, 0, "rx", "Secnidazol 30 mg/mL, pó para suspensão oral => Dar 12 mL por via oral em dose única, à noite, após a refeição."],
+  ["Secnidazol", null, 70, 200, 0, "rx", "Secnidazol 30 mg/mL, pó para suspensão oral => Dar 66,5 mL por via oral em dose única, à noite, após a refeição."],   /* teto de 2 g = 66,7 mL */
+];
+/* Para a varredura, escrito à mão: [item, apresentação líquida, mg/mL, tomadas por dia, mg/kg/dia de cada opção da receita, teto por tomada em mg, dose fixa?, dias]. */
+/* O teto por tomada pode ser um par [para 24 meses, para 150 meses] (as duas idades da varredura). */
+const LOTE10_LIQ = [
+  ["Fenobarbital oral", 0, 40, 1, [3], 100, false, null],
+  ["Ácido valproico / valproato de sódio", 0, 50, 2, [15, 10], 1500, false, null],
+  ["Carbamazepina", null, 20, 3, [5], [60 / 3, 200 / 3], false, null],   /* as idades da varredura são 24 meses (abaixo de 4 anos) e 150 meses */
+  ["Oxcarbazepina", null, 60, 2, [8, 10], 300, false, null],
+  ["Aciclovir — varicela", 0, 40, 4, [80], 800, true, 5],
+  ["Aciclovir — gengivoestomatite herpética", 0, 40, 5, [75], 200, true, 7],
+  ["Secnidazol", null, 30, 1, [30], 2000, true, null],
+];
+const LOTE10_OBS = {
+  "Fenobarbital oral": ["crianças 3 a 4 mg/kg/dia", "até 300 mg/dia", "1 gota = 1 mg", "Contraindicado na porfiria", "meninas e mulheres em idade fértil", "A interrupção abrupta pode desencadear crises e estado de mal", "Reduz o efeito do anticoncepcional hormonal", "adultos, 2 a 3 mg/kg/dia", "ajustar a dose só depois de 15 dias", "A receita sai com 3 mg/kg/dia, limitada a 100 mg/dia", "iniciar com 50 mg/dia e subir 50 mg/dia por semana", "vitamina D (1.200 a 2.000 UI/dia)", "contêm álcool", "Stevens-Johnson, necrólise epidérmica tóxica, DRESS", "O comprimido só entra na receita quando fica a até 25% da dose escolhida", "acima de cerca de 33 kg a receita fica abaixo da faixa do cartão", "acima de 50 kg, abaixo também da faixa do adulto da bula"],
+  "Ácido valproico / valproato de sódio": ["iniciar com 10 a 15 mg/kg/dia", "aumentar 5 a 10 mg/kg/dia por semana", "máximo de 60 mg/kg/dia", "até 3.000 mg/dia", "Abaixo de 2 anos o risco de hepatotoxicidade fatal é consideravelmente maior", "distúrbios do ciclo da ureia", "Alpers-Huttenlocher", "podem ser pancreatite", "só se não houver alternativa e com especialista", "Não suspender de uma vez", "só entra na receita quando fica a até 25% da dose escolhida", "(15 nas crises de ausência), em pelo menos 2 tomadas", "em 2 tomadas, após a alimentação", "O cartão mostra a faixa inteira (10 a 60 mg/kg/dia)", "na suspeita dela abaixo de 2 anos", "A bula do Depakene contraindica o uso abaixo de 10 anos", "iniciar com 250 mg/dia e subir 250 mg/dia a cada 3 dias", "deficiência primária de carnitina", "Não associar a carbapenêmicos", "trombocitopenia e hiperamonemia"],
+  "Carbamazepina": ["10 a 20 mg/kg/dia", "abaixo de 6 anos, iniciar com 5 a 10 mg/kg/dia", "até 35 mg/kg/dia", "de 6 a 12 anos, iniciar com 100 mg/dia", "até 600 a 1.000 mg/dia", "contraindicada antes de 4 semanas de vida", "Reduz o efeito do anticoncepcional hormonal", "hiponatremia", "Não suspender de uma vez", "aumentar 5 a 10 mg/kg/dia por semana", "aumentar 100 mg/dia por semana", "dar em 3 a 4 tomadas", "O cartão mostra de 5 a 20 mg/kg/dia", "em geral não funciona nas crises de ausência e mioclônicas e pode piorá-las", "iniciar com 20 a 60 mg/dia até 4 anos e com 100 mg/dia acima de 4 anos", "máximo de 35 mg/kg/dia até 6 anos e de 1.000 mg/dia de 6 a 15 anos", "adultos, iniciar com 200 mg/dia", "limitada a 60 mg/dia abaixo de 4 anos (teto da bula), a 100 mg/dia de 4 a 11 anos (ou sem idade informada) e a 200 mg/dia a partir de 12 anos", "bloqueio atrioventricular", "depressão da medula óssea ou porfiria hepática", "alergia a antidepressivos tricíclicos e junto com inibidores da MAO", "HLA-B*1502 ou HLA-A*3101", "Agranulocitose e anemia aplástica", "ver o cartão do adulto"],
+  "Levetiracetam": ["de 1 a menos de 6 meses, iniciar com 7 mg/kg de 12 em 12 horas", "até 21 mg/kg de 12 em 12 horas", "iniciar com 10 mg/kg de 12 em 12 horas", "até 30 mg/kg de 12 em 12 horas", "a partir de 50 kg, dose de adulto (iniciar com 500 mg de 12 em 12 horas, até 3.000 mg/dia)", "Em monoterapia a bula só indica a partir de 16 anos", "Ajustar a dose na insuficiência renal", "Não suspender de uma vez", "subir no máximo 7 mg/kg por tomada a cada 2 semanas", "de 6 meses a 17 anos com menos de 50 kg", "subir no máximo 10 mg/kg por tomada a cada 2 semanas", "A partir de 50 kg o cartão mostra a faixa do adulto (500 a 1.500 mg de 12 em 12 horas)", "irritabilidade, agressividade", "ideação suicida", "Sem idade informada, o cartão e a receita usam a dose de 6 meses em diante"],
+  "Oxcarbazepina": ["iniciar com 8 a 10 mg/kg/dia em 2 tomadas", "manutenção usual de 30 a 46 mg/kg/dia", "máximo de 60 mg/kg/dia", "entre 600 e 2.400 mg/dia", "hiponatremia", "cerca de 25% de chance de reagir também à oxcarbazepina", "Reduz o efeito do anticoncepcional hormonal", "iniciar com metade da dose", "Não suspender de uma vez", "em crianças (acima de 1 mês)", "O cartão mostra de 8 a 46 mg/kg/dia", "limitada a 600 mg/dia (5 mL de 12 em 12 horas)", "ascendência asiática"],
+  "Aciclovir — varicela": ["20 mg/kg por dose, 4 vezes ao dia, por 5 dias", "no máximo 800 mg por dose", "acima de 40 kg, dose de adulto: 800 mg 4 vezes ao dia", "não estabelece a segurança abaixo de 2 anos", "não é indicado para quem não tem risco de agravamento", "o que difere do rótulo", "Manter boa hidratação", "«exceto para aquelas com idade inferior a 12 anos, portadoras de doença dermatológica crônica, pessoas com pneumopatias crônicas»", "a frase é ambígua quanto à idade", "O Guia escreve 20 mg/kg por dose 5 vezes ao dia, com máximo de 800 mg/dia", "A bula brasileira do aciclovir oral é para maiores de 6 anos e não traz a varicela entre as indicações", "Abaixo de 2 anos o aciclovir oral não tem segurança estabelecida (rótulo americano). Recém-nascido, imunodeprimido ou caso grave: aciclovir venoso", "reduzir a dose na insuficiência renal", "Suspensão: só HPMix (frascos de 60 e 125 mL); o Zovirax oral é comprimido de 200 mg"],
+  "Aciclovir — gengivoestomatite herpética": ["15 mg/kg por dose, 5 vezes ao dia, por 7 dias", "nas primeiras 72 horas", "crianças de 1 a 6 anos", "Imunodeprimido ou caso grave: aciclovir venoso", "O teto de 200 mg por dose vem da bula brasileira", "idade média de 2 anos, com 200 mg 5 vezes ao dia por 5 a 7 dias", "acima de 13 kg a criança recebe menos de 15 mg/kg por dose", "A bula brasileira é para maiores de 6 anos", "reduzir a dose na insuficiência renal", "Suspensão: só HPMix"],
+  "Secnidazol": ["30 mg/kg em dose única (1 mL/kg da suspensão), no máximo 2 g", "Amebíase hepática: 30 mg/kg/dia por 5 a 7 dias", "desprezar a sobra", "Acima de 30 kg a dose passa de um frasco", "Contraindicado na alergia a imidazólicos", "Evitar álcool", "agitar por 1 minuto", "comprimido de 1.000 mg (2 g a partir de cerca de 67 kg)", "na suspeita de gravidez, no primeiro trimestre da gestação e na amamentação", "o Secnidal é comprimido de 1.000 mg"],
+};
+/* Trecho principal da fonte e do "não verificado" de cada item. */
+const LOTE10_NV = {
+  "Fenobarbital oral": ["Bula Gardenal", "Se há PCDT de Epilepsia posterior ao de 2018/2021", "o teto de 100 mg/dia na receita é escolha deste aplicativo (entre a dose inicial do PCDT e a faixa de adulto da bula)"],
+  "Ácido valproico / valproato de sódio": ["Bula Depakene", "Se há PCDT de Epilepsia posterior ao de 2018/2021"],
+  "Carbamazepina": ["Bula Tegretol", "cobre só os comprimidos", "o limite de 12 anos para a dose inicial de 200 mg/dia é leitura deste aplicativo do PCDT (que fala em 6 a 12 anos e em adultos)"],
+  "Levetiracetam": ["Bula Keppra", "Se há PCDT de Epilepsia posterior ao de 2018/2021"],
+  "Oxcarbazepina": ["Bula Trileptal", "versão para o paciente"],
+  "Aciclovir — varicela": ["Rótulo americano do aciclovir suspensão oral (DailyMed)", "o Guia foi lido na 6ª edição revisada (2024)"],
+  "Aciclovir — gengivoestomatite herpética": ["doi:10.1136/bmj.314.7097.1800", "Texto integral do ensaio (só o resumo); se o ensaio usou teto por dose (o resumo não cita)"],
+  "Secnidazol": ["Bula Secnidazol EMS", "Idade mínima (a cópia da bula não traz)"],
+};
 
-const testes = [testeBase, testePS, testeConduta, testeMarcar, testeReceitaAdulto, testeDesempenho, testeFase2Dados, testeFase2Tela, testeFase2Emergencia, testeRevisaoFinal, testeDengue, testeRedesenho, testeRevisaoRedesenho, testeGruposAdulto, testeTema, testeReceitaPartes, testeNovoPaciente, testePendencias, testeMarcas, testeRevisaoE1, testeEscalas, testeMedsE2, testeRevisaoE2, testeNomeIcone, testeCriticos, testeEntradas, testeInfusoesTeto, testeEscalasCoerencia, testeDosesMedias, testeReceitaEditada, testeRevisao2, testeLote1, testeLote2, testeLote3, testeLote4, testeLote5, testeLote6, testeLote7, testeLote8, testeLote9]
+/* Trechos da fonte de cada item, escritos à mão: laboratório da bula lida, norma e situação na RENAME. */
+const LOTE10_FONTE = {
+  "Fenobarbital oral": ["Bula Gardenal (cópia em agregador)", "PCDT de Epilepsia (Portaria Conjunta nº 17/2018, com alteração de 2021)", "RENAME 2024 (solução oral de 40 mg/mL e comprimido de 100 mg, componente Básico)"],
+  "Ácido valproico / valproato de sódio": ["Bula Depakene (Abbott, cópia em agregador)", "PCDT de Epilepsia (Portaria Conjunta nº 17/2018, com alteração de 2021)", "RENAME 2024 (xarope e solução de 50 mg/mL e cápsula de 250 mg, componente Básico)", "registros e tabela de preços da Anvisa (nomes comerciais)"],
+  "Carbamazepina": ["Bula Tegretol (Novartis: cópia em agregador e versão para o profissional de 11/2025, comprimidos)", "PCDT de Epilepsia (Portaria Conjunta nº 17/2018, com alteração de 2021)", "RENAME 2024 (suspensão de 20 mg/mL, componente Básico)"],
+  "Levetiracetam": ["Bula Keppra (UCB, cópia em agregador)", "PCDT de Epilepsia (Portaria Conjunta nº 17/2018, com alteração de 2021)", "RENAME 2024 (solução oral de 100 mg/mL, componente Especializado)"],
+  "Oxcarbazepina": ["Bula Trileptal (Novartis, cópia em agregador)", "Não consta na RENAME 2024"],
+  "Aciclovir — varicela": ["Guia de Vigilância em Saúde (capítulo de varicela e herpes-zóster)", "bula aciclovir comprimidos (Sandoz, profissional)", "tabela de preços da Anvisa (apresentações)", "Na RENAME 2024 consta só o comprimido de 200 mg (componente Básico)"],
+  "Aciclovir — gengivoestomatite herpética": ["Amir e cols., BMJ 1997", "bula aciclovir comprimidos (Sandoz, profissional)", "Na RENAME 2024 consta só o comprimido de 200 mg (componente Básico)"],
+  "Secnidazol": ["Bula Secnidazol EMS (cópia em agregador)", "tabela de preços da Anvisa (apresentações)", "Não consta na RENAME 2024"],
+};
+
+async function testeLote10(browser) {
+  const { page, erros } = await abrir(browser);
+  const plano = (o, p, sai) => { if (o !== null && typeof o === "object") Object.keys(o).forEach(k => plano(o[k], p + "/" + k, sai)); else sai[p] = String(o); return sai; };
+  const compara = (arq, foto, minimo, nome) => {
+    const pe = plano(JSON.parse(require("fs").readFileSync(path.join(__dirname, arq), "utf8")), "", {}), pf = plano(foto, "", {});
+    const dif = Object.keys(pe).filter(k => pe[k] !== pf[k]).map(k => k + ": esperado «" + pe[k].slice(0, 90) + "», veio «" + String(pf[k]).slice(0, 90) + "»").concat(Object.keys(pf).filter(k => !(k in pe)).map(k => k + ": a mais «" + pf[k].slice(0, 60) + "»"));
+    checa(nome + " (tests/" + arq + ")", dif.length === 0 && Object.keys(pe).length > minimo, dif.length + " diferença(s) em " + Object.keys(pe).length + ": " + dif.slice(0, 4).join(" || "));
+  };
+  compara("lote10-esperado.json", await page.evaluate(fotoLote2, LOTE10), 60, "lote 10: classe, via, apresentações, cartões e receitas dos 8 itens batem com o conteúdo revisado");
+  compara("lote10-textos.json", await page.evaluate(fotoTextosLote3, LOTE10), 30, "lote 10: cuidados, fonte, não verificado e nomes comerciais batem com o conteúdo revisado");
+  const r = await page.evaluate(([L, PEDX, CONTAS, LIQ, OBS, NV, FONTE]) => {
+    const sai = {}, ped = n => MEDS.filter(x => x.nome === n)[0], PED = Object.keys(L.PED);
+    sai.faltam = PED.filter(n => MEDS.filter(x => x.nome === n).length !== 1);
+    if (sai.faltam.length) return sai;
+    const limpa = () => { [selecionados, alvoSel, apSel, durSel, opSel].forEach(o => Object.keys(o).forEach(k => { delete o[k]; })); };
+    const ef = (n, k, a) => { limpa(); if (a) alvoSel[n] = a; const m = efetivo(ped(n), ped(n).aps ? k : null); limpa(); return m; };
+    const cartao = (n, k, w, i, a) => calcular(ef(n, k, a), w, i).linhas.map(l => l.join(": ")).join(" | ");
+    const rx = (n, k, w, i, a) => { const it = itemReceita(ef(n, k, a), w, i); return it.titulo + " => " + it.texto; };
+    const num = t => parseFloat(String(t).replace(/\./g, "").replace(",", "."));
+    sai.ped = []; sai.nPed = Object.keys(PEDX).length;
+    PED.forEach(n => { const m0 = ped(n), e = PEDX[n] || [], v = [m0.cat, m0.via, m0.aps ? m0.aps.map(a => a.rot).join(" | ") : m0.apres, marcasDe(m0).join(", "), (m0.tags || []).join(" | "), m0.idadeMin == null ? null : m0.idadeMin, m0.rx.ctrl || null];
+      ["classe", "via", "apresentação", "nomes comerciais", "etiquetas", "idade mínima", "controle"].forEach((c, k) => { if (v[k] !== e[k]) sai.ped.push(n + " (" + c + "): veio «" + String(v[k]).slice(0, 160) + "»"); });
+      (m0.aps || [null]).forEach((a, k) => { if ((efetivo(m0, m0.aps ? k : null).rx.ctrl || null) !== e[6]) sai.ped.push(n + " [" + k + "]: controle da apresentação"); }); });
+    sai.contas = []; sai.nContas = CONTAS.length;
+    CONTAS.forEach(c => { const v = c[5] === "rx" ? rx(c[0], c[1], c[2], c[3], c[4]) : cartao(c[0], c[1], c[2], c[3], c[4]); if (v !== c[6]) sai.contas.push(c[0] + " [" + c[1] + "] " + c[2] + " kg, " + c[3] + " m, opção " + c[4] + " (" + c[5] + "): veio «" + v + "»"); });
+    /* Varredura de 3 a 100 kg, de meio em meio quilo: a dose que sai na receita líquida é comparada com a conta feita da tabela escrita à mão
+       (mg/kg/dia ÷ tomadas, com o teto), nunca com a fórmula do aplicativo. Tolerância: o passo da seringa (0,1 mL abaixo de 2 mL; 0,5 mL acima).
+       Nos itens de dose fixa a receita nunca passa da dose e nunca fica mais de 10% abaixo. */
+    sai.var = []; sai.nVar = 0;
+    const PESOS = []; for (let w = 3; w <= 100; w += 0.5) PESOS.push(w);
+    LIQ.forEach(t => { const n = t[0], k = t[1], conc = t[2], div = t[3];
+      t[4].forEach((mgkg, a) => PESOS.forEach(w => [24, 150].forEach(i => { sai.nVar++;
+        const teto = typeof t[5] === "number" ? t[5] : t[5][i >= 144 ? 1 : 0];
+        const alvo = Math.min(mgkg * w / div, teto), ml = alvo / conc, tx = rx(n, k, w, i, a), onde = n + " " + w + " kg, opção " + a + ": ";
+        if (n === "Fenobarbital oral") { const g = /Dar (\d+) gotas por via oral/.exec(tx); if (!g || Math.abs(+g[1] - alvo) > 0.5 + 1e-6) sai.var.push(onde + "«" + tx.slice(-110) + "», esperado " + alvo + " gotas"); return; }
+        const m = /Dar ([\d.,]+) mL por via oral/.exec(tx), v = m ? num(m[1]) : NaN;
+        /* quando o arredondamento passaria do teto, a receita arredonda para baixo e pode perder até 10% (meio mL abaixo) */
+        const ok = t[6] ? v <= ml * 1.0001 && v >= ml * 0.9 - 1e-9 : (Math.abs(v - ml) <= (ml < 2 ? 0.05 : 0.25) + 1e-6 || ((ml >= 2 ? Math.round(ml * 2) / 2 : Math.round(ml * 10) / 10) * conc > teto * 1.0001 && v <= ml && v >= ml * 0.9 - 1e-9)) && v * conc <= teto * 1.0001;
+        if (!ok) sai.var.push(onde + "«" + tx.slice(-110) + "», esperado perto de " + ml.toFixed(2) + " mL");
+        if (t[7]) { const tot = /— ([\d.]+) mL no total/.exec(tx); if (!tot || num(tot[1]) !== Math.ceil(v * div * t[7] - 1e-9)) sai.var.push(onde + "total «" + tx.slice(0, 70) + "», esperado " + Math.ceil(v * div * t[7] - 1e-9)); }
+      })));
+    });
+    /* Levetiracetam, por conta própria: 7 mg/kg por tomada abaixo de 6 meses, 10 mg/kg de 6 meses em diante e 500 mg a partir de 50 kg; nunca mais que 500 mg */
+    PESOS.forEach(w => [[3, 7], [5.9, 7], [6, 10], [150, 10], [null, 10]].forEach(x => { sai.nVar++;
+      const mg = w >= 50 ? 500 : x[1] * w, m = /Dar ([\d.,]+) mL por via oral de 12 em 12 horas\./.exec(rx("Levetiracetam", null, w, x[0], 0)), v = m ? num(m[1]) : NaN;
+      if (!(Math.abs(v - mg / 100) <= (mg / 100 < 2 ? 0.05 : 0.25) + 1e-6) || v > 5) sai.var.push("Levetiracetam " + w + " kg, " + x[0] + " m: " + v + " mL, esperado " + mg / 100);
+      const c = cartao("Levetiracetam", null, w, x[0], 0), f = /^Dose: ([\d.,]+) – ([\d.,]+) mg/.exec(c), ea = w >= 50 ? 500 : (x[1] === 7 ? 7 : 10) * w, eb = Math.min(w >= 50 ? 1500 : (x[1] === 7 ? 21 : 30) * w, 1500);
+      if (!f || Math.abs(num(f[1]) - ea) > Math.max(0.5, ea * 0.006) || Math.abs(num(f[2]) - eb) > Math.max(0.5, eb * 0.006)) sai.var.push("Levetiracetam " + w + " kg, " + x[0] + " m: cartão «" + c.slice(0, 40) + "», esperado " + ea + " a " + eb);
+    }));
+    /* Forma sólida de anticonvulsivante: quando a receita sai em comprimido ou cápsula, a dose dada fica a até 25% da pedida */
+    sai.sol = []; sai.nSol = 0; sai.nSolOk = 0;
+    /* [item, apresentação, mg da unidade, tomadas, opções em mg/kg/dia, mínimo e máximo da faixa em mg/kg/dia, teto em mg/dia] — escrito à mão.
+       A unidade tem de sair se, e só se, a conta da tabela disser que cabe: a 25% da dose pedida e dentro da faixa do cartão (85% do mínimo a 110% do máximo). */
+    /* [item, apresentação, mg da unidade, tomadas, opções em mg/kg/dia, mínimo e máximo da faixa em mg/kg/dia, teto em mg/dia, teto da dose da receita em mg/dia] */
+    [["Ácido valproico / valproato de sódio", 1, 250, 2, [15, 10], 10, 60, 3000, Infinity], ["Fenobarbital oral", 1, 100, 1, [3], 3, 4, 300, 100]].forEach(t => t[4].forEach((mgkg, a) => PESOS.forEach(w => { sai.nSol++;
+      const fa = Math.min(t[5] * w, t[7]) / t[3], fb = Math.min(t[6] * w, t[7]) / t[3], ped2 = Math.min(Math.max(mgkg * w / t[3], fa), fb, t[8] / t[3]), nEsp = Math.round(ped2 / t[2]), dEsp = nEsp * t[2];
+      const cabe = nEsp >= 1 && Math.abs(dEsp - ped2) <= ped2 * 0.25 + 1e-6 && dEsp >= Math.min(fa, ped2) * 0.85 && dEsp <= fb * 1.1;
+      const pedido = ped2, tx = rx(t[0], t[1], w, 150, a), m = /Tomar (\d+) (?:cápsulas?|comprimidos?) /.exec(tx), c = cartao(t[0], t[1], w, 150, a);
+      if (m) { sai.nSolOk++; if (Math.abs(+m[1] * t[2] - pedido) > pedido * 0.25 + 1e-6) sai.sol.push(t[0] + " " + w + " kg, opção " + a + ": " + m[1] + " un para " + pedido.toFixed(0) + " mg"); if (c.indexOf("Unidades: " + m[1] + " ") < 0) sai.sol.push(t[0] + " " + w + " kg: cartão e receita divergem"); }
+      else if (!/não se ajusta a .* kg — escolher forma líquida/.test(tx) || !/Unidades: não se ajusta a este peso/.test(c)) sai.sol.push(t[0] + " " + w + " kg, opção " + a + ": «" + tx.slice(-80) + "»");
+      if (cabe !== !!m || (m && +m[1] !== nEsp)) sai.sol.push(t[0] + " " + w + " kg, opção " + a + ": pela tabela " + (cabe ? nEsp + " un" : "não cabe") + ", veio «" + tx.slice(0, 40) + "»");
+    })));
+    sai.obs = []; sai.nObs = 0;
+    Object.keys(OBS).forEach(n => OBS[n].forEach(t => { sai.nObs++; if (ped(n).obs.indexOf(t) < 0) sai.obs.push(n + ": falta «" + t + "»"); }));
+    sai.semObs = PED.filter(n => !OBS[n]);
+    sai.nv = []; sai.nNv = Object.keys(NV).length;
+    PED.forEach(n => { const m0 = ped(n), e = NV[n] || []; if ((m0.fonte || "").indexOf(e[0]) < 0) sai.nv.push(n + " (fonte)"); e.slice(1).concat(e.length < 2 ? [undefined] : []).forEach(t => { if (t == null || (m0.nv || "").indexOf(t) < 0) sai.nv.push(n + " (não verificado): «" + t + "»"); }); });   /* depois da fonte, um ou mais trechos do não verificado */
+    sai.fonte = []; sai.nFonte = 0;
+    PED.forEach(n => (FONTE[n] || [""]).forEach(t => { sai.nFonte++; if (!t || (ped(n).fonte || "").indexOf(t) < 0) sai.fonte.push(n + ": falta «" + t + "»"); }));
+    sai.vazios = PED.filter(n => { const m0 = ped(n); return !m0.obs || !m0.fonte || !m0.nv || !m0.rx || usoUnidadePed(m0); });
+    /* Receita: os anticonvulsivantes saem na parte de controle especial, no máximo 3 substâncias por receita; aciclovir e secnidazol, na comum */
+    limpa(); PED.forEach(n => { selecionados[n] = true; });
+    sai.partes = partesReceita(20, 72).map(p => p.id + " :: " + p.titulo + " :: " + p.texto);
+    limpa(); selecionados["Carbamazepina"] = true; selecionados["A:Carbamazepina|1"] = true; selecionados["Levetiracetam"] = true; selecionados["Oxcarbazepina"] = true;
+    sai.mesma = partesReceita(40, 144).map(p => p.id + " :: " + p.titulo + " :: " + (p.texto.match(/\n\d\) [^\n]+/g) || []).join("")).join(" ## ");
+    limpa(); selecionados["Levetiracetam"] = true; selecionados["Carbamazepina"] = true;
+    sai.idade = partesReceita(4, 0.5).map(p => p.id + " :: " + p.texto).join(" ## ");
+    sai.semPeso = partesReceita(null, null).map(p => p.id + " :: " + p.texto).join(" ## ");
+    /* O ramo de notificação B da Pediatria ainda não tem item: confere com um item postiço, retirado em seguida */
+    limpa(); MEDS.push({ cat: "Neurologia", nome: "Postiço de teste", via: "VO", apres: "Solução 1 mg/mL", modo: "dia", min: 1, max: 1, conc: 1, div: 1, freq: "1x/dia", rx: { nome: "Postiço 1 mg/mL, solução oral", alvo: 1, ctrl: "b1", int: "1 vez ao dia" } });
+    selecionados["Postiço de teste"] = true; selecionados["Secnidazol"] = true; selecionados["Oxcarbazepina"] = true;
+    sai.b1 = partesReceita(10, 24).map(p => p.id + " :: " + p.titulo + " :: " + (p.texto.match(/\n\d\) [^\n]+/g) || []).join("")).join(" ## ");
+    MEDS.pop(); limpa();
+    const nomes = MEDS.map(m => m.nome), pos = n => nomes.indexOf(n);
+    sai.ordem = [pos("Fenobarbital oral") - pos("Tobramicina colírio"), PED.slice(0, 5).every((n, k) => pos(n) === pos(PED[0]) + k), MEDS[pos(PED[0]) - 1].cat, pos("Ivermectina") - pos("Secnidazol"), PED.slice(5).every((n, k) => pos(n) === pos(PED[5]) + k)].join(" / ");
+    const cats = []; MEDS.forEach(m => { if (cats.indexOf(m.cat) < 0) cats.push(m.cat); });
+    sai.n = MEDS.length + "/" + TOPICOS.length + "/" + ADULTO.length; sai.cats = cats.length + ": " + cats.join(", ");
+    sai.marcasOrfas = Object.keys(MARCAS).filter(k => !MEDS.some(m => m.nome === k) && !ADULTO.some(m => m.nome === k) && !TOPICOS.some(t => t[0] === k));
+    /* Tecnid e Valpakine têm registro inativo na Anvisa: saem também dos cartões do adulto */
+    sai.marcasAdu = ADULTO.filter(m => m.nome === "Secnidazol" || m.nome === "Ácido valproico / valproato de sódio").map(m => m.nome + ": " + marcasDe(m).join(", ")).sort().join(" / ");
+    sai.inativas = MEDS.concat(ADULTO).filter(m => marcasDe(m).some(x => /^(Tecnid|Valpakine)$/.test(x))).map(m => m.nome).join(", ");
+    /* a trava da forma sólida (rx.perto) só existe nos dois itens deste lote: nenhum item antigo muda */
+    sai.perto = MEDS.concat(ADULTO).filter(m => (m.rx && m.rx.perto) || (m.aps || []).some(a => a.rx && a.rx.perto)).map(m => m.nome).join(", ");
+    sai.maxAlvo = MEDS.concat(ADULTO).filter(m => (m.rx && m.rx.maxAlvo != null) || (m.aps || []).some(a => a.rx && a.rx.maxAlvo != null)).map(m => m.nome).join(", ");
+    /* porIdade com peso: só o levetiracetam olha o peso; nos demais a faixa não muda com ele */
+    sai.porPeso = MEDS.filter(m => m.porIdade && [0, 3, 24, 150].some(i => JSON.stringify(m.porIdade(i, 10)) !== JSON.stringify(m.porIdade(i, 80)))).map(m => m.nome).join(", ");
+    /* a faixa do adulto (1.000 a 3.000 mg/dia) é o próprio teto: w × (3000 ÷ w) não pode acender "Dose máxima atingida" por arredondamento (acendia em 79 e 82,5 kg) */
+    sai.levTeto = []; sai.nLevTeto = 0;
+    for (let d = 30; d <= 1500; d++) [3, 150, null].forEach(i => { sai.nLevTeto++; if (calcular(ef("Levetiracetam", null, 0), d / 10, i).teto) sai.levTeto.push(d / 10 + " kg/" + i + " m"); });
+    return sai;
+  }, [LOTE10, LOTE10_PED, LOTE10_CONTAS, LOTE10_LIQ, LOTE10_OBS, LOTE10_NV, LOTE10_FONTE]);
+  checa("lote 10: os 8 itens existem, uma vez cada", r.faltam.length === 0, r.faltam.join(", "));
+  if (r.faltam.length) { await page.close(); return; }
+  checa("lote 10: classe, via, apresentações, nomes comerciais, etiquetas, idade mínima e tipo de receita iguais ao escrito à mão", r.ped.length === 0 && r.nPed === 8, r.ped.slice(0, 4).join(" || "));
+  checa("lote 10: cartões e receitas iguais às contas feitas à mão (62 casos)", r.contas.length === 0 && r.nContas === 62, r.nContas + " casos; " + r.contas.slice(0, 3).join(" || "));
+  checa("lote 10, de 3 a 100 kg: a dose da receita líquida sai da tabela escrita à mão (mg/kg/dia, tomadas e teto), dentro do passo da seringa; aciclovir e secnidazol nunca passam da dose; o levetiracetam usa 7 mg/kg abaixo de 6 meses, 10 mg/kg depois e 500 mg a partir de 50 kg", r.var.length === 0 && r.nVar === 4485, r.nVar + " contas; " + r.var.slice(0, 4).join(" || "));
+  checa("lote 10: cápsula de valproato e comprimido de fenobarbital só entram na receita a até 25% da dose escolhida (no fenobarbital, a dose já limitada a 100 mg/dia); fora disso, cartão e receita mandam usar a forma líquida", r.sol.length === 0 && r.nSol === 585 && r.nSolOk === 355 /* valproato: 27 a 44 e 53,5 a 100 kg (129) com 15 mg/kg/dia, 40 a 58,5 e 80 a 100 kg (79) com 10; fenobarbital: 27 a 100 kg (147), pois 1 comprimido de 100 mg serve de 80 mg pedidos em diante */, r.nSol + " contas, " + r.nSolOk + " com unidade; " + r.sol.slice(0, 4).join(" || "));
+  checa("lote 10: doses, contraindicações e avisos de bula seguem nos cuidados dos 8 itens", r.obs.length === 0 && r.nObs === 123 && r.semObs.length === 0, r.nObs + " trechos; " + r.obs.slice(0, 5).join(" || ") + " / " + r.semObs.join(", "));
+  checa("lote 10: fonte principal e o que cada item declara como não verificado seguem como escritos à mão", r.nv.length === 0 && r.nNv === 8, r.nv.join(", "));
+  checa("lote 10: laboratório da bula, norma e situação na RENAME seguem na fonte dos 8 itens", r.fonte.length === 0 && r.nFonte === 25, r.nFonte + " trechos; " + r.fonte.slice(0, 5).join(" || "));
+  checa("lote 10: nenhum item sem cuidados, fonte, não verificado ou receita; nenhum é de uso na unidade", r.vazios.length === 0, r.vazios.join(", "));
+  checa("lote 10, receita com os 8 itens (20 kg, 6 anos): aciclovir e secnidazol na parte comum; os 5 anticonvulsivantes em duas receitas de controle especial, 3 substâncias na primeira e 2 na segunda", r.partes.length === 3 && r.partes.join("\n####\n") === PARTES10, JSON.stringify(r.partes));
+  checa("lote 10: carbamazepina da Pediatria e do adulto contam como uma substância só na receita de controle especial (3 substâncias, 4 itens, uma receita)", r.mesma === "c1 :: Controle especial :: \n1) Carbamazepina 20 mg/mL, suspensão oral\n2) Levetiracetam 100 mg/mL, solução oral\n3) Oxcarbazepina 60 mg/mL, suspensão oral\n4) Carbamazepina 20 mg/mL, suspensão oral", r.mesma);
+  checa("lote 10: item da Pediatria marcado como notificação B sairia em parte própria, separado da comum e da de controle especial (ramo conferido com item postiço)", r.b1 === "comum :: Receita :: \n1) Secnidazol 30 mg/mL, pó para suspensão oral ## c1 :: Controle especial :: \n1) Oxcarbazepina 60 mg/mL, suspensão oral ## b1-0 :: Notificação B :: \n1) Postiço 1 mg/mL, solução oral", r.b1);
+  checa("lote 10: abaixo de 1 mês a receita avisa a idade mínima nos dois itens; sem peso, pede o peso", (r.idade.match(/\[ATENÇÃO: abaixo da idade mínima \(1 mês\)\]/g) || []).length === 2 && (r.semPeso.match(/\[informe o peso para calcular\]/g) || []).length === 2, r.idade + " //// " + r.semPeso);
+  checa("lote 10: os 5 de Neurologia ficam juntos, depois de Outros e antes da tobramicina; os 3 de Outros ficam juntos, antes da ivermectina", r.ordem === "-5 / true / Outros / 1 / true", r.ordem);
+  checa("lote 10: a Pediatria passa de 139 para 147 itens, com a classe nova Neurologia (15 classes); adulto (358) e tópicos (13) não mudam", r.n === "147/13/358" && r.cats === "15: Analgésicos, Antibióticos VO, Antibióticos IV/IM, Anti-histamínicos, Antieméticos, Corticoides, Inalatórios, Respiratório, Sedação e intubação, Emergência, Infusão contínua, Hidratação, Outros, Neurologia, Olhos, ouvidos e pele", r.n + " / " + r.cats);
+  checa("lote 10: nenhuma chave de nome comercial sem item correspondente", r.marcasOrfas.length === 0, r.marcasOrfas.join(", "));
+  checa("lote 10: Tecnid e Valpakine (registro inativo) não aparecem em nenhum cartão; o secnidazol e o valproato do adulto mantêm Secnidal, Depakene e Depakote", r.inativas === "" && r.marcasAdu === "Secnidazol: Secnidal / Ácido valproico / valproato de sódio: Depakene, Depakote", r.inativas + " / " + r.marcasAdu);
+  checa("lote 10: a trava da forma sólida só existe no fenobarbital e no valproato da Pediatria, o teto da dose da receita só na carbamazepina, na oxcarbazepina e no fenobarbital, e só o levetiracetam muda de faixa com o peso (nenhum item antigo foi afetado)", r.perto === "Fenobarbital oral, Ácido valproico / valproato de sódio" && r.maxAlvo === "Fenobarbital oral, Carbamazepina, Oxcarbazepina" && r.porPeso === "Levetiracetam", r.perto + " / " + r.maxAlvo + " / " + r.porPeso);
+  checa("lote 10: o levetiracetam não mostra «Dose máxima atingida» em nenhum peso de 3 a 150 kg (de 100 em 100 g): abaixo de 50 kg a faixa não chega a 3.000 mg/dia e, a partir de 50 kg, a faixa do adulto é o próprio teto", r.levTeto.length === 0 && r.nLevTeto === 4413, r.nLevTeto + " contas; " + r.levTeto.slice(0, 8).join(", "));
+  /* Na tela */
+  await page.click("#modoPed"); await page.fill("#peso", "20"); await page.selectOption("#idadeUn", "a"); await page.fill("#idade", "6");
+  await page.fill("#busca", "depakene"); await page.waitForTimeout(250);
+  let c = await item(page, /^Ácido valproico/);
+  let t = await c.innerText();
+  checa("valproato na tela (20 kg, 6 anos): achado pela marca, com faixa, etiquetas de controle especial e de hepatotoxicidade, opção de dose da receita e botão de receita", (await c.locator(".marcas").innerText()) === "Nomes comerciais: Depakene, Epilenil, Lavie (confira forma e concentração)." && /100 – 600 mg/.test(t) && /2 – 12 mL/.test(t) && /Receita de controle especial/.test(t) && /Menor de 2 anos: risco maior de hepatotoxicidade fatal/.test(t) && (await c.locator("select option", { hasText: "Receita: 15 mg/kg/dia — dose inicial" }).count()) === 1 && (await c.locator(".bloco button", { hasText: "+ Receita" }).count()) === 1 && (await c.locator(".pslinha").count()) === 0, t.replace(/\n/g, " / ").slice(0, 500));
+  await c.locator(".bloco button", { hasText: "+ Receita" }).click();
+  await page.fill("#busca", "secnidazol"); await page.waitForTimeout(250);   /* a suspensão não tem nome comercial: só genérico */
+  c = await item(page, /^Secnidazol/);
+  await c.locator(".bloco button", { hasText: "+ Receita" }).click();
+  const tela = await page.evaluate(() => ({ t0: document.getElementById("rxTexto").value, tit0: document.getElementById("rxTit0").textContent, extras: Array.prototype.map.call(document.querySelectorAll("#rxExtras .rxParte"), p => p.querySelector(".rxTit").textContent + " :: " + p.querySelector("textarea").value) }));
+  checa("na tela: o secnidazol fica na receita comum e o valproato em parte própria de controle especial, com o seu botão de copiar", tela.tit0 === "Receita" && tela.t0 === "USO ORAL\n\n1) Secnidazol 30 mg/mL, pó para suspensão oral\n   Dar 20 mL por via oral em dose única, à noite, após a refeição." && tela.extras.length === 1 && tela.extras[0] === "Controle especial :: USO ORAL\n\n1) Valproato de sódio 50 mg/mL, xarope\n   Dar 3 mL por via oral de 12 em 12 horas, após as refeições. Uso contínuo: não interromper sem orientação médica.", JSON.stringify(tela));
+  for (const [q, n] of [["gardenal", "Fenobarbital oral"], ["keppra", "Levetiracetam"], ["trileptal", "Oxcarbazepina"], ["tegretol", "Carbamazepina"], ["zovirax", "Aciclovir — varicela"], ["zovirax", "Aciclovir — gengivoestomatite herpética"], ["neurologia", "Fenobarbital oral"]]) {
+    await page.fill("#busca", q); await page.waitForTimeout(250);
+    const achou = await page.evaluate(n => [].some.call(document.querySelectorAll("#rol .it .nm"), e => e.innerText.indexOf(n) === 0), n);
+    checa("lote 10: a busca por «" + q + "» acha " + n, achou === true, String(achou));
+  }
+  await page.fill("#busca", ""); await page.fill("#peso", ""); await page.waitForTimeout(250);
+  for (const larg of [1366, 390]) {
+    await page.setViewportSize({ width: larg, height: 800 }); await page.waitForTimeout(150);
+    const ok = await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth);
+    checa("lote 10: com 15 classes a página da Pediatria não ganha rolagem horizontal em " + larg + " px", ok === true, String(ok));
+  }
+  checa("lote 10 sem erro de JavaScript", erros.length === 0, erros.join(" | "));
+  await page.close();
+}
+const PARTES10 = ["comum :: Receita :: USO ORAL\n\n1) Aciclovir 40 mg/mL, suspensão oral — 200 mL no total\n   Dar 10 mL por via oral de 6 em 6 horas por 5 dias.\n\n2) Aciclovir 40 mg/mL, suspensão oral — 175 mL no total\n   Dar 5 mL por via oral 5 vezes ao dia (a cada 4 horas, sem a dose da madrugada), por 7 dias.\n\n3) Secnidazol 30 mg/mL, pó para suspensão oral\n   Dar 20 mL por via oral em dose única, à noite, após a refeição.",
+  "c1 :: Controle especial (1 de 2) :: USO ORAL\n\n1) Fenobarbital 40 mg/mL, solução oral (gotas)\n   Dar 60 gotas por via oral 1 vez ao dia, à noite." + U10 + "\n\n2) Valproato de sódio 50 mg/mL, xarope\n   Dar 3 mL por via oral de 12 em 12 horas, após as refeições." + U10 + "\n\n3) Carbamazepina 20 mg/mL, suspensão oral\n   Dar 1,6 mL por via oral de 8 em 8 horas, durante ou após as refeições." + U10,
+  "c1-1 :: Controle especial (2 de 2) :: USO ORAL\n\n1) Levetiracetam 100 mg/mL, solução oral\n   Dar 2 mL por via oral de 12 em 12 horas." + U10 + "\n\n2) Oxcarbazepina 60 mg/mL, suspensão oral\n   Dar 1,3 mL por via oral de 12 em 12 horas." + U10].join("\n####\n");
+/* LOTE10-FIM */
+
+const testes = [testeBase, testePS, testeConduta, testeMarcar, testeReceitaAdulto, testeDesempenho, testeFase2Dados, testeFase2Tela, testeFase2Emergencia, testeRevisaoFinal, testeDengue, testeRedesenho, testeRevisaoRedesenho, testeGruposAdulto, testeTema, testeReceitaPartes, testeNovoPaciente, testePendencias, testeMarcas, testeRevisaoE1, testeEscalas, testeMedsE2, testeRevisaoE2, testeNomeIcone, testeCriticos, testeEntradas, testeInfusoesTeto, testeEscalasCoerencia, testeDosesMedias, testeReceitaEditada, testeRevisao2, testeLote1, testeLote2, testeLote3, testeLote4, testeLote5, testeLote6, testeLote7, testeLote8, testeLote9, testeLote10]
   .filter(t => !process.env.SO || process.env.SO.split(",").indexOf(t.name) >= 0);   // SO=testeX,testeY roda só esses
 
 (async () => {
