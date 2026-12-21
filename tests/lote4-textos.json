@@ -2,7 +2,7 @@
  "adulto": {
   "Fenoterol": {
    "ind": "Crise de asma e exacerbação de DPOC, quando não há salbutamol.",
-   "obs": "A dose usada nos prontos-socorros brasileiros é maior que a da bula. A GINA 2026 não trata do fenoterol, mas baixou as doses de β2 na crise: o excesso causa acidose lática, que acelera a respiração e pode ser tomada por piora da asma. Preferir o salbutamol quando houver. Taquicardia, tremor e hipocalemia. Associar ipratrópio na crise grave. Na DPOC, nebulizar com ar comprimido, não com oxigênio. Contraindicado na cardiomiopatia hipertrófica obstrutiva e nas taquiarritmias (bula); cautela na doença coronariana, no infarto recente, no diabetes descompensado e no hipertireoidismo.",
+   "obs": "A dose usada nos prontos-socorros brasileiros é maior que a da bula. A GINA 2026 não recomenda o fenoterol (mais efeitos adversos, inclusive cardiovasculares, e associação com mortes por asma) e alerta que o excesso de β2 na crise causa acidose lática, que acelera a respiração e pode ser tomada por piora da asma. Preferir o salbutamol quando houver. Taquicardia, tremor e hipocalemia. Associar ipratrópio na crise grave. Na DPOC, nebulizar com ar comprimido, não com oxigênio. Contraindicado na cardiomiopatia hipertrófica obstrutiva e nas taquiarritmias (bula); cautela na doença coronariana, no infarto recente, no diabetes descompensado e no hipertireoidismo.",
    "fonte": "bula Berotec (Boehringer); Diretrizes da SBPT para o Manejo da Asma 2012, Quadro 13 (adultos: 2,5–5 mg a cada 20 min, 3 doses).",
    "nv": "se as gotas seguem à venda (há registros ativos do Berotec e de genéricos, mas a tabela de preços da Anvisa só traz o aerossol).",
    "apresPai": "Solução para nebulização (gotas) 5 mg/mL: 20 gotas por mL, 0,25 mg por gota",

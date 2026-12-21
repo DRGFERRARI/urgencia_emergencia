@@ -4499,7 +4499,9 @@ async function testeLote11(browser) {
 const LOTE12_PED = ["Lamotrigina", "Topiramato", "Clobazam", "Etossuximida", "Fenitoína oral"];
 const LOTE12_FIXO = {   // idade mínima (meses), receita, marcas
   "Lamotrigina": [24, "c1", ["Lamictal", "Lamitor CD"]], "Topiramato": [24, "c1", ["Topamax", "Amato", "Égide", "Têmpora", "Vidmax"]],
-  "Clobazam": [36, "b1", ["Frisium", "Urbanil"]], "Etossuximida": [36, "c1", ["Etoxin"]], "Fenitoína oral": [undefined, "c1", ["Hidantal", "Fenital Oral", "Dantalin"]] };
+  "Clobazam": [36, "b1", ["Frisium", "Urbanil"]], "Etossuximida": [36, "c1", ["Etoxin"]], "Fenitoína oral": [undefined, "c1", ["Hidantal", "Fenital Oral"]] };
+/* Fotografia dos textos (cuidados, fonte, não verificado, marcas) dos 5 itens e dos dois fenoteróis, conferidos nas bulas e na GINA 2026 em 21/12/2026 */
+const LOTE12 = { INJ: [], EMERG: [], ALTA: ["Fenoterol"], PED: { "Lamotrigina": 1, "Topiramato": 1, "Clobazam": 1, "Etossuximida": 1, "Fenitoína oral": 1, "Fenoterol nebulização": 1, "Salbutamol spray — crise": 1 } };
 /* Lamotrigina, receita das semanas 1 e 2: [peso, idade, opção (0 com valproato, 1 sem valproato nem indutor, 2 com indutor), início esperado do texto] */
 const LOTE12_LAMO = [
   [33, 100, 0, "[dose das semanas 1 e 2 (4,95 mg/dia) abaixo de 1 comprimido inteiro de 5 mg: definir o esquema com o neurologista]"],
@@ -4510,20 +4512,31 @@ const LOTE12_LAMO = [
   [34, 100, 1, "Dar 2 comprimidos dispersíveis de 5 mg (10 mg) por via oral 1 vez ao dia"],
   [16, 72, 2, "[dose das semanas 1 e 2 (9,6 mg/dia) abaixo de 1 comprimido inteiro de 5 mg por tomada: definir o esquema com o neurologista]"],
   [17, 72, 2, "Dar 1 comprimido dispersível de 5 mg (5 mg) por via oral de 12 em 12 horas"],
-  [40, 145, 0, "Dar 1 comprimido dispersível de 25 mg por via oral em dias alternados (um dia sim, um dia não) por 14 dias"],
-  [40, 145, 1, "Dar 1 comprimido dispersível de 25 mg por via oral 1 vez ao dia por 14 dias"],
-  [40, 145, 2, "Dar 2 comprimidos dispersíveis de 25 mg (50 mg) por via oral 1 vez ao dia por 14 dias"]];
+  [33.33, 100, 0, "[dose das semanas 1 e 2 (4,99 mg/dia) abaixo de 1 comprimido inteiro de 5 mg: definir"],
+  [40, 145, 1, "Dar 2 comprimidos dispersíveis de 5 mg (10 mg) por via oral 1 vez ao dia"],   // de 2 a 12 anos é a Tabela 3; o adulto começa aos 13 anos
+  [40, 155.9, 1, "Dar 2 comprimidos dispersíveis de 5 mg (10 mg)"],
+  [40, 156, 0, "Dar 1 comprimido dispersível de 25 mg por via oral em dias alternados (um dia sim, um dia não) por 14 dias"],
+  [40, 156, 1, "Dar 1 comprimido dispersível de 25 mg por via oral 1 vez ao dia por 14 dias"],
+  [40, 200, 2, "Dar 2 comprimidos dispersíveis de 25 mg (50 mg) por via oral 1 vez ao dia por 14 dias"],
+  /* teto: semanas 1 e 2 nunca acima do adulto (12,5, 25 e 50 mg/dia) */
+  [150, 150, 0, "Dar 2 comprimidos dispersíveis de 5 mg (10 mg) por via oral 1 vez ao dia"],
+  [150, 150, 1, "Dar 5 comprimidos dispersíveis de 5 mg (25 mg) por via oral 1 vez ao dia"],
+  [150, 150, 2, "Dar 5 comprimidos dispersíveis de 5 mg (25 mg) por via oral de 12 em 12 horas"]];
 /* Cartão da lamotrigina, 20 kg e 6 anos, opção sem valproato nem indutor (0,3 → 6 mg = 1 cp; 0,6 → 12 mg = 2 cp; 1–10 mg/kg/dia, máx. 200) */
 const LOTE12_LAMO_CARTAO = "semanas 1 e 2: 5 mg/dia (1 cp de 5 mg); semanas 3 e 4: 10 mg/dia (2 cp de 5 mg); manutenção de 1–10 mg/kg/dia (20–200 mg/dia), máx. 200 mg/dia";
 /* Topiramato: [peso, opção (0 adjuvante, 1 monoterapia), início esperado] */
-const LOTE12_TOPI = [[8.3, 0, "[abaixo de 8,4 kg"], [8.5, 0, "Dar 1 comprimido (25 mg) por via oral à noite por 7 dias"], [24.5, 1, "[abaixo de 25 kg"], [25, 1, "Dar 1 comprimido (25 mg) por via oral à noite"],
-  [49.5, 1, "Dar 1 comprimido (25 mg)"], [50, 1, "Dar 2 comprimidos (50 mg) por via oral à noite"], [100, 1, "Dar 2 comprimidos (50 mg)"]];
+const LOTE12_TOPI = [[8.33, 0, "[abaixo de 8,34 kg"], [8.34, 0, "Dar 1 comprimido (25 mg) por via oral à noite por 7 dias"], [24.5, 1, "[abaixo de 25 kg"], [25, 1, "Dar 1 comprimido (25 mg) por via oral à noite"],
+  [49.5, 1, "Dar 1 comprimido (25 mg)"], [50, 1, "Dar 2 comprimidos (50 mg) por via oral à noite"], [100, 1, "Dar 2 comprimidos (50 mg)"], [100.5, 1, "[acima de 100 kg, 50 mg ficam abaixo de 0,5 mg/kg"]];
 /* Etossuximida: [idade, intervalo esperado] — 3 a 6 anos (até 83 meses) 1 vez ao dia; acima de 6 anos de 12 em 12 horas */
 const LOTE12_ETO = [[36, "1 vez ao dia"], [83, "1 vez ao dia"], [84, "de 12 em 12 horas"], [150, "de 12 em 12 horas"], [null, "[1 vez ao dia se 3 a 6 anos | de 12 em 12 horas se acima de 6 anos]"]];
-const LOTE12_GINA = "A GINA 2026 não trata do fenoterol, mas baixou as doses de β2 na crise: o excesso causa acidose lática";
+const LOTE12_GINA = "A GINA 2026 não recomenda o fenoterol (mais efeitos adversos, inclusive cardiovasculares, e associação com mortes por asma) e alerta que o excesso de β2 na crise causa acidose lática";
 
 async function testeLote12(browser) {
   const { page, erros } = await abrir(browser);
+  const plano = (o, p, sai) => { if (o !== null && typeof o === "object") Object.keys(o).forEach(k => plano(o[k], p + "/" + k, sai)); else sai[p] = String(o); return sai; };
+  const pe = plano(JSON.parse(require("fs").readFileSync(path.join(__dirname, "lote12-textos.json"), "utf8")), "", {}), pf = plano(await page.evaluate(fotoTextosLote3, LOTE12), "", {});
+  const dif = Object.keys(pe).filter(k => pe[k] !== pf[k]).concat(Object.keys(pf).filter(k => !(k in pe)));
+  checa("lote 12: cuidados, fonte, não verificado, marcas e regra de idade dos 5 itens e dos fenoteróis batem com o conteúdo revisado (tests/lote12-textos.json)", dif.length === 0 && Object.keys(pe).length > 60, dif.length + " diferença(s) em " + Object.keys(pe).length + ": " + dif.slice(0, 4).join(" || "));
   const r = await page.evaluate(([PED, FIXO, LAMO, LCARTAO, TOPI, ETO, GINA]) => {
     const sai = { fixo: [], lamo: [], topi: [], clob: [], eto: [], feni: [], salb: [], feno: [] }, ped = n => MEDS.filter(x => x.nome === n)[0], adu = n => ADULTO.filter(x => x.nome === n)[0];
     const limpa = () => { [selecionados, alvoSel, apSel, durSel, opSel].forEach(o => Object.keys(o).forEach(k => { delete o[k]; })); };
@@ -4537,39 +4550,57 @@ async function testeLote12(browser) {
     /* 2) Lamotrigina: receita por opção e idade; sem idade, o aviso do esquema do adulto; cartão do esquema sem valproato */
     LAMO.forEach(x => { const t = rx("Lamotrigina", x[0], x[1], x[2]); if (t.indexOf(x[3]) !== 0) sai.lamo.push(x.slice(0, 3).join("/") + ": «" + t.slice(0, 160) + "»"); });
     const tsem = rx("Lamotrigina", 34, null, 1);
-    if (!/^Dar 2 comprimidos dispersíveis de 5 mg \(10 mg\)[\s\S]*\n   \[idade não informada: acima de 12 anos o esquema é o do adulto\]$/.test(tsem)) sai.lamo.push("sem idade: «" + tsem + "»");
+    if (!/^Dar 2 comprimidos dispersíveis de 5 mg \(10 mg\)[\s\S]*\n   \[idade não informada: a partir de 13 anos o esquema é o do adulto\]$/.test(tsem)) sai.lamo.push("sem idade: «" + tsem + "»");
+    if (!/\]\n   \[idade não informada: a partir de 13 anos o esquema é o do adulto\]$/.test(rx("Lamotrigina", 20, null, 0))) sai.lamo.push("sem idade, abaixo de 1 cp, sem o aviso");
+    const c40 = calcular(ef("Lamotrigina"), 40, 100).linhas.map(l => l.join(": ")).join(" | ");
+    if (c40 !== "Com valproato: semanas 1 e 2: 5 mg/dia (1 cp de 5 mg); semanas 3 e 4: 10 mg/dia (2 cp de 5 mg); manutenção de 1–5 mg/kg/dia (40–200 mg/dia), máx. 200 mg/dia | Sem valproato nem indutor: semanas 1 e 2: 10 mg/dia (2 cp de 5 mg); semanas 3 e 4: 20 mg/dia (4 cp de 5 mg); manutenção de 1–10 mg/kg/dia (40–200 mg/dia), máx. 200 mg/dia | Com indutor, sem valproato: semanas 1 e 2: 20 mg/dia, em 2 tomadas de 10 mg (2 cp de 5 mg cada); semanas 3 e 4: 40 mg/dia, em 2 tomadas de 20 mg (4 cp de 5 mg cada); manutenção de 5–15 mg/kg/dia (200–400 mg/dia), máx. 400 mg/dia") sai.lamo.push("cartão 40 kg: «" + c40 + "»");
+    const c150 = calcular(ef("Lamotrigina"), 150, 150).linhas.map(l => l.join(": ")).join(" | ");
+    if (c150 !== "Com valproato: semanas 1 e 2: 10 mg/dia (2 cp de 5 mg); semanas 3 e 4: 25 mg/dia (5 cp de 5 mg); manutenção de 1–5 mg/kg/dia (150–200 mg/dia), máx. 200 mg/dia | Sem valproato nem indutor: semanas 1 e 2: 25 mg/dia (5 cp de 5 mg); semanas 3 e 4: 50 mg/dia (10 cp de 5 mg); manutenção de 1–10 mg/kg/dia (150–200 mg/dia), máx. 200 mg/dia | Com indutor, sem valproato: semanas 1 e 2: 50 mg/dia, em 2 tomadas de 25 mg (5 cp de 5 mg cada); semanas 3 e 4: 100 mg/dia, em 2 tomadas de 50 mg (10 cp de 5 mg cada); manutenção de 5–15 mg/kg/dia (400 mg/dia), máx. 400 mg/dia") sai.lamo.push("cartão 150 kg: «" + c150 + "»");
+    const cAd = calcular(ef("Lamotrigina"), 40, 156).linhas.map(l => l.join(": ")).join(" | ");
+    if (cAd !== "Com valproato: 25 mg em dias alternados nas semanas 1 e 2; 25 mg 1x/dia nas semanas 3 e 4; manutenção de 100–200 mg/dia | Sem valproato nem indutor: 25 mg 1x/dia nas semanas 1 e 2; 50 mg 1x/dia nas semanas 3 e 4; manutenção de 100–200 mg/dia | Com indutor, sem valproato: 50 mg 1x/dia nas semanas 1 e 2; 100 mg/dia, em 2 tomadas, nas semanas 3 e 4; manutenção de 200–400 mg/dia, em 2 tomadas") sai.lamo.push("cartão 13 anos: «" + cAd + "»");
+    if (calcular(ef("Lamotrigina"), 40, 155.9).linhas[0][1].indexOf("semanas 1 e 2:") !== 0) sai.lamo.push("cartão de 12 anos e 11 meses não é o infantil");
+    if (JSON.stringify(ped("Lamotrigina").rx.alvos) !== JSON.stringify([[1, "com valproato"], [2, "sem valproato nem indutor"], [3, "com indutor (carbamazepina, fenitoína, fenobarbital), sem valproato"]]) || JSON.stringify(ped("Topiramato").rx.alvos) !== JSON.stringify([[1, "adjuvante: 25 mg à noite"], [2, "monoterapia: 0,5–1 mg/kg à noite"]])) sai.lamo.push("opções da receita");
     const c20 = calcular(ef("Lamotrigina"), 20, 72).linhas.filter(l => l[0] === "Sem valproato nem indutor")[0];
     if (!c20 || c20[1] !== LCARTAO) sai.lamo.push("cartão 20 kg: «" + (c20 && c20[1]) + "»");
     const c16 = calcular(ef("Lamotrigina"), 16, 72).linhas.map(l => l[1]).join(" | ");
     if (c16.indexOf("semanas 1 e 2: abaixo de 1 cp de 5 mg (2,4 mg/dia)") < 0 || c16.indexOf("semanas 1 e 2: abaixo de 1 cp de 5 mg por tomada (9,6 mg/dia)") < 0) sai.lamo.push("cartão 16 kg: «" + c16 + "»");
     if (calcular(ef("Lamotrigina"), 33, 100).linhas[0][1].indexOf("semanas 1 e 2: abaixo de 1 cp de 5 mg (4,95 mg/dia)") !== 0) sai.lamo.push("cartão 33 kg: «" + calcular(ef("Lamotrigina"), 33, 100).linhas[0][1] + "»");
-    if (!calcular(ef("Lamotrigina"), 20, null).linhas.some(l => l[0] === "Acima de 12 anos")) sai.lamo.push("cartão sem idade não avisa do esquema do adulto");
-    if (calcular(ef("Lamotrigina"), 20, 72).linhas.some(l => l[0] === "Acima de 12 anos")) sai.lamo.push("cartão com idade ainda mostra o aviso do adulto");
+    if (!calcular(ef("Lamotrigina"), 20, null).linhas.some(l => l[0] === "A partir de 13 anos")) sai.lamo.push("cartão sem idade não avisa do esquema do adulto");
+    if (calcular(ef("Lamotrigina"), 20, 72).linhas.some(l => l[0] === "A partir de 13 anos")) sai.lamo.push("cartão com idade ainda mostra o aviso do adulto");
     /* varredura: a dose das semanas 1 e 2 nunca passa da bula e fica a menos de 1 comprimido (5 mg por tomada) abaixo dela */
     sai.nLamo = 0;
-    [[0.15, 1], [0.3, 1], [0.6, 2]].forEach((b, a) => { for (let w = 10; w <= 100; w += 0.5) { const t = rx("Lamotrigina", w, 100, a), alvo = b[0] * w, g = /^Dar (\d+) comprimidos? dispersíve(?:l|is) de 5 mg \((\d+) mg\) por via oral (1 vez ao dia|de 12 em 12 horas)/.exec(t);
+    [[0.15, 1, 12.5], [0.3, 1, 25], [0.6, 2, 50]].forEach((b, a) => { for (let w = 10; w <= 150; w += 0.5) { const t = rx("Lamotrigina", w, 100, a), alvo = Math.min(b[0] * w, b[2]), g = /^Dar (\d+) comprimidos? dispersíve(?:l|is) de 5 mg \((\d+) mg\) por via oral (1 vez ao dia|de 12 em 12 horas)/.exec(t);
       if (!g) { if (alvo / b[1] >= 5 - 1e-9 || t[0] !== "[") sai.lamo.push(w + " kg, opção " + a + ": «" + t.slice(0, 80) + "»"); continue; }
       sai.nLamo++; const dia = +g[2] * b[1];
       if (+g[2] !== +g[1] * 5 || (b[1] === 2) !== (g[3] === "de 12 em 12 horas") || dia > alvo + 1e-9 || dia <= alvo - 5 * b[1] - 1e-9) sai.lamo.push(w + " kg, opção " + a + ": " + dia + " mg/dia para " + alvo); } });
     /* 3) Topiramato: comprimido inteiro, só onde cabe */
     TOPI.forEach(x => { const t = rx("Topiramato", x[0], 100, x[1]); if (t.indexOf(x[2]) !== 0) sai.topi.push(x[0] + " kg, opção " + x[1] + ": «" + t.slice(0, 120) + "»"); });
-    for (let w = 25; w <= 100; w += 0.5) { const g = /^Dar (?:1 comprimido \((25)|2 comprimidos \((50)) mg\)/.exec(rx("Topiramato", w, 100, 1)), d = g ? +(g[1] || g[2]) : 0;
+    for (let w = 25; w <= 150; w += 0.5) { const t = rx("Topiramato", w, 100, 1), g = /^Dar (?:1 comprimido \((25)|2 comprimidos \((50)) mg\)/.exec(t), d = g ? +(g[1] || g[2]) : 0;
+      if (w > 100 && t.indexOf("[acima de 100 kg") === 0) continue;
       if (d < 0.5 * w - 1e-9 || d > w + 1e-9) sai.topi.push("monoterapia " + w + " kg: " + d + " mg fora de 0,5–1 mg/kg"); }
+    if (calcular(ef("Topiramato"), 20, 100).linhas[0][1] !== "25 mg à noite (ou menos: 1–3 mg/kg/dia = 20–25 mg)" || calcular(ef("Topiramato"), 25, 100).linhas[0][1] !== "25 mg à noite") sai.topi.push("1ª semana do adjuvante: «" + calcular(ef("Topiramato"), 20, 100).linhas[0][1] + "»");
     if (!/Engolir inteiro, sem partir nem mastigar/.test(rx("Topiramato", 30, 100, 0))) sai.topi.push("receita sem a ordem de não partir");
     /* 4) Clobazam: meio comprimido 1 vez ao dia, notificação B */
     const tc = rx("Clobazam", 20, 72);
-    if (tc !== "Dar meio comprimido (5 mg) por via oral 1 vez ao dia; a dose seguinte será definida no retorno. Uso contínuo: não interromper sem orientação médica.") sai.clob.push("receita: «" + tc + "»");
+    if (tc !== "Dar meio comprimido (5 mg) por via oral 1 vez ao dia, à noite, ao deitar; a dose seguinte será definida no retorno. Uso contínuo: não interromper sem orientação médica.") sai.clob.push("receita: «" + tc + "»");
     if (ped("Clobazam").tags.indexOf("Contraindicado de 6 meses a 3 anos") < 0) sai.clob.push("sem a contraindicação de 6 meses a 3 anos");
     /* 5) Etossuximida: 5 mL, intervalo pela idade (corte em 84 meses) */
     ETO.forEach(x => { const t = rx("Etossuximida", 20, x[0]); if (t !== "Dar 5 mL por via oral " + x[1] + "; a dose seguinte será definida no retorno. Uso contínuo: não interromper sem orientação médica.") sai.eto.push(x[0] + " m: «" + t + "»"); });
     const ce = calcular(ef("Etossuximida"), 20, 60).linhas.map(l => l.join(": ")).join(" | ");
     if (ce !== "Início, 3 a 6 anos: 250 mg (5 mL) 1x/dia, ou 15–40 mg/kg/dia (300–800 mg/dia) | Aumentos: 250 mg/dia a cada 4 a 7 dias, se preciso | Dose ótima usual: 20 mg/kg/dia (400 mg/dia = 8 mL/dia) | Máx.: 1,5 g/dia") sai.eto.push("cartão 20 kg 5 anos: «" + ce + "»");
+    if (calcular(ef("Etossuximida"), 20, 83).linhas[0][0] !== "Início, 3 a 6 anos" || calcular(ef("Etossuximida"), 20, 84).linhas[0][0] !== "Início, acima de 6 anos") sai.eto.push("corte de 84 m no cartão");
+    if (calcular(ef("Etossuximida"), 120, 60).linhas[0][1] !== "250 mg (5 mL) 1x/dia, ou 15–40 mg/kg/dia (1.500 mg/dia)") sai.eto.push("120 kg: «" + calcular(ef("Etossuximida"), 120, 60).linhas[0][1] + "»");
     /* 6) Fenitoína: comprimidos inteiros a até 25% de 5 mg/kg/dia (máx. 300); 32 a 50 kg de 12/12 h, acima de 50 kg de 8/8 h, abaixo de 32 kg sem receita */
     sai.nFeni = { "12": 0, "8": 0, "não": 0 };
-    for (let w = 3; w <= 100; w += 0.5) { const t = rx("Fenitoína oral", w, 120), g = /^Tomar 1 comprimido por via oral de (12|8) em \1 horas/.exec(t), k = g ? g[1] : "não";
+    for (let w = 3; w <= 100; w += 0.5) { const t = rx("Fenitoína oral", w, 120), g = /^Dar 1 comprimido por via oral de (12|8) em \1 horas/.exec(t), k = g ? g[1] : "não";
       const esp = w < 32 ? "não" : w <= 50 ? "12" : "8";
       sai.nFeni[k]++; if (k !== esp) sai.feni.push(w + " kg: «" + t.slice(0, 70) + "»");
       if (k === "não" && t !== "[o comprimido inteiro de 100 mg não se ajusta a " + fmt(w) + " kg (5 mg/kg/dia = " + fmt(5 * w) + " mg/dia) e não há forma líquida à venda]") sai.feni.push(w + " kg: «" + t + "»"); }
+    const f83 = calcular(ef("Fenitoína oral"), 20, 83).linhas.map(l => l.join(": ")).join(" | ");
+    if (f83 !== "Bula: 5 mg/kg/dia (100 mg/dia), em 2 ou 3 tomadas; máx. 300 mg/dia | Manutenção usual: 4–8 mg/kg/dia (80–160 mg/dia)" || !calcular(ef("Fenitoína oral"), 20, 84).linhas.some(l => l[0] === "Acima de 6 anos") || calcular(ef("Fenitoína oral"), 80, 120).linhas[1][1] !== "4–8 mg/kg/dia (300 mg/dia)" || calcular(ef("Fenitoína oral"), 70, 120).linhas[0][1].indexOf("(300 mg/dia)") < 0) sai.feni.push("cartão: «" + f83 + "»");
+    /* tags dos 5 (a fotografia não cobre as etiquetas) */
+    const TAGS = { "Lamotrigina": ["Receita de controle especial", "Erupção na pele: suspender e reavaliar", "Nunca acelerar a titulação"], "Topiramato": ["Receita de controle especial", "Comprimido não pode ser partido", "Acidose metabólica e cálculo renal"], "Clobazam": ["Notificação B (receita azul)", "Contraindicado de 6 meses a 3 anos"], "Etossuximida": ["Receita de controle especial", "Hemograma: leucopenia e plaquetopenia"], "Fenitoína oral": ["Receita de controle especial", "Sem forma líquida à venda", "Dosar nível sérico"] };
+    PED.forEach(n => { if (JSON.stringify(ped(n).tags) !== JSON.stringify(TAGS[n])) sai.fixo.push(n + ": etiquetas " + JSON.stringify(ped(n).tags)); });
     /* 7) Salbutamol spray: linha da crise leve só a partir de 6 anos (ou sem idade); fenoterol com o aviso da GINA 2026 */
     [[71, false], [72, true], [150, true], [null, true]].forEach(x => { const tem = ped("Salbutamol spray — crise").fn(20, x[0]).some(l => l[0] === "Crise leve (GINA 2026)" && l[1] === "4 jatos; se preciso, repetir 1 vez após 30–60 min");
       if (tem !== x[1]) sai.salb.push(x[0] + " m: " + (tem ? "tem" : "não tem") + " a linha da crise leve"); });
@@ -4582,11 +4613,11 @@ async function testeLote12(browser) {
     return sai;
   }, [LOTE12_PED, LOTE12_FIXO, LOTE12_LAMO, LOTE12_LAMO_CARTAO, LOTE12_TOPI, LOTE12_ETO, LOTE12_GINA]);
   checa("lote 12: 5 anticonvulsivantes na Neurologia da Pediatria, com idade mínima, tipo de receita e marcas à venda (Lamitor fora do adulto)", r.fixo.length === 0, r.fixo.join(" | "));
-  checa("lote 12: lamotrigina — receita das semanas 1 e 2 em comprimidos inteiros de 5 mg, arredondada para baixo, nas 3 opções; acima de 12 anos, esquema do adulto; sem idade, aviso", r.lamo.length === 0 && r.nLamo === 468 /* com valproato de 33,5 kg (134 pesos), sem valproato e com indutor de 17 kg (167 cada) */, r.nLamo + " receitas; " + r.lamo.slice(0, 4).join(" | "));
+  checa("lote 12: lamotrigina — receita das semanas 1 e 2 em comprimidos inteiros de 5 mg, arredondada para baixo, nas 3 opções; teto na dose do adulto; a partir de 13 anos, esquema do adulto; sem idade, aviso", r.lamo.length === 0 && r.nLamo === 768 /* 10 a 150 kg: com valproato de 33,5 kg (234 pesos), sem valproato e com indutor de 17 kg (267 cada) */, r.nLamo + " receitas; " + r.lamo.slice(0, 4).join(" | "));
   checa("lote 12: topiramato — comprimido inteiro só onde cabe (adjuvante de 8,4 kg, monoterapia de 25 kg), dentro de 0,5–1 mg/kg", r.topi.length === 0, r.topi.slice(0, 4).join(" | "));
   checa("lote 12: clobazam — meio comprimido 1 vez ao dia e contraindicação de 6 meses a 3 anos", r.clob.length === 0, r.clob.join(" | "));
   checa("lote 12: etossuximida — 5 mL 1 vez ao dia até 83 meses e de 12/12 h de 84 meses em diante; cartão de 20 kg", r.eto.length === 0, r.eto.join(" | "));
-  checa("lote 12: fenitoína oral, 3 a 100 kg — 12/12 h de 32 a 50 kg (37), 8/8 h acima de 50 kg (100), sem receita abaixo de 32 kg (58)", r.feni.length === 0 && r.nFeni["12"] === 37 && r.nFeni["8"] === 100 && r.nFeni["não"] === 58, JSON.stringify(r.nFeni) + " " + r.feni.slice(0, 4).join(" | "));
+  checa("lote 12: fenitoína oral, 3 a 100 kg, comprimido inteiro — 12/12 h de 32 a 50 kg (37), 8/8 h acima de 50 kg (100), sem receita abaixo de 32 kg (58)", r.feni.length === 0 && r.nFeni["12"] === 37 && r.nFeni["8"] === 100 && r.nFeni["não"] === 58, JSON.stringify(r.nFeni) + " " + r.feni.slice(0, 4).join(" | "));
   checa("lote 12: salbutamol spray com a crise leve da GINA 2026 a partir de 6 anos; fenoterol (Pediatria e adulto) com o aviso da GINA 2026", r.salb.length === 0 && r.feno.length === 0, r.salb.concat(r.feno).join(" | "));
   checa("lote 12, receita com os 5 (40 kg): controle especial em 2 receitas (lamotrigina, topiramato e etossuximida; depois fenitoína) e clobazam na notificação B", r.partes.join(" ## ") === "c1 :: Controle especial (1 de 2) :: \n1) Lamotrigina, comprimido dispersível\n2) Topiramato 25 mg, comprimido\n3) Etossuximida 50 mg/mL, xarope ## c1-1 :: Controle especial (2 de 2) :: \n1) Fenitoína 100 mg, comprimido ## b1-0 :: Notificação B :: \n1) Clobazam 10 mg, comprimido", JSON.stringify(r.partes));
   checa("lote 12: sem erro de JavaScript", erros.length === 0, erros.join(" | "));
