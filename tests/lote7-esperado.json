@@ -1,0 +1,327 @@
+{
+ "emerg": "PCR e arritmias | Drogas vasoativas | Intubação e sedação | Analgesia e sintomáticos | Cardiovascular | Neurológico | Respiratório e anafilaxia | Metabólico e eletrólitos | Antídotos e reversores | Sangramento",
+ "adulto": {
+  "Ceftazidima": {
+   "cat": "Antibióticos injetáveis",
+   "via": "IV / IM",
+   "sus": "não consta na RENAME 2024; compra hospitalar.",
+   "apres": "Frasco-ampola 1 g (pó)",
+   "fx": [
+    "Dose usual: 1 g a cada 8 h ou 2 g a cada 12 h",
+    "Infecção grave, imunossuprimido ou neutropênico: 2 g a cada 8 h (ou a cada 12 h)",
+    "Infecção urinária e infecções menos graves: 500 mg–1 g a cada 12 h"
+   ],
+   "tags": [],
+   "aps": [
+    {
+     "linhas": [
+      "CEFTAZIDIMA 1 G (1 FR + AD 10 ML) + SF 0,9% 100 ML EV EM 30 MIN",
+      "CEFTAZIDIMA 2 G (2 FR DE 1 G, CADA UM + AD 10 ML) + SF 0,9% 100 ML EV EM 30 MIN"
+     ],
+     "rx": null
+    }
+   ]
+  },
+  "Cefotaxima": {
+   "cat": "Antibióticos injetáveis",
+   "via": "IV / IM",
+   "sus": "o frasco de 500 mg consta na RENAME 2024 (componente Básico).",
+   "apres": "Frascos de 500 mg e 1 g (pó)",
+   "fx": [
+    "Infecção não complicada: 1 g a cada 12 h",
+    "Infecção moderada a grave: 1–2 g a cada 8 h",
+    "Infecção que pede dose alta (sepse): 2 g a cada 6–8 h",
+    "Infecção com risco de vida: 2 g a cada 4 h; máx. 12 g/dia"
+   ],
+   "tags": [],
+   "aps": [
+    {
+     "linhas": [
+      "CEFOTAXIMA 1 G (1 FR DE 1 G) + AD 10 ML EV LENTO EM 3–5 MIN",
+      "CEFOTAXIMA 2 G (2 FR DE 1 G, CADA UM + AD 10 ML) EV LENTO EM 3–5 MIN"
+     ],
+     "rx": null
+    }
+   ]
+  },
+  "Cefuroxima injetável": {
+   "cat": "Antibióticos injetáveis",
+   "via": "IV / IM",
+   "sus": "não consta na RENAME 2024; compra hospitalar.",
+   "apres": "Frasco-ampola 750 mg (pó)",
+   "fx": [
+    "Dose usual: 750 mg a cada 8 h",
+    "Infecção grave: 1,5 g a cada 8 h (a cada 6 h se houver risco de vida)",
+    "Profilaxia cirúrgica: 1,5 g IV na indução da anestesia"
+   ],
+   "tags": [],
+   "aps": [
+    {
+     "linhas": [
+      "CEFUROXIMA 750 MG (1 FR) + AD 8 ML EV LENTO EM 3–5 MIN",
+      "CEFUROXIMA 1,5 G (2 FR DE 750 MG, CADA UM + AD 8 ML) EV LENTO EM 3–5 MIN"
+     ],
+     "rx": null
+    }
+   ]
+  },
+  "Amoxicilina + clavulanato injetável": {
+   "cat": "Antibióticos injetáveis",
+   "via": "IV",
+   "sus": "o injetável não consta na RENAME 2024; compra hospitalar.",
+   "apres": "Frasco-ampola 1 g + 200 mg (pó); também 500 mg + 100 mg",
+   "fx": [
+    "Dose: 1,2 g (1 g + 200 mg) a cada 8 h; a cada 6 h nas infecções mais graves",
+    "Profilaxia cirúrgica: 1,2 g na indução da anestesia; até 4 doses em 24 h nas cirurgias longas"
+   ],
+   "tags": [],
+   "aps": [
+    {
+     "linhas": [
+      "AMOXICILINA + CLAVULANATO 1,2 G (1 FR + AD 20 ML) EV LENTO EM 3–4 MIN",
+      "AMOXICILINA + CLAVULANATO 1,2 G (1 FR + AD 20 ML) + SF 0,9% 100 ML EV EM 30–40 MIN"
+     ],
+     "rx": null
+    }
+   ]
+  },
+  "Ertapenem": {
+   "cat": "Antibióticos injetáveis",
+   "via": "IV / IM",
+   "sus": "não consta na RENAME 2024; compra hospitalar.",
+   "apres": "Frasco-ampola 1 g (pó)",
+   "fx": [
+    "Dose: 1 g 1 vez ao dia",
+    "Depuração de creatinina ≤ 30 mL/min: 500 mg 1 vez ao dia",
+    "Profilaxia em cirurgia colorretal: 1 g IV em dose única, 1 hora antes da incisão"
+   ],
+   "tags": [
+    "Não cobre Pseudomonas, Acinetobacter, enterococo nem estafilococo resistente à meticilina"
+   ],
+   "aps": [
+    {
+     "linhas": [
+      "ERTAPENEM 1 G (1 FR + AD 10 ML) + SF 0,9% 50 ML EV EM 30 MIN, 1X/DIA",
+      "ERTAPENEM 1 G (1 FR + LIDOCAÍNA 1% SEM VASOCONSTRITOR 3,2 ML) IM PROFUNDA, 1X/DIA"
+     ],
+     "rx": null
+    }
+   ]
+  },
+  "Imipenem + cilastatina": {
+   "cat": "Antibióticos injetáveis",
+   "via": "IV",
+   "sus": "não consta na RENAME 2024; compra hospitalar.",
+   "apres": "Frasco-ampola 500 mg + 500 mg (pó)",
+   "fx": [
+    "Germe sensível: 500 mg a cada 6 h ou 1 g a cada 8 h",
+    "Germe de sensibilidade intermediária: 1 g a cada 6 h",
+    "Máx.: 4 g/dia; abaixo de 70 kg, reduzir em proporção ao peso (bula brasileira: não passar de 50 mg/kg/dia)"
+   ],
+   "tags": [
+    "Dose escrita em imipenem"
+   ],
+   "aps": [
+    {
+     "linhas": [
+      "IMIPENEM + CILASTATINA 500 MG (1 FR) + SF 0,9% 100 ML EV EM 30 MIN",
+      "IMIPENEM + CILASTATINA 1 G (2 FR, CADA UM EM 100 ML DE SF 0,9%; 200 ML NO TOTAL) EV EM 40–60 MIN"
+     ],
+     "rx": null
+    }
+   ]
+  },
+  "Teicoplanina": {
+   "cat": "Antibióticos injetáveis",
+   "via": "IV / IM",
+   "sus": "não consta na RENAME 2024; compra hospitalar.",
+   "apres": "Frascos de 200 mg e 400 mg (pó), com ou sem ampola de diluente (3 mL)",
+   "fx": [
+    "Ataque: 400 mg IV a cada 12 h, por 3 doses",
+    "Manutenção: 400 mg IV ou IM 1 vez ao dia",
+    "Infecção grave (sepse, osso e articulação, endocardite, pneumonia grave): o ataque de 400 mg a cada 12 h pode ir até 4 dias (8 doses)",
+    "Acima de 85 kg: 6 mg/kg por dose, em vez de 400 mg",
+    "Queimado grave infectado ou endocardite por S. aureus: manutenção de até 12 mg/kg IV",
+    "Osso, articulação e endocardite (texto europeu): 12 mg/kg a cada 12 h por 3 a 5 doses e depois 12 mg/kg 1 vez ao dia; acompanhar a creatinina (dados de segurança limitados)"
+   ],
+   "tags": [],
+   "aps": [
+    {
+     "linhas": [
+      "TEICOPLANINA 400 MG (1 FR DE 400 MG + AD 3 ML) EV LENTO EM 3–5 MIN OU EM INFUSÃO DE 30 MIN, DE 12/12 H POR 3 DOSES (ATAQUE; ACIMA DE 85 KG: 6 MG/KG)",
+      "TEICOPLANINA 400 MG (1 FR DE 400 MG + AD 3 ML) EV LENTO EM 3–5 MIN OU EM INFUSÃO DE 30 MIN, 1X/DIA (ACIMA DE 85 KG: 6 MG/KG)"
+     ],
+     "rx": null
+    }
+   ]
+  },
+  "Linezolida injetável": {
+   "cat": "Antibióticos injetáveis",
+   "via": "IV",
+   "sus": "consta na RENAME 2024 (componente Estratégico); no hospital geral, compra hospitalar.",
+   "apres": "Bolsa ou frasco 600 mg/300 mL (2 mg/mL)",
+   "fx": [
+    "Dose: 600 mg a cada 12 h",
+    "Duração: 10–14 dias; enterococo resistente à vancomicina: 14–28 dias"
+   ],
+   "tags": [
+    "Não age contra Gram-negativos"
+   ],
+   "aps": [
+    {
+     "linhas": [
+      "LINEZOLIDA 600 MG (300 ML) EV EM 30–120 MIN, DE 12/12 H"
+     ],
+     "rx": null
+    }
+   ]
+  },
+  "Polimixina B": {
+   "cat": "Antibióticos injetáveis",
+   "via": "IV",
+   "sus": "não consta na RENAME 2024; compra hospitalar.",
+   "apres": "Frasco-ampola 500.000 UI (pó)",
+   "fx": [
+    "Dose: 15.000–25.000 UI/kg/dia, divididas a cada 12 h; máx. 25.000 UI/kg/dia",
+    "Ataque (consenso internacional de 2019; fora da bula): 20.000–25.000 UI/kg em 1 hora; depois 12.500–15.000 UI/kg a cada 12 h",
+    "Insuficiência renal: reduzir, partindo de 15.000 UI/kg/dia para baixo (bula); o consenso de 2019 recomenda não reduzir: decidir com a infectologia"
+   ],
+   "tags": [
+    "10.000 UI = 1 mg de polimixina B; 1 frasco = 500.000 UI"
+   ],
+   "aps": [
+    {
+     "linhas": [
+      "POLIMIXINA B 1.400.000 UI (ATAQUE DE 20.000 UI/KG, FORA DA BULA; 3 FR DE 500.000 UI) + SG 5% [500 ML] EV EM 60 MIN, DOSE ÚNICA; MANUTENÇÃO 12 H DEPOIS",
+      "POLIMIXINA B 850.000 UI (12.500 UI/KG; 2 FR DE 500.000 UI) + SG 5% [500 ML] EV EM 60 MIN, DE 12/12 H"
+     ],
+     "rx": null
+    }
+   ]
+  },
+  "Sulfametoxazol + trimetoprima injetável": {
+   "cat": "Antibióticos injetáveis",
+   "via": "IV",
+   "sus": "consta na RENAME 2024 (componente Básico).",
+   "apres": "Ampola de 5 mL com 400 mg + 80 mg (80 mg/mL + 16 mg/mL)",
+   "fx": [
+    "Pneumocistose: 15–20 mg/kg/dia de trimetoprima, divididos a cada 6–8 h, por 21 dias (diretriz; o rótulo americano traz 14 dias)",
+    "Infecção urinária grave e shigelose: 8–10 mg/kg/dia de trimetoprima, divididos a cada 6, 8 ou 12 h, por 14 dias (shigelose: 5 dias)",
+    "Máx. do rótulo americano: 60 mL/dia (12 ampolas; 960 mg de trimetoprima); a diretriz de pneumocistose não traz teto"
+   ],
+   "tags": [
+    "Dose em mg de trimetoprima: 1 ampola de 5 mL = 80 mg"
+   ],
+   "aps": [
+    {
+     "linhas": [
+      "SULFAMETOXAZOL + TRIMETOPRIMA 22,5 ML (4,5 AMP; 360 MG DE TRIMETOPRIMA; 15,4 MG/KG/DIA: DOSE DA DIRETRIZ; O RÓTULO AMERICANO LIMITA A 960 MG/DIA) + SG 5% 575 ML EV EM 60–90 MIN, DE 8/8 H (PNEUMOCISTOSE)",
+      "SULFAMETOXAZOL + TRIMETOPRIMA 20 ML (4 AMP; 320 MG DE TRIMETOPRIMA; 9,1 MG/KG/DIA) + SG 5% 500 ML EV EM 60–90 MIN, DE 12/12 H"
+     ],
+     "rx": null
+    }
+   ]
+  },
+  "Moxifloxacino injetável": {
+   "cat": "Antibióticos injetáveis",
+   "via": "IV",
+   "sus": "o injetável não consta na RENAME 2024; compra hospitalar.",
+   "apres": "Bolsa ou frasco 400 mg/250 mL (1,6 mg/mL)",
+   "fx": [
+    "Dose: 400 mg 1 vez ao dia"
+   ],
+   "tags": [],
+   "aps": [
+    {
+     "linhas": [
+      "MOXIFLOXACINO 400 MG (1 BOLSA DE 250 ML) EV EM 60 MIN, 1X/DIA"
+     ],
+     "rx": null
+    }
+   ]
+  },
+  "Linezolida": {
+   "cat": "Anti-infecciosos orais",
+   "via": "VO",
+   "sus": "consta na RENAME 2024 (componente Estratégico).",
+   "apres": "Comprimido 600 mg",
+   "fx": [
+    "Dose: 600 mg a cada 12 h",
+    "Duração: 10–14 dias; enterococo resistente à vancomicina: 14–28 dias"
+   ],
+   "tags": [
+    "Não age contra Gram-negativos"
+   ],
+   "aps": [
+    {
+     "linhas": [],
+     "rx": {
+      "nome": "Linezolida 600 mg, comprimido",
+      "ctrl": "atm",
+      "uso": "",
+      "opc": [
+       "600 mg 12/12 h por 10 dias => Tomar 1 comprimido por via oral de 12 em 12 horas por 10 dias.",
+       "600 mg 12/12 h por 14 dias => Tomar 1 comprimido por via oral de 12 em 12 horas por 14 dias."
+      ]
+     }
+    }
+   ]
+  },
+  "Moxifloxacino": {
+   "cat": "Anti-infecciosos orais",
+   "via": "VO",
+   "sus": "consta na RENAME 2024 (componente Estratégico).",
+   "apres": "Comprimido 400 mg",
+   "fx": [
+    "Dose: 400 mg 1 vez ao dia",
+    "Duração (bula): exacerbação de bronquite crônica: 5 dias; sinusite: 7 dias; pele não complicada: 7 dias; pneumonia: 10 dias"
+   ],
+   "tags": [
+    "Não usar em infecção urinária"
+   ],
+   "aps": [
+    {
+     "linhas": [],
+     "rx": {
+      "nome": "Cloridrato de moxifloxacino 400 mg, comprimido",
+      "ctrl": "atm",
+      "uso": "",
+      "opc": [
+       "400 mg 1x/dia por 7 dias => Tomar 1 comprimido por via oral 1 vez ao dia por 7 dias.",
+       "400 mg 1x/dia por 10 dias => Tomar 1 comprimido por via oral 1 vez ao dia por 10 dias.",
+       "400 mg 1x/dia por 5 dias => Tomar 1 comprimido por via oral 1 vez ao dia por 5 dias."
+      ]
+     }
+    }
+   ]
+  },
+  "Rifampicina — contato de meningite": {
+   "cat": "Anti-infecciosos orais",
+   "via": "VO",
+   "sus": "consta na RENAME 2024 (componentes Básico e Estratégico); na quimioprofilaxia, é fornecida pela vigilância epidemiológica.",
+   "apres": "Cápsula 300 mg",
+   "fx": [
+    "Doença meningocócica: 600 mg a cada 12 h por 2 dias (4 doses)",
+    "Haemophilus influenzae tipo b: 600 mg 1 vez ao dia por 4 dias",
+    "Alternativas na doença meningocócica (Guia): ceftriaxona 250 mg IM em dose única; ciprofloxacino 500 mg VO em dose única (maiores de 18 anos)",
+    "Gestante ou contraindicação à rifampicina, contato de Haemophilus (SMS-SP): ceftriaxona 1 g IM ou IV 1 vez ao dia por 2 dias"
+   ],
+   "tags": [],
+   "aps": [
+    {
+     "linhas": [],
+     "rx": {
+      "nome": "Rifampicina 300 mg, cápsula",
+      "ctrl": "atm",
+      "uso": "",
+      "opc": [
+       "600 mg 12/12 h por 2 dias => Tomar 2 cápsulas (600 mg) por via oral, em jejum, de 12 em 12 horas por 2 dias (4 doses; 8 cápsulas).",
+       "600 mg 1x/dia por 4 dias => Tomar 2 cápsulas (600 mg) por via oral, em jejum, 1 vez ao dia por 4 dias (8 cápsulas)."
+      ]
+     }
+    }
+   ]
+  }
+ },
+ "ped": {}
+}
