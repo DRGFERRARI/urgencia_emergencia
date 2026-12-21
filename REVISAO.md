@@ -1010,3 +1010,60 @@ Não verificado em fonte:
 - Limite de 7 dias para o ertapenem IM na bula brasileira (está só no rótulo americano). Bula profissional vigente do Targocid e do Zyvox.
 - Comercialização atual das marcas sem preço na tabela da Anvisa.
 - Safari e iPhone real (os testes rodam em Chromium).
+
+# Lote 8 de medicamentos: uso domiciliar (21/12/2026)
+
+Origem: o mesmo pedido de 20/12 (ampliar o catálogo em lotes). Entram 9 itens de prescrição domiciliar: 4 no adulto (de 354 a 358 itens, sem classe nova) e 5 na Pediatria (de 126 a 131). Os tópicos (13) não mudam.
+
+## Medicamentos novos
+
+- **Adulto (4)**: sulfato ferroso (comprimido de 40 mg de ferro; dose única de 80 mg, dias alternados, esquema tradicional e gestante), ácido fólico (comprimido de 5 mg e solução de 0,2 mg/mL), macrogol 3350 (envelope de 14 g; constipação e preparo) e montelucaste 10 mg (a partir de 15 anos).
+- **Pediatria (5)**: sulfato ferroso gotas (tratamento a 3–6 mg/kg/dia com teto de 60 mg/dia e receita em gotas, com o volume a partir de 25 gotas; profilaxia da SBP 2026 e do Ministério da Saúde), macrogol 3350 (a partir de 7 anos; dose por kg em envelopes de 7 g; desimpactação), eritromicina (estolato, suspensão de 50 mg/mL), penicilina V (solução de 80.000 UI/mL a partir de 5 anos; comprimido de 500.000 UI a partir de 12 anos) e Saccharomyces boulardii (sachê de 200 mg).
+- **Nomes comerciais**: só marcas com registro ativo na Anvisa em 21/12/2026 (FURP-Sulfato Ferroso, Muvinlax, Endofolin, Folin, Afolic, Neo Fólico, Rubromicin, Pen-Ve-Oral). Montelucaste e S. boulardii já tinham marcas no catálogo.
+- **Fora do lote**: griseofulvina (sem registro ativo); nitrofurantoína em suspensão (só existe cápsula); aciclovir oral e secnidazol na Pediatria ficam para depois.
+
+## Revisão independente
+
+Dois revisores sem acesso à conversa (um de conteúdo contra as fontes, um de código e testes). Nenhum erro de dose nas fontes; um erro de cálculo. Corrigido:
+
+- Macrogol na Pediatria: abaixo de 8,2 kg o cartão propunha 1 envelope de 7 g, que passa de 0,8 g/kg/dia; agora diz que o peso é baixo para a apresentação e a receita vira aviso. Teto da desimpactação separado por idade (12 envelopes de 7 g = 78,75 g antes dos 12 anos; 8 de 14 g = 105 g depois), como nas bulas europeias; colite tóxica nas contraindicações; a diretriz citada é a ESPGHAN/NASPGHAN de 2014.
+- Sulfato ferroso gotas: aviso de que a partir de 12 anos se usa a dose de adulto; volume em mL na receita; a profilaxia por kg deixou de aparecer sem idade acima de 15 kg (60 kg sem idade dava 120 a 240 gotas); leite de vaca (início aos 4 meses).
+- Eritromicina: "evitar" em menores de 1 mês, em vez de "contraindicada" (a nota do Ministério ainda a lista nessa idade); tabela de dose por peso da bula; digoxina, anticoagulantes e ergotamina.
+- Penicilina V: o comprimido deixou de ser oferecido quando passa do teto da faixa (15,2 a 16,6 kg); alergia a cefalosporinas e interações da bula; frasco de 60 mL com validade de 7 dias.
+- Adulto: levotiroxina no ferro; diabetes antes da gestação entre os riscos para 5 mg de ácido fólico; disponibilidade da solução de ácido fólico declarada como não verificada.
+- S. boulardii: apresentações de 250 mg; antifúngicos reduzem o efeito.
+- Teste: 58 de 149 alterações propositais passavam com a fotografia regravada; viraram contas e trechos escritos à mão.
+
+## Segunda revisão independente (das correções)
+
+Um revisor, só do diff das correções: nenhum erro de dose; 4 imprecisões corrigidas (o "não verificado" do montelucaste dizia o contrário da bula, que manda tomar ao anoitecer, e saiu; a profilaxia de ferro por kg voltou a valer com idade informada em qualquer peso, e só sem idade acima de 15 kg o cartão pede a idade; os cuidados do macrogol passaram a separar os 6 dias da diretriz dos esquemas das bulas europeias; a ressalva de doença cardíaca ou renal é só da bula pediátrica). O volume do ferro passou a "cerca de X mL". 17 alterações propositais ainda passavam com a fotografia regravada e viraram verificação.
+
+## Testes
+
+- `testeLote8` (27 verificações): fotografias em `tests/lote8-esperado.json` e `tests/lote8-textos.json`; 55 contas feitas à mão na Pediatria; 99 trechos dos cuidados; ferro de 2 a 60 kg; macrogol de 3 a 150 kg aos 10 e aos 13 anos; receitas do adulto; buscas; telas.
+- As contagens dos testes dos lotes 4 a 7 passaram a 358 (adulto) e 131 (Pediatria).
+- Suíte inteira: 686 verificações.
+
+## Ficou como está
+
+- Sulfato ferroso e ácido fólico do adulto estão na classe "Urinário e ginecológico", por falta de classe melhor (uma classe nova estoura o cabeçalho em telas de 1366 px, e "Metabólico e eletrólitos" é de emergência). A busca pelo nome acha os dois.
+- Ferro na criança: teto de 60 mg/dia (Ministério da Saúde); acima de 20 kg a dose fica abaixo de 3 mg/kg/dia, e o cartão manda usar a dose de adulto a partir de 12 anos. A receita usa o piso da faixa (3 mg/kg/dia).
+- A conta de gotas usa 1 gota = 1 mg de ferro (25 gotas/mL, bula FURP); a receita pede para conferir no frasco. O volume em mL é arredondado a 0,1 mL.
+- Profilaxia de ferro antes de 1 mês de vida: a receita remete ao cartão, que nessa idade só diz para iniciar aos 30 dias.
+- Macrogol na Pediatria: rótulo "no máximo 6 dias" (diretriz) e, nos cuidados, os esquemas das bulas europeias (até 7 dias de 5 a 11 anos; em geral 3 dias a partir de 12). Sem idade informada vale o teto menor.
+- Eritromicina: a receita usa 40 mg/kg/dia, acima da tabela por peso da bula para a faringoamigdalite; teto de 500 mg por tomada.
+- Penicilina V: receita a 50.000 UI/kg/dia (meio da faixa de bula) em 3 tomadas.
+- Na Pediatria a busca lê o nome e a classe, não a indicação: "anemia" ou "constipação" não acham os itens novos.
+- Vitafer e outras marcas de ferro em comprimido não entraram (a bula lida é de 40 mg de ferro, sem conferência do registro por apresentação).
+- O gerador das fotografias não fica no repositório.
+- Próximos lotes: infusões contínuas na Pediatria; anticonvulsivantes de manutenção na Pediatria; aciclovir oral e secnidazol na Pediatria; simeticona da Pediatria; marcas herdadas com registro inativo (Adenocard, Solu-Medrol); itens antigos que citam GINA 2025 e GOLD 2026.
+
+Não verificado em fonte:
+
+- Texto original da diretriz ESPGHAN/NASPGHAN de 2014 (constipação) e do documento da ESPGHAN de 2023 (probióticos): lidos em revisões que os citam.
+- PCDT de anemia por deficiência de ferro de 2014: lido por ferramenta que transcreve o PDF e em memento da SES-SP.
+- Bula do envelope de 7 g de macrogol (volume de água e idade mínima usados em proporção ao de 14 g).
+- Gotas por mL do sulfato ferroso de outros fabricantes.
+- Venda da solução oral de ácido fólico 0,2 mg/mL fora de embalagem hospitalar.
+- Dose de ácido fólico na anemia megaloblástica.
+- Safari e iPhone real (os testes rodam em Chromium).

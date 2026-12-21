@@ -2387,7 +2387,7 @@ async function testeLote4(browser) {
   checa("lote 4: frequência, quantidade por vez e duração de cada opção de receita cabem na faixa de dose do item, e o rótulo da opção diz o mesmo que o texto", r.incoerentes.length === 0 && r.nOpc === 49 && r.nQtd === 28, r.nOpc + " opções, " + r.nQtd + " com quantidade; " + r.incoerentes.join(" || "));
   checa("lote 4: as concentrações do nome de cada receita são as da apresentação mostrada no cartão", r.concFora.length === 0, r.concFora.join(" || "));
   checa("lote 4: nenhum campo fora dos que a fotografia confere, nem campo do item posto dentro de uma apresentação", r.camposFora.length === 0, r.camposFora.join("; "));
-  checa("lote 4: os itens de alta ficam juntos e na ordem revisada, e o adulto tem 354 itens (340 até o lote 6, mais os 14 do lote 7; item novo entra na lista do seu lote e na fotografia)", r.foraDeOrdem.length === 0 && r.nAdulto === 354, r.foraDeOrdem.join(", ") + " / " + r.nAdulto + " itens");
+  checa("lote 4: os itens de alta ficam juntos e na ordem revisada, e o adulto tem 358 itens (340 até o lote 6, mais os 14 do lote 7 e os 4 do lote 8; item novo entra na lista do seu lote e na fotografia)", r.foraDeOrdem.length === 0 && r.nAdulto === 358, r.foraDeOrdem.join(", ") + " / " + r.nAdulto + " itens");
   checa("lote 4: nenhuma chave de nome comercial sem item correspondente", r.marcasOrfas.length === 0, r.marcasOrfas.join(", "));
   checa("lote 4: nome comercial de duas palavras digitado inteiro na busca acha o item, e só ele", r.buscaMarca === "neo mistatin = Nistatina vaginal | verutex b = Ácido fusídico + betametasona | omcilon-a orabase = Triancinolona em orabase | relvar ellipta = Fluticasona + vilanterol", r.buscaMarca);
   checa("lote 4: a frase de marca só casa no início de palavra da marca, com 4 letras ou mais, e não no texto do item", r.buscaNao === "erutex b =  | n o =  | pomada 0 =  | b acha Fenoterol: false", r.buscaNao);
@@ -2720,7 +2720,7 @@ async function testeLote5(browser) {
   checa("lote 5: todos os itens têm nome comercial, cuidados, fonte e situação na RENAME", r.semMarca.length === 0 && r.vazios.length === 0, r.semMarca.concat(r.vazios).join(", "));
   checa("lote 5: os itens ficam em Analgésicos, Anti-histamínicos, Respiratório e na classe nova, que entra depois de Outros", r.cats === "Analgésicos | Anti-histamínicos | Respiratório | Olhos, ouvidos e pele" && /\| Outros \| Olhos, ouvidos e pele$/.test(r.catsMed), r.cats + " / " + r.catsMed);
   checa("lote 5: a classe nova tem os 6 itens revisados, na ordem", r.novaClasse === "Tobramicina colírio; Cetotifeno colírio; Ciprofloxacino + hidrocortisona otológico; Lidocaína + prilocaína; Desonida creme; Mometasona creme", r.novaClasse);
-  checa("lote 5: a Pediatria tem 126 itens (111 até o lote 5, mais os 15 do lote 6) e 13 tópicos, e o adulto tem 354 (340 até o lote 6, mais os 14 do lote 7)", r.nMeds === 126 && r.nTop === 13 && r.nAdulto === 354, r.nMeds + " / " + r.nTop + " / " + r.nAdulto);
+  checa("lote 5: a Pediatria tem 131 itens (111 até o lote 5, mais os 15 do lote 6 e os 5 do lote 8) e 13 tópicos, e o adulto tem 358 (340 até o lote 6, mais os 14 do lote 7 e os 4 do lote 8)", r.nMeds === 131 && r.nTop === 13 && r.nAdulto === 358, r.nMeds + " / " + r.nTop + " / " + r.nAdulto);
   checa("lote 5: todos os itens aparecem em Uso domiciliar", r.domi.length === 0, r.domi.join(", "));
   checa("lote 5: os 3 tópicos têm descrição, grupo TÓPICO, texto de receita e nome comercial", r.top === "true,true,true", r.top);
   checa("lote 5: nenhuma chave de nome comercial sem item correspondente", r.marcasOrfas.length === 0, r.marcasOrfas.join(", "));
@@ -3071,7 +3071,7 @@ async function testeLote6(browser) {
   checa("lote 6: os 12 injetáveis não têm receita e ganham botão de conduta; os 3 orais têm receita de uso oral e não ganham botão de conduta", r.estr.length === 0, r.estr.join(", "));
   checa("lote 6: os 3 orais ficam juntos depois da cefadroxila e os 12 injetáveis depois da penicilina cristalina, antes dos anti-histamínicos", r.ordem === "true,true,true,true,true,true,true,true,true,true,true,true,true,true,true / Cefadroxila; Penicilina benzatina; Penicilina cristalina; Dexclorfeniramina", r.ordem);
   checa("lote 6: nenhuma classe nova na Pediatria", r.cats === "Antibióticos VO | Antibióticos IV/IM // Analgésicos | Antibióticos VO | Antibióticos IV/IM | Anti-histamínicos | Antieméticos | Corticoides | Inalatórios | Respiratório | Sedação e intubação | Emergência | Hidratação | Outros | Olhos, ouvidos e pele", r.cats);
-  checa("lote 6: a Pediatria passa a 126 itens; tópicos (13) não mudam e o adulto tem 354 (340 até o lote 6, mais os 14 do lote 7; item novo entra na lista do seu lote e na fotografia)", r.n === "126/13/354", r.n);
+  checa("lote 6: a Pediatria passa a 126 itens (131 com os 5 do lote 8); tópicos (13) não mudam e o adulto tem 358 (340 até o lote 6, mais os 14 do lote 7 e os 4 do lote 8; item novo entra na lista do seu lote e na fotografia)", r.n === "131/13/358", r.n);
   checa("lote 6: nenhuma chave de nome comercial sem item correspondente", r.marcasOrfas.length === 0, r.marcasOrfas.join(", "));
   checa("lote 6: a receita do cefaclor avisa a idade mínima abaixo de 1 mês, e só abaixo", r.aviso === "true,false", r.aviso);
   checa("lote 6: a busca na Pediatria acha cada item pelo nome comercial com registro ativo (e não acha mais por Flagyl, Zovirax e Amicilon nos injetáveis)", r.busca === "ceclor = Cefaclor | vibramicina = Doxiciclina — febre maculosa | rifaldin = Rifampicina — contato de meningite | kefazol = Cefazolina | clocef = Cefepima | kefadim = Ceftazidima | clafordil = Cefotaxima | vancoson = Vancomicina | meronem = Meropenem; Meropenem — meningite | tazocin = Piperacilina + tazobactam | ampctan = Ampicilina + sulbactam | metronack = Metronidazol injetável | uni-vir = Aciclovir injetável | flagyl = Metronidazol — giardíase; Metronidazol — amebíase | zovirax =  | amicilon = ", r.busca);
@@ -3382,7 +3382,7 @@ async function testeLote7(browser) {
   checa("lote 7: volume entre colchetes só na polimixina B, que declara o que não foi verificado; imipenem e sulfametoxazol + trimetoprima declaram outro ponto", r.colchete === "Polimixina B" && r.nv === "Imipenem + cilastatina | Polimixina B | Sulfametoxazol + trimetoprima injetável", r.colchete + " / " + r.nv);
   checa("lote 7: nenhum campo fora dos que a fotografia e as listas conferem", r.camposFora.length === 0, r.camposFora.join("; "));
   checa("lote 7: os injetáveis entram juntos depois da azitromicina injetável e os orais depois do itraconazol, na ordem revisada", r.ordem === "Azitromicina injetável >  // Itraconazol > ", r.ordem);
-  checa("lote 7: o adulto passa de 340 para 354 itens, sem classe nova (28); Pediatria (126) e tópicos (13) não mudam (item novo entra na lista LOTE7 e na fotografia)", r.n === "126/13/354" && r.nCats === 28, r.n + " / " + r.nCats);
+  checa("lote 7: o adulto passa de 340 para 354 itens (358 com os 4 do lote 8), sem classe nova (28); Pediatria (131 com o lote 8) e tópicos (13) não mudam (item novo entra na lista LOTE7 e na fotografia)", r.n === "131/13/358" && r.nCats === 28, r.n + " / " + r.nCats);
   checa("lote 7: nenhuma chave de nome comercial sem item correspondente", r.marcasOrfas.length === 0, r.marcasOrfas.join(", "));
   checa("lote 7: a busca pelo nome comercial acha o item certo (Avalox só no comprimido; Zyvox só na bolsa; Adiloz só no comprimido)", r.busca === "invanz = Ertapenem | targocid = Teicoplanina | zyvox = Linezolida injetável | adiloz = Linezolida | polixil b = Polimixina B | bac-sulfitrin = Sulfametoxazol + trimetoprima injetável | avalox = Moxifloxacino | doclaxin = Amoxicilina + clavulanato injetável | keroxime = Cefuroxima injetável | tiepem = Imipenem + cilastatina | kefadim = Ceftazidima | clafordil = Cefotaxima | moxicris = Moxifloxacino injetável | teiplan = Teicoplanina", r.busca);
   checa("lote 7, sulfametoxazol + trimetoprima de 30 a 300 kg: dose em meias ampolas, mL, ampolas, mg/kg/dia e glicose batem com a conta refeita; pneumocistose nunca abaixo de 15 nem acima de 20 mg/kg/dia, com aviso quando passa de 960 mg/dia; urinária entre 8 e 10 mg/kg/dia de 40 kg até o teto de 480 mg por dose (abaixo de 40 kg a meia ampola não deixa: a linha mostra o valor real)", r.smx.length === 0 && r.nSmx === 1082, r.nSmx + " linhas; " + r.smx.slice(0, 4).join(" || "));
@@ -3421,7 +3421,331 @@ async function testeLote7(browser) {
   await page.close();
 }
 
-const testes = [testeBase, testePS, testeConduta, testeMarcar, testeReceitaAdulto, testeDesempenho, testeFase2Dados, testeFase2Tela, testeFase2Emergencia, testeRevisaoFinal, testeDengue, testeRedesenho, testeRevisaoRedesenho, testeGruposAdulto, testeTema, testeReceitaPartes, testeNovoPaciente, testePendencias, testeMarcas, testeRevisaoE1, testeEscalas, testeMedsE2, testeRevisaoE2, testeNomeIcone, testeCriticos, testeEntradas, testeInfusoesTeto, testeEscalasCoerencia, testeDosesMedias, testeReceitaEditada, testeRevisao2, testeLote1, testeLote2, testeLote3, testeLote4, testeLote5, testeLote6, testeLote7]
+/* LOTE8-INICIO: uso domiciliar. 4 itens de adulto (sulfato ferroso, ácido fólico, macrogol 3350 e montelucaste) e 5 de Pediatria
+   (eritromicina, penicilina V, Saccharomyces boulardii, sulfato ferroso gotas e macrogol 3350). A fotografia usa fotoLote2 e
+   fotoTextosLote3 e confere tests/lote8-esperado.json e tests/lote8-textos.json. */
+const LOTE8 = {
+  INJ: [], EMERG: [],
+  ALTA: ["Sulfato ferroso", "Ácido fólico", "Macrogol 3350", "Montelucaste"],
+  PED: { "Eritromicina": [[4, 0], [5, 2], [12, 24], [20, 72], [45, 150], [60, null]],
+         "Penicilina V": [[14, 36], [20, 72], [27, 96], [45, 150], [20, null]],
+         "Saccharomyces boulardii": [[8, 8], [20, null]],
+         "Sulfato ferroso gotas": [[3, 0], [5, 3], [8, 7], [10, 14], [14, 30], [25, 96], [8, null]],
+         "Macrogol 3350": [[18, 60], [22, 90], [35, 120], [60, 170], [90, 200], [22, null]] },
+};
+/* Escrito à mão a partir das bulas e diretrizes lidas em 21/12/2026 (não sai do aplicativo): vale mesmo se a fotografia for
+   regravada junto com um erro. Adulto: classe | via | apresentação | faixas de dose | nomes comerciais | RENAME | receita(s). */
+const LOTE8_AD = {
+  "Sulfato ferroso": ["Urinário e ginecológico", "VO", "Comprimido revestido com 40 mg de ferro elementar; solução oral com 25 mg de ferro por mL (1 gota = 1 mg)",
+    "Tratamento, dose única: 80 mg de ferro (2 comprimidos) 1 vez ao dia; se não tolerar, a mesma dose em dias alternados | Tratamento, esquema tradicional: 100 a 200 mg de ferro por dia em 2 ou 3 tomadas: 1 comprimido de 8/8 h (120 mg/dia) | Gestante e puérpera (profilaxia): 40 mg de ferro (1 comprimido) 1 vez ao dia, da confirmação da gravidez até o 3º mês após o parto ou aborto",
+    "FURP-Sulfato Ferroso", "consta na RENAME 2024 (componente Básico).",
+    "Sulfato ferroso, comprimido revestido com 40 mg de ferro elementar :: 2 comp 1x/dia => Tomar 2 comprimidos por via oral 1 vez ao dia, de preferência com o estômago vazio e com 2 horas de intervalo de outros medicamentos. As fezes ficam escuras. Uso contínuo até a reavaliação com hemograma. | 2 comp em dias alternados => Tomar 2 comprimidos por via oral 1 vez ao dia, em dias alternados (um dia sim, um dia não), de preferência com o estômago vazio e com 2 horas de intervalo de outros medicamentos. As fezes ficam escuras. Uso contínuo até a reavaliação com hemograma. | 1 comp 8/8 h => Tomar 1 comprimido por via oral de 8 em 8 horas, com 2 horas de intervalo de outros medicamentos. As fezes ficam escuras. Uso contínuo até a reavaliação com hemograma. | Gestante ou puérpera: 1 comp 1x/dia => Tomar 1 comprimido por via oral 1 vez ao dia, até o terceiro mês após o parto. As fezes ficam escuras."],
+  "Ácido fólico": ["Urinário e ginecológico", "VO", "Comprimido 5 mg | Solução oral 0,2 mg/mL",
+    "Gestação de risco habitual: 0,4 mg/dia (2 mL da solução de 0,2 mg/mL), de pelo menos 30 dias antes da concepção até a 12ª semana | Risco de defeito do tubo neural: 5 mg/dia (1 comprimido), no mesmo período | Diálise: 5 mg/dia por 8 a 12 semanas | Com metotrexato: 5 mg 1 vez por semana (ou 2 mg/dia) | Máx.: 15 mg/dia",
+    "Endofolin, Folin, Afolic, Neo Fólico", "consta na RENAME 2024 (componente Básico).",
+    "Ácido fólico 5 mg, comprimido :: 1 comp 1x/dia => Tomar 1 comprimido por via oral 1 vez ao dia. | 1 comp 1x/semana (metotrexato) => Tomar 1 comprimido por via oral 1 vez por semana, em dia diferente do metotrexato. // Ácido fólico 0,2 mg/mL, solução oral :: 2 mL 1x/dia (0,4 mg) => Tomar 2 mL por via oral 1 vez ao dia, até a 12ª semana de gestação."],
+  "Macrogol 3350": ["Gastrointestinal", "VO", "Pó para solução oral com eletrólitos: envelope de 14 g (13,125 g de macrogol 3350)",
+    "Constipação: 1 a 2 envelopes de 14 g por dia, cada um dissolvido em cerca de 125 mL de água; o efeito leva 1 a 2 dias | Preparo intestinal: 8 envelopes em 1 litro de água; tomar 250 mL a cada 10 a 15 min até o efluente sair claro ou até completar 4 litros (cerca de 3 a 4 horas)",
+    "Muvinlax", "não consta na RENAME 2024.",
+    "Macrogol 3350 com eletrólitos, pó para solução oral — envelope de 14 g :: 1 envelope 1x/dia => Dissolver 1 envelope em meio copo de água (125 mL) e tomar por via oral 1 vez ao dia, logo após o preparo. Ajustar a dose até obter fezes pastosas. | 1 envelope 12/12 h => Dissolver 1 envelope em meio copo de água (125 mL) e tomar por via oral de 12 em 12 horas, logo após o preparo. Ajustar a dose até obter fezes pastosas."],
+  "Montelucaste": ["Respiratório (alta)", "VO", "Comprimido revestido 10 mg",
+    "Dose: 10 mg 1 vez ao dia (na asma, à noite)",
+    "Singulair, Montelair, Piemonte", "não consta na RENAME 2024.",
+    "Montelucaste de sódio 10 mg, comprimido revestido :: 1 comp à noite => Tomar 1 comprimido por via oral 1 vez ao dia, à noite. Não usar para alívio da crise. Uso contínuo até a reavaliação."],
+};
+/* Pediatria, escrito à mão: classe | via | idade mínima em meses | apresentações | nomes comerciais. */
+const LOTE8_PED = {
+  "Eritromicina": ["Antibióticos VO", "VO", 1, "Suspensão 250 mg/5 mL (50 mg/mL)", "Rubromicin"],
+  "Penicilina V": ["Antibióticos VO", "VO", 60, "Solução 400.000 UI/5 mL (80.000 UI/mL) | Comprimido 500.000 UI (≥ 12 anos)", "Pen-Ve-Oral"],
+  "Saccharomyces boulardii": ["Hidratação", "VO", null, "Sachê de pó oral de 200 mg (também de 250 mg); cápsulas de 100, 200 e 250 mg", "Floratil, Repoflor"],
+  "Sulfato ferroso gotas": ["Outros", "VO", null, "Tratamento da anemia (3–6 mg/kg/dia) | Profilaxia (até 24 meses)", "FURP-Sulfato Ferroso"],
+  "Macrogol 3350": ["Outros", "VO", 84, "Pó para solução oral com eletrólitos: envelope de 14 g (13,125 g de macrogol) ou de 7 g (6,56 g)", "Muvinlax"],
+};
+/* Cartões e receitas da Pediatria, contas feitas à mão: [item, apresentação, peso, idade em meses, "cartao" ou "receita", texto].
+   Eritromicina 30–50 mg/kg/dia em 4 tomadas, teto de 500 mg por tomada, receita a 40 mg/kg/dia (50 mg/mL).
+   Penicilina V 25.000–90.000 UI/kg/dia em 3 tomadas, teto de 500.000 UI por tomada, receita a 50.000 UI/kg/dia (80.000 UI/mL).
+   Ferro: 1 gota = 1 mg; tratamento 3–6 mg/kg/dia com teto de 60 mg/dia; profilaxia 10–12,5 mg/dia (a termo) e 2–4 ou 1 mg/kg/dia (prematuro).
+   Macrogol: 0,4 g/kg/dia em envelopes de 7 g (6,5625 g de macrogol), de 1 a 4; desimpactação 1–1,5 g/kg/dia, teto de 105 g. */
+const LOTE8_CONTAS = [
+  ["Eritromicina", 0, 12, 24, "cartao", "Dose: 90 – 150 mg | Volume: 1,8 – 3 mL | Frequência: 6/6 h | Total/dia: 360 – 600 mg"],
+  ["Eritromicina", 0, 12, 24, "receita", "1) Estolato de eritromicina 250 mg/5 mL, suspensão oral — 100 mL no total //    Dar 2,5 mL por via oral de 6 em 6 horas por 10 dias."],
+  ["Eritromicina", 0, 5, 2, "receita", "1) Estolato de eritromicina 250 mg/5 mL, suspensão oral — 40 mL no total //    Dar 1 mL por via oral de 6 em 6 horas por 10 dias."],
+  ["Eritromicina", 0, 60, null, "cartao", "Dose: 450 – 500 mg | Volume: 9 – 10 mL | Frequência: 6/6 h | Total/dia: 1.800 – 2.000 mg"],
+  ["Eritromicina", 0, 4, 0, "receita", "1) Estolato de eritromicina 250 mg/5 mL, suspensão oral — 32 mL no total //    Dar 0,8 mL por via oral de 6 em 6 horas por 10 dias. //    [ATENÇÃO: abaixo da idade mínima (1 mês)]"],
+  ["Penicilina V", 0, 20, 72, "cartao", "Dose: 166.667 – 500.000 UI | Volume: 2,1 – 6,3 mL | Frequência: 8/8 h | Total/dia: 500.000 – 1.500.000 UI"],
+  ["Penicilina V", 0, 20, 72, "receita", "1) Fenoximetilpenicilina potássica 80.000 UI/mL, pó para solução oral — 120 mL no total //    Dar 4 mL por via oral de 8 em 8 horas por 10 dias."],
+  ["Penicilina V", 0, 14, 36, "receita", "1) Fenoximetilpenicilina potássica 80.000 UI/mL, pó para solução oral — 90 mL no total //    Dar 3 mL por via oral de 8 em 8 horas por 10 dias. //    [ATENÇÃO: abaixo da idade mínima (5 anos)]"],
+  ["Penicilina V", 1, 45, 150, "receita", "1) Fenoximetilpenicilina potássica 500.000 UI, comprimido — 30 comprimidos //    Tomar 1 comprimido por via oral de 8 em 8 horas por 10 dias."],
+  ["Penicilina V", 1, 27, 96, "receita", "1) Fenoximetilpenicilina potássica 500.000 UI, comprimido — 30 comprimidos //    Tomar 1 comprimido por via oral de 8 em 8 horas por 10 dias. //    [ATENÇÃO: abaixo da idade mínima (12 anos)]"],
+  ["Saccharomyces boulardii", 0, 8, 8, "cartao", "Dose: 200 mg (1 sachê) | Frequência: 12/12 h por 5 dias"],
+  ["Saccharomyces boulardii", 0, 8, 8, "receita", "1) Saccharomyces boulardii 200 mg, pó oral (sachê) //    Dar o conteúdo de 1 sachê por via oral de 12 em 12 horas por 5 dias, direto na boca ou misturado a pouco líquido ou alimento em temperatura ambiente, meia hora antes da refeição."],
+  ["Sulfato ferroso gotas", 0, 8, 7, "cartao", "Dose (3–6 mg/kg/dia): 24 a 48 mg = 24 a 48 gotas por dia | Frequência: 1x/dia (ou em 2 tomadas), por 3 a 6 meses"],
+  ["Sulfato ferroso gotas", 0, 8, 7, "receita", "1) Sulfato ferroso 125 mg/mL (25 mg/mL de ferro elementar), solução oral (gotas) //    Dar 24 gotas por via oral 1 vez ao dia, diluídas em água ou suco, de preferência com o estômago vazio, por 3 meses. [conferir no frasco: 1 gota = 1 mg de ferro; hemograma em 30 a 45 dias]"],
+  ["Sulfato ferroso gotas", 0, 14, 30, "cartao", "Dose (3–6 mg/kg/dia): 42 a 60 mg = 42 a 60 gotas por dia (teto de 60 mg/dia) | Frequência: 1x/dia (ou em 2 tomadas), por 3 a 6 meses"],
+  ["Sulfato ferroso gotas", 0, 25, 96, "cartao", "Dose (3–6 mg/kg/dia): 60 mg = 60 gotas por dia (teto de 60 mg/dia) | Frequência: 1x/dia (ou em 2 tomadas), por 3 a 6 meses"],
+  ["Sulfato ferroso gotas", 0, 25, 96, "receita", "1) Sulfato ferroso 125 mg/mL (25 mg/mL de ferro elementar), solução oral (gotas) //    Dar 60 gotas (cerca de 2,4 mL) por via oral 1 vez ao dia, diluídas em água ou suco, de preferência com o estômago vazio, por 3 meses. [conferir no frasco: 1 gota = 1 mg de ferro; hemograma em 30 a 45 dias]"],
+  ["Sulfato ferroso gotas", 1, 8, 7, "cartao", "A termo, peso adequado: 10 a 12,5 mg/dia = 10 a 12 gotas, 1x/dia, em ciclos de 3 meses aos 6 e aos 12 meses | Prematuro ou baixo peso, até 12 meses (2–4 mg/kg/dia): 16 a 32 mg = 16 a 32 gotas por dia, conforme o peso ao nascer"],
+  ["Sulfato ferroso gotas", 1, 8, 7, "receita", "1) Sulfato ferroso 125 mg/mL (25 mg/mL de ferro elementar), solução oral (gotas) //    Dar 10 gotas por via oral 1 vez ao dia, diluídas em água ou suco, por 3 meses. [conferir no frasco: 1 gota = 1 mg de ferro; criança a termo: ciclos aos 6 e aos 12 meses]"],
+  ["Sulfato ferroso gotas", 1, 10, 14, "cartao", "A termo, peso adequado: 10 a 12,5 mg/dia = 10 a 12 gotas, 1x/dia, em ciclos de 3 meses aos 6 e aos 12 meses | Prematuro ou baixo peso, 12–24 meses (1 mg/kg/dia): 10 mg = 10 gotas por dia"],
+  ["Sulfato ferroso gotas", 1, 5, 3, "cartao", "A termo, peso adequado: iniciar aos 6 meses | Prematuro ou baixo peso, até 12 meses (2–4 mg/kg/dia): 10 a 20 mg = 10 a 20 gotas por dia, conforme o peso ao nascer"],
+  ["Sulfato ferroso gotas", 1, 5, 3, "receita", "1) Sulfato ferroso 125 mg/mL (25 mg/mL de ferro elementar), solução oral (gotas) //    [a termo: iniciar aos 6 meses; prematuro ou baixo peso: dose por kg, ver o cartão]"],
+  ["Sulfato ferroso gotas", 1, 3, 0, "cartao", "Dose: prematuro ou baixo peso: iniciar aos 30 dias de vida; a termo: aos 6 meses"],
+  ["Sulfato ferroso gotas", 1, 14, 30, "cartao", "Dose: a profilaxia vai até 24 meses"],
+  ["Sulfato ferroso gotas", 1, 14, 30, "receita", "1) Sulfato ferroso 125 mg/mL (25 mg/mL de ferro elementar), solução oral (gotas) //    [a profilaxia com ferro vai até 24 meses]"],
+  ["Sulfato ferroso gotas", 1, 8, null, "cartao", "A termo, peso adequado: 10 a 12,5 mg/dia = 10 a 12 gotas, 1x/dia, em ciclos de 3 meses aos 6 e aos 12 meses | Prematuro ou baixo peso, até 12 meses (2–4 mg/kg/dia): 16 a 32 mg = 16 a 32 gotas por dia, conforme o peso ao nascer | Prematuro ou baixo peso, 12–24 meses (1 mg/kg/dia): 8 mg = 8 gotas por dia"],
+  ["Macrogol 3350", 0, 22, 90, "cartao", "Manutenção (0,4 g/kg/dia): 8,8 g/dia ≈ 1 envelope de 7 g | Faixa de ajuste (0,2–0,8 g/kg/dia): 4,4 g a 17,6 g/dia, em 1 ou 2 tomadas; bula: até 2 envelopes de 14 g/dia | Desimpactação (1–1,5 g/kg/dia, no máximo 6 dias): 22 g a 33 g/dia"],
+  ["Macrogol 3350", 0, 22, 90, "receita", "1) Macrogol 3350 com eletrólitos, pó para solução oral — envelope de 7 g //    Dissolver 1 envelope de 7 g em água (cerca de 60 mL para cada envelope) e tomar por via oral 1 vez ao dia, logo após o preparo. Ajustar a dose até obter fezes pastosas todos os dias. [2 envelopes de 7 g = 1 de 14 g]"],
+  ["Macrogol 3350", 0, 35, 120, "cartao", "Manutenção (0,4 g/kg/dia): 14 g/dia ≈ 2 envelopes de 7 g (ou 1 de 14 g) | Faixa de ajuste (0,2–0,8 g/kg/dia): 7 g a 26,3 g/dia, em 1 ou 2 tomadas; bula: até 2 envelopes de 14 g/dia | Desimpactação (1–1,5 g/kg/dia, no máximo 6 dias): 35 g a 52,5 g/dia"],
+  ["Macrogol 3350", 0, 90, 200, "cartao", "Manutenção (0,4 g/kg/dia): 26,3 g/dia ≈ 4 envelopes de 7 g (ou 2 de 14 g) (teto da bula) | Faixa de ajuste (0,2–0,8 g/kg/dia): 18 g a 26,3 g/dia, em 1 ou 2 tomadas; bula: até 2 envelopes de 14 g/dia | Desimpactação (1–1,5 g/kg/dia, no máximo 6 dias): 90 g a 105 g/dia (teto de 8 envelopes de 14 g/dia)"],
+  ["Macrogol 3350", 0, 18, 60, "receita", "1) Macrogol 3350 com eletrólitos, pó para solução oral — envelope de 7 g //    Dissolver 1 envelope de 7 g em água (cerca de 60 mL para cada envelope) e tomar por via oral 1 vez ao dia, logo após o preparo. Ajustar a dose até obter fezes pastosas todos os dias. [2 envelopes de 7 g = 1 de 14 g] //    [ATENÇÃO: abaixo da idade mínima (7 anos)]"],
+  /* Revisão independente do lote 8: casos nos limites, que as mutações mostraram descobertos.
+     Penicilina V a 10 kg: 25.000 e 90.000 UI/kg/dia ÷ 3 = 83.333 e 300.000 UI (1,04 e 3,75 mL), sem encostar no teto por tomada. */
+  ["Penicilina V", 0, 10, 72, "cartao", "Dose: 83.333 – 300.000 UI | Volume: 1 – 3,8 mL | Frequência: 8/8 h | Total/dia: 250.000 – 900.000 UI"],
+  /* Ferro a 7,4 kg: 3 × 7,4 = 22,2 e 6 × 7,4 = 44,4 (arredonda para baixo: pega troca de round por ceil, que os pesos de 0,5 em 0,5 kg não pegam). */
+  ["Sulfato ferroso gotas", 0, 7.4, 7, "cartao", "Dose (3–6 mg/kg/dia): 22 a 44 mg = 22 a 44 gotas por dia | Frequência: 1x/dia (ou em 2 tomadas), por 3 a 6 meses"],
+  ["Sulfato ferroso gotas", 0, 7.4, 7, "receita", "1) Sulfato ferroso 125 mg/mL (25 mg/mL de ferro elementar), solução oral (gotas) //    Dar 22 gotas por via oral 1 vez ao dia, diluídas em água ou suco, de preferência com o estômago vazio, por 3 meses. [conferir no frasco: 1 gota = 1 mg de ferro; hemograma em 30 a 45 dias]"],
+  /* Profilaxia nos limites de idade: 1, 5, 6, 11, 12, 23 e 24 meses. */
+  ["Sulfato ferroso gotas", 1, 5, 1, "cartao", "A termo, peso adequado: iniciar aos 6 meses | Prematuro ou baixo peso, até 12 meses (2–4 mg/kg/dia): 10 a 20 mg = 10 a 20 gotas por dia, conforme o peso ao nascer"],
+  ["Sulfato ferroso gotas", 1, 6, 5, "cartao", "A termo, peso adequado: iniciar aos 6 meses | Prematuro ou baixo peso, até 12 meses (2–4 mg/kg/dia): 12 a 24 mg = 12 a 24 gotas por dia, conforme o peso ao nascer"],
+  ["Sulfato ferroso gotas", 1, 6, 5, "receita", "1) Sulfato ferroso 125 mg/mL (25 mg/mL de ferro elementar), solução oral (gotas) //    [a termo: iniciar aos 6 meses; prematuro ou baixo peso: dose por kg, ver o cartão]"],
+  ["Sulfato ferroso gotas", 1, 7, 6, "cartao", "A termo, peso adequado: 10 a 12,5 mg/dia = 10 a 12 gotas, 1x/dia, em ciclos de 3 meses aos 6 e aos 12 meses | Prematuro ou baixo peso, até 12 meses (2–4 mg/kg/dia): 14 a 28 mg = 14 a 28 gotas por dia, conforme o peso ao nascer"],
+  ["Sulfato ferroso gotas", 1, 7, 6, "receita", "1) Sulfato ferroso 125 mg/mL (25 mg/mL de ferro elementar), solução oral (gotas) //    Dar 10 gotas por via oral 1 vez ao dia, diluídas em água ou suco, por 3 meses. [conferir no frasco: 1 gota = 1 mg de ferro; criança a termo: ciclos aos 6 e aos 12 meses]"],
+  ["Sulfato ferroso gotas", 1, 9, 11, "cartao", "A termo, peso adequado: 10 a 12,5 mg/dia = 10 a 12 gotas, 1x/dia, em ciclos de 3 meses aos 6 e aos 12 meses | Prematuro ou baixo peso, até 12 meses (2–4 mg/kg/dia): 18 a 36 mg = 18 a 36 gotas por dia, conforme o peso ao nascer"],
+  ["Sulfato ferroso gotas", 1, 9, 12, "cartao", "A termo, peso adequado: 10 a 12,5 mg/dia = 10 a 12 gotas, 1x/dia, em ciclos de 3 meses aos 6 e aos 12 meses | Prematuro ou baixo peso, 12–24 meses (1 mg/kg/dia): 9 mg = 9 gotas por dia"],
+  ["Sulfato ferroso gotas", 1, 12, 23, "cartao", "A termo, peso adequado: 10 a 12,5 mg/dia = 10 a 12 gotas, 1x/dia, em ciclos de 3 meses aos 6 e aos 12 meses | Prematuro ou baixo peso, 12–24 meses (1 mg/kg/dia): 12 mg = 12 gotas por dia"],
+  ["Sulfato ferroso gotas", 1, 12, 23, "receita", "1) Sulfato ferroso 125 mg/mL (25 mg/mL de ferro elementar), solução oral (gotas) //    Dar 10 gotas por via oral 1 vez ao dia, diluídas em água ou suco, por 3 meses. [conferir no frasco: 1 gota = 1 mg de ferro; criança a termo: ciclos aos 6 e aos 12 meses]"],
+  ["Sulfato ferroso gotas", 1, 12, 24, "cartao", "Dose: a profilaxia vai até 24 meses"],
+  ["Sulfato ferroso gotas", 1, 12, 24, "receita", "1) Sulfato ferroso 125 mg/mL (25 mg/mL de ferro elementar), solução oral (gotas) //    [a profilaxia com ferro vai até 24 meses]"],
+  /* 2ª revisão independente: limites que as mutações das correções mostraram descobertos.
+     Macrogol sem idade a 90 kg: vale o teto menor (78,75 g → "78,8 g"), nunca o de 105 g. Aos 60 kg (1–1,5 g/kg = 60 a 90 g): 78,75 g até 11 anos e 11 meses (143 m), 105 g aos 12 anos (144 m). */
+  ["Macrogol 3350", 0, 90, null, "cartao", "Manutenção (0,4 g/kg/dia): 26,3 g/dia ≈ 4 envelopes de 7 g (ou 2 de 14 g) (teto da bula) | Faixa de ajuste (0,2–0,8 g/kg/dia): 18 g a 26,3 g/dia, em 1 ou 2 tomadas; bula: até 2 envelopes de 14 g/dia | Desimpactação (1–1,5 g/kg/dia, no máximo 6 dias): 78,8 g/dia (teto de 12 envelopes de 7 g/dia antes dos 12 anos)"],
+  ["Macrogol 3350", 0, 60, 143, "cartao", "Manutenção (0,4 g/kg/dia): 24 g/dia ≈ 4 envelopes de 7 g (ou 2 de 14 g) | Faixa de ajuste (0,2–0,8 g/kg/dia): 12 g a 26,3 g/dia, em 1 ou 2 tomadas; bula: até 2 envelopes de 14 g/dia | Desimpactação (1–1,5 g/kg/dia, no máximo 6 dias): 60 g a 78,8 g/dia (teto de 12 envelopes de 7 g/dia antes dos 12 anos)"],
+  ["Macrogol 3350", 0, 60, 144, "cartao", "Manutenção (0,4 g/kg/dia): 24 g/dia ≈ 4 envelopes de 7 g (ou 2 de 14 g) | Faixa de ajuste (0,2–0,8 g/kg/dia): 12 g a 26,3 g/dia, em 1 ou 2 tomadas; bula: até 2 envelopes de 14 g/dia | Desimpactação (1–1,5 g/kg/dia, no máximo 6 dias): 60 g a 90 g/dia"],
+  /* Ferro em gotas no adolescente (45 kg: 3 × 45 = 135 → teto de 60 mg = 60 gotas = 2,4 mL): a linha e o colchete da dose de adulto aparecem aos 144 meses e não aos 143. */
+  ["Sulfato ferroso gotas", 0, 45, 144, "cartao", "Dose (3–6 mg/kg/dia): 60 mg = 60 gotas por dia (teto de 60 mg/dia) | Frequência: 1x/dia (ou em 2 tomadas), por 3 a 6 meses | A partir de 12 anos: usar a dose de adulto (comprimido de 40 mg de ferro): ver Sulfato ferroso no modo Adulto"],
+  ["Sulfato ferroso gotas", 0, 45, 144, "receita", "1) Sulfato ferroso 125 mg/mL (25 mg/mL de ferro elementar), solução oral (gotas) //    Dar 60 gotas (cerca de 2,4 mL) por via oral 1 vez ao dia, diluídas em água ou suco, de preferência com o estômago vazio, por 3 meses. [conferir no frasco: 1 gota = 1 mg de ferro; hemograma em 30 a 45 dias] [a partir de 12 anos: preferir a dose de adulto, em comprimido]"],
+  ["Sulfato ferroso gotas", 0, 45, 143, "cartao", "Dose (3–6 mg/kg/dia): 60 mg = 60 gotas por dia (teto de 60 mg/dia) | Frequência: 1x/dia (ou em 2 tomadas), por 3 a 6 meses"],
+  ["Sulfato ferroso gotas", 0, 45, 143, "receita", "1) Sulfato ferroso 125 mg/mL (25 mg/mL de ferro elementar), solução oral (gotas) //    Dar 60 gotas (cerca de 2,4 mL) por via oral 1 vez ao dia, diluídas em água ou suco, de preferência com o estômago vazio, por 3 meses. [conferir no frasco: 1 gota = 1 mg de ferro; hemograma em 30 a 45 dias]"],
+  /* Profilaxia sem idade a 20 kg: nenhuma das duas linhas do prematuro mostra dose por kg (seriam 40 a 80 e 20 gotas). */
+  ["Sulfato ferroso gotas", 1, 20, null, "cartao", "A termo, peso adequado: 10 a 12,5 mg/dia = 10 a 12 gotas, 1x/dia, em ciclos de 3 meses aos 6 e aos 12 meses | Prematuro ou baixo peso, até 12 meses (2–4 mg/kg/dia): sem idade informada e peso acima do esperado até 24 meses: informe a idade | Prematuro ou baixo peso, 12–24 meses (1 mg/kg/dia): sem idade informada e peso acima do esperado até 24 meses: informe a idade"],
+  /* Penicilina V em comprimido a 16 kg: o teto de bula é 90.000 × 16 ÷ 3 = 480.000 UI por tomada; 1 comprimido (500.000 UI = 93.750 UI/kg/dia) passa e não é oferecido (semFolga). */
+  ["Penicilina V", 1, 16, 156, "cartao", "Dose: 133.333 – 480.000 UI | Unidades: não se ajusta a este peso — usar forma líquida | Frequência: 8/8 h | Total/dia: 400.000 – 1.440.000 UI"],
+  ["Penicilina V", 1, 16, 156, "receita", "1) Fenoximetilpenicilina potássica 500.000 UI, comprimido //    [esta apresentação não se ajusta a 16 kg — escolher forma líquida]"],
+];
+/* Durações que não são a primeira da lista (12 kg: 2,5 mL de 6/6 h; 2,5 × 4 × 14 = 140 mL e 2,5 × 4 × 7 = 70 mL): [item, índice da duração, peso, idade, receita]. */
+const LOTE8_DURS = [
+  ["Eritromicina", 1, 12, 24, "1) Estolato de eritromicina 250 mg/5 mL, suspensão oral — 140 mL no total //    Dar 2,5 mL por via oral de 6 em 6 horas por 14 dias."],
+  ["Eritromicina", 2, 12, 24, "1) Estolato de eritromicina 250 mg/5 mL, suspensão oral — 70 mL no total //    Dar 2,5 mL por via oral de 6 em 6 horas por 7 dias."],
+];
+/* Indicação dos 4 itens de adulto, inteira, escrita à mão. */
+const LOTE8_IND = {
+  "Sulfato ferroso": "Anemia ferropriva e deficiência de ferro; profilaxia na gestação e no pós-parto.",
+  "Ácido fólico": "Prevenção de defeitos do tubo neural (antes da concepção e no início da gestação); suplementação na diálise e no uso de metotrexato.",
+  "Macrogol 3350": "Constipação intestinal funcional; preparo intestinal para exames e cirurgias.",
+  "Montelucaste": "Asma (manutenção, como alternativa ou complemento ao corticoide inalatório) e rinite alérgica, a partir de 15 anos.",
+};
+/* Trechos a mais de apresentação, fonte e não verificado que a lista LOTE8_NV (um trecho por campo) deixa passar: [item, campo, trecho]. */
+const LOTE8_MAIS = [
+  ["P:Sulfato ferroso gotas", "apres", "Solução oral com 25 mg de ferro elementar por mL (125 mg/mL de sulfato ferroso; 1 gota = 1 mg de ferro)"],
+  ["P:Sulfato ferroso gotas", "nv", "teto de 60 mg/dia lido em memento da SES-SP e no PCDT de 2014 por transcrição automática do PDF, sem conferência visual"],
+  ["Sulfato ferroso", "nv", "dose única diária de 80 mg é leitura da recomendação internacional, que não fixa os mg"],
+  ["Montelucaste", "fonte", "bulas Singulair (Organon) e Montelair"],
+  ["P:Eritromicina", "fonte", "RENAME 2024 (estolato, suspensão de 50 mg/mL)"],
+  ["P:Penicilina V", "nv", "(meio da faixa de bula)"],
+  ["P:Saccharomyces boulardii", "nv", "uso em prematuros"],
+  ["P:Macrogol 3350", "nv", "sem idade informada, a desimpactação usa o teto de menores de 12 anos"],
+  ["P:Macrogol 3350", "fonte", "bulas europeias Movicol e Movicol Paediatric Plain (SmPC)"],
+  ["P:Eritromicina", "nv", "A receita usa 40 mg/kg/dia, acima da tabela por peso da bula para a faringoamigdalite"],
+  ["Ácido fólico", "nv", "na tabela de preços da Anvisa só aparece em embalagem hospitalar"],
+];
+/* Trechos dos cuidados que não podem sumir nem mudar de número ("P:" = item da Pediatria). */
+const LOTE8_OBS = {
+  "Sulfato ferroso": ["As doses são em ferro elementar", "Não partir nem mastigar o comprimido", "Separar 2 horas de outros medicamentos", "antiácidos e omeprazol reduzem a absorção", "tetraciclinas e ciprofloxacino", "Associar vitamina C não é recomendado de rotina", "cerca de 2 g/dL em 4 semanas", "pelo menos 3 meses depois de normalizar", "Contraindicado na hemocromatose", "A intoxicação em crianças pode ser fatal", "Tratar a causa da perda de ferro", "menos de 1 g/dL com boa adesão pede investigação", "junto de alimento (absorve menos)", "náusea, constipação e diarreia são comuns e melhoram com dose única ou em dias alternados", "o ferro reduz a de tetraciclinas e ciprofloxacino e atrapalha a ação da levotiroxina"],
+  "Ácido fólico": ["uso de ácido valproico ou carbamazepina", "Contraindicado na anemia perniciosa", "mascara a falta de vitamina B12", "dosar a B12 antes", "história pessoal, de gestação anterior ou familiar", "Cautela em tumores dependentes de folato", "Engolir o comprimido inteiro", "uso de ácido valproico ou carbamazepina, diabetes antes da gestação e doenças que reduzem a absorção do folato"],
+  "Macrogol 3350": ["Tomar logo depois de dissolver", "Contraindicado na obstrução ou perfuração do trato digestivo, na doença inflamatória intestinal grave em atividade, na colite tóxica e na dor abdominal sem causa definida", "Cada envelope tem 0,19 g de sódio", "retém água nas fezes e não irrita o intestino", "Em excesso causa diarreia, que cede ao suspender"],
+  "Montelucaste": ["menos eficaz que o corticoide inalatório diário", "não serve para a crise (GINA 2026)", "ideias e atos suicidas", "orientar a suspender e procurar o médico", "De 6 a 14 anos a dose é de 5 mg", "sobretudo para prevenir exacerbações", "agitação, agressividade, pesadelos, insônia, depressão, ideias e atos suicidas", "Pode ser tomado com ou sem alimento"],
+  "P:Eritromicina": ["30–50 mg/kg/dia em doses divididas", "20–50 mg/kg/dia por no mínimo 10 dias", "é a 3ª escolha, depois de azitromicina e claritromicina, com 40 mg/kg/dia em 4 tomadas, por 14 dias de 1 a 5 meses e por 7 a 14 dias a partir de 6 meses, máx. 2 g/dia", "Evitar em menores de 1 mês (risco de estenose hipertrófica do piloro; a bula pede cuidado nos 3 primeiros meses)", "a nota do Ministério ainda a lista como 3ª escolha nessa idade (40 mg/kg/dia por 14 dias)", "até 10 kg, 250 mg; 11–18 kg, 375 mg; 19–25 kg, 500 mg; 26–36 kg, 750 mg; acima de 36 kg, 1.000 mg", "aumenta o efeito dos anticoagulantes orais; não associar a ergotamina", "na doença hepática (hepatite colestática com o estolato)", "Prolonga o intervalo QT", "teofilina, carbamazepina, ciclosporina, sinvastatina e digoxina", "Estolato de eritromicina. Bula:", "a bula pede cuidado nos 3 primeiros meses", "Agitar antes de usar; pode ser dada com ou sem alimento"],
+  "P:Penicilina V": ["25.000–90.000 UI/kg/dia em 3 a 6 tomadas", "40.000 UI/kg/dia em 2 tomadas por 10 dias", "200.000–500.000 UI a cada 6 ou 8 horas, por 10 dias", "200.000–500.000 UI de 12/12 h, sem interrupção", "contraindica a solução em menores de 5 anos e o comprimido em menores de 12 anos", "dura 7 dias em temperatura ambiente", "Não serve para infecção grave", "por 10 dias na faringoamigdalite, na escarlatina e na erisipela", "Absorve melhor com o estômago vazio", "o frasco tem 60 mL: para 10 dias, preparar um frasco de cada vez e desprezar a sobra após 7 dias", "a bula também veta o uso na alergia a cefalosporinas", "anticoncepcional oral, metotrexato e probenecida"],
+  "P:Saccharomyces boulardii": ["não substitui a reidratação nem o zinco", "250–750 mg/dia por 5 a 7 dias, com recomendação fraca e evidência de baixa certeza", "1 sachê de 200 mg 2 vezes ao dia", "Não usar em criança com cateter venoso central, imunocomprometida ou gravemente doente (fungemia)", "acima de 60 °C", "Probiótico, adjuvante na diarreia aguda", "em geral 2 a 3 dias bastam", "Dar em jejum ou meia hora antes da refeição", "nem gelado", "Antifúngicos tomados junto reduzem o efeito"],
+  "P:Sulfato ferroso gotas": ["3 a 6 mg/kg/dia, em dose única ou fracionada, por 3 a 6 meses", "hemograma em 30 a 45 dias (a hemoglobina deve subir 1 g/dL ou mais)", "limita a 60 mg/dia na criança", "10 a 12,5 mg/dia em dois ciclos de 3 meses, iniciados aos 6 e aos 12 meses, com 3 meses de pausa entre eles", "2 mg/kg/dia (peso ao nascer de 1.500 a 2.500 g), 3 mg/kg/dia (1.000 a 1.500 g) ou 4 mg/kg/dia (menos de 1.000 g) do 30º dia até 12 meses, e 1 mg/kg/dia dos 12 aos 24 meses", "mancha os dentes", "Separar 2 horas de outros medicamentos", "A intoxicação por ferro pode ser fatal", "calcular pelo ferro elementar", "acima de 20 kg o teto deixa a dose abaixo de 3 mg/kg/dia; a partir de 12 anos, usar a dose de adulto (comprimido de 40 mg de ferro, ver o modo Adulto)", "quem recebe leite de vaca pode precisar começar aos 4 meses", "Diluir em água ou suco e dar com canudo ou colher no fundo da boca", "absorve melhor com o estômago vazio, mas pode ser dado com alimento se houver náusea", "Fezes escuras são esperadas"],
+  "P:Macrogol 3350": ["vale a partir de 7 anos e traz 1 a 2 envelopes de 14 g por dia", "a desimpactação está fora da bula", "Dissolver cada envelope de 14 g em 125 mL de água", "o efeito leva 1 a 2 dias", "Contraindicado na obstrução ou perfuração intestinal, na doença inflamatória intestinal grave em atividade, na colite tóxica e na dor abdominal sem causa definida", "a diretriz usa 1–1,5 g/kg/dia por no máximo 6 dias; parar assim que desimpactar", "de 5 a 11 anos, 4, 6, 8, 10 e 12 envelopes de 7 g em dias seguidos (teto de 12 = 78,75 g de macrogol), divididos ao longo de 12 horas, podendo ir até o 7º dia", "a partir de 12 anos, 8 envelopes de 14 g por dia, tomados em 6 horas, em geral por até 3 dias", "A bula pediátrica (5 a 11 anos) não recomenda a desimpactação na criança com doença cardíaca ou renal", "no cardiopata, não passar de 2 envelopes de 14 g por hora", "diretriz ESPGHAN/NASPGHAN de 2014, citada em revisão de 2023", "Os tetos por dia vêm das bulas europeias, que têm esquema próprio", "(o de 7 g em cerca de 60 mL) e tomar na hora", "Ajustar a dose até obter fezes pastosas todos os dias"],
+};
+/* O que cada item declara como não verificado e a fonte principal (trechos). */
+const LOTE8_NV = {
+  "Sulfato ferroso": ["a dose de 120 mg/dia foi lida no memento da SES-SP", "HemaSphere 2024 (doi:10.1002/hem3.108)"],
+  "Ácido fólico": ["Dose na anemia megaloblástica por falta de folato", "Caderno dos Programas Nacionais de Suplementação de Micronutrientes (2022)"],
+  "Macrogol 3350": ["", "bula Muvinlax (Libbs"],
+  "Montelucaste": ["", "GINA 2026"],
+  "P:Eritromicina": ["Teto de 500 mg por tomada", "Nota Técnica Conjunta nº 165/2025-DPNI/SVSA"],
+  "P:Penicilina V": ["Dose de 50.000 UI/kg/dia usada na receita", "Bula Pen-Ve-Oral (Eurofarma"],
+  "P:Saccharomyces boulardii": ["lido em revisão que o cita", "doi:10.5223/pghn.2024.27.1.1"],
+  "P:Sulfato ferroso gotas": ["a conta usa 25 gotas/mL, da bula FURP: conferir no frasco", "anemia ferropriva em lactentes (2026)"],
+  "P:Macrogol 3350": ["Bula do envelope de 7 g", "Paediatr Drugs 2023;25:343"],
+};
+
+async function testeLote8(browser) {
+  const { page, erros } = await abrir(browser);
+  /* 1) Fotografia do conteúdo revisado em 21/12/2026. Mudou de propósito? Conferir em fonte e corrigir o arquivo esperado à mão. */
+  const plano = (o, p, sai) => { if (o !== null && typeof o === "object") Object.keys(o).forEach(k => plano(o[k], p + "/" + k, sai)); else sai[p] = String(o); return sai; };
+  const compara = (arq, foto, minimo, nome) => {
+    const pe = plano(JSON.parse(require("fs").readFileSync(path.join(__dirname, arq), "utf8")), "", {}), pf = plano(foto, "", {});
+    const dif = Object.keys(pe).filter(k => pe[k] !== pf[k]).map(k => k + ": esperado «" + pe[k].slice(0, 90) + "», veio «" + String(pf[k]).slice(0, 90) + "»").concat(Object.keys(pf).filter(k => !(k in pe)).map(k => k + ": a mais «" + pf[k].slice(0, 60) + "»"));
+    checa(nome + " (tests/" + arq + ")", dif.length === 0 && Object.keys(pe).length > minimo, dif.length + " diferença(s) em " + Object.keys(pe).length + ": " + dif.slice(0, 4).join(" || "));
+  };
+  compara("lote8-esperado.json", await page.evaluate(fotoLote2, LOTE8), 140, "lote 8: classe, via, RENAME, apresentações, doses, cartões e receitas dos 9 itens batem com o conteúdo revisado");
+  compara("lote8-textos.json", await page.evaluate(fotoTextosLote3, LOTE8), 70, "lote 8: indicação, cuidados, fonte, não verificado e nomes comerciais batem com o conteúdo revisado");
+  const r = await page.evaluate(([L, AD, PEDX, CONTAS, OBS, NV, DURS, IND, MAIS]) => {
+    const sai = {};
+    const adu = n => ADULTO.filter(x => x.nome === n)[0], ped = n => MEDS.filter(x => x.nome === n)[0], PED = Object.keys(L.PED);
+    sai.faltam = L.ALTA.filter(n => ADULTO.filter(x => x.nome === n).length !== 1).concat(PED.filter(n => MEDS.filter(x => x.nome === n).length !== 1).map(n => "ped: " + n));
+    if (sai.faltam.length) return sai;
+    const item = k => k.indexOf("P:") === 0 ? ped(k.slice(2)) : adu(k);
+    /* 2) Conteúdo escrito à mão */
+    const rxAd = m0 => (m0.aps ? m0.aps.map(a => a.rx) : [m0.rx]).map(x => x ? x.nome + " :: " + x.opc.map(o => o[0] + " => " + o[1]).join(" | ") : "sem receita").join(" // ");
+    sai.ad = [];
+    L.ALTA.forEach(n => { const m0 = adu(n), e = AD[n] || [], v = [m0.cat, m0.via, m0.aps ? m0.aps.map(a => a.rot).join(" | ") : m0.apres, m0.fx.map(x => x.join(": ")).join(" | "), marcasDe(m0).join(", "), m0.sus, rxAd(m0)];
+      ["classe", "via", "apresentação", "faixa de dose", "nomes comerciais", "RENAME", "receita"].forEach((c, k) => { if (v[k] !== e[k]) sai.ad.push(n + " (" + c + "): veio «" + String(v[k]).slice(0, 160) + "»"); }); });
+    sai.nAd = Object.keys(AD).length;
+    sai.ped = [];
+    PED.forEach(n => { const m0 = ped(n), e = PEDX[n] || [], v = [m0.cat, m0.via, m0.idadeMin == null ? null : m0.idadeMin, m0.aps ? m0.aps.map(a => a.rot).join(" | ") : m0.apres, marcasDe(m0).join(", ")];
+      ["classe", "via", "idade mínima", "apresentação", "nomes comerciais"].forEach((c, k) => { if (v[k] !== e[k]) sai.ped.push(n + " (" + c + "): veio «" + String(v[k]).slice(0, 160) + "»"); }); });
+    sai.nPed = Object.keys(PEDX).length;
+    const cartao = (n, k, w, i) => { apSel[n] = k; const t = calcular(efetivo(ped(n)), w, i).linhas.map(l => l.join(": ")).join(" | "); apSel[n] = 0; return t; };
+    const receita = (n, k, w, i) => { apSel[n] = k; selecionados[n] = true; const t = gerarReceita(w, i).split("\n").slice(2).join(" // "); delete selecionados[n]; apSel[n] = 0; return t; };
+    sai.contas = CONTAS.filter(c => (c[4] === "cartao" ? cartao : receita)(c[0], c[1], c[2], c[3]) !== c[5]).map(c => c[0] + " [" + c[1] + "] " + c[2] + " kg, " + c[3] + " m (" + c[4] + "): veio «" + (c[4] === "cartao" ? cartao : receita)(c[0], c[1], c[2], c[3]) + "»");
+    sai.nContas = CONTAS.length;
+    /* Revisão independente: durações que não são a primeira, indicação inteira, trechos a mais e as duas funções do lote nos extremos. */
+    sai.durs = DURS.filter(d => { durSel[d[0]] = d[1]; const t = receita(d[0], 0, d[2], d[3]); durSel[d[0]] = 0; return t !== d[4]; }).map(d => d[0] + ", duração " + d[1]);
+    sai.ind = Object.keys(IND).filter(n => adu(n).ind !== IND[n]);
+    sai.mais = MAIS.filter(x => (item(x[0])[x[1]] || "").indexOf(x[2]) < 0).map(x => x[0] + " (" + x[1] + "): falta «" + x[2] + "»");
+    /* 1 gota no singular e piso de 1 gota; envelopes de 7 g: 0,4 g/kg ÷ 6,5625 g muda de 1 para 2 em 24,6 kg, de 2 para 3 em 41,0 kg e de 3 para 4 em 57,4 kg, nunca 0 nem 5 */
+    sai.fun = [ferroGt(1), ferroGt(0.4), ferroGt(1, 2), ferroGt(1.4, 1.4)].join(" ; ") + " ; " + [3, 8, 8.5, 24.5, 25, 41, 41.5, 57, 57.5, 150].map(w => macrogolEnv(w)).join("");
+    sai.obs = []; sai.nObs = 0;
+    Object.keys(OBS).forEach(k => OBS[k].forEach(t => { sai.nObs++; if ((item(k).obs || "").indexOf(t) < 0) sai.obs.push(k + ": falta «" + t + "»"); }));
+    sai.semObs = L.ALTA.concat(PED.map(n => "P:" + n)).filter(k => !OBS[k]);
+    sai.nv = Object.keys(NV).filter(k => { const m0 = item(k); return (NV[k][0] ? (m0.nv || "").indexOf(NV[k][0]) < 0 : !!m0.nv) || (m0.fonte || "").indexOf(NV[k][1]) < 0; });
+    sai.nNv = Object.keys(NV).length;
+    /* 3) Contas refeitas aqui, sem usar as funções do aplicativo */
+    const num = s => parseFloat(s.replace(/\./g, "").replace(",", "."));
+    sai.ferro = []; sai.nFerro = 0;
+    for (let w = 2; w <= 60; w += 0.5) { sai.nFerro++;
+      const c = cartao("Sulfato ferroso gotas", 0, w, null), rc = receita("Sulfato ferroso gotas", 0, w, null);
+      const a = Math.round(Math.min(3 * w, 60)), b = Math.round(Math.min(6 * w, 60));
+      const esp = "Dose (3–6 mg/kg/dia): " + (a === b ? a + " mg = " + a + " gotas" : a + " a " + b + " mg = " + a + " a " + b + " gotas") + " por dia" + (6 * w > 60 ? " (teto de 60 mg/dia)" : "") + " | Frequência: 1x/dia (ou em 2 tomadas), por 3 a 6 meses";
+      const m = /Dar (\d+) gotas(?: \(cerca de ([\d,]+) mL\))? por via oral 1 vez ao dia/.exec(rc), g = m ? +m[1] : -1;
+      /* a partir de 25 gotas a receita traz também o volume (25 gotas = 1 mL) */
+      if (m && (g >= 25 ? !m[2] || Math.abs(num(m[2]) - g / 25) > 0.05 + 1e-9 : !!m[2])) sai.ferro.push(w + " kg: volume «" + m[2] + "» para " + g + " gotas");
+      if (c !== esp) sai.ferro.push(w + " kg: cartão «" + c + "»");
+      if (g !== a || g > 60 || g / w > 6 + 1e-9 || (3 * w <= 60 && g / w < 2.7)) sai.ferro.push(w + " kg: receita com " + g + " gotas");
+      /* com idade, a dose por kg vale no peso atual, qualquer que seja; sem idade e acima de 15 kg, o cartão pede a idade */
+      const pi = cartao("Sulfato ferroso gotas", 1, w, 8), mi = /\(2–4 mg\/kg\/dia\): (\d+) a (\d+) mg = (\d+) a (\d+) gotas/.exec(pi);
+      if (!mi || +mi[1] !== Math.max(1, Math.round(2 * w)) || +mi[2] !== Math.round(4 * w) || mi[1] !== mi[3] || mi[2] !== mi[4]) sai.ferro.push(w + " kg aos 8 meses: profilaxia do prematuro «" + pi + "»");
+      const p = cartao("Sulfato ferroso gotas", 1, w, null), mp = /\(2–4 mg\/kg\/dia\): (\d+) a (\d+) mg = (\d+) a (\d+) gotas/.exec(p);
+      if (w > 15 ? mp || !/\(2–4 mg\/kg\/dia\): sem idade informada e peso acima do esperado até 24 meses: informe a idade \| Prematuro ou baixo peso, 12–24 meses \(1 mg\/kg\/dia\): sem idade informada e peso acima do esperado até 24 meses: informe a idade$/.test(p)
+                 : !mp || +mp[1] !== Math.max(1, Math.round(2 * w)) || +mp[2] !== Math.round(4 * w) || mp[1] !== mp[3] || mp[2] !== mp[4]) sai.ferro.push(w + " kg: profilaxia do prematuro «" + p + "»");
+      if (!/^A termo, peso adequado: 10 a 12,5 mg\/dia = 10 a 12 gotas, 1x\/dia/.test(p)) sai.ferro.push(w + " kg: profilaxia a termo «" + p + "»");
+    }
+    sai.macro = []; sai.nMacro = 0;
+    for (let w = 3; w <= 150; w += 0.5) [120, 156].forEach(id => { sai.nMacro++;
+      const c = cartao("Macrogol 3350", 0, w, id), rc = receita("Macrogol 3350", 0, w, id), td = id >= 144 ? 105 : 78.75;
+      const m = /^Manutenção \(0,4 g\/kg\/dia\): ([\d,]+) g\/dia(?: ≈ (\d) envelopes? de 7 g(?: \(ou (\d) de 14 g\))?|(: menos de 1 envelope de 7 g \(peso baixo para esta apresentação\)))( \(teto da bula\))? \| Faixa de ajuste \(0,2–0,8 g\/kg\/dia\): ([\d,]+) g(?: a ([\d,]+) g)?\/dia, em 1 ou 2 tomadas; bula: até 2 envelopes de 14 g\/dia \| Desimpactação \(1–1,5 g\/kg\/dia, no máximo 6 dias\): ([\d,]+) g(?: a ([\d,]+) g)?\/dia( \(teto de 8 envelopes de 14 g\/dia\)| \(teto de 12 envelopes de 7 g\/dia antes dos 12 anos\))?$/.exec(c);
+      if (!m) { sai.macro.push(w + " kg: fora do formato «" + c + "»"); return; }
+      const man = num(m[1]), n = m[2] ? +m[2] : 0, lo = num(m[6]), hi = m[7] ? num(m[7]) : lo, d1 = num(m[8]), d2 = m[9] ? num(m[9]) : d1, perto = (x, y) => Math.abs(x - y) <= (y >= 100 ? 0.5 : 0.05) + 1e-9;   /* a tela mostra uma casa decimal até 100 g e inteiros acima */
+      if (!perto(man, Math.min(0.4 * w, 26.25)) || !perto(lo, Math.min(0.2 * w, 26.25)) || !perto(hi, Math.min(0.8 * w, 26.25))) sai.macro.push(w + " kg: gramas de manutenção " + man + " / " + lo + " / " + hi);
+      /* desimpactação: 78,75 g (12 envelopes de 7 g) antes dos 12 anos e 105 g (8 de 14 g) depois, cada um com o seu aviso */
+      const aviso = 1.5 * w > td ? (id >= 144 ? " (teto de 8 envelopes de 14 g/dia)" : " (teto de 12 envelopes de 7 g/dia antes dos 12 anos)") : undefined;
+      if (!perto(d1, Math.min(w, td)) || !perto(d2, Math.min(1.5 * w, td)) || m[10] !== aviso || d2 > td + 0.5) sai.macro.push(w + " kg, " + id + " m: desimpactação " + d1 + " a " + d2 + " " + m[10]);
+      if ((m[7] != null && m[6] === m[7]) || (m[9] != null && m[8] === m[9])) sai.macro.push(w + " kg: faixa com os dois extremos iguais");
+      /* abaixo de 8,2 kg um envelope de 7 g (6,5625 g) passa de 0,8 g/kg/dia: o cartão não propõe envelope e a receita vira aviso */
+      if (6.5625 / w > 0.8) { if (n !== 0 || !m[4] || !/^1\) Macrogol 3350 com eletrólitos, pó para solução oral — envelope de 7 g \/\/    \[peso baixo para o envelope de 7 g: até 8,2 kg, 1 envelope passa de 0,8 g\/kg\/dia\]/.test(rc) || /Dissolver/.test(rc)) sai.macro.push(w + " kg: peso baixo sem aviso «" + rc.slice(0, 140) + "»"); return; }
+      if (n < 1 || n > 4 || m[4] || (n % 2 === 0 ? +m[3] !== n / 2 : m[3] != null) || !!m[5] !== (0.4 * w > 26.25)) sai.macro.push(w + " kg: " + n + " envelope(s)");
+      /* o número de envelopes é o mais próximo de 0,4 g/kg/dia e nunca passa de 0,8 g/kg/dia; fica acima de 0,2 enquanto 4 envelopes alcançam isso */
+      const gk = n * 6.5625 / w;
+      if ((n > 1 && Math.abs(n * 6.5625 - Math.min(0.4 * w, 26.25)) > 6.5625 / 2 + 1e-9) || gk > 0.8 + 1e-9 || (w <= 131 && gk < 0.2 - 1e-9)) sai.macro.push(w + " kg: " + n + " envelope(s) = " + gk.toFixed(2) + " g/kg/dia");
+      const mr = /^1\) Macrogol 3350 com eletrólitos, pó para solução oral — envelope de 7 g \/\/    Dissolver (\d) envelopes? de 7 g em água/.exec(rc);
+      if (!mr || +mr[1] !== n) sai.macro.push(w + " kg: receita «" + rc.slice(0, 120) + "»");
+    });
+    sai.atb = []; sai.nAtb = 0;
+    for (let w = 3; w <= 80; w += 0.5) {
+      [["Eritromicina", 50, 4, 30, 50, 500, /Dar ([\d,]+) mL por via oral de 6 em 6 horas por 10 dias\./], ["Penicilina V", 80000, 3, 25000, 90000, 500000, /Dar ([\d,]+) mL por via oral de 8 em 8 horas por 10 dias\./]].forEach(c => { sai.nAtb++;
+        const m = c[6].exec(receita(c[0], 0, w, 100)), v = m ? num(m[1]) : -1, dose = v * c[1], dia = dose * c[2] / w;
+        /* a seringa arredonda a 0,1 mL abaixo de 2 mL e a 0,5 mL acima: tolera 10% fora da faixa por kg, nunca acima do teto por tomada */
+        if (!m || dose > c[5] + 1e-6 || dia > c[4] * 1.1 || (dose < c[5] * 0.95 && dia < c[3] * 0.9)) sai.atb.push(c[0] + " a " + w + " kg: " + v + " mL = " + Math.round(dia) + " por kg por dia");
+      });
+    }
+    /* 4) Estrutura */
+    sai.emerg = L.ALTA.filter(n => ehEmerg(adu(n).cat));
+    sai.comLinha = L.ALTA.filter(n => temPS(adu(n)));
+    sai.semRx = L.ALTA.filter(n => { const m0 = adu(n); return !(m0.aps ? m0.aps.every(a => a.rx && a.rx.nome && a.rx.opc.length) : m0.rx && m0.rx.nome && m0.rx.opc.length); })
+      .concat(PED.filter(n => { const m0 = ped(n); return !(m0.aps ? m0.aps.every((a, k) => efetivo(m0, k).rx && efetivo(m0, k).rx.nome) : m0.rx && m0.rx.nome); }).map(n => "ped: " + n));
+    sai.usoFora = L.ALTA.filter(n => { const m0 = adu(n); return (m0.aps ? m0.aps.map(a => a.rx) : [m0.rx]).some(x => (x.uso || "ORAL") !== "ORAL" || x.ctrl); });
+    sai.vazios = L.ALTA.filter(n => { const m0 = adu(n); return !(m0.ind && m0.obs && m0.fonte && m0.sus && m0.fx && m0.fx.length); }).concat(PED.filter(n => !(ped(n).obs && ped(n).fonte)).map(n => "ped: " + n));
+    sai.pedePeso = L.ALTA.filter(n => precisaPeso(adu(n)) || adu(n).kg);
+    const OK_AD = ["cat", "nome", "via", "apres", "sus", "fonte", "nv", "ind", "fx", "obs", "rx", "aps", "chave"], OK_RX = ["nome", "opc"];
+    sai.camposFora = [];
+    L.ALTA.forEach(n => { const m0 = adu(n); Object.keys(m0).forEach(k => { if (OK_AD.indexOf(k) < 0) sai.camposFora.push(n + ": " + k); });
+      (m0.aps ? m0.aps.map(a => a.rx) : [m0.rx]).forEach(x => Object.keys(x).forEach(k => { if (OK_RX.indexOf(k) < 0) sai.camposFora.push(n + " (receita): " + k); }));
+      (m0.aps || []).forEach(a => Object.keys(a).forEach(k => { if (["rot", "rx"].indexOf(k) < 0) sai.camposFora.push(n + " (apresentação): " + k); })); });
+    const antes = (lista, m0) => lista[lista.indexOf(m0) - 1].nome, depois = (lista, m0) => lista[lista.indexOf(m0) + 1].nome;
+    sai.ordem = [antes(ADULTO, adu("Sulfato ferroso")), depois(ADULTO, adu("Sulfato ferroso")), antes(ADULTO, adu("Macrogol 3350")), depois(ADULTO, adu("Macrogol 3350")), antes(ADULTO, adu("Montelucaste")),
+      antes(MEDS, ped("Eritromicina")), depois(MEDS, ped("Eritromicina")), antes(MEDS, ped("Saccharomyces boulardii")), antes(MEDS, ped("Sulfato ferroso gotas")), depois(MEDS, ped("Sulfato ferroso gotas"))].join(" | ");
+    sai.n = MEDS.length + "/" + TOPICOS.length + "/" + ADULTO.length;
+    sai.nCats = ADULTO.map(m => m.cat).filter((c, k, a) => a.indexOf(c) === k).length + "/" + MEDS.map(m => m.cat).filter((c, k, a) => a.indexOf(c) === k).length;
+    sai.marcasOrfas = Object.keys(MARCAS).filter(k => !ADULTO.some(m => m.nome === k) && !MEDS.some(m => m.nome === k) && !TOPICOS.some(t => t[0] === k));
+    const acha = q => ADULTO.filter(m0 => casaBusca(q, m0.nome, textoItem(m0), marcasDe(m0).join(" "))).map(m0 => m0.nome).join("; ");
+    sai.busca = ["muvinlax", "endofolin", "furp-sulfato ferroso", "singulair", "anemia ferropriva", "constipação"].map(q => q + " = " + acha(q)).join(" | ");
+    /* 5) Receita real do adulto com os quatro itens */
+    const SEL = L.ALTA.map(n => chave(adu(n)) + (adu(n).aps ? "|1" : ""));   /* ácido fólico pela solução oral (apresentação 1) */
+    SEL.forEach(k => { selecionados[k] = true; });
+    sai.partes = partesReceita(70, null).map(p => p.titulo + " :: " + p.texto);
+    SEL.forEach(k => delete selecionados[k]);
+    return sai;
+  }, [LOTE8, LOTE8_AD, LOTE8_PED, LOTE8_CONTAS, LOTE8_OBS, LOTE8_NV, LOTE8_DURS, LOTE8_IND, LOTE8_MAIS]);
+  checa("lote 8: os 9 itens existem, uma vez cada", r.faltam.length === 0, r.faltam.join(", "));
+  if (r.faltam.length) { await page.close(); return; }
+  checa("lote 8, adulto: classe, via, apresentação, faixas de dose, nomes comerciais, RENAME e receitas iguais ao que foi escrito à mão a partir das fontes", r.ad.length === 0 && r.nAd === 4, r.ad.slice(0, 4).join(" || "));
+  checa("lote 8, Pediatria: classe, via, idade mínima, apresentações e nomes comerciais iguais ao escrito à mão", r.ped.length === 0 && r.nPed === 5, r.ped.slice(0, 4).join(" || "));
+  checa("lote 8, Pediatria: cartões e receitas iguais às contas feitas à mão (55 casos)", r.contas.length === 0 && r.nContas === 55, r.nContas + " casos; " + r.contas.slice(0, 3).join(" || "));
+  checa("lote 8: doses de bula e de diretriz, contraindicações e modo de usar seguem nos cuidados dos 9 itens", r.obs.length === 0 && r.nObs === 99 && r.semObs.length === 0, r.nObs + " trechos; " + r.obs.slice(0, 5).join(" || ") + " / " + r.semObs.join(", "));
+  checa("lote 8, eritromicina: as durações de 14 e de 7 dias mudam o texto e o volume total da receita", r.durs.length === 0, r.durs.join(", "));
+  checa("lote 8, adulto: indicação dos 4 itens igual à escrita à mão", r.ind.length === 0, r.ind.join(", "));
+  checa("lote 8: apresentação do ferro em gotas e trechos a mais de fonte e de não verificado", r.mais.length === 0, r.mais.join(" || "));
+  checa("lote 8: ferroGt no singular e com piso de 1 gota; macrogolEnv nos pesos de troca (1 a 4 envelopes; nenhum abaixo de 8,2 kg, quando 1 envelope passaria de 0,8 g/kg/dia)", r.fun === "1 mg = 1 gota ; 1 mg = 1 gota ; 1 a 2 mg = 1 a 2 gotas ; 1 mg = 1 gota ; 0011223344", r.fun);
+  checa("lote 8: o que cada item declara como não verificado e a fonte principal seguem como escritos à mão", r.nv.length === 0 && r.nNv === 9, r.nv.join(", "));
+  checa("lote 8, sulfato ferroso gotas de 2 a 60 kg: 3 a 6 mg/kg/dia com teto de 60 mg/dia, 1 gota = 1 mg, receita pela dose de 3 mg/kg/dia e profilaxia do prematuro de 2 a 4 mg/kg/dia (sem idade, só até 15 kg)", r.ferro.length === 0 && r.nFerro === 117, r.nFerro + " pesos; " + r.ferro.slice(0, 4).join(" || "));
+  checa("lote 8, macrogol na Pediatria de 3 a 150 kg, aos 10 e aos 13 anos: gramas por kg, tetos (2 envelopes de 14 g na manutenção; na desimpactação, 78,75 g antes dos 12 anos e 105 g depois), número de envelopes de 7 g mais próximo de 0,4 g/kg/dia e nenhum envelope quando 1 já passaria de 0,8 g/kg/dia, igual no cartão e na receita", r.macro.length === 0 && r.nMacro === 590, r.nMacro + " pesos; " + r.macro.slice(0, 4).join(" || "));
+  checa("lote 8, eritromicina e penicilina V de 3 a 80 kg: o volume da receita fica na faixa por kg e nunca passa do teto por tomada (500 mg e 500.000 UI)", r.atb.length === 0 && r.nAtb === 310, r.nAtb + " contas; " + r.atb.slice(0, 4).join(" || "));
+  checa("lote 8: os 4 itens de adulto ficam fora das classes de emergência, têm receita de uso oral sem controle especial, não têm linha de conduta nem dependem do peso", r.emerg.length === 0 && r.comLinha.length === 0 && r.semRx.length === 0 && r.usoFora.length === 0 && r.pedePeso.length === 0, [r.emerg, r.comLinha, r.semRx, r.usoFora, r.pedePeso].map(x => x.join(", ")).join(" / "));
+  checa("lote 8: nenhum item sem indicação, cuidados, fonte, RENAME ou faixa de dose, e nenhum campo fora dos que as listas conferem", r.vazios.length === 0 && r.camposFora.length === 0, r.vazios.join(", ") + " / " + r.camposFora.join("; "));
+  checa("lote 8: posição na lista (ferro e ácido fólico depois do levonorgestrel; macrogol depois da lactulose; montelucaste depois da levodropropizina; na Pediatria, eritromicina e penicilina V depois da azitromicina, S. boulardii depois do zinco, ferro e macrogol depois da lactulose)", r.ordem === "Levonorgestrel | Ácido fólico | Lactulose | Bisacodil | Levodropropizina | Azitromicina | Penicilina V | Zinco | Lactulose | Macrogol 3350", r.ordem);
+  checa("lote 8: o adulto passa de 354 para 358 itens e a Pediatria de 126 para 131, sem classe nova (28 e 13); tópicos (13) não mudam (item novo entra na lista LOTE8 e na fotografia)", r.n === "131/13/358" && r.nCats === "28/13", r.n + " / " + r.nCats);
+  checa("lote 8: nenhuma chave de nome comercial sem item correspondente", r.marcasOrfas.length === 0, r.marcasOrfas.join(", "));
+  checa("lote 8: a busca do adulto acha pelo nome comercial e pela indicação", r.busca === "muvinlax = Macrogol 3350 | endofolin = Ácido fólico | furp-sulfato ferroso = Sulfato ferroso | singulair = Montelucaste | anemia ferropriva = Sulfato ferroso | constipação = Lactulose; Macrogol 3350; Bisacodil; Óleo mineral; Enema de fosfato de sódio; Supositório de glicerina", r.busca);
+  checa("lote 8, receita do adulto: os quatro itens saem em uma parte só, como uso oral, na ordem da lista", r.partes.length === 1 && r.partes[0] === "Receita :: USO ORAL\n\n1) Macrogol 3350 com eletrólitos, pó para solução oral — envelope de 14 g\n   Dissolver 1 envelope em meio copo de água (125 mL) e tomar por via oral 1 vez ao dia, logo após o preparo. Ajustar a dose até obter fezes pastosas.\n\n2) Montelucaste de sódio 10 mg, comprimido revestido\n   Tomar 1 comprimido por via oral 1 vez ao dia, à noite. Não usar para alívio da crise. Uso contínuo até a reavaliação.\n\n3) Sulfato ferroso, comprimido revestido com 40 mg de ferro elementar\n   Tomar 2 comprimidos por via oral 1 vez ao dia, de preferência com o estômago vazio e com 2 horas de intervalo de outros medicamentos. As fezes ficam escuras. Uso contínuo até a reavaliação com hemograma.\n\n4) Ácido fólico 0,2 mg/mL, solução oral\n   Tomar 2 mL por via oral 1 vez ao dia, até a 12ª semana de gestação.", JSON.stringify(r.partes));
+  /* Na tela */
+  await page.click("#modoAdu");
+  await page.fill("#busca", "muvinlax"); await page.waitForTimeout(250);
+  let c = await item(page, /^Macrogol 3350/);
+  let t = await c.innerText();
+  checa("macrogol do adulto na tela: achado pela marca, com dose de constipação e de preparo, botão de receita e sem linha de conduta", (await c.locator(".marcas").innerText()) === "Nomes comerciais: Muvinlax (confira forma e concentração)." && /1 a 2 envelopes de 14 g por dia/.test(t) && /8 envelopes em 1 litro de água/.test(t) && (await c.locator(".bloco button", { hasText: "+ Receita" }).count()) === 1 && (await c.locator(".pslinha").count()) === 0, t.slice(0, 400));
+  await c.locator(".bloco button", { hasText: "+ Receita" }).click();
+  const rx = await page.inputValue("#rxTexto");
+  checa("macrogol do adulto: a receita sai como uso oral, 1 envelope em meio copo de água 1 vez ao dia", rx === "USO ORAL\n\n1) Macrogol 3350 com eletrólitos, pó para solução oral — envelope de 14 g\n   Dissolver 1 envelope em meio copo de água (125 mL) e tomar por via oral 1 vez ao dia, logo após o preparo. Ajustar a dose até obter fezes pastosas.", JSON.stringify(rx));
+  await page.click("#modoPed"); await page.fill("#peso", "20"); await page.selectOption("#idadeUn", "a"); await page.fill("#idade", "6");
+  await page.fill("#busca", "pen-ve-oral"); await page.waitForTimeout(250);
+  c = await item(page, /^Penicilina V/);
+  t = await c.innerText();
+  checa("penicilina V na tela (20 kg, 6 anos): achada pela marca, com dose em UI, volume e aviso de bula sobre a idade", (await c.locator(".marcas").innerText()) === "Nomes comerciais: Pen-Ve-Oral (confira forma e concentração)." && /166\.667 – 500\.000 UI/.test(t) && /2,1 – 6,3 mL/.test(t) && /contraindica a solução em menores de 5 anos/.test(t), t.slice(0, 500));
+  await page.fill("#busca", "furp"); await page.waitForTimeout(250);
+  c = await item(page, /^Sulfato ferroso gotas/);
+  t = await c.innerText();
+  checa("sulfato ferroso gotas na tela (20 kg, 6 anos): tratamento com teto de 60 mg/dia e as duas apresentações (tratamento e profilaxia)", /60 mg = 60 gotas por dia \(teto de 60 mg\/dia\)/.test(t) && /Tratamento da anemia \(3–6 mg\/kg\/dia\)/.test(t) && /Profilaxia \(até 24 meses\)/.test(t), t.slice(0, 500));
+  checa("lote 8 sem erro de JavaScript", erros.length === 0, erros.join(" | "));
+  await page.close();
+}
+/* LOTE8-FIM */
+
+const testes = [testeBase, testePS, testeConduta, testeMarcar, testeReceitaAdulto, testeDesempenho, testeFase2Dados, testeFase2Tela, testeFase2Emergencia, testeRevisaoFinal, testeDengue, testeRedesenho, testeRevisaoRedesenho, testeGruposAdulto, testeTema, testeReceitaPartes, testeNovoPaciente, testePendencias, testeMarcas, testeRevisaoE1, testeEscalas, testeMedsE2, testeRevisaoE2, testeNomeIcone, testeCriticos, testeEntradas, testeInfusoesTeto, testeEscalasCoerencia, testeDosesMedias, testeReceitaEditada, testeRevisao2, testeLote1, testeLote2, testeLote3, testeLote4, testeLote5, testeLote6, testeLote7, testeLote8]
   .filter(t => !process.env.SO || process.env.SO.split(",").indexOf(t.name) >= 0);   // SO=testeX,testeY roda só esses
 
 (async () => {
