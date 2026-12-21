@@ -1233,3 +1233,53 @@ Não verificado em fonte:
 - Situação atual de notificação das marcas de simeticona na Anvisa (aparecem como inativas no cadastro; Luftal e Mylicon com preço em 2025).
 - Volume exato do frasco reconstituído (62,5 mg/mL é conta: 125 mg em 2 mL).
 - Safari e iPhone real (os testes rodam em Chromium).
+
+# Lote 12 de medicamentos: anticonvulsivantes que faltavam na Pediatria, salbutamol e fenoterol (21/12/2026)
+
+Origem: o pedido de 20/12 ("SIGA COM O QUE FALTA" em 21/12): o que ficou de fora dos lotes 10 e 11. Pediatria 147 → 152 itens (classe Neurologia); adulto (358) e tópicos (13) não mudam.
+
+## O que mudou
+
+- **Lamotrigina** (comprimido dispersível 5 mg, Lamictal; 25 mg, Lamictal e Lamitor CD), de 2 anos: cartão com os 3 esquemas da Tabela 3 da bula (com valproato; sem valproato nem indutor; com indutor), semanas 1–2, 3–4 e manutenção. Receita das semanas 1–2 em comprimidos inteiros de 5 mg, arredondada para baixo, nunca acima da dose do adulto na mesma fase (12,5, 25 ou 50 mg/dia). Abaixo de 1 comprimido (com valproato, abaixo de 33,34 kg), a receita manda definir com o neurologista. A partir de 13 anos, esquema do adulto; sem idade, aviso.
+- **Topiramato** (comprimido 25 mg, não partir), de 2 anos: adjuvante e monoterapia. Receita só com comprimido inteiro: adjuvante de 8,34 kg; monoterapia 1 comprimido de 25 a 49,5 kg e 2 de 50 a 100 kg; acima disso, mensagem.
+- **Clobazam** (comprimido 10 mg), de 3 anos: 5 mg à noite, manutenção 0,3–1 mg/kg/dia. Notificação B (lista B1). Contraindicado de 6 meses a 3 anos.
+- **Etossuximida** (Etoxin xarope 50 mg/mL), de 3 anos: 5 mL 1x/dia até 6 anos e 11 meses; 5 mL de 12/12 h de 7 anos em diante.
+- **Fenitoína oral** (comprimido 100 mg; não há forma líquida à venda): receita só com comprimidos inteiros a até 25% de 5 mg/kg/dia: de 12/12 h de 32 a 50 kg, de 8/8 h acima de 50 kg; abaixo de 32 kg, mensagem.
+- **Salbutamol spray da Pediatria**: linha "Crise leve (GINA 2026): 4 jatos; se preciso, repetir 1 vez após 30–60 min" a partir de 6 anos.
+- **Fenoterol** (Pediatria e adulto): a GINA 2026 não recomenda o fenoterol (mais efeitos adversos, inclusive cardiovasculares, e associação com mortes por asma) e alerta que o excesso de β2 pode causar acidose lática. Corrige o "Ficou como está" do lote 11, que dizia que a GINA não tratava do fenoterol. A dose continua a da SBPT 2012.
+- **Marcas**: Lamitor (comprimido comum, sem preço na Anvisa) e Dantalin (sem comercialização em 2025) saíram.
+- **Fontes**: bulas Lamictal dispersível (GSK, profissional), Topamax, Frisium/Urbanil, Etoxin, Hidantal e Fenital; GINA 2026 (relatório completo); tabela de preços da Anvisa (com a coluna de comercialização em 2025); RENAME 2024.
+
+## Revisão independente
+
+Dois revisores (conteúdo em fontes; código com 38 mutações). Nenhum achado crítico. Corrigido:
+
+- Fenoterol: a frase "a GINA 2026 não trata do fenoterol" estava errada (a GINA não o recomenda).
+- Disponibilidade: o comprimido dispersível de 5 mg da lamotrigina e todas as apresentações de clobazam (Frisium, Urbanil; desabastecimento desde o fim de 2024) não tiveram comercialização informada à Anvisa em 2025; aviso nos cuidados e na etiqueta.
+- Lamotrigina: criança pesada recebia dose inicial maior que a do adulto (entrou o teto); corte do adulto passou de "mais de 12 anos" (12 anos e 1 mês) para 13 anos, como no ambroxol; aviso de idade também na mensagem abaixo de 1 comprimido; "4,95 mg" aparecia arredondado para "5 mg abaixo de 1 comprimido de 5 mg".
+- Topiramato: a faixa da 1ª semana podia passar de 25 mg; acima de 100 kg a monoterapia ficava abaixo de 0,5 mg/kg; regra renal atribuída à bula americana.
+- Clobazam à noite, ao deitar (a bula diz); fenitoína com a nota do Fenital (não partir); etossuximida com a faixa limitada a 1,5 g e o corte de idade explicado.
+- Testes: 13 de 38 mutações escapavam; entraram cartões completos, cortes de idade, varreduras até 150 kg e a fotografia `tests/lote12-textos.json`.
+
+## Segunda revisão independente (das correções)
+
+Sem erro de conta. Ajustado: cartão do topiramato abaixo de 8,34 kg contradizia a receita; "causa" → "pode causar" acidose lática; clobazam "ou dividida com a maior parte à noite"; nota do corte de idade da lamotrigina (a parte do paciente diz "a partir de 12 anos"); etiqueta de disponibilidade. Com a fotografia regravada junto, 9 de 10 mutações de texto escapavam; entraram verificações à mão dos números e avisos que os cuidados repetem (calculados das regras).
+
+## Testes
+
+- `testeLote12` (10 verificações): idade mínima, receita, marcas e etiquetas; lamotrigina nas 3 opções com varredura de 10 a 150 kg; topiramato de 25 a 150 kg; clobazam; etossuximida; fenitoína de 3 a 100 kg; salbutamol e fenoterol; receita com os 5 (controle especial 3 + 1 e notificação B); fotografia dos textos.
+- Contagens da Pediatria nos testes dos lotes 5 a 10 (147 → 152) e ordem da Neurologia no lote 10 atualizadas; fotografia `lote4-textos.json` regravada só no fenoterol do adulto.
+- Suíte inteira: 761 verificações.
+
+## Ficou como está
+
+- Fenoterol mantido (dose SBPT 2012), com o aviso da GINA; o salbutamol continua sendo o preferido.
+- Clobazam: a dose inicial de 5 mg exige partir o comprimido de 10 mg (tem sulco, mas a bula diz para não partir).
+- Topiramato: sem forma para crianças abaixo de 8,34 kg (a solução Toduze 100 mg/mL tem registro, mas sem comercialização em 2025); a bula cita cápsulas com microgrânulos que não aparecem na tabela de preços.
+- Lamotrigina sem o comprimido de 5 mg à venda: a titulação fica com o neurologista.
+
+Não verificado em fonte:
+
+- Se o comprimido de fenitoína pode ser partido (a bula do Hidantal não diz).
+- Registro ativo das marcas (conferidos só preço e comercialização na tabela da Anvisa).
+- Safari e iPhone real (os testes rodam em Chromium).
