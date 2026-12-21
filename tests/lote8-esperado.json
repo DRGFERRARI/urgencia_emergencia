@@ -1,0 +1,333 @@
+{
+ "emerg": "PCR e arritmias | Drogas vasoativas | Intubação e sedação | Analgesia e sintomáticos | Cardiovascular | Neurológico | Respiratório e anafilaxia | Metabólico e eletrólitos | Antídotos e reversores | Sangramento",
+ "adulto": {
+  "Sulfato ferroso": {
+   "cat": "Urinário e ginecológico",
+   "via": "VO",
+   "sus": "consta na RENAME 2024 (componente Básico).",
+   "apres": "Comprimido revestido com 40 mg de ferro elementar; solução oral com 25 mg de ferro por mL (1 gota = 1 mg)",
+   "fx": [
+    "Tratamento, dose única: 80 mg de ferro (2 comprimidos) 1 vez ao dia; se não tolerar, a mesma dose em dias alternados",
+    "Tratamento, esquema tradicional: 100 a 200 mg de ferro por dia em 2 ou 3 tomadas: 1 comprimido de 8/8 h (120 mg/dia)",
+    "Gestante e puérpera (profilaxia): 40 mg de ferro (1 comprimido) 1 vez ao dia, da confirmação da gravidez até o 3º mês após o parto ou aborto"
+   ],
+   "tags": [],
+   "aps": [
+    {
+     "linhas": [],
+     "rx": {
+      "nome": "Sulfato ferroso, comprimido revestido com 40 mg de ferro elementar",
+      "ctrl": "",
+      "uso": "",
+      "opc": [
+       "2 comp 1x/dia => Tomar 2 comprimidos por via oral 1 vez ao dia, de preferência com o estômago vazio e com 2 horas de intervalo de outros medicamentos. As fezes ficam escuras. Uso contínuo até a reavaliação com hemograma.",
+       "2 comp em dias alternados => Tomar 2 comprimidos por via oral 1 vez ao dia, em dias alternados (um dia sim, um dia não), de preferência com o estômago vazio e com 2 horas de intervalo de outros medicamentos. As fezes ficam escuras. Uso contínuo até a reavaliação com hemograma.",
+       "1 comp 8/8 h => Tomar 1 comprimido por via oral de 8 em 8 horas, com 2 horas de intervalo de outros medicamentos. As fezes ficam escuras. Uso contínuo até a reavaliação com hemograma.",
+       "Gestante ou puérpera: 1 comp 1x/dia => Tomar 1 comprimido por via oral 1 vez ao dia, até o terceiro mês após o parto. As fezes ficam escuras."
+      ]
+     }
+    }
+   ]
+  },
+  "Ácido fólico": {
+   "cat": "Urinário e ginecológico",
+   "via": "VO",
+   "sus": "consta na RENAME 2024 (componente Básico).",
+   "apres": "Comprimido 5 mg | Solução oral 0,2 mg/mL",
+   "fx": [
+    "Gestação de risco habitual: 0,4 mg/dia (2 mL da solução de 0,2 mg/mL), de pelo menos 30 dias antes da concepção até a 12ª semana",
+    "Risco de defeito do tubo neural: 5 mg/dia (1 comprimido), no mesmo período",
+    "Diálise: 5 mg/dia por 8 a 12 semanas",
+    "Com metotrexato: 5 mg 1 vez por semana (ou 2 mg/dia)",
+    "Máx.: 15 mg/dia"
+   ],
+   "tags": [],
+   "aps": [
+    {
+     "linhas": [],
+     "rx": {
+      "nome": "Ácido fólico 5 mg, comprimido",
+      "ctrl": "",
+      "uso": "",
+      "opc": [
+       "1 comp 1x/dia => Tomar 1 comprimido por via oral 1 vez ao dia.",
+       "1 comp 1x/semana (metotrexato) => Tomar 1 comprimido por via oral 1 vez por semana, em dia diferente do metotrexato."
+      ]
+     }
+    },
+    {
+     "linhas": [],
+     "rx": {
+      "nome": "Ácido fólico 0,2 mg/mL, solução oral",
+      "ctrl": "",
+      "uso": "",
+      "opc": [
+       "2 mL 1x/dia (0,4 mg) => Tomar 2 mL por via oral 1 vez ao dia, até a 12ª semana de gestação."
+      ]
+     }
+    }
+   ]
+  },
+  "Macrogol 3350": {
+   "cat": "Gastrointestinal",
+   "via": "VO",
+   "sus": "não consta na RENAME 2024.",
+   "apres": "Pó para solução oral com eletrólitos: envelope de 14 g (13,125 g de macrogol 3350)",
+   "fx": [
+    "Constipação: 1 a 2 envelopes de 14 g por dia, cada um dissolvido em cerca de 125 mL de água; o efeito leva 1 a 2 dias",
+    "Preparo intestinal: 8 envelopes em 1 litro de água; tomar 250 mL a cada 10 a 15 min até o efluente sair claro ou até completar 4 litros (cerca de 3 a 4 horas)"
+   ],
+   "tags": [],
+   "aps": [
+    {
+     "linhas": [],
+     "rx": {
+      "nome": "Macrogol 3350 com eletrólitos, pó para solução oral — envelope de 14 g",
+      "ctrl": "",
+      "uso": "",
+      "opc": [
+       "1 envelope 1x/dia => Dissolver 1 envelope em meio copo de água (125 mL) e tomar por via oral 1 vez ao dia, logo após o preparo. Ajustar a dose até obter fezes pastosas.",
+       "1 envelope 12/12 h => Dissolver 1 envelope em meio copo de água (125 mL) e tomar por via oral de 12 em 12 horas, logo após o preparo. Ajustar a dose até obter fezes pastosas."
+      ]
+     }
+    }
+   ]
+  },
+  "Montelucaste": {
+   "cat": "Respiratório (alta)",
+   "via": "VO",
+   "sus": "não consta na RENAME 2024.",
+   "apres": "Comprimido revestido 10 mg",
+   "fx": [
+    "Dose: 10 mg 1 vez ao dia (na asma, à noite)"
+   ],
+   "tags": [],
+   "aps": [
+    {
+     "linhas": [],
+     "rx": {
+      "nome": "Montelucaste de sódio 10 mg, comprimido revestido",
+      "ctrl": "",
+      "uso": "",
+      "opc": [
+       "1 comp à noite => Tomar 1 comprimido por via oral 1 vez ao dia, à noite. Não usar para alívio da crise. Uso contínuo até a reavaliação."
+      ]
+     }
+    }
+   ]
+  }
+ },
+ "ped": {
+  "Eritromicina": {
+   "cat": "Antibióticos VO",
+   "via": "VO",
+   "idadeMin": 1,
+   "tags": [],
+   "apres": "Suspensão 250 mg/5 mL (50 mg/mL)",
+   "aps": [
+    {
+     "4 kg, 0 m": {
+      "cartao": "Dose: 30 – 50 mg | Volume: 0,6 – 1 mL | Frequência: 6/6 h | Total/dia: 120 – 200 mg",
+      "receita": "1) Estolato de eritromicina 250 mg/5 mL, suspensão oral — 32 mL no total //    Dar 0,8 mL por via oral de 6 em 6 horas por 10 dias. //    [ATENÇÃO: abaixo da idade mínima (1 mês)]"
+     },
+     "5 kg, 2 m": {
+      "cartao": "Dose: 37,5 – 62,5 mg | Volume: 0,75 – 1,3 mL | Frequência: 6/6 h | Total/dia: 150 – 250 mg",
+      "receita": "1) Estolato de eritromicina 250 mg/5 mL, suspensão oral — 40 mL no total //    Dar 1 mL por via oral de 6 em 6 horas por 10 dias."
+     },
+     "12 kg, 24 m": {
+      "cartao": "Dose: 90 – 150 mg | Volume: 1,8 – 3 mL | Frequência: 6/6 h | Total/dia: 360 – 600 mg",
+      "receita": "1) Estolato de eritromicina 250 mg/5 mL, suspensão oral — 100 mL no total //    Dar 2,5 mL por via oral de 6 em 6 horas por 10 dias."
+     },
+     "20 kg, 72 m": {
+      "cartao": "Dose: 150 – 250 mg | Volume: 3 – 5 mL | Frequência: 6/6 h | Total/dia: 600 – 1.000 mg",
+      "receita": "1) Estolato de eritromicina 250 mg/5 mL, suspensão oral — 160 mL no total //    Dar 4 mL por via oral de 6 em 6 horas por 10 dias."
+     },
+     "45 kg, 150 m": {
+      "cartao": "Dose: 338 – 500 mg | Volume: 6,8 – 10 mL | Frequência: 6/6 h | Total/dia: 1.350 – 2.000 mg",
+      "receita": "1) Estolato de eritromicina 250 mg/5 mL, suspensão oral — 360 mL no total //    Dar 9 mL por via oral de 6 em 6 horas por 10 dias."
+     },
+     "60 kg, sem idade": {
+      "cartao": "Dose: 450 – 500 mg | Volume: 9 – 10 mL | Frequência: 6/6 h | Total/dia: 1.800 – 2.000 mg",
+      "receita": "1) Estolato de eritromicina 250 mg/5 mL, suspensão oral — 400 mL no total //    Dar 10 mL por via oral de 6 em 6 horas por 10 dias."
+     }
+    }
+   ]
+  },
+  "Penicilina V": {
+   "cat": "Antibióticos VO",
+   "via": "VO",
+   "idadeMin": 60,
+   "tags": [],
+   "apres": "Solução 400.000 UI/5 mL (80.000 UI/mL) | Comprimido 500.000 UI (≥ 12 anos)",
+   "aps": [
+    {
+     "14 kg, 36 m": {
+      "cartao": "Dose: 116.667 – 420.000 UI | Volume: 1,5 – 5,3 mL | Frequência: 8/8 h | Total/dia: 350.000 – 1.260.000 UI",
+      "receita": "1) Fenoximetilpenicilina potássica 80.000 UI/mL, pó para solução oral — 90 mL no total //    Dar 3 mL por via oral de 8 em 8 horas por 10 dias. //    [ATENÇÃO: abaixo da idade mínima (5 anos)]"
+     },
+     "20 kg, 72 m": {
+      "cartao": "Dose: 166.667 – 500.000 UI | Volume: 2,1 – 6,3 mL | Frequência: 8/8 h | Total/dia: 500.000 – 1.500.000 UI",
+      "receita": "1) Fenoximetilpenicilina potássica 80.000 UI/mL, pó para solução oral — 120 mL no total //    Dar 4 mL por via oral de 8 em 8 horas por 10 dias."
+     },
+     "27 kg, 96 m": {
+      "cartao": "Dose: 225.000 – 500.000 UI | Volume: 2,8 – 6,3 mL | Frequência: 8/8 h | Total/dia: 675.000 – 1.500.000 UI",
+      "receita": "1) Fenoximetilpenicilina potássica 80.000 UI/mL, pó para solução oral — 165 mL no total //    Dar 5,5 mL por via oral de 8 em 8 horas por 10 dias."
+     },
+     "45 kg, 150 m": {
+      "cartao": "Dose: 375.000 – 500.000 UI | Volume: 4,7 – 6,3 mL | Frequência: 8/8 h | Total/dia: 1.125.000 – 1.500.000 UI",
+      "receita": "1) Fenoximetilpenicilina potássica 80.000 UI/mL, pó para solução oral — 180 mL no total //    Dar 6 mL por via oral de 8 em 8 horas por 10 dias."
+     },
+     "20 kg, sem idade": {
+      "cartao": "Dose: 166.667 – 500.000 UI | Volume: 2,1 – 6,3 mL | Frequência: 8/8 h | Total/dia: 500.000 – 1.500.000 UI",
+      "receita": "1) Fenoximetilpenicilina potássica 80.000 UI/mL, pó para solução oral — 120 mL no total //    Dar 4 mL por via oral de 8 em 8 horas por 10 dias."
+     }
+    },
+    {
+     "14 kg, 36 m": {
+      "cartao": "Dose: 116.667 – 420.000 UI | Unidades: não se ajusta a este peso — usar forma líquida | Frequência: 8/8 h | Total/dia: 350.000 – 1.260.000 UI",
+      "receita": "1) Fenoximetilpenicilina potássica 500.000 UI, comprimido //    [esta apresentação não se ajusta a 14 kg — escolher forma líquida] //    [ATENÇÃO: abaixo da idade mínima (12 anos)]"
+     },
+     "20 kg, 72 m": {
+      "cartao": "Dose: 166.667 – 500.000 UI | Unidades: 1 comprimido (500.000 UI) | Frequência: 8/8 h | Total/dia: 500.000 – 1.500.000 UI",
+      "receita": "1) Fenoximetilpenicilina potássica 500.000 UI, comprimido — 30 comprimidos //    Tomar 1 comprimido por via oral de 8 em 8 horas por 10 dias. //    [ATENÇÃO: abaixo da idade mínima (12 anos)]"
+     },
+     "27 kg, 96 m": {
+      "cartao": "Dose: 225.000 – 500.000 UI | Unidades: 1 comprimido (500.000 UI) | Frequência: 8/8 h | Total/dia: 675.000 – 1.500.000 UI",
+      "receita": "1) Fenoximetilpenicilina potássica 500.000 UI, comprimido — 30 comprimidos //    Tomar 1 comprimido por via oral de 8 em 8 horas por 10 dias. //    [ATENÇÃO: abaixo da idade mínima (12 anos)]"
+     },
+     "45 kg, 150 m": {
+      "cartao": "Dose: 375.000 – 500.000 UI | Unidades: 1 comprimido (500.000 UI) | Frequência: 8/8 h | Total/dia: 1.125.000 – 1.500.000 UI",
+      "receita": "1) Fenoximetilpenicilina potássica 500.000 UI, comprimido — 30 comprimidos //    Tomar 1 comprimido por via oral de 8 em 8 horas por 10 dias."
+     },
+     "20 kg, sem idade": {
+      "cartao": "Dose: 166.667 – 500.000 UI | Unidades: 1 comprimido (500.000 UI) | Frequência: 8/8 h | Total/dia: 500.000 – 1.500.000 UI",
+      "receita": "1) Fenoximetilpenicilina potássica 500.000 UI, comprimido — 30 comprimidos //    Tomar 1 comprimido por via oral de 8 em 8 horas por 10 dias."
+     }
+    }
+   ]
+  },
+  "Saccharomyces boulardii": {
+   "cat": "Hidratação",
+   "via": "VO",
+   "idadeMin": null,
+   "tags": [],
+   "apres": "Sachê de pó oral de 200 mg (também de 250 mg); cápsulas de 100, 200 e 250 mg",
+   "aps": [
+    {
+     "8 kg, 8 m": {
+      "cartao": "Dose: 200 mg (1 sachê) | Frequência: 12/12 h por 5 dias",
+      "receita": "1) Saccharomyces boulardii 200 mg, pó oral (sachê) //    Dar o conteúdo de 1 sachê por via oral de 12 em 12 horas por 5 dias, direto na boca ou misturado a pouco líquido ou alimento em temperatura ambiente, meia hora antes da refeição."
+     },
+     "20 kg, sem idade": {
+      "cartao": "Dose: 200 mg (1 sachê) | Frequência: 12/12 h por 5 dias",
+      "receita": "1) Saccharomyces boulardii 200 mg, pó oral (sachê) //    Dar o conteúdo de 1 sachê por via oral de 12 em 12 horas por 5 dias, direto na boca ou misturado a pouco líquido ou alimento em temperatura ambiente, meia hora antes da refeição."
+     }
+    }
+   ]
+  },
+  "Sulfato ferroso gotas": {
+   "cat": "Outros",
+   "via": "VO",
+   "idadeMin": null,
+   "tags": [],
+   "apres": "Tratamento da anemia (3–6 mg/kg/dia) | Profilaxia (até 24 meses)",
+   "aps": [
+    {
+     "3 kg, 0 m": {
+      "cartao": "Dose (3–6 mg/kg/dia): 9 a 18 mg = 9 a 18 gotas por dia | Frequência: 1x/dia (ou em 2 tomadas), por 3 a 6 meses",
+      "receita": "1) Sulfato ferroso 125 mg/mL (25 mg/mL de ferro elementar), solução oral (gotas) //    Dar 9 gotas por via oral 1 vez ao dia, diluídas em água ou suco, de preferência com o estômago vazio, por 3 meses. [conferir no frasco: 1 gota = 1 mg de ferro; hemograma em 30 a 45 dias]"
+     },
+     "5 kg, 3 m": {
+      "cartao": "Dose (3–6 mg/kg/dia): 15 a 30 mg = 15 a 30 gotas por dia | Frequência: 1x/dia (ou em 2 tomadas), por 3 a 6 meses",
+      "receita": "1) Sulfato ferroso 125 mg/mL (25 mg/mL de ferro elementar), solução oral (gotas) //    Dar 15 gotas por via oral 1 vez ao dia, diluídas em água ou suco, de preferência com o estômago vazio, por 3 meses. [conferir no frasco: 1 gota = 1 mg de ferro; hemograma em 30 a 45 dias]"
+     },
+     "8 kg, 7 m": {
+      "cartao": "Dose (3–6 mg/kg/dia): 24 a 48 mg = 24 a 48 gotas por dia | Frequência: 1x/dia (ou em 2 tomadas), por 3 a 6 meses",
+      "receita": "1) Sulfato ferroso 125 mg/mL (25 mg/mL de ferro elementar), solução oral (gotas) //    Dar 24 gotas por via oral 1 vez ao dia, diluídas em água ou suco, de preferência com o estômago vazio, por 3 meses. [conferir no frasco: 1 gota = 1 mg de ferro; hemograma em 30 a 45 dias]"
+     },
+     "10 kg, 14 m": {
+      "cartao": "Dose (3–6 mg/kg/dia): 30 a 60 mg = 30 a 60 gotas por dia | Frequência: 1x/dia (ou em 2 tomadas), por 3 a 6 meses",
+      "receita": "1) Sulfato ferroso 125 mg/mL (25 mg/mL de ferro elementar), solução oral (gotas) //    Dar 30 gotas (cerca de 1,2 mL) por via oral 1 vez ao dia, diluídas em água ou suco, de preferência com o estômago vazio, por 3 meses. [conferir no frasco: 1 gota = 1 mg de ferro; hemograma em 30 a 45 dias]"
+     },
+     "14 kg, 30 m": {
+      "cartao": "Dose (3–6 mg/kg/dia): 42 a 60 mg = 42 a 60 gotas por dia (teto de 60 mg/dia) | Frequência: 1x/dia (ou em 2 tomadas), por 3 a 6 meses",
+      "receita": "1) Sulfato ferroso 125 mg/mL (25 mg/mL de ferro elementar), solução oral (gotas) //    Dar 42 gotas (cerca de 1,7 mL) por via oral 1 vez ao dia, diluídas em água ou suco, de preferência com o estômago vazio, por 3 meses. [conferir no frasco: 1 gota = 1 mg de ferro; hemograma em 30 a 45 dias]"
+     },
+     "25 kg, 96 m": {
+      "cartao": "Dose (3–6 mg/kg/dia): 60 mg = 60 gotas por dia (teto de 60 mg/dia) | Frequência: 1x/dia (ou em 2 tomadas), por 3 a 6 meses",
+      "receita": "1) Sulfato ferroso 125 mg/mL (25 mg/mL de ferro elementar), solução oral (gotas) //    Dar 60 gotas (cerca de 2,4 mL) por via oral 1 vez ao dia, diluídas em água ou suco, de preferência com o estômago vazio, por 3 meses. [conferir no frasco: 1 gota = 1 mg de ferro; hemograma em 30 a 45 dias]"
+     },
+     "8 kg, sem idade": {
+      "cartao": "Dose (3–6 mg/kg/dia): 24 a 48 mg = 24 a 48 gotas por dia | Frequência: 1x/dia (ou em 2 tomadas), por 3 a 6 meses",
+      "receita": "1) Sulfato ferroso 125 mg/mL (25 mg/mL de ferro elementar), solução oral (gotas) //    Dar 24 gotas por via oral 1 vez ao dia, diluídas em água ou suco, de preferência com o estômago vazio, por 3 meses. [conferir no frasco: 1 gota = 1 mg de ferro; hemograma em 30 a 45 dias]"
+     }
+    },
+    {
+     "3 kg, 0 m": {
+      "cartao": "Dose: prematuro ou baixo peso: iniciar aos 30 dias de vida; a termo: aos 6 meses",
+      "receita": "1) Sulfato ferroso 125 mg/mL (25 mg/mL de ferro elementar), solução oral (gotas) //    [a termo: iniciar aos 6 meses; prematuro ou baixo peso: dose por kg, ver o cartão]"
+     },
+     "5 kg, 3 m": {
+      "cartao": "A termo, peso adequado: iniciar aos 6 meses | Prematuro ou baixo peso, até 12 meses (2–4 mg/kg/dia): 10 a 20 mg = 10 a 20 gotas por dia, conforme o peso ao nascer",
+      "receita": "1) Sulfato ferroso 125 mg/mL (25 mg/mL de ferro elementar), solução oral (gotas) //    [a termo: iniciar aos 6 meses; prematuro ou baixo peso: dose por kg, ver o cartão]"
+     },
+     "8 kg, 7 m": {
+      "cartao": "A termo, peso adequado: 10 a 12,5 mg/dia = 10 a 12 gotas, 1x/dia, em ciclos de 3 meses aos 6 e aos 12 meses | Prematuro ou baixo peso, até 12 meses (2–4 mg/kg/dia): 16 a 32 mg = 16 a 32 gotas por dia, conforme o peso ao nascer",
+      "receita": "1) Sulfato ferroso 125 mg/mL (25 mg/mL de ferro elementar), solução oral (gotas) //    Dar 10 gotas por via oral 1 vez ao dia, diluídas em água ou suco, por 3 meses. [conferir no frasco: 1 gota = 1 mg de ferro; criança a termo: ciclos aos 6 e aos 12 meses]"
+     },
+     "10 kg, 14 m": {
+      "cartao": "A termo, peso adequado: 10 a 12,5 mg/dia = 10 a 12 gotas, 1x/dia, em ciclos de 3 meses aos 6 e aos 12 meses | Prematuro ou baixo peso, 12–24 meses (1 mg/kg/dia): 10 mg = 10 gotas por dia",
+      "receita": "1) Sulfato ferroso 125 mg/mL (25 mg/mL de ferro elementar), solução oral (gotas) //    Dar 10 gotas por via oral 1 vez ao dia, diluídas em água ou suco, por 3 meses. [conferir no frasco: 1 gota = 1 mg de ferro; criança a termo: ciclos aos 6 e aos 12 meses]"
+     },
+     "14 kg, 30 m": {
+      "cartao": "Dose: a profilaxia vai até 24 meses",
+      "receita": "1) Sulfato ferroso 125 mg/mL (25 mg/mL de ferro elementar), solução oral (gotas) //    [a profilaxia com ferro vai até 24 meses]"
+     },
+     "25 kg, 96 m": {
+      "cartao": "Dose: a profilaxia vai até 24 meses",
+      "receita": "1) Sulfato ferroso 125 mg/mL (25 mg/mL de ferro elementar), solução oral (gotas) //    [a profilaxia com ferro vai até 24 meses]"
+     },
+     "8 kg, sem idade": {
+      "cartao": "A termo, peso adequado: 10 a 12,5 mg/dia = 10 a 12 gotas, 1x/dia, em ciclos de 3 meses aos 6 e aos 12 meses | Prematuro ou baixo peso, até 12 meses (2–4 mg/kg/dia): 16 a 32 mg = 16 a 32 gotas por dia, conforme o peso ao nascer | Prematuro ou baixo peso, 12–24 meses (1 mg/kg/dia): 8 mg = 8 gotas por dia",
+      "receita": "1) Sulfato ferroso 125 mg/mL (25 mg/mL de ferro elementar), solução oral (gotas) //    Dar 10 gotas por via oral 1 vez ao dia, diluídas em água ou suco, por 3 meses. [conferir no frasco: 1 gota = 1 mg de ferro; criança a termo: ciclos aos 6 e aos 12 meses]"
+     }
+    }
+   ]
+  },
+  "Macrogol 3350": {
+   "cat": "Outros",
+   "via": "VO",
+   "idadeMin": 84,
+   "tags": [],
+   "apres": "Pó para solução oral com eletrólitos: envelope de 14 g (13,125 g de macrogol) ou de 7 g (6,56 g)",
+   "aps": [
+    {
+     "18 kg, 60 m": {
+      "cartao": "Manutenção (0,4 g/kg/dia): 7,2 g/dia ≈ 1 envelope de 7 g | Faixa de ajuste (0,2–0,8 g/kg/dia): 3,6 g a 14,4 g/dia, em 1 ou 2 tomadas; bula: até 2 envelopes de 14 g/dia | Desimpactação (1–1,5 g/kg/dia, no máximo 6 dias): 18 g a 27 g/dia",
+      "receita": "1) Macrogol 3350 com eletrólitos, pó para solução oral — envelope de 7 g //    Dissolver 1 envelope de 7 g em água (cerca de 60 mL para cada envelope) e tomar por via oral 1 vez ao dia, logo após o preparo. Ajustar a dose até obter fezes pastosas todos os dias. [2 envelopes de 7 g = 1 de 14 g] //    [ATENÇÃO: abaixo da idade mínima (7 anos)]"
+     },
+     "22 kg, 90 m": {
+      "cartao": "Manutenção (0,4 g/kg/dia): 8,8 g/dia ≈ 1 envelope de 7 g | Faixa de ajuste (0,2–0,8 g/kg/dia): 4,4 g a 17,6 g/dia, em 1 ou 2 tomadas; bula: até 2 envelopes de 14 g/dia | Desimpactação (1–1,5 g/kg/dia, no máximo 6 dias): 22 g a 33 g/dia",
+      "receita": "1) Macrogol 3350 com eletrólitos, pó para solução oral — envelope de 7 g //    Dissolver 1 envelope de 7 g em água (cerca de 60 mL para cada envelope) e tomar por via oral 1 vez ao dia, logo após o preparo. Ajustar a dose até obter fezes pastosas todos os dias. [2 envelopes de 7 g = 1 de 14 g]"
+     },
+     "35 kg, 120 m": {
+      "cartao": "Manutenção (0,4 g/kg/dia): 14 g/dia ≈ 2 envelopes de 7 g (ou 1 de 14 g) | Faixa de ajuste (0,2–0,8 g/kg/dia): 7 g a 26,3 g/dia, em 1 ou 2 tomadas; bula: até 2 envelopes de 14 g/dia | Desimpactação (1–1,5 g/kg/dia, no máximo 6 dias): 35 g a 52,5 g/dia",
+      "receita": "1) Macrogol 3350 com eletrólitos, pó para solução oral — envelope de 7 g //    Dissolver 2 envelopes de 7 g em água (cerca de 60 mL para cada envelope) e tomar por via oral 1 vez ao dia, logo após o preparo. Ajustar a dose até obter fezes pastosas todos os dias. [2 envelopes de 7 g = 1 de 14 g]"
+     },
+     "60 kg, 170 m": {
+      "cartao": "Manutenção (0,4 g/kg/dia): 24 g/dia ≈ 4 envelopes de 7 g (ou 2 de 14 g) | Faixa de ajuste (0,2–0,8 g/kg/dia): 12 g a 26,3 g/dia, em 1 ou 2 tomadas; bula: até 2 envelopes de 14 g/dia | Desimpactação (1–1,5 g/kg/dia, no máximo 6 dias): 60 g a 90 g/dia",
+      "receita": "1) Macrogol 3350 com eletrólitos, pó para solução oral — envelope de 7 g //    Dissolver 4 envelopes de 7 g em água (cerca de 60 mL para cada envelope) e tomar por via oral 1 vez ao dia, logo após o preparo. Ajustar a dose até obter fezes pastosas todos os dias. [2 envelopes de 7 g = 1 de 14 g]"
+     },
+     "90 kg, 200 m": {
+      "cartao": "Manutenção (0,4 g/kg/dia): 26,3 g/dia ≈ 4 envelopes de 7 g (ou 2 de 14 g) (teto da bula) | Faixa de ajuste (0,2–0,8 g/kg/dia): 18 g a 26,3 g/dia, em 1 ou 2 tomadas; bula: até 2 envelopes de 14 g/dia | Desimpactação (1–1,5 g/kg/dia, no máximo 6 dias): 90 g a 105 g/dia (teto de 8 envelopes de 14 g/dia)",
+      "receita": "1) Macrogol 3350 com eletrólitos, pó para solução oral — envelope de 7 g //    Dissolver 4 envelopes de 7 g em água (cerca de 60 mL para cada envelope) e tomar por via oral 1 vez ao dia, logo após o preparo. Ajustar a dose até obter fezes pastosas todos os dias. [2 envelopes de 7 g = 1 de 14 g]"
+     },
+     "22 kg, sem idade": {
+      "cartao": "Manutenção (0,4 g/kg/dia): 8,8 g/dia ≈ 1 envelope de 7 g | Faixa de ajuste (0,2–0,8 g/kg/dia): 4,4 g a 17,6 g/dia, em 1 ou 2 tomadas; bula: até 2 envelopes de 14 g/dia | Desimpactação (1–1,5 g/kg/dia, no máximo 6 dias): 22 g a 33 g/dia",
+      "receita": "1) Macrogol 3350 com eletrólitos, pó para solução oral — envelope de 7 g //    Dissolver 1 envelope de 7 g em água (cerca de 60 mL para cada envelope) e tomar por via oral 1 vez ao dia, logo após o preparo. Ajustar a dose até obter fezes pastosas todos os dias. [2 envelopes de 7 g = 1 de 14 g]"
+     }
+    }
+   ]
+  }
+ }
+}
