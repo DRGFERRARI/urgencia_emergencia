@@ -2720,7 +2720,7 @@ async function testeLote5(browser) {
   checa("lote 5: todos os itens têm nome comercial, cuidados, fonte e situação na RENAME", r.semMarca.length === 0 && r.vazios.length === 0, r.semMarca.concat(r.vazios).join(", "));
   checa("lote 5: os itens ficam em Analgésicos, Anti-histamínicos, Respiratório e na classe nova, que é a última e entra depois de Outros (a Neurologia do lote 10 fica entre as duas)", r.cats === "Analgésicos | Anti-histamínicos | Respiratório | Olhos, ouvidos e pele" && /\| Outros \| Neurologia \| Olhos, ouvidos e pele$/.test(r.catsMed), r.cats + " / " + r.catsMed);
   checa("lote 5: a classe nova tem os 6 itens revisados, na ordem", r.novaClasse === "Tobramicina colírio; Cetotifeno colírio; Ciprofloxacino + hidrocortisona otológico; Lidocaína + prilocaína; Desonida creme; Mometasona creme", r.novaClasse);
-  checa("lote 5: a Pediatria tem 147 itens (111 até o lote 5, mais os 15 do lote 6, os 5 do lote 8, os 8 do lote 9 e os 8 do lote 10) e 13 tópicos, e o adulto tem 358 (340 até o lote 6, mais os 14 do lote 7 e os 4 do lote 8)", r.nMeds === 147 && r.nTop === 13 && r.nAdulto === 358, r.nMeds + " / " + r.nTop + " / " + r.nAdulto);
+  checa("lote 5: a Pediatria tem 152 itens (111 até o lote 5, mais os 15 do lote 6, os 5 do lote 8, os 8 do lote 9, os 8 do lote 10 e os 5 do lote 12) e 13 tópicos, e o adulto tem 358 (340 até o lote 6, mais os 14 do lote 7 e os 4 do lote 8)", r.nMeds === 152 && r.nTop === 13 && r.nAdulto === 358, r.nMeds + " / " + r.nTop + " / " + r.nAdulto);
   checa("lote 5: todos os itens aparecem em Uso domiciliar", r.domi.length === 0, r.domi.join(", "));
   checa("lote 5: os 3 tópicos têm descrição, grupo TÓPICO, texto de receita e nome comercial", r.top === "true,true,true", r.top);
   checa("lote 5: nenhuma chave de nome comercial sem item correspondente", r.marcasOrfas.length === 0, r.marcasOrfas.join(", "));
@@ -3071,7 +3071,7 @@ async function testeLote6(browser) {
   checa("lote 6: os 12 injetáveis não têm receita e ganham botão de conduta; os 3 orais têm receita de uso oral e não ganham botão de conduta", r.estr.length === 0, r.estr.join(", "));
   checa("lote 6: os 3 orais ficam juntos depois da cefadroxila e os 12 injetáveis depois da penicilina cristalina, antes dos anti-histamínicos", r.ordem === "true,true,true,true,true,true,true,true,true,true,true,true,true,true,true / Cefadroxila; Penicilina benzatina; Penicilina cristalina; Dexclorfeniramina", r.ordem);
   checa("lote 6: nenhuma classe nova na Pediatria (a de infusão contínua veio no lote 9 e a de neurologia no lote 10)", r.cats === "Antibióticos VO | Antibióticos IV/IM // Analgésicos | Antibióticos VO | Antibióticos IV/IM | Anti-histamínicos | Antieméticos | Corticoides | Inalatórios | Respiratório | Sedação e intubação | Emergência | Infusão contínua | Hidratação | Outros | Neurologia | Olhos, ouvidos e pele", r.cats);
-  checa("lote 6: a Pediatria passa a 126 itens (147 com os 5 do lote 8, os 8 do lote 9 e os 8 do lote 10); tópicos (13) não mudam e o adulto tem 358 (340 até o lote 6, mais os 14 do lote 7 e os 4 do lote 8; item novo entra na lista do seu lote e na fotografia)", r.n === "147/13/358", r.n);
+  checa("lote 6: a Pediatria passa a 126 itens (152 com os 5 do lote 8, os 8 do lote 9, os 8 do lote 10 e os 5 do lote 12); tópicos (13) não mudam e o adulto tem 358 (340 até o lote 6, mais os 14 do lote 7 e os 4 do lote 8; item novo entra na lista do seu lote e na fotografia)", r.n === "152/13/358", r.n);
   checa("lote 6: nenhuma chave de nome comercial sem item correspondente", r.marcasOrfas.length === 0, r.marcasOrfas.join(", "));
   checa("lote 6: a receita do cefaclor avisa a idade mínima abaixo de 1 mês, e só abaixo", r.aviso === "true,false", r.aviso);
   checa("lote 6: a busca na Pediatria acha cada item pelo nome comercial com registro ativo (e não acha mais por Flagyl, Zovirax e Amicilon nos injetáveis: Zovirax só acha o aciclovir oral do lote 10)", r.busca === "ceclor = Cefaclor | vibramicina = Doxiciclina — febre maculosa | rifaldin = Rifampicina — contato de meningite | kefazol = Cefazolina | clocef = Cefepima | kefadim = Ceftazidima | clafordil = Cefotaxima | vancoson = Vancomicina | meronem = Meropenem; Meropenem — meningite | tazocin = Piperacilina + tazobactam | ampctan = Ampicilina + sulbactam | metronack = Metronidazol injetável | uni-vir = Aciclovir injetável | flagyl = Metronidazol — giardíase; Metronidazol — amebíase | zovirax = Aciclovir — varicela; Aciclovir — gengivoestomatite herpética | amicilon = ", r.busca);
@@ -3382,7 +3382,7 @@ async function testeLote7(browser) {
   checa("lote 7: volume entre colchetes só na polimixina B, que declara o que não foi verificado; imipenem e sulfametoxazol + trimetoprima declaram outro ponto", r.colchete === "Polimixina B" && r.nv === "Imipenem + cilastatina | Polimixina B | Sulfametoxazol + trimetoprima injetável", r.colchete + " / " + r.nv);
   checa("lote 7: nenhum campo fora dos que a fotografia e as listas conferem", r.camposFora.length === 0, r.camposFora.join("; "));
   checa("lote 7: os injetáveis entram juntos depois da azitromicina injetável e os orais depois do itraconazol, na ordem revisada", r.ordem === "Azitromicina injetável >  // Itraconazol > ", r.ordem);
-  checa("lote 7: o adulto passa de 340 para 354 itens (358 com os 4 do lote 8), sem classe nova (28); Pediatria (147 com os lotes 8, 9 e 10) e tópicos (13) não mudam (item novo entra na lista LOTE7 e na fotografia)", r.n === "147/13/358" && r.nCats === 28, r.n + " / " + r.nCats);
+  checa("lote 7: o adulto passa de 340 para 354 itens (358 com os 4 do lote 8), sem classe nova (28); Pediatria (152 com os lotes 8, 9, 10 e 12) e tópicos (13) não mudam (item novo entra na lista LOTE7 e na fotografia)", r.n === "152/13/358" && r.nCats === 28, r.n + " / " + r.nCats);
   checa("lote 7: nenhuma chave de nome comercial sem item correspondente", r.marcasOrfas.length === 0, r.marcasOrfas.join(", "));
   checa("lote 7: a busca pelo nome comercial acha o item certo (Avalox só no comprimido; Zyvox só na bolsa; Adiloz só no comprimido)", r.busca === "invanz = Ertapenem | targocid = Teicoplanina | zyvox = Linezolida injetável | adiloz = Linezolida | polixil b = Polimixina B | bac-sulfitrin = Sulfametoxazol + trimetoprima injetável | avalox = Moxifloxacino | doclaxin = Amoxicilina + clavulanato injetável | keroxime = Cefuroxima injetável | tiepem = Imipenem + cilastatina | kefadim = Ceftazidima | clafordil = Cefotaxima | moxicris = Moxifloxacino injetável | teiplan = Teicoplanina", r.busca);
   checa("lote 7, sulfametoxazol + trimetoprima de 30 a 300 kg: dose em meias ampolas, mL, ampolas, mg/kg/dia e glicose batem com a conta refeita; pneumocistose nunca abaixo de 15 nem acima de 20 mg/kg/dia, com aviso quando passa de 960 mg/dia; urinária entre 8 e 10 mg/kg/dia de 40 kg até o teto de 480 mg por dose (abaixo de 40 kg a meia ampola não deixa: a linha mostra o valor real)", r.smx.length === 0 && r.nSmx === 1082, r.nSmx + " linhas; " + r.smx.slice(0, 4).join(" || "));
@@ -3718,7 +3718,7 @@ async function testeLote8(browser) {
   checa("lote 8: os 4 itens de adulto ficam fora das classes de emergência, têm receita de uso oral sem controle especial, não têm linha de conduta nem dependem do peso", r.emerg.length === 0 && r.comLinha.length === 0 && r.semRx.length === 0 && r.usoFora.length === 0 && r.pedePeso.length === 0, [r.emerg, r.comLinha, r.semRx, r.usoFora, r.pedePeso].map(x => x.join(", ")).join(" / "));
   checa("lote 8: nenhum item sem indicação, cuidados, fonte, RENAME ou faixa de dose, e nenhum campo fora dos que as listas conferem", r.vazios.length === 0 && r.camposFora.length === 0, r.vazios.join(", ") + " / " + r.camposFora.join("; "));
   checa("lote 8: posição na lista (ferro e ácido fólico depois do levonorgestrel; macrogol depois da lactulose; montelucaste depois da levodropropizina; na Pediatria, eritromicina e penicilina V depois da azitromicina, S. boulardii depois do zinco, ferro e macrogol depois da lactulose)", r.ordem === "Levonorgestrel | Ácido fólico | Lactulose | Bisacodil | Levodropropizina | Azitromicina | Penicilina V | Zinco | Lactulose | Macrogol 3350", r.ordem);
-  checa("lote 8: o adulto passa de 354 para 358 itens e a Pediatria de 126 para 131, sem classe nova (28 e 13; 147 itens e 15 classes na Pediatria com os lotes 9 e 10); tópicos (13) não mudam (item novo entra na lista LOTE8 e na fotografia)", r.n === "147/13/358" && r.nCats === "28/15", r.n + " / " + r.nCats);
+  checa("lote 8: o adulto passa de 354 para 358 itens e a Pediatria de 126 para 131, sem classe nova (28 e 13; 152 itens e 15 classes na Pediatria com os lotes 9, 10 e 12); tópicos (13) não mudam (item novo entra na lista LOTE8 e na fotografia)", r.n === "152/13/358" && r.nCats === "28/15", r.n + " / " + r.nCats);
   checa("lote 8: nenhuma chave de nome comercial sem item correspondente", r.marcasOrfas.length === 0, r.marcasOrfas.join(", "));
   checa("lote 8: a busca do adulto acha pelo nome comercial e pela indicação", r.busca === "muvinlax = Macrogol 3350 | endofolin = Ácido fólico | furp-sulfato ferroso = Sulfato ferroso | singulair = Montelucaste | anemia ferropriva = Sulfato ferroso | constipação = Lactulose; Macrogol 3350; Bisacodil; Óleo mineral; Enema de fosfato de sódio; Supositório de glicerina", r.busca);
   checa("lote 8, receita do adulto: os quatro itens saem em uma parte só, como uso oral, na ordem da lista", r.partes.length === 1 && r.partes[0] === "Receita :: USO ORAL\n\n1) Macrogol 3350 com eletrólitos, pó para solução oral — envelope de 14 g\n   Dissolver 1 envelope em meio copo de água (125 mL) e tomar por via oral 1 vez ao dia, logo após o preparo. Ajustar a dose até obter fezes pastosas.\n\n2) Montelucaste de sódio 10 mg, comprimido revestido\n   Tomar 1 comprimido por via oral 1 vez ao dia, à noite. Não usar para alívio da crise. Uso contínuo até a reavaliação.\n\n3) Sulfato ferroso, comprimido revestido com 40 mg de ferro elementar\n   Tomar 2 comprimidos por via oral 1 vez ao dia, de preferência com o estômago vazio e com 2 horas de intervalo de outros medicamentos. As fezes ficam escuras. Uso contínuo até a reavaliação com hemograma.\n\n4) Ácido fólico 0,2 mg/mL, solução oral\n   Tomar 2 mL por via oral 1 vez ao dia, até a 12ª semana de gestação.", JSON.stringify(r.partes));
@@ -4035,7 +4035,7 @@ async function testeLote9(browser) {
   checa("lote 9: fonte e não verificado dos 8 itens iguais, por inteiro, ao escrito à mão; a noradrenalina declara a ampola de 4 mg de base em 4 mL", r.fonte.length === 0 && r.nFonte === 8 && r.apNor === "Ampola de 4 mL com 4 mg de noradrenalina (norepinefrina) base (1 mg/mL; 8 mg de hemitartarato)" && r.apAdr === "Ampola de 1 mL com 1 mg de adrenalina (epinefrina), 1 mg/mL (1:1.000)", r.fonte.slice(0, 3).join(" || ") + " / " + r.apNor);
   checa("lote 9: nenhum item sem cuidados, fonte ou não verificado; nenhum tem receita e todos são de uso na unidade", r.vazios.length === 0, r.vazios.join(", "));
   checa("lote 9: os 8 itens ficam juntos, depois da glicose da hipoglicemia e antes da expansão volêmica", r.ordem === true, String(r.ordem));
-  checa("lote 9: a Pediatria passa de 131 para 139 itens, com a classe nova Infusão contínua (14 classes; 147 itens e 15 classes com o lote 10, que traz Neurologia); adulto (358) e tópicos (13) não mudam", r.n === "147/13/358" && r.cats === "15: Analgésicos, Antibióticos VO, Antibióticos IV/IM, Anti-histamínicos, Antieméticos, Corticoides, Inalatórios, Respiratório, Sedação e intubação, Emergência, Infusão contínua, Hidratação, Outros, Neurologia, Olhos, ouvidos e pele", r.n + " / " + r.cats);
+  checa("lote 9: a Pediatria passa de 131 para 139 itens, com a classe nova Infusão contínua (14 classes; 152 itens e 15 classes com os lotes 10, que traz Neurologia, e 12); adulto (358) e tópicos (13) não mudam", r.n === "152/13/358" && r.cats === "15: Analgésicos, Antibióticos VO, Antibióticos IV/IM, Anti-histamínicos, Antieméticos, Corticoides, Inalatórios, Respiratório, Sedação e intubação, Emergência, Infusão contínua, Hidratação, Outros, Neurologia, Olhos, ouvidos e pele", r.n + " / " + r.cats);
   checa("lote 9: vzInf usa duas casas abaixo de 1 mL/h e uma acima, e o meio exato sobe (0,145 → 0,15; 1,35 → 1,4)", r.fun === "0,99 ; 1 ; 0,11 ; 0,15 ; 1,3 ; 1,4 ; 18,8 ; 1.234,6" && r.fun2 === "0,14 ; 0,33 ; 1,3 ; 27,4", r.fun + " / " + r.fun2);
   checa("lote 9: nenhuma chave de nome comercial sem item correspondente", r.marcasOrfas.length === 0, r.marcasOrfas.join(", "));
   /* Na tela */
@@ -4322,8 +4322,8 @@ async function testeLote10(browser) {
   checa("lote 10: carbamazepina da Pediatria e do adulto contam como uma substância só na receita de controle especial (3 substâncias, 4 itens, uma receita)", r.mesma === "c1 :: Controle especial :: \n1) Carbamazepina 20 mg/mL, suspensão oral\n2) Levetiracetam 100 mg/mL, solução oral\n3) Oxcarbazepina 60 mg/mL, suspensão oral\n4) Carbamazepina 20 mg/mL, suspensão oral", r.mesma);
   checa("lote 10: item da Pediatria marcado como notificação B sairia em parte própria, separado da comum e da de controle especial (ramo conferido com item postiço)", r.b1 === "comum :: Receita :: \n1) Secnidazol 30 mg/mL, pó para suspensão oral ## c1 :: Controle especial :: \n1) Oxcarbazepina 60 mg/mL, suspensão oral ## b1-0 :: Notificação B :: \n1) Postiço 1 mg/mL, solução oral", r.b1);
   checa("lote 10: abaixo de 1 mês a receita avisa a idade mínima nos dois itens; sem peso, pede o peso", (r.idade.match(/\[ATENÇÃO: abaixo da idade mínima \(1 mês\)\]/g) || []).length === 2 && (r.semPeso.match(/\[informe o peso para calcular\]/g) || []).length === 2, r.idade + " //// " + r.semPeso);
-  checa("lote 10: os 5 de Neurologia ficam juntos, depois de Outros e antes da tobramicina; os 3 de Outros ficam juntos, antes da ivermectina", r.ordem === "-5 / true / Outros / 1 / true", r.ordem);
-  checa("lote 10: a Pediatria passa de 139 para 147 itens, com a classe nova Neurologia (15 classes); adulto (358) e tópicos (13) não mudam", r.n === "147/13/358" && r.cats === "15: Analgésicos, Antibióticos VO, Antibióticos IV/IM, Anti-histamínicos, Antieméticos, Corticoides, Inalatórios, Respiratório, Sedação e intubação, Emergência, Infusão contínua, Hidratação, Outros, Neurologia, Olhos, ouvidos e pele", r.n + " / " + r.cats);
+  checa("lote 10: os 5 de Neurologia ficam juntos, depois de Outros, e os 5 do lote 12 entram entre eles e a tobramicina (10 posições); os 3 de Outros ficam juntos, antes da ivermectina", r.ordem === "-10 / true / Outros / 1 / true", r.ordem);
+  checa("lote 10: a Pediatria passa de 139 para 147 itens (152 com os 5 do lote 12), com a classe nova Neurologia (15 classes); adulto (358) e tópicos (13) não mudam", r.n === "152/13/358" && r.cats === "15: Analgésicos, Antibióticos VO, Antibióticos IV/IM, Anti-histamínicos, Antieméticos, Corticoides, Inalatórios, Respiratório, Sedação e intubação, Emergência, Infusão contínua, Hidratação, Outros, Neurologia, Olhos, ouvidos e pele", r.n + " / " + r.cats);
   checa("lote 10: nenhuma chave de nome comercial sem item correspondente", r.marcasOrfas.length === 0, r.marcasOrfas.join(", "));
   checa("lote 10: Tecnid e Valpakine (registro inativo) não aparecem em nenhum cartão; o secnidazol e o valproato do adulto mantêm Secnidal, Depakene e Depakote", r.inativas === "" && r.marcasAdu === "Secnidazol: Secnidal / Ácido valproico / valproato de sódio: Depakene, Depakote", r.inativas + " / " + r.marcasAdu);
   checa("lote 10: a trava da forma sólida só existe no fenobarbital e no valproato da Pediatria, o teto da dose da receita só na carbamazepina, na oxcarbazepina e no fenobarbital, e só o levetiracetam muda de faixa com o peso (nenhum item antigo foi afetado)", r.perto === "Fenobarbital oral, Ácido valproico / valproato de sódio" && r.maxAlvo === "Fenobarbital oral, Carbamazepina, Oxcarbazepina" && r.porPeso === "Levetiracetam", r.perto + " / " + r.maxAlvo + " / " + r.porPeso);
@@ -4494,8 +4494,107 @@ async function testeLote11(browser) {
   await page.close();
 }
 /* LOTE11-FIM */
+/* LOTE12-INICIO: lamotrigina, topiramato, clobazam, etossuximida e fenitoína oral na Pediatria; linha de crise leve no salbutamol spray; aviso da GINA 2026 no fenoterol.
+   Os valores esperados foram calculados à mão a partir das bulas (não pela fórmula do aplicativo). */
+const LOTE12_PED = ["Lamotrigina", "Topiramato", "Clobazam", "Etossuximida", "Fenitoína oral"];
+const LOTE12_FIXO = {   // idade mínima (meses), receita, marcas
+  "Lamotrigina": [24, "c1", ["Lamictal", "Lamitor CD"]], "Topiramato": [24, "c1", ["Topamax", "Amato", "Égide", "Têmpora", "Vidmax"]],
+  "Clobazam": [36, "b1", ["Frisium", "Urbanil"]], "Etossuximida": [36, "c1", ["Etoxin"]], "Fenitoína oral": [undefined, "c1", ["Hidantal", "Fenital Oral", "Dantalin"]] };
+/* Lamotrigina, receita das semanas 1 e 2: [peso, idade, opção (0 com valproato, 1 sem valproato nem indutor, 2 com indutor), início esperado do texto] */
+const LOTE12_LAMO = [
+  [33, 100, 0, "[dose das semanas 1 e 2 (4,95 mg/dia) abaixo de 1 comprimido inteiro de 5 mg: definir o esquema com o neurologista]"],
+  [34, 100, 0, "Dar 1 comprimido dispersível de 5 mg (5 mg) por via oral 1 vez ao dia, mastigado ou dissolvido em um pouco de água por 14 dias"],
+  [67, 140, 0, "Dar 2 comprimidos dispersíveis de 5 mg (10 mg) por via oral 1 vez ao dia"],
+  [16, 72, 1, "[dose das semanas 1 e 2 (4,8 mg/dia) abaixo de 1 comprimido inteiro de 5 mg: definir o esquema com o neurologista]"],
+  [17, 72, 1, "Dar 1 comprimido dispersível de 5 mg (5 mg) por via oral 1 vez ao dia"],
+  [34, 100, 1, "Dar 2 comprimidos dispersíveis de 5 mg (10 mg) por via oral 1 vez ao dia"],
+  [16, 72, 2, "[dose das semanas 1 e 2 (9,6 mg/dia) abaixo de 1 comprimido inteiro de 5 mg por tomada: definir o esquema com o neurologista]"],
+  [17, 72, 2, "Dar 1 comprimido dispersível de 5 mg (5 mg) por via oral de 12 em 12 horas"],
+  [40, 145, 0, "Dar 1 comprimido dispersível de 25 mg por via oral em dias alternados (um dia sim, um dia não) por 14 dias"],
+  [40, 145, 1, "Dar 1 comprimido dispersível de 25 mg por via oral 1 vez ao dia por 14 dias"],
+  [40, 145, 2, "Dar 2 comprimidos dispersíveis de 25 mg (50 mg) por via oral 1 vez ao dia por 14 dias"]];
+/* Cartão da lamotrigina, 20 kg e 6 anos, opção sem valproato nem indutor (0,3 → 6 mg = 1 cp; 0,6 → 12 mg = 2 cp; 1–10 mg/kg/dia, máx. 200) */
+const LOTE12_LAMO_CARTAO = "semanas 1 e 2: 5 mg/dia (1 cp de 5 mg); semanas 3 e 4: 10 mg/dia (2 cp de 5 mg); manutenção de 1–10 mg/kg/dia (20–200 mg/dia), máx. 200 mg/dia";
+/* Topiramato: [peso, opção (0 adjuvante, 1 monoterapia), início esperado] */
+const LOTE12_TOPI = [[8.3, 0, "[abaixo de 8,4 kg"], [8.5, 0, "Dar 1 comprimido (25 mg) por via oral à noite por 7 dias"], [24.5, 1, "[abaixo de 25 kg"], [25, 1, "Dar 1 comprimido (25 mg) por via oral à noite"],
+  [49.5, 1, "Dar 1 comprimido (25 mg)"], [50, 1, "Dar 2 comprimidos (50 mg) por via oral à noite"], [100, 1, "Dar 2 comprimidos (50 mg)"]];
+/* Etossuximida: [idade, intervalo esperado] — 3 a 6 anos (até 83 meses) 1 vez ao dia; acima de 6 anos de 12 em 12 horas */
+const LOTE12_ETO = [[36, "1 vez ao dia"], [83, "1 vez ao dia"], [84, "de 12 em 12 horas"], [150, "de 12 em 12 horas"], [null, "[1 vez ao dia se 3 a 6 anos | de 12 em 12 horas se acima de 6 anos]"]];
+const LOTE12_GINA = "A GINA 2026 não trata do fenoterol, mas baixou as doses de β2 na crise: o excesso causa acidose lática";
 
-const testes = [testeBase, testePS, testeConduta, testeMarcar, testeReceitaAdulto, testeDesempenho, testeFase2Dados, testeFase2Tela, testeFase2Emergencia, testeRevisaoFinal, testeDengue, testeRedesenho, testeRevisaoRedesenho, testeGruposAdulto, testeTema, testeReceitaPartes, testeNovoPaciente, testePendencias, testeMarcas, testeRevisaoE1, testeEscalas, testeMedsE2, testeRevisaoE2, testeNomeIcone, testeCriticos, testeEntradas, testeInfusoesTeto, testeEscalasCoerencia, testeDosesMedias, testeReceitaEditada, testeRevisao2, testeLote1, testeLote2, testeLote3, testeLote4, testeLote5, testeLote6, testeLote7, testeLote8, testeLote9, testeLote10, testeLote11]
+async function testeLote12(browser) {
+  const { page, erros } = await abrir(browser);
+  const r = await page.evaluate(([PED, FIXO, LAMO, LCARTAO, TOPI, ETO, GINA]) => {
+    const sai = { fixo: [], lamo: [], topi: [], clob: [], eto: [], feni: [], salb: [], feno: [] }, ped = n => MEDS.filter(x => x.nome === n)[0], adu = n => ADULTO.filter(x => x.nome === n)[0];
+    const limpa = () => { [selecionados, alvoSel, apSel, durSel, opSel].forEach(o => Object.keys(o).forEach(k => { delete o[k]; })); };
+    const ef = (n, a) => { limpa(); if (a != null) alvoSel[n] = a; const m = efetivo(ped(n), null); limpa(); return m; };
+    const rx = (n, w, i, a) => itemReceita(ef(n, a), w, i).texto;
+    /* 1) Itens, classe, idade mínima, tipo de receita e marcas */
+    PED.forEach(n => { const m = ped(n), f = FIXO[n];
+      if (!m) { sai.fixo.push(n + " não existe"); return; }
+      if (m.cat !== "Neurologia" || m.idadeMin !== f[0] || m.rx.ctrl !== f[1] || JSON.stringify(marcasDe(m)) !== JSON.stringify(f[2])) sai.fixo.push(n + ": " + [m.cat, m.idadeMin, m.rx.ctrl, JSON.stringify(marcasDe(m))].join(" / ")); });
+    if (JSON.stringify(MARCAS["Lamotrigina"]) !== JSON.stringify(["Lamictal", "Neural"]) || JSON.stringify(MARCAS).indexOf("\"Lamitor\"") >= 0) sai.fixo.push("lamotrigina do adulto: " + JSON.stringify(MARCAS["Lamotrigina"]));
+    /* 2) Lamotrigina: receita por opção e idade; sem idade, o aviso do esquema do adulto; cartão do esquema sem valproato */
+    LAMO.forEach(x => { const t = rx("Lamotrigina", x[0], x[1], x[2]); if (t.indexOf(x[3]) !== 0) sai.lamo.push(x.slice(0, 3).join("/") + ": «" + t.slice(0, 160) + "»"); });
+    const tsem = rx("Lamotrigina", 34, null, 1);
+    if (!/^Dar 2 comprimidos dispersíveis de 5 mg \(10 mg\)[\s\S]*\n   \[idade não informada: acima de 12 anos o esquema é o do adulto\]$/.test(tsem)) sai.lamo.push("sem idade: «" + tsem + "»");
+    const c20 = calcular(ef("Lamotrigina"), 20, 72).linhas.filter(l => l[0] === "Sem valproato nem indutor")[0];
+    if (!c20 || c20[1] !== LCARTAO) sai.lamo.push("cartão 20 kg: «" + (c20 && c20[1]) + "»");
+    const c16 = calcular(ef("Lamotrigina"), 16, 72).linhas.map(l => l[1]).join(" | ");
+    if (c16.indexOf("semanas 1 e 2: abaixo de 1 cp de 5 mg (2,4 mg/dia)") < 0 || c16.indexOf("semanas 1 e 2: abaixo de 1 cp de 5 mg por tomada (9,6 mg/dia)") < 0) sai.lamo.push("cartão 16 kg: «" + c16 + "»");
+    if (calcular(ef("Lamotrigina"), 33, 100).linhas[0][1].indexOf("semanas 1 e 2: abaixo de 1 cp de 5 mg (4,95 mg/dia)") !== 0) sai.lamo.push("cartão 33 kg: «" + calcular(ef("Lamotrigina"), 33, 100).linhas[0][1] + "»");
+    if (!calcular(ef("Lamotrigina"), 20, null).linhas.some(l => l[0] === "Acima de 12 anos")) sai.lamo.push("cartão sem idade não avisa do esquema do adulto");
+    if (calcular(ef("Lamotrigina"), 20, 72).linhas.some(l => l[0] === "Acima de 12 anos")) sai.lamo.push("cartão com idade ainda mostra o aviso do adulto");
+    /* varredura: a dose das semanas 1 e 2 nunca passa da bula e fica a menos de 1 comprimido (5 mg por tomada) abaixo dela */
+    sai.nLamo = 0;
+    [[0.15, 1], [0.3, 1], [0.6, 2]].forEach((b, a) => { for (let w = 10; w <= 100; w += 0.5) { const t = rx("Lamotrigina", w, 100, a), alvo = b[0] * w, g = /^Dar (\d+) comprimidos? dispersíve(?:l|is) de 5 mg \((\d+) mg\) por via oral (1 vez ao dia|de 12 em 12 horas)/.exec(t);
+      if (!g) { if (alvo / b[1] >= 5 - 1e-9 || t[0] !== "[") sai.lamo.push(w + " kg, opção " + a + ": «" + t.slice(0, 80) + "»"); continue; }
+      sai.nLamo++; const dia = +g[2] * b[1];
+      if (+g[2] !== +g[1] * 5 || (b[1] === 2) !== (g[3] === "de 12 em 12 horas") || dia > alvo + 1e-9 || dia <= alvo - 5 * b[1] - 1e-9) sai.lamo.push(w + " kg, opção " + a + ": " + dia + " mg/dia para " + alvo); } });
+    /* 3) Topiramato: comprimido inteiro, só onde cabe */
+    TOPI.forEach(x => { const t = rx("Topiramato", x[0], 100, x[1]); if (t.indexOf(x[2]) !== 0) sai.topi.push(x[0] + " kg, opção " + x[1] + ": «" + t.slice(0, 120) + "»"); });
+    for (let w = 25; w <= 100; w += 0.5) { const g = /^Dar (?:1 comprimido \((25)|2 comprimidos \((50)) mg\)/.exec(rx("Topiramato", w, 100, 1)), d = g ? +(g[1] || g[2]) : 0;
+      if (d < 0.5 * w - 1e-9 || d > w + 1e-9) sai.topi.push("monoterapia " + w + " kg: " + d + " mg fora de 0,5–1 mg/kg"); }
+    if (!/Engolir inteiro, sem partir nem mastigar/.test(rx("Topiramato", 30, 100, 0))) sai.topi.push("receita sem a ordem de não partir");
+    /* 4) Clobazam: meio comprimido 1 vez ao dia, notificação B */
+    const tc = rx("Clobazam", 20, 72);
+    if (tc !== "Dar meio comprimido (5 mg) por via oral 1 vez ao dia; a dose seguinte será definida no retorno. Uso contínuo: não interromper sem orientação médica.") sai.clob.push("receita: «" + tc + "»");
+    if (ped("Clobazam").tags.indexOf("Contraindicado de 6 meses a 3 anos") < 0) sai.clob.push("sem a contraindicação de 6 meses a 3 anos");
+    /* 5) Etossuximida: 5 mL, intervalo pela idade (corte em 84 meses) */
+    ETO.forEach(x => { const t = rx("Etossuximida", 20, x[0]); if (t !== "Dar 5 mL por via oral " + x[1] + "; a dose seguinte será definida no retorno. Uso contínuo: não interromper sem orientação médica.") sai.eto.push(x[0] + " m: «" + t + "»"); });
+    const ce = calcular(ef("Etossuximida"), 20, 60).linhas.map(l => l.join(": ")).join(" | ");
+    if (ce !== "Início, 3 a 6 anos: 250 mg (5 mL) 1x/dia, ou 15–40 mg/kg/dia (300–800 mg/dia) | Aumentos: 250 mg/dia a cada 4 a 7 dias, se preciso | Dose ótima usual: 20 mg/kg/dia (400 mg/dia = 8 mL/dia) | Máx.: 1,5 g/dia") sai.eto.push("cartão 20 kg 5 anos: «" + ce + "»");
+    /* 6) Fenitoína: comprimidos inteiros a até 25% de 5 mg/kg/dia (máx. 300); 32 a 50 kg de 12/12 h, acima de 50 kg de 8/8 h, abaixo de 32 kg sem receita */
+    sai.nFeni = { "12": 0, "8": 0, "não": 0 };
+    for (let w = 3; w <= 100; w += 0.5) { const t = rx("Fenitoína oral", w, 120), g = /^Tomar 1 comprimido por via oral de (12|8) em \1 horas/.exec(t), k = g ? g[1] : "não";
+      const esp = w < 32 ? "não" : w <= 50 ? "12" : "8";
+      sai.nFeni[k]++; if (k !== esp) sai.feni.push(w + " kg: «" + t.slice(0, 70) + "»");
+      if (k === "não" && t !== "[o comprimido inteiro de 100 mg não se ajusta a " + fmt(w) + " kg (5 mg/kg/dia = " + fmt(5 * w) + " mg/dia) e não há forma líquida à venda]") sai.feni.push(w + " kg: «" + t + "»"); }
+    /* 7) Salbutamol spray: linha da crise leve só a partir de 6 anos (ou sem idade); fenoterol com o aviso da GINA 2026 */
+    [[71, false], [72, true], [150, true], [null, true]].forEach(x => { const tem = ped("Salbutamol spray — crise").fn(20, x[0]).some(l => l[0] === "Crise leve (GINA 2026)" && l[1] === "4 jatos; se preciso, repetir 1 vez após 30–60 min");
+      if (tem !== x[1]) sai.salb.push(x[0] + " m: " + (tem ? "tem" : "não tem") + " a linha da crise leve"); });
+    if (ped("Fenoterol nebulização").obs.indexOf(GINA) < 0) sai.feno.push("Pediatria sem o aviso");
+    if (adu("Fenoterol").obs.indexOf(GINA + ", que acelera a respiração e pode ser tomada por piora da asma.") < 0) sai.feno.push("adulto sem o aviso");
+    /* 8) Receita com os 5 (40 kg, 8 anos e 4 meses): 4 substâncias de controle especial em 2 receitas (3 + 1) e o clobazam na notificação B */
+    limpa(); PED.forEach(n => { selecionados[n] = true; });
+    sai.partes = partesReceita(40, 100).map(p => p.id + " :: " + p.titulo + " :: " + (p.texto.match(/\n\d\) [^\n]+/g) || []).join(""));
+    limpa();
+    return sai;
+  }, [LOTE12_PED, LOTE12_FIXO, LOTE12_LAMO, LOTE12_LAMO_CARTAO, LOTE12_TOPI, LOTE12_ETO, LOTE12_GINA]);
+  checa("lote 12: 5 anticonvulsivantes na Neurologia da Pediatria, com idade mínima, tipo de receita e marcas à venda (Lamitor fora do adulto)", r.fixo.length === 0, r.fixo.join(" | "));
+  checa("lote 12: lamotrigina — receita das semanas 1 e 2 em comprimidos inteiros de 5 mg, arredondada para baixo, nas 3 opções; acima de 12 anos, esquema do adulto; sem idade, aviso", r.lamo.length === 0 && r.nLamo === 468 /* com valproato de 33,5 kg (134 pesos), sem valproato e com indutor de 17 kg (167 cada) */, r.nLamo + " receitas; " + r.lamo.slice(0, 4).join(" | "));
+  checa("lote 12: topiramato — comprimido inteiro só onde cabe (adjuvante de 8,4 kg, monoterapia de 25 kg), dentro de 0,5–1 mg/kg", r.topi.length === 0, r.topi.slice(0, 4).join(" | "));
+  checa("lote 12: clobazam — meio comprimido 1 vez ao dia e contraindicação de 6 meses a 3 anos", r.clob.length === 0, r.clob.join(" | "));
+  checa("lote 12: etossuximida — 5 mL 1 vez ao dia até 83 meses e de 12/12 h de 84 meses em diante; cartão de 20 kg", r.eto.length === 0, r.eto.join(" | "));
+  checa("lote 12: fenitoína oral, 3 a 100 kg — 12/12 h de 32 a 50 kg (37), 8/8 h acima de 50 kg (100), sem receita abaixo de 32 kg (58)", r.feni.length === 0 && r.nFeni["12"] === 37 && r.nFeni["8"] === 100 && r.nFeni["não"] === 58, JSON.stringify(r.nFeni) + " " + r.feni.slice(0, 4).join(" | "));
+  checa("lote 12: salbutamol spray com a crise leve da GINA 2026 a partir de 6 anos; fenoterol (Pediatria e adulto) com o aviso da GINA 2026", r.salb.length === 0 && r.feno.length === 0, r.salb.concat(r.feno).join(" | "));
+  checa("lote 12, receita com os 5 (40 kg): controle especial em 2 receitas (lamotrigina, topiramato e etossuximida; depois fenitoína) e clobazam na notificação B", r.partes.join(" ## ") === "c1 :: Controle especial (1 de 2) :: \n1) Lamotrigina, comprimido dispersível\n2) Topiramato 25 mg, comprimido\n3) Etossuximida 50 mg/mL, xarope ## c1-1 :: Controle especial (2 de 2) :: \n1) Fenitoína 100 mg, comprimido ## b1-0 :: Notificação B :: \n1) Clobazam 10 mg, comprimido", JSON.stringify(r.partes));
+  checa("lote 12: sem erro de JavaScript", erros.length === 0, erros.join(" | "));
+  await page.close();
+}
+/* LOTE12-FIM */
+
+const testes = [testeBase, testePS, testeConduta, testeMarcar, testeReceitaAdulto, testeDesempenho, testeFase2Dados, testeFase2Tela, testeFase2Emergencia, testeRevisaoFinal, testeDengue, testeRedesenho, testeRevisaoRedesenho, testeGruposAdulto, testeTema, testeReceitaPartes, testeNovoPaciente, testePendencias, testeMarcas, testeRevisaoE1, testeEscalas, testeMedsE2, testeRevisaoE2, testeNomeIcone, testeCriticos, testeEntradas, testeInfusoesTeto, testeEscalasCoerencia, testeDosesMedias, testeReceitaEditada, testeRevisao2, testeLote1, testeLote2, testeLote3, testeLote4, testeLote5, testeLote6, testeLote7, testeLote8, testeLote9, testeLote10, testeLote11, testeLote12]
   .filter(t => !process.env.SO || process.env.SO.split(",").indexOf(t.name) >= 0);   // SO=testeX,testeY roda só esses
 
 (async () => {
