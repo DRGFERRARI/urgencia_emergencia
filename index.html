@@ -430,12 +430,12 @@
      mg + forma: apresentação sólida (mg por unidade); sulco: pode partir ao meio
      minDose / maxDose: piso e teto POR DOSE        maxDia: teto diário
      teto(peso, idadeMeses): teto por dose que depende de peso ou idade
-     porIdade(idadeMeses): troca a faixa [min, max] conforme a idade
+     porIdade(idadeMeses, peso): troca a faixa [min, max] conforme a idade (e, se preciso, o peso)
      idadeMin: idade mínima em meses                un: unidade (padrão "mg")
      faixas: doses fixas por peso [{ate: kg (exclusivo), txt}]
      fn(peso, idadeMeses, med): cálculo próprio — devolve linhas [rótulo, valor]
      aps: apresentações alternativas; cada uma pode trocar qualquer campo acima
-     rx: dados da receita — nome, alvo (dose escolhida) ou alvos (opções de dose), int (intervalo), durs (durações), gotas, maxGotas, txt()
+     rx: dados da receita — nome, alvo (dose escolhida) ou alvos (opções de dose), int (intervalo), durs (durações), gotas, maxGotas, perto (folga da forma sólida em torno da dose escolhida), maxAlvo (teto da dose da receita, por tomada), txt()
      fonte: de onde veio a dose      nv: o que NÃO foi confirmado em fonte lida
    ==================================================================== */
 
@@ -1659,6 +1659,37 @@ const MEDS = [
     nv: "Bula do envelope de 7 g (volume de água e idade mínima: usados os do envelope de 14 g, em proporção); sem idade informada, a desimpactação usa o teto de menores de 12 anos; texto original da diretriz ESPGHAN/NASPGHAN.",
     rx: { nome: "Macrogol 3350 com eletrólitos, pó para solução oral — envelope de 7 g",
       txt: w => { const n = macrogolEnv(w); if (!n) return "[peso baixo para o envelope de 7 g: até 8,2 kg, 1 envelope passa de 0,8 g/kg/dia]"; return "Dissolver " + n + " envelope" + (n > 1 ? "s" : "") + " de 7 g em água (cerca de 60 mL para cada envelope) e tomar por via oral 1 vez ao dia, logo após o preparo. Ajustar a dose até obter fezes pastosas todos os dias. [2 envelopes de 7 g = 1 de 14 g]"; } } },
+  /* ---------- Lote 10 (21/12/2026): aciclovir oral e secnidazol ---------- */
+  { cat: "Outros", nome: "Aciclovir — varicela", via: "VO", idadeMin: 24,
+    modo: "dia", min: 80, max: 80, div: 4, maxDose: 800, freq: "6/6 h por 5 dias",
+    tags: ["Não é rotina na criança saudável: ver indicações", "Começar nas primeiras 24 horas do exantema"],
+    obs: "Varicela sem comprometimento imunológico: 20 mg/kg por dose, 4 vezes ao dia, por 5 dias, com no máximo 800 mg por dose (acima de 40 kg, dose de adulto: 800 mg 4 vezes ao dia); o rótulo americano não estabelece a segurança abaixo de 2 anos. A bula brasileira do aciclovir oral é para maiores de 6 anos e não traz a varicela entre as indicações: nessa indicação e abaixo dessa idade o uso é fora de bula. Ministério da Saúde: o aciclovir oral não é indicado para quem não tem risco de agravamento, «exceto para aquelas com idade inferior a 12 anos, portadoras de doença dermatológica crônica, pessoas com pneumopatias crônicas», em uso prolongado de ácido acetilsalicílico ou de corticoide (inalado, oral ou venoso); a frase é ambígua quanto à idade. O Guia escreve 20 mg/kg por dose 5 vezes ao dia, com máximo de 800 mg/dia, o que difere do rótulo. Abaixo de 2 anos o aciclovir oral não tem segurança estabelecida (rótulo americano). Recém-nascido, imunodeprimido ou caso grave: aciclovir venoso. Manter boa hidratação; reduzir a dose na insuficiência renal. Suspensão: só HPMix (frascos de 60 e 125 mL); o Zovirax oral é comprimido de 200 mg.",
+    fonte: "Rótulo americano do aciclovir suspensão oral (DailyMed); Ministério da Saúde, Guia de Vigilância em Saúde (capítulo de varicela e herpes-zóster); bula aciclovir comprimidos (Sandoz, profissional); tabela de preços da Anvisa (apresentações). Na RENAME 2024 consta só o comprimido de 200 mg (componente Básico).",
+    nv: "Bula brasileira da suspensão de 40 mg/mL (não aberta); recomendação americana de origem da frase do Guia (Academia Americana de Pediatria: maiores de 12 anos, pelo que se conhece; não aberta); o Guia foi lido na 6ª edição revisada (2024).",
+    rx: { alvo: 80, int: "de 6 em 6 horas", durs: [[5, "5 dias"]] },
+    aps: [
+      { rot: "Suspensão 40 mg/mL (200 mg/5 mL)", conc: 40, rx: { nome: "Aciclovir 40 mg/mL, suspensão oral" } },
+      { rot: "Comprimido 200 mg", forma: "comprimido", mg: 200, rx: { nome: "Aciclovir 200 mg, comprimido" } },
+      { rot: "Comprimido 400 mg", forma: "comprimido", mg: 400, rx: { nome: "Aciclovir 400 mg, comprimido" } },
+    ] },
+  { cat: "Outros", nome: "Aciclovir — gengivoestomatite herpética", via: "VO", idadeMin: 12,
+    modo: "dia", min: 75, max: 75, div: 5, maxDose: 200, freq: "5x/dia por 7 dias",
+    tags: ["Começar nas primeiras 72 horas"],
+    obs: "Gengivoestomatite herpética primária: 15 mg/kg por dose, 5 vezes ao dia, por 7 dias, começando nas primeiras 72 horas (ensaio em crianças de 1 a 6 anos: encurtou as lesões orais, a febre e a dificuldade para comer e beber). O teto de 200 mg por dose vem da bula brasileira (dose de adulto no herpes simples e estudos em crianças com gengivoestomatite, idade média de 2 anos, com 200 mg 5 vezes ao dia por 5 a 7 dias): acima de 13 kg a criança recebe menos de 15 mg/kg por dose. A bula brasileira é para maiores de 6 anos: abaixo disso o uso é fora de bula. Garantir hidratação e analgesia; reduzir a dose na insuficiência renal. Imunodeprimido ou caso grave: aciclovir venoso. Suspensão: só HPMix (frascos de 60 e 125 mL); o Zovirax oral é comprimido de 200 mg.",
+    fonte: "Amir e cols., BMJ 1997 (doi:10.1136/bmj.314.7097.1800; resumo no PubMed); bula aciclovir comprimidos (Sandoz, profissional); tabela de preços da Anvisa (apresentações). Na RENAME 2024 consta só o comprimido de 200 mg (componente Básico).",
+    nv: "Texto integral do ensaio (só o resumo); se o ensaio usou teto por dose (o resumo não cita); bula brasileira da suspensão de 40 mg/mL (não aberta).",
+    rx: { alvo: 75, int: "5 vezes ao dia (a cada 4 horas, sem a dose da madrugada)", durs: [[7, "7 dias"]] },
+    aps: [
+      { rot: "Suspensão 40 mg/mL (200 mg/5 mL)", conc: 40, rx: { nome: "Aciclovir 40 mg/mL, suspensão oral" } },
+      { rot: "Comprimido 200 mg", forma: "comprimido", mg: 200, rx: { nome: "Aciclovir 200 mg, comprimido" } },
+    ] },
+  { cat: "Outros", nome: "Secnidazol", via: "VO", marcas: [], apres: "Pó para suspensão oral 30 mg/mL (frascos de 15 e de 30 mL)",
+    modo: "dia", min: 30, max: 30, conc: 30, div: 1, maxDose: 2000, freq: "dose única",
+    tags: ["Frasco de 15 mL serve até 15 kg; o de 30 mL, até 30 kg"],
+    obs: "Giardíase e amebíase intestinal: 30 mg/kg em dose única (1 mL/kg da suspensão), no máximo 2 g, em uma das refeições, de preferência à noite. Amebíase hepática: 30 mg/kg/dia por 5 a 7 dias. Preparar a suspensão na hora (água até a marca, agitar por 1 minuto) e desprezar a sobra. Acima de 30 kg a dose passa de um frasco: usar dois frascos ou o comprimido de 1.000 mg (2 g a partir de cerca de 67 kg). Contraindicado na alergia a imidazólicos, na suspeita de gravidez, no primeiro trimestre da gestação e na amamentação (lembrar na adolescente). A suspensão só existe como genérico (EMS); o Secnidal é comprimido de 1.000 mg. Evitar álcool e medicamentos com álcool (efeito antabuse).",
+    fonte: "Bula Secnidazol EMS (cópia em agregador); tabela de preços da Anvisa (apresentações). Não consta na RENAME 2024.",
+    nv: "Idade mínima (a cópia da bula não traz); uso do comprimido de 1.000 mg em crianças.",
+    rx: { nome: "Secnidazol 30 mg/mL, pó para suspensão oral", alvo: 30, int: "em dose única, à noite, após a refeição" } },
   { cat: "Outros", nome: "Ivermectina", via: "VO", apres: "Comprimido 6 mg (≈ 200 mcg/kg)", idadeMin: 60,
     faixas: [ { ate: 15, txt: "Contraindicada (< 15 kg)" }, { ate: 25, txt: "½ comprimido (3 mg)" },
               { ate: 36, txt: "1 comprimido (6 mg)" }, { ate: 51, txt: "1½ comprimido (9 mg)" },
@@ -1745,6 +1776,51 @@ const MEDS = [
       txt: (w, i) => "Dar " + (i == null ? "[4 gotas se lactente | 8 gotas se até 12 anos | 13 gotas se > 12 anos]" : i < 24 ? "4 gotas" : i <= 144 ? "8 gotas" : "13 gotas") + " por via oral 3 vezes ao dia, após as mamadas ou refeições, se gases. [doses para 25 gotas/mL (Luftal); outras marcas: conferir]" } },
 
   /* ---------- Olhos, ouvidos e pele (lote 5, 20/12/2026): itens com idade mínima de bula ---------- */
+  /* ---------- Lote 10 (21/12/2026): anticonvulsivantes de manutenção (receita de controle especial) ---------- */
+  { cat: "Neurologia", nome: "Fenobarbital oral", via: "VO",
+    modo: "dia", min: 3, max: 4, div: 1, maxDia: 300, freq: "1x/dia, à noite",
+    tags: ["Receita de controle especial", "Não suspender de uma vez"],
+    obs: "Manutenção da epilepsia. Bula: crianças 3 a 4 mg/kg/dia, em dose única ou fracionada (adultos, 2 a 3 mg/kg/dia); avaliar o efeito e ajustar a dose só depois de 15 dias. PCDT: iniciar com 50 mg/dia e subir 50 mg/dia por semana, em dose única diária, até 300 mg/dia. A receita sai com 3 mg/kg/dia, limitada a 100 mg/dia: acima de cerca de 33 kg a receita fica abaixo da faixa do cartão (que é a da criança, maior que a do adulto) e, acima de 50 kg, abaixo também da faixa do adulto da bula; é dose de início, para subir conforme a resposta. As gotas são diluídas em água: 1 gota = 1 mg; contêm álcool. No uso prolongado das gotas em crianças, a bula manda associar vitamina D (1.200 a 2.000 UI/dia) para prevenir raquitismo. Contraindicado na porfiria, na insuficiência respiratória grave e na insuficiência hepática ou renal grave; a bula também contraindica em meninas e mulheres em idade fértil. A interrupção abrupta pode desencadear crises e estado de mal: retirar aos poucos. Reações cutâneas graves (Stevens-Johnson, necrólise epidérmica tóxica, DRESS) foram relatadas: suspender se surgir erupção. Reduz o efeito do anticoncepcional hormonal. O comprimido só entra na receita quando fica a até 25% da dose escolhida; fora disso, usar as gotas.",
+    fonte: "Bula Gardenal (cópia em agregador); Ministério da Saúde, PCDT de Epilepsia (Portaria Conjunta nº 17/2018, com alteração de 2021); RENAME 2024 (solução oral de 40 mg/mL e comprimido de 100 mg, componente Básico).",
+    nv: "Se há PCDT de Epilepsia posterior ao de 2018/2021; o teto de 100 mg/dia na receita é escolha deste aplicativo (entre a dose inicial do PCDT e a faixa de adulto da bula).",
+    rx: { alvo: 3, maxAlvo: 100, ctrl: "c1", int: "1 vez ao dia, à noite. Uso contínuo: não interromper sem orientação médica" },
+    aps: [
+      { rot: "Gotas 40 mg/mL (1 gota = 1 mg)", conc: 40, gotas: 40, rx: { nome: "Fenobarbital 40 mg/mL, solução oral (gotas)", gotas: true } },
+      { rot: "Comprimido 100 mg", forma: "comprimido", mg: 100, rx: { nome: "Fenobarbital 100 mg, comprimido", perto: 0.25 } },
+    ] },
+  { cat: "Neurologia", nome: "Ácido valproico / valproato de sódio", via: "VO", marcas: ["Depakene", "Epilenil", "Lavie"],
+    modo: "dia", min: 10, max: 60, div: 2, maxDia: 3000, freq: "12/12 h",
+    tags: ["Receita de controle especial", "Bula: contraindicado abaixo de 10 anos", "Menor de 2 anos: risco maior de hepatotoxicidade fatal", "Evitar em meninas e adolescentes que possam engravidar"],
+    obs: "Manutenção da epilepsia. Bula: iniciar com 10 a 15 mg/kg/dia (15 nas crises de ausência), em pelo menos 2 tomadas, e aumentar 5 a 10 mg/kg/dia por semana até a resposta; máximo de 60 mg/kg/dia. PCDT: iniciar com 250 mg/dia e subir 250 mg/dia a cada 3 dias, até 3.000 mg/dia, em 2 tomadas, após a alimentação (a receita segue a dose inicial por kg da bula, que em peso alto passa dos 250 mg/dia do PCDT). A bula do Depakene contraindica o uso abaixo de 10 anos: em criança menor, o uso segue o PCDT e o especialista, fora de bula. O cartão mostra a faixa inteira (10 a 60 mg/kg/dia); a receita sai com a dose inicial. Abaixo de 2 anos o risco de hepatotoxicidade fatal é consideravelmente maior. Contraindicado na doença hepática, nos distúrbios do ciclo da ureia, na porfiria, na deficiência primária de carnitina e na síndrome de Alpers-Huttenlocher (ou na suspeita dela abaixo de 2 anos). Não associar a carbapenêmicos (meropenem, imipenem, ertapenem): reduzem muito o nível do valproato. Pode causar trombocitopenia e hiperamonemia. Dor abdominal, vômitos e falta de apetite podem ser pancreatite. Em meninas, adolescentes e mulheres em idade fértil, só se não houver alternativa e com especialista. Não suspender de uma vez. O comprimido ou a cápsula só entra na receita quando fica a até 25% da dose escolhida; fora disso, usar a forma líquida.",
+    fonte: "Bula Depakene (Abbott, cópia em agregador); Ministério da Saúde, PCDT de Epilepsia (Portaria Conjunta nº 17/2018, com alteração de 2021); RENAME 2024 (xarope e solução de 50 mg/mL e cápsula de 250 mg, componente Básico); registros e tabela de preços da Anvisa (nomes comerciais).",
+    nv: "Se há PCDT de Epilepsia posterior ao de 2018/2021; dose em menores de 10 anos (fora da bula brasileira).",
+    rx: { alvos: [[15, "15 mg/kg/dia — dose inicial"], [10, "10 mg/kg/dia — dose inicial menor"]], ctrl: "c1", int: "de 12 em 12 horas, após as refeições. Uso contínuo: não interromper sem orientação médica" },
+    aps: [
+      { rot: "Xarope 50 mg/mL (250 mg/5 mL)", conc: 50, rx: { nome: "Valproato de sódio 50 mg/mL, xarope" } },
+      { rot: "Cápsula 250 mg (ácido valproico)", forma: "cápsula", mg: 250, rx: { nome: "Ácido valproico 250 mg, cápsula", perto: 0.25 } },
+    ] },
+  { cat: "Neurologia", nome: "Carbamazepina", via: "VO", idadeMin: 1, marcas: ["Tegretol", "Uni-Carbamaz"], apres: "Suspensão oral 20 mg/mL (2%)",
+    modo: "dia", min: 5, max: 20, conc: 20, div: 3, maxDia: 1000, freq: "8/8 h",
+    tags: ["Receita de controle especial", "Erupção na pele: suspender e reavaliar", "Pode piorar crises de ausência e mioclônicas"],
+    obs: "Manutenção da epilepsia focal; em geral não funciona nas crises de ausência e mioclônicas e pode piorá-las. Bula: iniciar com 20 a 60 mg/dia até 4 anos e com 100 mg/dia acima de 4 anos, subindo 100 mg por semana; manutenção de 10 a 20 mg/kg/dia, em tomadas divididas; máximo de 35 mg/kg/dia até 6 anos e de 1.000 mg/dia de 6 a 15 anos. PCDT: abaixo de 6 anos, iniciar com 5 a 10 mg/kg/dia e aumentar 5 a 10 mg/kg/dia por semana, até 35 mg/kg/dia; de 6 a 12 anos, iniciar com 100 mg/dia e aumentar 100 mg/dia por semana, até 600 a 1.000 mg/dia; adultos, iniciar com 200 mg/dia; sem ser a de liberação lenta, dar em 3 a 4 tomadas, após a alimentação. O cartão mostra de 5 a 20 mg/kg/dia; a receita sai com a dose inicial: 5 mg/kg/dia, limitada a 60 mg/dia abaixo de 4 anos (teto da bula), a 100 mg/dia de 4 a 11 anos (ou sem idade informada) e a 200 mg/dia a partir de 12 anos. Contraindicada no bloqueio atrioventricular, em quem já teve depressão da medula óssea ou porfiria hepática, na alergia a antidepressivos tricíclicos e junto com inibidores da MAO. A suspensão é contraindicada antes de 4 semanas de vida; agitar o frasco. Reação cutânea grave (Stevens-Johnson, necrólise epidérmica tóxica): evitar em portadores de HLA-B*1502 ou HLA-A*3101; suspender se surgir erupção. Agranulocitose e anemia aplástica já foram associadas ao uso. Reduz o efeito do anticoncepcional hormonal. Pode causar hiponatremia. Não suspender de uma vez. Comprimidos (200 e 400 mg; o de liberação prolongada vai de 12 em 12 horas): ver o cartão do adulto.",
+    fonte: "Bula Tegretol (Novartis: cópia em agregador e versão para o profissional de 11/2025, comprimidos); Ministério da Saúde, PCDT de Epilepsia (Portaria Conjunta nº 17/2018, com alteração de 2021); RENAME 2024 (suspensão de 20 mg/mL, componente Básico).",
+    nv: "Se há PCDT de Epilepsia posterior ao de 2018/2021; a bula para o profissional foi lida por ferramenta que transcreve o PDF e cobre só os comprimidos; o limite de 12 anos para a dose inicial de 200 mg/dia é leitura deste aplicativo do PCDT (que fala em 6 a 12 anos e em adultos).",
+    rx: { nome: "Carbamazepina 20 mg/mL, suspensão oral", alvo: 5, maxAlvo: i => (i != null && i >= 144 ? 200 : i != null && i < 48 ? 60 : 100) / 3, ctrl: "c1", int: "de 8 em 8 horas, durante ou após as refeições. Uso contínuo: não interromper sem orientação médica" }, },
+  { cat: "Neurologia", nome: "Levetiracetam", via: "VO", idadeMin: 1, apres: "Solução oral 100 mg/mL",
+    modo: "dia", min: 20, max: 60, porIdade: (i, w) => w >= 50 ? [1000 / w, 3000 / w] : i != null && i < 6 ? [14, 42] : [20, 60], conc: 100, div: 2, maxDia: 3000, freq: "12/12 h",
+    tags: ["Receita de controle especial", "A partir de 50 kg: dose de adulto"],
+    obs: "Bula, como adjuvante: de 1 a menos de 6 meses, iniciar com 7 mg/kg de 12 em 12 horas e subir no máximo 7 mg/kg por tomada a cada 2 semanas, até 21 mg/kg de 12 em 12 horas; de 6 meses a 17 anos com menos de 50 kg, iniciar com 10 mg/kg de 12 em 12 horas e subir no máximo 10 mg/kg por tomada a cada 2 semanas, até 30 mg/kg de 12 em 12 horas; a partir de 50 kg, dose de adulto (iniciar com 500 mg de 12 em 12 horas, até 3.000 mg/dia). Em monoterapia a bula só indica a partir de 16 anos. A partir de 50 kg o cartão mostra a faixa do adulto (500 a 1.500 mg de 12 em 12 horas). A receita sai com a dose inicial. Pode causar irritabilidade, agressividade e outras mudanças de comportamento; a bula também alerta para ideação suicida. Sem idade informada, o cartão e a receita usam a dose de 6 meses em diante. Ajustar a dose na insuficiência renal. Não suspender de uma vez.",
+    fonte: "Bula Keppra (UCB, cópia em agregador); Ministério da Saúde, PCDT de Epilepsia (Portaria Conjunta nº 17/2018, com alteração de 2021); RENAME 2024 (solução oral de 100 mg/mL, componente Especializado).",
+    nv: "Se há PCDT de Epilepsia posterior ao de 2018/2021.",
+    rx: { nome: "Levetiracetam 100 mg/mL, solução oral", ctrl: "c1",
+      txt: (w, i) => "Dar " + fmt(arred((w >= 50 ? 500 : (i != null && i < 6 ? 7 : 10) * w) / 100)) + " mL por via oral de 12 em 12 horas. Uso contínuo: não interromper sem orientação médica." + (i == null && w < 10 ? "\n   [idade não informada: abaixo de 6 meses a dose inicial é de 7 mg/kg por tomada]" : "") } },
+  { cat: "Neurologia", nome: "Oxcarbazepina", via: "VO", idadeMin: 1, apres: "Suspensão oral 60 mg/mL",
+    modo: "dia", min: 8, max: 46, conc: 60, div: 2, maxDia: 2400, freq: "12/12 h",
+    tags: ["Receita de controle especial", "Alergia à carbamazepina: 1 em 4 reage também"],
+    obs: "Bula: em crianças (acima de 1 mês), iniciar com 8 a 10 mg/kg/dia em 2 tomadas e aumentar aos poucos; manutenção usual de 30 a 46 mg/kg/dia; máximo de 60 mg/kg/dia. No adulto a manutenção fica entre 600 e 2.400 mg/dia. O cartão mostra de 8 a 46 mg/kg/dia; a receita sai com a dose inicial, limitada a 600 mg/dia (5 mL de 12 em 12 horas), que é a dose inicial do adulto. Reações cutâneas graves (Stevens-Johnson) foram relatadas, mais em pessoas de ascendência asiática: suspender se surgir erupção. Pode causar hiponatremia. Quem é alérgico à carbamazepina tem cerca de 25% de chance de reagir também à oxcarbazepina. Reduz o efeito do anticoncepcional hormonal. Na doença renal, iniciar com metade da dose. Agitar o frasco. Não suspender de uma vez.",
+    fonte: "Bula Trileptal (Novartis, cópia em agregador). Não consta na RENAME 2024.",
+    nv: "A bula foi lida em cópia de agregador, na versão para o paciente.",
+    rx: { nome: "Oxcarbazepina 60 mg/mL, suspensão oral", alvos: [[8, "8 mg/kg/dia — dose inicial"], [10, "10 mg/kg/dia — dose inicial"]], maxAlvo: 300, ctrl: "c1", int: "de 12 em 12 horas. Uso contínuo: não interromper sem orientação médica" } },
   { cat: "Olhos, ouvidos e pele", nome: "Tobramicina colírio", via: "Oftálmica", idadeMin: 2, apres: "Solução oftálmica 0,3% (3 mg/mL)",
     fn: () => [["Dose", "1–2 gotas no olho afetado a cada 4 h"], ["Casos graves", "2 gotas de hora em hora até melhorar; depois, espaçar"]],
     obs: "Conjuntivite bacteriana. A bula permite o uso a partir de 2 meses. Não encostar o bico do frasco no olho.",
@@ -4682,12 +4758,12 @@ function efetivo(m, k) {
 function faixaDose(m, w, i) {
   const n = m.modo === "dia" ? m.div : 1;
   let mn = m.min, mx = m.max;
-  if (m.porIdade) { const r = m.porIdade(i); mn = r[0]; mx = r[1]; }
+  if (m.porIdade) { const r = m.porIdade(i, w); mn = r[0]; mx = r[1]; }   // o peso entra quando a faixa muda a partir de certo peso (levetiracetam, 50 kg)
   let a = w * mn / n, b = w * mx / n, cap = Infinity;
   if (m.maxDose != null) cap = m.maxDose;
   if (m.maxDia != null && m.modo === "dia") cap = Math.min(cap, m.maxDia / n);
   if (m.teto) cap = Math.min(cap, m.teto(w, i));
-  const teto = b > cap;
+  const teto = b > cap * (1 + 1e-9);   // folga de arredondamento: w × (3000 / w) pode dar 3000,0000000000005 (levetiracetam a partir de 50 kg)
   a = Math.min(a, cap); b = Math.min(b, cap);
   let piso = false;
   if (m.minDose != null && a < m.minDose) { piso = true; a = m.minDose; b = Math.max(b, m.minDose); }
@@ -4695,11 +4771,13 @@ function faixaDose(m, w, i) {
 }
 
 /* Dose escolhida para a receita (ou o meio da faixa), respeitando faixa e teto. */
-function doseAlvo(m, w, f) {
-  if (!m.rx || m.rx.alvo == null) return (f.a + f.b) / 2;
+function doseAlvo(m, w, f, i) {
+  if (!m.rx || m.rx.alvo == null) return Math.min((f.a + f.b) / 2, tetoAlvo(m, i));
   const k = Math.min(Math.max(m.rx.alvo, f.mn), f.mx);
-  return Math.min(Math.max(w * k / f.n, f.a), f.b);
+  return Math.min(Math.min(Math.max(w * k / f.n, f.a), f.b), tetoAlvo(m, i));
 }
+/* rx.maxAlvo: teto, por tomada, da dose que sai na receita (dose inicial de anticonvulsivante); número ou função da idade em meses. */
+function tetoAlvo(m, i) { const x = m.rx && m.rx.maxAlvo; return x == null ? Infinity : typeof x === "function" ? x(i) : x; }
 
 /* Forma sólida: quantas unidades cabem na faixa? Devolve n (múltiplo de 0,5 ou 1) ou null. */
 function unidadesSolidas(m, f, alvo) {
@@ -4707,7 +4785,10 @@ function unidadesSolidas(m, f, alvo) {
   const n = Math.round(alvo / m.mg / passo) * passo;
   if (n < passo) return null;
   const d = n * m.mg;
-  return d >= f.a * 0.85 && d <= f.b * (m.semFolga ? 1.0001 : 1.1) ? n : null;   // semFolga: o teto diário é limite de bula, sem os 10% de tolerância
+  /* rx.perto: em remédio de dose titulada (anticonvulsivante), a unidade inteira só serve se ficar perto da dose escolhida; sem isso, "5 mg/kg/dia" viraria 10 */
+  if (m.rx && m.rx.perto && Math.abs(d - alvo) > alvo * m.rx.perto + 1e-9) return null;
+  /* com a trava, a dose escolhida pode ficar abaixo da faixa (teto da dose inicial): o piso passa a ser o da dose escolhida */
+  return d >= (m.rx && (m.rx.perto || m.rx.maxAlvo != null) ? Math.min(f.a, alvo) : f.a) * 0.85 && d <= f.b * (m.semFolga ? 1.0001 : 1.1) ? n : null;   // semFolga: o teto diário é limite de bula, sem os 10% de tolerância
 }
 
 /* Devolve { linhas: [[rótulo, valor]], teto, piso } */
@@ -4722,8 +4803,8 @@ function calcular(m, w, i) {
   const f = faixaDose(m, w, i);
   const linhas = [["Dose", faixa(f.a, f.b, un)]];
   if (m.mg) {
-    const u = unidadesSolidas(m, f, doseAlvo(m, w, f));
-    linhas.push(["Unidades", u ? unidades(u, m.forma) + " (" + fmt(u * m.mg) + " " + un + ")" : "não se ajusta a este peso — usar forma líquida"]);
+    const da = doseAlvo(m, w, f, i), u = unidadesSolidas(m, f, da);
+    linhas.push(["Unidades", u ? unidades(u, m.forma) + " (" + fmt(u * m.mg) + " " + un + ")" + (da < f.a - 1e-9 ? " — dose de início da receita, abaixo desta faixa" : "") : "não se ajusta a este peso — usar forma líquida"]);
   } else if (m.conc) {
     linhas.push(["Volume", faixa(f.a / m.conc, f.b / m.conc, "mL") + (m.volSuf || "")]);
     if (m.gotas) {
@@ -4820,7 +4901,7 @@ function linhasPSped(m, w, i) {
       const f = faixaDose(mv, w, i);
       let partes = [];
       if (m.mg) {   // forma sólida: só por via oral, na unidade que cabe na faixa
-        const u = v === "VO" ? unidadesSolidas(mv, f, doseAlvo(mv, w, f)) : null;
+        const u = v === "VO" ? unidadesSolidas(mv, f, doseAlvo(mv, w, f, i)) : null;
         if (u) partes = [fmt(u * m.mg) + " " + un + " (" + unidades(u, m.forma) + ")"];
       } else if (m.gotas && m.conc) {   // gotas: a dose escrita é a das gotas inteiras, sem sair da faixa
         const hi = Math.floor(f.b / m.conc * m.gotas + 1e-9), lo = Math.min(Math.max(1, Math.ceil(f.a / m.conc * m.gotas - 1e-9)), hi);
@@ -4866,7 +4947,7 @@ function itemReceita(m, w, i) {
   if (!w) return { titulo: rx.nome, texto: "[informe o peso para calcular]" };
   if (rx.txt) return { titulo: rx.nome, texto: rx.txt(w, i, m) };
   const f = faixaDose(m, w, i);
-  const dose = doseAlvo(m, w, f);
+  const dose = doseAlvo(m, w, f, i);
   const vezes = m.modo === "dia" ? m.div : rx.vezes;
   const dur = duracao(m);
   const cauda = " por via oral " + rx.int + (dur.txt ? (rx.int.indexOf(",") >= 0 ? ", " : " ") + dur.txt : "") + ".";
@@ -4879,12 +4960,13 @@ function itemReceita(m, w, i) {
   const conc = m.conc || 1;
   if (rx.gotas) {
     let g = Math.round(dose / conc * m.gotas);
-    if (g / m.gotas * conc > f.b * 1.0001) g = Math.floor(f.b / conc * m.gotas + 1e-9);
+    const gb = Math.min(f.b, tetoAlvo(m, i));
+    if (g / m.gotas * conc > gb * 1.0001) g = Math.floor(gb / conc * m.gotas + 1e-9);
     g = Math.max(1, g);
     if (rx.maxGotas) g = Math.min(g, rx.maxGotas);
     return { titulo: rx.nome, texto: "Dar " + g + (g === 1 ? " gota" : " gotas") + cauda };
   }
-  const v = volumeReceita(dose / conc, f.b / conc, rx.naFaixa ? f.a / conc : null);
+  const v = volumeReceita(dose / conc, Math.min(f.b, tetoAlvo(m, i)) / conc, rx.naFaixa ? f.a / conc : null);   // o teto da dose inicial vale também para o arredondamento
   const total = dur.dias && vezes ? Math.ceil(v * vezes * dur.dias - 1e-9) : null;
   return { titulo: rx.nome + (total ? " — " + fmt(total) + " mL no total" : ""), texto: "Dar " + fmt(v) + " mL" + cauda };
 }
@@ -4908,7 +4990,9 @@ function partesReceita(w, i) {
     const it = itemReceita(m, w, i);
     if (m.idadeMin && i != null && i < m.idadeMin) it.texto += "\n   [ATENÇÃO: abaixo da idade mínima (" + idadeTxt(m.idadeMin) + ")]";
     if (m.pesoMin && w && w < m.pesoMin) it.texto += "\n   [ATENÇÃO: abaixo do peso mínimo (" + fmt(m.pesoMin) + " kg)]";
-    it.uso = m.rx.uso || "ORAL"; comuns.push(it);
+    it.uso = m.rx.uso || "ORAL";
+    it.subst = semAcento(m0.nome).split(/[^a-z]+/)[0];
+    (m.rx.ctrl === "c1" ? c1 : m.rx.ctrl === "b1" ? b1 : comuns).push(it);   // anticonvulsivantes da Pediatria: receita de controle especial
   });
   TOPICOS.forEach(t => { if (selecionados[t[0]]) comuns.push({ titulo: t[0], texto: t[3], uso: t[2] }); });
   ADULTO.forEach(m0 => {
@@ -5385,7 +5469,7 @@ const MARCAS = {
   "Nitrofurantoína": ["Macrodantina"],
   "Fosfomicina trometamol": ["Monuril"],
   "Metronidazol": ["Flagyl"],
-  "Secnidazol": ["Secnidal", "Tecnid"],
+  "Secnidazol": ["Secnidal"],
   "Clindamicina oral": ["Dalacin C"],
   "Fluconazol": ["Zoltec"],
   "Aciclovir": ["Zovirax"],
@@ -5487,7 +5571,7 @@ const MARCAS = {
   "Clorpromazina oral": ["Amplictil", "Longactil"],
   "Levomepromazina": ["Neozine", "Levozine"],
   "Carbonato de lítio": ["Carbolitium", "Carbolitium CR"],
-  "Ácido valproico / valproato de sódio": ["Depakene", "Depakote", "Valpakine"],
+  "Ácido valproico / valproato de sódio": ["Depakene", "Depakote"],
   "Carbamazepina": ["Tegretol", "Tegretol CR"],
   "Lamotrigina": ["Lamictal", "Lamitor", "Neural"],
   "Fenobarbital oral": ["Gardenal", "Fenocris"],
@@ -5601,11 +5685,12 @@ const MARCAS = {
   "Dexpantenol 5% pomada": ["Bepantriz", "Cicatenol", "Depantex"],
   "Adrenalina — infusão contínua": ["Adren", "Efrinalin"], "Milrinona": ["Primacor"], "Midazolam — infusão contínua": ["Dormonid", "Dormire", "Dormium"],
   "Fentanil — infusão contínua": ["Fentanest"], "Insulina regular — cetoacidose": ["Humulin R", "Novolin R"],
+  "Oxcarbazepina": ["Trileptal", "Oxcarb"], "Aciclovir — varicela": ["HPMix", "Zovirax"], "Aciclovir — gengivoestomatite herpética": ["HPMix", "Zovirax"],
   "Sulfato ferroso": ["FURP-Sulfato Ferroso"], "Sulfato ferroso gotas": ["FURP-Sulfato Ferroso"], "Macrogol 3350": ["Muvinlax"],
   "Ácido fólico": ["Endofolin", "Folin", "Afolic", "Neo Fólico"], "Eritromicina": ["Rubromicin"], "Penicilina V": ["Pen-Ve-Oral"],
 };
 /* MARCAS-FIM */
-const marcasDe = m => MARCAS[m.nome] || [];
+const marcasDe = m => m.marcas || MARCAS[m.nome] || [];   // `marcas` no item: quando a Pediatria e o adulto têm o mesmo nome e formas diferentes
 const textoItem = m => (m.apres || "") + " " + (m.ind || "") + " " + (m.aps || []).map(x => x.rot).join(" ") + " " + (m.via || "") + " " + (m.cat || "");
 function contaSel() { return Object.keys(selecionados).length; }
 /* As chaves de receita dos itens de adulto começam por "A:"; as de Pediatria (medicamentos e tópicos) são o próprio nome. */
