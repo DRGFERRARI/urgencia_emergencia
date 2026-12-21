@@ -1173,7 +1173,7 @@ Nenhum erro de conta; nenhum item antigo mudou além das duas marcas. Ajustado: 
 - Abaixo de 2 mL o passo de 0,1 mL pode subir a dose em até 20% (carbamazepina em 3 kg).
 - A substância, para o limite de 3 por receita de controle especial, é a primeira palavra do nome ("acido" no valproato).
 - Ficaram de fora: lamotrigina, topiramato, etossuximida, clobazam e fenitoína oral na Pediatria.
-- Próximos lotes: simeticona da Pediatria; marcas herdadas com registro inativo (Adenocard, Solu-Medrol); itens antigos que citam GINA 2025 e GOLD 2026.
+- Próximos lotes: simeticona da Pediatria; marcas herdadas com registro inativo (Adenocard, Solu-Medrol); itens antigos que citam GINA 2025 e GOLD 2026 (os três feitos no lote 11).
 
 Não verificado em fonte:
 
@@ -1182,4 +1182,54 @@ Não verificado em fonte:
 - Bula brasileira da suspensão de aciclovir 40 mg/mL (lida só a do paciente, pelo revisor); bulas profissionais do Trileptal e da suspensão do Tegretol.
 - Recomendação americana de origem da frase do Guia sobre varicela (idade de 12 anos).
 - Idade mínima do secnidazol (a bula não traz).
+- Safari e iPhone real (os testes rodam em Chromium).
+
+# Lote 11 de medicamentos: simeticona por marca, marcas inativas e GINA 2026 / GOLD 2027 (21/12/2026)
+
+Origem: o mesmo pedido de 20/12, mais os lotes devidos do lote 10. Nenhum item novo (Pediatria 147, adulto 358, tópicos 13); mudam itens existentes.
+
+## O que mudou
+
+- **Simeticona da Pediatria**: cartão e receita com as três marcas, pelas bulas. Luftal (25 gotas/mL): 3–5 gotas em lactentes, 5–10 até 12 anos, 13 acima de 12 anos. Flagass (30 gotas/mL): 4–6, 6–12 e 16 gotas (máx. 500 mg/dia). Mylicon (11 a 12 gotas/mL): 2–3 até 2 anos, 3–5 de 2 a 12 anos e 7 acima de 12 anos. A receita dá Luftal 4/8/13, Flagass 5/9/16 e Mylicon 2/4/7 gotas, 3x/dia (a mesma dose em mg).
+- **Metilprednisolona** (Pediatria e adulto): o frasco de 40 mg (Solu-Medrol) não tem mais registro ativo. Ficam os de 125 mg (2 mL de diluente) e 500 mg (8 mL), ambos 62,5 mg/mL. Adulto: conduta "40 mg (0,64 mL do fr-amp de 125 mg reconstituído em 2 mL) EV". Pediatria: aviso do álcool benzílico do diluente (tóxico em recém-nascidos e até 3 anos; cerca de 0,3 mg/kg na dose de 2 mg/kg), reconstituição só com o diluente da embalagem (bula) e diluição a 5 mg/mL abaixo de 12,5 mg. Marcas: Unimedrol e Solupren.
+- **Adenosina**: Adenocard (inativa) trocada por Lowe (Halex Istar, 3 mg/mL).
+- **GINA 2026** (quadros 9-4 e 9-6), que baixou as doses de β2 na crise por causa da acidose lática:
+  - Salbutamol do adulto: leve, 4 jatos, repetir 1 vez após 30–60 min; moderada, 4–6 jatos ou 2,5 mg nebulizado; grave, 6–10 jatos ou 5 mg; nas duas, com ipratrópio, até 3 vezes, a cada 20–30 min. Linhas de conduta refeitas.
+  - Ipratrópio do adulto: dose da bula (0,5 mg = 40 gotas) e da GINA 2026 (0,25 mg = 20 gotas, ou 4 jatos), as duas com linha de conduta.
+  - Pediatria: frequência "até 3x, a cada 20–30 min" no salbutamol e no ipratrópio; teto de 6 jatos de salbutamol e de 2,5 mg na nebulização até 5 anos, com aviso de teto por idade; ipratrópio spray com 4 jatos em todas as idades (fora de bula abaixo de 6 anos, declarado).
+- **Citações**: GINA 2025, GOLD 2025 e GOLD 2026 trocadas por GINA 2026 e GOLD 2027 em 12 itens, depois de conferido cada trecho (prednisona 40–50 mg por 5–7 dias, hidrocortisona 200 mg/dia, magnésio 2 g em 20 min, tabela de corticoide inalatório, máximo de 12 inalações de formoterol + budesonida, DPOC 40 mg por 5 dias e β2 a cada 1 h por 2–3 doses).
+- **Fontes**: GINA 2026; GOLD 2027; bulas Luftal, Flagass, Mylicon, Atrovent e succinato sódico de metilprednisolona (Blau, 07/2025); registros e tabela de preços da Anvisa.
+
+## Revisão independente
+
+Dois revisores (conteúdo em fontes; código com 43 mutações). Nenhum achado crítico ou alto. Corrigido:
+
+- Metilprednisolona da Pediatria: o texto sugeria reconstituir com água sem conservante, mas a bula manda usar só o diluente da embalagem; entrou a quantidade de álcool por dose e a diluição a 5 mg/mL.
+- Salbutamol spray da Pediatria: até 5 anos a conta podia dar 7 a 10 jatos (GINA: 4–6); entrou o teto de 6.
+- Ipratrópio spray da Pediatria: 2 jatos abaixo de 5 anos contrariava a GINA (4 jatos).
+- Testes: 15 de 42 mutações escapavam com a fotografia regravada; o reforço (listas escritas à mão de cuidados, fontes e coerência da simeticona) pega todas.
+
+## Segunda revisão independente (das correções)
+
+Nenhum erro de conta ou regressão. Ajustado: aviso de fora de bula no ipratrópio spray; teto de 2,5 mg na nebulização até 5 anos (a nota dizia uma coisa e a conta outra); etiqueta de teto por idade no salbutamol; "usar logo e desprezar o resto" na diluição; seis lacunas de teste fechadas (todas as mutações pegas depois).
+
+## Testes
+
+- `testeLote11` (8 verificações): cartão e receita da simeticona por idade e marca, varredura de 3 a 100 kg em 8 idades contra as faixas de bula, metilprednisolona, inalatórios da Pediatria e do adulto, condutas, marcas e nenhuma citação de GINA anterior a 2026 ou GOLD anterior a 2027.
+- Fotografias dos lotes 2 e 3 regravadas só nas chaves de simeticona, metilprednisolona e adenosina.
+- Suíte inteira: 751 verificações.
+
+## Ficou como está
+
+- Fenoterol (Pediatria e adulto) segue a SBPT 2012, "a cada 20 min, até 3x na 1ª hora"; a GINA 2026 não trata do fenoterol.
+- Salbutamol spray da Pediatria a partir de 6 anos segue 1 jato a cada 3 kg (4 a 10), sem separar a crise leve (GINA: 4 jatos).
+- Metilprednisolona IV do adulto (40 mg) equivale a cerca de 50 mg de prednisona; a GOLD fala em 40 mg de prednisona.
+- Lowe e Solupren têm registro ativo, mas não aparecem vendidos em 2025 na tabela de preços; a adenosina vendida em 2025 é a da Hipolabor.
+- O teto de 60 mg da metilprednisolona pediátrica não vem da GINA (declarado no "não verificado").
+
+Não verificado em fonte:
+
+- Datas das bulas do Flagass e do Mylicon (cópias sem data).
+- Situação atual de notificação das marcas de simeticona na Anvisa (aparecem como inativas no cadastro; Luftal e Mylicon com preço em 2025).
+- Volume exato do frasco reconstituído (62,5 mg/mL é conta: 125 mg em 2 mL).
 - Safari e iPhone real (os testes rodam em Chromium).

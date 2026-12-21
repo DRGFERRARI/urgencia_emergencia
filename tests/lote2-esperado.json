@@ -1408,28 +1408,28 @@
    "tags": [
     "Gotas por mL variam com a marca: conferir"
    ],
-   "apres": "Gotas 75 mg/mL (Luftal: 25 gotas/mL; 3 mg/gota)",
+   "apres": "Gotas 75 mg/mL (Luftal: 25 gotas/mL; Flagass: 30 gotas/mL; Mylicon: 11 a 12 gotas/mL)",
    "aps": [
     {
      "20 kg, 23 m": {
-      "cartao": "Dose: 3–5 gotas | Frequência: 3x/dia",
-      "receita": "1) Simeticona 75 mg/mL, emulsão oral (gotas) //    Dar 4 gotas por via oral 3 vezes ao dia, após as mamadas ou refeições, se gases. [doses para 25 gotas/mL (Luftal); outras marcas: conferir]"
+      "cartao": "Dose: 3–5 gotas (Luftal, 25 gotas/mL) | Flagass: 4–6 gotas (30 gotas/mL) | Mylicon: 2–3 gotas (11 a 12 gotas/mL) | Frequência: 3x/dia",
+      "receita": "1) Simeticona 75 mg/mL, emulsão oral (gotas) //    Dar 4 gotas por via oral 3 vezes ao dia, após as mamadas ou refeições, se gases. [doses para 25 gotas/mL (Luftal); Flagass: 5 gotas; Mylicon: 2 gotas]"
      },
      "20 kg, 24 m": {
-      "cartao": "Dose: 5–10 gotas | Frequência: 3x/dia",
-      "receita": "1) Simeticona 75 mg/mL, emulsão oral (gotas) //    Dar 8 gotas por via oral 3 vezes ao dia, após as mamadas ou refeições, se gases. [doses para 25 gotas/mL (Luftal); outras marcas: conferir]"
+      "cartao": "Dose: 5–10 gotas (Luftal, 25 gotas/mL) | Flagass: 6–12 gotas (30 gotas/mL) | Mylicon: 3–5 gotas (11 a 12 gotas/mL) | Frequência: 3x/dia",
+      "receita": "1) Simeticona 75 mg/mL, emulsão oral (gotas) //    Dar 8 gotas por via oral 3 vezes ao dia, após as mamadas ou refeições, se gases. [doses para 25 gotas/mL (Luftal); Flagass: 9 gotas; Mylicon: 4 gotas]"
      },
      "20 kg, 144 m": {
-      "cartao": "Dose: 5–10 gotas | Frequência: 3x/dia",
-      "receita": "1) Simeticona 75 mg/mL, emulsão oral (gotas) //    Dar 8 gotas por via oral 3 vezes ao dia, após as mamadas ou refeições, se gases. [doses para 25 gotas/mL (Luftal); outras marcas: conferir]"
+      "cartao": "Dose: 5–10 gotas (Luftal, 25 gotas/mL) | Flagass: 6–12 gotas (30 gotas/mL) | Mylicon: 3–5 gotas (11 a 12 gotas/mL) | Frequência: 3x/dia",
+      "receita": "1) Simeticona 75 mg/mL, emulsão oral (gotas) //    Dar 8 gotas por via oral 3 vezes ao dia, após as mamadas ou refeições, se gases. [doses para 25 gotas/mL (Luftal); Flagass: 9 gotas; Mylicon: 4 gotas]"
      },
      "20 kg, 145 m": {
-      "cartao": "Dose: 13 gotas | Frequência: 3x/dia",
-      "receita": "1) Simeticona 75 mg/mL, emulsão oral (gotas) //    Dar 13 gotas por via oral 3 vezes ao dia, após as mamadas ou refeições, se gases. [doses para 25 gotas/mL (Luftal); outras marcas: conferir]"
+      "cartao": "Dose: 13 gotas (Luftal, 25 gotas/mL) | Flagass: 16 gotas (30 gotas/mL) | Mylicon: 7 gotas (11 a 12 gotas/mL) | Frequência: 3x/dia",
+      "receita": "1) Simeticona 75 mg/mL, emulsão oral (gotas) //    Dar 13 gotas por via oral 3 vezes ao dia, após as mamadas ou refeições, se gases. [doses para 25 gotas/mL (Luftal); Flagass: 16 gotas; Mylicon: 7 gotas]"
      },
      "20 kg, sem idade": {
-      "cartao": "Lactentes: 3–5 gotas | Até 12 anos: 5–10 gotas | > 12 anos: 13 gotas | Frequência: 3x/dia",
-      "receita": "1) Simeticona 75 mg/mL, emulsão oral (gotas) //    Dar [4 gotas se lactente | 8 gotas se até 12 anos | 13 gotas se > 12 anos] por via oral 3 vezes ao dia, após as mamadas ou refeições, se gases. [doses para 25 gotas/mL (Luftal); outras marcas: conferir]"
+      "cartao": "Lactentes: 3–5 gotas (Luftal) | Até 12 anos: 5–10 gotas (Luftal) | > 12 anos: 13 gotas (Luftal) | Flagass (30 gotas/mL): 4–6 | 6–12 | 16 gotas (lactente | até 12 anos | > 12 anos) | Mylicon (11 a 12 gotas/mL): 2–3 | 3–5 | 7 gotas (lactente | até 12 anos | > 12 anos) | Frequência: 3x/dia",
+      "receita": "1) Simeticona 75 mg/mL, emulsão oral (gotas) //    Dar [4 gotas se lactente | 8 gotas se até 12 anos | 13 gotas se > 12 anos] por via oral 3 vezes ao dia, após as mamadas ou refeições, se gases. [doses para 25 gotas/mL (Luftal); Flagass: 5 | 9 | 16 gotas; Mylicon: 2 | 4 | 7 gotas]"
      }
     }
    ]

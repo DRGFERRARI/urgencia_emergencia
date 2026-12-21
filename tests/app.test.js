@@ -1786,7 +1786,7 @@ async function testeLote1(browser) {
   checa("midazolam: IM e intranasal só com 0,2 mg/kg; ampola de 1 mg/mL só por via IV", r.mida.filter(l => / I[MN],/.test(l)).length === 2 && r.mida.filter(l => / I[MN],/.test(l)).every(l => /^MIDAZOLAM 4 MG \(0,8 ML/.test(l)) && r.mida.filter(l => / IV,/.test(l)).length === 2 && r.mida1.length === 2 && r.mida1.every(l => / IV,/.test(l)), r.mida.concat(r.mida1).join(" | "));
   checa("gotas: a dose escrita é a das gotas e não passa do máximo da faixa", r.gotas.length === 2 && /^PARACETAMOL 3 GOTAS \(40 MG; SOLUÇÃO DE 200 MG\/ML\)/.test(r.gotas[0]) && /^PARACETAMOL 4 GOTAS \(53,3 MG/.test(r.gotas[1]) && 4 / 15 * 200 <= r.gotasMax + 1e-9, r.gotas.join(" | ") + " máx " + r.gotasMax);
   checa("prednisona em comprimido e prednisolona em solução saem com o nome certo", /^PREDNISONA 20 MG \(1 COMPRIMIDO\) VO/.test(r.pred[0]) && /^PREDNISOLONA 14 MG \(4,7 ML DA SOLUÇÃO DE 3 MG\/ML\) VO/.test(r.pred[1]), r.pred.join(" | "));
-  checa("ipratrópio spray sai com a frequência", /^IPRATRÓPIO 2 JATOS INALATÓRIA, A CADA 20 MIN/.test(r.ipra[0]), r.ipra.join(" | "));
+  checa("ipratrópio spray sai com a frequência", /^IPRATRÓPIO 4 JATOS INALATÓRIA, ATÉ 3X, A CADA 20–30 MIN, JUNTO DO Β2$/.test(r.ipra[0]), r.ipra.join(" | "));
   checa("peso fora da faixa pediátrica não gera linha", r.fora === 0);
   checa("sulfato de magnésio 14 kg: 700 mg = 7 mL a 10%", r.mg14.length === 1 && r.mg14[0] === "SULFATO DE MAGNÉSIO 700 MG (7 ML DA SOLUÇÃO DE 100 MG/ML) IV, DOSE ÚNICA, EM 20–60 MIN", r.mg14.join(" | "));
   checa("sulfato de magnésio 50 kg: teto de 2 g = 4 mL a 50%, com a ordem de diluir", r.mg50[0] === "SULFATO DE MAGNÉSIO 2.000 MG (4 ML DA SOLUÇÃO DE 500 MG/ML) IV, DOSE ÚNICA, EM 20–60 MIN — DILUIR EM SF 0,9% ANTES DE INFUNDIR (NO MÁXIMO 20%)", r.mg50.join(" | "));
@@ -2159,7 +2159,7 @@ async function testeLote3(browser) {
       "Bicarbonato de sódio 8,4%": i => [1, 1, 50, 0, [1]],
       "Furosemida": i => [1, 1, 20, 0, [10]],
       "Carvão ativado": i => [1, 1, 50, 0, [null]],
-      "Metilprednisolona": i => [1, 2, 60, 0, [40, 62.5]],
+      "Metilprednisolona": i => [1, 2, 60, 0, [62.5, 62.5]],
     };
     const IDADE_MIN = { "Cetamina": 3, "Midazolam — sedação": 6, "Flumazenil": 12 };
     sai.pedAcima = [];
@@ -4358,8 +4358,144 @@ const PARTES10 = ["comum :: Receita :: USO ORAL\n\n1) Aciclovir 40 mg/mL, suspen
   "c1 :: Controle especial (1 de 2) :: USO ORAL\n\n1) Fenobarbital 40 mg/mL, solução oral (gotas)\n   Dar 60 gotas por via oral 1 vez ao dia, à noite." + U10 + "\n\n2) Valproato de sódio 50 mg/mL, xarope\n   Dar 3 mL por via oral de 12 em 12 horas, após as refeições." + U10 + "\n\n3) Carbamazepina 20 mg/mL, suspensão oral\n   Dar 1,6 mL por via oral de 8 em 8 horas, durante ou após as refeições." + U10,
   "c1-1 :: Controle especial (2 de 2) :: USO ORAL\n\n1) Levetiracetam 100 mg/mL, solução oral\n   Dar 2 mL por via oral de 12 em 12 horas." + U10 + "\n\n2) Oxcarbazepina 60 mg/mL, suspensão oral\n   Dar 1,3 mL por via oral de 12 em 12 horas." + U10].join("\n####\n");
 /* LOTE10-FIM */
+/* LOTE11-INICIO: simeticona da Pediatria por marca, metilprednisolona e adenosina sem marcas inativas, e itens que citavam GINA 2025 e GOLD 2026
+   relidos na GINA 2026 (quadros 9-4 e 9-6: doses de β2 e ipratrópio mais baixas na crise) e na GOLD 2027. Valores escritos à mão a partir das fontes lidas em 21/12/2026. */
+const LOTE11_SIME = {
+  /* idade em meses: [primeira linha do cartão, gotas da receita Luftal | Flagass | Mylicon] — bulas Luftal (25 gotas/mL), Flagass (30 gotas/mL) e Mylicon (6,5 mg/gota) */
+  3:   ["Dose: 3–5 gotas (Luftal, 25 gotas/mL) | Flagass: 4–6 gotas (30 gotas/mL) | Mylicon: 2–3 gotas (11 a 12 gotas/mL) | Frequência: 3x/dia", [4, 5, 2]],
+  23:  ["Dose: 3–5 gotas (Luftal, 25 gotas/mL) | Flagass: 4–6 gotas (30 gotas/mL) | Mylicon: 2–3 gotas (11 a 12 gotas/mL) | Frequência: 3x/dia", [4, 5, 2]],
+  24:  ["Dose: 5–10 gotas (Luftal, 25 gotas/mL) | Flagass: 6–12 gotas (30 gotas/mL) | Mylicon: 3–5 gotas (11 a 12 gotas/mL) | Frequência: 3x/dia", [8, 9, 4]],
+  144: ["Dose: 5–10 gotas (Luftal, 25 gotas/mL) | Flagass: 6–12 gotas (30 gotas/mL) | Mylicon: 3–5 gotas (11 a 12 gotas/mL) | Frequência: 3x/dia", [8, 9, 4]],
+  145: ["Dose: 13 gotas (Luftal, 25 gotas/mL) | Flagass: 16 gotas (30 gotas/mL) | Mylicon: 7 gotas (11 a 12 gotas/mL) | Frequência: 3x/dia", [13, 16, 7]],
+};
+/* faixa de bula por marca: [lactente, até 12 anos, acima de 12 anos], em gotas */
+const LOTE11_FAIXA = { Luftal: [[3, 5], [5, 10], [13, 13]], Flagass: [[4, 6], [6, 12], [16, 16]], Mylicon: [[2, 3], [3, 5], [7, 7]] };
+const LOTE11_ADU = {
+  salbSpray: [["Asma leve", "4 jatos; se preciso, repetir 1 vez após 30–60 min"], ["Asma moderada", "4–6 jatos, até 3 vezes, a cada 20–30 min, com ipratrópio"], ["Asma grave", "6–10 jatos, até 3 vezes, a cada 20–30 min, com ipratrópio"], ["DPOC", "1–2 jatos a cada 1 h por 2–3 doses; depois a cada 2–4 h"]],
+  salbNeb: [["Asma moderada", "2,5 mg (0,5 mL) em 3–4 mL de SF, até 3 vezes, a cada 20–30 min, com ipratrópio"], ["Asma grave", "5 mg (1 mL) em 3–4 mL de SF, até 3 vezes, a cada 20–30 min, com ipratrópio"], ["DPOC", "2,5 mg (0,5 mL) a cada 1 h por 2–3 doses; depois a cada 2–4 h"], ["Hipercalemia", "10–20 mg (2–4 mL)"]],
+  ipra: [["Dose (bula)", "0,5 mg (40 gotas = 2 mL)"], ["Dose (GINA 2026)", "0,25 mg (20 gotas = 1 mL), ou 4 jatos de 20 mcg com espaçador"], ["Frequência", "junto do β2, até 3 vezes, a cada 20–30 min"]],
+  ps: {
+    "Salbutamol|0": ["Salbutamol spray 100 mcg, 4 jatos com espaçador (crise leve; se preciso, repetir 1 vez após 30–60 min)", "Salbutamol spray 100 mcg, 6 jatos com espaçador, até 3 vezes a cada 20–30 min (crise moderada a grave)", "Salbutamol spray 100 mcg, 10 jatos com espaçador, até 3 vezes a cada 20–30 min (crise grave)"],
+    "Salbutamol|1": ["Salbutamol 2,5 mg (0,5 mL) + SF 0,9% 3 mL em nebulização, até 3 vezes a cada 20–30 min (crise moderada)", "Salbutamol 5 mg (1 mL) + SF 0,9% 3 mL em nebulização, até 3 vezes a cada 20–30 min (crise grave)"],
+    "Ipratrópio": ["Ipratrópio 0,5 mg (40 gotas) na nebulização, junto do salbutamol (dose da bula)", "Ipratrópio 0,25 mg (20 gotas) na nebulização, junto do salbutamol (dose da GINA 2026)"],
+    "Metilprednisolona": ["Metilprednisolona 40 mg (0,64 mL do fr-amp de 125 mg reconstituído em 2 mL) EV"],
+  },
+};
+/* cartão da simeticona sem idade, e trechos de texto que carregam número ou alerta (conferidos à mão; não vêm da fotografia) */
+const LOTE11_TXT = {
+  simeSemIdade: "Lactentes: 3–5 gotas (Luftal) | Até 12 anos: 5–10 gotas (Luftal) | > 12 anos: 13 gotas (Luftal) | Flagass (30 gotas/mL): 4–6 | 6–12 | 16 gotas (lactente | até 12 anos | > 12 anos) | Mylicon (11 a 12 gotas/mL): 2–3 | 3–5 | 7 gotas (lactente | até 12 anos | > 12 anos) | Frequência: 3x/dia",
+  simeTags: ["Gotas por mL variam com a marca: conferir"],
+  mpPed: ["os dois dão 62,5 mg/mL", "crianças de até 3 anos (síndrome de gasping)", "reconstituir só com o diluente da embalagem", "9,45 mg por mL do diluente", "cerca de 0,3 mg/kg", "usar logo e desprezar o resto", "Injetar em pelo menos 5 minutos", "Volume menor que 0,2 mL (abaixo de 12,5 mg): diluir antes de aspirar (1 mL do frasco reconstituído + 11,5 mL de SF 0,9% = 5 mg/mL; usar logo e desprezar o resto)"],
+  mpAdu: { fx: [["Asma e DPOC sem via oral", "40 mg IV 1x/dia"]], sus: "o frasco de 500 mg consta na RENAME 2024 (Especializado); o de 125 mg não." },
+  obs: {
+    "adulto|Salbutamol": ["A GINA 2026 baixou as doses de β2", "acidose lática", "nebulizar com ar comprimido, não com oxigênio"],
+    "adulto|Ipratrópio": ["0,25 mg por nebulização de 6 anos em diante", "bula do Atrovent dá 0,5 mg", "Sem benefício depois das primeiras 1–2 horas"],
+    "adulto|Ipratrópio (alta)": ["Na manutenção (bula), a dose do adulto nas gotas é 40 gotas"],
+    "ped|Salbutamol spray — crise": ["crise leve, 4 jatos, repetidos 1 vez após 30–60 min", "moderada, 4–6 jatos", "grave, 6–10 jatos a partir de 6 anos e 4–6 jatos até 5 anos (por isso o teto de 6 jatos até 5 anos)", "acidose lática"],
+    "ped|Salbutamol nebulização": ["GINA 2026: 2,5 mg até 5 anos (teto do app nessa idade) e na crise moderada; 5 mg só na grave a partir de 6 anos."],
+    "ped|Ipratrópio": ["até 3 vezes, a cada 20–30 min (GINA 2026)", "suspender depois das primeiras 1–2 horas", "40 gotas (0,5 mg) só em > 12 anos", "Spray: 4 jatos de 20 mcg, tanto até 5 anos quanto a partir de 6 anos (GINA 2026)"],
+  },
+  fonte: { "adulto|Salbutamol": "GINA 2026 (quadros 9-4 e 9-6)", "adulto|Ipratrópio": "GINA 2026 (quadro 9-6)", "adulto|Metilprednisolona": "bula succinato sódico de metilprednisolona (Blau, 07/2025)", "adulto|Adenosina": "marca hoje sem registro ativo", "ped|Metilprednisolona": "bula succinato sódico de metilprednisolona (Blau, 07/2025)", "ped|Simeticona": "bula Flagass gotas" },
+};
+async function testeLote11(browser) {
+  const { page, erros } = await abrir(browser);
+  /* 1) Nenhuma citação de edição antiga de GINA ou GOLD no aplicativo */
+  const html = require("fs").readFileSync(path.join(__dirname, "..", "index.html"), "utf8");
+  const velhas = (html.match(/\b(?:GINA|GOLD)[^\S\n]+(?:de[^\S\n]+)?\d{4}/g) || []).filter(x => +x.slice(-4) < (/^GINA/.test(x) ? 2026 : 2027));   // qualquer edição anterior, também "GINA de 2019" ou com espaço não separável
+  checa("lote 11: nenhuma citação de GINA 2025 ou anterior, nem de GOLD 2026 ou anterior", velhas.length === 0, velhas.join(", "));
+  const r = await page.evaluate(([SIME, FAIXA, ADU, TXT]) => {
+    const sai = { sime: [], faixa: [], adu: [], ped: [], marcas: [] }, ped = n => MEDS.filter(x => x.nome === n)[0], adu = n => ADULTO.filter(x => x.nome === n)[0];
+    const limpa = () => { [selecionados, alvoSel, apSel, durSel, opSel].forEach(o => Object.keys(o).forEach(k => { delete o[k]; })); };
+    const ef = n => { limpa(); const m = efetivo(ped(n), null); limpa(); return m; };
+    const cartao = (n, w, i) => calcular(ef(n), w, i).linhas.map(l => l.join(": ")).join(" | ");
+    const rx = (n, w, i) => itemReceita(ef(n), w, i).texto;
+    /* 2) Simeticona: cartão e receita por idade, e a receita de cada marca dentro da faixa da bula, de 3 a 100 kg */
+    Object.keys(SIME).forEach(i => { i = +i; const e = SIME[i], c = cartao("Simeticona", 10, i), t = rx("Simeticona", 10, i);
+      if (c !== e[0]) sai.sime.push(i + " m, cartão: «" + c + "»");
+      const g = /Dar (\d+) gotas por via oral 3 vezes ao dia, após as mamadas ou refeições, se gases\. \[doses para 25 gotas\/mL \(Luftal\); Flagass: (\d+) gotas; Mylicon: (\d+) gotas\]$/.exec(t);
+      if (!g || [+g[1], +g[2], +g[3]].join() !== e[1].join()) sai.sime.push(i + " m, receita: «" + t + "»"); });
+    const tsem = rx("Simeticona", 10, null);
+    if (!/^Dar \[4 gotas se lactente \| 8 gotas se até 12 anos \| 13 gotas se > 12 anos\] .*\[doses para 25 gotas\/mL \(Luftal\); Flagass: 5 \| 9 \| 16 gotas; Mylicon: 2 \| 4 \| 7 gotas\]$/.test(tsem)) sai.sime.push("sem idade, receita: «" + tsem + "»");
+    for (let w = 3; w <= 100; w += 0.5) [0, 6, 23, 24, 100, 144, 145, 200].forEach(i => { const t = rx("Simeticona", w, i), f = i < 24 ? 0 : i <= 144 ? 1 : 2;
+      const g = /Dar (\d+) gotas.*Flagass: (\d+) gotas; Mylicon: (\d+) gotas\]$/.exec(t);
+      if (!g) { sai.faixa.push(w + " kg " + i + " m: «" + t + "»"); return; }
+      ["Luftal", "Flagass", "Mylicon"].forEach((mc, k) => { const v = +g[k + 1], fx = FAIXA[mc][f]; if (v < fx[0] || v > fx[1]) sai.faixa.push(w + " kg " + i + " m, " + mc + ": " + v + " gotas, bula " + fx.join("–")); }); });
+    /* 3) Metilprednisolona da Pediatria: só frascos de 62,5 mg/mL; álcool benzílico do diluente nos cuidados */
+    const mp = ped("Metilprednisolona");
+    if (mp.aps.map(a => a.rot).join(" | ") !== "Frasco 125 mg reconstituído em 2 mL (62,5 mg/mL) | Frasco 500 mg reconstituído em 8 mL (62,5 mg/mL)") sai.ped.push("metilprednisolona: apresentações «" + mp.aps.map(a => a.rot).join(" | ") + "»");
+    if (/40 mg\/mL|Frasco 40 mg/.test(JSON.stringify(mp))) sai.ped.push("metilprednisolona: ainda cita o frasco de 40 mg");
+    if (!/álcool benzílico/.test(mp.obs)) sai.ped.push("metilprednisolona: sem o aviso do álcool benzílico");
+    /* 4) Inalatórios da Pediatria: frequência da GINA 2026 */
+    const fs = ped("Salbutamol spray — crise").fn(20, 100).filter(l => l[0] === "Frequência")[0];
+    if (!fs || fs[1] !== "até 3x, a cada 20–30 min") sai.ped.push("salbutamol spray: frequência «" + (fs && fs[1]) + "»");
+    if (ped("Salbutamol nebulização").freq !== "até 3x, a cada 20–30 min") sai.ped.push("salbutamol nebulização: frequência");
+    if (/água para injetáveis/.test(mp.obs)) sai.ped.push("metilprednisolona: voltou a sugerir reconstituir com água");
+    if (mp.nv !== "Teto de 60 mg por dose (não está na GINA, que cita 1 mg/kg de 6/6 h no 1º dia em ≤ 5 anos).") sai.ped.push("metilprednisolona: nv «" + mp.nv + "»");
+    if (!/^Spray abaixo de 6 anos e dose de crise: fora de bula/.test(ped("Ipratrópio").nv || "")) sai.ped.push("ipratrópio: sem o aviso de fora de bula");
+    if (!ped("Salbutamol spray — crise").tetoIdade || !ped("Salbutamol nebulização").tetoIdade) sai.ped.push("salbutamol: sem aviso de teto por idade");
+    /* nebulização: 2,5 mg até 5 anos; de 6 anos em diante, 0,15 mg/kg entre 2,5 e 5 mg */
+    [[18, 60, 2.5], [21, 71, 2.5], [21, 72, 3.15], [30, 100, 4.5], [40, 150, 5], [10, 24, 2.5]].forEach(x => { const c = calcular(ef("Salbutamol nebulização"), x[0], x[1]).linhas[0][1];
+      if (!new RegExp("^" + fmt(x[2]).replace(".", "\\.") + " mg").test(c)) sai.ped.push("nebulização " + x[0] + " kg " + x[1] + " m: «" + c + "»"); });
+    /* GINA 2026: até 5 anos, no máximo 6 jatos de salbutamol; ipratrópio spray, 4 jatos em qualquer idade */
+    [[21, 60, 6], [21, 71, 6], [21, 72, 7], [30, 100, 10], [30, null, 10], [9, 12, 4], [60, 200, 10]].forEach(x => { const d = ped("Salbutamol spray — crise").fn(x[0], x[1])[0][1];
+      if (d !== x[2] + " jatos (" + fmt(x[2] * 100) + " mcg)") sai.ped.push("salbutamol spray " + x[0] + " kg " + x[1] + " m: «" + d + "»"); });
+    [6, 59, 60, 150, null].forEach(i => { const d = efetivo(ped("Ipratrópio"), 1).fn(15, i); if (JSON.stringify(d) !== JSON.stringify([["Dose", "4 jatos"]])) sai.ped.push("ipratrópio spray " + i + " m: " + JSON.stringify(d)); });
+    if (ped("Ipratrópio").freq !== "até 3x, a cada 20–30 min, junto do β2") sai.ped.push("ipratrópio: frequência");
+    /* 5) Adulto: salbutamol e ipratrópio pelos quadros da GINA 2026; metilprednisolona em frascos de 125 e 500 mg */
+    const iguais = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+    const sb = adu("Salbutamol");
+    if (!iguais(sb.aps[0].fx, ADU.salbSpray)) sai.adu.push("salbutamol spray: «" + JSON.stringify(sb.aps[0].fx) + "»");
+    if (!iguais(sb.aps[1].fx, ADU.salbNeb)) sai.adu.push("salbutamol nebulização: «" + JSON.stringify(sb.aps[1].fx) + "»");
+    if (!iguais(adu("Ipratrópio").fx, ADU.ipra)) sai.adu.push("ipratrópio: «" + JSON.stringify(adu("Ipratrópio").fx) + "»");
+    Object.keys(ADU.ps).forEach(k => { if (!iguais(PS_ADULTO[k], ADU.ps[k])) sai.adu.push("conduta " + k + ": «" + JSON.stringify(PS_ADULTO[k]) + "»"); });
+    const ma = adu("Metilprednisolona");
+    if (!/125 mg/.test(ma.apres) || !/500 mg/.test(ma.apres) || !/62,5 mg\/mL/.test(ma.apres) || /40 mg\/mL/.test(ma.apres) || !iguais(ma.tags, ["40 mg = 0,64 mL do frasco reconstituído"])) sai.adu.push("metilprednisolona: «" + ma.apres + "» " + JSON.stringify(ma.tags));
+    /* 6) Marcas sem registro ativo na Anvisa fora da lista */
+    const todas = JSON.stringify(MARCAS);
+    ["Adenocard", "Solu-Medrol", "Tecnid", "Valpakine"].forEach(x => { if (todas.indexOf(x) >= 0) sai.marcas.push(x + " ainda nas marcas"); });
+    if (!iguais(MARCAS["Adenosina"], ["Lowe"])) sai.marcas.push("adenosina: " + JSON.stringify(MARCAS["Adenosina"]));
+    if (!iguais(MARCAS["Metilprednisolona"], ["Unimedrol", "Solupren"])) sai.marcas.push("metilprednisolona: " + JSON.stringify(MARCAS["Metilprednisolona"]));
+    if (!iguais(marcasDe(ped("Simeticona")), ["Luftal", "Flagass", "Mylicon"])) sai.marcas.push("simeticona: " + JSON.stringify(marcasDe(ped("Simeticona"))));
+    /* 7) Simeticona: cartão sem idade, tag, e coerência entre apresentação, cuidados, cartão e receita (os quatro textos repetem os números) */
+    sai.coer = [];
+    const sm = ped("Simeticona"), csem = cartao("Simeticona", 10, null);
+    if (csem !== TXT.simeSemIdade) sai.coer.push("cartão sem idade: «" + csem + "»");
+    if (!iguais(sm.tags, TXT.simeTags)) sai.coer.push("tags: " + JSON.stringify(sm.tags));
+    const gml = {}; sm.apres.replace(/(Luftal|Flagass|Mylicon): ([^;)]+ gotas\/mL)/g, (_, mc, g) => { gml[mc] = g; });
+    if (Object.keys(gml).join() !== "Luftal,Flagass,Mylicon") sai.coer.push("apresentação sem as três marcas: «" + sm.apres + "»");
+    [3, 24, 145].forEach(i => { const c = cartao("Simeticona", 10, i); Object.keys(gml).forEach(mc => { if (c.indexOf(gml[mc]) < 0) sai.coer.push(i + " m: cartão sem «" + gml[mc] + "» (" + mc + ")"); }); });
+    Object.keys(gml).forEach(mc => { if (sm.obs.indexOf(mc + " (" + gml[mc] + ")") < 0) sai.coer.push("cuidados sem «" + mc + " (" + gml[mc] + ")»"); });
+    const nr = /Na receita: Luftal (\d+), (\d+) ou (\d+) gotas; Flagass (\d+), (\d+) ou (\d+); Mylicon (\d+), (\d+) ou (\d+)\./.exec(sm.obs);
+    if (!nr) sai.coer.push("cuidados sem a frase «Na receita: ...»");
+    else [3, 24, 145].forEach((i, f) => { const g = /Dar (\d+) gotas.*Flagass: (\d+) gotas; Mylicon: (\d+) gotas\]$/.exec(rx("Simeticona", 10, i));
+      const daObs = [nr[1 + f], nr[4 + f], nr[7 + f]].join(), daRx = g ? [g[1], g[2], g[3]].join() : "?";
+      if (daObs !== daRx) sai.coer.push(i + " m: cuidados dizem " + daObs + ", receita dá " + daRx); });
+    const fo = [/Luftal \(25 gotas\/mL\), lactentes (\d+) a (\d+), até 12 anos (\d+) a (\d+), acima de 12 anos (\d+) gotas/, /Flagass \(30 gotas\/mL\), (\d+) a (\d+), (\d+) a (\d+) e (\d+) gotas/, /Mylicon \(11 a 12 gotas\/mL\), até 2 anos (\d+) a (\d+), de 2 a 12 anos (\d+) a (\d+) e acima de 12 anos (\d+) gotas/];
+    ["Luftal", "Flagass", "Mylicon"].forEach((mc, k) => { const x = fo[k].exec(sm.obs), fx = FAIXA[mc], esp = [fx[0][0], fx[0][1], fx[1][0], fx[1][1], fx[2][0]].join();
+      if (!x || x.slice(1).join() !== esp) sai.coer.push(mc + ": faixas nos cuidados «" + (x ? x.slice(1).join() : "?") + "», bula " + esp); });
+    /* 8) Metilprednisolona: alertas da Pediatria; adulto com dose, SUS e o volume de 40 mg calculado (não copiado) */
+    TXT.mpPed.forEach(t => { if (mp.obs.indexOf(t) < 0) sai.coer.push("metilprednisolona (Pediatria): cuidados sem «" + t + "»"); });
+    if (!iguais(ma.fx, TXT.mpAdu.fx) || ma.sus !== TXT.mpAdu.sus) sai.coer.push("metilprednisolona (adulto): fx/sus «" + JSON.stringify([ma.fx, ma.sus]) + "»");
+    const v40 = fmt(40 / 62.5) + " mL";
+    if (ma.obs.indexOf("40 mg = " + v40) < 0 || ma.tags[0].indexOf("40 mg = " + v40) < 0 || PS_ADULTO["Metilprednisolona"][0].indexOf("(" + v40 + " do fr-amp de 125 mg reconstituído em 2 mL)") < 0) sai.coer.push("metilprednisolona (adulto): 40 mg ≠ " + v40 + " em cuidados, etiqueta ou conduta");
+    /* 9) Trechos que carregam número ou alerta, e fontes atualizadas */
+    const item = k => { const [l, n] = k.split("|"); return l === "ped" ? ped(n) : adu(n); };
+    Object.keys(TXT.obs).forEach(k => TXT.obs[k].forEach(t => { if (item(k).obs.indexOf(t) < 0) sai.coer.push(k + ": cuidados sem «" + t + "»"); }));
+    Object.keys(TXT.fonte).forEach(k => { if ((item(k).fonte || "").indexOf(TXT.fonte[k]) < 0) sai.coer.push(k + ": fonte sem «" + TXT.fonte[k] + "»"); });
+    return sai;
+  }, [LOTE11_SIME, LOTE11_FAIXA, LOTE11_ADU, LOTE11_TXT]);
+  checa("lote 11: simeticona coerente entre apresentação, cuidados, cartão e receita; metilprednisolona, β2 e ipratrópio com alertas, volume e fontes revisados", r.coer.length === 0, r.coer.length + ": " + r.coer.slice(0, 4).join(" | "));
+  checa("lote 11: simeticona da Pediatria com cartão e receita por idade nas três marcas (Luftal, Flagass, Mylicon)", r.sime.length === 0, r.sime.slice(0, 4).join(" | "));
+  checa("lote 11: simeticona, 3 a 100 kg e 8 idades: gotas de cada marca dentro da faixa da bula", r.faixa.length === 0, r.faixa.length + ": " + r.faixa.slice(0, 4).join(" | "));
+  checa("lote 11: Pediatria — metilprednisolona só em frascos de 62,5 mg/mL com aviso do álcool benzílico; β2 e ipratrópio na frequência da GINA 2026", r.ped.length === 0, r.ped.join(" | "));
+  checa("lote 11: adulto — salbutamol, ipratrópio e metilprednisolona (cartão e conduta) pela GINA 2026 e pelos frascos à venda", r.adu.length === 0, r.adu.join(" | "));
+  checa("lote 11: marcas sem registro ativo fora (Adenocard, Solu-Medrol) e marcas novas de adenosina, metilprednisolona e simeticona", r.marcas.length === 0, r.marcas.join(" | "));
+  checa("lote 11: sem erro de JavaScript", erros.length === 0, erros.join(" | "));
+  await page.close();
+}
+/* LOTE11-FIM */
 
-const testes = [testeBase, testePS, testeConduta, testeMarcar, testeReceitaAdulto, testeDesempenho, testeFase2Dados, testeFase2Tela, testeFase2Emergencia, testeRevisaoFinal, testeDengue, testeRedesenho, testeRevisaoRedesenho, testeGruposAdulto, testeTema, testeReceitaPartes, testeNovoPaciente, testePendencias, testeMarcas, testeRevisaoE1, testeEscalas, testeMedsE2, testeRevisaoE2, testeNomeIcone, testeCriticos, testeEntradas, testeInfusoesTeto, testeEscalasCoerencia, testeDosesMedias, testeReceitaEditada, testeRevisao2, testeLote1, testeLote2, testeLote3, testeLote4, testeLote5, testeLote6, testeLote7, testeLote8, testeLote9, testeLote10]
+const testes = [testeBase, testePS, testeConduta, testeMarcar, testeReceitaAdulto, testeDesempenho, testeFase2Dados, testeFase2Tela, testeFase2Emergencia, testeRevisaoFinal, testeDengue, testeRedesenho, testeRevisaoRedesenho, testeGruposAdulto, testeTema, testeReceitaPartes, testeNovoPaciente, testePendencias, testeMarcas, testeRevisaoE1, testeEscalas, testeMedsE2, testeRevisaoE2, testeNomeIcone, testeCriticos, testeEntradas, testeInfusoesTeto, testeEscalasCoerencia, testeDosesMedias, testeReceitaEditada, testeRevisao2, testeLote1, testeLote2, testeLote3, testeLote4, testeLote5, testeLote6, testeLote7, testeLote8, testeLote9, testeLote10, testeLote11]
   .filter(t => !process.env.SO || process.env.SO.split(",").indexOf(t.name) >= 0);   // SO=testeX,testeY roda só esses
 
 (async () => {
