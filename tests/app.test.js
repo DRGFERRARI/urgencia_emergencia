@@ -713,7 +713,7 @@ async function testePendencias(browser) {
   checa("textos coerentes: enema, alteplase e salina a 3%", d.enema[0] === "ENEMA DE FOSFATO DE SÓDIO 100 ML VIA RETAL, DOSE ÚNICA" && /65 kg/.test(d.alt) && !/133,5/.test(d.nacl), JSON.stringify([d.enema, d.alt, d.nacl]));
   /* Busca: vários termos; indicação casa pelo início da palavra. */
   await page.fill("#busca", "amoxicilina clavulanato"); await page.waitForTimeout(300);
-  checa("busca com dois termos acha a associação", /^Amoxicilina \+ clavulanato/.test(await page.locator("#det h3").innerText()) && (await page.locator("#rol .it").count()) === 1, await page.locator("#rol").innerText());
+  checa("busca com dois termos acha a associação (oral e, desde o lote 7, injetável), e só ela", /^Amoxicilina \+ clavulanato(?! injetável)/.test(await page.locator("#det h3").innerText()) && (await page.locator("#rol .it .nm").allInnerTexts()).join(" | ") === "Amoxicilina + clavulanato | Amoxicilina + clavulanato injetável", await page.locator("#rol").innerText());
   const fb = await page.evaluate(() => ({ dor: buscarPS("dor", 70).map(x => x.item), muitos: buscarPS("a", 70).length, mais: buscarPS("dor", 70).mais }));
   checa("busca da Ficha: 'dor' não traz vasodilatador", fb.dor.indexOf("Esmolol") < 0 && fb.dor.length > 0, fb.dor.join(", "));
   await page.fill("#busca", ""); await page.waitForTimeout(300);
@@ -2387,7 +2387,7 @@ async function testeLote4(browser) {
   checa("lote 4: frequência, quantidade por vez e duração de cada opção de receita cabem na faixa de dose do item, e o rótulo da opção diz o mesmo que o texto", r.incoerentes.length === 0 && r.nOpc === 49 && r.nQtd === 28, r.nOpc + " opções, " + r.nQtd + " com quantidade; " + r.incoerentes.join(" || "));
   checa("lote 4: as concentrações do nome de cada receita são as da apresentação mostrada no cartão", r.concFora.length === 0, r.concFora.join(" || "));
   checa("lote 4: nenhum campo fora dos que a fotografia confere, nem campo do item posto dentro de uma apresentação", r.camposFora.length === 0, r.camposFora.join("; "));
-  checa("lote 4: os itens de alta ficam juntos e na ordem revisada, e o adulto segue com 340 itens (item novo entra na lista LOTE4 e na fotografia)", r.foraDeOrdem.length === 0 && r.nAdulto === 340, r.foraDeOrdem.join(", ") + " / " + r.nAdulto + " itens");
+  checa("lote 4: os itens de alta ficam juntos e na ordem revisada, e o adulto tem 354 itens (340 até o lote 6, mais os 14 do lote 7; item novo entra na lista do seu lote e na fotografia)", r.foraDeOrdem.length === 0 && r.nAdulto === 354, r.foraDeOrdem.join(", ") + " / " + r.nAdulto + " itens");
   checa("lote 4: nenhuma chave de nome comercial sem item correspondente", r.marcasOrfas.length === 0, r.marcasOrfas.join(", "));
   checa("lote 4: nome comercial de duas palavras digitado inteiro na busca acha o item, e só ele", r.buscaMarca === "neo mistatin = Nistatina vaginal | verutex b = Ácido fusídico + betametasona | omcilon-a orabase = Triancinolona em orabase | relvar ellipta = Fluticasona + vilanterol", r.buscaMarca);
   checa("lote 4: a frase de marca só casa no início de palavra da marca, com 4 letras ou mais, e não no texto do item", r.buscaNao === "erutex b =  | n o =  | pomada 0 =  | b acha Fenoterol: false", r.buscaNao);
@@ -2720,7 +2720,7 @@ async function testeLote5(browser) {
   checa("lote 5: todos os itens têm nome comercial, cuidados, fonte e situação na RENAME", r.semMarca.length === 0 && r.vazios.length === 0, r.semMarca.concat(r.vazios).join(", "));
   checa("lote 5: os itens ficam em Analgésicos, Anti-histamínicos, Respiratório e na classe nova, que entra depois de Outros", r.cats === "Analgésicos | Anti-histamínicos | Respiratório | Olhos, ouvidos e pele" && /\| Outros \| Olhos, ouvidos e pele$/.test(r.catsMed), r.cats + " / " + r.catsMed);
   checa("lote 5: a classe nova tem os 6 itens revisados, na ordem", r.novaClasse === "Tobramicina colírio; Cetotifeno colírio; Ciprofloxacino + hidrocortisona otológico; Lidocaína + prilocaína; Desonida creme; Mometasona creme", r.novaClasse);
-  checa("lote 5: a Pediatria tem 126 itens (111 até o lote 5, mais os 15 do lote 6) e 13 tópicos, e o adulto segue com 340", r.nMeds === 126 && r.nTop === 13 && r.nAdulto === 340, r.nMeds + " / " + r.nTop + " / " + r.nAdulto);
+  checa("lote 5: a Pediatria tem 126 itens (111 até o lote 5, mais os 15 do lote 6) e 13 tópicos, e o adulto tem 354 (340 até o lote 6, mais os 14 do lote 7)", r.nMeds === 126 && r.nTop === 13 && r.nAdulto === 354, r.nMeds + " / " + r.nTop + " / " + r.nAdulto);
   checa("lote 5: todos os itens aparecem em Uso domiciliar", r.domi.length === 0, r.domi.join(", "));
   checa("lote 5: os 3 tópicos têm descrição, grupo TÓPICO, texto de receita e nome comercial", r.top === "true,true,true", r.top);
   checa("lote 5: nenhuma chave de nome comercial sem item correspondente", r.marcasOrfas.length === 0, r.marcasOrfas.join(", "));
@@ -3071,7 +3071,7 @@ async function testeLote6(browser) {
   checa("lote 6: os 12 injetáveis não têm receita e ganham botão de conduta; os 3 orais têm receita de uso oral e não ganham botão de conduta", r.estr.length === 0, r.estr.join(", "));
   checa("lote 6: os 3 orais ficam juntos depois da cefadroxila e os 12 injetáveis depois da penicilina cristalina, antes dos anti-histamínicos", r.ordem === "true,true,true,true,true,true,true,true,true,true,true,true,true,true,true / Cefadroxila; Penicilina benzatina; Penicilina cristalina; Dexclorfeniramina", r.ordem);
   checa("lote 6: nenhuma classe nova na Pediatria", r.cats === "Antibióticos VO | Antibióticos IV/IM // Analgésicos | Antibióticos VO | Antibióticos IV/IM | Anti-histamínicos | Antieméticos | Corticoides | Inalatórios | Respiratório | Sedação e intubação | Emergência | Hidratação | Outros | Olhos, ouvidos e pele", r.cats);
-  checa("lote 6: a Pediatria passa a 126 itens; tópicos (13) e adulto (340) não mudam (item novo entra na lista LOTE6 e na fotografia)", r.n === "126/13/340", r.n);
+  checa("lote 6: a Pediatria passa a 126 itens; tópicos (13) não mudam e o adulto tem 354 (340 até o lote 6, mais os 14 do lote 7; item novo entra na lista do seu lote e na fotografia)", r.n === "126/13/354", r.n);
   checa("lote 6: nenhuma chave de nome comercial sem item correspondente", r.marcasOrfas.length === 0, r.marcasOrfas.join(", "));
   checa("lote 6: a receita do cefaclor avisa a idade mínima abaixo de 1 mês, e só abaixo", r.aviso === "true,false", r.aviso);
   checa("lote 6: a busca na Pediatria acha cada item pelo nome comercial com registro ativo (e não acha mais por Flagyl, Zovirax e Amicilon nos injetáveis)", r.busca === "ceclor = Cefaclor | vibramicina = Doxiciclina — febre maculosa | rifaldin = Rifampicina — contato de meningite | kefazol = Cefazolina | clocef = Cefepima | kefadim = Ceftazidima | clafordil = Cefotaxima | vancoson = Vancomicina | meronem = Meropenem; Meropenem — meningite | tazocin = Piperacilina + tazobactam | ampctan = Ampicilina + sulbactam | metronack = Metronidazol injetável | uni-vir = Aciclovir injetável | flagyl = Metronidazol — giardíase; Metronidazol — amebíase | zovirax =  | amicilon = ", r.busca);
@@ -3113,7 +3113,315 @@ async function testeLote6(browser) {
   await page.close();
 }
 
-const testes = [testeBase, testePS, testeConduta, testeMarcar, testeReceitaAdulto, testeDesempenho, testeFase2Dados, testeFase2Tela, testeFase2Emergencia, testeRevisaoFinal, testeDengue, testeRedesenho, testeRevisaoRedesenho, testeGruposAdulto, testeTema, testeReceitaPartes, testeNovoPaciente, testePendencias, testeMarcas, testeRevisaoE1, testeEscalas, testeMedsE2, testeRevisaoE2, testeNomeIcone, testeCriticos, testeEntradas, testeInfusoesTeto, testeEscalasCoerencia, testeDosesMedias, testeReceitaEditada, testeRevisao2, testeLote1, testeLote2, testeLote3, testeLote4, testeLote5, testeLote6]
+/* LOTE7-INICIO: 14 antimicrobianos de adulto (11 injetáveis e 3 orais). A fotografia usa fotoLote2 e fotoTextosLote3 e confere
+   tests/lote7-esperado.json e tests/lote7-textos.json. */
+const LOTE7 = {
+  INJ: ["Ceftazidima", "Cefotaxima", "Cefuroxima injetável", "Amoxicilina + clavulanato injetável", "Ertapenem", "Imipenem + cilastatina", "Teicoplanina", "Linezolida injetável", "Polimixina B", "Sulfametoxazol + trimetoprima injetável", "Moxifloxacino injetável"],
+  EMERG: [],
+  ALTA: ["Linezolida", "Moxifloxacino", "Rifampicina — contato de meningite"],
+  PED: {},
+};
+/* Escrito à mão a partir das bulas, rótulos e diretrizes lidos em 20/12/2026 (não sai do aplicativo): vale mesmo se a fotografia
+   for regravada junto com um erro. via | apresentação | faixas de dose | linhas de conduta a 70 kg | nomes comerciais. */
+const LOTE7_EXATO = {
+  "Ceftazidima": ["IV / IM", "Frasco-ampola 1 g (pó)",
+    "Dose usual: 1 g a cada 8 h ou 2 g a cada 12 h | Infecção grave, imunossuprimido ou neutropênico: 2 g a cada 8 h (ou a cada 12 h) | Infecção urinária e infecções menos graves: 500 mg–1 g a cada 12 h",
+    "CEFTAZIDIMA 1 G (1 FR + AD 10 ML) + SF 0,9% 100 ML EV EM 30 MIN | CEFTAZIDIMA 2 G (2 FR DE 1 G, CADA UM + AD 10 ML) + SF 0,9% 100 ML EV EM 30 MIN",
+    "Kefadim, Ceftazidon, Cefazima"],
+  "Cefotaxima": ["IV / IM", "Frascos de 500 mg e 1 g (pó)",
+    "Infecção não complicada: 1 g a cada 12 h | Infecção moderada a grave: 1–2 g a cada 8 h | Infecção que pede dose alta (sepse): 2 g a cada 6–8 h | Infecção com risco de vida: 2 g a cada 4 h; máx. 12 g/dia",
+    "CEFOTAXIMA 1 G (1 FR DE 1 G) + AD 10 ML EV LENTO EM 3–5 MIN | CEFOTAXIMA 2 G (2 FR DE 1 G, CADA UM + AD 10 ML) EV LENTO EM 3–5 MIN",
+    "Clafordil, Cetazima"],
+  "Cefuroxima injetável": ["IV / IM", "Frasco-ampola 750 mg (pó)",
+    "Dose usual: 750 mg a cada 8 h | Infecção grave: 1,5 g a cada 8 h (a cada 6 h se houver risco de vida) | Profilaxia cirúrgica: 1,5 g IV na indução da anestesia",
+    "CEFUROXIMA 750 MG (1 FR) + AD 8 ML EV LENTO EM 3–5 MIN | CEFUROXIMA 1,5 G (2 FR DE 750 MG, CADA UM + AD 8 ML) EV LENTO EM 3–5 MIN",
+    "Keroxime, Monocef"],
+  "Amoxicilina + clavulanato injetável": ["IV", "Frasco-ampola 1 g + 200 mg (pó); também 500 mg + 100 mg",
+    "Dose: 1,2 g (1 g + 200 mg) a cada 8 h; a cada 6 h nas infecções mais graves | Profilaxia cirúrgica: 1,2 g na indução da anestesia; até 4 doses em 24 h nas cirurgias longas",
+    "AMOXICILINA + CLAVULANATO 1,2 G (1 FR + AD 20 ML) EV LENTO EM 3–4 MIN | AMOXICILINA + CLAVULANATO 1,2 G (1 FR + AD 20 ML) + SF 0,9% 100 ML EV EM 30–40 MIN",
+    "Doclaxin"],
+  "Ertapenem": ["IV / IM", "Frasco-ampola 1 g (pó)",
+    "Dose: 1 g 1 vez ao dia | Depuração de creatinina ≤ 30 mL/min: 500 mg 1 vez ao dia | Profilaxia em cirurgia colorretal: 1 g IV em dose única, 1 hora antes da incisão",
+    "ERTAPENEM 1 G (1 FR + AD 10 ML) + SF 0,9% 50 ML EV EM 30 MIN, 1X/DIA | ERTAPENEM 1 G (1 FR + LIDOCAÍNA 1% SEM VASOCONSTRITOR 3,2 ML) IM PROFUNDA, 1X/DIA",
+    "Invanz"],
+  "Imipenem + cilastatina": ["IV", "Frasco-ampola 500 mg + 500 mg (pó)",
+    "Germe sensível: 500 mg a cada 6 h ou 1 g a cada 8 h | Germe de sensibilidade intermediária: 1 g a cada 6 h | Máx.: 4 g/dia; abaixo de 70 kg, reduzir em proporção ao peso (bula brasileira: não passar de 50 mg/kg/dia)",
+    "IMIPENEM + CILASTATINA 500 MG (1 FR) + SF 0,9% 100 ML EV EM 30 MIN | IMIPENEM + CILASTATINA 1 G (2 FR, CADA UM EM 100 ML DE SF 0,9%; 200 ML NO TOTAL) EV EM 40–60 MIN",
+    "Tiepem, Imicil, Penexil"],
+  "Teicoplanina": ["IV / IM", "Frascos de 200 mg e 400 mg (pó), com ou sem ampola de diluente (3 mL)",
+    "Ataque: 400 mg IV a cada 12 h, por 3 doses | Manutenção: 400 mg IV ou IM 1 vez ao dia | Infecção grave (sepse, osso e articulação, endocardite, pneumonia grave): o ataque de 400 mg a cada 12 h pode ir até 4 dias (8 doses) | Acima de 85 kg: 6 mg/kg por dose, em vez de 400 mg | Queimado grave infectado ou endocardite por S. aureus: manutenção de até 12 mg/kg IV | Osso, articulação e endocardite (texto europeu): 12 mg/kg a cada 12 h por 3 a 5 doses e depois 12 mg/kg 1 vez ao dia; acompanhar a creatinina (dados de segurança limitados)",
+    "TEICOPLANINA 400 MG (1 FR DE 400 MG + AD 3 ML) EV LENTO EM 3–5 MIN OU EM INFUSÃO DE 30 MIN, DE 12/12 H POR 3 DOSES (ATAQUE; ACIMA DE 85 KG: 6 MG/KG) | TEICOPLANINA 400 MG (1 FR DE 400 MG + AD 3 ML) EV LENTO EM 3–5 MIN OU EM INFUSÃO DE 30 MIN, 1X/DIA (ACIMA DE 85 KG: 6 MG/KG)",
+    "Targocid, Bactomax, Teicoston, Koplan, Teiplan"],
+  "Linezolida injetável": ["IV", "Bolsa ou frasco 600 mg/300 mL (2 mg/mL)",
+    "Dose: 600 mg a cada 12 h | Duração: 10–14 dias; enterococo resistente à vancomicina: 14–28 dias",
+    "LINEZOLIDA 600 MG (300 ML) EV EM 30–120 MIN, DE 12/12 H",
+    "Zyvox, Lynoz, Lizbi"],
+  "Polimixina B": ["IV", "Frasco-ampola 500.000 UI (pó)",
+    "Dose: 15.000–25.000 UI/kg/dia, divididas a cada 12 h; máx. 25.000 UI/kg/dia | Ataque (consenso internacional de 2019; fora da bula): 20.000–25.000 UI/kg em 1 hora; depois 12.500–15.000 UI/kg a cada 12 h | Insuficiência renal: reduzir, partindo de 15.000 UI/kg/dia para baixo (bula); o consenso de 2019 recomenda não reduzir: decidir com a infectologia",
+    "POLIMIXINA B 1.400.000 UI (ATAQUE DE 20.000 UI/KG, FORA DA BULA; 3 FR DE 500.000 UI) + SG 5% [500 ML] EV EM 60 MIN, DOSE ÚNICA; MANUTENÇÃO 12 H DEPOIS | POLIMIXINA B 850.000 UI (12.500 UI/KG; 2 FR DE 500.000 UI) + SG 5% [500 ML] EV EM 60 MIN, DE 12/12 H",
+    "Polixil B, Poly B, Polycid, Spox"],
+  "Sulfametoxazol + trimetoprima injetável": ["IV", "Ampola de 5 mL com 400 mg + 80 mg (80 mg/mL + 16 mg/mL)",
+    "Pneumocistose: 15–20 mg/kg/dia de trimetoprima, divididos a cada 6–8 h, por 21 dias (diretriz; o rótulo americano traz 14 dias) | Infecção urinária grave e shigelose: 8–10 mg/kg/dia de trimetoprima, divididos a cada 6, 8 ou 12 h, por 14 dias (shigelose: 5 dias) | Máx. do rótulo americano: 60 mL/dia (12 ampolas; 960 mg de trimetoprima); a diretriz de pneumocistose não traz teto",
+    "SULFAMETOXAZOL + TRIMETOPRIMA 22,5 ML (4,5 AMP; 360 MG DE TRIMETOPRIMA; 15,4 MG/KG/DIA: DOSE DA DIRETRIZ; O RÓTULO AMERICANO LIMITA A 960 MG/DIA) + SG 5% 575 ML EV EM 60–90 MIN, DE 8/8 H (PNEUMOCISTOSE) | SULFAMETOXAZOL + TRIMETOPRIMA 20 ML (4 AMP; 320 MG DE TRIMETOPRIMA; 9,1 MG/KG/DIA) + SG 5% 500 ML EV EM 60–90 MIN, DE 12/12 H",
+    "Bac-Sulfitrin"],
+  "Moxifloxacino injetável": ["IV", "Bolsa ou frasco 400 mg/250 mL (1,6 mg/mL)",
+    "Dose: 400 mg 1 vez ao dia",
+    "MOXIFLOXACINO 400 MG (1 BOLSA DE 250 ML) EV EM 60 MIN, 1X/DIA",
+    "Moxicris"],
+  "Linezolida": ["VO", "Comprimido 600 mg",
+    "Dose: 600 mg a cada 12 h | Duração: 10–14 dias; enterococo resistente à vancomicina: 14–28 dias",
+    "",
+    "Adiloz"],
+  "Moxifloxacino": ["VO", "Comprimido 400 mg",
+    "Dose: 400 mg 1 vez ao dia | Duração (bula): exacerbação de bronquite crônica: 5 dias; sinusite: 7 dias; pele não complicada: 7 dias; pneumonia: 10 dias",
+    "",
+    "Avalox, Praiva, Neumosin, Madun"],
+  "Rifampicina — contato de meningite": ["VO", "Cápsula 300 mg",
+    "Doença meningocócica: 600 mg a cada 12 h por 2 dias (4 doses) | Haemophilus influenzae tipo b: 600 mg 1 vez ao dia por 4 dias | Alternativas na doença meningocócica (Guia): ceftriaxona 250 mg IM em dose única; ciprofloxacino 500 mg VO em dose única (maiores de 18 anos) | Gestante ou contraindicação à rifampicina, contato de Haemophilus (SMS-SP): ceftriaxona 1 g IM ou IV 1 vez ao dia por 2 dias",
+    "",
+    "Rifaldin"],
+};
+/* Trechos dos cuidados que não podem sumir nem mudar de número: preparo, tempo de infusão, ajuste renal e contraindicações. */
+const LOTE7_OBS = {
+  "Ceftazidima": ["Reconstituir cada frasco de 1 g com 10 mL de água destilada: IV direta em 3 a 5 min, ou diluir em 50–100 mL de SF 0,9% ou glicose 5% e infundir em 15 a 30 min", "31–50 mL/min: 1 g a cada 12 h; 16–30: 1 g a cada 24 h; 6–15: 500 mg a cada 24 h; < 5: 500 mg a cada 48 h", "Não misturar com aminoglicosídeo, vancomicina (precipita: lavar o equipo entre os dois) nem bicarbonato", "(na infecção grave, a dose pode ser 50% maior)", "não passar de 3 g/dia", "acima de 80 anos"],
+  "Cefotaxima": ["cada frasco de 1 g em pelo menos 10 mL de água destilada", "em 3 a 5 min", "a bula brasileira só reduz a manutenção abaixo de 10 mL/min", "Não misturar com aminoglicosídeo nem com bicarbonato", "nunca em menos de 3 min", "Depuração de creatinina < 20 mL/min: metade da dose", "Acima de 2 g/dia, preferir a via IV"],
+  "Cefuroxima injetável": ["pelo menos 6 mL de água destilada", "injetar em 3 a 5 min", "10–20 mL/min: 750 mg a cada 12 h", "< 10 mL/min: 750 mg 1 vez ao dia", "na hemodiálise, mais 750 mg ao fim de cada sessão", "Não misturar com aminoglicosídeo na mesma seringa", "para infusão, diluir em 50–100 mL"],
+  "Amoxicilina + clavulanato injetável": ["Só por via IV, nunca IM", "20 mL de água destilada (a bula do Doclaxin manda 10 mL) e usar em até 20 min", "Frasco de 600 mg: reconstituir com 10 mL; para infusão, diluir em 50 mL", "Não diluir em glicose, dextrana ou bicarbonato (menos estável) nem misturar com aminoglicosídeo", "IV lenta em 3 a 4 min", "100 mL e infundir em 30 a 40 min", "Não diluir em glicose, dextrana ou bicarbonato", "10–30 mL/min: 1,2 g e depois 600 mg a cada 12 h", "< 10 mL/min: 1,2 g e depois 600 mg a cada 24 h", "Contraindicada na alergia a penicilinas e em quem já teve icterícia ou disfunção hepática com o medicamento"],
+  "Ertapenem": ["10 mL de água destilada ou SF, passar para 50 mL de SF e infundir em 30 min", "não usar diluente com glicose", "3,2 mL de lidocaína 1% sem vasoconstritor", "essa solução nunca vai por via IV", "a via IM é contraindicada no choque, no bloqueio cardíaco grave e na alergia a anestésico local do tipo amida", "IV por até 14 dias; IM por até 7 dias", "ácido valproico", "Reduz o nível de ácido valproico (risco de convulsão): evitar a associação", "Convulsão descrita durante o tratamento"],
+  "Imipenem + cilastatina": ["500 mg em 20 a 30 min e 1 g em 40 a 60 min", "nunca em injeção direta", "depuração de creatinina < 90 mL/min", "em frascos inteiros, partindo de 1 g a cada 8 h (rótulo americano): 60–89 mL/min: 500 mg a cada 6 h; 30–59: 500 mg a cada 8 h; 15–29: 500 mg a cada 12 h (mais risco de convulsão)", "no de sensibilidade intermediária, na mesma ordem: 750 mg a cada 8 h, 500 mg a cada 6 h e 500 mg a cada 12 h", "ganciclovir: evitar", "Não reconstituir em solução com lactato", "< 15 mL/min, só se a hemodiálise começar em até 48 h", "não é indicado na meningite", "ácido valproico", "cerca de 10 mL e passar para 100 mL de solução", "Reduz o nível de ácido valproico: evitar a associação"],
+  "Teicoplanina": ["IV direta em 3 a 5 min ou infusão em 30 min", "sem ajuste até o 4º dia", "não é removida pela hemodiálise", "40–60 mL/min: metade da manutenção", "< 40 mL/min ou hemodiálise: um terço", "Incompatível com aminoglicosídeo na mesma solução"],
+  "Linezolida injetável": ["Infundir em 30 a 120 min", "incompatível com ceftriaxona na mesma linha", "hemograma semanal", "Síndrome serotoninérgica", "além de 28 dias", "Contraindicada com inibidor da MAO em uso ou nas últimas 2 semanas; evitar na hipertensão não controlada, no feocromocitoma e na tireotoxicose", "na insuficiência renal grave e na hepática", "inibidores de recaptação de serotonina, tricíclicos, triptanos, meperidina e buspirona"],
+  "Polimixina B": ["paralisia respiratória", "A via IM não é recomendada de rotina", "500.000 UI em 300 a 500 mL de glicose 5%", "o consenso de 2019 manda infundir em 1 hora", "Evitar outros nefrotóxicos e neurotóxicos (aminoglicosídeos, colistina)"],
+  "Sulfametoxazol + trimetoprima injetável": ["cada ampola (5 mL) em 125 mL de glicose 5% e infundir em 60 a 90 min, em até 6 horas", "nunca em bólus", "75 mL por ampola, usando em até 2 horas", "15–30 mL/min: metade da dose; < 15 mL/min: não recomendado", "menores de 2 meses", "PaO2 < 70 mmHg em ar ambiente ou gradiente alvéolo-arterial ≥ 35 mmHg", "40 mg de 12/12 h por 5 dias, 40 mg/dia por 5 dias e 20 mg/dia por 11 dias", "primeiras 72 horas", "metilprednisolona IV em 80% da dose de prednisona", "Não associar ácido folínico (leucovorina) na pneumocistose", "Hipercalemia, sobretudo com dose alta, insuficiência renal, IECA ou BRA: acompanhar o potássio", "o aviso não é motivo para reduzir a dose", "Contraindicada na alergia a sulfas ou à trimetoprima, na anemia megaloblástica por falta de folato, na lesão hepática importante e em menores de 2 meses"],
+  "Moxifloxacino injetável": ["Infundir em 60 min; nunca em bólus", "Prolonga o QT", "Sem ajuste na insuficiência renal ou hepática", "Contraindicado na gestação, na lactação e em menores de 18 anos", "antiarrítmicos das classes IA e III"],
+  "Linezolida": ["hemograma semanal", "Síndrome serotoninérgica", "além de 28 dias", "Contraindicada com inibidor da MAO em uso ou nas últimas 2 semanas; evitar na hipertensão não controlada, no feocromocitoma e na tireotoxicose", "inibidores de recaptação de serotonina, tricíclicos, triptanos, meperidina e buspirona"],
+  "Moxifloxacino": ["pelo menos 4 horas antes ou 8 horas depois de antiácidos", "a bula brasileira pede 2 horas antes ou 4 horas depois", "Prolonga o QT", "menores de 18 anos", "Contraindicado na gestação, na lactação e em menores de 18 anos", "Sem ajuste na insuficiência renal"],
+  "Rifampicina — contato de meningite": ["primeiras 48 horas", "Tomar em jejum (30 min antes ou 2 horas depois das refeições)", "usar ceftriaxona", "anticoncepcional hormonal", "a nota da SMS-SP não recomenda rifampicina nem ciprofloxacino (usar ceftriaxona)", "no domicílio, para os contatos quando há criança menor de 4 anos não vacinada ou com vacinação incompleta, ou criança imunocomprometida; em creche, com 2 ou mais casos em 60 dias", "Na doença meningocócica, profissional de saúde só recebe se fez procedimento invasivo de via aérea sem proteção adequada"],
+};
+/* Trechos da indicação que mudam a escolha do antibiótico (o que o fármaco NÃO cobre, a quem se destina) e texto da RENAME dos itens que não usam a frase padrão. */
+const LOTE7_IND = {
+  "Moxifloxacino injetável": ["monoterapia fora da UTI ou alergia a betalactâmico", "quando não há via oral"],
+  "Sulfametoxazol + trimetoprima injetável": ["Pneumocistose moderada a grave", "quando não há via oral"],
+  "Linezolida": ["continuação por via oral do tratamento iniciado na veia"],
+  "Rifampicina — contato de meningite": ["contatos próximos de doença meningocócica ou de meningite por Haemophilus influenzae tipo b"],
+};
+const LOTE7_SUS = {
+  "Cefotaxima": "o frasco de 500 mg consta na RENAME 2024 (componente Básico).",
+  "Linezolida injetável": "consta na RENAME 2024 (componente Estratégico); no hospital geral, compra hospitalar.",
+  "Sulfametoxazol + trimetoprima injetável": "consta na RENAME 2024 (componente Básico).",
+  "Linezolida": "consta na RENAME 2024 (componente Estratégico).",
+  "Moxifloxacino": "consta na RENAME 2024 (componente Estratégico).",
+  "Rifampicina — contato de meningite": "consta na RENAME 2024 (componentes Básico e Estratégico); na quimioprofilaxia, é fornecida pela vigilância epidemiológica.",
+};
+/* Receitas dos três orais, escritas à mão: nome, controle e cada opção (rótulo => texto). */
+const LOTE7_RX = {
+  "Linezolida": "Linezolida 600 mg, comprimido [atm] 600 mg 12/12 h por 10 dias => Tomar 1 comprimido por via oral de 12 em 12 horas por 10 dias. | 600 mg 12/12 h por 14 dias => Tomar 1 comprimido por via oral de 12 em 12 horas por 14 dias.",
+  "Moxifloxacino": "Cloridrato de moxifloxacino 400 mg, comprimido [atm] 400 mg 1x/dia por 7 dias => Tomar 1 comprimido por via oral 1 vez ao dia por 7 dias. | 400 mg 1x/dia por 10 dias => Tomar 1 comprimido por via oral 1 vez ao dia por 10 dias. | 400 mg 1x/dia por 5 dias => Tomar 1 comprimido por via oral 1 vez ao dia por 5 dias.",
+  "Rifampicina — contato de meningite": "Rifampicina 300 mg, cápsula [atm] 600 mg 12/12 h por 2 dias => Tomar 2 cápsulas (600 mg) por via oral, em jejum, de 12 em 12 horas por 2 dias (4 doses; 8 cápsulas). | 600 mg 1x/dia por 4 dias => Tomar 2 cápsulas (600 mg) por via oral, em jejum, 1 vez ao dia por 4 dias (8 cápsulas).",
+};
+/* Linhas que dependem do peso, escritas à mão: polimixina B (12.500 UI/kg por dose, para baixo, em passos de 50.000 UI) e
+   sulfametoxazol + trimetoprima (meia ampola = 40 mg de trimetoprima; pneumocistose 15 mg/kg/dia para cima; urinária 9 mg/kg/dia, teto de 480 mg por dose). */
+const LOTE7_PESO = [
+  ["Polimixina B", 40, 1, "POLIMIXINA B 500.000 UI (12.500 UI/KG; 1 FR DE 500.000 UI) + SG 5% [500 ML] EV EM 60 MIN, DE 12/12 H"],
+  ["Polimixina B", 45, 1, "POLIMIXINA B 550.000 UI (12.500 UI/KG; 2 FR DE 500.000 UI) + SG 5% [500 ML] EV EM 60 MIN, DE 12/12 H"],
+  ["Polimixina B", 80, 1, "POLIMIXINA B 1.000.000 UI (12.500 UI/KG; 2 FR DE 500.000 UI) + SG 5% [500 ML] EV EM 60 MIN, DE 12/12 H"],
+  ["Polimixina B", 30, 0, "POLIMIXINA B 600.000 UI (ATAQUE DE 20.000 UI/KG, FORA DA BULA; 2 FR DE 500.000 UI) + SG 5% [500 ML] EV EM 60 MIN, DOSE ÚNICA; MANUTENÇÃO 12 H DEPOIS"],
+  ["Polimixina B", 32, 0, "POLIMIXINA B 650.000 UI (ATAQUE DE 20.000 UI/KG, FORA DA BULA; 2 FR DE 500.000 UI) + SG 5% [500 ML] EV EM 60 MIN, DOSE ÚNICA; MANUTENÇÃO 12 H DEPOIS"],
+  ["Polimixina B", 70, 0, "POLIMIXINA B 1.400.000 UI (ATAQUE DE 20.000 UI/KG, FORA DA BULA; 3 FR DE 500.000 UI) + SG 5% [500 ML] EV EM 60 MIN, DOSE ÚNICA; MANUTENÇÃO 12 H DEPOIS"],
+  ["Polimixina B", 72, 0, "POLIMIXINA B 1.450.000 UI (ATAQUE DE 20.000 UI/KG, FORA DA BULA; 3 FR DE 500.000 UI) + SG 5% [500 ML] EV EM 60 MIN, DOSE ÚNICA; MANUTENÇÃO 12 H DEPOIS"],
+  ["Polimixina B", 100, 0, "POLIMIXINA B 2.000.000 UI (ATAQUE DE 20.000 UI/KG, FORA DA BULA; 4 FR DE 500.000 UI) + SG 5% [500 ML] EV EM 60 MIN, DOSE ÚNICA; MANUTENÇÃO 12 H DEPOIS"],
+  ["Polimixina B", 100, 1, "POLIMIXINA B 1.250.000 UI (12.500 UI/KG; 3 FR DE 500.000 UI) + SG 5% [500 ML] EV EM 60 MIN, DE 12/12 H"],
+  ["Sulfametoxazol + trimetoprima injetável", 40, 0, "SULFAMETOXAZOL + TRIMETOPRIMA 12,5 ML (2,5 AMP; 200 MG DE TRIMETOPRIMA; 15 MG/KG/DIA) + SG 5% 325 ML EV EM 60–90 MIN, DE 8/8 H (PNEUMOCISTOSE)"],
+  ["Sulfametoxazol + trimetoprima injetável", 64, 0, "SULFAMETOXAZOL + TRIMETOPRIMA 20 ML (4 AMP; 320 MG DE TRIMETOPRIMA; 15 MG/KG/DIA) + SG 5% 500 ML EV EM 60–90 MIN, DE 8/8 H (PNEUMOCISTOSE)"],
+  ["Sulfametoxazol + trimetoprima injetável", 65, 0, "SULFAMETOXAZOL + TRIMETOPRIMA 22,5 ML (4,5 AMP; 360 MG DE TRIMETOPRIMA; 16,6 MG/KG/DIA: DOSE DA DIRETRIZ; O RÓTULO AMERICANO LIMITA A 960 MG/DIA) + SG 5% 575 ML EV EM 60–90 MIN, DE 8/8 H (PNEUMOCISTOSE)"],
+  ["Sulfametoxazol + trimetoprima injetável", 80, 0, "SULFAMETOXAZOL + TRIMETOPRIMA 25 ML (5 AMP; 400 MG DE TRIMETOPRIMA; 15 MG/KG/DIA: DOSE DA DIRETRIZ; O RÓTULO AMERICANO LIMITA A 960 MG/DIA) + SG 5% 625 ML EV EM 60–90 MIN, DE 8/8 H (PNEUMOCISTOSE)"],
+  ["Sulfametoxazol + trimetoprima injetável", 50, 1, "SULFAMETOXAZOL + TRIMETOPRIMA 15 ML (3 AMP; 240 MG DE TRIMETOPRIMA; 9,6 MG/KG/DIA) + SG 5% 375 ML EV EM 60–90 MIN, DE 12/12 H"],
+  ["Sulfametoxazol + trimetoprima injetável", 80, 1, "SULFAMETOXAZOL + TRIMETOPRIMA 22,5 ML (4,5 AMP; 360 MG DE TRIMETOPRIMA; 9 MG/KG/DIA) + SG 5% 575 ML EV EM 60–90 MIN, DE 12/12 H"],
+  ["Sulfametoxazol + trimetoprima injetável", 107, 1, "SULFAMETOXAZOL + TRIMETOPRIMA 30 ML (6 AMP; 480 MG DE TRIMETOPRIMA; 9 MG/KG/DIA) + SG 5% 750 ML EV EM 60–90 MIN, DE 12/12 H"],
+  ["Sulfametoxazol + trimetoprima injetável", 120, 1, "SULFAMETOXAZOL + TRIMETOPRIMA 30 ML (6 AMP; 480 MG DE TRIMETOPRIMA; 8 MG/KG/DIA: TETO DE 960 MG/DIA) + SG 5% 750 ML EV EM 60–90 MIN, DE 12/12 H"],
+  /* Bordas da faixa de peso que a tela aceita (30 e 300 kg), empate do arredondamento (40 kg) e ponto de milhar (200 kg) */
+  ["Polimixina B", 30, 1, "POLIMIXINA B 350.000 UI (12.500 UI/KG; 1 FR DE 500.000 UI) + SG 5% [500 ML] EV EM 60 MIN, DE 12/12 H"],
+  ["Polimixina B", 200, 1, "POLIMIXINA B 2.500.000 UI (12.500 UI/KG; 5 FR DE 500.000 UI) + SG 5% [500 ML] EV EM 60 MIN, DE 12/12 H"],
+  ["Polimixina B", 300, 1, "POLIMIXINA B 3.750.000 UI (12.500 UI/KG; 8 FR DE 500.000 UI) + SG 5% [500 ML] EV EM 60 MIN, DE 12/12 H"],
+  ["Sulfametoxazol + trimetoprima injetável", 30, 0, "SULFAMETOXAZOL + TRIMETOPRIMA 10 ML (2 AMP; 160 MG DE TRIMETOPRIMA; 16 MG/KG/DIA) + SG 5% 250 ML EV EM 60–90 MIN, DE 8/8 H (PNEUMOCISTOSE)"],
+  ["Sulfametoxazol + trimetoprima injetável", 30, 1, "SULFAMETOXAZOL + TRIMETOPRIMA 7,5 ML (1,5 AMP; 120 MG DE TRIMETOPRIMA; 8 MG/KG/DIA) + SG 5% 200 ML EV EM 60–90 MIN, DE 12/12 H"],
+  ["Sulfametoxazol + trimetoprima injetável", 40, 1, "SULFAMETOXAZOL + TRIMETOPRIMA 12,5 ML (2,5 AMP; 200 MG DE TRIMETOPRIMA; 10 MG/KG/DIA) + SG 5% 325 ML EV EM 60–90 MIN, DE 12/12 H"],
+  ["Sulfametoxazol + trimetoprima injetável", 200, 0, "SULFAMETOXAZOL + TRIMETOPRIMA 62,5 ML (12,5 AMP; 1.000 MG DE TRIMETOPRIMA; 15 MG/KG/DIA: DOSE DA DIRETRIZ; O RÓTULO AMERICANO LIMITA A 960 MG/DIA) + SG 5% 1.575 ML EV EM 60–90 MIN, DE 8/8 H (PNEUMOCISTOSE)"],
+  ["Sulfametoxazol + trimetoprima injetável", 300, 0, "SULFAMETOXAZOL + TRIMETOPRIMA 95 ML (19 AMP; 1.520 MG DE TRIMETOPRIMA; 15,2 MG/KG/DIA: DOSE DA DIRETRIZ; O RÓTULO AMERICANO LIMITA A 960 MG/DIA) + SG 5% 2.375 ML EV EM 60–90 MIN, DE 8/8 H (PNEUMOCISTOSE)"],
+  ["Sulfametoxazol + trimetoprima injetável", 300, 1, "SULFAMETOXAZOL + TRIMETOPRIMA 30 ML (6 AMP; 480 MG DE TRIMETOPRIMA; 3,2 MG/KG/DIA: TETO DE 960 MG/DIA) + SG 5% 750 ML EV EM 60–90 MIN, DE 12/12 H"],
+];
+/* LOTE7-FIM */
+
+async function testeLote7(browser) {
+  const { page, erros } = await abrir(browser);
+  /* 1) Fotografia do conteúdo revisado em 20/12/2026. Mudou de propósito? Conferir em fonte e corrigir o arquivo esperado à mão. */
+  const plano = (o, p, sai) => { if (o !== null && typeof o === "object") Object.keys(o).forEach(k => plano(o[k], p + "/" + k, sai)); else sai[p] = String(o); return sai; };
+  const compara = (arq, foto, minimo, nome) => {
+    const pe = plano(JSON.parse(require("fs").readFileSync(path.join(__dirname, arq), "utf8")), "", {}), pf = plano(foto, "", {});
+    const dif = Object.keys(pe).filter(k => pe[k] !== pf[k]).map(k => k + ": esperado «" + pe[k].slice(0, 90) + "», veio «" + String(pf[k]).slice(0, 90) + "»").concat(Object.keys(pf).filter(k => !(k in pe)).map(k => k + ": a mais «" + pf[k].slice(0, 60) + "»"));
+    checa(nome + " (tests/" + arq + ")", dif.length === 0 && Object.keys(pe).length > minimo, dif.length + " diferença(s) em " + Object.keys(pe).length + ": " + dif.slice(0, 4).join(" || "));
+  };
+  compara("lote7-esperado.json", await page.evaluate(fotoLote2, LOTE7), 130, "lote 7: classe, via, RENAME, apresentações, doses, linhas de conduta e receitas dos 14 itens batem com o conteúdo revisado");
+  compara("lote7-textos.json", await page.evaluate(fotoTextosLote3, LOTE7), 100, "lote 7: indicação, cuidados, fonte, não verificado e nomes comerciais batem com o conteúdo revisado");
+  const r = await page.evaluate(([L, EXATO, OBS, RX, PESO, IND, SUSX]) => {
+    const sai = {};
+    const adu = n => ADULTO.filter(x => x.nome === n)[0];
+    const todos = L.INJ.concat(L.ALTA);
+    sai.faltam = todos.filter(n => ADULTO.filter(x => x.nome === n).length !== 1);
+    if (sai.faltam.length) return sai;
+    const la = (n, w) => linhasPS(efetivo(adu(n)), w);
+    /* 2) Conteúdo escrito à mão */
+    sai.exato = [];
+    todos.forEach(n => { const m0 = adu(n), e = EXATO[n], v = [m0.via, m0.apres, m0.fx.map(x => x.join(": ")).join(" | "), la(n, 70).join(" | "), marcasDe(m0).join(", ")];
+      if (!e) { sai.exato.push(n + ": sem linha escrita à mão"); return; }
+      ["via", "apresentação", "faixa de dose", "linhas de conduta", "nomes comerciais"].forEach((c, k) => { if (v[k] !== e[k]) sai.exato.push(n + " (" + c + "): veio «" + v[k].slice(0, 160) + "»"); }); });
+    sai.nExato = Object.keys(EXATO).length;
+    sai.obs = []; sai.nObs = 0;
+    todos.forEach(n => (OBS[n] || [n + ": sem trechos"]).forEach(t => { sai.nObs++; if (adu(n).obs.indexOf(t) < 0) sai.obs.push(n + ": falta «" + t + "»"); }));
+    sai.rx = L.ALTA.filter(n => { const x = adu(n).rx; return !x || x.nome + " [" + (x.ctrl || "") + "] " + x.opc.map(o => o[0] + " => " + o[1]).join(" | ") !== RX[n] || (x.uso || "ORAL") !== "ORAL"; });
+    sai.ind = []; sai.nInd = 0;
+    Object.keys(IND).forEach(n => IND[n].forEach(t => { sai.nInd++; if ((adu(n).ind || "").indexOf(t) < 0) sai.ind.push(n + ": falta «" + t + "»"); }));
+    sai.susExato = Object.keys(SUSX).filter(n => adu(n).sus !== SUSX[n]).map(n => n + ": «" + adu(n).sus + "»");
+    sai.susFixo = todos.filter(n => !(n in SUSX) && ["não consta na RENAME 2024; compra hospitalar.", "o injetável não consta na RENAME 2024; compra hospitalar."].indexOf(adu(n).sus) < 0);
+    sai.peso = PESO.filter(p => la(p[0], p[1])[p[2]] !== p[3]).map(p => p[0] + " a " + p[1] + " kg: veio «" + la(p[0], p[1])[p[2]] + "»");
+    /* 3) Estrutura */
+    sai.cats = L.INJ.map(n => adu(n).cat).filter((c, k, a) => a.indexOf(c) === k).join(" | ") + " // " + L.ALTA.map(n => adu(n).cat).filter((c, k, a) => a.indexOf(c) === k).join(" | ");
+    sai.injComRx = L.INJ.filter(n => adu(n).rx || adu(n).aps);
+    sai.semLinha = L.INJ.filter(n => !temPS(adu(n))).concat(L.ALTA.filter(n => temPS(adu(n))).map(n => n + " (oral com linha)"));
+    sai.pedePeso = todos.filter(n => precisaPeso(adu(n))).join(" | ");
+    sai.kg = todos.filter(n => adu(n).kg).join(" | ");
+    sai.semPeso = la("Polimixina B", null).length + "/" + la("Sulfametoxazol + trimetoprima injetável", null).length;
+    sai.emerg = todos.filter(n => ehEmerg(adu(n).cat));
+    sai.vazios = todos.filter(n => { const m0 = adu(n); return !(m0.ind && m0.obs && m0.fonte && m0.sus && m0.fx && m0.fx.length); });
+    sai.sus = todos.map(n => { const s = adu(n).sus; return /^não consta na RENAME 2024; compra hospitalar\.$/.test(s) ? "H" : /^o injetável não consta na RENAME 2024; compra hospitalar\.$/.test(s) ? "I" : /Estratégico/.test(s) && /Básico/.test(s) ? "BE" : /componente Estratégico/.test(s) ? "E" : /componente Básico/.test(s) ? "B" : "?"; }).join("");
+    sai.tags = todos.filter(n => (adu(n).tags || []).length).map(n => n + "=" + adu(n).tags.join(";")).join(" | ");
+    /* Colchete na linha = volume ou tempo a confirmar; só pode existir em item que declara o que não foi verificado */
+    sai.nv = todos.filter(n => adu(n).nv).join(" | ");
+    sai.colchete = todos.filter(n => la(n, 70).some(l => /\[/.test(l))).join(" | ");
+    const OK_ITEM = ["cat", "nome", "via", "apres", "sus", "fonte", "nv", "ind", "fx", "tags", "obs", "rx", "ps", "kg", "chave"], OK_RX = ["nome", "ctrl", "opc"];
+    sai.camposFora = [];
+    todos.forEach(n => { const m0 = adu(n); Object.keys(m0).forEach(k => { if (OK_ITEM.indexOf(k) < 0) sai.camposFora.push(n + ": " + k); }); if (m0.rx) Object.keys(m0.rx).forEach(k => { if (OK_RX.indexOf(k) < 0) sai.camposFora.push(n + " (receita): " + k); }); });
+    const pos = todos.map(n => ADULTO.indexOf(adu(n)));
+    sai.ordem = ADULTO[pos[0] - 1].nome + " > " + L.INJ.filter((n, k) => k > 0 && pos[k] !== pos[k - 1] + 1).join(",") + " // " + ADULTO[pos[L.INJ.length] - 1].nome + " > " + L.ALTA.filter((n, k) => k > 0 && pos[L.INJ.length + k] !== pos[L.INJ.length + k - 1] + 1).join(",");
+    sai.n = MEDS.length + "/" + TOPICOS.length + "/" + ADULTO.length;
+    sai.nCats = ADULTO.map(m => m.cat).filter((c, k, a) => a.indexOf(c) === k).length;
+    sai.marcasOrfas = Object.keys(MARCAS).filter(k => !ADULTO.some(m => m.nome === k) && !MEDS.some(m => m.nome === k) && !TOPICOS.some(t => t[0] === k));
+    const acha = q => ADULTO.filter(m0 => casaBusca(q, m0.nome, textoItem(m0), marcasDe(m0).join(" "))).map(m0 => m0.nome).join("; ");
+    /* O que o fármaco não cobre fica no aviso, fora da indicação: a busca da Ficha (que lê a indicação) não pode trazê-lo para esse germe ou foco */
+    const naFicha = (q, n) => buscarPS(q, 70).some(x => x.item === n) ? q + " traz " + n : "";
+    sai.fichaNeg = [naFicha("pseudomonas", "Ertapenem"), naFicha("acinetobacter", "Ertapenem"), naFicha("itu", "Moxifloxacino"), naFicha("urinaria", "Moxifloxacino"), naFicha("gram-negativos", "Linezolida injetável")].filter(Boolean).join("; ");
+    /* Busca da lista (vale para os orais, que não têm linha de conduta): não acha pelo que o fármaco não cobre e segue achando pelo que cobre */
+    const acha2 = q => ADULTO.filter(m0 => casaBusca(q, m0.nome, textoItem(m0), marcasDe(m0).join(" "))).map(m0 => m0.nome);
+    const NEG = [["pseudomonas", "Ertapenem"], ["acinetobacter", "Ertapenem"], ["urinaria", "Moxifloxacino"], ["itu", "Moxifloxacino"], ["gram-negativos", "Linezolida"], ["gram-negativos", "Linezolida injetável"], ["negativos", "Linezolida"]];
+    const POS = [["pneumonia", "Ertapenem"], ["pele", "Ertapenem"], ["urinaria", "Ertapenem"], ["invanz", "Ertapenem"], ["pneumonia", "Moxifloxacino"], ["sinusite", "Moxifloxacino"], ["pneumonia", "Linezolida"], ["pele", "Linezolida injetável"]];
+    sai.listaNeg = NEG.filter(c => acha2(c[0]).indexOf(c[1]) >= 0).map(c => c[0] + " traz " + c[1]).concat(POS.filter(c => acha2(c[0]).indexOf(c[1]) < 0).map(c => c[0] + " não traz " + c[1])).join("; ");
+    sai.indNeg = todos.filter(n => /(^|[^a-zà-ú])(não|sem indicação)([^a-zà-ú]|$)/i.test(adu(n).ind.replace(/quando não há via oral|sinusite sem alternativa/g, ""))).join("; ");
+    const NV = { "Imipenem + cilastatina": "50 mg/kg/dia", "Polimixina B": "acima de cerca de 830.000 UI por dose, 500 mL ficam mais concentrados", "Sulfametoxazol + trimetoprima injetável": "os 60–90 min são do rótulo americano, e a cópia da bula brasileira fala em 30–60 min" };
+    sai.nv2 = Object.keys(NV).filter(n => (adu(n).nv || "").indexOf(NV[n]) < 0).concat(adu("Ertapenem").fonte.indexOf("bula profissional do Invanz (MSD, 04/2026)") < 0 ? ["fonte do ertapenem"] : []).join("; ");
+    sai.busca = ["invanz", "targocid", "zyvox", "adiloz", "polixil b", "bac-sulfitrin", "avalox", "doclaxin", "keroxime", "tiepem", "kefadim", "clafordil", "moxicris", "teiplan"].map(q => q + " = " + acha(q)).join(" | ");
+    /* 4) Sulfametoxazol + trimetoprima, de 30 a 300 kg (a faixa que a tela aceita), de meio em meio quilo: a conta é refeita aqui, sem usar a função do aplicativo */
+    const num = s => parseFloat(s.replace(/\./g, "").replace(",", "."));
+    sai.smx = []; sai.nSmx = 0; sai.poli = []; sai.nPoli = 0;
+    const reP = /^SULFAMETOXAZOL \+ TRIMETOPRIMA ([\d,]+) ML \(([\d,]+) AMP; (\d{1,3}(?:\.\d{3})*) MG DE TRIMETOPRIMA; ([\d,]+) MG\/KG\/DIA(: DOSE DA DIRETRIZ; O RÓTULO AMERICANO LIMITA A 960 MG\/DIA)?\) \+ SG 5% (\d{1,3}(?:\.\d{3})*) ML EV EM 60–90 MIN, DE 8\/8 H \(PNEUMOCISTOSE\)$/;
+    const reU = /^SULFAMETOXAZOL \+ TRIMETOPRIMA ([\d,]+) ML \(([\d,]+) AMP; (\d{1,3}(?:\.\d{3})*) MG DE TRIMETOPRIMA; ([\d,]+) MG\/KG\/DIA(: TETO DE 960 MG\/DIA)?\) \+ SG 5% (\d{1,3}(?:\.\d{3})*) ML EV EM 60–90 MIN, DE 12\/12 H$/;
+    const reB = /^POLIMIXINA B (\d{1,3}(?:\.\d{3})*) UI \(12\.500 UI\/KG; (\d+) FR DE 500\.000 UI\) \+ SG 5% \[500 ML\] EV EM 60 MIN, DE 12\/12 H$/;
+    const reA = /^POLIMIXINA B (\d{1,3}(?:\.\d{3})*) UI \(ATAQUE DE 20\.000 UI\/KG, FORA DA BULA; (\d+) FR DE 500\.000 UI\) \+ SG 5% \[500 ML\] EV EM 60 MIN, DOSE ÚNICA; MANUTENÇÃO 12 H DEPOIS$/;
+    for (let w = 30; w <= 300; w += 0.5) {
+      const l = la("Sulfametoxazol + trimetoprima injetável", w), ruim = t => sai.smx.push(w + " kg: " + t);
+      if (l.length !== 2) { ruim(l.length + " linhas"); continue; }
+      [[reP, 3, 15], [reU, 2, 9]].forEach((c, k) => { const m = c[0].exec(l[k]); sai.nSmx++;
+        if (!m) { ruim("linha " + k + " fora do formato: " + l[k]); return; }
+        const mL = num(m[1]), amp = num(m[2]), d = num(m[3]), dia = num(m[4]), aviso = !!m[5], sg = num(m[6]), n = c[1], alvo = c[2] * w / n;
+        if (d % 40 !== 0 || d < 40) ruim("linha " + k + ": " + d + " mg não é múltiplo de meia ampola");
+        if (Math.abs(mL - d / 16) > 1e-9 || Math.abs(amp - mL / 5) > 1e-9) ruim("linha " + k + ": " + mL + " mL ou " + amp + " amp não batem com " + d + " mg (16 mg/mL; ampola de 5 mL)");
+        if (Math.abs(dia - d * n / w) > 0.05 + 1e-9) ruim("linha " + k + ": mg/kg/dia escrito " + dia + ", real " + (d * n / w).toFixed(2));
+        if (sg % 25 !== 0 || sg < mL * 25 - 1e-9 || sg - mL * 25 >= 25) ruim("linha " + k + ": " + sg + " mL de glicose para " + mL + " mL (125 mL por ampola, arredondado para cima a 25 mL)");
+        if (k === 0) {   /* pneumocistose: o menor múltiplo de 40 mg que não fica abaixo de 15 mg/kg/dia; nunca acima de 20 */
+          if (d < alvo - 1e-9 || d - 40 >= alvo - 1e-9) ruim("pneumocistose: " + d + " mg por dose para alvo de " + alvo.toFixed(1));
+          if (d * 3 / w < 15 - 1e-9 || d * 3 / w > 20 + 1e-9) ruim("pneumocistose: " + (d * 3 / w).toFixed(2) + " mg/kg/dia fora de 15–20");
+          if (aviso !== (d * 3 > 960)) ruim("pneumocistose: aviso do máximo do rótulo " + (aviso ? "sobrando" : "faltando") + " com " + d * 3 + " mg/dia");
+        } else {         /* urinária: o múltiplo de 40 mg mais próximo de 9 mg/kg/dia, sem passar de 480 mg por dose */
+          if (d > 480) ruim("urinária: " + d + " mg por dose passa do teto de 480 mg");
+          if (alvo <= 480 ? Math.abs(d - alvo) > 20 + 1e-9 : d !== 480) ruim("urinária: " + d + " mg por dose para alvo de " + alvo.toFixed(1));
+          if (aviso !== (alvo > 500)) ruim("urinária: aviso de teto " + (aviso ? "sobrando" : "faltando") + " com alvo de " + alvo.toFixed(1));
+          if (w >= 40 && alvo <= 480 && (d * 2 / w < 8 - 1e-9 || d * 2 / w > 10 + 1e-9)) ruim("urinária: " + (d * 2 / w).toFixed(2) + " mg/kg/dia fora de 8–10");
+        } });
+      /* Polimixina B: 12.500 UI/kg por dose, arredondada para baixo a 50.000 UI; o dia fica entre 15.000 e 25.000 UI/kg */
+      const b = la("Polimixina B", w), mb = b.length === 2 && reB.exec(b[1]), ma = b.length === 2 && reA.exec(b[0]); sai.nPoli++;
+      if (!mb || !ma) { sai.poli.push(w + " kg: fora do formato: " + b.join(" | ")); continue; }
+      const u = num(mb[1]), fr = +mb[2];
+      if (u % 50000 !== 0 || u > 12500 * w + 1e-6 || u <= 12500 * w - 50000) sai.poli.push(w + " kg: " + u + " UI por dose (12.500 UI/kg = " + 12500 * w + ")");
+      if (u * 2 / w > 25000 + 1e-6 || u * 2 / w < 15000) sai.poli.push(w + " kg: " + (u * 2 / w).toFixed(0) + " UI/kg/dia fora de 15.000–25.000");
+      if (fr !== Math.ceil(u / 500000)) sai.poli.push(w + " kg: " + fr + " frasco(s) para " + u + " UI");
+      /* Ataque do consenso: 20.000 UI/kg em dose única, para cima a 50.000 UI (nunca abaixo de 20.000 nem acima de 25.000 UI/kg) */
+      const ua = num(ma[1]);
+      if (ua % 50000 !== 0 || ua < 20000 * w - 1e-6 || ua >= 20000 * w + 50000 || ua > 25000 * w || +ma[2] !== Math.ceil(ua / 500000)) sai.poli.push(w + " kg: ataque de " + ua + " UI em " + ma[2] + " frasco(s) (20.000 UI/kg = " + 20000 * w + ")");
+    }
+    /* 5) Receita real com os três orais */
+    const SEL = ["A:Linezolida", "A:Moxifloxacino", "A:Rifampicina — contato de meningite"];
+    SEL.forEach(k => { selecionados[k] = true; });
+    sai.partes = partesReceita(70, null).map(p => p.titulo + " :: " + p.texto);
+    SEL.forEach(k => delete selecionados[k]);
+    return sai;
+  }, [LOTE7, LOTE7_EXATO, LOTE7_OBS, LOTE7_RX, LOTE7_PESO, LOTE7_IND, LOTE7_SUS]);
+  checa("lote 7: os 14 itens existem, uma vez cada", r.faltam.length === 0, r.faltam.join(", "));
+  if (r.faltam.length) { await page.close(); return; }
+  checa("lote 7: via, apresentação, faixas de dose, linhas de conduta a 70 kg e nomes comerciais iguais ao que foi escrito à mão a partir das fontes", r.exato.length === 0 && r.nExato === 14, r.exato.slice(0, 4).join(" || "));
+  checa("lote 7: preparo, tempo de infusão, ajuste renal e contraindicações seguem nos cuidados", r.obs.length === 0 && r.nObs === 106, r.nObs + " trechos; " + r.obs.slice(0, 5).join(" || "));
+  checa("lote 7: a quem cada fármaco se destina segue na indicação", r.ind.length === 0 && r.nInd === 6, r.nInd + " trechos; " + r.ind.join(" || "));
+  checa("lote 7: texto da RENAME igual ao escrito à mão nos 6 itens que não usam a frase padrão, e frase padrão nos outros 8", r.susExato.length === 0 && r.susFixo.length === 0, r.susExato.concat(r.susFixo).join(" || "));
+  checa("lote 7: receitas dos três orais (nome, antimicrobiano, opções e uso oral) iguais ao escrito à mão", r.rx.length === 0, r.rx.join(", "));
+  checa("lote 7: linhas por peso de polimixina B e sulfametoxazol + trimetoprima iguais às escritas à mão", r.peso.length === 0, r.peso.join(" || "));
+  checa("lote 7: os 11 injetáveis ficam em Antibióticos injetáveis e os 3 orais em Anti-infecciosos orais, fora das classes de emergência", r.cats === "Antibióticos injetáveis // Anti-infecciosos orais" && r.emerg.length === 0, r.cats + " / " + r.emerg.join(", "));
+  checa("lote 7: injetável tem linha de conduta e não tem receita nem apresentações; oral tem receita e não tem linha", r.injComRx.length === 0 && r.semLinha.length === 0, r.injComRx.join(", ") + " / " + r.semLinha.join(", "));
+  checa("lote 7: só polimixina B e sulfametoxazol + trimetoprima dependem do peso, e sem peso não geram linha", r.pedePeso === "Polimixina B | Sulfametoxazol + trimetoprima injetável" && r.kg === r.pedePeso && r.semPeso === "0/0", r.pedePeso + " / " + r.kg + " / " + r.semPeso);
+  checa("lote 7: nenhum item sem indicação, cuidados, fonte, RENAME ou faixa de dose", r.vazios.length === 0, r.vazios.join(", "));
+  checa("lote 7: situação na RENAME 2024 de cada item (cefotaxima e sulfametoxazol + trimetoprima no Básico; linezolida e moxifloxacino oral no Estratégico; rifampicina nos dois; moxifloxacino e amoxicilina + clavulanato só o injetável fora; os demais fora)", r.sus === "HBHIHHHEHBIEEBE", r.sus);
+  checa("lote 7: avisos em destaque: o que ertapenem, linezolida e moxifloxacino oral não cobrem e a unidade da dose em imipenem, polimixina B e sulfametoxazol + trimetoprima", r.tags === "Ertapenem=Não cobre Pseudomonas, Acinetobacter, enterococo nem estafilococo resistente à meticilina | Imipenem + cilastatina=Dose escrita em imipenem | Linezolida injetável=Não age contra Gram-negativos | Polimixina B=10.000 UI = 1 mg de polimixina B; 1 frasco = 500.000 UI | Sulfametoxazol + trimetoprima injetável=Dose em mg de trimetoprima: 1 ampola de 5 mL = 80 mg | Linezolida=Não age contra Gram-negativos | Moxifloxacino=Não usar em infecção urinária" && r.fichaNeg === "" && r.listaNeg === "" && r.indNeg === "", r.tags + " / " + r.fichaNeg + " / " + r.listaNeg + " / " + r.indNeg);
+  checa("lote 7: o que cada item declara como não verificado e a data da bula do ertapenem seguem como escritos à mão", r.nv2 === "", r.nv2);
+  checa("lote 7: volume entre colchetes só na polimixina B, que declara o que não foi verificado; imipenem e sulfametoxazol + trimetoprima declaram outro ponto", r.colchete === "Polimixina B" && r.nv === "Imipenem + cilastatina | Polimixina B | Sulfametoxazol + trimetoprima injetável", r.colchete + " / " + r.nv);
+  checa("lote 7: nenhum campo fora dos que a fotografia e as listas conferem", r.camposFora.length === 0, r.camposFora.join("; "));
+  checa("lote 7: os injetáveis entram juntos depois da azitromicina injetável e os orais depois do itraconazol, na ordem revisada", r.ordem === "Azitromicina injetável >  // Itraconazol > ", r.ordem);
+  checa("lote 7: o adulto passa de 340 para 354 itens, sem classe nova (28); Pediatria (126) e tópicos (13) não mudam (item novo entra na lista LOTE7 e na fotografia)", r.n === "126/13/354" && r.nCats === 28, r.n + " / " + r.nCats);
+  checa("lote 7: nenhuma chave de nome comercial sem item correspondente", r.marcasOrfas.length === 0, r.marcasOrfas.join(", "));
+  checa("lote 7: a busca pelo nome comercial acha o item certo (Avalox só no comprimido; Zyvox só na bolsa; Adiloz só no comprimido)", r.busca === "invanz = Ertapenem | targocid = Teicoplanina | zyvox = Linezolida injetável | adiloz = Linezolida | polixil b = Polimixina B | bac-sulfitrin = Sulfametoxazol + trimetoprima injetável | avalox = Moxifloxacino | doclaxin = Amoxicilina + clavulanato injetável | keroxime = Cefuroxima injetável | tiepem = Imipenem + cilastatina | kefadim = Ceftazidima | clafordil = Cefotaxima | moxicris = Moxifloxacino injetável | teiplan = Teicoplanina", r.busca);
+  checa("lote 7, sulfametoxazol + trimetoprima de 30 a 300 kg: dose em meias ampolas, mL, ampolas, mg/kg/dia e glicose batem com a conta refeita; pneumocistose nunca abaixo de 15 nem acima de 20 mg/kg/dia, com aviso quando passa de 960 mg/dia; urinária entre 8 e 10 mg/kg/dia de 40 kg até o teto de 480 mg por dose (abaixo de 40 kg a meia ampola não deixa: a linha mostra o valor real)", r.smx.length === 0 && r.nSmx === 1082, r.nSmx + " linhas; " + r.smx.slice(0, 4).join(" || "));
+  checa("lote 7, polimixina B de 30 a 300 kg: 12.500 UI/kg por dose arredondada para baixo a 50.000 UI, dia entre 15.000 e 25.000 UI/kg, ataque de 20.000 UI/kg em dose única (para cima, entre 20.000 e 25.000 UI/kg) e número de frascos certo", r.poli.length === 0 && r.nPoli === 541, r.nPoli + " pesos; " + r.poli.slice(0, 4).join(" || "));
+  checa("lote 7, receita: os três orais saem em uma parte só, como uso oral, na ordem da lista", r.partes.length === 1 && r.partes[0] === "Receita :: USO ORAL\n\n1) Linezolida 600 mg, comprimido\n   Tomar 1 comprimido por via oral de 12 em 12 horas por 10 dias.\n\n2) Cloridrato de moxifloxacino 400 mg, comprimido\n   Tomar 1 comprimido por via oral 1 vez ao dia por 7 dias.\n\n3) Rifampicina 300 mg, cápsula\n   Tomar 2 cápsulas (600 mg) por via oral, em jejum, de 12 em 12 horas por 2 dias (4 doses; 8 cápsulas).", JSON.stringify(r.partes));
+  /* Na tela */
+  await page.click("#modoAdu");
+  await page.fill("#busca", "polixil b"); await page.waitForTimeout(250);
+  let c = await item(page, /^Polimixina B/);
+  let t = await c.innerText();
+  checa("polimixina B na tela, sem peso: nomes comerciais, pedido de peso e aviso da unidade, sem linha de conduta", (await c.locator(".marcas").innerText()) === "Nomes comerciais: Polixil B, Poly B, Polycid, Spox (confira forma e concentração)." && /Digite o peso para calcular a dose/.test(t) && /Digite o peso \(30 a 300 kg\) para gerar a linha da conduta/.test(t) && /10\.000 UI = 1 mg de polimixina B/.test(t) && (await c.locator(".pslinha").count()) === 0, t.slice(0, 500));
+  await page.fill("#peso", "70"); await page.waitForTimeout(250);
+  c = await item(page, /^Polimixina B/);
+  checa("polimixina B na tela, 70 kg: linhas de ataque (1.400.000 UI) e de manutenção (850.000 UI) com o volume entre colchetes, botão de conduta e nenhum de receita", /POLIMIXINA B 1\.400\.000 UI \(ATAQUE DE 20\.000 UI\/KG, FORA DA BULA; 3 FR DE 500\.000 UI\) \+ SG 5% \[500 ML\] EV EM 60 MIN, DOSE ÚNICA; MANUTENÇÃO 12 H DEPOIS/.test(await c.innerText()) && /POLIMIXINA B 850\.000 UI \(12\.500 UI\/KG; 2 FR DE 500\.000 UI\) \+ SG 5% \[500 ML\] EV EM 60 MIN, DE 12\/12 H/.test(await c.innerText()) && (await c.locator(".bloco button", { hasText: "+ Conduta" }).count()) === 1 && (await c.locator(".bloco button", { hasText: "+ Receita" }).count()) === 0 && /Não verificado em fonte: volume de diluente por dose/.test(await c.innerText()), (await c.innerText()).slice(0, 600));
+  await page.fill("#busca", "bac-sulfitrin"); await page.waitForTimeout(250);
+  c = await item(page, /^Sulfametoxazol \+ trimetoprima injetável/);
+  t = await c.innerText();
+  checa("sulfametoxazol + trimetoprima injetável na tela, 70 kg: aviso da dose em trimetoprima, linha de pneumocistose com aviso de que a dose da diretriz passa do máximo do rótulo e linha urinária", /Dose em mg de trimetoprima: 1 ampola de 5 mL = 80 mg/.test(t) && /22,5 ML \(4,5 AMP; 360 MG DE TRIMETOPRIMA; 15,4 MG\/KG\/DIA: DOSE DA DIRETRIZ; O RÓTULO AMERICANO LIMITA A 960 MG\/DIA\) \+ SG 5% 575 ML EV EM 60–90 MIN, DE 8\/8 H \(PNEUMOCISTOSE\)/.test(t) && /20 ML \(4 AMP; 320 MG DE TRIMETOPRIMA; 9,1 MG\/KG\/DIA\) \+ SG 5% 500 ML EV EM 60–90 MIN, DE 12\/12 H/.test(t) && (await c.locator(".marcas").innerText()) === "Nomes comerciais: Bac-Sulfitrin (confira forma e concentração).", t.slice(0, 900));
+  await c.locator(".bloco button", { hasText: "+ Conduta" }).click();
+  checa("sulfametoxazol + trimetoprima: a linha de pneumocistose entra na conduta da Ficha", /SULFAMETOXAZOL \+ TRIMETOPRIMA 22,5 ML \(4,5 AMP; 360 MG DE TRIMETOPRIMA; 15,4 MG\/KG\/DIA: DOSE DA DIRETRIZ; O RÓTULO AMERICANO LIMITA A 960 MG\/DIA\) \+ SG 5% 575 ML EV EM 60–90 MIN, DE 8\/8 H \(PNEUMOCISTOSE\)/.test(await page.evaluate(() => ficha.cd)), await page.evaluate(() => ficha.cd));
+  await page.fill("#busca", "invanz"); await page.waitForTimeout(250);
+  c = await item(page, /^Ertapenem/);
+  t = await c.innerText();
+  checa("ertapenem na tela: achado pela marca, com as duas linhas (IV e IM), ajuste renal e sem botão de receita", (await c.locator(".marcas").innerText()) === "Nomes comerciais: Invanz (confira forma e concentração)." && /ERTAPENEM 1 G \(1 FR \+ AD 10 ML\) \+ SF 0,9% 50 ML EV EM 30 MIN, 1X\/DIA/.test(t) && /LIDOCAÍNA 1% SEM VASOCONSTRITOR 3,2 ML\) IM PROFUNDA/.test(t) && /500 mg 1 vez ao dia/.test(t) && (await c.locator(".bloco button", { hasText: "+ Receita" }).count()) === 0, t.slice(0, 700));
+  await page.fill("#busca", "moxifloxacino"); await page.waitForTimeout(250);
+  const nomes = (await page.locator("#rol .it .nm").allInnerTexts()).join(" | ");
+  c = await item(page, /^Moxifloxacino injetável/);
+  checa("moxifloxacino na busca: comprimido, injetável e colírio; o injetável aparece só com a marca da bolsa (Moxicris), sem as marcas do comprimido", nomes === "Moxifloxacino | Moxifloxacino injetável | Moxifloxacino colírio" && (await c.locator(".marcas").innerText()) === "Nomes comerciais: Moxicris (confira forma e concentração)." && /MOXIFLOXACINO 400 MG \(1 BOLSA DE 250 ML\) EV EM 60 MIN, 1X\/DIA/.test(await c.innerText()), nomes + " / " + (await c.innerText()).slice(0, 300));
+  await page.fill("#busca", "adiloz"); await page.waitForTimeout(250);
+  c = await item(page, /^Linezolida/);
+  checa("linezolida oral na tela: achada pela marca Adiloz, com botão de receita e sem linha de conduta", (await c.locator(".marcas").innerText()) === "Nomes comerciais: Adiloz (confira forma e concentração)." && (await c.locator(".bloco button", { hasText: "+ Receita" }).count()) === 1 && (await c.locator(".pslinha").count()) === 0, (await c.innerText()).slice(0, 400));
+  await c.locator(".bloco button", { hasText: "+ Receita" }).click();
+  const rx = await page.inputValue("#rxTexto");
+  checa("linezolida oral: a receita sai como uso oral, 1 comprimido de 12 em 12 horas por 10 dias", rx === "USO ORAL\n\n1) Linezolida 600 mg, comprimido\n   Tomar 1 comprimido por via oral de 12 em 12 horas por 10 dias.", JSON.stringify(rx));
+  checa("lote 7 sem erro de JavaScript", erros.length === 0, erros.join(" | "));
+  await page.close();
+}
+
+const testes = [testeBase, testePS, testeConduta, testeMarcar, testeReceitaAdulto, testeDesempenho, testeFase2Dados, testeFase2Tela, testeFase2Emergencia, testeRevisaoFinal, testeDengue, testeRedesenho, testeRevisaoRedesenho, testeGruposAdulto, testeTema, testeReceitaPartes, testeNovoPaciente, testePendencias, testeMarcas, testeRevisaoE1, testeEscalas, testeMedsE2, testeRevisaoE2, testeNomeIcone, testeCriticos, testeEntradas, testeInfusoesTeto, testeEscalasCoerencia, testeDosesMedias, testeReceitaEditada, testeRevisao2, testeLote1, testeLote2, testeLote3, testeLote4, testeLote5, testeLote6, testeLote7]
   .filter(t => !process.env.SO || process.env.SO.split(",").indexOf(t.name) >= 0);   // SO=testeX,testeY roda só esses
 
 (async () => {

@@ -950,3 +950,63 @@ Não verificado em fonte:
 - Amicacina em dose única diária na criança. Aciclovir a 20 mg/kg no herpes neonatal (diretriz não aberta).
 - Doxiciclina: uniformidade da dose ao dar parte do comprimido dissolvido.
 - Safari e iPhone real (os testes rodam em Chromium).
+
+# Lote 7 de medicamentos: antimicrobianos de adulto (20/12/2026)
+
+Origem: o mesmo pedido de 20/12 (ampliar o catálogo em lotes). Entram 14 antimicrobianos no adulto (que passa de 340 a 354 itens, sem classe nova): 11 injetáveis com botão de conduta e 3 orais com receita. A Pediatria (126) e os tópicos (13) não mudam.
+
+## Medicamentos novos
+
+- **Antibióticos injetáveis (11)**: ceftazidima, cefotaxima, cefuroxima, amoxicilina + clavulanato, ertapenem, imipenem + cilastatina, teicoplanina, linezolida, polimixina B, sulfametoxazol + trimetoprima e moxifloxacino. Cada um com preparo, tempo de infusão, ajuste renal e incompatibilidades nos cuidados.
+- **Anti-infecciosos orais (3)**: linezolida 600 mg, moxifloxacino 400 mg e rifampicina para contato de meningite (doença meningocócica e Haemophilus influenzae b), os três com receita de antimicrobiano.
+- **Linhas pelo peso**: polimixina B (ataque de 20.000 UI/kg, do consenso internacional de 2019 e fora da bula, arredondado para cima; manutenção de 12.500 UI/kg de 12/12 h, arredondada para baixo; passos de 50.000 UI) e sulfametoxazol + trimetoprima (em meias ampolas; pneumocistose a 15 mg/kg/dia de trimetoprima de 8/8 h, urinária a 9 mg/kg/dia de 12/12 h com teto de 480 mg por dose; glicose 5% a 125 mL por ampola).
+- **Nomes comerciais**: só marcas com registro ativo na Anvisa em 20/12/2026 (Fortaz, Claforan, Zinacef e Tienam estão inativos e não entram). Zyvox, Lynoz e Lizbi ficam só na bolsa; Adiloz só no comprimido; Avalox, Praiva, Neumosin e Madun só no comprimido; Moxicris só na bolsa.
+- **Avisos em destaque**: ertapenem não cobre Pseudomonas, Acinetobacter, enterococo nem estafilococo resistente à meticilina; linezolida não age contra Gram-negativos; moxifloxacino oral não serve para infecção urinária. Ficam no aviso e fora da indicação, para a busca não trazer o fármaco justamente pelo que ele não cobre.
+
+## Revisão independente
+
+Três revisores sem acesso à conversa (dois de conteúdo contra as fontes, um de código e testes). Nenhum erro de dose, preparo ou contraindicação. Corrigido:
+
+- Ceftazidima: entraram o preparo (10 mL; IV direta em 3 a 5 min ou 50–100 mL em 15 a 30 min), os cortes renais e as incompatibilidades, pela bula profissional do Ceftazidon; saíram os colchetes da linha.
+- Cefotaxima: o corte renal de 20 mL/min é do rótulo americano (a bula brasileira só reduz abaixo de 10); "pelo menos 10 mL" por frasco.
+- Amoxicilina + clavulanato: a bula do Doclaxin manda reconstituir com 10 mL (a do Clavulin IV, 20 mL); preparo do frasco de 600 mg.
+- Ertapenem: espectro conferido no texto europeu (seção 5.1); via IM contraindicada no choque, no bloqueio cardíaco grave e na alergia a anestésico do tipo amida; evitar com ácido valproico.
+- Imipenem: redução em proporção ao peso abaixo de 70 kg; esquema renal em frascos inteiros (germe sensível e intermediário); ganciclovir; lactato; linha de 1 g deixa claro que são 200 mL em 40–60 min.
+- Teicoplanina: as linhas lembram os 6 mg/kg acima de 85 kg; faixa do texto europeu para osso, articulação e endocardite; marca Teiplan.
+- Linezolida: contraindicação com inibidor da MAO; incompatibilidade com ceftriaxona.
+- Polimixina B: dose de ataque e tempo de 1 hora, do consenso de 2019 (Tsuji et al., doi 10.1002/phar.2209); a frase renal da bula ganhou a ressalva de que o consenso não reduz.
+- Sulfametoxazol + trimetoprima: o aviso da linha passou a dizer "dose da diretriz; o rótulo americano limita a 960 mg/dia", para não induzir a reduzir; hipercalemia, ácido folínico, metilprednisolona IV, durações.
+- Moxifloxacino: contraindicações no injetável; marca Moxicris; intervalo de antiácido atribuído ao rótulo americano; saiu a doença inflamatória pélvica, que não tinha indicação nem receita.
+- Rifampicina: ceftriaxona 1 g por 2 dias para gestante contato de Haemophilus (nota da SMS-SP); quem recebe no Haemophilus; profissional de saúde.
+- Busca: ertapenem aparecia para "pseudomonas" e moxifloxacino para "itu" (a busca lê a indicação); resolvido com os avisos em destaque.
+- Teste: 30 alterações propositais passavam (6 de código, 24 de conteúdo regravado junto com a fotografia); viraram trechos escritos à mão, varredura até 300 kg e ponto de milhar obrigatório.
+
+## Segunda revisão independente (das correções)
+
+Um revisor, só do diff das correções: nenhum erro; 7 imprecisões corrigidas (ataque da polimixina arredondado para cima e posto como primeira linha, com "manutenção 12 h depois"; esquema renal do imipenem para germe intermediário; Haemophilus em creche; regra do profissional de saúde é da doença meningocócica; "acompanhar a creatinina" na dose alta de teicoplanina; 14 dias na urinária). 11 alterações propositais ainda passavam com a fotografia regravada e viraram verificação.
+
+## Testes
+
+- `testeLote7` (34 verificações): fotografias em `tests/lote7-esperado.json` e `tests/lote7-textos.json`; via, apresentação, faixas, linhas a 70 kg e marcas escritas à mão para os 14 itens; 106 trechos dos cuidados; receitas dos 3 orais; conta refeita de 30 a 300 kg para polimixina B e sulfametoxazol + trimetoprima; buscas que devem e que não devem achar; telas.
+- Quatro verificações antigas mudaram: a busca "amoxicilina clavulanato" agora acha a oral e a injetável; a contagem do adulto passou de 340 a 354 nos testes dos lotes 4, 5 e 6.
+- Suíte inteira: 659 verificações.
+
+## Ficou como está
+
+- Pneumocistose: a linha segue a diretriz (15 mg/kg/dia, sem teto) e passa do máximo do rótulo americano (960 mg/dia de trimetoprima) a partir de 65 kg, com aviso na própria linha. O volume de glicose é o do rótulo (70 kg: 575 mL de 8/8 h); a opção de 75 mL por ampola está nos cuidados.
+- Sulfametoxazol + trimetoprima urinária: entre 30 e 32 kg nenhuma meia ampola cai dentro de 8–10 mg/kg/dia; a linha mostra o valor real.
+- Polimixina B: volume de 500 mL entre colchetes (a bula só dá a proporção de 500.000 UI em 300–500 mL); sem teto absoluto de dose.
+- Amoxicilina + clavulanato: a linha usa 20 mL (bula do Clavulin IV); a diferença do Doclaxin está nos cuidados.
+- Teicoplanina: o item não pede peso; os 6 mg/kg acima de 85 kg vêm escritos na linha.
+- Tiepem, Imicil, Penexil (imipenem) e Moxicris têm registro ativo, mas não aparecem na tabela de preços da Anvisa.
+- O gerador das fotografias não fica no repositório.
+- Próximos lotes: infusões contínuas na Pediatria; anticonvulsivantes de manutenção na Pediatria; uso domiciliar (sulfato ferroso, polietilenoglicol, aciclovir oral, S. boulardii); montelucaste no adulto; simeticona da Pediatria; marcas herdadas com registro inativo (Adenocard, Solu-Medrol); itens antigos que citam GINA 2025 e GOLD 2026.
+
+Não verificado em fonte:
+
+- Bula brasileira de sulfametoxazol + trimetoprima injetável com a posologia (só cópia resumida, que fala em infusão de 30–60 min; o app usa os 60–90 min do rótulo americano).
+- Teto de 50 mg/kg/dia do imipenem na bula brasileira (lido só em cópia de agregador).
+- Consenso de polimixinas e diretriz de pneumocistose: lidos por ferramenta que resume a página, não no texto integral.
+- Limite de 7 dias para o ertapenem IM na bula brasileira (está só no rótulo americano). Bula profissional vigente do Targocid e do Zyvox.
+- Comercialização atual das marcas sem preço na tabela da Anvisa.
+- Safari e iPhone real (os testes rodam em Chromium).
