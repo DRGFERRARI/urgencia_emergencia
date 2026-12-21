@@ -491,6 +491,13 @@ const tetoDipirona = w => w < 9 ? 125 : w < 16 ? 250 : w < 24 ? 375 : w < 31 ? 5
 
 /* Racecadotrila em sachês, pelas faixas de peso da bula; o sachê de 30 mg é contraindicado em menores de 3 anos. */
 const doseRace = (w, i) => w < 9 ? "1 sachê de 10 mg" : w < 14 || (i != null && i < 36) ? "2 sachês de 10 mg" : w <= 27 ? "1 sachê de 30 mg" : "2 sachês de 30 mg";
+/* Lamotrigina na Pediatria (bula Lamictal dispersível, Tabela 3): [regime, mg/kg/dia nas semanas 1 e 2, nas semanas 3 e 4, [manutenção mín., máx. em mg/kg/dia, teto em mg/dia], tomadas,
+   teto das semanas 1–2 e 3–4 = dose do adulto na mesma fase (mg/dia)]. O comprimido não pode ser partido: a dose arredonda para baixo, para comprimidos inteiros de 5 mg por tomada. */
+const LAMO_PED = [["Com valproato", 0.15, 0.3, [1, 5, 200], 1, [12.5, 25]], ["Sem valproato nem indutor", 0.3, 0.6, [1, 10, 200], 1, [25, 50]], ["Com indutor, sem valproato", 0.6, 1.2, [5, 15, 400], 2, [50, 100]]];
+const lamoN = (mgkg, w, tom, teto) => Math.floor(Math.min(mgkg * w, teto) / tom / 5 + 1e-9);
+const lamoTxt = (mgkg, w, tom, teto) => { const n = lamoN(mgkg, w, tom, teto);
+  return n ? fmt(n * 5 * tom) + " mg/dia" + (tom > 1 ? ", em 2 tomadas de " + n * 5 + " mg (" + n + " cp de 5 mg cada)" : " (" + n + " cp de 5 mg)") : "abaixo de 1 cp de 5 mg" + (tom > 1 ? " por tomada" : "") + " (" + lamoMg(mgkg * w) + " mg/dia)"; };
+const lamoMg = x => fmtPeso(Math.floor(x * 100 + 1e-9) / 100);   // truncado: 4,999 mg não pode aparecer como 5 mg "abaixo de 1 comprimido de 5 mg"
 const MEDS = [
   /* ---------- Analgésicos / antitérmicos ---------- */
   { cat: "Analgésicos", nome: "Dipirona oral", via: "VO", unid: true,
@@ -1085,7 +1092,7 @@ const MEDS = [
   /* ---------- Inalatórios ---------- */
   { cat: "Inalatórios", nome: "Salbutamol spray — crise", via: "Inalatória", unid: true, tetoIdade: true, apres: "100 mcg/jato, com espaçador (máscara em < 4–5 anos)",
     fn: (w, i) => { const j = Math.min(i != null && i < 72 ? 6 : 10, Math.max(4, Math.round(w / 3)));
-      return [["Dose", j + " jatos (" + fmt(j * 100) + " mcg)"], ["Frequência", "até 3x, a cada 20–30 min"]]; },
+      return [["Dose", j + " jatos (" + fmt(j * 100) + " mcg)"], ["Frequência", "até 3x, a cada 20–30 min"]].concat(i == null || i >= 72 ? [["Crise leve (GINA 2026)", "4 jatos; se preciso, repetir 1 vez após 30–60 min"]] : []); },
     obs: "1 jato a cada 2–3 kg, com mínimo de 4 e máximo de 10 jatos (SBPT 2012). GINA 2026, mais conservadora: crise leve, 4 jatos, repetidos 1 vez após 30–60 min se preciso; moderada, 4–6 jatos; grave, 6–10 jatos a partir de 6 anos e 4–6 jatos até 5 anos (por isso o teto de 6 jatos até 5 anos); até 3 vezes, a cada 20–30 min. O excesso de β2 causa acidose lática. Um jato por vez, agitando o frasco.",
     fonte: "SBPT 2012; GINA 2026; RENAME 2024.",
     rx: { nome: "Sulfato de salbutamol 100 mcg/jato, aerossol — 1 frasco", uso: "INALATÓRIO",
@@ -1098,7 +1105,7 @@ const MEDS = [
     fn: w => { const g = Math.min(10, Math.max(1, Math.round(w / 3)));
       return [["Dose", g + " gotas (" + fmt(g * 0.25) + " mg)"], ["Frequência", "a cada 20 min, até 3x na 1ª hora"]]; },
     tags: ["Dose de protocolo, acima da bula"],
-    obs: "1 gota a cada 3 kg (máx. 10 gotas) é dose de diretriz (SBPT 2012). A bula é bem menor: < 6 anos 1 gota a cada 5 kg (máx. 2–4 gotas); 6–12 anos 1–2 gotas (até 4–6 sob supervisão), no máximo 3x/dia. Preferir salbutamol.",
+    obs: "1 gota a cada 3 kg (máx. 10 gotas) é dose de diretriz (SBPT 2012). A GINA 2026 não recomenda o fenoterol (mais efeitos adversos, inclusive cardiovasculares, e associação com mortes por asma) e alerta que o excesso de β2 na crise pode causar acidose lática. A bula é bem menor: < 6 anos 1 gota a cada 5 kg (máx. 2–4 gotas); 6–12 anos 1–2 gotas (até 4–6 sob supervisão), no máximo 3x/dia. Preferir salbutamol.",
     fonte: "SBPT 2012; bula Berotec. As gotas não constam na RENAME 2024." },
   { cat: "Inalatórios", nome: "Ipratrópio", via: "Inalatória", freq: "até 3x, a cada 20–30 min, junto do β2",
     obs: "Indicado na crise moderada a grave, sempre junto do β2, até 3 vezes, a cada 20–30 min (GINA 2026); suspender depois das primeiras 1–2 horas. 40 gotas (0,5 mg) só em > 12 anos. Spray: 4 jatos de 20 mcg, tanto até 5 anos quanto a partir de 6 anos (GINA 2026).",
@@ -1825,6 +1832,63 @@ const MEDS = [
     fonte: "Bula Trileptal (Novartis, cópia em agregador). Não consta na RENAME 2024.",
     nv: "A bula foi lida em cópia de agregador, na versão para o paciente.",
     rx: { nome: "Oxcarbazepina 60 mg/mL, suspensão oral", alvos: [[8, "8 mg/kg/dia — dose inicial"], [10, "10 mg/kg/dia — dose inicial"]], maxAlvo: 300, ctrl: "c1", int: "de 12 em 12 horas. Uso contínuo: não interromper sem orientação médica" } },
+  /* Lote 12 (21/12/2026): lamotrigina, topiramato, clobazam, etossuximida e fenitoína oral. Bulas Lamictal dispersível (GSK, profissional),
+     Topamax (Janssen), Frisium (cópia), Etoxin (Apsen, cópia) e Hidantal (cópia); apresentações e marcas pela tabela de preços da Anvisa. */
+  { cat: "Neurologia", nome: "Lamotrigina", via: "VO", idadeMin: 24, marcas: ["Lamictal", "Lamitor CD"], apres: "Comprimido dispersível 5 mg (Lamictal) e 25 mg",
+    fn: (w, i) => {
+      if (i != null && i >= 156) return [["Com valproato", "25 mg em dias alternados nas semanas 1 e 2; 25 mg 1x/dia nas semanas 3 e 4; manutenção de 100–200 mg/dia"],
+        ["Sem valproato nem indutor", "25 mg 1x/dia nas semanas 1 e 2; 50 mg 1x/dia nas semanas 3 e 4; manutenção de 100–200 mg/dia"],
+        ["Com indutor, sem valproato", "50 mg 1x/dia nas semanas 1 e 2; 100 mg/dia, em 2 tomadas, nas semanas 3 e 4; manutenção de 200–400 mg/dia, em 2 tomadas"]];
+      const L = LAMO_PED.map(r => [r[0], "semanas 1 e 2: " + lamoTxt(r[1], w, r[4], r[5][0]) + "; semanas 3 e 4: " + lamoTxt(r[2], w, r[4], r[5][1]) + "; manutenção de " + fmt(r[3][0]) + "–" + fmt(r[3][1]) + " mg/kg/dia (" + (r[3][0] * w >= r[3][2] ? fmt(r[3][2]) : fmt(r[3][0] * w) + "–" + fmt(Math.min(r[3][1] * w, r[3][2]))) + " mg/dia), máx. " + r[3][2] + " mg/dia"]);
+      return i == null ? L.concat([["A partir de 13 anos", "esquema do adulto (informe a idade)"]]) : L; },
+    tags: ["Receita de controle especial", "Erupção na pele: suspender e reavaliar", "Nunca acelerar a titulação", "Dispersível de 5 mg: confirmar disponibilidade"],
+    obs: "Bula (comprimido dispersível), de 2 a 12 anos, só em terapia combinada: com valproato, 0,15 mg/kg/dia 1x/dia nas semanas 1 e 2 e 0,3 mg/kg/dia nas semanas 3 e 4, manutenção de 1 a 5 mg/kg/dia (máx. 200 mg/dia); com indutor da glicuronidação (carbamazepina, fenitoína, fenobarbital, primidona) e sem valproato, 0,6 e 1,2 mg/kg/dia em 2 tomadas, manutenção de 5 a 15 mg/kg/dia (máx. 400 mg/dia); com outros fármacos que não induzem nem inibem, 0,3 e 0,6 mg/kg/dia, manutenção de 1 a 10 mg/kg/dia (máx. 200 mg/dia). Interação desconhecida: usar o esquema com valproato. A partir de 13 anos, esquema do adulto (a bula vai de 2 a 12 anos e chama o adulto de «acima de 12 anos»); a dose das semanas 1 a 4 nunca passa da do adulto na mesma fase (12,5, 25 ou 50 mg/dia nas semanas 1 e 2). A bula não indica abaixo de 2 anos. O comprimido não deve ser partido; quando a dose calculada não fecha em comprimidos inteiros, o cartão e a receita arredondam para baixo, para o comprimido inteiro de 5 mg. Com valproato, abaixo de 33,34 kg a dose das semanas 1 e 2 não alcança 1 comprimido de 5 mg. Erupção grave (Stevens-Johnson), mais provável com dose inicial alta, subida rápida ou valproato junto, sobretudo nas primeiras 8 semanas e mais em crianças: suspender diante de qualquer erupção. Parada por mais de 5 meias-vidas: recomeçar a titulação. Reavaliar a dose quando o peso mudar. O comprimido dispersível de 5 mg (só Lamictal) não teve comercialização informada à Anvisa em 2025 e o Lamitor CD começa em 25 mg: confirmar a disponibilidade; sem o de 5 mg, a titulação fica com o neurologista.",
+    fonte: "Bula Lamictal comprimidos dispersíveis (GSK, para o profissional, Tabela 3); tabela de preços da Anvisa (dispersível de 5 mg só do Lamictal, sem comercialização informada em 2025; Lamitor CD a partir de 25 mg); RENAME 2024 (comprimidos de 50 e 100 mg, componente Especializado).",
+    nv: "Arredondar sempre para baixo: a bula diz, num ponto, \"a menor dose equivalente a um comprimido inteiro\" e, no rodapé da tabela, \"o comprimido inteiro mais próximo\"; o aplicativo segue a leitura mais conservadora. Corte de idade: a parte do profissional diz «2 a 12 anos» e «acima de 12 anos», a do paciente diz «a partir de 12 anos»; o aplicativo usa o esquema infantil até 12 anos e 11 meses.",
+    rx: { nome: "Lamotrigina, comprimido dispersível", ctrl: "c1", alvos: [[1, "com valproato"], [2, "sem valproato nem indutor"], [3, "com indutor (carbamazepina, fenitoína, fenobarbital), sem valproato"]],
+      txt: (w, i, m) => { const k = m.rx.alvo || 1, fim = " por 14 dias; a dose seguinte será definida no retorno. Suspender e procurar atendimento se surgirem manchas na pele, feridas na boca ou febre. Uso contínuo: não interromper sem orientação médica.";
+        if (i != null && i >= 156) return (k === 1 ? "Dar 1 comprimido dispersível de 25 mg por via oral em dias alternados (um dia sim, um dia não)" : k === 2 ? "Dar 1 comprimido dispersível de 25 mg por via oral 1 vez ao dia" : "Dar 2 comprimidos dispersíveis de 25 mg (50 mg) por via oral 1 vez ao dia") + fim;
+        const r = LAMO_PED[k - 1], n = lamoN(r[1], w, r[4], r[5][0]), aviso = i == null ? "\n   [idade não informada: a partir de 13 anos o esquema é o do adulto]" : "";
+        if (!n) return "[dose das semanas 1 e 2 (" + lamoMg(r[1] * w) + " mg/dia) abaixo de 1 comprimido inteiro de 5 mg" + (r[4] > 1 ? " por tomada" : "") + ": definir o esquema com o neurologista]" + aviso;
+        return "Dar " + n + (n === 1 ? " comprimido dispersível" : " comprimidos dispersíveis") + " de 5 mg (" + n * 5 + " mg) por via oral " + (r[4] > 1 ? "de 12 em 12 horas" : "1 vez ao dia") + ", mastigado ou dissolvido em um pouco de água" + fim + aviso; } } },
+  { cat: "Neurologia", nome: "Topiramato", via: "VO", idadeMin: 24, marcas: ["Topamax", "Amato", "Égide", "Têmpora", "Vidmax"], apres: "Comprimido 25 mg (não partir)",
+    fn: (w, i) => [["Adjuvante, 1ª semana", w >= 25 ? "25 mg à noite" : 25 > 3 * w + 1e-9 ? "1–3 mg/kg/dia (" + fmt(w) + "–" + fmt(3 * w) + " mg) à noite: o comprimido de 25 mg passa de 3 mg/kg e não pode ser partido" : "25 mg à noite (ou menos: 1–3 mg/kg/dia = " + fmt(w) + "–" + fmt(Math.min(3 * w, 25)) + " mg)"], ["Adjuvante, manutenção", "5–9 mg/kg/dia (" + fmt(5 * w) + "–" + fmt(9 * w) + " mg/dia), em 2 tomadas; subir 1–3 mg/kg/dia a cada 1–2 semanas"],
+      ["Monoterapia, 1ª semana", "0,5–1 mg/kg à noite (" + fmt(0.5 * w) + "–" + fmt(w) + " mg)"], ["Monoterapia, alvo", "3–6 mg/kg/dia (" + fmt(3 * w) + "–" + fmt(6 * w) + " mg/dia), em 2 tomadas; subir 0,5–1 mg/kg/dia a cada 1–2 semanas"]],
+    tags: ["Receita de controle especial", "Comprimido não pode ser partido", "Acidose metabólica e cálculo renal"],
+    obs: "Bula, acima de 2 anos: como adjuvante, iniciar com 25 mg (ou menos, de 1 a 3 mg/kg/dia) à noite na 1ª semana e subir 1 a 3 mg/kg/dia a cada 1 a 2 semanas, até 5 a 9 mg/kg/dia em 2 tomadas (até 30 mg/kg/dia foram tolerados em estudos); em monoterapia, iniciar com 0,5 a 1 mg/kg à noite por 1 semana e subir 0,5 a 1 mg/kg/dia a cada 1 a 2 semanas, até 3 a 6 mg/kg/dia (crianças com epilepsia focal recente receberam até 500 mg/dia). Os comprimidos não devem ser partidos, triturados nem mastigados, e a única solução oral registrada (Toduze 100 mg/mL, gotas) não teve comercialização informada em 2025: abaixo de 8,34 kg o comprimido de 25 mg passa de 3 mg/kg/dia, e em monoterapia ele só cabe a partir de 25 kg; acima de 100 kg, os 2 comprimidos da receita ficam abaixo de 0,5 mg/kg e a dose fica com o neurologista. Acidose metabólica (pode reduzir o crescimento; dosar bicarbonato), cálculo renal (beber bastante água), diminuição do suor com hipertermia (cuidado no calor), miopia aguda com glaucoma de ângulo fechado (dor ou visão turva: suspender), perda de peso e lentificação. Insuficiência renal (depuração < 70 mL/min/1,73 m²): metade da dose (bula americana e cópia da bula do Toduze); na hemodiálise, dose suplementar de cerca de metade da dose diária (bula).",
+    fonte: "Bula Topamax (Janssen-Cilag, cópia em agregador); tabela de preços da Anvisa; RENAME 2024 (comprimidos de 50 e 100 mg, componente Especializado).",
+    rx: { nome: "Topiramato 25 mg, comprimido", ctrl: "c1", alvos: [[1, "adjuvante: 25 mg à noite"], [2, "monoterapia: 0,5–1 mg/kg à noite"]],
+      txt: (w, i, m) => { const k = m.rx.alvo || 1, fim = " por 7 dias; a dose seguinte será definida no retorno. Engolir inteiro, sem partir nem mastigar, e beber bastante água ao longo do dia. Uso contínuo: não interromper sem orientação médica.";
+        if (k === 1) return 25 > 3 * w + 1e-9 ? "[abaixo de 8,34 kg o comprimido de 25 mg passa de 3 mg/kg/dia e não pode ser partido]" : "Dar 1 comprimido (25 mg) por via oral à noite" + fim;
+        const n = Math.min(Math.floor(w / 25 + 1e-9), 2);
+        if (n === 2 && 50 < 0.5 * w - 1e-9) return "[acima de 100 kg, 50 mg ficam abaixo de 0,5 mg/kg: definir a dose com o neurologista]";
+        return n < 1 ? "[abaixo de 25 kg o comprimido de 25 mg passa de 1 mg/kg e não pode ser partido]" : "Dar " + (n === 1 ? "1 comprimido (25 mg)" : "2 comprimidos (50 mg)") + " por via oral à noite" + fim; } } },
+  { cat: "Neurologia", nome: "Clobazam", via: "VO", idadeMin: 36, apres: "Comprimido 10 mg (sulcado)",
+    fn: w => [["Dose inicial (bula)", "5 mg/dia (½ comprimido de 10 mg), à noite"], ["Manutenção", "0,3–1 mg/kg/dia (" + fmt(0.3 * w) + "–" + fmt(Math.min(w, 80)) + " mg/dia); subir aos poucos"]],
+    tags: ["Notificação B (receita azul)", "Contraindicado de 6 meses a 3 anos"],
+    obs: "Bula, de 3 a 15 anos: iniciar com 5 mg por dia; a manutenção de 0,3 a 1 mg/kg/dia costuma bastar, com aumentos graduais e observação (as crianças reagem mais e têm mais efeitos adversos). Contraindicado de 6 meses a 3 anos, salvo indicação anticonvulsivante obrigatória, e na insuficiência respiratória ou hepática grave, na miastenia grave e na apneia do sono. O comprimido de 10 mg tem sulco, mas o texto da bula diz para não partir; a dose inicial de 5 mg só existe partindo o de 10 mg. Sonolência, hipotonia, salivação e piora da respiração; tolerância e dependência: não suspender de forma abrupta. Stevens-Johnson nas primeiras 8 semanas. Com opioide, risco de depressão respiratória. Dose única à noite, ao deitar, ou dividida com a maior parte à noite (bula). Desabastecimento desde o fim de 2024 (Frisium e Urbanil, sem genérico; nenhuma apresentação com comercialização informada à Anvisa em 2025): confirmar a disponibilidade antes de prescrever.",
+    fonte: "Bula Frisium (cópia em agregador); tabela de preços da Anvisa (Frisium e Urbanil, 10 e 20 mg; comercialização 2025: não); RENAME 2024 (comprimido de 20 mg, componente Especializado); Portaria SVS/MS 344/1998, lista B1.",
+    nv: "Se o comprimido pode ser partido (o desenho tem sulco, mas a bula diz que não deve ser partido).",
+    rx: { nome: "Clobazam 10 mg, comprimido", ctrl: "b1", txt: () => "Dar meio comprimido (5 mg) por via oral 1 vez ao dia, à noite, ao deitar; a dose seguinte será definida no retorno. Uso contínuo: não interromper sem orientação médica." } },
+  { cat: "Neurologia", nome: "Etossuximida", via: "VO", idadeMin: 36, apres: "Xarope 50 mg/mL",
+    fn: (w, i) => { const a = [["Início, 3 a 6 anos", "250 mg (5 mL) 1x/dia, ou 15–40 mg/kg/dia (" + (15 * w >= 1500 ? "1.500" : fmt(15 * w) + "–" + fmt(Math.min(40 * w, 1500))) + " mg/dia)"], ["Início, acima de 6 anos", "500 mg/dia (10 mL)"]];
+      return (i == null ? a : [a[i < 84 ? 0 : 1]]).concat([["Aumentos", "250 mg/dia a cada 4 a 7 dias, se preciso"], ["Dose ótima usual", "20 mg/kg/dia (" + fmt(Math.min(20 * w, 1500)) + " mg/dia = " + fmt(Math.min(20 * w, 1500) / 50) + " mL/dia)"], ["Máx.", "1,5 g/dia"]]); },
+    tags: ["Receita de controle especial", "Hemograma: leucopenia e plaquetopenia"],
+    obs: "Crise de ausência (pequeno mal). Bula: de 3 a 6 anos, iniciar com 250 mg (5 mL) 1 vez ao dia ou com 15 a 40 mg/kg/dia; acima de 6 anos, 500 mg/dia (10 mL); se preciso, aumentar 250 mg/dia a cada 4 a 7 dias; a dose ótima da maioria das crianças é de 20 mg/kg/dia; no adulto, até 1,5 g/dia. Pode precipitar crise tônico-clônica nas formas mistas (associar outro anticonvulsivante). Leucopenia, plaquetopenia e pancitopenia: hemograma periódico e orientar procurar atendimento se houver febre, dor de garganta ou sangramento. Náusea, dor abdominal, soluço e sonolência. Não suspender de forma abrupta.",
+    fonte: "Bula Etoxin (Apsen, cópia em agregador); tabela de preços da Anvisa; RENAME 2024 (xarope de 50 mg/mL, componente Especializado).",
+    nv: "Divisão da dose de 500 mg/dia acima de 6 anos (a bula não diz; no adulto dá 250 mg 2 vezes ao dia); abaixo de 3 anos a bula não traz dose. Corte entre 6 e 7 anos: a bula diz «até 6 anos» e «acima de 6 anos»; o aplicativo usa a dose menor até 6 anos e 11 meses.",
+    rx: { nome: "Etossuximida 50 mg/mL, xarope", ctrl: "c1",
+      txt: (w, i) => "Dar 5 mL por via oral " + (i == null ? "[1 vez ao dia se 3 a 6 anos | de 12 em 12 horas se acima de 6 anos]" : i < 84 ? "1 vez ao dia" : "de 12 em 12 horas") + "; a dose seguinte será definida no retorno. Uso contínuo: não interromper sem orientação médica." } },
+  { cat: "Neurologia", nome: "Fenitoína oral", via: "VO", apres: "Comprimido 100 mg",
+    fn: (w, i) => [["Bula", "5 mg/kg/dia (" + fmt(Math.min(5 * w, 300)) + " mg/dia), em 2 ou 3 tomadas; máx. 300 mg/dia"], ["Manutenção usual", "4–8 mg/kg/dia (" + (4 * w >= 300 ? "300" : fmt(4 * w) + "–" + fmt(Math.min(8 * w, 300))) + " mg/dia)"]]
+      .concat(i == null || i >= 84 ? [["Acima de 6 anos", "pode precisar da dose mínima do adulto, 300 mg/dia"]] : []),
+    tags: ["Receita de controle especial", "Sem forma líquida à venda", "Dosar nível sérico"],
+    obs: "Bula: crianças, 5 mg/kg/dia divididos igualmente em 2 ou 3 tomadas, até 300 mg/dia; manutenção usual de 4 a 8 mg/kg/dia; acima de 6 anos pode ser preciso a dose mínima do adulto (300 mg/dia). Tomar durante ou após as refeições. A suspensão oral de 20 mg/mL consta na RENAME, mas não há produto na tabela de preços da Anvisa: só o comprimido de 100 mg. A receita só sai com comprimidos inteiros (2 ou 3 por dia) a até 25% da dose de 5 mg/kg/dia, ou seja, de cerca de 32 kg em diante. Nível sérico alvo de 10 a 20 mcg/mL (corrigir pela albumina); cinética não linear: pequenos aumentos podem elevar muito o nível. Hiperplasia gengival, hirsutismo, ataxia, nistagmo, reações cutâneas graves (HLA-B*1502), muitas interações. Não suspender de forma abrupta.",
+    fonte: "Bulas Hidantal e Fenital (comprimido, cópias em agregador); tabela de preços da Anvisa; RENAME 2024 (comprimido de 100 mg e suspensão de 20 mg/mL, componente Básico).",
+    nv: "A cópia da bula do Fenital diz que o comprimido não deve ser partido; a do Hidantal não trata disso: por isso só comprimidos inteiros.",
+    rx: { nome: "Fenitoína 100 mg, comprimido", ctrl: "c1",
+      txt: w => { const alvo = Math.min(5 * w, 300), op = [2, 3].filter(n => n * 100 <= 300 && Math.abs(n * 100 - alvo) <= 0.25 * alvo + 1e-9).sort((a, b) => Math.abs(a * 100 - alvo) - Math.abs(b * 100 - alvo))[0];
+        return op ? "Dar 1 comprimido por via oral de " + (op === 2 ? "12 em 12" : "8 em 8") + " horas, durante ou após as refeições. Uso contínuo: não interromper sem orientação médica." : "[o comprimido inteiro de 100 mg não se ajusta a " + fmt(w) + " kg (5 mg/kg/dia = " + fmt(alvo) + " mg/dia) e não há forma líquida à venda]"; } } },
   { cat: "Olhos, ouvidos e pele", nome: "Tobramicina colírio", via: "Oftálmica", idadeMin: 2, apres: "Solução oftálmica 0,3% (3 mg/mL)",
     fn: () => [["Dose", "1–2 gotas no olho afetado a cada 4 h"], ["Casos graves", "2 gotas de hora em hora até melhorar; depois, espaçar"]],
     obs: "Conjuntivite bacteriana. A bula permite o uso a partir de 2 meses. Não encostar o bico do frasco no olho.",
@@ -2527,7 +2591,7 @@ const ADULTO = [
     ind: "Crise de asma e exacerbação de DPOC, quando não há salbutamol.",
     fx: [["Bula", "2 gotas (0,5 mg) por dose, em 3–4 mL de SF; nos casos graves, em hospital, até 5 gotas (1,25 mg) por dose; total de até 8 gotas (2 mg) por dia; repetir só após 4 h"], ["Prática de pronto-socorro (SBPT 2012)", "10 a 20 gotas (2,5–5 mg) diluídas em SF, a cada 20 min, 3 doses na 1ª hora"]],
     tags: ["Dose de protocolo, acima da bula"],
-    obs: "A dose usada nos prontos-socorros brasileiros é maior que a da bula. Preferir o salbutamol quando houver. Taquicardia, tremor e hipocalemia. Associar ipratrópio na crise grave. Na DPOC, nebulizar com ar comprimido, não com oxigênio. Contraindicado na cardiomiopatia hipertrófica obstrutiva e nas taquiarritmias (bula); cautela na doença coronariana, no infarto recente, no diabetes descompensado e no hipertireoidismo." },
+    obs: "A dose usada nos prontos-socorros brasileiros é maior que a da bula. A GINA 2026 não recomenda o fenoterol (mais efeitos adversos, inclusive cardiovasculares, e associação com mortes por asma) e alerta que o excesso de β2 na crise pode causar acidose lática, que acelera a respiração e pode ser tomada por piora da asma. Preferir o salbutamol quando houver. Taquicardia, tremor e hipocalemia. Associar ipratrópio na crise grave. Na DPOC, nebulizar com ar comprimido, não com oxigênio. Contraindicado na cardiomiopatia hipertrófica obstrutiva e nas taquiarritmias (bula); cautela na doença coronariana, no infarto recente, no diabetes descompensado e no hipertireoidismo." },
 ];
 /* FASE2-INICIO — pronto-socorro geral e alta: consulta, linha de conduta e receita */
 const ADULTO_PS = [
@@ -5459,6 +5523,9 @@ const MARCAS = {
   "Omeprazol oral": ["Losec Mups", "Peprazol", "Gastrium"],
   "Pantoprazol": ["Pantozol", "Pantocal"],
   "Hidróxido de alumínio + hidróxido de magnésio": ["Mylanta Plus", "Simeco Plus"],
+  "Clobazam": ["Frisium", "Urbanil"],
+  "Etossuximida": ["Etoxin"],
+  "Fenitoína oral": ["Hidantal", "Fenital Oral"],
   "Simeticona": ["Luftal", "Flagass", "Mylicon"],
   "Escopolamina oral": ["Buscopan", "Buscopan Composto"],
   "Loperamida": ["Imosec"],
@@ -5577,7 +5644,7 @@ const MARCAS = {
   "Carbonato de lítio": ["Carbolitium", "Carbolitium CR"],
   "Ácido valproico / valproato de sódio": ["Depakene", "Depakote"],
   "Carbamazepina": ["Tegretol", "Tegretol CR"],
-  "Lamotrigina": ["Lamictal", "Lamitor", "Neural"],
+  "Lamotrigina": ["Lamictal", "Neural"],
   "Fenobarbital oral": ["Gardenal", "Fenocris"],
   "Levetiracetam": ["Keppra", "Etira"],
   "Topiramato": ["Topamax", "Amato"],

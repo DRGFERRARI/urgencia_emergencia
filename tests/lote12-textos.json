@@ -1,0 +1,107 @@
+{
+ "adulto": {
+  "Fenoterol": {
+   "ind": "Crise de asma e exacerbação de DPOC, quando não há salbutamol.",
+   "obs": "A dose usada nos prontos-socorros brasileiros é maior que a da bula. A GINA 2026 não recomenda o fenoterol (mais efeitos adversos, inclusive cardiovasculares, e associação com mortes por asma) e alerta que o excesso de β2 na crise pode causar acidose lática, que acelera a respiração e pode ser tomada por piora da asma. Preferir o salbutamol quando houver. Taquicardia, tremor e hipocalemia. Associar ipratrópio na crise grave. Na DPOC, nebulizar com ar comprimido, não com oxigênio. Contraindicado na cardiomiopatia hipertrófica obstrutiva e nas taquiarritmias (bula); cautela na doença coronariana, no infarto recente, no diabetes descompensado e no hipertireoidismo.",
+   "fonte": "bula Berotec (Boehringer); Diretrizes da SBPT para o Manejo da Asma 2012, Quadro 13 (adultos: 2,5–5 mg a cada 20 min, 3 doses).",
+   "nv": "se as gotas seguem à venda (há registros ativos do Berotec e de genéricos, mas a tabela de preços da Anvisa só traz o aerossol).",
+   "apresPai": "Solução para nebulização (gotas) 5 mg/mL: 20 gotas por mL, 0,25 mg por gota",
+   "kg": false,
+   "marcas": "Berotec",
+   "obsAp": ""
+  }
+ },
+ "ped": {
+  "Lamotrigina": {
+   "ind": "",
+   "obs": "Bula (comprimido dispersível), de 2 a 12 anos, só em terapia combinada: com valproato, 0,15 mg/kg/dia 1x/dia nas semanas 1 e 2 e 0,3 mg/kg/dia nas semanas 3 e 4, manutenção de 1 a 5 mg/kg/dia (máx. 200 mg/dia); com indutor da glicuronidação (carbamazepina, fenitoína, fenobarbital, primidona) e sem valproato, 0,6 e 1,2 mg/kg/dia em 2 tomadas, manutenção de 5 a 15 mg/kg/dia (máx. 400 mg/dia); com outros fármacos que não induzem nem inibem, 0,3 e 0,6 mg/kg/dia, manutenção de 1 a 10 mg/kg/dia (máx. 200 mg/dia). Interação desconhecida: usar o esquema com valproato. A partir de 13 anos, esquema do adulto (a bula vai de 2 a 12 anos e chama o adulto de «acima de 12 anos»); a dose das semanas 1 a 4 nunca passa da do adulto na mesma fase (12,5, 25 ou 50 mg/dia nas semanas 1 e 2). A bula não indica abaixo de 2 anos. O comprimido não deve ser partido; quando a dose calculada não fecha em comprimidos inteiros, o cartão e a receita arredondam para baixo, para o comprimido inteiro de 5 mg. Com valproato, abaixo de 33,34 kg a dose das semanas 1 e 2 não alcança 1 comprimido de 5 mg. Erupção grave (Stevens-Johnson), mais provável com dose inicial alta, subida rápida ou valproato junto, sobretudo nas primeiras 8 semanas e mais em crianças: suspender diante de qualquer erupção. Parada por mais de 5 meias-vidas: recomeçar a titulação. Reavaliar a dose quando o peso mudar. O comprimido dispersível de 5 mg (só Lamictal) não teve comercialização informada à Anvisa em 2025 e o Lamitor CD começa em 25 mg: confirmar a disponibilidade; sem o de 5 mg, a titulação fica com o neurologista.",
+   "fonte": "Bula Lamictal comprimidos dispersíveis (GSK, para o profissional, Tabela 3); tabela de preços da Anvisa (dispersível de 5 mg só do Lamictal, sem comercialização informada em 2025; Lamitor CD a partir de 25 mg); RENAME 2024 (comprimidos de 50 e 100 mg, componente Especializado).",
+   "nv": "Arredondar sempre para baixo: a bula diz, num ponto, \"a menor dose equivalente a um comprimido inteiro\" e, no rodapé da tabela, \"o comprimido inteiro mais próximo\"; o aplicativo segue a leitura mais conservadora. Corte de idade: a parte do profissional diz «2 a 12 anos» e «acima de 12 anos», a do paciente diz «a partir de 12 anos»; o aplicativo usa o esquema infantil até 12 anos e 11 meses.",
+   "apresPai": "Comprimido dispersível 5 mg (Lamictal) e 25 mg",
+   "kg": false,
+   "marcas": "Lamictal | Lamitor CD",
+   "obsAp": "",
+   "regra": [
+    " /  / "
+   ]
+  },
+  "Topiramato": {
+   "ind": "",
+   "obs": "Bula, acima de 2 anos: como adjuvante, iniciar com 25 mg (ou menos, de 1 a 3 mg/kg/dia) à noite na 1ª semana e subir 1 a 3 mg/kg/dia a cada 1 a 2 semanas, até 5 a 9 mg/kg/dia em 2 tomadas (até 30 mg/kg/dia foram tolerados em estudos); em monoterapia, iniciar com 0,5 a 1 mg/kg à noite por 1 semana e subir 0,5 a 1 mg/kg/dia a cada 1 a 2 semanas, até 3 a 6 mg/kg/dia (crianças com epilepsia focal recente receberam até 500 mg/dia). Os comprimidos não devem ser partidos, triturados nem mastigados, e a única solução oral registrada (Toduze 100 mg/mL, gotas) não teve comercialização informada em 2025: abaixo de 8,34 kg o comprimido de 25 mg passa de 3 mg/kg/dia, e em monoterapia ele só cabe a partir de 25 kg; acima de 100 kg, os 2 comprimidos da receita ficam abaixo de 0,5 mg/kg e a dose fica com o neurologista. Acidose metabólica (pode reduzir o crescimento; dosar bicarbonato), cálculo renal (beber bastante água), diminuição do suor com hipertermia (cuidado no calor), miopia aguda com glaucoma de ângulo fechado (dor ou visão turva: suspender), perda de peso e lentificação. Insuficiência renal (depuração < 70 mL/min/1,73 m²): metade da dose (bula americana e cópia da bula do Toduze); na hemodiálise, dose suplementar de cerca de metade da dose diária (bula).",
+   "fonte": "Bula Topamax (Janssen-Cilag, cópia em agregador); tabela de preços da Anvisa; RENAME 2024 (comprimidos de 50 e 100 mg, componente Especializado).",
+   "nv": "",
+   "apresPai": "Comprimido 25 mg (não partir)",
+   "kg": false,
+   "marcas": "Topamax | Amato | Égide | Têmpora | Vidmax",
+   "obsAp": "",
+   "regra": [
+    " /  / "
+   ]
+  },
+  "Clobazam": {
+   "ind": "",
+   "obs": "Bula, de 3 a 15 anos: iniciar com 5 mg por dia; a manutenção de 0,3 a 1 mg/kg/dia costuma bastar, com aumentos graduais e observação (as crianças reagem mais e têm mais efeitos adversos). Contraindicado de 6 meses a 3 anos, salvo indicação anticonvulsivante obrigatória, e na insuficiência respiratória ou hepática grave, na miastenia grave e na apneia do sono. O comprimido de 10 mg tem sulco, mas o texto da bula diz para não partir; a dose inicial de 5 mg só existe partindo o de 10 mg. Sonolência, hipotonia, salivação e piora da respiração; tolerância e dependência: não suspender de forma abrupta. Stevens-Johnson nas primeiras 8 semanas. Com opioide, risco de depressão respiratória. Dose única à noite, ao deitar, ou dividida com a maior parte à noite (bula). Desabastecimento desde o fim de 2024 (Frisium e Urbanil, sem genérico; nenhuma apresentação com comercialização informada à Anvisa em 2025): confirmar a disponibilidade antes de prescrever.",
+   "fonte": "Bula Frisium (cópia em agregador); tabela de preços da Anvisa (Frisium e Urbanil, 10 e 20 mg; comercialização 2025: não); RENAME 2024 (comprimido de 20 mg, componente Especializado); Portaria SVS/MS 344/1998, lista B1.",
+   "nv": "Se o comprimido pode ser partido (o desenho tem sulco, mas a bula diz que não deve ser partido).",
+   "apresPai": "Comprimido 10 mg (sulcado)",
+   "kg": false,
+   "marcas": "Frisium | Urbanil",
+   "obsAp": "",
+   "regra": [
+    " /  / "
+   ]
+  },
+  "Etossuximida": {
+   "ind": "",
+   "obs": "Crise de ausência (pequeno mal). Bula: de 3 a 6 anos, iniciar com 250 mg (5 mL) 1 vez ao dia ou com 15 a 40 mg/kg/dia; acima de 6 anos, 500 mg/dia (10 mL); se preciso, aumentar 250 mg/dia a cada 4 a 7 dias; a dose ótima da maioria das crianças é de 20 mg/kg/dia; no adulto, até 1,5 g/dia. Pode precipitar crise tônico-clônica nas formas mistas (associar outro anticonvulsivante). Leucopenia, plaquetopenia e pancitopenia: hemograma periódico e orientar procurar atendimento se houver febre, dor de garganta ou sangramento. Náusea, dor abdominal, soluço e sonolência. Não suspender de forma abrupta.",
+   "fonte": "Bula Etoxin (Apsen, cópia em agregador); tabela de preços da Anvisa; RENAME 2024 (xarope de 50 mg/mL, componente Especializado).",
+   "nv": "Divisão da dose de 500 mg/dia acima de 6 anos (a bula não diz; no adulto dá 250 mg 2 vezes ao dia); abaixo de 3 anos a bula não traz dose. Corte entre 6 e 7 anos: a bula diz «até 6 anos» e «acima de 6 anos»; o aplicativo usa a dose menor até 6 anos e 11 meses.",
+   "apresPai": "Xarope 50 mg/mL",
+   "kg": false,
+   "marcas": "Etoxin",
+   "obsAp": "",
+   "regra": [
+    " /  / "
+   ]
+  },
+  "Fenitoína oral": {
+   "ind": "",
+   "obs": "Bula: crianças, 5 mg/kg/dia divididos igualmente em 2 ou 3 tomadas, até 300 mg/dia; manutenção usual de 4 a 8 mg/kg/dia; acima de 6 anos pode ser preciso a dose mínima do adulto (300 mg/dia). Tomar durante ou após as refeições. A suspensão oral de 20 mg/mL consta na RENAME, mas não há produto na tabela de preços da Anvisa: só o comprimido de 100 mg. A receita só sai com comprimidos inteiros (2 ou 3 por dia) a até 25% da dose de 5 mg/kg/dia, ou seja, de cerca de 32 kg em diante. Nível sérico alvo de 10 a 20 mcg/mL (corrigir pela albumina); cinética não linear: pequenos aumentos podem elevar muito o nível. Hiperplasia gengival, hirsutismo, ataxia, nistagmo, reações cutâneas graves (HLA-B*1502), muitas interações. Não suspender de forma abrupta.",
+   "fonte": "Bulas Hidantal e Fenital (comprimido, cópias em agregador); tabela de preços da Anvisa; RENAME 2024 (comprimido de 100 mg e suspensão de 20 mg/mL, componente Básico).",
+   "nv": "A cópia da bula do Fenital diz que o comprimido não deve ser partido; a do Hidantal não trata disso: por isso só comprimidos inteiros.",
+   "apresPai": "Comprimido 100 mg",
+   "kg": false,
+   "marcas": "Hidantal | Fenital Oral",
+   "obsAp": "",
+   "regra": [
+    " /  / "
+   ]
+  },
+  "Fenoterol nebulização": {
+   "ind": "",
+   "obs": "1 gota a cada 3 kg (máx. 10 gotas) é dose de diretriz (SBPT 2012). A GINA 2026 não recomenda o fenoterol (mais efeitos adversos, inclusive cardiovasculares, e associação com mortes por asma) e alerta que o excesso de β2 na crise pode causar acidose lática. A bula é bem menor: < 6 anos 1 gota a cada 5 kg (máx. 2–4 gotas); 6–12 anos 1–2 gotas (até 4–6 sob supervisão), no máximo 3x/dia. Preferir salbutamol.",
+   "fonte": "SBPT 2012; bula Berotec. As gotas não constam na RENAME 2024.",
+   "nv": "",
+   "apresPai": "Gotas 5 mg/mL (20 gotas/mL; 0,25 mg/gota)",
+   "kg": false,
+   "marcas": "Berotec",
+   "obsAp": "",
+   "regra": [
+    " /  / "
+   ]
+  },
+  "Salbutamol spray — crise": {
+   "ind": "",
+   "obs": "1 jato a cada 2–3 kg, com mínimo de 4 e máximo de 10 jatos (SBPT 2012). GINA 2026, mais conservadora: crise leve, 4 jatos, repetidos 1 vez após 30–60 min se preciso; moderada, 4–6 jatos; grave, 6–10 jatos a partir de 6 anos e 4–6 jatos até 5 anos (por isso o teto de 6 jatos até 5 anos); até 3 vezes, a cada 20–30 min. O excesso de β2 causa acidose lática. Um jato por vez, agitando o frasco.",
+   "fonte": "SBPT 2012; GINA 2026; RENAME 2024.",
+   "nv": "",
+   "apresPai": "100 mcg/jato, com espaçador (máscara em < 4–5 anos)",
+   "kg": false,
+   "marcas": "Aerolin | Aerogold | Aerodini",
+   "obsAp": "",
+   "regra": [
+    " /  / "
+   ]
+  }
+ }
+}
