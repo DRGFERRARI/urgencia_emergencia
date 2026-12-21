@@ -354,7 +354,7 @@
    "nv": "",
    "apresPai": "Ampola 6 mg/2 mL (3 mg/mL)",
    "kg": false,
-   "marcas": "Adenocard",
+   "marcas": "Lowe",
    "obsAp": " | ",
    "regra": [
     "0,1 mg/kg/dose · máx. 6 mg/dose / 0,1 mg/kg/dose · máx. 6 mg/dose / 0,1 mg/kg/dose · máx. 6 mg/dose",
@@ -468,12 +468,12 @@
   },
   "Metilprednisolona": {
    "ind": "",
-   "obs": "Asma grave ou anafilaxia sem via oral: 1–2 mg/kg (máx. 60 mg). Não é mais eficaz que o corticoide oral quando a criança consegue engolir. Os frascos de 40 e de 125 mg têm concentrações diferentes depois de reconstituídos: conferir o rótulo. O diluente de algumas marcas (Solu-Medrol) contém álcool benzílico: não usar em prematuros e recém-nascidos. Injetar em pelo menos 5 minutos. Volume menor que 0,2 mL: diluir antes de aspirar.",
-   "fonte": "GINA 2026; bula Solu-Medrol (cópia); monografia de metilprednisolona do Perth Children's Hospital. O frasco de 500 mg consta na RENAME 2024.",
-   "nv": "Teto de 60 mg por dose.",
+   "obs": "Asma grave ou anafilaxia sem via oral: 1–2 mg/kg (máx. 60 mg). Não é mais eficaz que o corticoide oral quando a criança consegue engolir. Os frascos à venda são de 125 mg (com 2 mL de diluente) e de 500 mg (com 8 mL): os dois dão 62,5 mg/mL; o de 40 mg (Solu-Medrol) não tem mais registro ativo. O diluente contém álcool benzílico, tóxico sobretudo em prematuros, recém-nascidos e crianças de até 3 anos (síndrome de gasping); a dose usual traz pouco álcool (9,45 mg por mL do diluente, cerca de 0,3 mg/kg na dose de 2 mg/kg). A bula manda reconstituir só com o diluente da embalagem. Injetar em pelo menos 5 minutos. Volume menor que 0,2 mL (abaixo de 12,5 mg): diluir antes de aspirar (1 mL do frasco reconstituído + 11,5 mL de SF 0,9% = 5 mg/mL; usar logo e desprezar o resto).",
+   "fonte": "GINA 2026; bula Solu-Medrol (cópia); bula succinato sódico de metilprednisolona (Blau, 07/2025); monografia de metilprednisolona do Perth Children's Hospital; registros e tabela de preços da Anvisa. O frasco de 500 mg consta na RENAME 2024.",
+   "nv": "Teto de 60 mg por dose (não está na GINA, que cita 1 mg/kg de 6/6 h no 1º dia em ≤ 5 anos).",
    "apresPai": "",
    "kg": false,
-   "marcas": "Solu-Medrol | Solupren",
+   "marcas": "Unimedrol | Solupren",
    "obsAp": " | ",
    "regra": [
     "1–2 mg/kg/dose · máx. 60 mg/dose / 1–2 mg/kg/dose · máx. 60 mg/dose / 1–2 mg/kg/dose · máx. 60 mg/dose",

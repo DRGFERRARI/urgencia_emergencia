@@ -1718,47 +1718,47 @@
    "via": "IV",
    "idadeMin": null,
    "tags": [],
-   "apres": "Frasco 40 mg reconstituído em 1 mL (40 mg/mL) | Frasco 125 mg reconstituído em 2 mL (62,5 mg/mL)",
+   "apres": "Frasco 125 mg reconstituído em 2 mL (62,5 mg/mL) | Frasco 500 mg reconstituído em 8 mL (62,5 mg/mL)",
    "aps": [
     {
      "4 kg, 2 m": {
-      "cartao": "Dose: 4 – 8 mg | Volume: 0,1 – 0,2 mL | Frequência: ataque; depois 1–2 mg/kg/dia, divididos de 6/6 h",
+      "cartao": "Dose: 4 – 8 mg | Volume: 0,06 – 0,13 mL | Frequência: ataque; depois 1–2 mg/kg/dia, divididos de 6/6 h",
       "conduta": [
-       "METILPREDNISOLONA 4 MG (0,1 ML DA SOLUÇÃO DE 40 MG/ML) IV, ATAQUE; DEPOIS 1–2 MG/KG/DIA, DIVIDIDOS DE 6/6 H",
-       "METILPREDNISOLONA 8 MG (0,2 ML DA SOLUÇÃO DE 40 MG/ML) IV, ATAQUE; DEPOIS 1–2 MG/KG/DIA, DIVIDIDOS DE 6/6 H"
+       "METILPREDNISOLONA 4 MG (0,06 ML DA SOLUÇÃO DE 62,5 MG/ML) IV, ATAQUE; DEPOIS 1–2 MG/KG/DIA, DIVIDIDOS DE 6/6 H",
+       "METILPREDNISOLONA 8 MG (0,13 ML DA SOLUÇÃO DE 62,5 MG/ML) IV, ATAQUE; DEPOIS 1–2 MG/KG/DIA, DIVIDIDOS DE 6/6 H"
       ]
      },
      "15 kg, 48 m": {
-      "cartao": "Dose: 15 – 30 mg | Volume: 0,38 – 0,75 mL | Frequência: ataque; depois 1–2 mg/kg/dia, divididos de 6/6 h",
+      "cartao": "Dose: 15 – 30 mg | Volume: 0,24 – 0,48 mL | Frequência: ataque; depois 1–2 mg/kg/dia, divididos de 6/6 h",
       "conduta": [
-       "METILPREDNISOLONA 15 MG (0,38 ML DA SOLUÇÃO DE 40 MG/ML) IV, ATAQUE; DEPOIS 1–2 MG/KG/DIA, DIVIDIDOS DE 6/6 H",
-       "METILPREDNISOLONA 30 MG (0,75 ML DA SOLUÇÃO DE 40 MG/ML) IV, ATAQUE; DEPOIS 1–2 MG/KG/DIA, DIVIDIDOS DE 6/6 H"
+       "METILPREDNISOLONA 15 MG (0,24 ML DA SOLUÇÃO DE 62,5 MG/ML) IV, ATAQUE; DEPOIS 1–2 MG/KG/DIA, DIVIDIDOS DE 6/6 H",
+       "METILPREDNISOLONA 30 MG (0,48 ML DA SOLUÇÃO DE 62,5 MG/ML) IV, ATAQUE; DEPOIS 1–2 MG/KG/DIA, DIVIDIDOS DE 6/6 H"
       ]
      },
      "30 kg, 100 m": {
-      "cartao": "Dose: 30 – 60 mg | Volume: 0,75 – 1,5 mL | Frequência: ataque; depois 1–2 mg/kg/dia, divididos de 6/6 h",
+      "cartao": "Dose: 30 – 60 mg | Volume: 0,48 – 0,96 mL | Frequência: ataque; depois 1–2 mg/kg/dia, divididos de 6/6 h",
       "conduta": [
-       "METILPREDNISOLONA 30 MG (0,75 ML DA SOLUÇÃO DE 40 MG/ML) IV, ATAQUE; DEPOIS 1–2 MG/KG/DIA, DIVIDIDOS DE 6/6 H",
-       "METILPREDNISOLONA 60 MG (1,5 ML DA SOLUÇÃO DE 40 MG/ML) IV, ATAQUE; DEPOIS 1–2 MG/KG/DIA, DIVIDIDOS DE 6/6 H"
+       "METILPREDNISOLONA 30 MG (0,48 ML DA SOLUÇÃO DE 62,5 MG/ML) IV, ATAQUE; DEPOIS 1–2 MG/KG/DIA, DIVIDIDOS DE 6/6 H",
+       "METILPREDNISOLONA 60 MG (0,96 ML DA SOLUÇÃO DE 62,5 MG/ML) IV, ATAQUE; DEPOIS 1–2 MG/KG/DIA, DIVIDIDOS DE 6/6 H"
       ]
      },
      "60 kg, 150 m": {
-      "cartao": "Dose: 60 mg | Volume: 1,5 mL | Frequência: ataque; depois 1–2 mg/kg/dia, divididos de 6/6 h",
+      "cartao": "Dose: 60 mg | Volume: 0,96 mL | Frequência: ataque; depois 1–2 mg/kg/dia, divididos de 6/6 h",
       "conduta": [
-       "METILPREDNISOLONA 60 MG (1,5 ML DA SOLUÇÃO DE 40 MG/ML) IV, ATAQUE; DEPOIS 1–2 MG/KG/DIA, DIVIDIDOS DE 6/6 H"
+       "METILPREDNISOLONA 60 MG (0,96 ML DA SOLUÇÃO DE 62,5 MG/ML) IV, ATAQUE; DEPOIS 1–2 MG/KG/DIA, DIVIDIDOS DE 6/6 H"
       ]
      },
      "70 kg, 170 m": {
-      "cartao": "Dose: 60 mg | Volume: 1,5 mL | Frequência: ataque; depois 1–2 mg/kg/dia, divididos de 6/6 h",
+      "cartao": "Dose: 60 mg | Volume: 0,96 mL | Frequência: ataque; depois 1–2 mg/kg/dia, divididos de 6/6 h",
       "conduta": [
-       "METILPREDNISOLONA 60 MG (1,5 ML DA SOLUÇÃO DE 40 MG/ML) IV, ATAQUE; DEPOIS 1–2 MG/KG/DIA, DIVIDIDOS DE 6/6 H"
+       "METILPREDNISOLONA 60 MG (0,96 ML DA SOLUÇÃO DE 62,5 MG/ML) IV, ATAQUE; DEPOIS 1–2 MG/KG/DIA, DIVIDIDOS DE 6/6 H"
       ]
      },
      "15 kg, sem idade": {
-      "cartao": "Dose: 15 – 30 mg | Volume: 0,38 – 0,75 mL | Frequência: ataque; depois 1–2 mg/kg/dia, divididos de 6/6 h",
+      "cartao": "Dose: 15 – 30 mg | Volume: 0,24 – 0,48 mL | Frequência: ataque; depois 1–2 mg/kg/dia, divididos de 6/6 h",
       "conduta": [
-       "METILPREDNISOLONA 15 MG (0,38 ML DA SOLUÇÃO DE 40 MG/ML) IV, ATAQUE; DEPOIS 1–2 MG/KG/DIA, DIVIDIDOS DE 6/6 H",
-       "METILPREDNISOLONA 30 MG (0,75 ML DA SOLUÇÃO DE 40 MG/ML) IV, ATAQUE; DEPOIS 1–2 MG/KG/DIA, DIVIDIDOS DE 6/6 H"
+       "METILPREDNISOLONA 15 MG (0,24 ML DA SOLUÇÃO DE 62,5 MG/ML) IV, ATAQUE; DEPOIS 1–2 MG/KG/DIA, DIVIDIDOS DE 6/6 H",
+       "METILPREDNISOLONA 30 MG (0,48 ML DA SOLUÇÃO DE 62,5 MG/ML) IV, ATAQUE; DEPOIS 1–2 MG/KG/DIA, DIVIDIDOS DE 6/6 H"
       ]
      }
     },
