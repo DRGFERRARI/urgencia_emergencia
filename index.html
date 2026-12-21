@@ -457,6 +457,33 @@ const ferroGt = (a, b) => { const x = Math.max(1, Math.round(a)), y = b == null 
 /* Macrogol 3350: envelopes de 7 g (6,5625 g de macrogol) para 0,4 g/kg/dia, de 1 a 4 (4 de 7 g = 2 de 14 g, o teto da bula).
    Devolve 0 quando 1 envelope passaria de 0,8 g/kg/dia (abaixo de 8,2 kg): não há dose segura com esta apresentação. */
 const macrogolEnv = w => 6.5625 / w > 0.8 ? 0 : Math.min(4, Math.max(1, Math.round(0.4 * w / 6.5625)));
+/* ---------- Infusão contínua na Pediatria (lote 9) ----------
+   infPed({ un, ini: [a, b], faixa: [a, b] (opcional), sol, ps, pre, pos }) devolve { fn, psInf }.
+   `sol` (objeto ou função do peso) = { prep: texto do preparo, ps: o mesmo para a linha de conduta, conc: concentração na unidade de massa de `un` por mL, vol: volume preparado em mL }.
+   `adulto` = dose usual de adulto, mostrada acima de 40 kg. Se, no teto da dose, o volume preparado durar menos de 2 horas, o cartão avisa.
+   A vazão sai em mL/h: dose × peso × (60, se a unidade é por minuto) ÷ concentração. Abaixo de 1 mL/h, duas casas decimais; acima, uma. */
+const vzInf = v => (v < 1 ? Math.round(v * 100 + 1e-9) / 100 : Math.round(v * 10 + 1e-9) / 10).toLocaleString("pt-BR");
+const infPed = c => {
+  const k = /\/min$/.test(c.un) ? 60 : 1, sol = w => typeof c.sol === "function" ? c.sol(w) : c.sol;
+  const ini = i => typeof c.ini === "function" ? c.ini(i) : c.ini;
+  const vz = (d, w) => vzInf(d * w * k / sol(w).conc) + " mL/h";
+  const dz = (a, b) => fmt3(a) + (a === b ? "" : "–" + fmt3(b)) + " " + c.un;
+  const fx = (r, w) => r[0] === r[1] ? vz(r[0], w) : vz(r[0], w).replace(" mL/h", "") + " a " + vz(r[1], w);
+  const alta = (w, i) => { const s = sol(w), d = Math.max(ini(i)[1], c.faixa ? c.faixa[1] : 0), v = d * w * k / s.conc;
+    return s.vol / v < 2 ? [["Vazão alta", "no teto da dose (" + vzInf(v) + " mL/h) os " + s.vol + " mL preparados duram menos de 2 horas: rever a concentração com o protocolo do serviço"]] : []; };
+  return {
+    fn: (w, i) => { const s = sol(w), n = ini(i);
+      return [["Preparo", s.prep]].concat(c.pre ? c.pre(w, i) : [], [["Dose inicial (" + dz(n[0], n[1]) + ")", fx(n, w)]],
+        c.faixa ? [["Faixa (" + dz(c.faixa[0], c.faixa[1]) + ")", fx(c.faixa, w)]] : [], c.pos ? c.pos(w, i) : [], alta(w, i),
+          c.adulto && w > 40 ? [["Acima de 40 kg", "a referência usa a dose de adulto (" + c.adulto + "); a conta por kg pode passar disso: conferir"]] : [],
+        [["Conversão", "1 mL/h = " + fmt3(s.conc / (w * k)) + " " + c.un]]); },
+    psInf: (w, i) => { const s = sol(w), n = ini(i);
+      return (n[0] === n[1] ? [n[0]] : n).map(d => c.ps + " " + s.ps + " EV em BIC a " + vz(d, w) + " (" + fmt3(d) + " " + c.un + "; " + fmtPeso(w) + " kg)" + (c.psFim ? " — " + c.psFim : "")); },
+  };
+};
+/* Adrenalina e noradrenalina em seringa de 50 mL, por faixa de peso (padrão do Birmingham Children's Hospital, 2023): 1, 4 ou 8 mg em 50 mL. */
+const solCatec = (dil, amp) => w => { const mg = w < 5 ? 1 : w <= 20 ? 4 : 8;
+  return { prep: mg + " mg (" + mg + " mL da ampola de " + amp + ") + " + (50 - mg) + " mL de " + dil + " = 50 mL (" + mg * 20 + " mcg/mL)", ps: mg + " mg (" + mg + " mL) + " + dil + " " + (50 - mg) + " mL", conc: mg * 20, vol: 50 }; };
 const D7 = [[7, "7 dias"], [10, "10 dias — faringoamigdalite estreptocócica"], [5, "5 dias"]];
 
 /* Teto de dose única da dipirona por faixa de peso (tabela da bula, em mg). */
@@ -1437,6 +1464,75 @@ const MEDS = [
     ] },
 
   /* ---------- Hidratação ---------- */
+  /* ---------- Lote 9 (21/12/2026): infusão contínua ---------- */
+  { cat: "Infusão contínua", nome: "Adrenalina — infusão contínua", via: "IV contínuo", apres: "Ampola de 1 mL com 1 mg de adrenalina (epinefrina), 1 mg/mL (1:1.000)",
+    tags: ["Usar a ampola de 1 mg/mL: não serve a Adren Ped 0,1 mg/mL", "Bomba de infusão; conferir preparo e vazão com outra pessoa", "Extravasamento causa necrose: vigiar o acesso"],
+    obs: "Os preparos usam a ampola de 1 mL com 1 mg (1 mg/mL, 1:1.000); existe também Adren Ped, de 0,1 mg/mL em ampola de 5 mL, dez vezes mais fraca, que não serve para estes preparos. Choque que não responde ao volume. Dose de 0,1 a 1 mcg/kg/min, titulada pelo efeito (PALS 2025); o protocolo do HC-UFMG começa com 0,05 a 0,1 mcg/kg/min e titula a cada 15 minutos. No choque séptico, adrenalina ou noradrenalina são a primeira droga; a diretriz de 2026 não define preferência e cita a adrenalina quando há disfunção do miocárdio. Não esperar o acesso central para começar: a diretriz sugere iniciar em veia periférica. Em veia periférica, usar veia calibrosa, na fossa antecubital ou mais proximal, com a solução diluída e até 0,1 mcg/kg/min, enquanto se obtém acesso central (HC-UFMG); evitar a mão e as veias distais, onde o extravasamento é mais frequente (diretriz de 2026). As soluções em seringa de 50 mL são para acesso central (a de 1 mg em 50 mL é aceita em veia periférica na emergência). Não misturar nem correr na mesma via de bicarbonato: a adrenalina é destruída em solução alcalina (bulas). Monitorar pressão arterial, frequência cardíaca, perfusão, glicemia e lactato.",
+    fonte: "Cruz Vermelha Americana, PALS — choque séptico pediátrico (2025); Surviving Sepsis Campaign, diretriz pediátrica de 2026 (sumário executivo); HC-UFMG/Ebserh, protocolo de sepse em pediatria PRT.UCA.034 (07/2025); Birmingham Children's Hospital, padrões de infusão contínua da UTI pediátrica (2023); University of North Carolina, guia de infusões da UTI pediátrica (2014; dose de adulto); bulas Adren (cópia em agregador) e Efrinalin (Blau, profissional); tabela de preços da Anvisa (apresentações); RENAME 2024.",
+    nv: "Itens de monitorização e dupla checagem do preparo (prática corrente, não lidos nas fontes citadas); estabilidade das soluções; o PALS foi lido por ferramenta que resume o texto.",
+    aps: [
+      Object.assign({ rot: "Veia periférica: 2 mg em 122 mL (16,4 mcg/mL)" }, infPed({ un: "mcg/kg/min", ini: [0.05, 0.1], ps: "Adrenalina", adulto: "1 a 10 mcg/min",
+        sol: { prep: "2 mg (2 mL = 2 ampolas de 1 mg/mL) + 120 mL de SG 5% ou SF 0,9% = 122 mL (16,4 mcg/mL; o protocolo arredonda para 16)", ps: "2 mg (2 mL) + SG 5% 120 mL", conc: 2000 / 122, vol: 122 },
+        pos: () => [["Acima de 0,1 mcg/kg/min", "passar para acesso central e para a solução em seringa"]] })),
+      Object.assign({ rot: "Seringa de 50 mL por faixa de peso (acesso central)" }, infPed({ un: "mcg/kg/min", ini: [0.05, 0.1], faixa: [0.1, 1], ps: "Adrenalina", adulto: "1 a 10 mcg/min", sol: solCatec("SG 5%", "1 mg/mL") })),
+    ] },
+  { cat: "Infusão contínua", nome: "Noradrenalina", via: "IV contínuo", apres: "Ampola de 4 mL com 4 mg de noradrenalina (norepinefrina) base (1 mg/mL; 8 mg de hemitartarato)",
+    tags: ["Bomba de infusão; conferir preparo e vazão com outra pessoa", "Extravasamento causa necrose: vigiar o acesso"],
+    obs: "Ampola de 4 mL com 4 mg de noradrenalina base: o rótulo diz 2 mg/mL de hemitartarato, que equivalem a 1 mg/mL de base. As doses e os preparos são em base. Choque que não responde ao volume, sobretudo com vasodilatação (pressão de pulso ampla). Dose de 0,05 a 2 mcg/kg/min, titulada pelo efeito (PALS 2025); o protocolo do HC-UFMG começa com 0,05 a 0,1 mcg/kg/min e titula a cada 15 minutos até a pressão alvo. Não esperar o acesso central para começar: em veia periférica calibrosa, na fossa antecubital ou mais proximal, com a solução diluída e até 0,1 mcg/kg/min (HC-UFMG); evitar a mão e as veias distais, onde o extravasamento é mais frequente (diretriz de 2026). As soluções em seringa de 50 mL são para acesso central. Diluir em SG 5% e proteger da luz; não misturar com soluções alcalinas. Reduzir a dose aos poucos, sem retirada abrupta. No extravasamento, a bula indica fentolamina. A bula brasileira diz que segurança e eficácia em crianças não foram estabelecidas.",
+    fonte: "Cruz Vermelha Americana, PALS — choque séptico pediátrico (2025); Surviving Sepsis Campaign, diretriz pediátrica de 2026 (sumário executivo); HC-UFMG/Ebserh, protocolo de sepse em pediatria PRT.UCA.034 (07/2025); Birmingham Children's Hospital, padrões de infusão contínua da UTI pediátrica (2023); University of North Carolina, guia de infusões da UTI pediátrica (2014; dose de adulto); bula Hyponor (cópia em agregador); RENAME 2024.",
+    nv: "Dupla checagem do preparo (prática corrente); estabilidade das soluções; o PALS foi lido por ferramenta que resume o texto.",
+    aps: [
+      Object.assign({ rot: "Veia periférica: 1 mg em 131 mL (7,6 mcg/mL)" }, infPed({ un: "mcg/kg/min", ini: [0.05, 0.1], ps: "Noradrenalina", adulto: "2 a 30 mcg/min",
+        sol: { prep: "1 mg (1 mL da ampola de 4 mg/4 mL) + 130 mL de SG 5% = 131 mL (7,6 mcg/mL; o protocolo arredonda para 8)", ps: "1 mg (1 mL) + SG 5% 130 mL", conc: 1000 / 131, vol: 131 },
+        pos: () => [["Acima de 0,1 mcg/kg/min", "passar para acesso central e para a solução em seringa"]] })),
+      Object.assign({ rot: "Seringa de 50 mL por faixa de peso (acesso central)" }, infPed({ un: "mcg/kg/min", ini: [0.05, 0.1], faixa: [0.05, 2], ps: "Noradrenalina", adulto: "2 a 30 mcg/min", sol: solCatec("SG 5%", "4 mg/4 mL") })),
+    ] },
+  Object.assign({ cat: "Infusão contínua", nome: "Dopamina", via: "IV contínuo", apres: "Ampola de 50 mg/10 mL (5 mg/mL)",
+    tags: ["Só se não houver adrenalina nem noradrenalina", "Extravasamento causa necrose: vigiar o acesso"],
+    obs: "No choque séptico, a dopamina fica para quando não há adrenalina nem noradrenalina (PALS 2025; a diretriz de 2020 já recomendava as duas em vez da dopamina). Dose de 2 a 20 mcg/kg/min, titulada pelo efeito; o padrão do Birmingham usa 5 a 20. A solução de 3,2 mg/mL pode correr em veia periférica na emergência, até o acesso central. Taquiarritmia é o efeito adverso mais frequente. Não misturar com bicarbonato nem com outras soluções alcalinas (perde o efeito), nem com furosemida ou insulina (bula). A bula brasileira diz que a segurança em crianças não foi estabelecida.",
+    fonte: "Cruz Vermelha Americana, PALS — choque séptico pediátrico (2025); Birmingham Children's Hospital, padrões de infusão contínua da UTI pediátrica (2023); bulas Dopacris e dopamina Hipolabor (cópias em agregador); RENAME 2024.",
+    nv: "Dose inicial de 5 mcg/kg/min (piso da faixa do Birmingham); taquiarritmia como efeito mais frequente." },
+    infPed({ un: "mcg/kg/min", ini: [5, 5], faixa: [5, 20], ps: "Dopamina",
+      sol: { prep: "160 mg (32 mL) + 18 mL de SG 5% = 50 mL (3,2 mg/mL)", ps: "160 mg (32 mL) + SG 5% 18 mL", conc: 3200, vol: 50 } })),
+  Object.assign({ cat: "Infusão contínua", nome: "Dobutamina", via: "IV contínuo", apres: "Ampola de 250 mg/20 mL (12,5 mg/mL)",
+    tags: ["Inotrópico: pode baixar a pressão"],
+    obs: "Baixo débito cardíaco (a bula diz insuficiência cardíaca aguda). Bula: em crianças, geralmente 5 a 20 mcg/kg/min, conforme a resposta. Pode causar taquicardia, arritmia e queda da pressão por vasodilatação; corrigir a hipovolemia antes. A solução de 5 mg/mL é para acesso central; em veia periférica só enquanto não houver acesso central. Não misturar com bicarbonato nem com outras soluções alcalinas.",
+    fonte: "Bulas Dobtan e cloridrato de dobutamina (cópias em agregador); Birmingham Children's Hospital, padrões de infusão contínua da UTI pediátrica (2023); RENAME 2024.",
+    nv: "Dose inicial de 5 mcg/kg/min (piso da faixa de bula para crianças); as bulas foram lidas em cópia resumida de agregador." },
+    infPed({ un: "mcg/kg/min", ini: [5, 5], faixa: [5, 20], ps: "Dobutamina",
+      sol: { prep: "250 mg (20 mL = 1 ampola) + 30 mL de SG 5% = 50 mL (5 mg/mL)", ps: "250 mg (20 mL) + SG 5% 30 mL", conc: 5000, vol: 50 } })),
+  Object.assign({ cat: "Infusão contínua", nome: "Milrinona", via: "IV contínuo", apres: "Ampola de 10 mL (1 mg/mL)",
+    tags: ["Vasodilata: pode baixar a pressão", "Bula: não usar na criança com insuficiência renal"],
+    obs: "Disfunção do miocárdio com má perfusão que persiste apesar das outras drogas vasoativas (PALS 2025; a diretriz de sepse de 2026 não faz recomendação sobre inodilatadores). Manutenção de 0,25 a 0,75 mcg/kg/min. Ataque de 50 mcg/kg em 30 a 60 minutos (bula: 50 a 75 mcg/kg; PALS: 50 mcg/kg em 10 a 60 minutos), que pode ser omitido se houver hipotensão. Bula: uso pediátrico por até 35 horas; não recomendada na criança com insuficiência renal; o risco de plaquetopenia cresce com o tempo de infusão; cautela no recém-nascido com risco de hemorragia intraventricular; pode retardar o fechamento do canal arterial. Diluir em SG 5% ou SF 0,9%; não diluir em bicarbonato e não correr furosemida nem bumetanida na mesma via (precipita). Acesso central de preferência.",
+    fonte: "Bula Primacor (Sanofi, cópia em agregador); Cruz Vermelha Americana, PALS — choque séptico pediátrico (2025); Birmingham Children's Hospital, padrões de infusão contínua da UTI pediátrica (2023). Não consta na RENAME 2024.",
+    nv: "A bula foi lida em cópia de agregador; o PALS, por ferramenta que resume o texto." },
+    infPed({ un: "mcg/kg/min", ini: [0.25, 0.25], faixa: [0.25, 0.75], ps: "Milrinona",
+      sol: { prep: "10 mg (10 mL = 1 ampola) + 40 mL de SG 5% ou SF 0,9% = 50 mL (200 mcg/mL)", ps: "10 mg (10 mL) + SG 5% 40 mL", conc: 200, vol: 50 },
+      pre: w => [["Ataque (pode ser omitido se hipotensão)", "50 mcg/kg = " + fmt3(0.05 * w) + " mg = " + vzInf(0.25 * w) + " mL da solução de 200 mcg/mL, em 30 a 60 min, de seringa à parte"]] })),
+  Object.assign({ cat: "Infusão contínua", nome: "Midazolam — infusão contínua", via: "IV contínuo", apres: "Ampola de 5 mg/mL (3 mL = 15 mg; 10 mL = 50 mg) ou de 1 mg/mL (5 mL = 5 mg)",
+    tags: ["Só em paciente intubado e ventilado"],
+    obs: "Sedação contínua do paciente intubado e ventilado (bula). Acima de 6 meses: ataque de 0,05 a 0,2 mg/kg em pelo menos 2 a 3 minutos e manutenção de 0,06 a 0,12 mg/kg/h (1 a 2 mcg/kg/min), ajustada em passos de 25%. Até 6 meses: iniciar com 0,06 mg/kg/h (0,03 mg/kg/h no prematuro com 32 semanas ou menos), sem dose de ataque no recém-nascido. No paciente instável, titular em pequenos incrementos: causa hipotensão. Abaixo de 15 kg a bula não recomenda solução acima de 1 mg/mL (a do app tem 1 mg/mL; com a ampola de 1 mg/mL, usar 50 mL sem diluir). Reavaliar a dose com frequência, sobretudo depois de 24 horas, para evitar acúmulo. Não misturar com bicarbonato nem com outras soluções alcalinas (precipita). Não tem efeito analgésico.",
+    fonte: "Bula Dormire (Cristália, profissional); Birmingham Children's Hospital, padrões de infusão contínua da UTI pediátrica (2023); University of North Carolina, guia de infusões da UTI pediátrica (2014; dose de adulto). O injetável não consta na RENAME 2024.",
+    nv: "Infusão no estado de mal epiléptico refratário (não incluída: exige diretriz própria); a frase sobre não ter efeito analgésico é farmacologia básica, não lida nas fontes citadas." },
+    infPed({ un: "mg/kg/h", ini: i => i != null && i >= 6 ? [0.06, 0.12] : [0.06, 0.06], ps: "Midazolam", adulto: "1 a 10 mg/h",
+      sol: { prep: "50 mg (10 mL da ampola de 5 mg/mL) + 40 mL de SG 5% ou SF 0,9% = 50 mL (1 mg/mL)", ps: "50 mg (10 mL) + SF 0,9% 40 mL", conc: 1, vol: 50 },
+      pos: (w, i) => i == null ? [["Acima de 6 meses (até 0,12 mg/kg/h)", "até " + vzInf(0.12 * w) + " mL/h"]] : [] })),
+  Object.assign({ cat: "Infusão contínua", nome: "Fentanil — infusão contínua", via: "IV contínuo", apres: "Ampola de 2 ou 5 mL e frasco-ampola de 10 mL (50 mcg/mL)",
+    tags: ["Só com via aérea segura e monitorização contínua"],
+    obs: "Analgesia e sedação contínuas, em geral no paciente intubado. Dose de 0,5 a 5 mcg/kg/h (padrão do Birmingham; outra referência usa 1 a 5), titulada pelo efeito. Até 10 kg, diluir para 10 mcg/mL; acima de 10 kg, usar puro (50 mcg/mL); o padrão admite usar a solução de 10 mcg/mL em qualquer peso, o que facilita o ajuste na criança de 10 a 20 kg (o app não calcula essa opção). Depressão respiratória, rigidez torácica com bólus rápido e tolerância com o uso prolongado; ter naloxona à mão. A bula brasileira não estabelece a segurança abaixo de 2 anos e não traz dose de infusão contínua em crianças.",
+    fonte: "Birmingham Children's Hospital, padrões de infusão contínua da UTI pediátrica (2023); University of North Carolina, guia de infusões da UTI pediátrica (2014); bula Fentanest (Cristália, cópia em agregador). O injetável não consta na RENAME 2024.",
+    nv: "Dose inicial de 0,5 a 1 mcg/kg/h (piso das duas referências); a restrição ao paciente intubado ou com via aérea segura é prática corrente, não lida nas fontes citadas." },
+    infPed({ un: "mcg/kg/h", ini: [0.5, 1], faixa: [0.5, 5], ps: "Fentanil", adulto: "50 a 150 mcg/h",
+      sol: w => w <= 10 ? { prep: "500 mcg (10 mL) + 40 mL de SG 5% ou SF 0,9% = 50 mL (10 mcg/mL)", ps: "500 mcg (10 mL) + SF 0,9% 40 mL", conc: 10, vol: 50 }
+                        : { prep: "puro, sem diluir: 2.500 mcg em 50 mL (50 mcg/mL)", ps: "2.500 mcg (50 mL, puro)", conc: 50, vol: 50 } })),
+  Object.assign({ cat: "Infusão contínua", nome: "Insulina regular — cetoacidose", via: "IV contínuo", apres: "Frasco de 100 U/mL",
+    tags: ["Sem bólus", "Começar 1 hora depois de iniciar a hidratação venosa", "Potássio abaixo de 3,5 mmol/L: repor antes de ligar a insulina"],
+    obs: "Cetoacidose diabética (ISPAD 2022): começar a insulina 1 hora depois de iniciar a hidratação venosa, com 0,05 a 0,1 U/kg/h de insulina regular; não dar bólus. A dose de 0,05 U/kg/h pode ser considerada com pH acima de 7,15. Preparo do ISPAD: 50 U em 50 mL de SF 0,9% (1 U/mL); lavar o equipo com a solução antes de ligar ao paciente. Quando a glicemia cair para cerca de 250 a 300 mg/dL, ou antes se cair depressa, acrescentar glicose 5% ao soro (pode ser preciso 10% ou 12,5%) e manter a insulina até resolver a acidose. Na transição, dar a primeira dose subcutânea de insulina rápida 15 a 30 minutos antes de desligar a infusão (regular: 1 a 2 horas antes), junto com a insulina basal. Dosar o potássio antes de ligar a insulina: se estiver abaixo de 3,5 mmol/L, adiar a insulina e repor potássio primeiro (sem passar de 0,5 mmol/kg/h), com monitor cardíaco; no mais, repor conforme o protocolo de cetoacidose. Medir a glicemia capilar a cada hora. Não correr a insulina em cateter central, salvo se for o único acesso. Abaixo de 5 kg o app usa a solução de 0,2 U/mL (padrão do Birmingham).",
+    fonte: "ISPAD, Clinical Practice Consensus Guidelines 2022: diabetic ketoacidosis and hyperglycemic hyperosmolar state (Glaser e cols., Pediatr Diabetes 2022); Birmingham Children's Hospital, padrões de infusão contínua da UTI pediátrica (2023); RENAME 2024.",
+    nv: "Existe a edição de 2026 do ISPAD (Glaser e cols., Horm Res Paediatr 2026), da qual só o resumo foi lido: ele cita insulina basal precoce durante a infusão e opções para cetoacidose leve, e não menciona mudança na dose da infusão; a edição de 2022 foi lida na tradução francesa oficial; intervalo de 1 a 2 horas da insulina regular subcutânea na transição; reposição de potássio (o app não calcula).",
+    }, infPed({ un: "U/kg/h", ini: [0.05, 0.1], ps: "Insulina regular",
+      sol: w => w < 5 ? { prep: "10 U (0,1 mL, medido em seringa de insulina) + SF 0,9% até 50 mL (0,2 U/mL)", ps: "10 U + SF 0,9% até 50 mL", conc: 0.2, vol: 50 }
+                      : { prep: "50 U (0,5 mL, medido em seringa de insulina) + SF 0,9% até 50 mL (1 U/mL)", ps: "50 U + SF 0,9% até 50 mL", conc: 1, vol: 50 } })),
   { cat: "Hidratação", nome: "Expansão volêmica — choque", via: "IV / IO", apres: "SF 0,9% ou Ringer lactato", psNome: "SF 0,9%",
     modo: "dose", min: 10, max: 20, un: "mL", freq: "em bólus; reavaliar e repetir",
     obs: "Reavaliar após cada alíquota (perfusão, ausculta, fígado). Na desidratação grave por diarreia, usar o Plano C.",
@@ -4707,6 +4803,7 @@ function linhasPSped(m, w, i) {
   if (!w || w < 3 || w > 150) return [];
   if (i == null && psPedIdade(m, w)) return [];
   if ((m.idadeMin && i < m.idadeMin) || (m.pesoMin && w < m.pesoMin)) return [];
+  if (m.psInf) return m.psInf(w, i).map(x => x.toLocaleUpperCase("pt-BR"));   // infusão contínua: preparo e vazão já prontos
   const nome = m.psNome || m.nome.split(" — ")[0], fim = m.psFim ? " — " + m.psFim : "", out = [];
   let vias = m.vias || m.via.split(" / ");
   if (m.soIM && (i < m.soIM || w < 9)) vias = vias.filter(v => v === "IM");
@@ -5502,6 +5599,8 @@ const MARCAS = {
   "Mupirocina 2% pomada": ["Bactroban", "Bacrocin"],
   "Óxido de zinco + vitaminas A e D pomada": ["Hipoglós"],
   "Dexpantenol 5% pomada": ["Bepantriz", "Cicatenol", "Depantex"],
+  "Adrenalina — infusão contínua": ["Adren", "Efrinalin"], "Milrinona": ["Primacor"], "Midazolam — infusão contínua": ["Dormonid", "Dormire", "Dormium"],
+  "Fentanil — infusão contínua": ["Fentanest"], "Insulina regular — cetoacidose": ["Humulin R", "Novolin R"],
   "Sulfato ferroso": ["FURP-Sulfato Ferroso"], "Sulfato ferroso gotas": ["FURP-Sulfato Ferroso"], "Macrogol 3350": ["Muvinlax"],
   "Ácido fólico": ["Endofolin", "Folin", "Afolic", "Neo Fólico"], "Eritromicina": ["Rubromicin"], "Penicilina V": ["Pen-Ve-Oral"],
 };
@@ -5712,7 +5811,9 @@ function cartao(m0, w, i, pesoOk) {
     const assin = w + "|" + i + "|" + (apSel[chave(m)] || 0);
     if (psAssin[k] !== assin) { psAssin[k] = assin; delete psSel[k]; }
     const escolhida = () => ls[Math.min(psSel[k] || 0, ls.length - 1)] || "";
-    if (ls.length > 1) { const sp = seletor(ls, Math.min(psSel[k] || 0, ls.length - 1), "Linha para a conduta", n => { psSel[k] = n; pv.textContent = escolhida(); }); sp.className = "ps"; b.appendChild(sp); }
+    /* Infusão contínua: as linhas só diferem no fim (vazão e dose), que a caixa corta no celular; a caixa mostra só essa parte e a linha inteira fica logo abaixo. */
+    const rotPs = m.psInf ? ls.map(l => l.slice(l.indexOf(" EV EM BIC A ") + 13)) : ls;
+    if (ls.length > 1) { const sp = seletor(rotPs, Math.min(psSel[k] || 0, ls.length - 1), "Linha para a conduta", n => { psSel[k] = n; pv.textContent = escolhida(); }); sp.className = "ps"; b.appendChild(sp); }
     if (ls.length) { pv.textContent = escolhida(); b.appendChild(pv); }
     const bc = el("button", "btn", "+ Conduta"); bc.type = "button"; bc.disabled = !ls.length;
     bc.onclick = () => { const l = escolhida(); if (!l) return; bc.textContent = addConduta(l) ? "Adicionado à conduta ✓" : "Já está na conduta"; setTimeout(() => { bc.textContent = "+ Conduta"; }, 2000); };

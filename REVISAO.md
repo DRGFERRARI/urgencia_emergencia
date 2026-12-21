@@ -1067,3 +1067,63 @@ Não verificado em fonte:
 - Venda da solução oral de ácido fólico 0,2 mg/mL fora de embalagem hospitalar.
 - Dose de ácido fólico na anemia megaloblástica.
 - Safari e iPhone real (os testes rodam em Chromium).
+
+# Lote 9 de medicamentos: infusão contínua na Pediatria (21/12/2026)
+
+Origem: o mesmo pedido de 20/12 (ampliar o catálogo em lotes). Entram 8 itens na Pediatria (de 131 a 139), na classe nova "Infusão contínua" (14 classes). Adulto (358) e tópicos (13) não mudam.
+
+## Medicamentos novos
+
+- **Adrenalina** (veia periférica: 2 mg em 122 mL, 16,4 mcg/mL; seringa de 50 mL com 1, 4 ou 8 mg conforme o peso), **noradrenalina** (veia periférica: 1 mg em 131 mL, 7,6 mcg/mL; mesmas seringas), **dopamina** (160 mg em 50 mL), **dobutamina** (250 mg em 50 mL), **milrinona** (10 mg em 50 mL, com ataque), **midazolam** (50 mg em 50 mL), **fentanil** (500 mcg em 50 mL até 10 kg; puro acima) e **insulina regular na cetoacidose** (50 U em 50 mL; 10 U em 50 mL abaixo de 5 kg).
+- Cada cartão mostra o preparo, a vazão em mL/h da dose inicial e da faixa, a conversão de 1 mL/h em dose e uma linha de conduta pronta, com o peso usado na conta. A vazão tem duas casas abaixo de 1 mL/h e uma acima.
+- Avisos calculados: "Vazão alta" quando, no teto da dose, o volume preparado dura menos de 2 horas; "Acima de 40 kg" com a dose de adulto da referência (adrenalina, noradrenalina, midazolam e fentanil).
+- **Fontes**: PALS da Cruz Vermelha Americana (choque séptico, 2025); Surviving Sepsis Campaign pediátrica de 2026; protocolo de sepse em pediatria do HC-UFMG (07/2025); padrões de infusão do Birmingham Children's Hospital (2023); guia de infusões da University of North Carolina (2014); ISPAD 2022 (cetoacidose); bulas brasileiras; tabela de preços e registros da Anvisa; RENAME 2024.
+- **Nomes comerciais** (registro ativo em 21/12/2026): Adren, Efrinalin, Hyponor, Dopacris, Dobtan, Primacor, Dormonid, Dormire, Dormium, Fentanest, Humulin R, Novolin R.
+- A caixa de escolha da linha de conduta, nesses itens, mostra só a vazão e a dose (o começo das linhas é igual e ficava cortado no celular).
+
+## Revisão independente
+
+Dois revisores (conteúdo em fontes; código com teste de mutação). Nenhum erro de conta. Corrigido:
+
+- **Adrenalina**: o cartão não dizia a concentração da ampola, e existe Adren Ped de 0,1 mg/mL (ampola de 5 mL), dez vezes mais fraca. Agora o preparo, uma etiqueta e os cuidados dizem "ampola de 1 mg/mL".
+- **Insulina**: faltava adiar a insulina com potássio abaixo de 3,5 mmol/L (repor antes, com monitor cardíaco), a glicemia capilar a cada hora e a restrição ao cateter central.
+- Noradrenalina: a ampola (rótulo de 2 mg/mL de hemitartarato = 1 mg/mL de base) não aparecia na tela; entrou nos cuidados e no preparo. Entraram ainda proteção da luz, redução gradual e fentolamina no extravasamento.
+- Incompatibilidades com fonte de bula: bicarbonato (adrenalina, dopamina, dobutamina, milrinona, midazolam), furosemida (dopamina, milrinona).
+- "Intraósseo" saiu da frase atribuída ao HC-UFMG (o protocolo só fala em acesso central).
+- Rótulos com a concentração real (16,4 e 7,6 mcg/mL) e a nota de que o protocolo arredonda para 16 e 8.
+- Arredondamento da vazão no meio exato (0,145 dava 0,14; agora 0,15). Peso incluído na linha de conduta. Busca acha "epinefrina" e "norepinefrina".
+- Milrinona: o ataque passou a sair em mL da solução preparada (0,25 mL/kg), de seringa à parte.
+
+## Segunda revisão independente (das correções)
+
+Nenhum erro novo. Ajustado: redação da linha "Acima de 40 kg" (lia-se como permissão para passar da dose de adulto); arredondamento duplo do ataque da milrinona em mg; midazolam com a ampola de 1 mg/mL. Três lacunas de teste fechadas (apresentação da adrenalina, limite de 40 kg, folga do arredondamento). De 132 mutações do que mudou, sobram 4 sem efeito observável de 3 a 150 kg.
+
+## Testes
+
+- `testeLote9` (24 verificações): fotografias em `tests/lote9-esperado.json` e `tests/lote9-textos.json`; 36 contas feitas à mão; varredura de 3 a 150 kg com a vazão recalculada a partir de tabela escrita à mão (9.090 contas) e o preparo recalculado a partir da concentração da ampola (3.030 contas); avisos de vazão alta e de adulto; 84 trechos dos cuidados; fonte e não verificado por inteiro; telas.
+- As contagens dos testes dos lotes 3 e 5 a 8 passaram a 139 itens e 14 classes na Pediatria.
+- Suíte inteira: 710 verificações.
+
+## Ficou como está
+
+- As seringas de 50 mL seguem o padrão de um hospital inglês (Birmingham), com as ampolas brasileiras. O serviço pode ter outro padrão: o cartão manda conferir preparo e vazão com outra pessoa.
+- A conta é por kg até 150 kg, sem teto: acima de 40 kg o cartão mostra a dose de adulto da referência, mas a linha de conduta não é limitada por ela (midazolam a 0,12 mg/kg/h passa de 10 mg/h acima de 83 kg).
+- A vazão arredondada pode diferir da dose pedida em até cerca de 5% perto de 1 mL/h. Vazões de 0,1 a 0,3 mL/h (lactente pequeno; fentanil puro logo acima de 10 kg) exigem bomba com passo de 0,01 mL/h.
+- Fentanil puro acima de 10 kg: o padrão admite a solução de 10 mcg/mL em qualquer peso; o app cita, mas não calcula essa opção.
+- Milrinona: o aviso de vazão alta não desconta o volume do ataque (por isso o ataque sai de seringa à parte).
+- Midazolam com idade 0 mês: o alerta geral de neonato aparece e a linha de 0,06 mg/kg/h continua sendo oferecida. Sem idade, só 0,06 mg/kg/h.
+- "Evitar a mão e as veias distais" é inferência: a diretriz de 2026 descreve que o extravasamento se associou a acesso distal, sobretudo na mão.
+- O alerta geral de peso ≥ 40 kg ainda diz que "os tetos por dose já limitam o cálculo", o que não vale para as infusões.
+- A conversão de 1 mL/h em dose fica difícil de ler em pesos altos (0,00127 mcg/kg/min).
+- Ficaram de fora: terbutalina IV (bula e referências divergem), alprostadil (apresentação brasileira diferente), midazolam no estado de mal refratário, vasopressina, morfina e cetamina em infusão.
+- O gerador das fotografias não fica no repositório.
+- Próximos lotes: anticonvulsivantes de manutenção na Pediatria; aciclovir oral e secnidazol na Pediatria; simeticona da Pediatria; marcas herdadas com registro inativo (Adenocard, Solu-Medrol); itens antigos que citam GINA 2025 e GOLD 2026.
+
+Não verificado em fonte:
+
+- ISPAD 2026 de cetoacidose (Glaser e cols., Horm Res Paediatr 2026, doi:10.1159/hrp/adaag078): só o resumo, que não cita mudança na dose da infusão. A edição de 2022 foi lida na tradução francesa oficial.
+- PALS da Cruz Vermelha: lido por ferramenta que resume o texto.
+- Bulas de adrenalina (Adren), noradrenalina, dopamina, dobutamina, milrinona e fentanil: cópias de agregador, não a bula oficial da Anvisa.
+- Estabilidade das soluções, compatibilidade em Y entre as drogas e resolução das bombas de infusão.
+- Intervalo de 1 a 2 horas da insulina regular subcutânea na transição.
+- Safari e iPhone real (os testes rodam em Chromium).
