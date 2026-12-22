@@ -98,9 +98,9 @@
   "Vancomicina": {
    "ind": "",
    "obs": "Bula (de 1 mês a 12 anos): 10 mg/kg a cada 6 horas (ou 20 mg/kg a cada 12 horas). Na infecção grave por estafilococo resistente, a diretriz americana de 2020 parte de 60 a 80 mg/kg/dia a cada 6 a 8 horas (a partir de 3 meses), ajustada pelo nível sérico; a maioria das crianças não precisa de mais de 3 g/dia (máximo empírico habitual: 3,6 g/dia). O cartão vai de 10 a 15 mg/kg por dose (abaixo de 3 meses, só os 10 mg/kg da bula) e para em 750 mg por dose (3 g/dia). Recém-nascidos: dose inicial de 15 mg/kg e depois 10 mg/kg a cada 12 horas (1ª semana) ou a cada 8 horas (até 1 mês). Infusão rápida causa a síndrome do homem vermelho e hipotensão. Nefro e ototóxica: ajustar pela função renal.",
-   "fonte": "Bula de cloridrato de vancomicina (cópia em agregador); rótulo americano da vancomicina (DailyMed); diretriz ASHP/IDSA/PIDS/SIDP de monitorização da vancomicina, 2020 (resumo executivo, doi:10.1093/jpids/piaa057). Não consta na RENAME 2024.",
+   "fonte": "Bula profissional de Novamicin (Fresenius Kabi), seção 8; rótulo americano da vancomicina (DailyMed); diretriz ASHP/IDSA/PIDS/SIDP de monitorização da vancomicina, 2020 (resumo executivo, doi:10.1093/jpids/piaa057). Não consta na RENAME 2024.",
    "nv": "Texto integral da diretriz de 2020 (lido só o resumo executivo).",
-   "apresPai": "Frasco 500 mg + 10 mL de AD (≈ 49 mg/mL)",
+   "apresPai": "Novamicin 500 mg + 10 mL de água para injetáveis (≈ 50 mg/mL). Diluir antes de infundir",
    "kg": false,
    "marcas": "Vancocina CP | Vancoson | Novamicin",
    "obsAp": "",

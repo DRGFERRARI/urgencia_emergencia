@@ -576,75 +576,75 @@
    "via": "IV",
    "idadeMin": 1,
    "tags": [
-    "Infundir em pelo menos 60 min, diluída a no máximo 5 mg/mL; nunca em bólus",
+    "Máximo de 10 mg/min e de 5 mg/mL. Mínimo de 60 min por dose, 75 min para 750 mg. Nunca em bólus",
     "Abaixo de 3 meses: só 10 mg/kg (informe a idade)"
    ],
-   "apres": "Frasco 500 mg + 10 mL de AD (≈ 49 mg/mL)",
+   "apres": "Novamicin 500 mg + 10 mL de água para injetáveis (≈ 50 mg/mL). Diluir antes de infundir",
    "aps": [
     {
      "3 kg, 0 m": {
-      "cartao": "Dose: 30 mg | Volume: 0,61 mL | Frequência: 6/6 h",
+      "cartao": "Dose: 30 mg | Volume: 0,6 mL | Frequência: 6/6 h",
       "conduta": []
      },
      "3 kg, 1 m": {
-      "cartao": "Dose: 30 mg | Volume: 0,61 mL | Frequência: 6/6 h",
+      "cartao": "Dose: 30 mg | Volume: 0,6 mL | Frequência: 6/6 h",
       "conduta": [
-       "VANCOMICINA 30 MG (0,61 ML DA SOLUÇÃO DE 49 MG/ML) IV, 6/6 H — DILUIR A NO MÁXIMO 5 MG/ML E INFUNDIR EM PELO MENOS 60 MIN"
+       "VANCOMICINA 30 MG (0,6 ML DA SOLUÇÃO DE 50 MG/ML) IV, 6/6 H — DILUIR A NO MÁXIMO 5 MG/ML E INFUNDIR EM PELO MENOS 60 MIN"
       ]
      },
      "5 kg, 2.9 m": {
       "cartao": "Dose: 50 mg | Volume: 1 mL | Frequência: 6/6 h",
       "conduta": [
-       "VANCOMICINA 50 MG (1 ML DA SOLUÇÃO DE 49 MG/ML) IV, 6/6 H — DILUIR A NO MÁXIMO 5 MG/ML E INFUNDIR EM PELO MENOS 60 MIN"
+       "VANCOMICINA 50 MG (1 ML DA SOLUÇÃO DE 50 MG/ML) IV, 6/6 H — DILUIR A NO MÁXIMO 5 MG/ML E INFUNDIR EM PELO MENOS 60 MIN"
       ]
      },
      "5 kg, 3 m": {
       "cartao": "Dose: 50 – 75 mg | Volume: 1 – 1,5 mL | Frequência: 6/6 h",
       "conduta": [
-       "VANCOMICINA 50 MG (1 ML DA SOLUÇÃO DE 49 MG/ML) IV, 6/6 H — DILUIR A NO MÁXIMO 5 MG/ML E INFUNDIR EM PELO MENOS 60 MIN",
-       "VANCOMICINA 75 MG (1,5 ML DA SOLUÇÃO DE 49 MG/ML) IV, 6/6 H — DILUIR A NO MÁXIMO 5 MG/ML E INFUNDIR EM PELO MENOS 60 MIN"
+       "VANCOMICINA 50 MG (1 ML DA SOLUÇÃO DE 50 MG/ML) IV, 6/6 H — DILUIR A NO MÁXIMO 5 MG/ML E INFUNDIR EM PELO MENOS 60 MIN",
+       "VANCOMICINA 75 MG (1,5 ML DA SOLUÇÃO DE 50 MG/ML) IV, 6/6 H — DILUIR A NO MÁXIMO 5 MG/ML E INFUNDIR EM PELO MENOS 60 MIN"
       ]
      },
      "40 kg, sem idade": {
-      "cartao": "Dose: 400 – 600 mg | Volume: 8,2 – 12,2 mL | Frequência: 6/6 h",
+      "cartao": "Dose: 400 – 600 mg | Volume: 8 – 12 mL | Frequência: 6/6 h",
       "conduta": []
      },
      "12 kg, 12 m": {
-      "cartao": "Dose: 120 – 180 mg | Volume: 2,4 – 3,7 mL | Frequência: 6/6 h",
+      "cartao": "Dose: 120 – 180 mg | Volume: 2,4 – 3,6 mL | Frequência: 6/6 h",
       "conduta": [
-       "VANCOMICINA 120 MG (2,4 ML DA SOLUÇÃO DE 49 MG/ML) IV, 6/6 H — DILUIR A NO MÁXIMO 5 MG/ML E INFUNDIR EM PELO MENOS 60 MIN",
-       "VANCOMICINA 180 MG (3,7 ML DA SOLUÇÃO DE 49 MG/ML) IV, 6/6 H — DILUIR A NO MÁXIMO 5 MG/ML E INFUNDIR EM PELO MENOS 60 MIN"
+       "VANCOMICINA 120 MG (2,4 ML DA SOLUÇÃO DE 50 MG/ML) IV, 6/6 H — DILUIR A NO MÁXIMO 5 MG/ML E INFUNDIR EM PELO MENOS 60 MIN",
+       "VANCOMICINA 180 MG (3,6 ML DA SOLUÇÃO DE 50 MG/ML) IV, 6/6 H — DILUIR A NO MÁXIMO 5 MG/ML E INFUNDIR EM PELO MENOS 60 MIN"
       ]
      },
      "20 kg, 72 m": {
-      "cartao": "Dose: 200 – 300 mg | Volume: 4,1 – 6,1 mL | Frequência: 6/6 h",
+      "cartao": "Dose: 200 – 300 mg | Volume: 4 – 6 mL | Frequência: 6/6 h",
       "conduta": [
-       "VANCOMICINA 200 MG (4,1 ML DA SOLUÇÃO DE 49 MG/ML) IV, 6/6 H — DILUIR A NO MÁXIMO 5 MG/ML E INFUNDIR EM PELO MENOS 60 MIN",
-       "VANCOMICINA 300 MG (6,1 ML DA SOLUÇÃO DE 49 MG/ML) IV, 6/6 H — DILUIR A NO MÁXIMO 5 MG/ML E INFUNDIR EM PELO MENOS 60 MIN"
+       "VANCOMICINA 200 MG (4 ML DA SOLUÇÃO DE 50 MG/ML) IV, 6/6 H — DILUIR A NO MÁXIMO 5 MG/ML E INFUNDIR EM PELO MENOS 60 MIN",
+       "VANCOMICINA 300 MG (6 ML DA SOLUÇÃO DE 50 MG/ML) IV, 6/6 H — DILUIR A NO MÁXIMO 5 MG/ML E INFUNDIR EM PELO MENOS 60 MIN"
       ]
      },
      "50 kg, 144 m": {
-      "cartao": "Dose: 500 – 750 mg | Volume: 10,2 – 15,3 mL | Frequência: 6/6 h",
+      "cartao": "Dose: 500 – 750 mg | Volume: 10 – 15 mL | Frequência: 6/6 h",
       "conduta": [
-       "VANCOMICINA 500 MG (10,2 ML DA SOLUÇÃO DE 49 MG/ML) IV, 6/6 H — DILUIR A NO MÁXIMO 5 MG/ML E INFUNDIR EM PELO MENOS 60 MIN",
-       "VANCOMICINA 750 MG (15,3 ML DA SOLUÇÃO DE 49 MG/ML) IV, 6/6 H — DILUIR A NO MÁXIMO 5 MG/ML E INFUNDIR EM PELO MENOS 60 MIN"
+       "VANCOMICINA 500 MG (10 ML DA SOLUÇÃO DE 50 MG/ML) IV, 6/6 H — DILUIR A NO MÁXIMO 5 MG/ML E INFUNDIR EM PELO MENOS 60 MIN",
+       "VANCOMICINA 750 MG (15 ML DA SOLUÇÃO DE 50 MG/ML) IV, 6/6 H — DILUIR A NO MÁXIMO 5 MG/ML E INFUNDIR EM PELO MENOS 75 MIN"
       ]
      },
      "51 kg, 150 m": {
-      "cartao": "Dose: 510 – 750 mg | Volume: 10,4 – 15,3 mL | Frequência: 6/6 h",
+      "cartao": "Dose: 510 – 750 mg | Volume: 10,2 – 15 mL | Frequência: 6/6 h",
       "conduta": [
-       "VANCOMICINA 510 MG (10,4 ML DA SOLUÇÃO DE 49 MG/ML) IV, 6/6 H — DILUIR A NO MÁXIMO 5 MG/ML E INFUNDIR EM PELO MENOS 60 MIN",
-       "VANCOMICINA 750 MG (15,3 ML DA SOLUÇÃO DE 49 MG/ML) IV, 6/6 H — DILUIR A NO MÁXIMO 5 MG/ML E INFUNDIR EM PELO MENOS 60 MIN"
+       "VANCOMICINA 510 MG (10,2 ML DA SOLUÇÃO DE 50 MG/ML) IV, 6/6 H — DILUIR A NO MÁXIMO 5 MG/ML E INFUNDIR EM PELO MENOS 60 MIN",
+       "VANCOMICINA 750 MG (15 ML DA SOLUÇÃO DE 50 MG/ML) IV, 6/6 H — DILUIR A NO MÁXIMO 5 MG/ML E INFUNDIR EM PELO MENOS 75 MIN"
       ]
      },
      "150 kg, 200 m": {
-      "cartao": "Dose: 750 mg | Volume: 15,3 mL | Frequência: 6/6 h",
+      "cartao": "Dose: 750 mg | Volume: 15 mL | Frequência: 6/6 h",
       "conduta": [
-       "VANCOMICINA 750 MG (15,3 ML DA SOLUÇÃO DE 49 MG/ML) IV, 6/6 H — DILUIR A NO MÁXIMO 5 MG/ML E INFUNDIR EM PELO MENOS 60 MIN"
+       "VANCOMICINA 750 MG (15 ML DA SOLUÇÃO DE 50 MG/ML) IV, 6/6 H — DILUIR A NO MÁXIMO 5 MG/ML E INFUNDIR EM PELO MENOS 75 MIN"
       ]
      },
      "20 kg, sem idade": {
-      "cartao": "Dose: 200 – 300 mg | Volume: 4,1 – 6,1 mL | Frequência: 6/6 h",
+      "cartao": "Dose: 200 – 300 mg | Volume: 4 – 6 mL | Frequência: 6/6 h",
       "conduta": []
      }
     }
