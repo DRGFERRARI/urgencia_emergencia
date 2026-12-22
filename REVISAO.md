@@ -1283,3 +1283,62 @@ Não verificado em fonte:
 - Se o comprimido de fenitoína pode ser partido (a bula do Hidantal não diz).
 - Registro ativo das marcas (conferidos só preço e comercialização na tabela da Anvisa).
 - Safari e iPhone real (os testes rodam em Chromium).
+
+---
+
+# Revisão geral do app (21/12/2026)
+
+Pedido de Gabriel: revisar o aplicativo inteiro em busca de ajustes. A parte de aparência e navegação corre em outra frente. Lidos os 358 itens do adulto a 70 kg (doses, condutas, infusões, receitas), as 30 escalas (pontos, faixas e fórmulas) e 69 itens de mesmo fármaco na Pediatria e no adulto com dose comparável a 60 kg; na Pediatria, varredura de peso e idade das formas sólidas, gotas e líquidos; no navegador, 4.258 combinações de item, apresentação, peso e idade sem valor quebrado.
+
+## O que mudou
+
+- **Acetilcisteína 40 mg/mL e 600 mg; acebrofilina 10 mg/mL (Pediatria)**: são apresentações de uso adulto, mas saíam com a dose cheia do adulto em qualquer idade, só com um aviso (aos 6 anos, 100 mg de acebrofilina de 12/12 h, o dobro da dose de bula). Agora só a partir de 12 anos; abaixo disso, o cartão e a receita mandam usar a apresentação pediátrica.
+- **Gotas em adolescentes**: a receita aplicava o limite de criança em qualquer idade (ibuprofeno 200 mg quando o cartão mostrava 300 a 400 mg; paracetamol 35 gotas). A partir de 12 anos o ibuprofeno segue o teto de 400 mg e o paracetamol vai até 55 gotas, como no adulto, com o mesmo limite no cartão, na linha de conduta e na receita.
+- **Comprimidos em adolescentes**: em certos pesos nenhum número de comprimidos cabia na conta por kg, e o app mandava usar forma líquida (paracetamol 500 mg aos 60 kg, claritromicina 250 mg de 40 a 60 kg, cefalexina 500 mg de 48 a 59 kg, metronidazol 250 mg na giardíase aos 40 kg e outros). A partir de 12 anos e do peso mínimo escrito em cada apresentação (campo `adulto`), entra a dose usual do adulto; o cartão diz que ela está fora da faixa por kg.
+- **Claritromicina em comprimido (Pediatria)**: a bula contraindica abaixo de 12 anos; o cartão e a receita passam a avisar. Sem idade digitada, a receita de comprimido com idade mínima sai com "[só a partir de ...]", como já saía a de outros itens. A partir daí a dose usual de bula é 250 mg de 12/12 h, e 500 mg nas infecções graves.
+- **Glicose na hipoglicemia (Pediatria)**: teto de 25 g por dose (250 mL de SG 10%; 100 mL de SG 25%). Antes, 60 kg davam até 600 mL.
+- **Paracetamol**: a frequência passa a dizer "sem passar de 4 g/dia" (5 doses de 1 g dariam 5 g).
+- **Expansão volêmica e Plano B**: aviso de que a conta por kg não tem teto em mL e fica grande no adolescente; na expansão, usar o peso ideal (algoritmo pediátrico da Surviving Sepsis Campaign).
+- **Aviso de peso ≥ 40 kg**: dizia que os tetos por dose já limitam o cálculo; não vale para infusão contínua nem para volume de soro.
+- **Busca por problema clínico**: na Pediatria, "febre", "otite", "convulsão", "vômito", "asma" e outros não achavam o remédio esperado, porque os itens não têm indicação cadastrada; entrou uma lista usada só pela busca (`PROBLEMAS_PED`). Nas duas abas, sinônimos ("epinefrina", "infarto", "parada", "sarna", "piolho") e expressões inteiras ("crise hipertensiva", "pílula do dia seguinte", "dor de garganta", "parada cardíaca"); "de", "do" e semelhantes deixam de contar ("crise de asma"). Com a busca digitada, abre primeiro o item de nome ou marca que começa pelo texto; depois, o item de 1ª escolha do problema, onde ele está escrito: na Pediatria, o primeiro de cada linha de `PROBLEMAS_PED`; no adulto, só em infarto, choque e sepse, anafilaxia, parada, convulsão, meningite, TEP e cetoacidose (`PRIMEIRO_ADU`). Nos demais, abre o primeiro da lista. A ordem da lista não mudou.
+- **Cabeçalho**: a data da revisão era 11/12/2026, anterior aos lotes 1 a 12.
+
+Fontes: bulas Fluimucil xarope, Brondilat e acebrofilina xarope 50 mg/5 mL (cópias; esta traz 10 mL de 12/12 h a partir de 12 anos), Tylenol 500 e 750 mg, Tylenol gotas, Alivium, Klaricid/claritromicina comprimido e Zitromax; guia de antídotos do CIUSSS Capitale-Nationale (glicose: 0,5 g/kg, máx. 25 g) e protocolo da Nova Escócia (máx. 25 g).
+
+## Conferido e sem erro
+
+- Zinco (10 mg abaixo de 6 meses, 20 mg de 6 meses a 5 anos) e albendazol de 12 a 23 meses (200 mg em suspensão).
+- Resumo do SRO Plano A na lista: segue a idade digitada desde o PR 15.
+
+## Revisão independente
+
+Um revisor (conteúdo em fontes; código com varredura de 90.611 combinações antes e depois e 26 mutações). Nenhum erro crítico de dose. Corrigido:
+
+- Busca: "anafilaxia" na Pediatria passava a abrir a prometazina; "parada cardíaca" abria metoprolol; "infarto" trazia adenosina (casava com "supraventricular"); "crise de asma" não achava salbutamol; "dor de garganta" perdia a benzidamina; faltavam coqueluche, herpes e mordedura.
+- Claritromicina 500 mg entrava como "dose usual" aos 40 kg, e a bula diz 250 mg: saiu; comprimidos ganharam a idade mínima de 12 anos.
+- Paracetamol em gotas: a linha de conduta passava do limite da receita (75 contra 55 gotas).
+- Expansão volêmica: a sugestão de alíquotas de 250 a 500 mL não tinha fonte pediátrica; trocada por peso ideal e reavaliação.
+- Segunda revisão, só das correções (cerca de 440 buscas): nenhum erro de dose novo; "tep" abria alteplase de IAM, "dramin" abria difenidramina, "varicela" abria o aciclovir venoso, "diarreia" abria o Plano C; receita de comprimido sem idade saía sem o aviso de 12 anos. Tudo corrigido e com teste.
+- Testes: 11 mutações escapavam; entraram receitas inteiras com intervalo e duração, rótulos à mão e o item que abre em cada busca.
+
+## Testes
+
+- `testeRevisaoGeral` (13 verificações): apresentações de adulto mês a mês até 215 meses; 33 receitas inteiras escritas à mão; formas sólidas com dose de adulto de 20 a 150 kg em 5 idades; linha de conduta; teto da glicose de 3 a 150 kg; avisos; busca por problema nas duas abas e o item que ela abre.
+- O teste da troca de apresentação da acebrofilina (2 anos) agora espera a mensagem no lugar dos 10 mL.
+- `lote8-esperado.json`: uma linha regravada (penicilina V em comprimido sem idade, agora com "[só a partir de 12 anos]").
+- Suíte inteira: 774 verificações.
+
+## Ficou como está
+
+- Sólidos abaixo de 12 anos em peso em que nada cabe: continua a mensagem de usar a forma líquida.
+- Paracetamol 750 mg até 45 kg: sem dose (750 mg passariam de 15 mg/kg com a tolerância de 10%).
+- "Bronquiolite" não acha medicamento: nenhum item do app é indicado de rotina.
+- Saltos entre pesos vizinhos no adolescente (cefalexina 500 mg: 1 cápsula aos 59 kg, 2 aos 60 kg; paracetamol 500 mg: 1 comprimido aos 58 kg, 2 aos 59 kg): todos dentro da bula.
+- Metronidazol em comprimido sem idade mínima: a bula dá a posologia a partir de 12 anos, mas não contraindica antes.
+- "Organofosforado" não acha a atropina na Pediatria: o cartão só tem a dose de bradicardia, menor que a da intoxicação.
+- "Gota" no adulto traz 21 itens, por causa das apresentações em gotas (vai para a frente de navegação).
+
+Não verificado em fonte:
+
+- Idade exata para as apresentações de uso adulto da acetilcisteína (a bula só diz "uso adulto"; o app adota 12 anos).
+- Safari e iPhone real (os testes rodam em Chromium).
