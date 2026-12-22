@@ -1415,11 +1415,13 @@ Não verificado: Safari e iPhone real (os testes rodam em Chromium).
 
 ## Testes
 
-- `testeColegas`, 42 verificações. Três testes antigos da Ficha passaram a usar o campo novo. Suíte inteira: 902.
+- `testeColegas`, 44 verificações. Três testes antigos da Ficha passaram a usar o campo novo. Suíte inteira: 904.
 
 ## Revisão independente
 
 Primeira revisão (1.384 buscas comparadas com a versão anterior nas três abas, em 390 e 1366 px; 18 mutações). Corrigido: "fibrilação atrial" perdia varfarina, apixabana e digoxina; "fibrilação ventricular" trazia verapamil; a sigla colada casava no meio de palavras e oferecia escala ao digitar "ator", "dopa" ou "atro", além de tirar a precisão de "ECG-P" e "CHA2DS2-VA". Todos com teste.
+
+Segunda revisão, só das correções (1.384 buscas de novo, 4.094 prefixos digitados, 12 mutações): nenhum defeito grave. Corrigido: "prev" oferecia a escala de Glasgow pediátrica (de "pré-verbal"); a sigla colada agora só vale no atalho quando nenhum medicamento aparece. Apontado e deixado para decisão: a frase normal do exame geral diz "AFEBRIL" mesmo com temperatura febril digitada nos sinais vitais (já era assim com "CHAAA"); um clique em "Normal" na otoscopia registra seis achados.
 
 ## Uso no computador
 

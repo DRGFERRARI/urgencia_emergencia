@@ -6343,7 +6343,7 @@ function render() {
     if (ct.length) grupos.push({ cat: aprox ? "Nomes parecidos" : pn.length ? "Também citam “" + $("busca").value.trim() + "”" : "Indicação ou classe com “" + $("busca").value.trim() + "”", itens: ct, menor: true });
     if (aprox) lista.appendChild(el("div", "alert warn", "Nada com “" + $("busca").value.trim() + "”. Confira se é um destes nomes parecidos."));
     let es = ESCALAS.filter(e => limpaBusca(q).length >= 3 && (" " + limpaBusca(e.nome + " " + e.sigla)).indexOf(" " + limpaBusca(q)) >= 0);
-    if (!es.length) es = ESCALAS.filter(e => siglaEsc(q, e));
+    if (!es.length && !pn.length && !ct.length) es = ESCALAS.filter(e => siglaEsc(q, e));   // sigla colada: só se nenhum medicamento apareceu
     if (es.length) { const b = el("button", "btn atalho", "Ver em Escalas: " + es.map(e => e.sigla || e.nome).slice(0, 3).join(", ") + " ›"); b.type = "button"; b.onclick = () => navegar(() => { buscaDe.esc = $("busca").value; trocarModo("esc"); }); lista.appendChild(b); total++; }
   }
   const planos = grupos.reduce((a, g) => a.concat(g.itens), []);

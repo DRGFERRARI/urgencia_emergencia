@@ -4928,7 +4928,7 @@ async function testeColegas(browser) {
   await tem("gastrite", "Omeprazol oral"); await tem("corrimento", "Metronidazol"); await tem("fibrilação atrial", "Amiodarona — taquiarritmia com pulso"); await tem("fibrilação atrial", "Varfarina"); await tem("fibrilação atrial", "Digoxina"); await tem("fibrilação", "Varfarina");
   await tem("dor precordial", "AAS"); await tem("corrimento vaginal", "Metronidazol"); await tem("corrimento vaginal", "Secnidazol");
   const fv = await busca("fibrilação ventricular"); checa("colegas: “fibrilação ventricular” não traz verapamil", fv.indexOf("Verapamil injetável") < 0, fv.join(" | "));
-  for (const q of ["ator", "dopa", "aden", "atro", "imip"]) { await busca(q); checa("colegas: “" + q + "” não oferece atalho de escala", !/Ver em Escalas/.test(await p.evaluate(() => document.querySelector("#lista").innerText))); }
+  for (const q of ["ator", "dopa", "aden", "atro", "imip", "prev", "preve"]) { await busca(q); checa("colegas: “" + q + "” não oferece atalho de escala", !/Ver em Escalas/.test(await p.evaluate(() => document.querySelector("#lista").innerText))); }
   const gas = await p.evaluate(() => document.querySelector("#lista").innerText); await busca("gastrite");
   checa("colegas: “gastrite” não cai mais em nomes parecidos", !/Nomes parecidos/i.test(await p.evaluate(() => document.querySelector("#lista").innerText)), gas.slice(0, 80));
   /* Não trazer lixo: os sinônimos novos não mudam buscas vizinhas */
