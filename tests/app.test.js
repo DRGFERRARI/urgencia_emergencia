@@ -4850,6 +4850,21 @@ async function testeVoltar(browser) {
   await p.click("#modoEsc"); await busca(""); await p.locator("#rol .it").nth(0).click(); await p.locator("#rol .it").nth(1).click(); await p.locator("#rol .it").nth(1).click(); e = await est();
   ok("Escalas: tocar na linha aberta fecha, sem abrir a anterior", e.h3 === null, e);
   await p.click("#modoAdu"); e = await busca("covid"); ok("celular: item único que só cita o termo não abre sozinho", e.h3 === null && (await p.locator("#rol .it").count()) === 1, e);
+  /* Um só item com o nome digitado abre sozinho; depois que o médico fecha um cartão, nada abre no lugar */
+  const fechado = x => x.h3 === null && x.on === null;
+  e = await busca("desonida"); ok("um só item com o nome digitado abre sozinho", e.h3 === "Desonida", e);
+  await it("Budesonida").click(); const outro = await est(); await p.locator("#rol .it.on").click(); e = await est();
+  ok("fechar o item que só cita o termo não abre o do nome digitado", /^Budesonida/.test(outro.h3) && fechado(e), [outro, e]);
+  await p.fill("#peso", "71"); e = await est(); ok("mudar o peso não reabre o cartão fechado", fechado(e), e);
+  await it("Budesonida").click(); e = await voltar(); ok("voltar do item que só cita o termo leva à lista fechada", fechado(e) && e.q === "desonida", e);
+  await p.click("#abaRx"); await voltar(); await p.goForward(); await p.waitForTimeout(120); await p.click("#fecharRx"); e = await est();
+  ok("avançar até a receita e fechá-la não reabre cartão fechado", fechado(e) && !e.rx, e);
+  e = await busca("desonid"); ok("uma busca nova volta a abrir o item do nome", e.h3 === "Desonida", e);
+  await p.locator("#rol .it.on").click(); e = await est(); ok("o cartão que abriu sozinho fecha ao toque", fechado(e), e);
+  await p.locator("#rol .it").first().click(); e = await est(); ok("e abre de novo ao toque", e.h3 === "Desonida", e);
+  await p.click("#modoEsc"); e = await busca("killip"); const so = await est(); await p.locator("#rol .it").first().click(); e = await est();
+  ok("Escalas: a escala única abre sozinha e fecha ao toque", so.on !== null && fechado(e), [so, e]);
+  await busca(""); await p.click("#modoAdu");
   await busca("gripe"); checa("Adulto: 'gripe' traz o oseltamivir em primeiro", (await p.locator("#rol .it .nm").first().innerText()) === "Oseltamivir");
   await busca("influenza"); checa("Adulto: 'influenza' traz o oseltamivir antes da rifampicina", (await p.locator("#rol .it .nm").first().innerText()) === "Oseltamivir");
   await busca("ampicilina"); checa("Adulto: o nome idêntico ao digitado vem primeiro", (await p.locator("#rol .it .nm").first().innerText()) === "Ampicilina");
