@@ -324,3 +324,80 @@ caso("ficha","restrições de preparo, princípio ativo e associação",async({p
   await abrir("Ceftriaxona — dose padrão","ped",15,36,0);
   ok(!await botao("+ Conduta").isDisabled(),"cruzou lidocaína da outra via");
 });
+
+caso("busca","nome, indicação e abreviação inteiras nas duas abas",async({p,ok})=>{
+  const erros=await p.evaluate(()=>{
+    trocarModo("adu");selecionarPerfil("adu");$("peso").value="70";
+    const nomes=ADULTO.filter(m=>temPS(m)).map(m=>[m.nome,m.nome]);
+    const out=[];
+    for(const [q,esperado] of nomes.concat([["alteplase TEP","Alteplase — TEP"],["paracetamol","Paracetamol"],["prednisolona","Prednisolona"],["HNF","Heparina não fracionada"],["CAD","Insulina regular — cetoacidose e estado hiperosmolar"]])){
+      $("busca").value=q;recomecarLista();render();
+      const a=document.querySelector("#rol .it .nm")?.textContent,b=buscarPS(q,70)[0]?.item;
+      if(a!==esperado||b!==esperado)out.push([q,a,b]);
+    }
+    if(casaBusca("TEP","Alteplase — IAM com supra","","")||casaBusca("TEP","Alteplase — AVC isquêmico","",""))out.push("sigla no meio da palavra");
+    return out;
+  });
+  ok(!erros.length,"busca divergente "+JSON.stringify(erros.slice(0,6)));
+});
+caso("busca","portas de entrada e escolha de contexto, sem inclusão automática",async({p,ok})=>{
+  const saiu=await p.evaluate(()=>{
+    trocarModo("adu");selecionarPerfil("adu");$("peso").value="70";const out=[];
+    for(const t of ["AVCi","EAP","SRI","IOT","EHH","IAMCSST","choque","dor torácica","PCR","anafilaxia"]){
+      $("busca").value=t;recomecarLista();render();
+      const alvo=document.querySelector("#roteiro");
+      if(!alvo||!alvo.querySelector("button")||(!/choque|dor/.test(t)&&!alvo.querySelector("a[href^='https:']")))out.push(t);
+      if(/^(choque|dor torácica|SRI|IOT|EAP|EHH|AVCi|IAMCSST)$/.test(t)&&document.querySelector("#rol .it.on"))out.push(t+" abre sozinho");
+      trocarModo("ficha");$("f-busca-med").value=t;resultadosPS();
+      if(!document.querySelector("#f-res #roteiro"))out.push("Ficha "+t);
+      trocarModo("adu");
+    }
+    return out.concat(itensConduta());
+  });
+  ok(!saiu.length,saiu.join(" | "));
+});
+caso("busca","revisão móvel em três ações e retorno ao cartão",async({p,ok,botao})=>{
+  await p.click("#modoAdu");await p.fill("#peso","70");await p.fill("#busca","noradrenalina");
+  await p.locator("#det input.dose").first().fill("0,1");
+  const at=await p.evaluate(()=>{
+    const alt=s=>document.querySelector(s)?.getBoundingClientRect().height;
+    const fonte=s=>parseFloat(getComputedStyle(document.querySelector(s)).fontSize);
+    return [alt("#det select"),fonte("#det .inf .ent .v"),fonte("#det .inf .big .v"),document.querySelector("#det .inf").textContent];
+  });
+  ok(at[0]>=44&&at[1]>at[2]&&/6,6 mL\/h/.test(at[3])&&/70 kg/.test(at[3]),"hierarquia "+at.slice(0,3));
+  await p.evaluate(()=>Object.defineProperty(navigator,"clipboard",{value:{writeText:async t=>{window.copiado=t;}}}));
+  await botao("+ Conduta").click();
+  await p.locator("#det .revisarFicha:visible").first().click();
+  ok(await p.locator("#painel.aberto #rxTexto").isVisible()&&await p.locator("#revisaoRapida").isVisible(),"revisão direta");
+  ok(await p.locator("#revisaoRapida").getByText(/Noradrenalina/i).count(),"sem destaque");
+  await p.click("#copiarRx"); ok(/6,6 ML\/H/i.test(await p.evaluate(()=>window.copiado)),"cópia");
+  await p.click("#voltarConsulta"); ok(await p.inputValue("#busca")==="noradrenalina"&&await p.locator("#det input.dose").first().inputValue()==="0,1","perdeu busca");
+  ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),"rolagem lateral");
+},320);
+caso("busca","PCR exige perfil e só registra administração confirmada",async({p,ok,botao})=>{
+  await p.click("#modoAdu"); await p.fill("#busca","pcr");await p.waitForSelector("#roteiro");
+  ok(await p.locator("#roteiro select").count()||await p.locator("#roteiro button").filter({hasText:/perfil/i}).count(),"escolha de perfil ausente");
+  ok(!await p.locator("#det .acoes2 button:enabled").filter({hasText:/Conduta/}).count(),"PCR sem perfil");
+  await p.fill("#peso","70");await p.locator("#roteiro button").filter({hasText:/Adrenalina/}).first().click();
+  ok(/0,1 mg\/mL/i.test(await p.locator("#det").textContent()),"concentração final");
+  await botao("+ Conduta").click();ok(await p.evaluate(()=>!ficha.eventos.length),"evento presumido");
+  await p.locator("#roteiro button").filter({hasText:/realização/}).first().click();
+  await p.fill("#horaAcao","21:30");await p.click("#confirmarAcao");
+  ok(/21:30/.test(await p.locator("#roteiro").textContent()),"não mostra o último evento");
+  ok(await p.evaluate(()=>ficha.eventos.length===1&&!ficha.cd),"registro inconsistente");
+});
+
+caso("busca","anafilaxia IM separada da PCR e reavaliação com horário",async({p,ok,botao})=>{
+  await p.click("#modoAdu");await p.fill("#peso","70");await p.fill("#busca","anafilaxia");
+  await p.waitForSelector("#roteiro");ok(!(await p.locator("#roteiro").getByText(/Adrenalina — PCR/).count()),"ação PCR no contexto IM");
+  await p.locator("#roteiro button").filter({hasText:/Adrenalina/}).click();await botao("+ Conduta").click();
+  await p.locator("#roteiro").getByRole("button",{name:"Reavaliar"}).click();await p.fill("#horaReavaliacao","22:50");await p.click("#salvarReavaliacao");
+  ok(await p.locator("#reavaliar").isVisible(),"registrou reavaliação vazia");
+  await p.fill("#rev-resposta","Melhora referida");await p.fill("#rev-pa","124/82");await p.click("#salvarReavaliacao");
+  const a=await p.evaluate(()=>[textoFicha(),ficha.eventos.length]);
+  ok(a[0].includes("22:50")&&a[0].includes("124/82")&&/Melhora referida/i.test(a[0])&&a[1]===0,"registrou administração ou perdeu dados");
+  await p.fill("#busca","sri");await p.waitForSelector("#roteiro .passo:nth-of-type(4)");
+  ok(await p.locator("#roteiro .passo").count()===4,"etapas da intubação");
+  await p.locator("#roteiro .passo").nth(1).getByRole("button",{name:"Etomidato"}).click();
+  ok(await p.evaluate(()=>itensConduta().length===1)&&await p.locator("#det h3").evaluate(h=>h.firstChild.textContent==="Etomidato"),"inclusão em lote ou cartão errado");
+},390);

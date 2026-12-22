@@ -640,6 +640,42 @@ dialog.caso :is(.alert,.caixa){margin:10px 0;display:flex}
 
 #rxInfo .btn{margin-top:6px;min-height:36px;display:block;white-space:normal}
 #registrosPlano,.registro{scroll-margin-top:calc(var(--hh) + 12px)}
+
+#det select,#roteiro button,.revisarFicha,#revisaoRapida .btn{min-height:44px;max-width:100%}
+#det .btn.revisarFicha{display:block;color:var(--accent);margin:10px 0 3px;width:100%;white-space:normal}
+#revisaoRapida{margin:0 0 7px}
+#revisaoRapida .novos{max-height:12vh;overflow:auto;font-size:14px;line-height:1.4;overflow-wrap:anywhere;background:var(--accent-soft);padding:5px 8px;border-left:4px solid var(--accent)}
+#revisaoRapida .btn{margin:4px 4px 0 0;white-space:normal}
+#det .inf.comAlvo .line.big:not(.fx) .v{font-size:22px;white-space:normal}
+#det .inf.comAlvo .line.ent .v{display:block;flex:1 0 100%;font-family:var(--fc);font-size:64px;font-weight:700;line-height:1.06;letter-spacing:-.015em;white-space:normal;overflow-wrap:anywhere;text-align:left;margin:5px 0 0}
+#det .inf .line.ent .v{white-space:normal;max-width:100%}
+#det .inf input.dose{min-height:44px;font-size:17px}
+.contextoAlvo{font-size:16px;overflow-wrap:anywhere;font-weight:600;line-height:1.3}
+@media(max-width:979px){#det .inf.comAlvo .line.ent .v{font-size:clamp(42px,13.5vw,56px)}}
+
+
+.rotas,.passo,.acoesTema{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.rotas{margin:12px 0 3px}
+.rotas .btn{flex:1 1 auto;min-height:44px}
+.roteiro{padding:12px 15px;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:4px;margin:0 0 12px;overflow-wrap:anywhere}
+.roteiro .btn{white-space:normal;margin:2px 2px 2px 0}
+.roteiro h3{margin:0;font-size:20px;line-height:1.2;font-family:var(--fc)}
+.roteiro p{font-size:15px;line-height:1.4;margin:4px 0 7px}
+.passo{border-top:1px solid var(--line);padding:5px 0;font-size:16px}
+.passo p,.ultimo{flex:1 1 100%}
+.ultimo{padding:8px 10px;background:var(--accent-soft);font-weight:600;font-size:15px}
+@media(max-width:600px){.passo strong{flex-basis:100%}.roteiro{padding:10px}}
+
+
+.camposClinicos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:12px 0}
+.camposClinicos label{display:block;font-weight:600;font-size:15px;min-width:0}
+.camposClinicos label:has(textarea),.camposClinicos label:has(input[type=time]){grid-column:1/-1}
+.camposClinicos :is(input,textarea){margin-top:4px;max-width:100%}
+dialog.caso .btn{white-space:normal;max-width:100%}
+
+
+#det select,.ferramenta select,#perfilCaso select{height:46px;min-height:46px;line-height:1.3;-webkit-appearance:none;appearance:none;padding:8px 30px 8px 10px;border:1px solid var(--edge);border-radius:4px;background-color:var(--card);color:var(--text);background-image:linear-gradient(45deg,transparent 50%,var(--text) 50%),linear-gradient(135deg,var(--text) 50%,transparent 50%);background-position:calc(100% - 16px) 51%, calc(100% - 11px) 51%;background-size:5px 5px;background-repeat:no-repeat;font-size:16px;max-width:100%;text-overflow:ellipsis;box-sizing:border-box}
+
 </style>
 </head>
 <body class="ped">
@@ -695,6 +731,7 @@ dialog.caso :is(.alert,.caixa){margin:10px 0;display:flex}
         </div>
         <p class="nota">Consultar outra aba mantém este atendimento. Use Novo para trocar de paciente.</p>
       </details>
+      <button class="btn revisarFicha" type="button" id="revisarAgora" hidden>Revisar ficha</button>
     </div>
     <div id="alertas"></div>
     <div id="lista"></div>
@@ -713,6 +750,7 @@ dialog.caso :is(.alert,.caixa){margin:10px 0;display:flex}
     <div class="folha">
       <h2 id="painelTitulo">Receita</h2>
       <p id="rxInfo"></p>
+      <div id="revisaoRapida" hidden></div>
       <div id="mudancaTexto" hidden></div>
       <div id="rxPartes" role="status"></div>
       <div class="rxTit" id="rxTit0"></div>
@@ -2295,10 +2333,10 @@ const SUS_N = "não consta na RENAME 2024.";
 
 const ADULTO = [
   /* ================= PCR e arritmias ================= */
-  { cat: "PCR e arritmias", nome: "Adrenalina — PCR", via: "IV / IO", apres: "Ampola 1 mg/mL (1 mL)",
-    fx: [["Dose", "1 mg (1 ampola), em bólus"], ["Frequência", "a cada 3–5 min"]],
+  { cat: "PCR e arritmias", nome: "Adrenalina — PCR", via: "IV / IO", apres: "Ampola 1 mg/mL (1 mL) · diluir para uso IV",
+    fx: [["Dose", "1 mg = 10 mL de 0,1 mg/mL IV/IO em bólus"], ["Preparo", "1 mL de 1 mg/mL + 9 mL de SF 0,9% = 10 mL a 0,1 mg/mL"], ["Frequência", "a cada 3–5 min"]],
     ind: "PCR em qualquer ritmo. Nos ritmos chocáveis, após o 2º choque.",
-    obs: "Pode ser diluída para 10 mL (a bula orienta diluir para uso IV). Seguir com flush de 20 mL de SF.",
+    obs: "Preparo para a ampola de Efrinalin 1 mg/mL, cuja bula pede diluição IV. Outros protocolos (SES-DF) descrevem a ampola sem diluir na PCR do adulto. Não misture as concentrações. Se a seringa já contém 1 mg em 10 mL, não dilua novamente. Confira o rótulo e o protocolo do serviço. Seguir com flush de 20 mL de SF.",
     sus: SUS_B, fonte: "Algoritmos ACLS da AHA 2025; SBC, diretriz de RCP 2019; bula Efrinalin (Blau).", nv: "Elevação do membro após a dose." },
   { cat: "PCR e arritmias", nome: "Amiodarona — PCR", via: "IV / IO", apres: "Ampola 150 mg/3 mL (50 mg/mL)",
     fx: [["1ª dose", "300 mg (2 ampolas = 6 mL), em bólus"], ["2ª dose", "150 mg (1 ampola = 3 mL), em bólus"]],
@@ -4962,7 +5000,7 @@ const PS_ADULTO = {
   "Ácido tranexâmico": ["Ácido tranexâmico 1 g (4 amp) + SF 0,9% 100 mL EV em 20 min", "Ácido tranexâmico 1 g (4 amp) + SF 0,9% 100 mL EV em 10 min", "Ácido tranexâmico 1 g (4 amp) + SF 0,9% 500 mL EV em 8 h"],
   "Terlipressina|0": [psTerli(5, "da solução de 0,2 mg/mL", "fr")],
   "Terlipressina|1": [psTerli(8.5, "da solução pronta", "amp")],
-  "Adrenalina — PCR": ["Adrenalina 1 mg (1 amp) EV em bólus + flush de SF 20 mL, a cada 3–5 min"],
+  "Adrenalina — PCR": ["Adrenalina 1 mg EV em bólus na PCR = 10 mL de 0,1 mg/mL (1 mL de 1 mg/mL + 9 mL de SF 0,9%) + flush de SF 20 mL, a cada 3–5 min durante a RCP"],
   "Amiodarona — PCR": ["Amiodarona 300 mg (2 amp) EV em bólus", "Amiodarona 150 mg (1 amp) EV em bólus (2ª dose)"],
   "Amiodarona — taquiarritmia com pulso": ["Amiodarona 150 mg (1 amp) + SG 5% 100 mL EV em 10 min"],
   "Adenosina": ["Adenosina 6 mg (1 amp) EV em bólus rápido + flush de SF 20 mL", "Adenosina 12 mg (2 amp) EV em bólus rápido + flush de SF 20 mL"],
@@ -5265,6 +5303,13 @@ function exibirContexto() {
   if (pesoRuim) dados.push("Conferir peso");
   if (i != null) dados.push(idadeTxt(i));
   if (idadeRuim) dados.push("Conferir idade");
+  const n=itensConduta().length;
+  if(n) dados.push(n+" "+(n===1?"item":"itens")+" no plano");
+  if(contaSel()) dados.push(contaSel()+" na receita");
+  document.querySelectorAll(".revisarFicha").forEach(b=>{
+    b.hidden=modoApp==="ficha" || !(n || ficha.eventos.length || ficha.revisoes.length);
+  });
+  if(modoApp!=="ficha") { $("revisaoRapida").hidden=true; $("revisaoRapida").replaceChildren(); }
   $("casoAtual").textContent = dados.join(" · ");
   $("casoAtual").title = "Conferir perfil e idade do atendimento";
   $("perfil").value = perfil;
@@ -5296,6 +5341,7 @@ function restricaoPaciente(m, ped, w, i) {
 }
 function impedimento(m, ped, w, i) {
   const c = contextoPaciente();
+  if(m && / — PCR$/.test(m.nome) && !c.perfil) return "escolha o perfil do atendimento antes de usar o cartão de PCR";
   if (c.idadeRuim || c.pesoRuim) return "corrija o peso ou a idade digitada";
   return restricaoPaciente(m, ped, w, i) || (m && alertaAlergia(m)) ||
     (c.perfil && c.perfil !== (ped ? "ped" : "adu") ? "perfil " + nomePerfil(c.perfil) + " ativo. Confira o perfil acima ou use Novo" : "");
@@ -5780,7 +5826,11 @@ function registrarEvento(tipo,horario,texto,o) {
 function sincronizarPlano() {
   if($("f-cd")) $("f-cd").value=ficha.cd;
   if(modoApp==="ficha") atualizarFicha();
-  else {rotuloFicha();exibirContexto();}
+  else {
+    rotuloFicha();exibirContexto();
+    const tema=temaClinico($("busca").value,modoApp);
+    if(tema&&$("acoesTema"))acaoRoteiro(tema,$("acoesTema"));
+  }
 }
 function trocarPlano(antes,depois) {
   const itens=itensConduta(), k=itens.findIndex(t=>igualTexto(t,antes.linha));
@@ -5810,7 +5860,7 @@ function compararPlano(antigo,novo) {
   const salvar=comHora=>{
     if(diferente&&!conf.checked)return;
     if(comHora && !registrarEvento("Alteração do plano",$("horaMudanca").value,novo.linha,novo)) { $("horaMudanca").reportValidity();return; }
-    apSel[novo.id]=novo.ap; trocarPlano(antigo,novo); d.close();
+    novo.modif=true; apSel[novo.id]=novo.ap; trocarPlano(antigo,novo); d.close();
   };
   const atual=botaoAcao("Atualizar plano",()=>salvar(false),"atualizarPlano","btn solid");
   const historico=botaoAcao("Registrar alteração com horário",()=>salvar(true),"registrarAlteracao");
@@ -5898,10 +5948,11 @@ function rotuloFicha() {
 function buscarPS(texto, w) {
   const q = semAcento((texto || "").trim()), out = [];
   if (q.length < 2) return out;
-  /* Primeiro os que casam pelo nome; depois os achados pela apresentação ou pela indicação. */
-  const porNome = m0 => casaBusca(q, m0.nome, "", "");
-  const achados = ADULTO.filter(m0 => temPS(m0) && casaBusca(q, m0.nome, textoItem(m0), marcasDe(m0).join(" ")));
-  achados.filter(porNome).concat(achados.filter(m0 => !porNome(m0))).forEach(m0 => {
+  const achados=ADULTO.filter(m=>temPS(m)&&correspondeMedicamento(q,m,"adu"))
+    .map(m=>({m,nota:notaBusca(q,m.nome,marcasDe(m).join(" "))})).sort((a,b)=>a.nota-b.nota);
+  const primeiro=abrirPrimeiro(q,achados,"adu");
+  if(primeiro) achados.unshift(achados.splice(achados.indexOf(primeiro),1)[0]);
+  achados.forEach(({m:m0}) => {
     if (out.length >= 12) { out.mais = true; return; }   // há mais resultados do que cabem
     const guarda = apSel[chave(m0)];
     for (let k = 0; k < (m0.aps ? m0.aps.length : 1) && out.length < 12; k++) {
@@ -5941,6 +5992,7 @@ function textoFicha() {
   if (ex.length) out.push(ex.join(" "));
   FICHA_FIM.forEach(item);
   if (ficha.eventos.length) out.push("REGISTROS COM HORÁRIO:\n"+ficha.eventos.map(ev=>ev.horario+" · "+cx(ev.tipo)+" — "+cx(ev.texto)).join("\n"));
+  if(ficha.revisoes.length)out.push("REAVALIAÇÕES:\n"+ficha.revisoes.map(r=>cx(textoReavaliacao(r))).join("\n"));
   const itens = itensConduta().filter(l=>{
     const o=ficha.planos.find(x=>igualTexto(x.linha,l));
     return o ? !validarPlano(o) : !restricaoPreparo(null,l) && !alertaAlergia(null,l);
@@ -5952,6 +6004,38 @@ function textoFicha() {
   return out.join("\n");
 }
 
+/* Retorno transitório, sem colocar texto da busca ou do paciente no histórico. */
+let retornoConsulta=null;
+function revisarFicha() {
+  clearTimeout(esperaBusca);
+  retornoConsulta={modo:modoApp,cat:catAtual,busca:$("busca").value,id:selItem[modoApp],
+    aberto,recolhido,top:window.scrollY,rol:$("rol")?.scrollTop||0};
+  navegar(()=>{trocarModo("ficha");abrePainel(true);});
+  $("painel").querySelector(".folha").scrollTop=0;
+  $("rxTexto").scrollTop=0;
+}
+function voltarConsulta() {
+  const r=retornoConsulta; if(!r)return;
+  navegar(()=>{
+    abrePainel(false); trocarModo(r.modo);catAtual=r.cat;$("busca").value=r.busca;
+    selItem[r.modo]=r.id; aberto=r.aberto;recolhido=r.recolhido;
+    montarChips();render();medirCabecalho();
+    if($("rol"))$("rol").scrollTop=r.rol;
+    window.scrollTo(0,r.top);
+  });
+}
+function destacarRevisao() {
+  const d=$("revisaoRapida");d.replaceChildren();d.hidden=!retornoConsulta;
+  if(d.hidden)return;
+  const ps=ficha.planos.filter(o=>!validarPlano(o));
+  if(ps.length) {
+    const v=el("div","novos");
+    for(const o of ps) v.appendChild(el("div",null,(o.modif?"Alterado":"No plano")+" · "+o.rot+(o.preparo?" · "+o.preparo:"")));
+    d.appendChild(v);
+  }
+  d.append(botaoAcao("Voltar à consulta",voltarConsulta,"voltarConsulta"),
+    botaoAcao("Editar campos",()=>{abrePainel(false);$("lista").scrollIntoView({block:"start"});},"editarCampos"));
+}
 function atualizarFicha() {
   const t = textoFicha();
   document.body.className = "fichamodo temrx";
@@ -5963,7 +6047,7 @@ function atualizarFicha() {
   $("rxInfo").textContent = "Revise o plano, os horários e as pendências. As edições ficam nesta sessão.";
   $("copiarRx").textContent = "Copiar";
   rotuloFicha(); painelPlano();
-  exibirContexto(); validarSaidas();
+  exibirContexto(); validarSaidas(); destacarRevisao();
   if ($("f-busca-med")) resultadosPS();
 }
 
@@ -5971,6 +6055,8 @@ function atualizarFicha() {
 function resultadosPS() {
   const box = $("f-res"), bruto = lerEntradas().w, w = pesoAdulto(), res = buscarPS($("f-busca-med").value, w);
   box.textContent = "";
+  const tema=temaClinico($("f-busca-med").value,perfilAtivo||"adu");
+  if(tema) {box.appendChild(roteiroClinico(tema));return;}
   if (!res.length) return;
   if (pesoCrianca()) {   // nada clicável: dose fixa de adulto não entra na conduta de uma criança
     box.appendChild(el("div", "alert danger", "Peso abaixo de 30 kg (" + fmt3(bruto) + " kg): esta busca só tem doses de adulto e fica bloqueada. Calcule a dose na aba Pediatria ou corrija o peso no topo da página."));
@@ -6271,13 +6357,13 @@ const PRIMEIRO_ADU = [
   ["influenza gripe", ["Oseltamivir"]],["infarto coronariana iam sca", ["AAS"]], ["choque septico sepse", ["Noradrenalina"]], ["anafilaxia", ["Adrenalina — anafilaxia"]], ["parada cardiaca pcr", ["Adrenalina — PCR"]],
   ["convulsao estado de mal epileptico", ["Diazepam — crise convulsiva"]], ["meningite", ["Ceftriaxona"]], ["tep", ["Enoxaparina"]], ["cetoacidose cad", ["Insulina regular — cetoacidose e estado hiperosmolar"]]];
 /* Com a busca digitada, qual item abre: o de nome ou marca que começa pelo texto; depois, a 1ª escolha do problema digitado; depois, o que tem os termos (ou sinônimos) em início de palavra do nome; por fim, o primeiro da lista. */
-function abrirPrimeiro(q, planos) {
+function abrirPrimeiro(q, planos, modo = modoApp) {
   const t = limpaBusca(q);
   if (!t) return planos[0];
   const inicio = (x, p) => (" " + limpaBusca(x)).indexOf(" " + p) >= 0, itens = planos.filter(x => x.m), nome = x => x.m ? x.m.nome : x.id;
   const sin = p => Object.prototype.hasOwnProperty.call(APELIDOS, p) ? APELIDOS[p] : [];
-  const linhas = (modoApp === "ped" ? PROBLEMAS_PED : PRIMEIRO_ADU).filter(p => casaBusca(q, "", p[0], ""));
-  return itens.filter(x => limpaBusca(x.m.nome).indexOf(t) === 0 && (/\+/.test(q) || !/ \+ /.test(x.m.nome)))[0] || itens.filter(x => limpaBusca(x.m.nome).indexOf(t) === 0)[0] ||
+  const linhas = (modo === "ped" ? PROBLEMAS_PED : PRIMEIRO_ADU).filter(p => casaBusca(q, "", p[0], ""));
+  return itens.find(x=>limpaBusca(x.m.nome)===t) || itens.filter(x => limpaBusca(x.m.nome).indexOf(t) === 0 && (/\+/.test(q) || !/ \+ /.test(x.m.nome)))[0] || itens.filter(x => limpaBusca(x.m.nome).indexOf(t) === 0)[0] ||
     (t.length >= 4 ? itens.filter(x => marcasDe(x.m).some(b => limpaBusca(b).indexOf(t) === 0))[0] : null) ||
     linhas.reduce((a, p) => a || p[1].map(n => planos.filter(x => nome(x) === n)[0]).filter(Boolean)[0], null) ||
     itens.filter(x => t.split(" ").filter(p => LIGACAO.indexOf(p) < 0).every(p => inicio(x.m.nome, p) || sin(p).some(y => inicio(x.m.nome, y))))[0] || planos[0];
@@ -6291,6 +6377,7 @@ Object.assign(APELIDOS, { hda: ["hemorragia digestiva"], corrimento: ["vaginose"
 const junto = s => limpaBusca(s).replace(/[^a-z0-9]/g, "");
 const siglaEsc = (q, e) => { const j = junto(q); return j.length >= 4 && [e.sigla, e.nome].some(t => { const p = limpaBusca(t).split(" "); return p.some((x, k) => junto(p.slice(k).join("")).indexOf(j) === 0); }); };
 function limpaBusca(t) { return semAcento(t || "").replace(/[^a-z0-9,.%]+/g, " ").trim(); }
+const SIGLAS_BUSCA = new Set("tep iam pcr acs iot sri ehh hnf cad eap avc avci sca tvp hda iamcsst".split(" "));
 function casaBusca(q, nome, resto, marcas) {
   if (!q || !q.trim()) return true;
   let termos = limpaBusca(q).split(" ").filter(Boolean);
@@ -6301,7 +6388,9 @@ function casaBusca(q, nome, resto, marcas) {
   /* Nome comercial digitado inteiro ("neo mistatin", "verutex b", "omcilon-a orabase"): vale a frase, mesmo com palavra de 1 a 3 letras. */
   if (termos.length > 1 && termos.join(" ").length >= 4 && mk.indexOf(" " + termos.join(" ")) >= 0) return true;
   if (cheios.length) termos = cheios;
-  const um = t => (t.length >= 3 ? n.indexOf(t) >= 0 : n.indexOf(" " + t + " ") >= 0) ||
+  const um = t => SIGLAS_BUSCA.has(t)
+    ? (n + r + mk + " ").includes(" " + t + " ")
+    : (t.length >= 3 ? n.indexOf(t) >= 0 : n.indexOf(" " + t + " ") >= 0) ||
     (t.length >= 5 ? r.indexOf(t) >= 0 : t.length >= 3 ? r.indexOf(" " + t) >= 0 : r.indexOf(" " + t + " ") >= 0) ||
     (t.length >= 4 && mk.indexOf(" " + t) >= 0);
   return termos.every(t => um(t) || (Object.prototype.hasOwnProperty.call(APELIDOS, t) ? APELIDOS[t] : []).some(um));
@@ -6686,12 +6775,175 @@ const MARCAS = {
 const marcasDe = m => m.marcas || MARCAS[m.nome] || [];   // `marcas` no item: quando a Pediatria e o adulto têm o mesmo nome e formas diferentes
 const textoItem = m => (m.apres || "") + " " + (m.ind || "") + " " + (m.aps || []).map(x => x.rot).join(" ") + " " + (m.via || "") + " " + (m.cat || "") + (ehChaveAdulto(chave(m)) ? "" : " " + problemasPed(m.nome));
 /* Ordem dos resultados: 0-2 = o nome (ou a marca) é o que foi digitado; 3-4 = o termo só aparece na indicação ou na classe. */
+/* Os roteiros reúnem cartões do próprio catálogo. Nunca adicionam um esquema em lote. */
+const COD_ROTA = new Map([
+  ["pcr","pcr"],["parada cardiorrespiratoria","pcr"],["parada cardiaca","pcr"],
+  ["anafilaxia","ana"],["choque anafilatico","ana"],["sri","sri"],["iot","sri"],["sequencia rapida de intubacao","sri"],
+  ["avci","avci"],["avc isquemico","avci"],["eap","eap"],["edema agudo de pulmao","eap"],
+  ["ehh","ehh"],["estado hiperosmolar","ehh"],["iamcsst","iam"],["iam com supra","iam"],
+  ["choque","choque"],["dor toracica","dor"],["dor no peito","dor"],["dor precordial","dor"]
+]);
+const temasPorModo=new Map();
+function temaClinico(q,modo) {
+  const ped=modo==="ped", id=COD_ROTA.get(limpaBusca(q));
+  if(!id) return null;
+  const k=modo+"|"+id;
+  if(temasPorModo.has(k))return temasPorModo.get(k);
+  const adreno="Adrenalina — ", seq=[
+    ["1 · Preparo",[], "Equipe, monitorização, pré-oxigenação, acesso, material, hemodinâmica e plano de resgate."],
+    ["2 · Indução",ped?["Cetamina","Etomidato"]:["Cetamina","Etomidato","Propofol"],"Escolha e confira o agente de indução antes do bloqueio."],
+    ["3 · Bloqueio",["Rocurônio",ped?"Succinilcolina":"Succinilcolina (suxametônio)"],"Confira contraindicações. Bloqueio não produz sedação."],
+    ["4 · Pós-intubação",ped?["Fentanil — infusão contínua","Midazolam — infusão contínua"]:["Fentanil","Midazolam","Propofol"],"Planeje analgesia e sedação antes da indução. Confirme a posição do tubo com capnografia e confira a ventilação e a pressão arterial."]
+  ];
+  const rotas={
+    pcr:["PCR · parada cardiorrespiratória","Confira o ritmo e siga o algoritmo de reanimação. Não há alarme de intervalo.",[
+      ["IV / IO",[adreno+"PCR"]],["FV / TV sem pulso refratária",["Amiodarona — PCR"]]]],
+    ana:["Anafilaxia · IM","Confira a solução de 1 mg/mL e a aplicação intramuscular na face anterolateral da coxa. Reavalie a resposta.",[
+      ["Via intramuscular",[adreno+"anafilaxia"]]]],
+    sri:["SRI · sequência rápida de intubação","Confira a etapa e a via em cada cartão. Selecione uma opção por vez.",seq],
+    avci:["AVCi · AVC isquêmico","Registre o início ou o último momento sem déficit. Confira glicemia, neuroimagem, janela e elegibilidade com o protocolo de AVC antes de escolher reperfusão.",[
+      ["Se houver indicação de trombólise",["Alteplase — AVC isquêmico"]]]],
+    eap:["EAP · edema agudo de pulmão","Avalie oxigenação, pressão, perfusão e congestão. Priorize suporte ventilatório conforme a avaliação e identifique a causa.",[
+      ["Consultar conforme quadro e pressão",["Furosemida","Nitroglicerina"]]]],
+    ehh:["EHH · estado hiperglicêmico hiperosmolar","Confira volemia, eletrólitos, função renal, osmolaridade e critérios de quadro misto com cetoacidose. Revise reposição volêmica e potássio antes da insulina.",[
+      ["Consultar após avaliação",["Insulina regular — cetoacidose e estado hiperosmolar"]]]],
+    iam:["IAMCSST · infarto com supra de ST","Confira ECG, início dos sintomas, contraindicações e acesso à reperfusão. Acione o fluxo de referência do serviço.",[
+      ["Antiagregação",["AAS"]],["Somente se indicada fibrinólise",["Alteplase — IAM com supra","Tenecteplase — IAM com supra"]]]],
+    choque:["Choque · defina o contexto","A busca isolada não define a causa. Escolha o quadro ou procure o fármaco pelo nome.",[]],
+    dor:["Dor torácica · defina o contexto","Avalie a estabilidade e as causas graves. A escolha da conduta depende do diagnóstico.",[]]
+  };
+  if(ped&&["avci","eap","ehh","iam"].includes(id))return null;
+  const [titulo,nota,grupos]=rotas[id];
+  const tema={id,titulo,nota,grupos,modo,escolher:id!=="pcr"&&id!=="ana",
+    itens:grupos.flatMap(g=>g[1]),fontes:FONTES_ROTAS[id+(ped&&["pcr","sri"].includes(id)?"Ped":"")]||[]};
+  temasPorModo.set(k,tema);return tema;
+}
+function consultarTema(q,modo,med) {
+  navegar(()=>{
+    abrePainel(false);
+    if(modoApp!==modo) trocarModo(modo);
+    $("busca").value=q; catAtual="Todos";recomecarLista();montarChips();
+    if(med){selItem[modo]=chave(med);aberto=true;focoNaLista=true;}
+    render();medirCabecalho();
+    if(!med)window.scrollTo(0,0);
+  });
+}
+function editarPerfil() {
+  $("contexto").hidden=false;$("perfilCaso").open=true;
+  $("perfil").focus();$("perfil").scrollIntoView({block:"center"});
+}
+function campoSessao(id,titulo,valor="",op={}) {
+  const l=el("label",null,titulo), c=el(op.linhas?"textarea":"input");
+  c.id=id;c.value=valor||"";c.autocomplete="off";c.spellcheck=false;
+  if(op.linhas)c.rows=op.linhas;
+  if(op.tipo)c.type=op.tipo;
+  if(op.decimal)c.setAttribute("inputmode","decimal");
+  if(op.dica)c.placeholder=op.dica;
+  if(op.mudar)c.addEventListener("input",()=>op.mudar(c.value));
+  l.appendChild(c);return l;
+}
+const CAMPOS_REVISAO=[["resposta","Evolução e resposta às medidas"],["suporte","Suporte em curso"],["pendencias","Pendências"]];
+function textoReavaliacao(r) {
+  const vit=FICHA_VITAIS.filter(([id])=>r[id]).map(([id,rot,un])=>rot+" "+r[id]+(/^[\d.,x/ ]+$/i.test(r[id])?" "+un:""));
+  const corpo=CAMPOS_REVISAO.filter(([id])=>r[id]).map(([id,t])=>t+" — "+r[id]);
+  return r.horario+" · "+[vit.join(", "),...corpo].filter(Boolean).join(" · ");
+}
+function abrirReavaliacao(anterior) {
+  const d=dialogoCaso("reavaliar",anterior?"Corrigir reavaliação":"Nova reavaliação");
+  d.classList.add("ferramenta");
+  const campos=el("div","camposClinicos"),hora=campoHora("horaReavaliacao");
+  if(anterior)hora.querySelector("input").value=anterior.horario;
+  campos.appendChild(hora);
+  const entradas=[...FICHA_VITAIS,...CAMPOS_REVISAO];
+  for(const [id,t,un] of entradas)campos.appendChild(campoSessao("rev-"+id,t+(un?" ("+un+")":""),anterior?.[id],
+    {linhas:un?0:2,decimal:!!un&&id!=="pa"}));
+  const aviso=el("div","alert warn","Preencha pelo menos um dado desta avaliação.");aviso.hidden=true;
+  d.append(el("p","nota","Preencha só os achados avaliados. Os dados prévios ficam preservados."),campos,aviso);
+  d.append(botaoAcao("Salvar reavaliação",()=>{
+    if(!$("horaReavaliacao").reportValidity())return;
+    const rev={horario:$("horaReavaliacao").value};
+    for(const [id] of entradas)rev[id]=$("rev-"+id).value.trim();
+    if(!entradas.some(([id])=>rev[id])){aviso.hidden=false;return;}
+    if(anterior) Object.assign(anterior,rev);else ficha.revisoes.push(rev);
+    d.close();sincronizarPlano();
+  },"salvarReavaliacao","btn solid"),botaoAcao("Cancelar",()=>d.close()));
+  d.showModal();
+}
+function acaoRoteiro(t,box) {
+  box.replaceChildren();
+  const ult=ficha.eventos.filter(e=>e.tipo==="Administração confirmada").at(-1);
+  if(ult)box.appendChild(el("div","ultimo","Último registro · "+ult.horario+" · "+ult.texto));
+  for(const o of ficha.planos.filter(o=>o.modo===t.modo&&t.itens.includes(o.rot))) {
+    const b=botaoAcao("Confirmar realização · "+o.rot,()=>confirmarRealizacao(o));
+    b.disabled=!!validarPlano(o);
+    box.appendChild(b);
+    if(b.disabled)box.appendChild(el("div","alert warn",validarPlano(o)));
+  }
+  const rev=ficha.revisoes.at(-1);
+  if(rev) box.appendChild(el("div","ultimo","Reavaliação · "+textoReavaliacao(rev)));
+  if(ult||ficha.planos.length||rev) {
+    box.appendChild(botaoAcao("Reavaliar",()=>abrirReavaliacao()));
+  }
+}
+function roteiroClinico(t) {
+  const box=el("section","roteiro"), ped=t.modo==="ped";
+  box.id="roteiro";box.appendChild(el("h3",null,t.titulo+" · "+nomePerfil(t.modo)));
+  box.appendChild(el("p",null,t.nota));
+  const q=(modoApp==="ficha"?$("f-busca-med"):$("busca")).value;
+  const perfilOk=perfilAtivo===t.modo;
+  if(!perfilOk) {
+    box.appendChild(botaoAcao(perfilAtivo?"Conferir perfil · "+nomePerfil(perfilAtivo):"Escolher perfil",editarPerfil));
+    if(!perfilAtivo) for(const modo of ["ped","adu"]) {
+      if(!temaClinico(q,modo))continue;
+      box.appendChild(botaoAcao(nomePerfil(modo),()=>{
+        selecionarPerfil(modo);consultarTema(q,modo);
+      }));
+    }
+    else if(temaClinico(q,perfilAtivo))box.appendChild(botaoAcao("Ver em "+nomePerfil(perfilAtivo),()=>consultarTema(q,perfilAtivo)));
+  }
+  const lista=ped?MEDS:ADULTO;
+  if(t.id==="choque"||t.id==="dor") {
+    const sugestoes=t.id==="choque"?["Anafilaxia","Choque séptico","PCR"]:ped?["Pneumonia","Asma"]:["IAMCSST","TEP","Pneumonia"];
+    for(const termo of sugestoes) box.appendChild(botaoAcao(termo,()=>consultarTema(termo,t.modo)));
+  } else if(perfilOk||t.id!=="pcr") {
+    for(const [rot,nomes,nota] of t.grupos) {
+      const grupo=el("div","passo");
+      grupo.appendChild(el("strong",null,rot));
+      if(nota)grupo.appendChild(el("p",null,nota));
+      for(const n of nomes){
+        const m=lista.find(m=>m.nome===n); if(!m)continue;
+        grupo.appendChild(botaoAcao(n,()=>consultarTema(q,t.modo,m)));
+      }
+      box.appendChild(grupo);
+    }
+  }
+  const acoes=el("div","acoesTema");acoes.id="acoesTema";
+  acaoRoteiro(t,acoes);box.appendChild(acoes);
+  const fontes=el("details","referencias");
+  if(t.fontes.length) {
+    fontes.appendChild(el("summary",null,"Referências · 22/12/2026"));
+    for(const [rot,url] of t.fontes) {
+      const a=el("a",null,rot);a.href=url;a.rel="noreferrer noopener";a.target="_blank";
+      fontes.appendChild(a);
+    }
+    box.appendChild(fontes);
+  }
+  return box;
+}
+function correspondeMedicamento(q,m,modo) {
+  const tema=temaClinico(q,modo);
+  if(tema?.itens.length) return tema.itens.includes(m.nome);
+  return casaBusca(q,m.nome,textoItem(m),marcasDe(m).join(" "));
+}
 function notaBusca(q, nome, marcas) {
   const t = limpaBusca(q), ts = t.split(" ").filter(Boolean), n = limpaBusca(nome), ws = n.split(" "), mk = " " + limpaBusca(marcas), sin = x => Object.prototype.hasOwnProperty.call(APELIDOS, x) ? APELIDOS[x] : [];
+  if (n === t) return -1;
   if (n.indexOf(t) === 0) return !/\+/.test(q) && / \+ /.test(nome) ? 0.5 : 0;   // a associação vem depois do medicamento sozinho
   if (ts.every(x => ws.some(p => p.indexOf(x) === 0))) return 1;
   if (t.length >= 4 && mk.indexOf(" " + t) >= 0) return 2;
   if (ts.some(x => sin(x).some(a => n.indexOf(a) === 0))) return 2;
+  /* Trecho no meio do nome vem antes da indicação, sem impedir abertura de um nome exato (desonida / budesonida). */
+  if (n.includes(t)) return 2.5;
   if (ts.some(x => sin(x).some(a => (" " + n).indexOf(" " + a) >= 0))) return 3;
   return 4;
 }
@@ -6791,6 +7043,7 @@ function blocoInfusao(m, w, pesoOk, aoMudar) {
   linha(inf.min === inf.max ? "Vazão (" + fmt(inf.min) + " " + inf.un + ")" : "Faixa (" + fmt(inf.min) + "–" + fmt(inf.max) + " " + inf.un + ")", faixa(vMin, vMax, "mL/h"), true);
   if (vazao(inf, inf.max, w) > tetoV) box.appendChild(el("span", "tag warn", "Teto de " + fmt(inf.tetoH) + " " + inf.un.split("/")[0] + "/h atingido"));
   linha("1 mL/h equivale a", fmt3(inf.sol / fatorInf(inf, w)) + " " + inf.un);
+  const detalhe=el("div","contextoAlvo");
   const ln = el("div", "line"), rot = el("label", "k", "Dose desejada (" + inf.un + ")"), campo = el("input"), saida = el("span", "v");
   campo.type = "text"; campo.setAttribute("inputmode", "decimal"); campo.className = "dose"; campo.id = "inf-" + k.replace(/[^a-zA-Z0-9]/g, ""); rot.htmlFor = campo.id;
   const ki = chaveInf(m);
@@ -6798,12 +7051,17 @@ function blocoInfusao(m, w, pesoOk, aoMudar) {
   const atualiza = () => {
     infSel[ki] = campo.value; const d = num(campo.value);
     const v = d == null ? null : vazao(inf, d, w);
+    const ok=d!=null&&d>=inf.min&&d<=inf.max&&v>0&&v<=tetoV*1.0001;
+    box.classList.toggle("comAlvo",ok);
+    detalhe.hidden=!ok;
+    detalhe.textContent=ok ? [precisaPesoInf(inf)?fmtPeso(w)+" kg":"",fmt3(inf.sol)+" "+inf.un.split("/")[0]+"/mL","alvo "+fmt3(d)+" "+inf.un].filter(Boolean).join(" · ") : "";
+
     saida.textContent = d == null ? "—" : fmt(Math.min(v, tetoV)) + " mL/h" + (d < inf.min || d > inf.max ? " (fora da faixa)" : v > tetoV * 1.0001 ? " (teto)" : "");
     if (aoMudar) aoMudar();   // a linha de conduta do cartão acompanha a dose digitada
   };
   campo.addEventListener("input", atualiza); atualiza();
   const esq = el("span", "k"); esq.appendChild(rot); esq.appendChild(campo);
-  ln.className += " ent"; ln.appendChild(esq); ln.appendChild(saida); box.appendChild(ln);
+  ln.className += " ent"; ln.appendChild(esq); ln.appendChild(saida); box.append(ln,detalhe);
   return box;
 }
 
@@ -6830,7 +7088,82 @@ function resumoDose(m0, w, i, pesoOk) {
 }
 
 /* Links só abrem por iniciativa do médico. Não incluir valores do caso na URL. */
+const FONTES_ROTAS = {
+  "pcr": [
+    [
+      "AHA 2025 · PCR do adulto, dose e intervalos",
+      "https://cpr.heart.org/-/media/CPR-Files/CPR-Guidelines-Files/2025-Algorithms/Algorithm-ACLS-CA-250527.pdf#page=1"
+    ],
+    [
+      "Blau · Efrinalin 1 mg/mL, seção 8, pp. 8–9",
+      "https://www.blau.com/media/leaflet/cd27324c-322a-48bd-a903-466a876b13d8-61d502f7-fc82-4111-b52e-2fc1805ccbbe/Efrina_bxw9z8a.pdf#page=8"
+    ],
+    [
+      "RCUK · seringa de 1 mg em 10 mL",
+      "https://www.resus.org.uk/library/quality-standards-cpr/primary-care-equipment-and-drug-lists"
+    ],
+    [
+      "SES-DF · preparo de epinefrina, p. 103 (esquema diferente)",
+      "https://www.saude.df.gov.br/documents/37101/87400/Manual%2Bde%2BOrienta%C3%A7%C3%B5es%2Bpara%2Bo%2Bpreparo%2Be%2Badministra%C3%A7%C3%A3o%2Bde%2Bmedicamentos%2Binjet%C3%A1veis-%2Bpacientes%2Badultos%2Be%2Bpedi%C3%A1tricos.pdf/a09be910-4cae-fac8-331f-a10658c53eff?t=1648646251136#page=103"
+    ]
+  ],
+  "pcrPed": [
+    [
+      "AHA/AAP 2025 · algoritmo de PCR pediátrica",
+      "https://cpr.heart.org/-/media/CPR-Files/CPR-Guidelines-Files/2025-Algorithms/Algorithm-PALS-CA-250123.pdf?sc_lang=en"
+    ]
+  ],
+  "ana": [
+    [
+      "WAO · anafilaxia, via e local de aplicação",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC7607509/"
+    ],
+    [
+      "RCUK · adrenalina IM 1 mg/mL, p. 25",
+      "https://www.resus.org.uk/sites/default/files/2021-05/Emergency%20Treatment%20of%20Anaphylaxis%20May%202021_0.pdf#page=25"
+    ]
+  ],
+  "sri": [
+    [
+      "SCCM · intubação de sequência rápida em adultos",
+      "https://sccm.org/clinical-resources/guidelines/guidelines/guidelines-rapid-sequence-intubation"
+    ]
+  ],
+  "sriPed": [
+    [
+      "Royal Children’s Hospital · preparo, intubação e cuidados seguintes",
+      "https://www.rch.org.au/clinicalguide/guideline_index/Emergency_airway_management/"
+    ]
+  ],
+  "avci": [
+    [
+      "MS · PCDT de AVC isquêmico agudo, seção 4.2",
+      "https://www.gov.br/conitec/pt-br/midias/relatorios/2023/rr_pcdt-avci-agudo_722_final.pdf#page=21"
+    ]
+  ],
+  "eap": [
+    [
+      "MS · avaliação inicial da insuficiência cardíaca aguda",
+      "https://linhasdecuidado.saude.gov.br/portal/insuficiencia-cardiaca-%28IC%29-no-adulto/unidade-hospitalar/avaliacao-inicial/"
+    ]
+  ],
+  "ehh": [
+    [
+      "Consenso de 2024 · critérios, potássio e monitorização",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC11272983/"
+    ]
+  ],
+  "iam": [
+    [
+      "MS · avaliação de dor torácica na UPA",
+      "https://linhasdecuidado.saude.gov.br/portal/dor-toracica/unidade-de-pronto-atendimento/avaliacao-conduta/"
+    ]
+  ]
+};
 const FONTES_PONTUAIS = {
+  "A:Adrenalina — PCR": FONTES_ROTAS.pcr,
+  "Adrenalina — anafilaxia": FONTES_ROTAS.ana,
+  "A:Adrenalina — anafilaxia": FONTES_ROTAS.ana,
   "Adrenalina — PCR": [["AHA/AAP 2025 · PCR pediátrica, dose e concentração","https://cpr.heart.org/-/media/CPR-Files/CPR-Guidelines-Files/2025-Algorithms/Algorithm-PALS-CA-250123.pdf?sc_lang=en"]],
   "Dipirona oral": [["Novalgina Gotas 500 mg/mL · contraindicações","https://www.novalgina.com.br/produtos/infantil/gotas/bula"]],
   "A:Sulfato de magnésio": [["AHA · TV polimórfica e PCR, limites de indicação","https://cpr.heart.org/en/resuscitation-science/cpr-and-ecc-guidelines/adult-advanced-life-support"],["RCUK · taquiarritmia com pulso, TV polimórfica e QT longo","https://www.resus.org.uk/sites/default/files/2026-03/Adult%20tachyarrhythmia%20algorithm%20V3%20March%202026.pdf"],["HC-UFTM · diluição de magnésio com pulso, p. 35","https://www.gov.br/hubrasil/pt-br/hospitais-universitarios/regiao-sudeste/hc-uftm/painel/gas/denf/servico-de-educacao-em-enfermagem/aulas-e-material-didatico/minicursos/minicursos-2017-1/material-suplementar-see-2017.pdf#page=35"],["NHS SPS · concentração e equivalência em mmol","https://sps.nhs.uk/articles/treating-acute-hypomagnesaemia-in-adults/"]],
@@ -6999,6 +7332,11 @@ function cartao(m0, w, i, pesoOk) {
     });
   }
   if (acoes.children.length) card.appendChild(acoes);
+  if(temPS(m0)||modoApp==="ped"&&usoUnidadePed(m0)) {
+    const revisar=botaoAcao("Revisar ficha",revisarFicha,null,"btn revisarFicha");
+    revisar.hidden=!(itensConduta().length||ficha.eventos.length||ficha.revisoes.length);
+    card.appendChild(revisar);
+  }
 
   if (m.obs || m.obsAp) { const c = el("div", "cuid"); c.appendChild(el("div", "rot", "Cuidados")); c.appendChild(el("div", "obs", [m.obs, m.obsAp].filter(Boolean).join(" "))); card.appendChild(c); }
   if (m.sus || m.fonte || m.nv) card.appendChild(el("div", "fonte", [m.sus ? "SUS: " + m.sus : "", m.fonte ? "Fonte: " + m.fonte : "", m.nv ? "Não verificado em fonte: " + m.nv : ""].filter(Boolean).join(" ")));
@@ -7139,6 +7477,8 @@ function render() {
   if (modoApp === "esc") { renderEscalas(); return; }
   const e = lerEntradas(), w = e.w, i = e.i;
   const q = semAcento($("busca").value.trim());
+  const tema=temaClinico(q,modoApp);
+  const esperarPerfil=tema?.id==="pcr"&&!perfilAtivo;
 
   const alertas = $("alertas");
   alertas.textContent = "";
@@ -7164,6 +7504,7 @@ function render() {
   lista.textContent = "";
   let total = 0;
 
+  if(tema)lista.appendChild(roteiroClinico(tema));
   const soCategorias = catAtual === "Todos" && !q && (!ped || telaEstreita());   // lista grande: abre uma categoria por vez
   document.body.classList.toggle("semchips", !!q || soCategorias);
   if (soCategorias) {
@@ -7175,6 +7516,9 @@ function render() {
     const classe = c => { const n = c === DOMI ? null : c === "Tópicos" ? TOPICOS.length : listaAtual().filter(m => m.cat === c).length; total += n || 0; return [c, n, () => { escolherCat(c); window.scrollTo(0, 0); const on = document.querySelector("#chips .chip.on"); if (on) on.focus(); }]; };
     if (fx.length) grade("Fixados", "", fx.map(m => [m.nome, null, () => abrirItem(m)]));
     else { casa.appendChild(el("h2", null, "Fixados")); casa.appendChild(el("p", "dicafix", "Toque na estrela ☆ de um cartão para deixá-lo aqui, a um toque.")); }
+    const atalhos=el("div","rotas");
+    for(const t of ["Anafilaxia","PCR","SRI"]) atalhos.appendChild(botaoAcao(t,()=>consultarTema(t,modoApp)));
+    casa.appendChild(atalhos);
     if (ped) grade("Classes", "", cats().filter(c => c !== "Todos").map(classe));
     else { grade("Emergência", "emerg", CATS_EMERG.map(classe)); grade("Pronto-socorro geral e alta", "geral", catsMed().filter(c => !ehEmerg(c)).map(classe)); }
     lista.appendChild(casa);
@@ -7187,7 +7531,7 @@ function render() {
   if (!soCategorias) catsMed().forEach(cat => {
     if (catAtual !== "Todos" && catAtual !== DOMI && catAtual !== cat) return;
     const itens = listaAtual().filter(m => m.cat === cat && (catAtual !== DOMI || (m.rx && m.rx.uso !== "INJETÁVEL")) &&
-      (!q || casaBusca(q, m.nome, textoItem(m), marcasDe(m).join(" "))));
+      (!q || correspondeMedicamento(q,m,modoApp)));
     if (itens.length) grupos.push({ cat: cat, itens: itens.map(m => ({ id: chave(m), m: m })) });
   });
   /* Pediatria no computador: os fixados abrem a lista. */
@@ -7230,7 +7574,7 @@ function render() {
     const atual = escolhido || preferido;
     /* Nome parecido nunca abre sozinho. No celular, só abre sozinho quando há um único medicamento com o nome digitado;
        com dois ou mais, o cartão abre logo abaixo da linha tocada, para não parecer de outro item. */
-    const mostra = aberto || (!aprox && (!telaEstreita() || (!recolhido && ((planos.length === 1 && !q) || (nNome === 1 && atual.nota <= 2)))));
+    const mostra = !esperarPerfil && (aberto || (!tema?.escolher && !aprox && (!telaEstreita() || (!recolhido && ((planos.length === 1 && !q) || (nNome === 1 && atual.nota <= 2))))));
     selItem[modoApp] = atual.id;
     const md = el("div", "md"), rol = el("div"), det = el("div"); rol.id = "rol"; det.id = "det";
     const marcado = m0 => !!selecionados[chave(m0)] || (m0.aps || []).some((ap, k) => selecionados[chave(m0) + "|" + k]);
@@ -7246,7 +7590,7 @@ function render() {
         l1.appendChild(esq);
         if (x.m) { const v = efetivo(x.m).via; l1.appendChild(el("span", "via " + viaClasse(v), v)); }
         b.appendChild(l1);
-        const rd = x.m ? resumoDose(x.m, w, i, pesoOk) : { txt: "sem cálculo por peso" }, rs = el("span", "rs" + (rd.alerta ? " alerta" : ""), rd.txt);
+        const rd = esperarPerfil ? {txt:"Escolha o perfil"} : tema?.escolher && !aberto ? {txt:"Conferir cartão"} : x.m ? resumoDose(x.m, w, i, pesoOk) : { txt: "sem cálculo por peso" }, rs = el("span", "rs" + (rd.alerta ? " alerta" : ""), rd.txt);
         rs.title = rd.txt; if (q && x.m && !rd.alerta) rs.appendChild(el("span", "cl", " · " + x.m.cat)); b.appendChild(rs);
         b.tabIndex = x === atual ? 0 : -1;   // só o item escolhido entra na ordem do Tab; as setas percorrem os demais
         b.onclick = () => { if (telaEstreita() && mostra && x.id === selItem[modoApp]) { aberto = false; recolhido = true; render(); return; } const abre = () => { selItem[modoApp] = x.id; aberto = true; focoNaLista = true; render(); }; if (telaEstreita()) navegar(abre); else abre(); };
@@ -7288,7 +7632,7 @@ function render() {
   }
 
   medirCabecalho();
-  if (!total) lista.appendChild(el("div", "empty", "Nenhum medicamento encontrado."));
+  if (!total&&!tema) lista.appendChild(el("div", "empty", "Nenhum medicamento encontrado."));
   else if (ped && !pesoOk && !alertas.children.length) alertas.appendChild(el("div", "alert warn", "Digite o peso para calcular as doses."));
 
   /* Receita: sempre refeita a partir dos itens marcados. */
@@ -7322,6 +7666,7 @@ function render() {
 function pintaAbaRx() { const n = contaSel(), b = $("abaRx"), v = b.querySelector("b"); if (v) b.removeChild(v); b.classList.toggle("cheia", !!n); if (n) b.appendChild(el("b", null, String(n))); }
 function abrePainel(sim) { $("painel").className = ($("painel").className.replace(/\s*aberto/g, "") + (sim ? " aberto" : "")).trim(); }
 $("abrirRx").onclick = () => navegar(() => abrePainel(true));
+$("revisarAgora").onclick=revisarFicha;
 $("fecharRx").onclick = () => abrePainel(false);
 $("painel").onclick = ev => { if (ev.target.id === "painel") abrePainel(false); };
 $("limparRx").onclick = () => {
@@ -7387,6 +7732,7 @@ pintarTema();
 
 /* Novo paciente: limpa tudo o que é do atendimento (peso, idade, busca, receita, ficha e escolhas), mantendo modo, grupo e tema. */
 function limparPaciente() {
+  retornoConsulta=null;clearTimeout(esperaBusca);
   document.querySelectorAll("dialog.caso").forEach(d=>d.remove());
   perfilAtivo=""; travasRx=[]; $("perfilCaso").open=false;
   $("mudancaTexto").replaceChildren(); $("mudancaTexto").hidden=true; $("rxTexto").value=""; $("rxExtras").replaceChildren();
@@ -7753,6 +8099,7 @@ function pintarEscalaLista(e) {
 }
 
 function trocarModo(novo) {
+  if(novo!=="ficha") retornoConsulta=null;
   if (modoApp !== "ficha") buscaDe[modoApp === "esc" ? "esc" : "med"] = $("busca").value; modoApp = novo; if (novo === "ped" || novo === "adu") ultimoMed = novo; catAtual = "Todos"; aberto = recolhido = false; $("busca").value = novo === "ficha" ? "" : buscaDe[novo === "esc" ? "esc" : "med"];
   $("rotModo").textContent = novo === "ped" ? "Pediatria" : novo === "adu" ? "Adulto" : novo === "esc" ? "Escalas" : "Ficha"; listaNova = true;
   $("modoPed").className = "btn" + (novo === "ped" ? " on" : "");

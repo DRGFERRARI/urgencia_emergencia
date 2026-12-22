@@ -68,11 +68,11 @@
 **Files:** `index.html`, `tests/plantao.test.js`, `tests/app.test.js`.
 **Interfaces:** Consome buscarPS(), abrirPrimeiro(), trocarModo(), perfil, addConduta(). Produz resultados de busca, rotas de emergência e acesso à revisão.
 
-- [ ] Escrever os casos no grupo `busca`. Paracetamol, prednisolona e alteplase TEP no topo. AVCi, EAP, SRI, EHH e IAMCSST localizam temas. Revisar sem perder busca. 320 px sem overflow.
-- [ ] Rodar `node tests/plantao.test.js busca`. Espera-se falha no comportamento atual.
-- [ ] Ordenar por nome e indicação nas duas abas. Abrir revisão da Ficha em uma ação. Criar roteiros para PCR, anafilaxia e SRI e corrigir a hierarquia das vazões.
-- [ ] Rodar `node tests/plantao.test.js` e a suíte original. Conferir a ausência de regressões e de exceções.
-- [ ] Conferir o diff e registrar a etapa com `git commit -m "Busca, atalhos e emergência"`.
+- [x] Escrever os casos no grupo `busca`. Paracetamol, prednisolona e alteplase TEP no topo. AVCi, EAP, SRI, EHH e IAMCSST localizam temas. Revisar sem perder busca. 320 px sem overflow.
+- [x] Rodar `node tests/plantao.test.js busca`. Espera-se falha no comportamento atual.
+- [x] Ordenar por nome e indicação nas duas abas. Abrir revisão da Ficha em uma ação. Criar roteiros para PCR, anafilaxia e SRI e corrigir a hierarquia das vazões.
+- [x] Rodar `node tests/plantao.test.js` e a suíte original. Conferir a ausência de regressões e de exceções.
+- [x] Conferir o diff e registrar a etapa com `git commit -m "Busca, atalhos e emergência"`.
 
 
 ### Task 5: Ampliação clínica para o plantão

@@ -4685,9 +4685,9 @@ const REVGERAL_BUSCA_ADU = {
   "labirintite": ["Meclizina"], "pílula do dia seguinte": ["Levonorgestrel"], "dst": ["Ceftriaxona", "Penicilina benzatina"], "coluna": ["Ciclobenzaprina"],
 };
 /* Busca -> item que abre, em cada aba: o médico em pressa lê o primeiro cartão. */
-const REVGERAL_ABRE = { ped: { "anafilaxia": "Adrenalina — anafilaxia", "choque anafilático": "Adrenalina — anafilaxia", "choque": "Expansão volêmica — choque", "choque séptico": "Expansão volêmica — choque", "asma": "Salbutamol spray — crise", "crise de asma": "Salbutamol spray — crise",
+const REVGERAL_ABRE = { ped: { "anafilaxia": "Adrenalina — anafilaxia", "choque anafilático": "Adrenalina — anafilaxia", "choque": null, "choque séptico": "Expansão volêmica — choque", "asma": "Salbutamol spray — crise", "crise de asma": "Salbutamol spray — crise",
     "convulsão": "Diazepam — crise convulsiva", "convulsão febril": "Diazepam — crise convulsiva", "parada cardíaca": "Adrenalina — PCR", "parada": "Adrenalina — PCR", "meningite": "Ceftriaxona — meningite / infecção grave", "febre": "Dipirona oral", "sarna": "Tópicos, nasais e soro para inalação", "cefa": "Cefalexina", "dia": "Diazepam — crise convulsiva", "herpes": "Aciclovir — gengivoestomatite herpética", "coqueluche": "Azitromicina", "astro": "Azitromicina", "varicela": "Aciclovir — varicela", "diarreia": "Soro de reidratação oral — Plano A (domicílio)", "desidratação": "Soro de reidratação oral — Plano B", "giardíase": "Metronidazol — giardíase", "amebíase": "Metronidazol — amebíase", "estado de mal": "Diazepam — crise convulsiva", "opioide": "Naloxona", "reação alérgica": "Dexclorfeniramina" },
-  adu: { "parada": "Adrenalina — PCR", "parada cardíaca": "Adrenalina — PCR", "parada cardiorrespiratória": "Adrenalina — PCR", "infarto": "AAS", "infarto agudo do miocárdio": "AAS", "convulsão": "Diazepam — crise convulsiva", "anafilaxia": "Adrenalina — anafilaxia", "choque": "Noradrenalina", "asma": "Salbutamol", "crise asmática": "Salbutamol", "tep": "Enoxaparina", "dramin": "Dimenidrinato injetável (DL)", "iam": "AAS", "sepse": "Noradrenalina", "meningite": "Ceftriaxona", "estado de mal": "Diazepam — crise convulsiva", "cad": "Insulina regular — cetoacidose e estado hiperosmolar", "constructor": null } };
+  adu: { "parada": "Adrenalina — PCR", "parada cardíaca": "Adrenalina — PCR", "parada cardiorrespiratória": "Adrenalina — PCR", "infarto": "AAS", "infarto agudo do miocárdio": "AAS", "convulsão": "Diazepam — crise convulsiva", "anafilaxia": "Adrenalina — anafilaxia", "choque": null, "asma": "Salbutamol", "crise asmática": "Salbutamol", "tep": "Enoxaparina", "dramin": "Dimenidrinato injetável (DL)", "iam": "AAS", "sepse": "Noradrenalina", "meningite": "Ceftriaxona", "estado de mal": "Diazepam — crise convulsiva", "cad": "Insulina regular — cetoacidose e estado hiperosmolar", "constructor": null } };
 async function testeRevisaoGeral(browser) {
   const { page, erros } = await abrir(browser);
   const r = await page.evaluate(([RX, BP, BA]) => {
@@ -4734,12 +4734,12 @@ async function testeRevisaoGeral(browser) {
     return sai;
   }, [REVGERAL_RX, REVGERAL_BUSCA, REVGERAL_BUSCA_ADU]);
   const abre = await page.evaluate(A => { const sai = [];
-    ["ped", "adu"].forEach(modo => { trocarModo(modo); $("peso").value = modo === "ped" ? "18" : "70"; $("idade").value = modo === "ped" ? "5" : "";
+    ["ped", "adu"].forEach(modo => { trocarModo(modo); perfilAtivo = modo; $("peso").value = modo === "ped" ? "18" : "70"; $("idade").value = modo === "ped" ? "5" : "";
       Object.keys(A[modo]).forEach(q => { $("busca").value = q; delete selItem[modo]; render(); const on = document.querySelector("#rol .it.on .nm"), v = on ? on.textContent : null; if (v !== A[modo][q]) sai.push(modo + " " + q + ": abriu " + v); }); });
     const nomes = L => q => L.filter(m => casaBusca(q, m.nome, textoItem(m), marcasDe(m).join(" "))).map(m => m.nome), P = nomes(MEDS), D = nomes(ADULTO);
     if (P("febre").indexOf("Morfina") >= 0 || P("organofosforado").length || D("infarto").indexOf("Adenosina") >= 0 || D("parada cardíaca").indexOf("Amiodarona — PCR") < 0 || P("ist").length || D("dor de garganta").indexOf("Benzidamina") < 0 || D("dor de cabeça").indexOf("Orfenadrina + dipirona + cafeína") < 0) sai.push("lixo ou falta na busca: " + D("infarto").join(", ") + " // " + P("ist").join(", ") + " // " + D("dor de garganta").join(", "));
     $("busca").value = ""; return sai; }, REVGERAL_ABRE);
-  checa("revisão geral: a busca por problema abre o item de 1ª escolha (anafilaxia, choque, parada, asma, convulsão, infarto e outros)", abre.length === 0, abre.join(" | "));
+  checa("revisão geral: a busca mantém atalhos específicos e pede contexto para choque", abre.length === 0, abre.join(" | "));
   checa("revisão geral: acetilcisteína 40 mg/mL e 600 mg e acebrofilina 10 mg/mL só a partir de 12 anos, no cartão e na receita", r.adulto.length === 0, r.adulto.slice(0, 4).join(" | "));
   checa("revisão geral: " + REVGERAL_RX.length + " receitas de criança e adolescente escritas à mão (gotas e formas sólidas)", r.rx.length === 0, r.rx.join(" | "));
   checa("revisão geral: forma sólida com dose de adulto a partir de 12 anos, sem buraco de peso, sem passar do teto e nunca abaixo de 12 anos", r.varre.length === 0 && r.nVarre === 6 * 131 * 5, r.nVarre + "; " + r.varre.slice(0, 4).join(" | "));
@@ -5050,7 +5050,8 @@ async function testeIdentidade(browser) {
   await page.fill("#det .dose-cx.inf input.dose", "0,3"); const s1 = await saida(); await page.fill("#det .dose-cx.inf input.dose", "0,5"); const s2 = await saida();
   checa("identidade: na infusão a vazão da dose digitada aparece inteira e muda com a dose", s1.t === "19,7 mL/h" && s2.t === "32,8 mL/h" && s1.filhos === 0 && s2.filhos === 0, JSON.stringify([s1, s2]));
   const faixa = await page.evaluate(() => { const v = document.querySelector("#det .dose-cx.inf .line.big .v"); return { t: v.textContent, num: (v.querySelector(".num") || {}).textContent, px: parseFloat(getComputedStyle(v).fontSize) }; });
-  checa("identidade: a faixa de vazão da infusão tem 36 px ou mais", faixa.t === "3,3 – 65,6 mL/h" && faixa.num === "3,3 – 65,6" && faixa.px >= 36, JSON.stringify(faixa));
+  const escolhido=await page.locator("#det .dose-cx.inf .ent .v").evaluate(e=>parseFloat(getComputedStyle(e).fontSize));
+  checa("identidade: a vazão individual supera a faixa, que segue legível", faixa.t === "3,3 – 65,6 mL/h" && faixa.num === "3,3 – 65,6" && faixa.px >= 20 && escolhido >= 40 && escolhido > faixa.px, JSON.stringify({faixa,escolhido}));
 
   /* Aviso clínico sólido */
   await page.click("#modoPed"); await page.fill("#peso", "14"); await page.fill("#idade", "3"); await page.fill("#busca", "ceftriaxona"); await page.waitForTimeout(230);
