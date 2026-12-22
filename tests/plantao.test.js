@@ -624,3 +624,352 @@ caso("integracao","preparos com limitação e referências próximas da dose",as
   ok(await p.locator('#det a[href*="dailymed"]').count()>0,"sem fonte da diluição");
   ok(await p.locator("#det .referenciaDados").count()>0,"sem distinção de campos");
 });
+
+caso("revisao","peso informado depois da linha fixa de cartão misto",async({p,ok,abrir,botao,ficha})=>{
+  for(const nome of ["Alteplase — TEP","Alteplase — IAM com supra","Clorpromazina injetável","Hidratação oral na dengue (grupos A e B)"]){
+    await p.evaluate(()=>limparPaciente());await abrir(nome,"adu");
+    await botao("+ Conduta").click();await ficha();
+    const linha=await p.inputValue("#f-cd");
+    ok(!!linha&&!(await p.isDisabled("#copiarRx")),"sem linha fixa "+nome);
+    await p.fill("#peso","70");
+    ok(await p.evaluate(()=>pendenciasPlano().length===0),"linha fixa com erro após pesar "+nome);
+    ok((await p.inputValue("#rxTexto")).includes(linha),nome+" desapareceu");
+    await p.locator("[data-acao=remover]").click();
+    ok(!await p.inputValue("#f-cd"),"item preso "+nome);
+  }
+});
+
+caso("revisao","desfazer na conduta mantém vínculo com peso e dose",async({p,ok,abrir,botao,ficha})=>{
+  await abrir("Noradrenalina","adu",70);await p.fill("#det .dose","0,1");await botao("+ Conduta").click();await ficha();
+  await p.fill("#peso","80");const cd=p.locator("#f-cd"), velha=await cd.inputValue();
+  ok(await p.isDisabled("#copiarRx"),"peso novo sem trava");
+  await cd.focus();await cd.selectText();await p.keyboard.press("Backspace");
+  await p.keyboard.press("ControlOrMeta+z");
+  ok((await cd.inputValue())===velha,"atalho de desfazer não executado");
+  ok(await p.isDisabled("#copiarRx")&&!/6,6 ML\/H/.test(await p.inputValue("#rxTexto")),"vazão obsoleta restaurada");
+  await cd.fill("");await cd.fill("ECG\n1. "+velha);
+  ok(await p.isDisabled("#copiarRx")&&await p.locator("[data-acao=remover]").count()===1,"colagem perdeu vínculo");
+  await p.locator("[data-acao=remover]").click();ok((await cd.inputValue())==="ECG","perdeu texto livre");
+  await p.fill("#rxTexto","CONDUTA PLANEJADA:\n1. ECG\n2. "+velha);
+  ok(await p.isDisabled("#copiarRx"),"prévia reinseriu linha inválida");
+});
+
+caso("revisao","cada solução da busca guarda seu próprio alvo",async({p,ok,abrir,ficha})=>{
+  await abrir("Noradrenalina","adu",70,null,1);await p.fill("#det .dose","0,3");
+  await p.selectOption('#det [aria-label^="Apresentação"]',"0");await p.fill("#det .dose","0,1");
+  await ficha();await p.fill("#f-busca-med","noradrenalina");
+  await p.locator("#f-res button").filter({hasText:"0,3 MCG/KG/MIN"}).first().click();
+  ok(await p.evaluate(()=>ficha.planos[0].alvo===0.3&&ficha.planos[0].conc===128),"alvo de outra concentração");
+  ok(!await p.isDisabled("#copiarRx")&&/0,3 MCG\/KG\/MIN/.test(await p.inputValue("#rxTexto")),"esquema coerente travado");
+});
+
+caso("revisao","texto só na prévia pede confirmação antes de limpar",async({p,ok,ficha})=>{
+  await ficha();await p.fill("#rxTexto","NOTA MANUAL SEM OUTROS CAMPOS");
+  p.on("dialog",d=>d.dismiss());await p.click("#novoPac");
+  ok((await p.inputValue("#rxTexto")).includes("NOTA MANUAL"),"Novo apagou rascunho sem perguntar");
+  await p.click("#limparRx");ok((await p.inputValue("#rxTexto")).includes("NOTA MANUAL"),"Limpar apagou rascunho sem perguntar");
+});
+
+
+caso("revisao2","recuperação, duplicação e mudança de perfil de linhas do plano",async({p,ok,abrir,botao,ficha})=>{
+  await abrir("Noradrenalina","adu",70);await p.fill("#det .dose","0,1");await botao("+ Conduta").click();await ficha();
+  const original=await p.inputValue("#f-cd");
+  await p.fill("#f-cd",original+"\nECG\n"+original);
+  ok(await p.isDisabled("#copiarRx"),"cópia duplicada");
+  await p.locator("[data-acao=remover]").first().click();
+  ok((await p.inputValue("#f-cd"))==="ECG","retirada deixou duplicata órfã");
+  await p.fill("#f-cd","ECG\n"+original);
+  await p.locator("#casoAtual").click();await p.selectOption("#perfil","ped");
+  ok(await p.isDisabled("#copiarRx")&&!/ML\/H/.test(await p.inputValue("#rxTexto")),"ficou dose adulta restaurada");
+  await p.evaluate(()=>limparPaciente());
+  ok(!await p.inputValue("#f-cd")&&!await p.inputValue("#rxTexto"),"Novo conservou a linha");
+});
+
+caso("revisao2","Tópicos conferem idade antes e depois da seleção",async({p,ok})=>{
+  await p.fill("#peso","4,5");await p.selectOption("#idadeUn","m");await p.fill("#idade","1");
+  await p.locator("#chips .chip",{hasText:"Tópicos"}).click();
+  for(const nome of ["Permetrina 5%","Permetrina 1%","Neomicina + bacitracina","Sulfadiazina de prata"]){
+    const b=p.locator("#det li").filter({hasText:nome}).locator("button").first();
+    ok(await b.isDisabled(),nome+" com 1 mês");
+    await p.fill("#idade","");ok(await b.isDisabled(),nome+" sem idade");
+    await p.fill("#idade","30");ok(!await b.isDisabled(),"acima do limite "+nome);
+    await b.click();ok(!await p.isDisabled("#copiarRx"),nome+" elegível");
+    await p.fill("#idade","1");
+    ok(await p.isDisabled("#copiarRx")&&!/Aplicar/.test(await p.inputValue("#rxTexto")),nome+" sem revalidação");
+    await p.getByRole("button",{name:"Voltar ao cartão",exact:true}).click();
+    ok(await b.isVisible(),"sem caminho para retirar "+nome);await b.click();
+  }
+});
+
+caso("revisao2","Zinco distingue o limite da indicação",async({p,ok,abrir,botao})=>{
+  await abrir("Zinco","ped",20,72);
+  ok(await botao("+ Receita").isDisabled()&&/indica[çc][aã]o/i.test(await p.locator("#det .acoes2").innerText()),"fora da indicação");
+  await p.fill("#idade","59");await botao("+ Receita").click();
+  ok(!await p.isDisabled("#copiarRx"),"antes dos 5 anos");
+  await p.fill("#idade","60");
+  ok(await p.isDisabled("#copiarRx")&&!/Dar \d/i.test(await p.inputValue("#rxTexto")),"limite de 60 meses");
+});
+
+caso("revisao2","troca de aba e Novo apagam títulos e partes antigas",async({p,ok,abrir,botao,ficha})=>{
+  for(const modo of ["ficha","esc"]){
+    await abrir("Dipirona oral","ped",20,72);await botao("+ Receita").click();
+    await abrir("Carbamazepina","ped");await botao("+ Receita").click();
+    ok(/2 partes/.test(await p.textContent("#rxPartes")),"sem aviso inicial");
+    if(modo==="ficha"){
+      await ficha();ok(!(await p.textContent("#rxPartes")),"aviso da receita na ficha");
+    } else await p.click("#modoEsc");
+    p.once("dialog",d=>d.accept());await p.click("#novoPac");
+    const texto=await p.evaluate(()=>["rxPartes","rxTit0","rxInfo","copiarRx","rxExtras","revisaoRapida"].map(id=>$(id).textContent).join(" "));
+    ok(!/controle especial|2 partes|20 kg|carbamazepina/i.test(texto),"resíduos após Novo "+modo);
+  }
+});
+
+caso("revisao2","ClCr nas duas saídas usa o mesmo lado do limiar",async({p,ok,abrir,botao,ficha})=>{
+  await abrir("Enoxaparina","adu",72,960);await p.selectOption("#enoxIndicacao","tev");await p.click("#calcularClCr");
+  for(const [id,v] of Object.entries({idade:"80",peso:"72",cr:"2,001"}))await p.fill('#det input[data-id="'+id+'"]',v);
+  await p.getByRole("button",{name:"Masculino",exact:true}).click();
+  ok(/29,985/.test(await p.innerText("#escRes .tot"))&&/29,985/.test(await p.innerText("#escLinha")),"resultado arredondado para 30");
+  await p.click("#escFicha");await p.click("#voltarEnox");await p.locator("#ponteRenal summary").click();
+  const data=await p.evaluate(()=>{const x=new Date(Date.now()-600000);return new Date(x.getTime()-x.getTimezoneOffset()*60000).toISOString().slice(0,16);});
+  await p.fill("#coletaClCr",data);await p.selectOption("#contextoRenal","estavel");await p.check("#conferirClCr");await p.click("#usarClCr");
+  await botao("+ Conduta").click();await ficha();
+  const t=await p.inputValue("#rxTexto");
+  ok((t.match(/29,985/g)||[]).length===2&&!/GAULT\) 30 ML/i.test(t),"ClCr divergente "+t);
+});
+
+caso("revisao2","fases explícitas do esquema coexistem, alternativas são revistas",async({p,ok,abrir,botao,ficha})=>{
+  for (const [nome,indices] of [["Alteplase — IAM com supra",[0,1,2]],["Alteplase — TEP",[0,1]],["Alteplase — AVC isquêmico",[0,1]],["Acetilcisteína IV — paracetamol",[0,1,2]],["Sulfato de magnésio",[1,2]],["Vancomicina",[0,1]]]) {
+    await p.evaluate(()=>limparPaciente());await abrir(nome,"adu",70,660);
+    for(const k of indices){
+      await p.selectOption("#det select.ps",String(k));await botao(/Conduta|Adicionado/i).click();
+      ok(!await p.locator("#compararPlano").count(),"substituiu fase de "+nome);
+    }
+    await ficha();
+    ok(await p.evaluate(n=>itensConduta().length===n&&ficha.planos.length===n&&!ficha.eventos.length,indices.length),"faltou fase em "+nome);
+    ok(!await p.isDisabled("#copiarRx"),"bloqueou fases "+nome);
+  }
+  await p.evaluate(()=>limparPaciente());await abrir("Dipirona injetável","adu",70);
+  await botao("+ Conduta").click();await p.selectOption("#det select.ps","1");await botao(/Conduta|Adicionado/i).click();
+  ok(await p.locator("#compararPlano").isVisible(),"alternativas duplicaram");
+});
+
+caso("revisao2","um único arredondamento para frascos fracionários",async({p,ok,abrir,botao})=>{
+  await abrir("Amoxicilina — dose padrão","ped",7.5,9);
+  await p.locator("#frascos summary").click();await p.fill("#volumeUtil","52,5");
+  await p.check("#frascoConferido");await p.check("#frascoEstavel");
+  ok(/52,5 mL no total/.test(await p.innerText("#totalFrascos"))&&/1 frasco de/.test(await p.innerText("#totalFrascos")),"total exato");
+  await p.fill("#volumeUtil","52,49");
+  ok(/2 frascos de/.test(await p.innerText("#totalFrascos")),"volume insuficiente");
+  await p.fill("#volumeUtil","52,5");await p.click("#aplicarFrascos");await botao("+ Receita").click();
+  ok(/52,5 mL no total · 1 frasco de 52,5/.test(await p.inputValue("#rxTexto")),"total divergente na receita");
+});
+
+caso("fases","não mistura indicações nem apresenta etapas como já realizadas",async({p,ok,abrir,botao,ficha})=>{
+  await abrir("Alteplase — IAM com supra","adu",70,600);await botao("+ Conduta").click();
+  await p.selectOption("#det select.ps","1");await botao(/Conduta|Adicionado/i).click();
+  ok(!await p.locator("#compararPlano").count(),"fase ativa substituída");
+  await ficha();
+  const t=await p.inputValue("#rxTexto");
+  ok(/IAM COM SUPRA.*1\/3/i.test(t)&&/2\/3/i.test(t)&&!/confirmada/i.test(t),"etapas sem contexto de indicação "+t);
+  await abrir("Alteplase — TEP","adu",70,600);await botao("+ Conduta").click();
+  ok(!await p.evaluate(()=>ficha.planos.some(o=>o.rot.endsWith("TEP"))),"misturou indicações");
+  ok(await p.locator("dialog").isVisible()&&/indicaç|esquema|plano/i.test(await p.locator("dialog").innerText()),"sem alerta de conflito");
+});
+caso("fases","ordem inversa exige conferência e atualização mostra a fase",async({p,ok,abrir,botao,ficha})=>{
+  await abrir("Acetilcisteína IV — paracetamol","adu",70,600);await p.selectOption("#det select.ps","2");
+  await botao("+ Conduta").click();await p.selectOption("#det select.ps","0");await botao(/Conduta|Adicionado/i).click();
+  ok(!await p.locator("#compararPlano").count(),"fase anterior substituiu a próxima");
+  await ficha();
+  const t=await p.inputValue("#rxTexto");
+  ok(t.indexOf("1/3")>=0&&t.indexOf("3/3")>t.indexOf("1/3"),"fases do plano fora de ordem");
+  await p.locator("[data-acao=realizado]").first().click();await p.click("#confirmarAcao");
+  ok((await p.inputValue("#rxTexto")).split("CONDUTA PLANEJADA:")[0].includes("1/3"),"evento perdeu a fase");
+});
+
+
+caso("topicos","limites dos produtos e vínculos das referências",async({p,ok,abrir,botao})=>{
+  await abrir("Zinco","ped",7,6);await botao("+ Receita").click();
+  ok(/2,5 mL/.test(await p.inputValue("#rxTexto"))&&/10 mg/.test(await p.locator("#det .res").innerText()),"limite do Plano A aos 6 meses");
+  await p.fill("#idade","7");
+  ok(/5 mL/.test(await p.inputValue("#rxTexto"))&&/20 mg/.test(await p.locator("#det .res").innerText()),"acima dos 6 meses");
+  ok(await p.locator('#det a[href*="gov.br/saude"]').count()&&await p.locator('#det a[href*="ncbi"]').count(),"fontes divergentes sem contexto");
+  await p.evaluate(()=>limparPaciente());await p.selectOption("#idadeUn","m");await p.fill("#idade","2");
+  await p.locator("#chips .chip",{hasText:"Tópicos"}).click();
+  const li=t=>p.locator("#det li").filter({hasText:t}).first();
+  ok(!await li("Permetrina 5%").locator("button").isDisabled()&&await li("Permetrina 1%").locator("button").isDisabled(),"concentrações com mesmo limite");
+  ok(!await li("Sulfadiazina").locator("button").isDisabled(),"sulfadiazina aos 2 meses");
+  ok(await li("Cloreto de sódio 0,9% — inalação").locator("button").isDisabled(),"volume não verificado");
+  ok(await p.locator("#det li").count()===13&&(await p.locator("#det li details a").count())>=12,"sem origem dos tópicos");
+  await li("Permetrina 5%").locator("button").click();
+  ok(!/\[lactentes/i.test(await p.inputValue("#rxTexto"))&&/couro cabeludo/.test(await p.inputValue("#rxTexto")),"template para lactentes");
+  await p.fill("#idade","36");ok(!/couro cabeludo/.test(await p.inputValue("#rxTexto")),"texto de lactente em criança maior");
+});
+
+caso("topicos","lavagem nasal individualizada e invalidada por idade",async({p,ok})=>{
+  await p.selectOption("#idadeUn","m");await p.fill("#idade","2");
+  await p.locator("#chips .chip",{hasText:"Tópicos"}).click();
+  const l=p.locator("#det li").filter({hasText:"Cloreto de sódio 0,9% — lavagem nasal"}),b=l.locator("button");
+  ok(await b.isDisabled()&&/1 mL/.test(await l.innerText()),"gerou lavagem padrão antes de conferir");
+  await p.fill("#volumeNasal","5");await p.selectOption("#frequenciaNasal","2");
+  ok(await b.isDisabled(),"aceitou volume de outra faixa");
+  await p.fill("#volumeNasal","1");await b.click();
+  ok(/1 mL/.test(await p.inputValue("#rxTexto"))&&/2 vezes/.test(await p.inputValue("#rxTexto")),"texto incompleto");
+  await p.fill("#idade","48");ok(await p.isDisabled("#copiarRx")&&!/1 mL/.test(await p.inputValue("#rxTexto")),"volume antigo");
+  await p.evaluate(()=>limparPaciente());
+  await p.fill("#idade","5");await p.locator("#chips .chip",{hasText:"Tópicos"}).click();
+  ok(!await p.inputValue("#volumeNasal")&&!await p.inputValue("#frequenciaNasal"),"configuração herdada");
+});
+
+caso("topicos","alergia a componente identificado na formulação",async({p,ok,ficha})=>{
+  await ficha();await p.fill("#f-ale","Amendoim");await p.click("#modoPed");await p.fill("#idade","3");
+  await p.locator("#chips .chip",{hasText:"Tópicos"}).click();
+  const l=p.locator("#det li").filter({hasText:"Óxido de zinco + vitaminas"});
+  ok(await l.locator("button").isDisabled()&&/alergia referida a amendoim/i.test(await l.innerText()),"óleo de amendoim ignorado");
+  ok(!await p.locator("#det li").filter({hasText:"Dexpantenol"}).locator("button").isDisabled(),"bloqueio indiscriminado");
+});
+
+caso("acesso","atalho abre a alergia e retoma a revisão com a mesma busca",async({p,ok,botao})=>{
+  await p.click("#modoAdu");await p.fill("#peso","70");await p.fill("#busca","dipirona injetável");
+  await botao("+ Conduta").click();await p.locator("#det .revisarFicha").click();
+  ok(/Novo · Dipirona/i.test(await p.innerText("#revisaoRapida")),"sem indicação de item novo");
+  await p.click("#editarCampos");await p.fill("#f-ale","Dipirona");await p.click("#abrirRx");
+  ok(await p.isDisabled("#copiarRx")&&await p.locator("#corrigirPendencia").isVisible(),"sem correção direta");
+  await p.click("#corrigirPendencia");ok(await p.evaluate(()=>document.activeElement.id==="f-ale"),"não chegou ao campo");
+  await p.click("#retomarRevisao");ok(await p.isDisabled("#copiarRx"),"retorno liberou item");
+  p.once("dialog",d=>d.accept());await p.click("#removerPendente");
+  ok(!/EV LENTO/i.test(await p.inputValue("#rxTexto"))&&/ALERGIAS/.test(await p.inputValue("#rxTexto")),"perdeu relato ou manteve exposição");
+  await p.click("#voltarConsulta");ok((await p.inputValue("#busca"))==="dipirona injetável","perdeu busca");
+},375);
+
+caso("acesso","revisão de vazão retorna ao campo do cartão com busca preservada",async({p,ok,botao})=>{
+  await p.click("#modoAdu");await p.fill("#peso","70");await p.fill("#busca","noradrenalina");
+  await p.fill("#det input.dose","0,1");await botao("+ Conduta").click();
+  await p.fill("#det input.dose","0,2");await p.locator("#det .revisarFicha").click();
+  ok(await p.locator("#corrigirPendencia").isVisible(),"sem atalho de correção");
+  await p.click("#corrigirPendencia");
+  ok(await p.evaluate(()=>document.activeElement.matches("#det input.dose")&&$("busca").value==="noradrenalina"),"não chegou ao alvo");
+  await botao("+ Conduta").click();await p.click("#atualizarPlano");await p.click("#retomarRevisao");
+  ok((await p.inputValue("#rxTexto")).includes("13,1 ML/H")&&!await p.isDisabled("#copiarRx"),"não atualizou na volta");
+  ok(/Alterado/.test(await p.innerText("#revisaoRapida")),"atualização sem destaque");
+},390);
+
+caso("acesso","corrigir só a idade da receita e retornar sem limpar a busca",async({p,ok,botao})=>{
+  await p.fill("#peso","15");await p.fill("#idade","3");await p.fill("#busca","dipirona oral");
+  await botao("+ Receita").click();await p.fill("#idade","0");await p.click("#abaRx");
+  ok(await p.isDisabled("#copiarRx")&&await p.locator("#corrigirPendencia").isVisible(),"sem ação direta");
+  await p.click("#corrigirPendencia");
+  const id=await p.evaluate(()=>document.activeElement.id);
+  ok(["idade","anosCaso"].includes(id),"correção não levou à idade");
+  await p.fill("#"+id,"3");await p.click("#retomarRevisao");
+  ok(!await p.isDisabled("#copiarRx")&&/Dipirona/.test(await p.inputValue("#rxTexto")),"receita não revalidada");
+  await p.click("#fecharRx");ok((await p.inputValue("#busca"))==="dipirona oral","perdeu busca");
+},320);
+
+caso("acesso","histórico do navegador e nomes acessíveis do painel",async({p,ok,abrir,botao,ficha})=>{
+  await abrir("Dipirona oral","ped",20,72);await botao("+ Receita").click();
+  await abrir("Carbamazepina","ped");await botao("+ Receita").click();
+  const estado=await p.evaluate(()=>JSON.stringify(history.state));
+  ok(!/Carbamazepina|Dipirona|Neurologia|Anticonvulsiv/i.test(estado),"nome de cartão no histórico "+estado);
+  ok(await p.evaluate(()=>caixasTexto().every(t=>t.getAttribute("aria-label")||t.labels?.length)),"receituário sem rótulo");
+  await ficha();ok(/ficha/i.test(await p.getAttribute("#rxTexto","aria-label")),"editor sem contexto");
+  await p.evaluate(()=>limparPaciente());ok(await p.isDisabled("#copiarRx"),"botão ativo sem texto");
+},1366);
+
+caso("coerencia","consulta cruzada não personaliza dose no perfil incompatível",async({p,ok,abrir,botao})=>{
+  await abrir("Adrenalina — PCR","ped",32,96);
+  await abrir("Adrenalina — PCR","adu");
+  ok(await botao("+ Conduta").isDisabled()&&!await p.locator("#det .pslinha:visible").count(),"prévia de dose adulta");
+  ok(!await p.locator("#det .dose-cx:visible").count()&&await p.locator("#det .avisoPerfil").isVisible(),"dose adulta destacada");
+  ok(!/1 mg = 10 mL/.test(await p.locator("#rol .it.on .rs").innerText()),"dose adulta na lista");
+  await p.locator("#det .biblioteca summary").click();
+  ok(/1 mg = 10 mL/.test(await p.locator("#det .biblioteca").innerText()),"não preservou a referência");
+  await abrir("Noradrenalina","adu");
+  ok(!await p.locator("#det input.dose:visible").count()&&!await p.locator("#det .pslinha:visible").count(),"infusão numérica em perfil alheio");
+  await abrir("Etomidato","adu");
+  ok(!await p.locator("#det .res:visible,#det .pslinha:visible,#det select.ps:visible").count(),"personalizou etomidato");
+  await p.evaluate(()=>limparPaciente());
+  await abrir("Ceftriaxona — dose padrão","ped",4,0);
+  ok(!await p.locator("#det .dose-cx:visible").count()&&await botao("+ Conduta").isDisabled(),"dose neonatal em destaque");
+});
+caso("coerencia","tópico e referência não pedem peso desnecessário",async({p,ok})=>{
+  await p.fill("#busca","lavagem nasal");await p.locator("#det li").first().waitFor();
+  ok(!/digite o peso/i.test(await p.locator("#alertas").innerText()),"pediu peso para tópico");
+  await p.click("#modoFicha");await p.fill("#f-busca-med","ondans");
+  ok(!await p.locator("#f-res button").count()&&await p.locator("#f-res a").count(),"misturou navegação com ação");
+  await p.locator("#f-res a").click();ok(await p.evaluate(()=>document.activeElement.id==="perfil"),"foco de perfil");
+});
+
+caso("auditoria","repetir a auditoria de vazões, entradas inválidas e equivalência de massa e volume",async({p,ok})=>{
+  const r=await p.evaluate(()=>{
+    // Preparos, unidades e limites da amostra original. Não derivar os valores esperados de inf.sol.
+    // Esta comparação testa aritmética e formatação. Não certifica a adequação clínica do preparo.
+    const adultos={
+      "Amiodarona — taquiarritmia com pulso/0":[900/500,"MG/MIN"],
+      "Noradrenalina/0":[16000/250,"MCG/KG/MIN"],"Noradrenalina/1":[32000/250,"MCG/KG/MIN"],
+      "Adrenalina — infusão/0":[6000/100,"MCG/KG/MIN"],"Adrenalina — infusão/1":[2000/250,"MCG/MIN"],
+      "Vasopressina/0":[20/100,"U/MIN"],"Dopamina/0":[250000/250,"MCG/KG/MIN"],
+      "Dobutamina/0":[250000/250,"MCG/KG/MIN"],"Dobutamina/1":[1e6/250,"MCG/KG/MIN"],
+      "Nitroglicerina/0":[50000/250,"MCG/MIN"],"Nitroprussiato de sódio/0":[50000/250,"MCG/KG/MIN"],
+      "Esmolol/0":[2500000/250,"MCG/KG/MIN"],"Fentanil/0":[1000/100,"MCG/KG/H"],
+      "Fentanil/1":[50,"MCG/KG/H"],"Propofol/0":[10,"MG/KG/H"],"Midazolam/0":[100/100,"MG/KG/H"],
+      "Dexmedetomidina/0":[200/50,"MCG/KG/H"],"Heparina não fracionada/0":[25000/250,"U/KG/H",1000],
+      "Heparina não fracionada/1":[25000/250,"U/KG/H"],
+      "Insulina regular — cetoacidose e estado hiperosmolar/0":[100/100,"U/KG/H"],
+      "Insulina regular — cetoacidose e estado hiperosmolar/1":[50/250,"U/KG/H"],
+      "Octreotida/0":[500/250,"MCG/H"]
+    };
+    const criancas=w=>({
+      "Adrenalina — infusão contínua/0":[2000/122,"MCG/KG/MIN"],
+      "Adrenalina — infusão contínua/1":[w<5?20:w<=20?80:160,"MCG/KG/MIN"],
+      "Noradrenalina/0":[1000/131,"MCG/KG/MIN"],"Noradrenalina/1":[w<5?20:w<=20?80:160,"MCG/KG/MIN"],
+      "Dopamina/0":[160000/50,"MCG/KG/MIN"],"Dobutamina/0":[250000/50,"MCG/KG/MIN"],
+      "Milrinona/0":[10000/50,"MCG/KG/MIN"],"Midazolam — infusão contínua/0":[50/50,"MG/KG/H"],
+      "Fentanil — infusão contínua/0":[w<=10?10:50,"MCG/KG/H"],"Insulina regular — cetoacidose/0":[w<5?0.2:1,"U/KG/H"]
+    });
+    const pc=[[3.5,1],[4.5,2],[4.99,2],[5,3],[5.01,3],[6,5],[6.5,6],[7,7],[9.99,14],[10,18],[10.01,18],[12,24],[15,36],[19.99,60],[20,60],[20.01,60],[25,84],[30,96],[35,108],[40,132],[41,144],[55,168],[70,192],[80,204]];
+    const pv=[[3.5,1],[4.5,2],[5,3],[5.5,4],[6,5],[7,6],[8,8],[9,9],[10,12],[11,18],[12,24],[14,36],[16,48],[18,60],[20,72],[22,84],[25,96],[30,108],[32,108],[36,120],[40,132],[45,144],[50,156],[55,168],[60,180],[70,192],[80,204]];
+    const valor=t=>Number(t.replace(/\./g,"").replace(",","."));
+    let ad=0,ped=0,invalidos=0,pares=0; const erros=[];
+    function comparar(id,w,linha,alvo){
+      const adulto=alvo!=null;
+      const [c,un,teto=Infinity]=(adulto?adultos:criancas(w))[id];
+      const a=linha?.match(/BIC A ([\d.,]+) ML\/H \(([^)]+)/);
+      if(!a||!a[2].includes(" "+un)){erros.push([id,w,linha]);return;}
+      const dose=alvo??valor(a[2].split(" ")[0]);
+      const exata=Math.min(dose*(un.includes("/KG")?w:1)*(un.endsWith("/MIN")?60:1),teto)/c;
+      const passo=exata<1?0.01:adulto&&exata>=100?1:0.1;
+      if(!(Math.abs(valor(a[1])-exata)<=passo/2+1e-8))erros.push([id,w,linha,exata]);
+      if(adulto)ad++;else ped++;
+    }
+    for(const m0 of ADULTO)for(let j=0;j<(m0.aps?.length||1);j++){
+      const m=efetivo(m0,j);if(!m.inf)continue;
+      const id=m.nome+"/"+j,k=chaveInf(m,j);
+      for(const v of ["","-1","0","4,,5",String(m.inf.max*2)]){
+        infSel[k]=v;
+        if(linhasPS(m,70,j).some(l=>l.includes("ML/H")))erros.push([id,v]);
+        invalidos++;
+      }
+      for(const w of [30,40,50,60,70,80,90,100,120,150,200,300]){
+        for(const d of new Set([m.inf.min,+((m.inf.min+m.inf.max)/2).toFixed(6),m.inf.max])){
+          infSel[k]=String(d).replace(".",",");
+          comparar(id,w,linhasPS(m,w,j).find(l=>l.includes("ML/H")),d);
+        }
+      }
+      delete infSel[k];
+    }
+    for(const m0 of MEDS)for(let j=0;j<(m0.aps?.length||1);j++){
+      const m=efetivo(m0,j),id=m.nome+"/"+j;
+      if(m.psInf)for(const [w,i] of pc)for(const l of linhasPSped(m,w,i))comparar(id,w,l);
+      if(usoUnidadePed(m0))for(const [w,i] of pv)for(const l of linhasPSped(m,w,i)){
+        const a=l.match(/([\d.,]+) (MG|MCG) \(([\d.,]+) ML DA SOLUÇÃO DE ([\d.,]+) (MG|MCG)\/ML\)/);
+        if(!a||a[2]!==a[5])continue;
+        // Sinalizador histórico de investigação, sem valor de tolerância clínica.
+        if(!(Math.abs(valor(a[3])*valor(a[4])/valor(a[1])-1)<0.10))erros.push([id,w,l]);
+        pares++;
+      }
+    }
+    return {ad,ped,invalidos,pares,erros:erros.slice(0,4)};
+  });
+  ok(!r.erros.length,JSON.stringify(r));
+  ok(r.ad===744&&r.ped===402&&r.invalidos===110&&r.pares===3886,JSON.stringify(r));
+});

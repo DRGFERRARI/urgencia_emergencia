@@ -1526,3 +1526,38 @@ O link no rodapé baixa o HTML publicado. O arquivo não incorpora o conteúdo p
 - Repetição dos cenários de 22/12 em cópia isolada. As 744 vazões adultas e 402 pediátricas conferiram no arredondamento exibido. Nenhuma das 110 combinações de alvo inválido gerou vazão para a prescrição. Nos 3.886 pares extraíveis de massa e volume, desapareceram os quatro desvios de pelo menos 10% observados antes. Esse recorte é um teste de regressão aritmética e não define tolerância clínica.
 - Os 220 títulos do ensaio de busca levaram ao cartão correspondente em ambas as consultas. Nos 30 termos de plantão, as duas entradas concordaram no primeiro cartão ou no roteiro que solicita contexto. Consulta e disponibilidade de uma linha de prescrição são verificações distintas.
 - A revisão móvel da noradrenalina a partir de um esquema já calculado passou de quatro ações para três. Os ensaios usaram navegadores simulados. WebKit não substitui o teste no Safari do iPhone físico.
+
+## Correções após a revisão integrada
+
+- O cálculo considera o perfil ativo. Ao consultar uma biblioteca incompatível, o cartão explica o conflito e conserva a referência fixa em uma seção recolhida. A apresentação dos números e das unidades segue a tipografia dos outros cartões. A revisão dá acesso ao dado que exige correção e permite retornar sem refazer a busca.
+- Desfazer, duplicar ou colar uma linha conhecida não deve quebrar o vínculo com a dose e o preparo. Uma linha recuperada precisa ser conferida. O aplicativo identifica linhas que ele mesmo gerou no atendimento atual. Ele não valida prescrições arbitrárias digitadas à mão. Ao iniciar um novo caso, limpa inclusive títulos de receitas especiais, e solicita confirmação se a única edição estiver na prévia.
+- A mudança de peso invalida linhas dependentes dele. Esquemas por etapas distinguem o bólus das infusões seguintes, sem misturar indicações ou registrar administração por conta própria. Cada concentração guarda seu próprio alvo durante o caso. Perto de uma mudança de faixa da depuração de creatinina, a tela e a Ficha mantêm precisão suficiente para identificar o mesmo intervalo.
+- A quantidade para dispensação considera o volume das tomadas do esquema antes de arredondar a quantidade de frascos para cima. Um volume de 94,5 mL não vira 95 mL antes da divisão. Só entram as apresentações em que é possível determinar o total, após conferência do volume útil e estabilidade.
+- Os tópicos têm regras próprias. O texto de lavagem nasal depende da idade e das escolhas de volume e frequência. O item de inalação com cloreto de sódio a 0,9% fica para consulta enquanto volume e frequência estiverem pendentes. As duas concentrações de permetrina têm limites distintos conforme a bula consultada. O limite de 24 meses usado na automação de neomicina com bacitracina é uma precaução editorial diante da ressalva sobre lactentes no cadastro. Não se atribui esse corte à bula de Nebacetin.
+- No zinco, o cartão usa a faixa etária e a divisão do Plano A brasileiro. O texto diferencia a sugestão condicional da OMS para diarreia aquosa aguda ou persistente. Fora da indicação do cartão, não há geração de receita.
+
+### Fontes da revisão de zinco e tópicos em 22/12/2026
+
+| Produto ou assunto | Seção consultada |
+|---|---|
+| Zinco | [MS · Manejo do paciente com diarreia, Plano A, 5.1 e 5.2](https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/d/dtha/publicacoes/manejo-do-paciente-com-diarreia-cartaz#page=1) · [OMS · Diarreia aquosa ou persistente, tabela 2, dose condicional](https://www.ncbi.nlm.nih.gov/books/NBK611549/table/fm-ch2.tab2/?report=objectonly) |
+| Permetrina 5% loção | [Kaodine 5% · idade e uso, pp. 9–10](https://www.geolab.com.br/wp-content/uploads/2026/01/bula_1767798815437.pdf#page=9) |
+| Permetrina 1% loção | [Kaodine 1% · idade, aplicação e repetição, pp. 2–4](https://www.geolab.com.br/wp-content/uploads/2026/01/bula_1767798815437.pdf#page=2) |
+| Nistatina + óxido de zinco pomada (100.000 UI/g + 200 mg/g) | [Medley · aplicação na troca de fraldas, seção 8 (cópia)](https://uploads.consultaremedios.com.br/drug_leaflet/pro/Bula-Nistatina-Oxido-de-Zinco-Medley-Profissional-Consulta-Remedios.pdf#page=4) |
+| Óxido de zinco + vitaminas A e D pomada | [Hipoglós · componentes da formulação, p. 2 (cópia)](https://uploads.consultaremedios.com.br/drug_leaflet/pro/Bula-Hipoglos-Profissional-Consulta-Remedios.pdf#page=2) |
+| Dexpantenol 5% pomada | [Bepantol Baby · uso na troca de fraldas](https://www.bepantol.com.br/nossos-produtos/creme-antiassaduras-bepantol-baby-30g) |
+| Miconazol creme 2% | [Cimed · uso dermatológico, frequência e duração, p. 3](https://cimedremedios.com.br/wp-content/uploads/2020/03/NITRATO-DE-MICONAZOL-20-mg-crem.pdf#page=3) |
+| Neomicina + bacitracina pomada | [Nebacetin · composição, restrições e aplicação](https://www.nebacetin.com.br/bula) · [MS/ANS · faixa operacional de lactente, puericultura](https://bvsms.saude.gov.br/bvs/publicacoes/rol_procedimentos_eventos_saude_2016.pdf#page=202) |
+| Mupirocina 2% pomada | [GSK · Bactroban, aplicação e duração, seção 8](https://br.gsk.com/media/uu5fxs5d/bactroban.pdf#page=3) |
+| Sulfadiazina de prata 1% creme | [Anvisa · Formulário Nacional, precauções, p. 150](https://www.gov.br/anvisa/pt-br/assuntos/farmacopeia/formulario-nacional/arquivos/8065json-file-1/%40%40download/file#page=150) |
+| Hidrocortisona 1% creme | [União Química · Cortigen, concentração e uso, pp. 1–2](https://www.uniaoquimica.com.br/wp-content/uploads/2020/01/CORTIGEN_bula.pdf#page=1) |
+| Dexametasona 0,1% creme | [Vitamedic · Dexamex, acetato, uso pediátrico e frequência](https://www.vitamedic.ind.br/wp-content/uploads/2021/07/Bula-Dexamex-profissional.pdf#page=3) |
+| Cloreto de sódio 0,9% — lavagem nasal | [SBP · lavagem com seringa, quadros 3 a 5, p. 10](https://www.sbp.com.br/fileadmin/user_upload/24053f-GPA_ISBN_-_Lavagem_Nasal.pdf#page=10) |
+
+### Testes da revisão integrada
+
+Os casos de perfis diferentes usam **Novo** entre pacientes. Os testes que simulam troca de aba sem trocar de paciente verificam o bloqueio. A faixa geral de peso é testada separadamente do peso mínimo do produto. As verificações visuais abrangem referências recolhidas e cartões com perfis compatíveis e incompatíveis.
+
+Em `node tests/plantao.test.js auditoria`, a referência aritmética usa outra tabela de concentrações e unidades, separada do cálculo da tela. Um mês abaixo do mínimo registrado, nenhuma das 95 apresentações avaliadas liberou inclusão ou cópia. Na idade mínima, 74 ficaram disponíveis para os pesos simulados e 21 mantiveram impedimentos próprios da apresentação, da faixa de peso, da instrução ou do preparo. Esses resultados avaliam o comportamento do aplicativo.
+
+Nos ensaios de layout, a página ficou sem transbordamento horizontal em 7.370 estados. Foram 701 apresentações, 30 escalas, as quatro abas iniciais, a reavaliação e a transferência em dez larguras de 320 a 1.440 px. O ensaio não atesta toda combinação de conteúdo clínico ou de dispositivo.

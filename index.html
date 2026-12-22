@@ -742,6 +742,21 @@ dialog.caso.largo{width:min(96vw,720px)}
 @media(min-width:1440px){h1 small{display:block;font-size:12px;text-align:right;margin:0}}
 @media(min-width:1440px){h1{display:grid;grid-template-columns:auto 1fr}h1 .logo{grid-row:1/3}h1 .nomeApp{line-height:1.1}}
 
+ul.ref li .btn{min-height:44px;padding:8px 12px;font-size:14px}
+ul.ref li{padding:8px 0 10px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+ul.ref .alert{margin-top:6px}
+
+#rxInfo{font-size:14px;line-height:1.35;margin:0 0 8px;overflow-wrap:anywhere}
+#rxInfo .btn,#retomarRevisao{white-space:normal;max-width:100%;min-height:44px}
+#corrigirPendencia,#retomarRevisao{color:var(--accent);font-weight:700}
+#painel .alert .btn{color:var(--text);background:var(--card)}
+#rxInfo .btn{width:100%;text-align:left}
+#rxInfo .btn#corrigirPendencia{color:var(--accent)}
+
+.irPerfil{display:flex;align-items:center;min-height:44px;font-weight:700;color:inherit;text-decoration:underline;text-underline-offset:3px}
+#f-res .irPerfil{color:var(--accent)}
+.biblioteca{padding:6px}
+.biblioteca summary{font-weight:700;cursor:pointer;min-height:44px;padding:10px 4px}
 </style>
 </head>
 <body class="ped">
@@ -799,6 +814,7 @@ dialog.caso.largo{width:min(96vw,720px)}
         <p class="nota">Consultar outra aba mantém este atendimento. Use Novo para trocar de paciente.</p>
       </details>
       <button class="btn revisarFicha" type="button" id="revisarAgora" hidden>Revisar ficha</button>
+      <button class="btn" id="retomarRevisao" type="button" hidden>Voltar à revisão</button>
     </div>
     <div id="preferenciaFarmacia" class="ferramenta" hidden></div>
     <div id="alertas"></div>
@@ -818,10 +834,10 @@ dialog.caso.largo{width:min(96vw,720px)}
       </div>
     </footer>
   </main>
-  <aside id="painel" aria-label="Receita">
+  <aside id="painel" aria-labelledby="painelTitulo">
     <div class="folha">
       <h2 id="painelTitulo">Receita</h2>
-      <p id="rxInfo"></p>
+      <div id="rxInfo" aria-live="polite"></div>
       <div id="revisaoRapida" hidden></div>
       <div id="mudancaTexto" hidden></div>
       <div id="rxPartes" role="status"></div>
@@ -1996,13 +2012,14 @@ const MEDS = [
     rx: { nome: "Sais para reidratação oral, envelope",
       txt: (w, i) => dengueReceita(w, !(i != null && i >= 156)) } },
   { cat: "Hidratação", nome: "Zinco", via: "VO", apres: "Sulfato de zinco 4 mg/mL (zinco elementar)",
-    fn: (w, i) => i == null ? [["< 6 meses", "10 mg (2,5 mL)"], ["≥ 6 meses", "20 mg (5 mL)"], ["Frequência", "1x/dia por 10–14 dias"]]
-                             : [["Dose", i < 6 ? "10 mg (2,5 mL)" : "20 mg (5 mL)"], ["Frequência", "1x/dia por 10–14 dias"]],
-    obs: "Diarreia aguda em menores de 5 anos.",
-    fonte: "Ministério da Saúde, cartaz “Manejo do paciente com diarreia”; bula Unizinco; RENAME 2024.",
+    fn: (w, i) => i == null ? [["Até 6 meses", "10 mg (2,5 mL)"], ["Mais de 6 meses e menos de 5 anos", "20 mg (5 mL)"], ["Frequência", "1x/dia por 10–14 dias"]]
+      : i>=60 ? [["Indicação", "Fora do Plano A deste cartão"]]
+      : [["Dose", i <= 6 ? "10 mg (2,5 mL)" : "20 mg (5 mL)"], ["Frequência", "1x/dia por 10–14 dias"]],
+    obs: "Diarreia aguda em menores de 5 anos. Este cartão segue o Plano A do Ministério da Saúde, inclusive aos 6 meses completos. Para diarreia aquosa aguda ou persistente até 10 anos, a OMS sugere 5 mg/dia por até 14 dias (recomendação condicional, baixa certeza). Confira qual protocolo se aplica.",
+    fonte: "Ministério da Saúde, Manejo do paciente com diarreia, A.5.1–A.5.2. Bula Unizinco e RENAME 2024.",
     rx: { nome: "Sulfato de zinco 4 mg/mL, xarope",
-      txt: (w, i) => "Dar " + (i == null ? "[2,5 mL se < 6 meses | 5 mL se ≥ 6 meses]" : i < 6 ? "2,5 mL" : "5 mL") + " por via oral 1 vez ao dia por 10 dias." +
-        (i != null && i >= 60 ? " [indicado apenas em menores de 5 anos]" : "") } },
+      txt: (w, i) => i==null ? "[informe a idade]" : i>=60 ? "[fora da indicação do Plano A deste cartão]" :
+        "Dar " + (i <= 6 ? "2,5 mL" : "5 mL") + " por via oral 1 vez ao dia por 10 dias." } },
   { cat: "Hidratação", nome: "Saccharomyces boulardii", via: "VO", apres: "Sachê de pó oral de 200 mg (também de 250 mg); cápsulas de 100, 200 e 250 mg",
     fn: () => [["Dose", "200 mg (1 sachê)"], ["Frequência", "12/12 h por 5 dias"]],
     obs: "Probiótico, adjuvante na diarreia aguda: não substitui a reidratação nem o zinco. ESPGHAN 2023: 250–750 mg/dia por 5 a 7 dias, com recomendação fraca e evidência de baixa certeza. Bula: 1 sachê de 200 mg 2 vezes ao dia; em geral 2 a 3 dias bastam. Não usar em criança com cateter venoso central, imunocomprometida ou gravemente doente (fungemia). Dar em jejum ou meia hora antes da refeição, direto na boca ou em pouco líquido ou alimento pastoso; não misturar a líquido quente (acima de 60 °C) nem gelado. Antifúngicos tomados junto reduzem o efeito.",
@@ -2362,32 +2379,32 @@ const MEDS = [
 
 /* [nome, descrição, grupo da receita, texto da receita] */
 const TOPICOS = [
-  ["Permetrina 5% loção", "Escabiose (≥ 2 meses; < 2 anos só com indicação médica): aplicar do pescoço para baixo à noite e enxaguar após 8–14 h; em lactentes, incluir couro cabeludo, nuca e têmporas. Repetir em 7 dias. Tratar os contactantes.",
-   "TÓPICO", "Aplicar em todo o corpo, do pescoço para baixo, à noite, e enxaguar no banho pela manhã (após 8 a 14 horas). [lactentes: aplicar também no couro cabeludo, nuca e atrás das orelhas, evitando olhos e boca] Repetir a aplicação após 7 dias."],
-  ["Permetrina 1% loção", "Pediculose: aplicar no cabelo limpo e úmido por 10 min e enxaguar; repetir em 7 dias. Idade mínima não verificada: em < 2 anos, conferir a bula do produto.",
-   "TÓPICO", "Aplicar no couro cabeludo e nos cabelos limpos e úmidos, deixar agir por 10 minutos e enxaguar. Remover as lêndeas com pente fino. Repetir após 7 dias."],
+  ["Permetrina 5% loção", "Escabiose a partir de 2 meses. Abaixo de 2 anos, somente com indicação médica. Conferir tratamento dos contatos. Na referência Kaodine, só o prurido residual não indica reaplicação.",
+   "TÓPICO", "Aplicar na pele do pescoço para baixo, incluindo dobras e espaços entre os dedos. Evitar olhos e mucosas. Enxaguar após 8 a 14 horas. Reavaliar se houver lesões novas ou persistentes em 7 a 10 dias."],
+  ["Permetrina 1% loção", "Pediculose. A referência Kaodine 1% orienta remoção mecânica abaixo de 2 anos. Conferir a bula do produto.",
+   "TÓPICO", "Aplicar nos cabelos limpos e úmidos, cobrindo o couro cabeludo. Aguardar 10 minutos, passar o pente fino e enxaguar. Repetir em 7 dias somente se persistirem piolhos ou lêndeas."],
   ["Nistatina + óxido de zinco pomada (100.000 UI/g + 200 mg/g)", "Dermatite de fraldas por Candida: após o banho e a cada troca de fralda. Não consta na RENAME; alternativa da RENAME: miconazol 2%.",
    "TÓPICO", "Aplicar fina camada na área afetada após o banho e a cada troca de fralda, até a melhora."],
   ["Óxido de zinco + vitaminas A e D pomada", "Proteção da pele contra assaduras (dermatite de fraldas): camada generosa a cada troca de fralda, sobre a pele limpa. O Hipoglós contém lanolina e óleo de amendoim.",
    "TÓPICO", "Aplicar uma camada sobre a pele limpa da área das fraldas a cada troca."],
   ["Dexpantenol 5% pomada", "Prevenção e tratamento da dermatite de fraldas: uma camada a cada troca de fralda, sobre a pele limpa. Sem restrição de idade na bula.",
    "TÓPICO", "Aplicar uma camada sobre a pele limpa da área das fraldas a cada troca."],
-  ["Miconazol creme 2%", "Dermatofitoses e candidíase cutânea: 2x/dia por 2–4 semanas (posologia não verificada em bula).",
-   "TÓPICO", "Aplicar fina camada na área afetada 2 vezes ao dia por 14 dias."],
-  ["Neomicina + bacitracina pomada", "Feridas superficiais e impetigo localizado: 2–5x/dia, por no máximo 8–10 dias. Não usar em prematuros, recém-nascidos e lactentes; evitar áreas extensas.",
+  ["Miconazol creme 2%", "Dermatofitoses e candidíase cutânea. A duração depende da extensão e da resposta, em geral 2 a 5 semanas até a resolução. Confira o produto.",
+   "TÓPICO", "Aplicar na área afetada pela manhã e à noite. Manter até desaparecerem as lesões e por mais uma semana após a resolução. Retornar para reavaliação se persistirem."],
+  ["Neomicina + bacitracina pomada", "Feridas superficiais e impetigo localizado. Evitar áreas extensas. Não usar em prematuros e recém-nascidos. A bula consultada não especifica um corte em meses para lactentes. A receita automática mantém a restrição do cadastro até completar 2 anos. Confira o produto.",
    "TÓPICO", "Aplicar fina camada na lesão, após limpeza com água e sabão, 3 vezes ao dia por 7 dias."],
   ["Mupirocina 2% pomada", "Impetigo localizado, foliculite e furunculose: até 3x/dia, por no máximo 10 dias. Lesões extensas ou múltiplas pedem antibiótico oral. Não usar dentro do nariz nem em feridas abertas extensas (a base de polietilenoglicol é absorvida; cautela na doença renal).",
    "TÓPICO", "Aplicar fina camada na lesão, após limpeza com água e sabão, 3 vezes ao dia por 7 dias."],
   ["Sulfadiazina de prata 1% creme", "Queimaduras: camada fina 1x/dia (2x se muito exsudativa). Contraindicada em < 2 meses; evitar a região dos olhos.",
    "TÓPICO", "Aplicar camada fina sobre a queimadura, após limpeza, 1 vez ao dia, e cobrir com gaze."],
-  ["Hidrocortisona 1% creme", "Dermatites leves, face e dobras: 1–2x/dia por até 7 dias.",
+  ["Hidrocortisona 1% creme", "Dermatites leves. Conferir a concentração em hidrocortisona equivalente, a área e a duração, sobretudo com oclusão ou fralda.",
    "TÓPICO", "Aplicar fina camada na área afetada 2 vezes ao dia por 5 dias."],
-  ["Dexametasona 0,1% creme", "Dermatites e picadas de inseto: 1–2x/dia por até 5–7 dias; evitar face, dobras e área de fraldas (posologia não verificada em bula).",
+  ["Dexametasona 0,1% creme", "Acetato de dexametasona 1 mg/g. Dermatites e picadas de inseto. Conferir local e duração. Evitar face, dobras e área de fraldas.",
    "TÓPICO", "Aplicar fina camada na área afetada 2 vezes ao dia por 5 dias. Não aplicar no rosto."],
-  ["Cloreto de sódio 0,9% — lavagem nasal", "Obstrução nasal e IVAS: lavagem nasal várias vezes ao dia, sobretudo antes das mamadas e do sono (volume não verificado em fonte).",
-   "NASAL", "Aplicar 3 a 5 mL em cada narina, com seringa, 4 a 6 vezes ao dia e antes de dormir."],
-  ["Cloreto de sódio 0,9% — inalação", "Nebulização para umidificar a via aérea e fluidificar secreções: 3–5 mL por sessão, 3–4x/dia (volume e frequência não verificados em fonte).",
-   "INALATÓRIO", "Fazer inalação com 5 mL de soro fisiológico, 3 a 4 vezes ao dia."],
+  ["Cloreto de sódio 0,9% — lavagem nasal", "Soro fisiológico para lavagem com seringa. Oriente posição, higiene, pressão suave e volume tolerado pela criança. Use os limites por idade do guia da SBP.",
+   "NASAL", ""],
+  ["Cloreto de sódio 0,9% — inalação", "Nebulização com soro fisiológico. Indicação, volume, equipamento e frequência exigem conferência individual.",
+   "INALATÓRIO", ""],
 ];
 
 /* ====================================================================
@@ -5346,9 +5363,9 @@ function regra(m, i) {
 /* ---------- Infusão contínua (seção adulto) ---------- */
 const infSel = {};   // chave do medicamento e do preparo -> dose desejada digitada
 /* A dose digitada vale só para o preparo em que foi digitada: outro preparo pode ter outra unidade (mcg/min e mcg/kg/min). */
-const chaveInf = m => chave(m) + "|" + (apSel[chave(m)] || 0);
+const chaveInf = (m,ap) => chave(m) + "|" + (ap ?? apSel[chave(m)] ?? 0);
 /* Texto da dose desejada: o que foi digitado; se nada foi digitado e a infusão tem dose única (mínimo = máximo), essa dose. */
-const doseInf = m => { const t = infSel[chaveInf(m)]; return t != null ? t : m.inf.min === m.inf.max ? fmt3(m.inf.min) : ""; };
+const doseInf = (m,ap) => { const t = infSel[chaveInf(m,ap)]; return t != null ? t : m.inf.min === m.inf.max ? fmt3(m.inf.min) : ""; };
 const psSel = {};    // chave do medicamento -> índice da linha de conduta escolhida
 const psAssin = {};  // Pediatria: peso, idade e apresentação em que a linha foi escolhida; se mudarem, a escolha volta à primeira linha
 
@@ -5400,6 +5417,8 @@ function mudaFaixaIdade(m,w) {
 }
 function restricaoPaciente(m, ped, w, i) {
   if (w != null && (w < 3 || w > (ped ? 150 : 300))) return "peso fora da faixa (" + fmtPeso(w) + " kg). Use " + (ped ? "3 a 150 kg" : "30 a 300 kg");
+  if (ped && m?.nome==="Zinco" && i!=null && i>=60)
+    return "fora da indicação deste cartão para diarreia em menores de 5 anos";
   if (ped && m?.idadeMin && i != null && i < m.idadeMin) return "abaixo da idade mínima (" + idadeTxt(m.idadeMin) + ")";
   if (ped && m?.pesoMin && w && w < m.pesoMin) return "abaixo do peso mínimo (" + fmt(m.pesoMin) + " kg)";
   if (i != null && i < 1) return "recém-nascido fora do escopo da calculadora";
@@ -5437,15 +5456,116 @@ function avisoRx(motivo) {
   if (motivo.startsWith("dose de ") || motivo.startsWith("informe o peso")) return "[" + motivo + "]";
   return "[ATENÇÃO: " + motivo + "]";
 }
+/* Tópicos têm regras próprias, independentes do cálculo por kg. */
+const REGRAS_TOPICOS={
+  "Permetrina 5% loção":{idadeMin:2},
+  "Permetrina 1% loção":{idadeMin:24},
+  "Neomicina + bacitracina pomada":{idadeMin:24,limiteEditorial:true},
+  "Sulfadiazina de prata 1% creme":{idadeMin:2},
+  "Óxido de zinco + vitaminas A e D pomada":{componentes:"lanolina óleo de amendoim"},
+  "Cloreto de sódio 0,9% — lavagem nasal":{nasal:true},
+  "Cloreto de sódio 0,9% — inalação":{suspensa:"Volume e frequência pendentes de validação. Somente referência"}
+};
+function limitesNasais(i) {
+  if(i==null||i<1||i>=216)return null;
+  const min=i<6 ? 1 : i<=24 ? 3 : 5, max=i<6 ? 1 : 20;
+  return {min,max,rot:(min===max?"1":min+" a "+max)+" mL"};
+}
+function dadosTopico(t,w,i) {
+  const m={nome:t[0],...REGRAS_TOPICOS[t[0]]};
+  let motivo=impedimento(m,true,w,i)||m.suspensa||"", texto=t[3];
+  if(m.limiteEditorial&&i!=null&&i>=1&&i<m.idadeMin)
+    motivo="limite de segurança do cadastro para lactentes. Confirme a bula da apresentação";
+  if(m.nome==="Permetrina 5% loção"&&i!=null&&i<24)
+    texto=texto.replace("Evitar olhos","Incluir couro cabeludo, nuca e têmporas conforme orientação médica. Evitar olhos");
+  if(m.nasal&&!motivo) {
+    const lim=limitesNasais(i), s=ficha.nasal||{},v=lerValorBomba(s.v||"");
+    if(!lim) motivo="informe a idade para definir o volume da lavagem nasal";
+    else if(i!==s.idade||!v||v<lim.min||v>lim.max||!["2","3"].includes(s.freq))
+      motivo="confira o volume por aplicação ("+lim.rot+") e a frequência";
+    else texto="Fazer lavagem nasal com seringa, usando "+fmtPeso(v)+" mL por aplicação, "+s.freq+" vezes ao dia. Aplicar suavemente conforme a orientação recebida.";
+  }
+  return {motivo,texto:motivo?"":texto};
+}
+function camposLavagem(i) {
+  const lim=limitesNasais(i);
+  if(!lim)return null;
+  const box=el("div","camposClinicos ferramenta");
+  const s=ficha.nasal?.idade===i?ficha.nasal:{idade:i,v:"",freq:""};
+  function mudar(k,v,id){
+    ficha.nasal={...s,[k]:v};render();$(id)?.focus({preventScroll:true});
+  }
+  box.append(campoSessao("volumeNasal","Seringa · volume por aplicação ("+lim.rot+")",s.v,
+      {decimal:true,mudar:v=>mudar("v",v,"volumeNasal")}),
+    opcaoRotulo("frequenciaNasal","Aplicações por dia",[["","Escolher…"],["2","2 vezes"],["3","3 vezes"]],s.freq,
+      v=>mudar("freq",v,"frequenciaNasal")));
+  return box;
+}
 let travasRx = [];
 function primeiroBloqueioRx() {
   const {w,i}=contextoPaciente();
   for (const ch of Object.keys(selecionados)) {
     const [id,k]=ch.split("|"), ped=!ehChaveAdulto(id), ap=Number(k ?? apSel[id] ?? 0);
-    const o={id,ap,modo:ped?"ped":"adu"}, m0=doCatalogo(o);
+    const o={id,ap,modo:ped?"ped":"adu",ch}, m0=doCatalogo(o);
+    const top=ped&&!m0&&TOPICOS.find(t=>t[0]===id);
+    if(top&&dadosTopico(top,w,i).motivo)return {...o,topico:true};
     if (m0 && motivoReceita(efetivo(m0,ap),ped,w,i,ch)) return o;
   }
   return null;
+}
+/* A correção não retira a trava. Ela apenas devolve o foco à origem. */
+let retornoPendencia=null;
+function focarCampo(campo) {
+  if(!campo)return;
+  campo.focus({preventScroll:true});campo.scrollIntoView({block:"center",inline:"nearest"});
+}
+function irParaPendencia(o,motivo) {
+  const c=contextoPaciente();
+  retornoPendencia={modo:modoApp,volta:retornoConsulta,busca:$("busca").value};
+  $("retomarRevisao").hidden=false;
+  abrePainel(false);
+  if(/alergia/i.test(motivo)) {
+    if(modoApp!=="ficha")trocarModo("ficha");
+    focarCampo($("f-ale").hidden?$("alergiaEstado"):$("f-ale"));return;
+  }
+  if(c.pesoRuim||/peso (?:fora|abaixo|mínimo)|abaixo do peso|informe o peso/i.test(motivo)) {
+    focarCampo($("peso"));return;
+  }
+  if(c.idadeRuim||/informe a idade|idade (?:de adulto|mínima|digitada)|recém-nascido|confira a idade/i.test(motivo)) {
+    if(modoApp==="ped"&&$("idade").getClientRects().length)focarCampo($("idade"));
+    else {editarPerfil();focarCampo($("anosCaso"));}
+    return;
+  }
+  if(/perfil/.test(motivo)){editarPerfil();return;}
+  abrirOrigem(o.linha?{...o,ap:null}:o);
+  const m=doCatalogo(o);
+  const alvo=/dose-alvo/.test(motivo)?document.querySelector("#det input.dose"):
+    /apresentação alterada/.test(motivo)?document.querySelector('#det [aria-label^="Apresentação"]'):
+    m?.enox?[...document.querySelectorAll("#det select[id^=enox]")].find(s=>!s.value)||$("enoxRim"):
+    o.topico?$("volumeNasal"):document.querySelector("#det .acoes2 .ps, #det .acoes2 button:enabled");
+  focarCampo(alvo);
+}
+function encerrarCorrecao() {retornoPendencia=null;$("retomarRevisao").hidden=true;}
+function retomarRevisao(){
+  const r=retornoPendencia;if(!r)return;
+  encerrarCorrecao();
+  navegar(()=>{
+    if(modoApp!==r.modo)trocarModo(r.modo);
+    if(r.modo==="ficha"){retornoConsulta=r.volta;atualizarFicha();}
+    else if(r.busca!==$("busca").value){$("busca").value=r.busca;catAtual="Todos";recomecarLista();montarChips();render();}
+    abrePainel(true);
+  });
+  $("painel").querySelector(".folha").scrollTop=$("rxTexto").scrollTop=0;
+}
+function acoesPendentes(o,fichaAberta,motivo){
+  const box=$("rxInfo");
+  const rot=fichaAberta?o.rot:doCatalogo(o)?.nome||o.id;
+  box.appendChild(botaoAcao("Corrigir · "+rot,()=>irParaPendencia(o,motivo),"corrigirPendencia"));
+  box.appendChild(botaoAcao("Retirar · "+rot,()=>{
+    if(!window.confirm("Retirar "+rot+(fichaAberta?" do plano?":" da receita?")))return;
+    if(fichaAberta)trocarPlano(o,null);
+    else {delete selecionados[o.ch];render();}
+  },"removerPendente"));
 }
 function validarSaidas() {
   const fichaAberta = modoApp === "ficha";
@@ -5458,6 +5578,8 @@ function validarSaidas() {
       const conflito=alertaAlergia(null,t.value); if(conflito) motivos.push(conflito);
     }
     if (fichaAberta && g?.manual && !versaoPendente(g)) {
+      const recuperada=conferirLinhasRecuperadas(t.value);
+      if(recuperada) motivos.push(recuperada);
       const blocos=t.value.split(/\n/).filter(l=>!g.geradas[0].texto.split("\n").includes(l));
       for (const l of blocos) {
         if (/^alergias:/i.test(l)) continue;
@@ -5467,8 +5589,9 @@ function validarSaidas() {
   }
   const motivo=[...new Set(motivos)].join(" · ");
   for (const b of document.querySelectorAll("#copiarRx,#rxExtras button")) {
-    b.disabled = !!motivo;
-    b.title = motivo;
+    const caixa=b.id==="copiarRx"?$("rxTexto"):b.parentElement.querySelector("textarea");
+    b.disabled = !!motivo||!caixa?.value.trim();
+    b.title = motivo||(!caixa?.value.trim()?"Sem texto para copiar":"");
   }
   if (!motivo && $("rxInfo").dataset.travado) {
     $("rxInfo").className=""; $("rxInfo").textContent="Revise o texto antes de copiar.";
@@ -5478,13 +5601,18 @@ function validarSaidas() {
     $("rxInfo").dataset.travado="sim";
     $("rxInfo").className = "alert danger";
     $("rxInfo").textContent = "ATENÇÃO: " + motivo + ". Revise os itens antes de copiar.";
-    if(fichaAberta && ficha.planos.some(validarPlano)) {
+    const item=fichaAberta?ficha.planos.find(validarPlano):null;
+    if(item) {
+      acoesPendentes(item,true,validarPlano(item));
       $("rxInfo").appendChild(botaoAcao("Ver pendências do plano",()=>{
         abrePainel(false); $("registrosPlano")?.scrollIntoView({block:"center"});
       }));
     } else if(!fichaAberta && travasRx.length) {
       const o=primeiroBloqueioRx();
-      if(o) $("rxInfo").appendChild(botaoAcao("Voltar ao cartão",()=>abrirOrigem(o)));
+      if(o) {
+        acoesPendentes(o,false,travasRx[0]);
+        $("rxInfo").appendChild(botaoAcao("Voltar ao cartão",()=>abrirOrigem(o)));
+      }
     }
   }
 }
@@ -5514,6 +5642,17 @@ function conferirVinculosRenais() {
     }
   }
 }
+/* O valor exibido precisa permanecer no mesmo lado dos limiares, inclusive
+   ao copiar a escala. A classificação sempre usa o valor sem arredondar. */
+function mostrarClCr(cl) {
+  const proximo=[15,30,50,60,90].find(x=>Math.abs(x-cl)<0.051);
+  if(!proximo||cl===proximo)return cl.toLocaleString("pt-BR",{maximumFractionDigits:1});
+  for(const n of [3,5,7]) {
+    const v=Number(cl.toFixed(n));
+    if(v!==proximo)return v.toLocaleString("pt-BR",{maximumFractionDigits:n});
+  }
+  return (cl<proximo?"< ":"> ")+proximo;
+}
 function resultadoRenal() {
   const e=ESCALAS.find(e=>e.id==="cockcroft_gault"), r=escSel.cockcroft_gault;
   if(!r)return null;
@@ -5523,7 +5662,7 @@ function resultadoRenal() {
   const compativel=perfil==="adu"&&!idadeRuim&&!pesoRuim&&w===numEsc(r[1])&&
     i!=null&&Math.floor(i/12)===numEsc(r[0]);
   const cl=x.brutoCl, faixa=cl<15?"rever":cl<30?"ir":"ok";
-  const texto="Cockcroft–Gault · "+doseExata(cl)+" mL/min · Cr "+comoDigitado(r[2],numEsc(r[2]))+
+  const texto="Cockcroft–Gault · "+mostrarClCr(cl)+" mL/min · Cr "+comoDigitado(r[2],numEsc(r[2]))+
     " mg/dL · "+r[0]+" anos · "+fmtPeso(numEsc(r[1]))+" kg · "+(r[3]===0?"masculino":"feminino");
   return {cl,faixa,compativel,texto,chave:chaveClCr()};
 }
@@ -5669,16 +5808,16 @@ function restricaoPreparo(m,linha) {
   if (/\bA 0 ML\/H\b/i.test(linha)) return "Vazão abaixo da resolução exibida. Rever o preparo";
   return "";
 }
-function linhasPS(m,w) {
-  return rascunhosPS(m,w).filter(l=>!restricaoPreparo(m,l));
+function linhasPS(m,w,ap) {
+  return rascunhosPS(m,w,ap).filter(l=>!restricaoPreparo(m,l));
 }
-function rascunhosPS(m, w) {
+function rascunhosPS(m, w, ap) {
   if (m.nvDose) return [];
   if (m.enox) { const x=esquemaEnox(m,w); return x.linha ? [x.linha.toLocaleUpperCase("pt-BR")] : []; }
   const out = [];
   (m.ps || []).forEach(l => { const t = typeof l === "function" ? (w ? l(w) : null) : l; if (t) out.push(t); });
   if (m.inf && m.inf.ps && (w || !precisaPesoInf(m.inf))) {
-    const d = num(doseInf(m)), teto = m.inf.tetoH ? m.inf.tetoH / m.inf.sol : Infinity;
+    const d = num(doseInf(m,ap)), teto = m.inf.tetoH ? m.inf.tetoH / m.inf.sol : Infinity;
     const ok = d != null && d >= m.inf.min && d <= m.inf.max, v = ok ? vazao(m.inf, d, w) : 0;
     /* Quando o teto por hora corta a vazão, a linha diz o teto e a dose de fato infundida, não a dose pedida. */
     const dito = !ok ? "" : v > teto * 1.0001 ? "teto de " + fmt(m.inf.tetoH) + " " + m.inf.un.split("/")[0] + "/h = " + fmt3(m.inf.tetoH / fatorInf(m.inf, w)) + " " + m.inf.un : fmt3(d) + " " + m.inf.un;
@@ -5794,8 +5933,10 @@ function itemReceita(m, w, i) {
     return { titulo: rx.nome, texto: "Dar " + g + (g === 1 ? " gota" : " gotas") + cauda };
   }
   const v = volumeReceita(dose / conc, Math.min(f.b, tetoAlvo(m, i)) / conc, rx.naFaixa ? f.a / conc : null);   // o teto da dose inicial vale também para o arredondamento
-  const total = dur.dias && vezes ? Math.ceil(v * vezes * dur.dias - 1e-9) : null;
-  const item={titulo:rx.nome+(total?" — "+fmt(total)+" mL no total":""),texto:"Dar "+fmt(v)+" mL"+cauda};
+  // O volume por tomada já foi ajustado à seringa. Multiplicar em centésimos
+  // de mL e arredondar para cima apenas a quantidade de embalagens inteiras.
+  const total = dur.dias && vezes ? Math.round(v * 100) * vezes * dur.dias / 100 : null;
+  const item={titulo:rx.nome+(total?" — "+fmtPeso(total)+" mL no total":""),texto:"Dar "+fmt(v)+" mL"+cauda};
   if(total&&(!rx.uso||rx.uso==="ORAL")&&m.conc&&vezes>0&&dur.dias>0)
     item.liquido={ml:v,vezes,dias:dur.dias,total};
   return item;
@@ -5806,7 +5947,7 @@ function chaveFrasco(m,w,i,q) {
   return [chaveInf(m),m.rx.nome,w,i,perfilAtivo,q.ml,q.vezes,q.dias,q.total].join("|");
 }
 function totalFrascos(q,v) {
-  return q&&v>0&&Number.isFinite(v)?Math.ceil(q.total/v-1e-9):null;
+  return q&&v>0&&Number.isFinite(v)&&Math.round(v*100)>0 ? Math.ceil(Math.round(q.total*100)/Math.round(v*100)) : null;
 }
 function rotuloFrascos(q,v) {
   const n=totalFrascos(q,v);
@@ -5820,7 +5961,7 @@ function frascoConfirmado(m,w,i,q) {
 function calculoFrascos(m,w,i,q) {
   const d=el("details","ferramenta conferencia"),ant=frascoConfirmado(m,w,i,q);
   d.id="frascos";d.open=!!ant?.aberto;
-  const st={v:ant?fmtPeso(ant.v):"",conf:!!ant,estavel:!!ant,aplicado:!!ant};
+  const st={v:ant?String(ant.v).replace(".",","):"",conf:!!ant,estavel:!!ant,aplicado:!!ant};
   const out=el("div","contaFrascos");out.id="totalFrascos";out.setAttribute("aria-live","polite");
   const botao=botaoAcao("",()=>{
     if(st.aplicado) {frascosConfirmados.delete(m.nome);render();return;}
@@ -5871,9 +6012,9 @@ function partesReceita(w, i, bloqueios = []) {
   });
   TOPICOS.forEach(t => {
     if (!selecionados[t[0]]) return;
-    const motivo = impedimento({nome:t[0]}, true, w, i);
+    const {motivo,texto} = dadosTopico(t,w,i);
     if (motivo) bloqueios.push(t[0] + " — " + motivo);
-    comuns.push({ titulo:t[0], texto:motivo ? "[ATENÇÃO: " + motivo + "]" : t[3], uso:t[2] });
+    comuns.push({ titulo:t[0], texto:motivo ? avisoRx(motivo) : texto, uso:t[2] });
   });
   ADULTO.forEach(m0 => {
     if (!m0.rx) return;
@@ -5967,24 +6108,115 @@ Devolva a ficha dentro de um bloco de código, pronta para copiar. Depois do blo
 ANOTAÇÕES:
 `;
 
-const fichaNova = caixa => ({ caixa, cd:"", planos:[], eventos:[], alergiaEstado:"ignorada", revisoes:[] });
+const fichaNova = caixa => ({ caixa, cd:"", planos:[], origens:new Map(), eventos:[], alergiaEstado:"ignorada", revisoes:[] });
 let ficha = fichaNova(true);   // o que foi digitado na ficha
 
 /* Itens da conduta: uma linha cada, sem a numeração que o médico tenha digitado e sem linhas vazias. */
-function itensConduta() {
-  return (ficha.cd || "").split("\n").map(l => l.replace(/^\s*(\d{1,2}[.)]\s*(?=\D)|[-•]\s*)/, "").trim()).filter(Boolean);
+function itensConduta(texto=ficha.cd) {
+  return (texto || "").split("\n").map(l => l.replace(/^\s*(\d{1,2}[.)]\s*(?=\D)|[-•]\s*)/, "").trim()).filter(Boolean);
 }
 /* As origens ficam só na memória. Uma troca de peso não reescreve o que já foi feito. */
-const igualTexto=(a,b)=>a.trim().toLocaleUpperCase("pt-BR")===b.trim().toLocaleUpperCase("pt-BR");
+const chaveLinha=t=>t.trim().replace(/\s+/g," ").toLocaleUpperCase("pt-BR");
+const igualTexto=(a,b)=>chaveLinha(a)===chaveLinha(b);
+function lembrarOrigem(o) {
+  // Só as linhas já geradas neste atendimento. Nunca reaproveitar no próximo paciente.
+  ficha.origens.set(chaveLinha(o.linha),{...o});
+  if(o.etapa)ficha.origens.set(chaveLinha(linhaComEtapa(o,o.linha)),{...o});
+}
+function editarConduta(texto) {
+  const antes=itensConduta(), entradas=itensConduta(texto), depois=entradas.map(l=>ficha.origens.get(chaveLinha(l))?.linha||l);
+  const ativos=ficha.planos, novos=[], vistos=new Set();
+  for (let k=0;k<depois.length;k++) {
+    const linha=depois[k], ch=chaveLinha(linha);
+    if(vistos.has(ch))continue;
+    vistos.add(ch);
+    const atual=ativos.find(o=>igualTexto(o.linha,linha));
+    if(atual&&!atual.edicao){novos.push(atual);continue;}
+    // Desfazer, recortar e colar não transformam um item antigo em texto de origem desconhecida.
+    const origem=ficha.origens.get(ch);
+    if(origem){novos.push({...origem,recuperado:true});continue;}
+    if(atual){novos.push(atual);continue;}
+    const anterior=antes[k]&&ativos.find(o=>igualTexto(o.linha,antes[k]));
+    if(anterior&&!depois.some(t=>igualTexto(t,anterior.linha))&&!antes.some(t=>igualTexto(t,linha))){
+      novos.push({...anterior,linha,edicao:true});
+    }
+  }
+  ficha.planos=novos;
+  ficha.cd=depois.some((t,k)=>t!==entradas[k])?depois.join("\n"):texto;
+}
+function conferirLinhasRecuperadas(t) {
+  const vistos=new Set();
+  for(const l of itensConduta(t)) {
+    const ch=chaveLinha(l), antiga=ficha.origens.get(ch);
+    if(!antiga)continue;
+    if(vistos.has(ch))return "Linha do plano duplicada. Retire a repetição";
+    vistos.add(ch);
+    const atual=ficha.planos.find(o=>igualTexto(o.linha,antiga.linha));
+    if(!atual)return "Linha de medicamento retirada do plano. Reconfira no cartão";
+    const trava=validarPlano(atual);
+    if(trava)return trava;
+  }
+  return "";
+}
 const doCatalogo=o=>(o.modo==="ped"?MEDS:ADULTO).find(m=>chave(m)===o.id);
 function abrirOrigem(o) {
+  if(o.topico) {
+    clearTimeout(esperaBusca);abrePainel(false);
+    if(modoApp!=="ped")trocarModo("ped");
+    if(filtroFarmacia)filtroFarmacia=false;
+    $("busca").value="";catAtual="Tópicos";montarChips();recomecarLista();selItem.ped="__topicos";aberto=true;
+    render();
+    const item=Array.from(document.querySelectorAll("#det [data-topico]")).find(li=>li.dataset.topico===o.id);
+    item?.scrollIntoView({block:"center"});item?.querySelector("button")?.focus({preventScroll:true});
+    return;
+  }
   const m=doCatalogo(o); if (!m) return;
+  clearTimeout(esperaBusca);
   abrePainel(false);
   if(modoApp!==o.modo) trocarModo(o.modo);
-  $("busca").value="";
+  const q=$("busca").value.trim();
+  if(q&&!correspondeMedicamento(semAcento(q),m,modoApp))$("busca").value="";
   if(o.ap!=null) apSel[o.id]=o.ap;
-  abrirItem(m); render();
+  abrirItem(m);
   const card=$("det"); if(card) card.scrollIntoView({block:"nearest"});
+}
+/* Somente as linhas sequenciais explicitadas no cartão. Alternativas de dose,
+   via ou concentração continuam concorrendo pela mesma posição do plano. */
+const ETAPAS_PLANO={
+  "Alteplase — IAM com supra":[1,2,3],
+  "Alteplase — TEP":[1,2],
+  "Alteplase — AVC isquêmico":[1,2],
+  "Acetilcisteína IV — paracetamol":[1,2,3],
+  "Sulfato de magnésio":[0,1,2,0],
+  "Vancomicina":[1,2],
+  "Teicoplanina":[1,2],
+  "Amiodarona — PCR":[1,2],
+  "Adenosina":[1,2]
+};
+function identificarEtapa(m,w,linha) {
+  const fases=ETAPAS_PLANO[m.nome];
+  if(!fases||!m.ps||fases.length!==m.ps.length)return null;
+  const k=m.ps.findIndex(t=>{
+    const v=typeof t==="function" ? w&&t(w) : t;
+    return v&&igualTexto(v,linha);
+  });
+  const n=fases[k];
+  if(!n)return null;
+  const rot=m.nome==="Sulfato de magnésio"?"Eclâmpsia":m.nome;
+  const condicional=n===2&&["Amiodarona — PCR","Adenosina"].includes(m.nome);
+  return {n,rot:rot+" · etapa "+n+"/"+Math.max(...fases)+(condicional?" · somente se indicada após reavaliar":"")};
+}
+function linhaComEtapa(o,txt) {return o?.etapa ? "["+o.etapa.rot+"] "+txt : txt;}
+function ordenarEtapas(o) {
+  if(!o.etapa)return;
+  const ordem=ficha.planos.filter(x=>x.id===o.id&&x.etapa).sort((a,b)=>a.etapa.n-b.etapa.n);
+  if(ordem.length<2)return;
+  const itens=itensConduta();let k=0,j=0;
+  ficha.planos=ficha.planos.map(x=>x.id===o.id&&x.etapa?ordem[k++]:x);
+  ficha.cd=itens.map(t=>ordem.some(a=>igualTexto(t,a.linha))&&j<ordem.length?ordem[j++].linha:t).join("\n");
+}
+function conflitaComEtapa(a,b) {
+  return a.classe===b.classe && (a.etapa||b.etapa) && (a.id!==b.id||!a.etapa||!b.etapa);
 }
 function origemPlano(m,modo,ap,linha) {
   const {w,i}=contextoPaciente(), id=chave(m), ped=modo==="ped";
@@ -5994,10 +6226,13 @@ function origemPlano(m,modo,ap,linha) {
   const un=inf ? (dados?.un||m.inf?.un).split("/")[0] : m.un || "mg";
   const preparo=conc ? fmt3(conc)+" "+un+"/mL" : "";
   const classe=m.enox ? "enoxaparina" : normAtivo(m.nome.split(" — ")[0]);
-  const ref=classe+"|"+(inf?"bic":"dose");
-  return {id,modo,ap,linha,ref,inf,preparo,conc,un,w,i,
-    dependePeso:ped||!!m.enox||psPorPeso(m),
-    alvo:inf&&!ped?num(doseInf(m)) : null,
+  const etapa=ped?null:identificarEtapa(m,w,linha);
+  const ref=classe+"|"+(etapa?"etapa"+etapa.n:inf?"bic":"dose");
+  return {id,modo,ap,linha,ref,classe,etapa,inf,preparo,conc,un,w,i,
+    // Em cartões mistos, uma linha fixa não herda a necessidade de peso das alternativas.
+    dependePeso:ped||!!m.enox||(inf ? precisaPesoInf(m.inf) :
+      !!m.ps?.some(l=>typeof l==="function")&&!m.ps.some(l=>typeof l==="string"&&igualTexto(l,linha))),
+    alvo:inf&&!ped?num(doseInf(m,ap)) : null,
     indicacao:m.enox ? JSON.stringify(opcoesEnox(m)) : "",
     rot:m.nome,apres:m.apres||""};
 }
@@ -6005,13 +6240,19 @@ function validarPlano(o) {
   const m0=doCatalogo(o), m=efetivo(m0,o.ap), ped=o.modo==="ped", {w,i}=contextoPaciente();
   const trava=impedimento(m,ped,w,i)||alertaAlergia(m,o.linha)||restricaoPreparo(m,o.linha);
   if (trava) return trava;
+  if (itensConduta().filter(l=>igualTexto(l,o.linha)).length>1) return "linha duplicada. Remova a repetição ou recalcule no cartão";
+  if (ficha.planos.some(x=>conflitaComEtapa(x,o))) return "esquemas de indicações diferentes no mesmo plano";
+  if(o.etapa && ficha.planos.some(x=>x.id===o.id&&x.etapa&&x.etapa.n<o.etapa.n&&ficha.planos.indexOf(x)>ficha.planos.indexOf(o)))
+    return "etapas fora de ordem. Confira a sequência no plano";
+  if (o.recuperado) return "linha recuperada do histórico. Volte ao cartão para confirmar o esquema";
+  if (ficha.planos.some(x=>x!==o&&x.ref===o.ref))return "duas versões do mesmo item. Retire a que não está em uso";
   if (o.edicao) return "linha alterada manualmente. Volte ao cartão para atualizar ou retire a linha do plano";
-  if (o.dependePeso && o.w!==w) return "peso mudou de "+fmtPeso(o.w)+" kg. Recalcule no cartão";
+  if (o.dependePeso && o.w!==w) return "peso mudou"+(o.w==null?"":" de "+fmtPeso(o.w)+" kg")+". Recalcule no cartão";
   if (o.i!==i && (ped||m.enox)) return "idade mudou. Recalcule no cartão";
   if ((apSel[o.id]||0)!==o.ap) return "apresentação alterada. Reconfira o preparo";
   if (m.enox && o.indicacao!==JSON.stringify(opcoesEnox(m))) return "contexto da anticoagulação alterado";
-  if (o.alvo!=null && o.alvo!==num(doseInf(m))) return "dose-alvo alterada";
-  if (!(ped ? linhasPSped(m,w,i) : linhasPS(m,w)).includes(o.linha)) return "dose ou preparo mudou";
+  if (o.alvo!=null && o.alvo!==num(doseInf(m,o.ap))) return "dose-alvo alterada";
+  if (!(ped ? linhasPSped(m,w,i) : linhasPS(m,w,o.ap)).includes(o.linha)) return "dose ou preparo mudou";
   return "";
 }
 function pendenciasPlano() {
@@ -6043,7 +6284,7 @@ function campoHora(id) {
 }
 function registrarEvento(tipo,horario,texto,o) {
   if(!horario || !/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(horario)) return false;
-  ficha.eventos.push({tipo,horario,texto,origem:o?{...o}:null});
+  ficha.eventos.push({tipo,horario,texto:linhaComEtapa(o,texto),origem:o?{...o}:null});
   return true;
 }
 function sincronizarPlano() {
@@ -6056,10 +6297,12 @@ function sincronizarPlano() {
   }
 }
 function trocarPlano(antes,depois) {
-  const itens=itensConduta(), k=itens.findIndex(t=>igualTexto(t,antes.linha));
-  if(k>=0) {
-    if(depois) itens[k]=depois.linha; else itens.splice(k,1);
-  } else if(depois) itens.push(depois.linha);
+  const atuais=itensConduta(),k=atuais.findIndex(t=>igualTexto(t,antes.linha));
+  const itens=atuais.filter(t=>!igualTexto(t,antes.linha));
+  if(depois) {
+    itens.splice(k<0?itens.length:k,0,depois.linha);
+    lembrarOrigem(depois);
+  }
   ficha.cd=itens.join("\n");
   const n=ficha.planos.indexOf(antes);
   if(n>=0) { if(depois) ficha.planos[n]=depois; else ficha.planos.splice(n,1); }
@@ -6069,7 +6312,7 @@ function compararPlano(antigo,novo) {
   const d=dialogoCaso("compararPlano","Revisar alteração do plano");
   d.classList.add("ferramenta");
   const mostra=(rot,o)=>{
-    d.append(el("strong",null,[rot, o.w ? fmtPeso(o.w)+" kg" : "",o.preparo].filter(Boolean).join(" · ")),el("p","pslinha",o.linha));
+    d.append(el("strong",null,[rot, o.w ? fmtPeso(o.w)+" kg" : "",o.preparo].filter(Boolean).join(" · ")),el("p","pslinha",linhaComEtapa(o,o.linha)));
   };
   mostra("Plano anterior",antigo); mostra("Nova proposta",novo);
   const diferente=antigo.conc!==novo.conc||antigo.un!==novo.un||antigo.ap!==novo.ap||antigo.modo!==novo.modo;
@@ -6093,24 +6336,35 @@ function compararPlano(antigo,novo) {
 }
 function incluirDoCartao(b,linha,origem) {
   const ok=addConduta(linha,origem);
-  if ($("compararPlano")) return;
+  if ($("compararPlano")||$("conflitoEsquema")) return;
   b.textContent=ok ? "Adicionado à conduta ✓" : "Já está na conduta";
   setTimeout(()=>{ if (b.isConnected) b.textContent="+ Conduta"; },1700);
 }
 function addConduta(texto,origem) {
   if(!texto || restricaoPreparo(null,texto)) return false;
+  if(!origem&&ficha.origens.has(chaveLinha(texto)))return false;
   if(origem) {
     const m=efetivo(doCatalogo(origem),origem.ap);
     if (impedimento(m,origem.modo==="ped",origem.w,origem.i)||alertaAlergia(m,texto)||restricaoPreparo(m,texto))return false;
+    const conflito=ficha.planos.find(o=>conflitaComEtapa(o,origem));
+    if(conflito) {
+      const d=dialogoCaso("conflitoEsquema","Conferir indicação do plano");
+      d.classList.add("ferramenta");
+      d.append(el("p",null,"O plano já contém "+(conflito.etapa?.rot||conflito.rot)+". Confira e retire as etapas incompatíveis antes de mudar de esquema."),
+        botaoAcao("Rever plano",()=>{d.close();abrePainel(false);if(modoApp!=="ficha")trocarModo("ficha");$("registrosPlano").scrollIntoView({block:"center"});}),
+        botaoAcao("Cancelar",()=>d.close()));
+      d.showModal();return false;
+    }
     const anterior=ficha.planos.find(o=>o.ref===origem.ref);
     if(anterior && (!igualTexto(anterior.linha,texto)||validarPlano(anterior))) {
       compararPlano(anterior,origem); return true;
     }
   }
   if(itensConduta().some(l=>igualTexto(l,texto))) return false;
-  if(origem) {apSel[origem.id]=origem.ap; ficha.planos.push(origem);}
+  if(origem) {apSel[origem.id]=origem.ap; ficha.planos.push(origem); lembrarOrigem(origem);}
   const atual=(ficha.cd||"").trimEnd();
   ficha.cd=(atual ? atual+"\n":"")+texto;
+  if(origem)ordenarEtapas(origem);
   sincronizarPlano();
   if($("f-cd")) $("f-cd").scrollTop=$("f-cd").scrollHeight;
   return true;
@@ -6119,7 +6373,7 @@ function confirmarRealizacao(o) {
   if(validarPlano(o))return;
   const d=dialogoCaso("acaoFeita",o.inf ? "Confirmar início ou ajuste da infusão" : "Confirmar administração");
   d.classList.add("ferramenta");
-  d.append(el("p","pslinha",o.linha),campoHora("horaAcao"),el("p","nota",o.inf ?
+  d.append(el("p","pslinha",linhaComEtapa(o,o.linha)),campoHora("horaAcao"),el("p","nota",o.inf ?
     "Registre somente se a infusão foi iniciada ou ajustada. A linha continua no plano até ser encerrada." :
     "Registre apenas a administração efetivamente feita. O item sairá do plano atual."));
   d.append(botaoAcao("Confirmar realização",()=>{
@@ -6135,7 +6389,7 @@ function painelPlano() {
   box.hidden=!ficha.planos.length&&!ficha.eventos.length;
   if (ficha.planos.length) box.appendChild(el("div","rot","Plano atual"));
   for(const o of ficha.planos) {
-    const d=el("div","registro"), alerta=validarPlano(o), rot=[o.rot,o.preparo].filter(Boolean).join(" · ");
+    const d=el("div","registro"), alerta=validarPlano(o), rot=[o.etapa?.rot||o.rot,o.preparo].filter(Boolean).join(" · ");
     d.append(el("strong",null,rot),el("div","pslinha",o.linha));
     if(alerta) d.appendChild(el("div","alert danger",alerta));
     const voltar=botaoAcao("Voltar ao cartão",()=>abrirOrigem({...o,ap:null}));
@@ -6177,21 +6431,18 @@ function buscarPS(texto, w) {
   if(primeiro) achados.unshift(achados.splice(achados.indexOf(primeiro),1)[0]);
   achados.forEach(({m:m0}) => {
     if (out.length >= 12) { out.mais = true; return; }   // há mais resultados do que cabem
-    const guarda = apSel[chave(m0)];
     for (let k = 0; k < (m0.aps ? m0.aps.length : 1) && out.length < 12; k++) {
       if(filtroFarmacia&&!registroFarmacia(m0,k))continue;
-      apSel[chave(m0)] = k;
-      const m = efetivo(m0), nome = m0.nome + (m0.aps && m0.aps.length > 1 ? " — " + m.apres : "");
+      const m = efetivo(m0,k), nome = m0.nome + (m0.aps && m0.aps.length > 1 ? " — " + m.apres : "");
       if (m.enox) { out.push({item:m0.nome,nome,linha:null,abrir:m0}); continue; }
       if (!(m.ps || (m.inf && m.inf.ps))) continue;
-      const previas=rascunhosPS(m,w), ls=previas.filter(l=>!restricaoPreparo(m,l)), pp=psPorPeso(m);
+      const previas=rascunhosPS(m,w,k), ls=previas.filter(l=>!restricaoPreparo(m,l)), pp=psPorPeso(m);
       const pendente=previas.find(l=>restricaoPreparo(m,l));
       ls.forEach(l => { if (out.length < 12) out.push({ item:m0.nome, nome, linha:l, porPeso:pp, ap:k }); });
       /* Sem peso, as linhas por kg ficam de fora: a entrada sem linha avisa disso. */
       if (pendente && out.length<12) out.push({item:m0.nome,nome,linha:null,abrir:m0,ap:k,rot:restricaoPreparo(m,pendente)});
       else if ((!ls.length || (!w && pp)) && out.length < 12) out.push({ item: m0.nome, nome: nome, linha: null });
     }
-    apSel[chave(m0)] = guarda;
   });
   return out;
 }
@@ -6220,7 +6471,7 @@ function textoFicha() {
   const itens = itensConduta().filter(l=>{
     const o=ficha.planos.find(x=>igualTexto(x.linha,l));
     return o ? !validarPlano(o) : !restricaoPreparo(null,l) && !alertaAlergia(null,l);
-  }), conc = v("conc");
+  }).map(l=>linhaComEtapa(ficha.planos.find(o=>igualTexto(o.linha,l)),l)), conc = v("conc");
   if (conc || itens.length) {
     if (itens.length) out.push("CONDUTA PLANEJADA:\n" + itens.map((t, k) => (k + 1) + ". " + cx(t)).join("\n"));
     if (conc) out.push("CONCLUSÃO: " + cx(conc));
@@ -6232,6 +6483,7 @@ function textoFicha() {
 let retornoConsulta=null;
 function revisarFicha() {
   clearTimeout(esperaBusca);
+  encerrarCorrecao();
   retornoConsulta={modo:modoApp,cat:catAtual,busca:$("busca").value,id:selItem[modoApp],
     aberto,recolhido,top:window.scrollY,rol:$("rol")?.scrollTop||0};
   navegar(()=>{trocarModo("ficha");abrePainel(true);});
@@ -6251,10 +6503,10 @@ function voltarConsulta() {
 function destacarRevisao() {
   const d=$("revisaoRapida");d.replaceChildren();d.hidden=!retornoConsulta;
   if(d.hidden)return;
-  const ps=ficha.planos.filter(o=>!validarPlano(o));
+  const ps=ficha.planos.filter(o=>!o.revisado&&!validarPlano(o));
   if(ps.length) {
     const v=el("div","novos");
-    for(const o of ps) v.appendChild(el("div",null,(o.modif?"Alterado":"No plano")+" · "+o.rot+(o.preparo?" · "+o.preparo:"")));
+    for(const o of ps) v.appendChild(el("div",null,(o.modif?"Alterado":"Novo")+" · "+(o.etapa?.rot||o.rot)+(o.preparo?" · "+o.preparo:"")));
     d.appendChild(v);
   }
   d.append(botaoAcao("Voltar à consulta",voltarConsulta,"voltarConsulta"),
@@ -6264,9 +6516,10 @@ function atualizarFicha() {
   const t = textoFicha();
   document.body.className = "fichamodo temrx";
   $("painelTitulo").textContent = "Ficha de atendimento";
+  $("rxPartes").textContent="";
   $("abrirRx").textContent = "Ver ficha";
   $("rxTexto").placeholder = "Preencha os campos ao lado. O texto da ficha aparece aqui, pronto para copiar.";
-  mostrarVersao("ficha", "ficha|" + t, [{id:"ficha",titulo:"",texto:t}]);
+  mostrarVersao("ficha", "ficha|" + JSON.stringify(contextoPaciente()) + "|" + t, [{id:"ficha",titulo:"",texto:t}]);
   delete $("rxInfo").dataset.travado; $("rxInfo").className = "";
   $("rxInfo").textContent = "Revise o plano, os horários e as pendências. As edições ficam nesta sessão.";
   $("copiarRx").textContent = "Copiar";
@@ -6291,6 +6544,8 @@ function resultadosPS() {
   if (trava) {
     box.textContent = "";
     box.appendChild(el("div","alert danger",trava + ". Consulte o cartão correspondente."));
+    const rever=el("a","irPerfil","Conferir perfil e idade");
+    rever.href="#perfilCaso";rever.onclick=ev=>{ev.preventDefault();editarPerfil();};box.appendChild(rever);
     return;
   }
   if (bruto != null && w == null) box.appendChild(el("div", "alert danger", "Peso fora da faixa de adulto (30 a 300 kg): as linhas por kg não foram calculadas."));
@@ -6322,6 +6577,7 @@ function botaoAcao(txt,aoClicar,id,classe="btn") {
    indicação, cuidados ou fonte, que podem mencionar outros fármacos. */
 const normAtivo = s => semAcento(s||"").replace(/[^a-z0-9]+/g," ").trim();
 const termosEquivalentes = {
+  amendoim:["oleo de amendoim"], lanolina:[],
   dipirona:["metamizol","metamizole"], paracetamol:["acetaminofeno"],
   aas:["acido acetilsalicilico","aspirina"], adrenalina:["epinefrina"], noradrenalina:["norepinefrina"],
   escopolamina:["hioscina","butilbrometo de escopolamina"], "acido valproico":["valproato","valproato de sodio"],
@@ -6336,7 +6592,7 @@ function nomesAtivos() {
     for (const parte of m.nome.split(" — ")[0].split(/\s+[+\/]\s+/)) {
       const base=parte.replace(/\s*\(.+$/,"").replace(/\s+\d.*$/,"")
         .replace(/\s+(oral|injetável|otológico|nasal|oftálmic[oa]|tópic[oa]|colírio|spray|gotas|creme|comprimidos?|suspensão|xarope)$/i,"").trim();
-      if (base.length>2 && !/^(plano |manutenç|expansão|infusão|tratamento|profilaxia|reposição|preparo|reidratação)/i.test(base)) lista.set(normAtivo(base),base);
+      if (base.length>2 && !/^\d/.test(base) && !/^(plano |manutenç|expansão|infusão|tratamento|profilaxia|reposição|preparo|reidratação)/i.test(base)) lista.set(normAtivo(base),base);
     }
   }
   for (const x of Object.keys(termosEquivalentes).concat(Object.values(termosEquivalentes).flat())) if (!lista.has(x)) lista.set(x,x);
@@ -6357,7 +6613,7 @@ function relatoAlergia() {
 function alertaAlergia(m,linha="") {
   if (!ficha.ale && ficha.alergiaEstado!=="referida") return "";
   const {ativos,duvida}=relatoAlergia();
-  const texto=" "+normAtivo([m?.nome?.split(" — ")[0],m?.rx?.nome,m?.apres,linha].filter(Boolean).join(" "))+" ";
+  const texto=" "+normAtivo([m?.nome?.split(" — ")[0],m?.rx?.nome,m?.apres,m?.componentes,linha].filter(Boolean).join(" "))+" ";
   for (const ativo of ativos) {
     const familia=Object.entries(termosEquivalentes).filter(([a,x])=>a===ativo||x.includes(ativo)).flatMap(([a,x])=>[a,...x]);
     if ([ativo,...familia].some(a=>texto.includes(" "+a+" "))) return "alergia referida a "+nomesAtivos().get(ativo)+". Verifique a composição";
@@ -6526,21 +6782,11 @@ function montarFicha() {
   FICHA_FIM.forEach(c => c3.appendChild(campoFicha(c)));
   const dc = el("div", "fcampo"), rc = el("label", null, "Conduta — um item por linha (a numeração é automática)"), tc = el("textarea");
   tc.rows = 6; tc.id = "f-cd"; rc.htmlFor = tc.id; tc.value = ficha.cd || "";
-  tc.addEventListener("input", () => {
-    const antes=itensConduta(); ficha.cd=tc.value;
-    const depois=itensConduta();
-    for (const o of [...ficha.planos]) {
-      if (depois.some(t=>igualTexto(t,o.linha)))continue;
-      const k=antes.findIndex(t=>igualTexto(t,o.linha));
-      if(k>=0 && depois[k] && !antes.includes(depois[k])) {
-        o.original=o.original||o.linha; o.linha=depois[k];o.edicao=true;
-      } else ficha.planos.splice(ficha.planos.indexOf(o),1);
-    }
-    atualizarFicha();
-  });
+  tc.addEventListener("input", () => {editarConduta(tc.value);atualizarFicha();});
   const db = el("div", "fcampo"), rb = el("label", null, "Adicionar medicamento à conduta"), ib = el("input"), res = el("div");
   ib.type = "search"; ib.id = "f-busca-med"; rb.htmlFor = ib.id; ib.placeholder = "ex.: ondansetrona, náusea, noradrenalina"; ib.setAttribute("autocomplete", "off");
-  res.id = "f-res"; ib.addEventListener("input", resultadosPS);
+  res.id = "f-res"; ib.value=ficha.buscaMed||"";
+  ib.addEventListener("input",()=>{ficha.buscaMed=ib.value;resultadosPS();});
   db.appendChild(rb); db.appendChild(ib); db.appendChild(res); c3.appendChild(db);
   const reg=el("div"); reg.id="registrosPlano"; dc.appendChild(reg);
   dc.appendChild(rc); dc.appendChild(tc);
@@ -7187,7 +7433,7 @@ function acaoRoteiro(t,box) {
   const ult=ficha.eventos.filter(e=>e.tipo==="Administração confirmada").at(-1);
   if(ult)box.appendChild(el("div","ultimo","Último registro · "+ult.horario+" · "+ult.texto));
   for(const o of ficha.planos.filter(o=>o.modo===t.modo&&t.itens.includes(o.rot))) {
-    const b=botaoAcao("Confirmar realização · "+o.rot,()=>confirmarRealizacao(o));
+    const b=botaoAcao("Confirmar realização · "+(o.etapa?.rot||o.rot),()=>confirmarRealizacao(o));
     b.disabled=!!validarPlano(o);
     box.appendChild(b);
     if(b.disabled)box.appendChild(el("div","alert warn",validarPlano(o)));
@@ -7614,8 +7860,13 @@ function viaClasse(v) { return /IV|IO|EV/.test(v) ? "iv" : /IM|SC/.test(v) ? "im
 /* Resumo da dose para a lista. Nunca mostra volume: ele depende do frasco, e a apresentação só aparece no cartão.
    Com peso válido, é a dose calculada (em mg ou na unidade do item); sem ela, o primeiro valor com o seu rótulo;
    sem peso válido, a dose usual ou a regra por kg. Abaixo da idade mínima, devolve o aviso no lugar da dose. */
+function outroPerfil(ped,i) {
+  return !!perfilAtivo&&perfilAtivo!==(ped?"ped":"adu") ||
+    i!=null&&(i<1||i>=1440||ped!==(i<216));
+}
 function resumoDose(m0, w, i, pesoOk) {
   const m = efetivo(m0), ped = modoApp === "ped";
+  if(outroPerfil(ped,i)) return {txt:"Conferir perfil e idade",alerta:true};
   if (m.idadeMin && i != null && i < m.idadeMin) return { txt: "abaixo da idade mínima: " + idadeTxt(m.idadeMin), alerta: true };
   if (m.pesoMin && pesoOk && w < m.pesoMin) return { txt: "abaixo do peso mínimo: " + fmt(m.pesoMin) + " kg", alerta: true };
   if (m.cargaPendente)return {txt:"Conferir o protocolo de ataque IV",alerta:true};
@@ -8297,6 +8548,19 @@ function referenciaDados(m,id) {
   return d;
 }
 const FONTES_PONTUAIS = {
+  "Zinco":[["MS · Manejo do paciente com diarreia, Plano A, 5.1 e 5.2","https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/d/dtha/publicacoes/manejo-do-paciente-com-diarreia-cartaz#page=1"],["OMS · Diarreia aquosa ou persistente, tabela 2, dose condicional","https://www.ncbi.nlm.nih.gov/books/NBK611549/table/fm-ch2.tab2/?report=objectonly"]],
+  "Permetrina 5% loção":[["Kaodine 5% · idade e uso, pp. 9–10","https://www.geolab.com.br/wp-content/uploads/2026/01/bula_1767798815437.pdf#page=9"]],
+  "Permetrina 1% loção":[["Kaodine 1% · idade, aplicação e repetição, pp. 2–4","https://www.geolab.com.br/wp-content/uploads/2026/01/bula_1767798815437.pdf#page=2"]],
+  "Nistatina + óxido de zinco pomada (100.000 UI/g + 200 mg/g)":[["Medley · aplicação na troca de fraldas, seção 8 (cópia)","https://uploads.consultaremedios.com.br/drug_leaflet/pro/Bula-Nistatina-Oxido-de-Zinco-Medley-Profissional-Consulta-Remedios.pdf#page=4"]],
+  "Óxido de zinco + vitaminas A e D pomada":[["Hipoglós · componentes da formulação, p. 2 (cópia)","https://uploads.consultaremedios.com.br/drug_leaflet/pro/Bula-Hipoglos-Profissional-Consulta-Remedios.pdf#page=2"]],
+  "Dexpantenol 5% pomada":[["Bepantol Baby · uso na troca de fraldas","https://www.bepantol.com.br/nossos-produtos/creme-antiassaduras-bepantol-baby-30g"]],
+  "Miconazol creme 2%":[["Cimed · uso dermatológico, frequência e duração, p. 3","https://cimedremedios.com.br/wp-content/uploads/2020/03/NITRATO-DE-MICONAZOL-20-mg-crem.pdf#page=3"]],
+  "Neomicina + bacitracina pomada":[["Nebacetin · composição, restrições e aplicação","https://www.nebacetin.com.br/bula"],["MS/ANS · faixa operacional de lactente, puericultura","https://bvsms.saude.gov.br/bvs/publicacoes/rol_procedimentos_eventos_saude_2016.pdf#page=202"]],
+  "Mupirocina 2% pomada":[["GSK · Bactroban, aplicação e duração, seção 8","https://br.gsk.com/media/uu5fxs5d/bactroban.pdf#page=3"]],
+  "Sulfadiazina de prata 1% creme":[["Anvisa · Formulário Nacional, precauções, p. 150","https://www.gov.br/anvisa/pt-br/assuntos/farmacopeia/formulario-nacional/arquivos/8065json-file-1/%40%40download/file#page=150"]],
+  "Hidrocortisona 1% creme":[["União Química · Cortigen, concentração e uso, pp. 1–2","https://www.uniaoquimica.com.br/wp-content/uploads/2020/01/CORTIGEN_bula.pdf#page=1"]],
+  "Dexametasona 0,1% creme":[["Vitamedic · Dexamex, acetato, uso pediátrico e frequência","https://www.vitamedic.ind.br/wp-content/uploads/2021/07/Bula-Dexamex-profissional.pdf#page=3"]],
+  "Cloreto de sódio 0,9% — lavagem nasal":[["SBP · lavagem com seringa, quadros 3 a 5, p. 10","https://www.sbp.com.br/fileadmin/user_upload/24053f-GPA_ISBN_-_Lavagem_Nasal.pdf#page=10"]],
   "A:Fenitoína":[["Cristália · Fenital IV, posologia no estado de mal, p. 13","https://cristalia.com.br/produto/191/bula-profissional#page=13"],["Leeds NHS · carga e velocidade de infusão em adultos, p. 1","https://www.leedsformulary.nhs.uk/docs/files/4.08%20Phenytoin%20for%20Status%20Epilepticus%20November%202025%20update%20FINAL%20.pdf#page=1"]],"Cefotaxima":[["DailyMed · Claforan, preparo de 1 g IV com 10 mL, tabela de reconstituição","https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=434fb630-c8d6-4583-b3ee-8e4ba6552c3d"]],"A:Difenidramina injetável":[["SES-DF · manual de injetáveis, administração IV direta, p. 125","https://www.saude.df.gov.br/documents/37101/0/Formatacao_Manual_Injetaveis_FINAL_ABRIL2025-07-05-25.pdf/cfce3f0e-a8c0-88e8-e71f-9ded9e052835?t=1746619798361#page=125"]],
   "A:Noradrenalina": [["Hipolabor · equivalência entre base e sal por mL, p. 2 (cópia)","https://uploads.consultaremedios.com.br/drug_leaflet/pro/Bula-Hemitartarato-de-Norepinefrina-Hopolabor-Profissional-Consulta-Remedios.pdf#page=2"]],
   "Noradrenalina": [["Hipolabor · equivalência entre base e sal por mL, p. 2 (cópia)","https://uploads.consultaremedios.com.br/drug_leaflet/pro/Bula-Hemitartarato-de-Norepinefrina-Hopolabor-Profissional-Consulta-Remedios.pdf#page=2"]],
@@ -8340,6 +8604,14 @@ function cartao(m0, w, i, pesoOk) {
   h.appendChild(el("span", "via " + viaClasse(m.via), m.via));
   card.appendChild(h);
   const r = m.cargaPendente ? "" : regra(m, i);
+  const ped=modoApp==="ped", cruzado=outroPerfil(ped,i);
+  const limite=cruzado||ped&&((i!=null&&i<m.idadeMin)||(w!=null&&w<m.pesoMin));
+  if(cruzado) {
+    const aviso=el("div","alert danger avisoPerfil","Referência de "+nomePerfil(modoApp)+" incompatível com o atendimento. "+impedimento(m,ped,w,i)+".");
+    const a=el("a","irPerfil","Conferir perfil e idade");
+    a.href="#perfilCaso";a.onclick=ev=>{ev.preventDefault();editarPerfil();};
+    aviso.appendChild(a);card.appendChild(aviso);
+  }
   if (m0.aps && m0.aps.length > 1) {
     card.appendChild(seletor(m0.aps.map(a => a.rot), apSel[chave(m)] || 0, "Apresentação de " + m.nome, k => {
       /* Na Pediatria a receita é marcada pelo medicamento: trocar a apresentação trocaria o texto da receita sem aviso. */
@@ -8358,12 +8630,15 @@ function cartao(m0, w, i, pesoOk) {
   if (m.fx) {
     const box = el("div", "res");
     m.fx.forEach((l, k) => { const ln = el("div", "line fx" + (k === 0 ? " big" : "")); ln.appendChild(el("span", "k", l[0])); ln.appendChild(el("span", "v", l[1])); box.appendChild(ln); });
-    card.appendChild(box);
+    if(cruzado) {
+      const d=el("details","conferencia biblioteca");
+      d.append(el("summary",null,"Ver referência · "+nomePerfil(modoApp)),box);card.appendChild(d);
+    } else card.appendChild(box);
   }
   if (!m.cargaPendente && precisaPeso(m) && !pesoOk && modoApp === "adu") card.appendChild(w != null ? el("span", "tag danger", "Peso fora da faixa de adulto (30 a 300 kg): dose não calculada") : el("span", "tag warn", "Digite o peso para calcular a dose"));
   if (modoApp === "ped" && !pesoOk && w != null) card.appendChild(el("span", "tag danger", "Peso fora da faixa (3 a 150 kg): dose não calculada"));
-  if (m.enox) card.appendChild(blocoEnox(m,w));
-  if (!m.enox && !m.cargaPendente && pesoOk && (modoApp === "ped" || precisaPeso(m))) {
+  if (m.enox && !cruzado) card.appendChild(blocoEnox(m,w));
+  if (!limite && !m.enox && !m.cargaPendente && pesoOk && (modoApp === "ped" || precisaPeso(m))) {
     const res = calcular(m, w, i);
     const box = el("div", "res");
     const temVol = res.linhas.some(l => l[0] === "Volume" || l[0] === "Unidades");
@@ -8380,7 +8655,11 @@ function cartao(m0, w, i, pesoOk) {
   }
   const aoInf = {};   // aoInf.f refaz a linha de conduta quando a dose da infusão muda
   const bomba=m.inf||m.psInf?painelBomba(m,w,i):null;
-  if (m.inf) card.appendChild(blocoInfusao(m, w, pesoOk, () => { if (aoInf.f) aoInf.f(); bomba?.recalcular?.(); }));
+  if (m.inf && cruzado) {
+    const d=el("details","conferencia biblioteca");
+    d.append(el("summary",null,"Ver preparo de referência · Adulto"),el("p",null,m.inf.prep));card.appendChild(d);
+  }
+  if (m.inf && !cruzado) card.appendChild(blocoInfusao(m, w, pesoOk, () => { if (aoInf.f) aoInf.f(); bomba?.recalcular?.(); }));
   if(bomba)card.appendChild(bomba);
   if (m.tetoIdade && i == null) card.appendChild(el("span", "tag warn", "Teto pediátrico: informe a idade"));
   if (m.idadeMin) {
@@ -8398,13 +8677,13 @@ function cartao(m0, w, i, pesoOk) {
   if (temPS(m0)) {
     const b = bloco("Na unidade");
     const k = chave(m), wPs = pesoAdulto(), pv = el("div", "pslinha"), crianca = impedimento(m,false,w,i);
-    let ls = rascunhosPS(m, wPs), sp = null;
+    let ls = crianca ? [] : rascunhosPS(m, wPs), sp = null;
     const escolha = ()=>Math.min(psSel[k]||0,ls.length-1);
     const escolhida=()=>ls[escolha()]||"";
     const bc=el("button","btn","+ Conduta"); bc.type="button";
     const nota=el("div","tag warn");
     const atualizaLinha=()=>{
-      ls=rascunhosPS(m,wPs);
+      ls=crianca?[]:rascunhosPS(m,wPs);
       if(sp) {
         ls.forEach((t,n)=>{
           const pend=restricaoPreparo(m,t)||alertaAlergia(m,t);
@@ -8523,7 +8802,7 @@ function rotuloCaixa(k) {
 }
 /* Só muda a ordem e o realce: nenhum texto do cartão é criado, cortado ou retirado. */
 function arrumarCartao(card, m0) {
-  [].forEach.call(card.querySelectorAll(":scope > .res"), d => { d.classList.add("dose-cx"); if (!d.classList.contains("inf") && !d.querySelector(".line.fx")) d.classList.add("calc"); });
+  [].forEach.call(card.querySelectorAll(":scope > .res, :scope > .biblioteca > .res"), d => { d.classList.add("dose-cx"); if (!d.classList.contains("inf") && !d.querySelector(".line.fx")) d.classList.add("calc"); });
   [].forEach.call(card.querySelectorAll(".dose-cx .line .v"), v => partirValor(v));
   [].forEach.call(card.querySelectorAll(".dose-cx .line .k"), k => rotuloCaixa(k));
   const fim = card.querySelector(":scope > .cuid") || card.querySelector(":scope > .fonte");
@@ -8580,6 +8859,7 @@ function reverTexto(g) {
 function aplicarPartes(g) {
   const p=g.manual||g.geradas;
   $("rxTexto").value=p[0]?.texto||"";
+  $("rxTexto").setAttribute("aria-label",tipoPainel()==="ficha"?"Ficha de atendimento para revisão":(p[0]?.titulo||"Receita")+" para revisão");
   $("rxTit0").textContent=p.length>1||p[0]?.id!=="comum" ? p[0]?.titulo||"" : "";
   desenharPartes(p.slice(1));
   reverTexto(g);
@@ -8621,6 +8901,7 @@ function teclaLista(ev) {
 }
 
 function render() {
+  if(ficha.nasal&&(ficha.nasal.idade!==lerEntradas().i||perfilAtivo==="adu"))delete ficha.nasal;
   barraFarmacia();
   conferirVinculosRenais();
   exibirContexto();
@@ -8769,7 +9050,15 @@ function render() {
         li.appendChild(el("strong", null, t[0] + ": "));
         li.appendChild(document.createTextNode(t[1]));
         if (MARCAS[t[0]]) li.appendChild(el("div", "apres marcas", "Nomes comerciais: " + MARCAS[t[0]].join(", ") + " (confira forma e concentração)."));
-        li.appendChild(botaoRx(t[0], !impedimento({nome:t[0]},true,w,i)));
+        li.dataset.topico=t[0];
+        if(REGRAS_TOPICOS[t[0]]?.nasal) {
+          const campos=camposLavagem(i);
+          if(campos)li.appendChild(campos);
+        }
+        const {motivo}=dadosTopico(t,w,i);
+        li.appendChild(botaoRx(t[0],!motivo));
+        if(motivo)li.appendChild(el("div","alert danger",motivo+". Receita automática indisponível."));
+        fontesCartao(li,t[0]);
         ul.appendChild(li);
       });
       card.appendChild(ul); det.appendChild(card);
@@ -8795,7 +9084,7 @@ function render() {
 
   medirCabecalho();
   if (!total&&!tema) lista.appendChild(el("div", "empty", filtroFarmacia?"Sem apresentação conferida para esta busca. Desative o filtro para consultar a biblioteca.":"Nenhum medicamento encontrado."));
-  else if (ped && !pesoOk && !alertas.children.length) alertas.appendChild(el("div", "alert warn", "Digite o peso para calcular as doses."));
+  else if (ped && !pesoOk && (!topicos.length||grupos.some(g=>g.itens.some(x=>x.m))) && !alertas.children.length) alertas.appendChild(el("div", "alert warn", "Digite o peso para calcular as doses."));
 
   /* Receita: sempre refeita a partir dos itens marcados. */
   const n = contaSel();
@@ -8829,14 +9118,16 @@ function pintaAbaRx() { const n = contaSel(), b = $("abaRx"), v = b.querySelecto
 function abrePainel(sim) { $("painel").className = ($("painel").className.replace(/\s*aberto/g, "") + (sim ? " aberto" : "")).trim(); }
 $("abrirRx").onclick = () => navegar(() => abrePainel(true));
 $("revisarAgora").onclick=revisarFicha;
+$("retomarRevisao").onclick=retomarRevisao;
 $("fecharRx").onclick = () => abrePainel(false);
 $("painel").onclick = ev => { if (ev.target.id === "painel") abrePainel(false); };
 $("limparRx").onclick = () => {
   if (modoApp === "ficha") {   // limpar a ficha é começar um paciente novo: a receita, que não aparece nesta aba, também sai
-    const nRx = contaSel(), algo = nRx || textoFicha() || transferenciaPreenchida() || $("peso").value.trim() || $("idade").value.trim() || Object.keys(escSel).some(k => Object.keys(escSel[k]).length);   // só pergunta se houver o que perder
+    const nRx = contaSel(), algo = nRx || temEdicaoPainel() || textoFicha() || transferenciaPreenchida() || $("peso").value.trim() || $("idade").value.trim() || Object.keys(escSel).some(k => Object.keys(escSel[k]).length);   // só pergunta se houver o que perder
     if (algo && !window.confirm("Limpar a ficha apaga tudo deste paciente: ficha, peso, idade, escalas" + (nRx ? " e a receita (" + nRx + (nRx === 1 ? " item" : " itens") + ")" : " e receita") + ". Continuar?")) return;
     limparPaciente(); return;
   }
+  if (painelGuardado.rx?.manual && !window.confirm("Descartar também a edição manual da receita?")) return;
   $("painel").className = ""; painelAssin = null; delete painelGuardado.rx;
   frascosConfirmados.clear();
   Object.keys(selecionados).forEach(k => { delete selecionados[k]; }); render();
@@ -8860,6 +9151,9 @@ async function copiarDe(t,botao) {
     try { sucesso=document.execCommand("copy")===true; } catch (_) {}
   }
   if (atual()) {
+    if(sucesso&&painel&&modoApp==="ficha"&&texto===textoFicha()){
+      for (const o of ficha.planos) o.revisado=true;
+    }
     botao.textContent=sucesso?"Copiado ✓":"Copie manualmente";
     if(!sucesso){t.focus();t.select();}
   }
@@ -8874,6 +9168,7 @@ function desenharPartes(extras) {
   $("rxTexto").rows = extras.length ? Math.max(4, Math.min(8, linhas($("rxTexto").value))) : 2;   // primeira caixa baixa: a parte seguinte fica à vista
   extras.forEach((p, k) => {
     const d = el("div", "rxParte"), t = el("textarea"), b = el("button", "btn solid", "Copiar " + (k + 2) + " de " + (extras.length + 1) + ": " + p.titulo);
+    t.setAttribute("aria-label",p.titulo+" para revisão · parte "+(k+2));t.autocomplete="off";
     d.appendChild(el("div", "rxTit", p.titulo)); t.value = p.texto; t.rows = Math.max(3, Math.min(8, linhas(p.texto))); t.spellcheck = false;
     b.type = "button"; b.onclick = () => copiarDe(t, b);
     d.appendChild(t); d.appendChild(b); box.appendChild(d);
@@ -8894,13 +9189,18 @@ $("tema").onclick = () => {
 pintarTema();
 
 /* Novo paciente: limpa tudo o que é do atendimento (peso, idade, busca, receita, ficha e escolhas), mantendo modo, grupo e tema. */
+const temEdicaoPainel = ()=>Object.values(painelGuardado).some(g=>g.manual?.some(p=>p.texto.trim()));
 function limparPaciente() {
   origemRenal=null;
   frascosConfirmados.clear();
   bombaAtual=null;
-  retornoConsulta=null;clearTimeout(esperaBusca);
+  retornoConsulta=null;encerrarCorrecao();navegacaoLocal.clear();clearTimeout(esperaBusca);
   document.querySelectorAll("dialog.caso").forEach(d=>d.remove());
   perfilAtivo=""; travasRx=[]; $("perfilCaso").open=false;
+  for(const id of ["rxInfo","rxPartes","rxTit0","revisaoRapida"]) $(id).replaceChildren();
+  $("rxInfo").className="";delete $("rxInfo").dataset.travado;
+  $("copiarRx").textContent="Copiar"; $("copiarRx").title="";delete $("copiarRx").dataset.rot;
+  $("copiarRx").disabled=true;
   $("mudancaTexto").replaceChildren(); $("mudancaTexto").hidden=true; $("rxTexto").value=""; $("rxExtras").replaceChildren();
   $("peso").value = ""; $("idade").value = ""; $("idadeUn").value = "a"; $("busca").value = ""; buscaDe.med = buscaDe.esc = ""; aberto = recolhido = false; atendimento++;
   [selecionados, apSel, durSel, alvoSel, infSel, psSel, psAssin, opSel, selItem, escSel, escNada, painelGuardado, enoxOp].forEach(o => { Object.keys(o).forEach(k => { delete o[k]; }); });
@@ -8911,7 +9211,7 @@ function limparPaciente() {
 $("novoM").onclick = () => $("novoPac").onclick();
 $("abaRx").onclick = () => navegar(() => { if (modoApp === "ficha" || modoApp === "esc") { const ks = Object.keys(selecionados); trocarModo(ks.length ? (ks.some(ehChaveAdulto) ? "adu" : "ped") : ultimoMed); } abrePainel(true); });
 $("novoPac").onclick = () => {
-  if ((contaSel() || textoFicha() || transferenciaPreenchida()) && !window.confirm("Limpar peso, receita e ficha para um novo paciente?")) return;
+  if ((contaSel() || temEdicaoPainel() || textoFicha() || transferenciaPreenchida()) && !window.confirm("Limpar peso, receita e ficha para um novo paciente?")) return;
   limparPaciente(); window.scrollTo(0, 0); $("peso").focus();
 };
 
@@ -8985,8 +9285,10 @@ const CALC_ESC = {
   cockcroft_gault: (v, e, bruto) => {
     if (!(v.idade >= 18 && v.idade < 120 && v.peso >= 30 && v.peso <= 300 && v.cr > 0 && v.cr < 30 && v.sexo)) return null;
     const brutoCl = (140 - v.idade) * v.peso / (72 * v.cr) * v.sexo, c = Math.round(brutoCl * 10) / 10;
-    return { ok: true, tot: c, brutoCl, curta: "mL/min", txt: "Depuração estimada, não indexada a 1,73 m². Vale só com creatinina estável. Confira os valores usados na linha abaixo.",
-      linha: "ClCr (Cockcroft-Gault) " + fmt(c) + " mL/min (" + fmt(v.idade) + " anos, " + fmt(v.peso) + " kg, Cr " + comoDigitado(bruto && bruto.cr, v.cr) + " mg/dL, " + (v.sexo === 1 ? "homem" : "mulher") + ")" };
+    if(!Number.isFinite(brutoCl))return null;
+    const exibido=mostrarClCr(brutoCl);
+    return { ok: true, tot: c, brutoCl, exibido, curta: "mL/min", txt: "Depuração estimada, não indexada a 1,73 m². Vale só com creatinina estável. Confira os valores usados na linha abaixo.",
+      linha: "ClCr (Cockcroft-Gault) " + exibido + " mL/min (" + fmtPeso(v.idade) + " anos, " + fmtPeso(v.peso) + " kg, Cr " + comoDigitado(bruto && bruto.cr, v.cr) + " mg/dL, " + (v.sexo === 1 ? "homem" : "mulher") + ")" };
   },
   ckd_epi_2021: (v, e, bruto) => {
     if (!(v.idade >= 18 && v.idade < 120 && v.cr > 0 && v.cr < 30 && v.sexo != null)) return null;
@@ -9165,7 +9467,7 @@ function pintarEscala(e) {
   }
   if (!res.ok) box.appendChild(document.createTextNode(res.aviso ? res.aviso : e.modo === "calc" ? "Preencha os campos para calcular." : res.confirmar ? "Marque os critérios presentes. Se avaliou todos e nenhum está presente, clique em “Nenhum critério presente”." : (res.falta === 1 ? "Falta 1 item" : "Faltam " + res.falta + " itens") + " para o resultado."));
   else {
-    if (res.tot != null) box.appendChild(el("span", "tot", fmt(res.tot)));
+    if (res.tot != null) box.appendChild(el("span", "tot", (res.exibido ?? fmt(res.tot))));
     box.appendChild(el("span", "curta", (res.vazio ? "Nenhum critério presente (confirmado): " : "") + (res.curta || "")));
     if (res.txt) box.appendChild(el("div", "txt", res.txt));
   }
@@ -9174,7 +9476,7 @@ function pintarEscala(e) {
   if ($("escFicha")) $("escFicha").textContent = "Enviar para a Ficha";
   if ($("escCopiar")) $("escCopiar").textContent = "Copiar linha";
   const rs = document.querySelector('#rol .it[data-id="' + e.id + '"] .rs');
-  if (rs) rs.textContent = (Object.keys(escSel[e.id] || {}).length || escNada[e.id]) && res.ok ? (res.tot != null ? fmt(res.tot) + (res.curta ? " — " : "") : "") + (res.curta || "") : e.quando;
+  if (rs) rs.textContent = (Object.keys(escSel[e.id] || {}).length || escNada[e.id]) && res.ok ? (res.tot != null ? (res.exibido ?? fmt(res.tot)) + (res.curta ? " — " : "") : "") + (res.curta || "") : e.quando;
 }
 function cartaoEscala(e) {
   const card = el("div", "card esc"), r = escResp(e);
@@ -9302,7 +9604,7 @@ function renderEscalas() {
 function pintarEscalaLista(e) {
   if (!Object.keys(escSel[e.id] || {}).length && !escNada[e.id]) return;
   const rs = document.querySelector('#rol .it[data-id="' + e.id + '"] .rs'), res = escResultado(e);
-  if (rs && res.ok) rs.textContent = (res.tot != null ? fmt(res.tot) + (res.curta ? " — " : "") : "") + (res.curta || "");
+  if (rs && res.ok) rs.textContent = (res.tot != null ? (res.exibido ?? fmt(res.tot)) + (res.curta ? " — " : "") : "") + (res.curta || "");
 }
 
 function trocarModo(novo) {
@@ -9319,13 +9621,20 @@ function trocarModo(novo) {
   render(); medirCabecalho(); window.scrollTo(0, 0);
 }
 /* Voltar do navegador (ou o gesto no celular): desfaz a última navegação em vez de sair do app.
-   Cada passo guarda a aba, a classe, se havia busca, o item aberto, a receita aberta, a rolagem, o número do atendimento e a ordem; nunca o que foi digitado.
+   A classe, o item e a posição ficam só na memória do atendimento. O navegador recebe apenas a aba e números de navegação.
    Fechar pelo botão ou tocando na linha não mexe no histórico: o "voltar" seguinte pula os passos que não mudariam nada na tela. */
 let voltando = false, nNav = 0, atendimento = Date.now(), temBusca = false;
 const painelAberto = () => /aberto/.test($("painel").className);
 function estadoNav() { return { m: modoApp, c: catAtual, q: modoApp !== "ficha" && !!$("busca").value.trim(), s: aberto ? selItem[modoApp] || null : null, a: aberto, p: painelAberto(), t: atendimento, n: nNav, y: window.pageYOffset }; }
 const telaNav = e => [e.m, e.c, e.q, e.a && telaEstreita() ? e.s : "", e.p].join("|");   // no computador há sempre um cartão ao lado da lista: ele não conta como passo
-function gravaNav(e, novo) { try { window.history[novo ? "pushState" : "replaceState"](e, ""); } catch (x) {} }
+const navegacaoLocal=new Map();
+function gravaNav(e,novo) {
+  try {
+    const {m,t,n}=e;
+    window.history[novo?"pushState":"replaceState"]({m,t,n},"");
+    navegacaoLocal.set(n,{...e});
+  }catch(_){}
+}
 /* Faz a mudança de tela `muda`: antes, regrava o passo atual como a tela está; depois, acrescenta um passo se a tela mudou.
    Trocar um cartão aberto por outro não acrescenta passo: voltar leva à lista. */
 function navegar(muda, antes) {
@@ -9337,8 +9646,9 @@ function navegar(muda, antes) {
   d.n = ++nNav; gravaNav(d, true);
 }
 window.addEventListener("popstate", ev => {
-  const e = ev.state; if (!e || !e.m) return;
-  const tela = telaNav(estadoNav()), volta = e.n < nNav, outro = e.t !== atendimento;   // passo de outro paciente: só a aba e a classe
+  const h=ev.state; if(!h||!h.m)return;
+  const e=h.t===atendimento&&navegacaoLocal.get(h.n)||{m:h.m,t:h.t,n:h.n,c:"Todos"};
+  const tela = telaNav(estadoNav()), volta = e.n < nNav, outro = e.t !== atendimento;   // passo de outro paciente: só a aba
   const soPainel = !outro && painelAberto() && !e.p && e.m === modoApp && e.c === catAtual;
   nNav = e.n; voltando = true; clearTimeout(esperaBusca);
   abrePainel(e.p && !outro);

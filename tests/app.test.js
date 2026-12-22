@@ -191,7 +191,7 @@ async function testeReceitaAdulto(browser) {
   await page.fill("#peso", "14"); await page.fill("#idade", "3");
   await (await item(page, "Amoxicilina — dose padrão")).locator(".btn", { hasText: "+ Receita" }).click();
   const ped = await page.inputValue("#rxTexto");
-  checa("receita pediátrica inalterada", ped === "USO ORAL\n\n1) Amoxicilina 250 mg/5 mL, suspensão oral — 95 mL no total\n   Dar 4,5 mL por via oral de 8 em 8 horas por 7 dias.", JSON.stringify(ped));
+  checa("receita pediátrica conserva o volume exato de 4,5 × 3 × 7", ped === "USO ORAL\n\n1) Amoxicilina 250 mg/5 mL, suspensão oral — 94,5 mL no total\n   Dar 4,5 mL por via oral de 8 em 8 horas por 7 dias.", JSON.stringify(ped));
   await page.click("#limparRx");
 
   await page.evaluate(()=>limparPaciente());
@@ -418,8 +418,8 @@ async function testeRevisaoFinal(browser) {
   /* 3. Peso fora da faixa não gera linha por kg, nem no cartão nem na Ficha. */
   await page.fill("#peso", "400"); await page.fill("#busca", "clorpromazina"); await page.waitForTimeout(300);
   const clor = await cartao(/^Clorpromazina injetável/);
-  const visto = (await clor.locator(".pslinha").innerText()).trim();
-  checa("peso incompatível bloqueia até a linha de dose fixa", visto === "CLORPROMAZINA 25 MG (1 AMP) IM PROFUNDA" && await clor.locator(".btn", { hasText: "+ Conduta" }).isDisabled());
+  const visto = await clor.locator(".pslinha:visible").count();
+  checa("peso incompatível oculta a prévia e bloqueia até a linha de dose fixa", !visto && /peso fora da faixa/i.test(await clor.innerText()) && await clor.locator(".btn", { hasText: "+ Conduta" }).isDisabled());
   await page.click("#modoFicha");
   const res = async (peso, busca) => { await page.fill("#peso", peso); await page.fill("#f-busca-med", busca); await page.waitForTimeout(100); return (await page.locator("#f-res").innerText()); };
   const f700 = await res("700", "rocuronio"), f12 = await res("12", "enoxaparina"), f1200 = await res("1.200", "rocuronio"), f70 = await res("70", "rocuronio");
@@ -587,6 +587,7 @@ async function testeRevisaoRedesenho(browser) {
   await page.click("#limparRx");
 
   /* Adulto: peso fora da faixa não gera resumo calculado; filtros rolam com a roda do mouse. */
+  await page.evaluate(()=>limparPaciente());
   await page.click("#modoAdu"); await page.fill("#peso", "");
   await page.locator(".abrecat", { hasText: /^Intubação e sedação/ }).click();
   const semPeso = await page.locator("#rol").innerText();
@@ -1356,9 +1357,16 @@ async function testeEntradas(browser) {
   }
   r = await fora("2,5");
   checa("peso fora da faixa: etiqueta no cartão, marcador próprio na receita e sem “Calculada para”", /fora da faixa \(3 a 150 kg\)/.test((await page.locator("#det .tag.danger").allInnerTexts()).join(" ")) && /\[peso fora da faixa: dose não calculada\]/.test(r.rx) && !/Calculada para/.test(r.info) && !/informe o peso/.test(r.rx), JSON.stringify(r).slice(0, 400));
+  r = await fora("3");
+  checa("dipirona oral a 3 kg permanece abaixo do limite específico", !/Volume/.test(r.card) && /peso mínimo/i.test(r.card) && await page.isDisabled("#copiarRx"));
+  // Para testar a faixa geral da calculadora, usar uma apresentação sem o mínimo específico de 5 kg.
+  await page.fill("#busca", "ceftriaxona"); await page.waitForTimeout(250);
+  await item(page, /^Ceftriaxona — dose padrão/);
   const lim = [];
   for (const [w, ok] of [["3", true], ["2,99", false], ["150", true], ["150,01", false]]) { const x = await fora(w); if (/Volume/.test(x.card) !== ok) lim.push(w); }
   checa("limites da Pediatria: 3 e 150 kg calculam; 2,99 e 150,01 não", lim.length === 0, lim.join(" "));
+  await page.fill("#busca", "dipirona"); await page.waitForTimeout(250);
+  await item(page, /^Dipirona oral/);
   r = await fora("10");
   checa("Pediatria com 10 kg: cálculo e receita voltam", /Volume/.test(r.card) && /\d+ gotas/.test(r.rx) && !/danger/.test(r.cls), JSON.stringify(r).slice(0, 300));
   /* peso mínimo da dipirona */
@@ -1382,7 +1390,8 @@ async function testeEntradas(browser) {
   const inj = await page.evaluate(() => { const m = MEDS.filter(x => x.nome === "Dipirona injetável")[0]; return [8, 8.9, 9, 5].map(w => { const f = faixaDose(m, w, 12); return [w, f.b, Math.round(f.b / m.conc * 100) / 100]; }); });
   checa("dipirona injetável de 5 a 8 kg: no máximo 100 mg (0,2 mL), como na bula; 9 kg segue a faixa seguinte", inj[0][1] === 100 && inj[0][2] === 0.2 && inj[1][1] === 100 && inj[2][1] === 225 && inj[3][1] === 100, JSON.stringify(inj));
   /* adulto fora da faixa */
-  await page.click("#modoAdu"); await page.fill("#peso", "5");
+  await page.click("#modoAdu");
+  await page.evaluate(()=>limparPaciente()); await page.fill("#peso", "5");
   await page.fill("#busca", "alteplase"); await page.waitForTimeout(250);
   c = await item(page, /Alteplase — TEP/);
   r = await c.innerText();
@@ -3030,21 +3039,21 @@ async function testeLote6(browser) {
     /* c3) cefaclor: as duas doses e as duas durações da receita, escritas à mão (12 kg; 250 mg/5 mL de 8/8 h e 375 mg/5 mL de 12/12 h) */
     const cf = ped("Cefaclor"); sai.cefaclor = [];
     [[0, 0, 0, "Cefaclor 250 mg/5 mL, suspensão oral — 90 mL no total", "Dar 3 mL por via oral de 8 em 8 horas por 10 dias."], [0, 0, 1, "Cefaclor 250 mg/5 mL, suspensão oral — 63 mL no total", "Dar 3 mL por via oral de 8 em 8 horas por 7 dias."],
-     [0, 1, 0, "Cefaclor 250 mg/5 mL, suspensão oral — 48 mL no total", "Dar 1,6 mL por via oral de 8 em 8 horas por 10 dias."], [1, 1, 1, "Cefaclor 375 mg/5 mL, suspensão oral — 23 mL no total", "Dar 1,6 mL por via oral de 12 em 12 horas por 7 dias."],
+     [0, 1, 0, "Cefaclor 250 mg/5 mL, suspensão oral — 48 mL no total", "Dar 1,6 mL por via oral de 8 em 8 horas por 10 dias."], [1, 1, 1, "Cefaclor 375 mg/5 mL, suspensão oral — 22,4 mL no total", "Dar 1,6 mL por via oral de 12 em 12 horas por 7 dias."],
      [1, 0, 0, "Cefaclor 375 mg/5 mL, suspensão oral — 60 mL no total", "Dar 3 mL por via oral de 12 em 12 horas por 10 dias."],
-     /* 4,2 kg, 40 mg/kg/dia, 7 dias: 1,1 mL x 3 x 7 = 23,1, que sobe para 24 mL; 16 kg, 20 mg/kg/dia: 2,1 mL (2 mL ficaria 6% abaixo do mínimo da bula); 15,4 kg: 2 mL (2,6% abaixo, dentro da folga de 5%); 70 kg: teto de 1 g/dia */
-     [0, 0, 1, "Cefaclor 250 mg/5 mL, suspensão oral — 24 mL no total", "Dar 1,1 mL por via oral de 8 em 8 horas por 7 dias.", 4.2], [0, 1, 0, "Cefaclor 250 mg/5 mL, suspensão oral — 63 mL no total", "Dar 2,1 mL por via oral de 8 em 8 horas por 10 dias.", 16],
+     /* 4,2 kg, 40 mg/kg/dia, 7 dias: 1,1 mL x 3 x 7 = 23,1 mL; 16 kg, 20 mg/kg/dia: 2,1 mL (2 mL ficaria 6% abaixo do mínimo da bula); 15,4 kg: 2 mL (2,6% abaixo, dentro da folga de 5%); 70 kg: teto de 1 g/dia */
+     [0, 0, 1, "Cefaclor 250 mg/5 mL, suspensão oral — 23,1 mL no total", "Dar 1,1 mL por via oral de 8 em 8 horas por 7 dias.", 4.2], [0, 1, 0, "Cefaclor 250 mg/5 mL, suspensão oral — 63 mL no total", "Dar 2,1 mL por via oral de 8 em 8 horas por 10 dias.", 16],
      [0, 1, 0, "Cefaclor 250 mg/5 mL, suspensão oral — 60 mL no total", "Dar 2 mL por via oral de 8 em 8 horas por 10 dias.", 15.4],
      [0, 1, 0, "Cefaclor 250 mg/5 mL, suspensão oral — 195 mL no total", "Dar 6,5 mL por via oral de 8 em 8 horas por 10 dias.", 70], [1, 0, 1, "Cefaclor 375 mg/5 mL, suspensão oral — 91 mL no total", "Dar 6,5 mL por via oral de 12 em 12 horas por 7 dias.", 70]].forEach(x => { alvoSel["Cefaclor"] = x[1]; durSel["Cefaclor"] = x[2]; const it = itemReceita(efetivo(cf, x[0]), x[5] || 12, 24);
       if (it.titulo !== x[3] || it.texto !== x[4]) sai.cefaclor.push(x.slice(0, 3).join("/") + ": «" + it.titulo + " :: " + it.texto + "»"); });
-    /* varredura de 3 a 80 kg nas 8 combinações: a receita fica entre 95% do mínimo da bula (89% da dose de 40, que arredonda para baixo para não passar do máximo) e a dose escolhida mais 12,5% (meio passo de 0,5 mL num volume de 2 mL; ou uma graduação de 0,1 mL acima, nos volumes abaixo de 1 mL), sem passar de 40 mg/kg/dia nem de 1 g/dia; o total é volume x tomadas x dias, para cima */
+    /* varredura de 3 a 80 kg nas 8 combinações: a receita fica entre 95% do mínimo da bula (89% da dose de 40, que arredonda para baixo para não passar do máximo) e a dose escolhida mais 12,5% (meio passo de 0,5 mL num volume de 2 mL; ou uma graduação de 0,1 mL acima, nos volumes abaixo de 1 mL), sem passar de 40 mg/kg/dia nem de 1 g/dia; o total é volume x tomadas x dias, sem arredondamento intermediário */
     sai.nCef = 0;
     [0, 1].forEach(k => [0, 1].forEach(al => [0, 1].forEach(du => { alvoSel["Cefaclor"] = al; durSel["Cefaclor"] = du;
       for (let p = 30; p <= 800; p++) { const w = p / 10, it = itemReceita(efetivo(cf, k), w, 24), n = k ? 2 : 3, cc = k ? 75 : 50, dias = du ? 7 : 10, alvo = Math.min((al ? 20 : 40) * w, 1000);
-        const q = /^Dar ([\d,]+) mL por via oral de (8 em 8|12 em 12) horas por (10|7) dias\.$/.exec(it.texto), tt = /^Cefaclor (250|375) mg\/5 mL, suspensão oral — ([\d.]+) mL no total$/.exec(it.titulo); sai.nCef++;
+        const q = /^Dar ([\d,]+) mL por via oral de (8 em 8|12 em 12) horas por (10|7) dias\.$/.exec(it.texto), tt = /^Cefaclor (250|375) mg\/5 mL, suspensão oral — ([\d,]+) mL no total$/.exec(it.titulo); sai.nCef++;
         if (!q || !tt) { sai.cefaclor.push(k + "/" + al + "/" + du + " " + w + " kg: «" + it.titulo + " :: " + it.texto + "»"); continue; }
         const v = num(q[1]), dia = v * cc * n;
-        if (dia < alvo * (al ? 0.95 : 0.89) - 1e-6 || (dia > alvo * 1.125 + 1e-6 && v - alvo / cc / n > 0.1 + 1e-9) || dia > 40 * w + 1e-6 || dia > 1000 + 1e-6 || +q[3] !== dias || (q[2] === "8 em 8") !== (k === 0) || (tt[1] === "250") !== (k === 0) || num(tt[2]) !== Math.ceil(Math.round(v * n * dias * 100) / 100))
+        if (dia < alvo * (al ? 0.95 : 0.89) - 1e-6 || (dia > alvo * 1.125 + 1e-6 && v - alvo / cc / n > 0.1 + 1e-9) || dia > 40 * w + 1e-6 || dia > 1000 + 1e-6 || +q[3] !== dias || (q[2] === "8 em 8") !== (k === 0) || (tt[1] === "250") !== (k === 0) || num(tt[2]) !== Math.round(v * n * dias * 100) / 100)
           sai.cefaclor.push(k + "/" + al + "/" + du + " " + w + " kg: " + dia / w + " mg/kg/dia, «" + it.titulo + " :: " + it.texto + "»"); } })));
     delete alvoSel["Cefaclor"]; delete durSel["Cefaclor"];
     sai.cefaclorOpc = JSON.stringify([cf.rx.alvos, cf.rx.durs]);
@@ -3133,7 +3142,7 @@ async function testeLote6(browser) {
   await c.locator("select", { has: page.locator("option", { hasText: "Receita: 7 dias" }) }).selectOption({ index: 1 }); await page.waitForTimeout(150);
   await page.locator("#det .card.med .bloco button", { hasText: "+ Receita" }).click();
   const rx2 = await page.inputValue("#rxTexto");
-  checa("cefaclor (20 kg): escolher 20 mg/kg/dia e 7 dias muda a receita para 2,7 mL de 8/8 h, 57 mL no total", /^USO ORAL\n\n1\) Cefaclor 250 mg\/5 mL, suspensão oral — 57 mL no total\n   Dar 2,7 mL por via oral de 8 em 8 horas por 7 dias\./.test(rx2), JSON.stringify(rx2));
+  checa("cefaclor (20 kg): escolher 20 mg/kg/dia e 7 dias muda a receita para 2,7 mL de 8/8 h, 56,7 mL no total", /^USO ORAL\n\n1\) Cefaclor 250 mg\/5 mL, suspensão oral — 56,7 mL no total\n   Dar 2,7 mL por via oral de 8 em 8 horas por 7 dias\./.test(rx2), JSON.stringify(rx2));
   checa("lote 6 sem erro de JavaScript", erros.length === 0, erros.join(" | "));
   await page.close();
 }
@@ -3755,6 +3764,8 @@ async function testeLote8(browser) {
   await c.locator(".bloco button", { hasText: "+ Receita" }).click();
   const rx = await page.inputValue("#rxTexto");
   checa("macrogol do adulto: a receita sai como uso oral, 1 envelope em meio copo de água 1 vez ao dia", rx === "USO ORAL\n\n1) Macrogol 3350 com eletrólitos, pó para solução oral — envelope de 14 g\n   Dissolver 1 envelope em meio copo de água (125 mL) e tomar por via oral 1 vez ao dia, logo após o preparo. Ajustar a dose até obter fezes pastosas.", JSON.stringify(rx));
+  // Novo caso de teste. A receita do adulto mantém seu perfil ao trocar de biblioteca.
+  await page.evaluate(()=>limparPaciente());
   await page.click("#modoPed"); await page.fill("#peso", "20"); await page.selectOption("#idadeUn", "a"); await page.fill("#idade", "6");
   await page.fill("#busca", "pen-ve-oral"); await page.waitForTimeout(250);
   c = await item(page, /^Penicilina V/);
@@ -4179,7 +4190,7 @@ const LOTE10_CONTAS = [
   ["Aciclovir — varicela", 2, 20, 72, 0, "rx", "Aciclovir 400 mg, comprimido — 20 comprimidos => Tomar 1 comprimido por via oral de 6 em 6 horas por 5 dias."],
   ["Aciclovir — varicela", 2, 45, 150, 0, "rx", "Aciclovir 400 mg, comprimido — 40 comprimidos => Tomar 2 comprimidos por via oral de 6 em 6 horas por 5 dias."],
   ["Aciclovir — gengivoestomatite herpética", 0, 12, 36, 0, "c", "Dose: 180 mg | Volume: 4,5 mL | Frequência: 5x/dia por 7 dias | Total/dia: 900 mg"],   /* 15 mg/kg por dose */
-  ["Aciclovir — gengivoestomatite herpética", 0, 12, 36, 0, "rx", "Aciclovir 40 mg/mL, suspensão oral — 158 mL no total => Dar 4,5 mL por via oral 5 vezes ao dia (a cada 4 horas, sem a dose da madrugada), por 7 dias."],
+  ["Aciclovir — gengivoestomatite herpética", 0, 12, 36, 0, "rx", "Aciclovir 40 mg/mL, suspensão oral — 157,5 mL no total => Dar 4,5 mL por via oral 5 vezes ao dia (a cada 4 horas, sem a dose da madrugada), por 7 dias."],
   ["Aciclovir — gengivoestomatite herpética", 0, 20, 72, 0, "rx", "Aciclovir 40 mg/mL, suspensão oral — 175 mL no total => Dar 5 mL por via oral 5 vezes ao dia (a cada 4 horas, sem a dose da madrugada), por 7 dias."],   /* teto de 200 mg */
   ["Aciclovir — gengivoestomatite herpética", 1, 20, 72, 0, "rx", "Aciclovir 200 mg, comprimido — 35 comprimidos => Tomar 1 comprimido por via oral 5 vezes ao dia (a cada 4 horas, sem a dose da madrugada), por 7 dias."],
   ["Secnidazol", null, 12, 36, 0, "c", "Dose: 360 mg | Volume: 12 mL | Frequência: dose única | Total/dia: 360 mg"],   /* 30 mg/kg = 1 mL/kg */
@@ -4270,7 +4281,7 @@ async function testeLote10(browser) {
         /* quando o arredondamento passaria do teto, a receita arredonda para baixo e pode perder até 10% (meio mL abaixo) */
         const ok = t[6] ? v <= ml * 1.0001 && v >= ml * 0.9 - 1e-9 : (Math.abs(v - ml) <= (ml < 2 ? 0.05 : 0.25) + 1e-6 || ((ml >= 2 ? Math.round(ml * 2) / 2 : Math.round(ml * 10) / 10) * conc > teto * 1.0001 && v <= ml && v >= ml * 0.9 - 1e-9)) && v * conc <= teto * 1.0001;
         if (!ok) sai.var.push(onde + "«" + tx.slice(-110) + "», esperado perto de " + ml.toFixed(2) + " mL");
-        if (t[7]) { const tot = /— ([\d.]+) mL no total/.exec(tx); if (!tot || num(tot[1]) !== Math.ceil(v * div * t[7] - 1e-9)) sai.var.push(onde + "total «" + tx.slice(0, 70) + "», esperado " + Math.ceil(v * div * t[7] - 1e-9)); }
+        if (t[7]) { const tot = /— ([\d,]+) mL no total/.exec(tx); if (!tot || num(tot[1]) !== Math.round(v * div * t[7] * 100) / 100) sai.var.push(onde + "total «" + tx.slice(0, 70) + "», esperado " + Math.round(v * div * t[7] * 100) / 100); }
       })));
     });
     /* Levetiracetam, por conta própria: 7 mg/kg por tomada abaixo de 6 meses, 10 mg/kg de 6 meses em diante e 500 mg a partir de 50 kg; nunca mais que 500 mg */
@@ -4975,7 +4986,10 @@ async function testeIdentidade(browser) {
 
   /* Nenhum texto muda: o mesmo cartão, com e sem a divisão do valor, para todos os itens e vários pesos */
   const dif = await page.evaluate(() => { const fora = [], pesos = [[4, 0.3], [14, 3], [32, 9], [70, 40]], original = window.partirValor, rotulo = window.rotuloCaixa; let partidos = 0, vistos = 0;
-    ["ped", "adu"].forEach(modo => { trocarModo(modo); (modo === "ped" ? MEDS : ADULTO).forEach(m => pesos.forEach(pw => {
+    // Conservar os casos cruzados e acrescentar idades em meses coerentes com cada biblioteca.
+    ["ped", "adu"].forEach(modo => { limparPaciente(); trocarModo(modo); selecionarPerfil(modo);
+      const amostras=pesos.concat(modo==="ped"?[[4,3],[14,36],[32,108],[70,192]]:[[30,216],[60,432],[70,480],[100,960]]);
+      (modo === "ped" ? MEDS : ADULTO).forEach(m => amostras.forEach(pw => {
       const a = cartao(m, pw[0], pw[1], true); window.partirValor = window.rotuloCaixa = () => {}; const b = cartao(m, pw[0], pw[1], true); window.partirValor = original; window.rotuloCaixa = rotulo; vistos++;
       partidos += a.querySelectorAll(".v .num").length;
       [].forEach.call(a.querySelectorAll(".v"), v => { const n = v.querySelector(".num"), u = v.querySelector(".un");
@@ -4985,8 +4999,8 @@ async function testeIdentidade(browser) {
         const o = v.children[2];   // um parêntese sem número no fim ("5 gotas (dose máxima)") pode vir num terceiro elemento, do tamanho da unidade
         if (v.children.length > 3 || v.children[0] !== n || v.children[1] !== u || !/^\s[^\d(]+$/.test(u.textContent) || u.textContent.length > 15 || !/^\d(?:[\d.,]*\d)?(?:(?:\s*[–-]\s*|\s+a\s+)\d(?:[\d.,]*\d)?)?$/.test(n.textContent) || (o && (o.className !== "ob" || !/^\s+\([^()\d]*\)$/.test(o.textContent)))) fora.push(m.nome + ": valor mal partido (" + v.textContent + ")"); });
       if (a.textContent !== b.textContent || b.querySelector(".num") || b.querySelector(".kq")) fora.push(m.nome + " " + pw[0] + " kg"); })); });
-    trocarModo("ped"); return { fora: fora, partidos: partidos, vistos: vistos }; });
-  checa("identidade: o texto de todos os cartões é igual com e sem a divisão do valor e do rótulo (" + dif.vistos + " cartões, " + dif.partidos + " valores partidos)", dif.fora.length === 0 && dif.vistos > 1500 && dif.partidos > 1000, dif.fora.slice(0, 5).join("; ") + " " + dif.vistos + "/" + dif.partidos);
+    limparPaciente(); trocarModo("ped"); return { fora: fora, partidos: partidos, vistos: vistos }; });
+  checa("identidade: o texto de todos os cartões é igual com e sem a divisão do valor e do rótulo (" + dif.vistos + " cartões, " + dif.partidos + " valores partidos)", dif.fora.length === 0 && dif.vistos === 4080 && dif.partidos > 1000, dif.fora.slice(0, 5).join("; ") + " " + dif.vistos + "/" + dif.partidos);
 
   /* Maiúsculas por CSS só em texto da interface. Dose, unidade e sigla (mcg, mL, mEq, qSOFA, ClCr, fator Xa) ficam como foram escritas:
      o rótulo sobe a caixa só quando é feito de palavras comuns, e só até o parêntese. */
@@ -5005,15 +5019,15 @@ async function testeIdentidade(browser) {
       [].forEach.call(c.querySelectorAll(".dose-cx .v .un, .dose-cx .v .ob"), u => { const px = parseFloat(getComputedStyle(u).fontSize); if (px < 14) grande[nome + ": unidade a " + px + " px"] = 1; });
       [].forEach.call(c.querySelectorAll(".dose-cx"), d => { if (!d.textContent.trim() && d.offsetHeight > 0) grande[nome + ": caixa de dose vazia com " + d.offsetHeight + " px"] = 1; }); };
     const host = document.createElement("div"); host.id = "det"; document.body.appendChild(host);   // fora da lista, que é refeita a cada troca de modo
-    [["ped", MEDS], ["adu", ADULTO]].forEach(x => { trocarModo(x[0]); varre(document.body, "tela " + x[0]);
-      x[1].forEach(m => [[14, 3, true], [70, 40, true], [3, 0.1, true], [0, 0, false]].forEach(pw => { const c = cartao(m, pw[0], pw[1], pw[2]); host.appendChild(c); varre(c, m.nome); mede(c, m.nome); mede2(c, m.nome); kq += c.querySelectorAll(".k .kq").length; vistos++; host.removeChild(c); })); });
+    [["ped", MEDS], ["adu", ADULTO]].forEach(x => { limparPaciente(); trocarModo(x[0]); selecionarPerfil(x[0]); varre(document.body, "tela " + x[0]);
+      x[1].forEach(m => [[14, 3, true], [70, 40, true], [3, 0.1, true], [0, 0, false], x[0]==="adu"?[70,480,true]:[14,36,true]].forEach(pw => { const c = cartao(m, pw[0], pw[1], pw[2]); host.appendChild(c); varre(c, m.nome); mede(c, m.nome); mede2(c, m.nome); kq += c.querySelectorAll(".k .kq").length; vistos++; host.removeChild(c); })); });
     ESCALAS.forEach(e => { const c = cartaoEscala(e); host.appendChild(c); varre(c, e.nome); host.removeChild(c); });
-    host.remove(); trocarModo("ficha"); varre(document.body, "ficha"); trocarModo("esc"); varre(document.body, "escalas"); trocarModo("ped");
+    host.remove(); limparPaciente(); trocarModo("ficha"); varre(document.body, "ficha"); trocarModo("esc"); varre(document.body, "escalas"); trocarModo("ped");
     /* a lista de regras de CSS que mexem na caixa é fechada: uma regra nova precisa entrar aqui de propósito */
     const regras = {}; const anda = rs => [].forEach.call(rs, r => { if (r.style && r.style.textTransform) r.selectorText.split(/\s*,\s*/).forEach(q => { regras[q + " = " + r.style.textTransform] = 1; }); if (r.cssRules) anda(r.cssRules); });
     [].forEach.call(document.styleSheets, f => { if (!f.ownerNode || f.ownerNode.id !== "__caixa") anda(f.cssRules); });
     return { fora: Object.keys(fora).map(k => k + " [" + fora[k] + "]"), vistos: vistos, kq: kq, sobe: sobe, grande: Object.keys(grande), regras: Object.keys(regras).filter(r => !/= none$/.test(r)).sort() }; });
-  checa("identidade: nenhuma dose, unidade ou sigla de caixa mista aparece em maiúsculas, em nenhum cartão, escala ou tela (" + cx.vistos + " cartões)", cx.fora.length === 0 && cx.vistos > 1900 && cx.kq > 100 && cx.sobe > 5000, cx.fora.length + " textos: " + cx.fora.slice(0, 8).join("; "));
+  checa("identidade: nenhuma dose, unidade ou sigla de caixa mista aparece em maiúsculas, em nenhum cartão, escala ou tela (" + cx.vistos + " cartões)", cx.fora.length === 0 && cx.vistos === 2550 && cx.kq > 100 && cx.sobe > 5000, cx.fora.length + " textos: " + cx.fora.slice(0, 8).join("; "));
   checa("identidade: a linha principal só é gigante quando é número + unidade; texto longo vai em letra menor, em qualquer linha; nenhuma caixa de dose vazia", cx.grande.length === 0, cx.grande.length + ": " + cx.grande.slice(0, 5).join("; "));
   const CAIXA = ["h1", "h2", ".field label", "#rotModo", ".modo .btn", ".modo .btn:first-child", ".modo .btn:last-child", "#novoPac", "#novoM", "#temaM", "#grupos .btn", ".capa .nome", ".casa h2", ".via", ".it .mk",
     ".line.fx .k", ".dose-cx .line .k", ".dose-cx .line.fx .k", ".bloco .rot", ".cuid .rot", ".card .btn.acao", "#painel h2", "#painel .acoes .btn", "#abrirRx", "#rxExtras .btn", ".rxTit", ".escNivel", ".escAcoes .btn", ".ftopo .btn", ".prompt .btn", ".migalha .btn"];
@@ -5032,6 +5046,7 @@ async function testeIdentidade(browser) {
   const faixaA = await page.evaluate(() => { const m = MEDS.filter(x => /^Adrenalina — infusão/.test(x.nome))[0], c = cartao(m, 14, 3, true), v = [].filter.call(c.querySelectorAll(".v"), x => /^[\d,]+ a [\d,]+ mL\/h$/.test(x.textContent))[0];
     return v ? [v.textContent, (v.querySelector(".num") || {}).textContent, (v.querySelector(".un") || {}).textContent] : null; });
   checa("identidade: faixa escrita com 'a' (2,6 a 5,1 mL/h) fica inteira na parte grande", !!faixaA && faixaA[1] === faixaA[0].replace(/ mL\/h$/, "") && faixaA[2] === " mL/h", JSON.stringify(faixaA));
+  await page.evaluate(()=>limparPaciente()); // Próximo paciente, com perfil adulto.
   await page.click("#modoAdu"); await page.fill("#peso", "70"); await page.fill("#busca", "noradrenalina"); await page.waitForTimeout(230);
   if (!(await page.locator("#det h3").count())) await page.locator("#rol .it").first().click();
   const rk = await page.evaluate(() => { const ks = [].slice.call(document.querySelectorAll("#det .dose-cx .line .k")), tt = e => e ? getComputedStyle(e).textTransform : "?";
@@ -5054,6 +5069,7 @@ async function testeIdentidade(browser) {
   checa("identidade: a vazão individual supera a faixa, que segue legível", faixa.t === "3,3 – 65,6 mL/h" && faixa.num === "3,3 – 65,6" && faixa.px >= 20 && escolhido >= 40 && escolhido > faixa.px, JSON.stringify({faixa,escolhido}));
 
   /* Aviso clínico sólido */
+  await page.evaluate(()=>limparPaciente());
   await page.click("#modoPed"); await page.fill("#peso", "14"); await page.fill("#idade", "3"); await page.fill("#busca", "ceftriaxona"); await page.waitForTimeout(230);
   if (!(await page.locator("#det h3").count())) await page.locator("#rol .it").first().click();
   const av = await page.evaluate(() => { const t = document.querySelector("#det .tag.warn"); const e = getComputedStyle(t); return { txt: t.textContent, fundo: e.backgroundColor, cor: e.color, px: parseFloat(e.fontSize), peso: e.fontWeight }; });
@@ -5073,11 +5089,12 @@ async function testeIdentidade(browser) {
     return { fora: Object.keys(fora), vistos: vistos }; });
   const cenas = [["dipirona injetável, 8 kg e 5 meses (etiqueta vermelha)", async () => { await page.click("#modoPed"); await page.fill("#peso", "8"); await page.fill("#idade", "5"); await page.selectOption("#idadeUn", "m"); await page.fill("#busca", "dipirona injetável"); }],
     ["noradrenalina, 70 kg", async () => { await page.click("#modoAdu"); await page.fill("#peso", "70"); await page.fill("#busca", "noradrenalina"); }], ["escala de Glasgow", async () => { await page.click("#modoEsc"); await page.fill("#busca", "glasgow"); }], ["ficha", async () => { await page.click("#modoFicha"); }]];
-  for (const tema of ["claro", "escuro"]) { for (const cena of cenas) { await cena[1](); await page.waitForTimeout(230); if (cena[0] !== "ficha" && !(await page.locator("#det h3").count())) await page.locator("#rol .it").first().click();
+  for (const tema of ["claro", "escuro"]) { for (const cena of cenas) { await page.evaluate(()=>limparPaciente()); await cena[1](); await page.waitForTimeout(230); if (cena[0] !== "ficha" && !(await page.locator("#det h3").count())) await page.locator("#rol .it").first().click();
       const r = await fracosTela(); checa("identidade: todo texto visível com contraste suficiente no tema " + tema + ", " + cena[0], r.fora.length === 0 && r.vistos > 40, r.fora.slice(0, 5).join("; ") + " (" + r.vistos + " textos)"); }
     await page.click("#tema"); }
   await page.click("#modoPed"); await page.selectOption("#idadeUn", "a");
 
+  await page.evaluate(()=>limparPaciente());
   /* No papel a etiqueta de aviso e a da via não podem sumir: imprimem com a cor de fundo */
   await page.fill("#peso", "8"); await page.fill("#idade", "5"); await page.selectOption("#idadeUn", "m"); await page.fill("#busca", "dipirona injetável"); await page.waitForTimeout(230);
   if (!(await page.locator("#det h3").count())) await page.locator("#rol .it").first().click();
