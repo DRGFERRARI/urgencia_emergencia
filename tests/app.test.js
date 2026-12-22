@@ -893,9 +893,9 @@ async function testeEscalas(browser) {
   checa("Glasgow 4 + 5 + 6 = 15", (await page.locator("#escRes .tot").innerText()).trim() === "15", await page.locator("#escRes").innerText());
   checa("linha do Glasgow com os três componentes", /^ECG 15 \(AO 4, RV 5, RM 6\)/.test(await page.locator("#escLinha").innerText()), await page.locator("#escLinha").innerText());
   await page.click("#escFicha");
-  await op("Resposta motora", "Localiza"); await page.click("#escFicha");
+  await op("Resposta motora", "Localiza"); await page.click("#escFicha"); await page.click("#corrigirMedida");
   const f1 = await page.evaluate(() => ficha.esc);
-  checa("enviar de novo troca a linha da mesma escala na Ficha", /^ECG 14 /.test(f1) && f1.split("\n").length === 1, f1);
+  checa("corrigir troca a linha da mesma escala na Ficha", /^ECG 14 /.test(f1) && f1.split("\n").length === 1, f1);
   await c.locator(".escItem", { hasText: "Resposta verbal" }).locator("button.op", { hasText: /NT/ }).click();
   const lnt = await page.locator("#escLinha").innerText();
   checa("componente não testável: sem total, com NT na linha", (await page.locator("#escRes .tot").count()) === 0 && /^ECG AO 4, RV NT, RM 5 \(total não informado/.test(lnt), lnt);
@@ -1043,7 +1043,7 @@ async function testeRevisaoE2(browser) {
   await op("Abertura ocular", "Ao som"); await op("Resposta verbal", "Confusa"); await op("Resposta motora", "Obedece");
   const lg = await page.locator("#escLinha").innerText();
   checa("linha do Glasgow sem rótulo de trauma", /^ECG 13 \(AO 3, RV 4, RM 6\)$/.test(lg.trim()), lg);
-  await page.click("#escFicha"); await op("Abertura ocular", "Espontânea"); await page.click("#escFicha");
+  await page.click("#escFicha"); await op("Abertura ocular", "Espontânea"); await page.click("#escFicha"); await page.click("#corrigirMedida");
   const fe = await page.evaluate(() => ficha.esc);
   checa("reenviar o Glasgow não apaga a linha pediátrica nem uma anotação manual que comece por ECG", /ECG pediátrica 15/.test(fe) && /ECG: ritmo sinusal/.test(fe) && /ECG 14 /.test(fe) && !/ECG 13 /.test(fe), fe);
   await c.locator(".escItem", { hasText: "Abertura ocular" }).locator("button.op.on").click();

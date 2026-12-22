@@ -80,11 +80,11 @@
 **Files:** `index.html`, `tests/plantao.test.js`, `tests/app.test.js`.
 **Interfaces:** Consome linhasPS(), perfil, addConduta(), escResultado(), apresentação e eventos. Produz controles locais de bomba, alta, função renal, reavaliação, transferência e estoque conferido.
 
-- [ ] Escrever os casos no grupo `recursos`. 13,1 mL/h a 64 ou 128 mcg/mL por 70 kg produzem 0,200 ou 0,399. 105 mL requerem dois frascos úteis de 60. Novo apaga o caso, preserva apenas preferências. Não transferir depuração antiga.
-- [ ] Rodar `node tests/plantao.test.js recursos`. Espera-se falha no comportamento atual.
-- [ ] Conferência inversa da bomba, dose efetiva e duração, reavaliação e transferência, frascos com estabilidade, contexto renal e apresentações do serviço.
-- [ ] Rodar `node tests/plantao.test.js` e a suíte original. Conferir a ausência de regressões e de exceções.
-- [ ] Conferir o diff e registrar a etapa com `git commit -m "Ampliação clínica para o plantão"`.
+- [x] Escrever os casos no grupo `recursos`. 13,1 mL/h a 64 ou 128 mcg/mL por 70 kg produzem 0,200 ou 0,399. 105 mL requerem dois frascos úteis de 60. Novo apaga o caso, preserva apenas preferências. Não transferir depuração antiga.
+- [x] Rodar `node tests/plantao.test.js recursos`. Espera-se falha no comportamento atual.
+- [x] Conferência inversa da bomba, dose efetiva e duração, reavaliação e transferência, frascos com estabilidade, contexto renal e apresentações do serviço.
+- [x] Rodar `node tests/plantao.test.js` e a suíte original. Conferir a ausência de regressões e de exceções.
+- [x] Conferir o diff e registrar a etapa com `git commit -m "Ampliação clínica para o plantão"`.
 
 
 ### Task 6: Verificação integrada e registro
