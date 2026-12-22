@@ -185,3 +185,142 @@ caso("clinica","esquemas de enoxaparina em fronteiras de idade e rim",async({p,o
   });
   for(const [i,r] of [/SEM BÓLUS.*75 MG SC/,/SEM BÓLUS.*100 MG SC 1 VEZ/,/120 MG SC 1 VEZ/,/120 MG SC DE 12/,/20 MG SC/,/40 MG SC/].entries())ok(r.test(rr[i]),rr[i]);
 });
+
+caso("ficha","rascunho de infusão, alergia e evento sem ação inventada",async({p,ok,abrir,botao,ficha})=>{
+  await abrir("Noradrenalina","adu",70);
+  const inf=p.locator("#det input.dose").first();
+  for (const x of ["","-1","0","2", "0 1","4,,5"]) {
+    await inf.fill(x);ok(await botao("+ Conduta").isDisabled(),"alvo incompleto "+x);
+  }
+  await ficha();await p.fill("#f-busca-med","noradrenalina");
+  ok(!await p.locator("#f-res button:enabled").filter({hasText:/___/}).count(),"linha em branco");
+  ok(!await p.inputValue("#f-cd")&&!await p.inputValue("#rxTexto"),"item inventado");
+  await p.fill("#f-cd","NORADRENALINA ___ ML/H");
+  ok(await p.isDisabled("#copiarRx"),"rascunho livre na saída final");
+  await p.fill("#f-cd","");await p.fill("#f-ale","Dipirona");
+  await p.fill("#f-busca-med","orfenadrina");
+  ok(!await p.locator("#f-res button:enabled").filter({hasText:/DIPIRONA 300/}).count(),"associação na busca");
+  await abrir("Orfenadrina + dipirona + cafeína","adu",70);
+  ok(await botao("+ Conduta").isDisabled(),"associação no cartão");
+  ok(/alergia.*dipirona/i.test(await p.locator("#det .acoes2").innerText()),"faltou identificar o componente");
+  await abrir("Dipirona oral","adu");ok(await botao("+ Receita").isDisabled(),"saída domiciliar");
+});
+caso("ficha","uma só versão atual e registro confirmado",async({p,ok,abrir,botao,ficha})=>{
+  await abrir("Noradrenalina","adu",70);
+  const inf=p.locator("#det input.dose").first();
+  await inf.fill("0,1");await botao("+ Conduta").click();
+  ok(/Ficha \(1\)/i.test(await p.locator("#modoFicha").innerText()),"contagem");
+  await inf.fill("0,2");await ficha();
+  ok(await p.isDisabled("#copiarRx")&&/revis/i.test(await p.locator("#rxInfo").innerText()),"plano desatualizado");
+  await abrir("Noradrenalina","adu");await botao("+ Conduta").click();
+  const prev=await p.locator("#compararPlano").textContent();
+  ok(/6,6 ML\/H/.test(prev)&&/13,1 ML\/H/.test(prev),"comparação");
+  await p.click("#atualizarPlano");await ficha();
+  const cd=await p.inputValue("#f-cd");ok(/13,1 ML\/H/.test(cd)&&!/6,6/.test(cd),cd);
+  ok(!await p.isDisabled("#copiarRx"),"correção confirmada ainda bloqueada");
+  await p.locator("#registrosPlano [data-acao=realizado]").first().click();
+  await p.fill("#horaAcao","15:42");await p.click("#confirmarAcao");
+  const txt=await p.inputValue("#rxTexto");
+  ok(/15:42/.test(txt)&&/confirmad|realizad/i.test(txt),txt);
+});
+caso("ficha","fentanil ao trocar preparo",async({p,ok,abrir,botao,ficha})=>{
+  await abrir("Fentanil — infusão contínua","ped",10,18);await botao("+ Conduta").click();
+  await p.fill("#peso","10,1");await botao("+ Conduta").click();
+  const txt=await p.locator("#compararPlano").textContent();
+  ok(/10 mcg\/mL/i.test(txt)&&/50 mcg\/mL/i.test(txt),txt);
+  ok(await p.isDisabled("#atualizarPlano"),"concentração sem confirmar");
+  await p.check("#confirmarPreparo");await p.click("#atualizarPlano");await ficha();
+  ok(/0,1 ML\/H/.test(await p.inputValue("#rxTexto")),"nova infusão");
+});
+caso("ficha","alergia reconhecida após inclusão, inclusive na prévia",async({p,ok,abrir,botao,ficha})=>{
+  await abrir("Dipirona oral","ped",15,36);await botao("+ Receita").click();
+  await ficha();await p.selectOption("#alergiaEstado","referida");await p.fill("#f-ale","Dipirona");
+  await p.fill("#alergiaReacao","urticária");await p.click("#modoPed");
+  ok(await p.isDisabled("#copiarRx")&&/dipirona/i.test(await p.innerText("#rxInfo")),"receita não revalidada");
+  await ficha();p.once("dialog",d=>d.accept());await p.selectOption("#alergiaEstado","nega");await p.click("#modoPed");
+  ok(!await p.isDisabled("#copiarRx"),"negação não respeitada");
+});
+caso("ficha","preservar versões e simular cópia negada",async({p,ok,ficha})=>{
+  await ficha();await p.fill("#f-subj","dor");
+  await p.fill("#rxTexto","S: DOR\nNOTA MANUAL");await p.fill("#f-ant","asma");
+  ok(/NOTA MANUAL/.test(await p.inputValue("#rxTexto")) && await p.isDisabled("#copiarRx"),"perdeu edição");
+  await p.click("#verDiferencas");
+  ok(/ASMA/.test(await p.locator("#mudancaTexto").innerText()),"comparação sem alteração");
+  await p.click("#aceitarGerado");ok(/ASMA/.test(await p.inputValue("#rxTexto")),"atualização");
+  await p.click("#desfazerGerado");ok(/MANUAL/.test(await p.inputValue("#rxTexto")),"desfazer");
+  await p.click("#aceitarGerado");
+  await p.evaluate(()=>{Object.defineProperty(navigator,"clipboard",{value:undefined,configurable:true});document.execCommand=()=>false;});
+  await p.click("#copiarRx");const r=await p.locator("#copiarRx").innerText();
+  ok(!/Copiado/i.test(r)&&/manual/i.test(r),r);
+  ok(await p.evaluate(()=>$("rxTexto").selectionEnd===$("rxTexto").value.length),"seleção manual");
+  ok(await p.evaluate(()=>!/FRASES PADRÃO|GLASGOW 15|MURPHY/.test(PROMPT_FICHA)),"expansão de exame genérico");
+});
+
+caso("ficha","revisão do rascunho e bloqueio após trocar o perfil",async({p,ok,abrir,botao,ficha})=>{
+  await abrir("Adrenalina — PCR","adu",70);await botao("+ Conduta").click();
+  await ficha();await p.click("#casoAtual");await p.selectOption("#perfil","ped");
+  await p.fill("#anosCaso","8"); await p.fill("#peso","32");
+  ok(await p.isDisabled("#copiarRx"),"perfil trocado sem invalidar");
+  ok(/Pediatria/i.test(await p.locator("#registrosPlano").innerText()),"aviso ignorado");
+  await p.locator("[data-acao=remover]").click();
+  ok(!/ADRENALINA/.test(await p.inputValue("#rxTexto")),"não removeu");
+  await p.fill("#f-ale","Nega alergia a dipirona?");
+  ok(await p.locator(".alergias .caixa").isVisible(),"negação ambígua não pede confirmação");
+  await p.fill("#f-ale","Dipirona");await p.fill("#f-cd","ORFENADRINA + DIPIRONA + CAFEÍNA");
+  ok(await p.isDisabled("#copiarRx"),"associação manual");
+});
+caso("ficha","rascunhos de infusão por apresentação e texto não confirmado",async({p,ok})=>{
+  const d=await p.evaluate(()=>{
+    const erros=[];let n=0;
+    for(const m0 of ADULTO) for(let k=0;k<(m0.aps?.length||1);k++) {
+      apSel[chave(m0)]=k;const m=efetivo(m0);
+      const conferir=()=>{if(linhasPS(m,70).some(l=>/__|\[\s*\d+\s*ML\]/.test(l)))erros.push(m.nome)};
+      if (m.inf) for (const alvo of ["","0","-1","3,,4","1 1",String(m.inf.max+1)]) {
+        infSel[chaveInf(m)]=alvo;n++;conferir();
+      } else conferir();
+    }
+    return {n,erros};
+  });
+  ok(d.n>=132&&!d.erros.length,JSON.stringify(d));
+});
+caso("ficha","edita controle especial, muda a origem, descarta e desfaz",async({p,ok,abrir,botao,ficha})=>{
+  await abrir("Dipirona oral","ped",15,36);await botao("+ Receita").click();
+  await abrir("Carbamazepina","ped");await botao("+ Receita").click();
+  const extra=p.locator("#rxExtras textarea").first();await extra.fill("NOTA DE TESTE");
+  await p.fill("#peso","4,5"); await ficha();await p.click("#modoPed");
+  ok(await extra.inputValue()==="NOTA DE TESTE" && !await p.locator("#rxExtras button:enabled").count(),"controle perdido");
+  await p.click("#aceitarGerado"); ok(await p.isDisabled("#copiarRx"),"aceitou restrição");
+  await p.click("#desfazerGerado");ok(await extra.inputValue()==="NOTA DE TESTE","perdeu versão");
+  await p.evaluate(()=>limparPaciente());ok(!await p.locator("#rxExtras textarea").count()&&!await p.inputValue("#rxTexto"),"Novo manteve edição");
+});
+caso("ficha","confirmação expressa do exame e falha do prompt",async({p,ok,ficha})=>{
+  await ficha();const neuro=p.locator(".fcampo").filter({has:p.locator("#f-neuro")}).getByText("Normal",{exact:true});
+  p.once("dialog",d=>d.dismiss());await neuro.click();ok(!await p.inputValue("#f-neuro"),"exame inventado");
+  p.once("dialog",d=>d.accept());await neuro.click();ok(/GLASGOW/.test(await p.inputValue("#f-neuro")),"confirmação");
+  await p.evaluate(()=>{Object.defineProperty(navigator,"clipboard",{value:{writeText:()=>Promise.reject(Error())}});document.execCommand=()=>false;});
+  await p.click(".prompt summary");await p.click(".prompt button");
+  ok(/manual/i.test(await p.innerText(".prompt button")),"não detectou falha");
+});
+
+caso("ficha","edição de plano não mascara alvo, removidos não reaparecem",async({p,ok,abrir,botao,ficha})=>{
+  await abrir("Noradrenalina","adu",70);
+  await p.fill("#det input.dose","0,1");await botao("+ Conduta").click();
+  await p.fill("#peso","80");await ficha();
+  ok(!/6,6 ML\/H/.test(await p.inputValue("#rxTexto")),"vazão antiga na saída");
+  ok(/6,6 ML\/H/.test(await p.locator("#registrosPlano").innerText()),"referência crítica perdida");
+  await p.fill("#f-cd","NORADRENALINA ajustada");ok(await p.isDisabled("#copiarRx"),"edição contornou revisão");
+  await p.locator("#registrosPlano [data-acao=remover]").click();
+  ok(!await p.inputValue("#f-cd"),"plano não esvaziado");
+});
+caso("ficha","restrições de preparo, princípio ativo e associação",async({p,ok,abrir,botao,ficha})=>{
+  for (const med of ["Azul de metileno","Polimixina B","Gentamicina","Sulfametoxazol + trimetoprima injetável"]) {
+    await abrir(med,"adu",70);
+    ok(await botao("+ Conduta").isDisabled(),med);
+  }
+  await ficha();await p.fill("#f-ale","Lidocaína");
+  await p.evaluate(()=>{ $("perfil").value="ped";$("perfil").dispatchEvent(new Event("change"));});
+  await abrir("Ceftriaxona — dose padrão","ped",15,36,2);
+  ok(await botao("+ Conduta").isDisabled()&&await botao("+ Receita").isDisabled(),"diluente IM");
+  await abrir("Ceftriaxona — dose padrão","ped",15,36,0);
+  ok(!await botao("+ Conduta").isDisabled(),"cruzou lidocaína da outra via");
+});

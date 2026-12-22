@@ -56,11 +56,11 @@
 **Files:** `index.html`, `tests/plantao.test.js`, `tests/app.test.js`.
 **Interfaces:** Consome perfil, linhasPS(), ficha e partesReceita(). Produz addConduta(texto, origem), copiarDe(), validarSaidas(), eventos da Ficha.
 
-- [ ] Escrever os casos no grupo `ficha`. Alvo inválido não entra. Fentanil 10 a 10,1 kg exige revisão. Dipirona referida impede associação. Edições sobrevivem à mudança de origem. Falha de cópia não mostra sucesso. Não criar exame por padrão.
-- [ ] Rodar `node tests/plantao.test.js ficha`. Espera-se falha no comportamento atual.
-- [ ] Validar infusões, rastrear plano, preparo e confirmação, evitar duplicação e marcar desatualizados. Conferir alergias e associações. Preservar rascunhos e verificar a cópia.
-- [ ] Rodar `node tests/plantao.test.js` e a suíte original. Conferir a ausência de regressões e de exceções.
-- [ ] Conferir o diff e registrar a etapa com `git commit -m "Ficha e integridade da prescrição"`.
+- [x] Escrever os casos no grupo `ficha`. Alvo inválido não entra. Fentanil 10 a 10,1 kg exige revisão. Dipirona referida impede associação. Edições sobrevivem à mudança de origem. Falha de cópia não mostra sucesso. Não criar exame por padrão.
+- [x] Rodar `node tests/plantao.test.js ficha`. Espera-se falha no comportamento atual.
+- [x] Validar infusões, rastrear plano, preparo e confirmação, evitar duplicação e marcar desatualizados. Conferir alergias e associações. Preservar rascunhos e verificar a cópia.
+- [x] Rodar `node tests/plantao.test.js` e a suíte original. Conferir a ausência de regressões e de exceções.
+- [x] Conferir o diff e registrar a etapa com `git commit -m "Ficha e integridade da prescrição"`.
 
 
 ### Task 4: Busca, atalhos e emergência
