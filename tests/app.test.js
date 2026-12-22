@@ -224,7 +224,7 @@ async function testeDesempenho(browser) {
   await page.waitForTimeout(400);
   checa("digitar na busca redesenha uma vez só", (await page.evaluate(() => window.nDesenhos)) === 1, String(await page.evaluate(() => window.nDesenhos)));
   checa("a busca desenha os itens encontrados", (await page.locator("#rol .it").count()) > 0 && (await page.locator("#lista .card.med").count()) === 1);
-  await page.click("#modoPed");
+  await page.click("#modoPed"); await page.fill("#busca", ""); await page.waitForTimeout(250);   // a busca acompanha a troca entre Adulto e Pediatria
   checa("a pediatria continua listando tudo em 'Todos'", (await page.locator("#rol .it").count()) > 50);
   checa("desempenho sem erro de JavaScript", erros.length === 0, erros.join(" | "));
   await page.close();
@@ -521,7 +521,7 @@ async function testeRedesenho(browser) {
   await page.click("#limparRx");
   await page.locator("#chips .chip", { hasText: /^Todos$/ }).click();
   await page.fill("#busca", "tramadol"); await page.waitForTimeout(300);
-  checa("busca: itens de categorias diferentes, com o primeiro aberto", (await page.locator("#rol .it").count()) >= 2 && (await page.locator("#rol h2").count()) >= 2 && /^Tramadol/.test(await page.locator("#det h3").innerText()));
+  checa("busca: itens de categorias diferentes, com o primeiro aberto", (await page.locator("#rol .it").count()) >= 2 && (await page.locator("#rol .it .cl").evaluateAll(e => new Set(e.map(x => x.textContent)).size)) >= 2 && /^Tramadol/.test(await page.locator("#det h3").innerText()));
   checa("redesenho sem erro de JavaScript", erros.length === 0, erros.join(" | "));
   await page.close();
 
@@ -576,8 +576,7 @@ async function testeRevisaoRedesenho(browser) {
 
   /* Adulto: peso fora da faixa não gera resumo calculado; filtros rolam com a roda do mouse. */
   await page.click("#modoAdu"); await page.fill("#peso", "");
-  await page.locator("#grupos .btn", { hasText: /^Emergência$/ }).click();
-  await page.locator("#chips .chip", { hasText: /^Intubação e sedação$/ }).click();
+  await page.locator(".abrecat", { hasText: /^Intubação e sedação/ }).click();
   const semPeso = await page.locator("#rol").innerText();
   await page.fill("#peso", "20");
   const pesoRuim = await page.locator("#rol").innerText();
@@ -597,7 +596,7 @@ async function testeGruposAdulto(browser) {
   await page.click("#modoAdu");
   const g0 = await page.locator("#grupos .btn").allTextContents(), on0 = await page.locator("#grupos .btn.on").allTextContents();
   checa("Adulto: seletor com os dois grupos, abrindo em pronto-socorro geral", g0.join("|") === "PS geral e alta|Emergência" && on0.join("|") === "PS geral e alta", g0.join("|") + " / " + on0.join("|"));
-  await page.locator("#chips .chip", { hasText: /^Anti-infecciosos orais$/ }).click();
+  await page.locator(".abrecat", { hasText: /^Anti-infecciosos orais/ }).click();
   checa("classe de via oral a um clique, sem passar por 'Todos'", /^Amoxicilina/.test(await page.locator("#det h3").innerText()) && (await page.locator("#rol .it").count()) >= 20);
   await page.locator("#grupos .btn", { hasText: /^Emergência$/ }).click();
   const ce = await page.locator("#chips .chip").allTextContents();
@@ -720,7 +719,7 @@ async function testePendencias(browser) {
   await page.click("#modoFicha"); await page.fill("#f-busca-med", "dor"); await page.waitForTimeout(150);
   checa("busca da Ficha avisa quando há mais resultados", fb.mais === true && /mais resultados/i.test(await page.locator("#f-res").innerText()), (await page.locator("#f-res").innerText()).slice(-80));
   await page.click("#modoAdu");
-  await page.locator("#chips .chip", { hasText: /^Alergia$/ }).focus(); await page.keyboard.press("Enter");
+  await page.locator("button.abrecat", { hasText: /^Alergia/ }).focus(); await page.keyboard.press("Enter");
   checa("o foco fica na classe escolhida", await page.evaluate(() => document.activeElement.classList.contains("chip") && document.activeElement.classList.contains("on") && document.activeElement.textContent === "Alergia"));
   checa("pendências sem erro de JavaScript", erros.length === 0, erros.join(" | "));
   await page.close();
@@ -764,6 +763,7 @@ async function marcarTres(page) {
   await page.click("#modoAdu");
   for (const q of ["ibuprofeno", "amoxicilina", "tramadol oral"]) {
     await page.fill("#busca", q); await page.waitForTimeout(250);
+    if (!(await page.locator("#det").count())) await page.locator("#rol .it").first().click();   // celular: com dois nomes iguais, o cartão espera o toque
     await page.locator("#det button", { hasText: /receita/i }).first().click();
   }
   await page.fill("#busca", ""); await page.waitForTimeout(250);
@@ -773,7 +773,7 @@ async function testeRevisaoE1(browser) {
   let ctx = await browser.newPage({ viewport: { width: 910, height: 512 }, colorScheme: "light" });
   await ctx.goto("file://" + path.resolve(__dirname, "..", "index.html"));
   await marcarTres(ctx);
-  await ctx.click("#abrirRx");
+  await ctx.click("#abaRx");
   checa("ao abrir a receita em tela estreita a marca de várias partes continua", await ctx.evaluate(() => /multi/.test(document.getElementById("painel").className)));
   let ok = true; try { await ctx.locator("#rxExtras .rxParte .btn").last().click({ timeout: 4000 }); } catch (e) { ok = false; }
   await ctx.waitForTimeout(400);   // a cópia é assíncrona
@@ -830,8 +830,9 @@ async function testeRevisaoE1(browser) {
   checa("'Novo paciente' zera o contador da aba Ficha", /\(/.test(antes) && (await page.locator("#modoFicha").innerText()).trim() === "Ficha", antes + " → " + await page.locator("#modoFicha").innerText());
 
   /* M8: o foco acompanha o grupo e a classe escolhidos pelo teclado. */
+  await page.locator("button.abrecat", { hasText: /^Dor e febre/ }).click();
   await page.locator("#grupos button", { hasText: /Emerg/ }).focus(); await page.keyboard.press("Enter");
-  checa("o foco fica no grupo escolhido", await page.evaluate(() => { const a = document.activeElement; return !!a && a.parentNode.id === "grupos" && /Emerg/.test(a.textContent); }), await page.evaluate(() => document.activeElement.tagName + " " + document.activeElement.textContent));
+  checa("trocar de grupo volta às classes, com o foco na primeira do grupo", await page.evaluate(() => { const a = document.activeElement; return !!a && a.classList.contains("abrecat") && /^PCR/.test(a.textContent); }), await page.evaluate(() => document.activeElement.tagName + " " + document.activeElement.textContent));
   await page.locator("button.abrecat", { hasText: /^Sangramento/ }).focus(); await page.keyboard.press("Enter");
   checa("abrir uma classe pela tela 'Todos' leva o foco para a classe", await page.evaluate(() => { const a = document.activeElement; return !!a && a.classList.contains("chip") && a.classList.contains("on") && a.textContent === "Sangramento"; }), await page.evaluate(() => document.activeElement.tagName + " " + document.activeElement.textContent));
 
@@ -4731,7 +4732,144 @@ async function testeRevisaoGeral(browser) {
   await page.close();
 }
 
-const testes = [testeBase, testePS, testeConduta, testeMarcar, testeReceitaAdulto, testeDesempenho, testeFase2Dados, testeFase2Tela, testeFase2Emergencia, testeRevisaoFinal, testeDengue, testeRedesenho, testeRevisaoRedesenho, testeGruposAdulto, testeTema, testeReceitaPartes, testeNovoPaciente, testePendencias, testeMarcas, testeRevisaoE1, testeEscalas, testeMedsE2, testeRevisaoE2, testeNomeIcone, testeCriticos, testeEntradas, testeInfusoesTeto, testeEscalasCoerencia, testeDosesMedias, testeReceitaEditada, testeRevisao2, testeLote1, testeLote2, testeLote3, testeLote4, testeLote5, testeLote6, testeLote7, testeLote8, testeLote9, testeLote10, testeLote11, testeLote12, testeRevisaoGeral]
+/* ---------- Nova interface (dez/2026): ordem da busca, celular com abas embaixo, fixados e voltar ---------- */
+async function testeInterface(browser) {
+  const estado = p => p.evaluate(() => { const t = document.querySelector("#det h3"), on = document.querySelector(".it.on"), d = document.getElementById("det"); return { h3: t ? t.childNodes[0].data : null, on: on ? on.querySelector(".nm").textContent : null, junto: !!(on && d && on.nextSibling === d), atalhos: [].map.call(document.querySelectorAll(".atalho"), e => e.textContent), secoes: [].map.call(document.querySelectorAll("#rol h2"), e => e.textContent), itens: [].map.call(document.querySelectorAll("#rol .nm"), e => e.textContent) }; });
+  const busca = async (p, t) => { await p.fill("#busca", t); await p.waitForTimeout(230); return estado(p); };
+
+  /* Computador */
+  const { page, erros } = await abrir(browser, 1366);
+  await page.click("#modoAdu");
+  let e = await busca(page, "anafilaxia");
+  checa("'anafilaxia' abre a adrenalina IM, não a infusão", e.h3 === "Adrenalina — anafilaxia", JSON.stringify(e.itens.slice(0, 3)));
+  e = await busca(page, "adrenalina");
+  checa("'adrenalina': as três adrenalinas antes da noradrenalina", e.itens.slice(0, 3).every(n => /^Adrenalina/.test(n)) && e.itens.indexOf("Noradrenalina") > 2, e.itens.join(" | "));
+  e = await busca(page, "desonida");
+  checa("'desonida' vem antes da budesonida", e.itens[0] === "Desonida" && e.itens.some(n => /^Budesonida/.test(n)), e.itens.join(" | "));
+  e = await busca(page, "epinefrina");
+  checa("'epinefrina' traz primeiro as adrenalinas", e.itens.slice(0, 3).every(n => /^Adrenalina/.test(n)), e.itens.join(" | "));
+  for (const t of ["rocephin", "ceftriaxoma", "dipirna"]) {
+    e = await busca(page, t);
+    checa("erro de digitação '" + t + "': sugere o nome, com aviso e sem abrir o cartão", e.h3 === null && e.itens.some(n => /^(Ceftriaxona|Dipirona)/.test(n)) && /Nada com/.test(await page.locator("#lista .alert").innerText()), JSON.stringify(e));
+  }
+  await page.locator("#rol .it").first().click();
+  checa("tocar no nome parecido abre o cartão dele", (e = await estado(page)).h3 !== null && e.h3 === e.on, JSON.stringify(e));
+  e = await busca(page, "glasgow");
+  checa("nome de escala no Adulto oferece a aba Escalas", e.atalhos.length === 1 && /Escalas/.test(e.atalhos[0]), e.atalhos.join());
+  await page.locator(".atalho").click();
+  checa("o atalho abre as Escalas com a mesma busca", (await page.evaluate(() => modoApp)) === "esc" && (await page.locator("#rol .it").count()) >= 1);
+  await page.click("#modoPed"); await page.fill("#peso", "14"); await page.fill("#idade", "3");
+  e = await busca(page, "hiperglicemia");
+  checa("'hiperglicemia' nunca sugere a glicose da hipoglicemia", e.h3 === null && !e.itens.some(n => /hipoglicemia/i.test(n)), JSON.stringify(e));
+  e = await busca(page, "cefalotina");
+  checa("Pediatria: item que só existe no Adulto é apontado, sem sugerir parecido", e.h3 === null && e.itens.length === 0 && /Só na aba Adulto \(dose de adulto\): Cefalotina/.test(e.atalhos.join()), JSON.stringify(e));
+  await busca(page, "dipirona"); await page.click("#modoAdu");
+  checa("a busca acompanha a troca entre Pediatria e Adulto", (await page.inputValue("#busca")) === "dipirona" && /^Dipirona/.test((await estado(page)).h3));
+  await page.focus("#busca"); await page.keyboard.press("Escape");
+  checa("Esc limpa a busca", (await page.inputValue("#busca")) === "" && (await page.locator(".abrecat").count()) > 20);
+  await page.evaluate(() => document.activeElement.blur()); await page.keyboard.press("/");
+  checa("a tecla / leva à busca sem escrever a barra", await page.evaluate(() => document.activeElement.id === "busca" && document.activeElement.value === ""));
+  await busca(page, "dipirona"); await page.locator(".fixa").click(); await busca(page, "");
+  checa("a estrela põe o medicamento em Fixados, só pelo nome", (await page.locator(".casa .cel").first().innerText()) === "Dipirona injetável" && (await page.evaluate(() => Object.keys(window.localStorage).sort().join())) === "fixados", await page.locator(".casa").innerText().then(t => t.slice(0, 80)));
+  await page.click("#modoFicha");
+  checa("computador: a Ficha não ganha barra sobre os botões", !(await page.locator("#barra").isVisible()));
+  checa("nova interface no computador sem erro de JavaScript", erros.length === 0, erros.join(" | "));
+  await page.close();
+
+  /* Celular */
+  const m = await abrir(browser, 390), p = m.page;
+  await p.setViewportSize({ width: 390, height: 700 });
+  for (const w of [360, 375, 390, 440]) { await p.setViewportSize({ width: w, height: 700 }); for (const b of ["#modoPed", "#modoAdu"]) { await p.click(b); const h = await p.evaluate(() => [document.querySelector("header").offsetHeight, document.documentElement.scrollWidth - window.innerWidth]); checa("celular " + w + " px " + b + ": topo de até 125 px, sem rolagem lateral", h[0] <= 125 && h[1] <= 0, h.join()); } }
+  await p.setViewportSize({ width: 390, height: 700 });
+  const pequenos = await p.evaluate(() => [].filter.call(document.querySelectorAll("header button, .cel"), b => b.offsetHeight && b.offsetHeight < 44).map(b => b.textContent.trim() + " " + b.offsetHeight));
+  checa("celular: alvos de toque com 44 px ou mais", pequenos.length === 0, pequenos.join(" | "));
+  await p.click("#modoPed"); await p.fill("#peso", "14"); await p.fill("#idade", "3");
+  e = await busca(p, "ceftriaxona");
+  checa("celular: dois itens com o nome digitado, nenhum abre sozinho", e.h3 === null && e.itens.length >= 2, JSON.stringify(e));
+  await p.locator("#rol .it").nth(1).click(); e = await estado(p);
+  checa("celular: o cartão abre logo abaixo da linha tocada", e.junto && e.h3 === e.on, JSON.stringify(e));
+  const zoom = await p.evaluate(() => [].filter.call(document.querySelectorAll("select, input, textarea"), x => parseFloat(getComputedStyle(x).fontSize) < 16).map(x => x.id || x.className));
+  checa("celular: nenhum campo com letra menor que 16 px (o iPhone daria zoom)", zoom.length === 0, zoom.join());
+  await p.goBack(); await p.waitForTimeout(60); e = await estado(p);
+  checa("voltar fecha o cartão e mantém a busca", e.h3 === null && e.itens.length >= 2 && (await p.inputValue("#busca")) === "ceftriaxona", JSON.stringify(e));
+  await busca(p, "amoxicilina"); await p.locator("#rol .it").first().click(); await p.locator("#det .btn", { hasText: "+ Receita" }).click();
+  checa("celular: a aba Receita conta os itens", (await p.locator("#abaRx b").innerText()) === "1");
+  await p.click("#modoEsc"); await p.click("#abaRx");
+  checa("abrir a receita a partir das Escalas volta ao modo dos itens (Pediatria)", (await p.evaluate(() => modoApp)) === "ped" && (await p.locator("#rxTexto").isVisible()));
+  await p.goBack(); await p.waitForTimeout(60);
+  checa("voltar fecha a receita", !(await p.locator("#rxTexto").isVisible()));
+  await p.click("#abaRx"); await p.click("#fecharRx"); await p.waitForTimeout(60);
+  checa("Fechar fecha a receita", !(await p.locator("#rxTexto").isVisible()));
+  p.once("dialog", d => d.accept());
+  await p.click("#modoFicha"); await p.click("#novoM");
+  checa("'Novo' a partir da Ficha zera o contador da receita", (await p.locator("#abaRx b").count()) === 0 && (await p.inputValue("#peso")) === "");
+  await p.click("#modoAdu"); await p.locator(".abrecat", { hasText: /^Drogas vasoativas/ }).click();
+  checa("celular: a classe mostra a lista fechada", (await p.locator("#rol .it").count()) === 10 && (await p.locator("#det").count()) === 0);
+  await p.goBack(); await p.waitForTimeout(60);
+  checa("voltar da classe leva às classes", (await p.locator(".abrecat").count()) > 20 && (await p.evaluate(() => modoApp)) === "adu");
+  await p.evaluate(() => { fixados = { "A:Sulfametoxazol + trimetoprima injetável": 1 }; render(); });
+  await p.locator(".casa .cel").first().click(); await p.waitForTimeout(60);
+  const y = await p.evaluate(() => document.querySelector("#det h3").getBoundingClientRect().top);
+  checa("celular: o fixado abre com o cartão à vista", y > 100 && y < 350, String(y));
+  checa("nova interface no celular sem erro de JavaScript", m.erros.length === 0, m.erros.join(" | "));
+  await p.close();
+}
+
+/* O "voltar" e o "fechar" nunca podem mostrar o cartão de outro medicamento nem de outro paciente. */
+async function testeVoltar(browser) {
+  const m = await abrir(browser, 390), p = m.page; await p.setViewportSize({ width: 390, height: 700 });
+  const est = () => p.evaluate(() => { const t = document.querySelector("#det h3"), on = document.querySelector("#rol .it.on .nm"); return { h3: t ? t.childNodes[0].data : null, on: on ? on.textContent : null, modo: modoApp, cat: catAtual, q: $("busca").value, rx: painelAberto(), rot: $("rotModo").textContent, y: window.pageYOffset, casa: !!document.querySelector(".casa") }; });
+  const busca = async t => { await p.fill("#busca", t); await p.waitForTimeout(230); return est(); };
+  const voltar = async () => { await p.goBack(); await p.waitForTimeout(120); return est(); };
+  const it = n => p.locator("#rol .it").filter({ has: p.locator(".nm", { hasText: n }) }).first(), classe = n => p.locator(".abrecat", { hasText: n }).first();
+  const ok = (nome, c, e) => checa("voltar: " + nome, c, JSON.stringify(e));
+  let e = await est();
+  ok("a tela inicial da Pediatria só tem as classes, sem cartão aberto", e.casa && e.h3 === null, e);
+  await p.fill("#peso", "14"); await p.fill("#idade", "3");
+  await classe(/^Analgésicos/).click(); await it("Dipirona oral").click(); await busca("oseltamivir");
+  await p.click("#abaRx"); await p.click("#fecharRx"); await p.waitForTimeout(80); e = await est();
+  ok("fechar a receita mantém a busca e o cartão que estavam na tela", e.h3 === "Oseltamivir" && e.q === "oseltamivir" && !e.rx, e);
+  e = await voltar(); ok("depois da busca, volta à classe com o cartão que estava aberto nela", e.h3 === "Dipirona oral" && e.q === "" && /^Analg/.test(e.cat), e);
+  e = await voltar(); ok("o cartão fecha e a classe fica", e.h3 === null && /^Analg/.test(e.cat), e);
+  e = await voltar(); ok("da classe às classes", e.casa && e.cat === "Todos", e);
+  await busca("dipirona"); await it("Dipirona oral").click(); await it("Dipirona injetável").click(); await it("Dipirona injetável").click(); e = await est();
+  ok("tocar na linha aberta fecha, sem abrir o cartão anterior", e.h3 === null && e.on === null, e);
+  e = await voltar(); ok("um só toque depois de fechar já muda a tela", e.q === "" && e.casa, e);
+  await busca("dipirona"); await it("Dipirona oral").click(); await it("Dipirona injetável").click(); e = await voltar();
+  ok("com um cartão trocado por outro, volta à lista", e.h3 === null && e.q === "dipirona", e);
+  await busca("ceftriaxoma"); await p.click("#abaRx"); await p.click("#fecharRx"); e = await est();
+  ok("nome parecido continua fechado depois de abrir e fechar a receita", e.h3 === null && !e.rx, e);
+  await p.click("#modoAdu"); e = await est(); ok("o rótulo do cabeçalho segue a aba", e.rot === "Adulto", e);
+  await busca("ceftriaxona"); await it("Vancomicina").click(); e = await voltar();
+  ok("o item que só cita o termo fecha", e.h3 !== "Vancomicina" && e.on !== "Vancomicina", e);
+  await busca(""); await classe(/^Intubação/).click(); await it("Fentanil").click(); await it("Etomidato").click(); await p.fill("#peso", "70"); await p.click("#novoM");
+  e = await voltar(); ok("depois de 'Novo', nenhum cartão, busca nem peso do paciente anterior", e.h3 === null && e.q === "" && (await p.inputValue("#peso")) === "" && !e.rx, e);
+  await p.click("#modoPed"); await busca("cefalotina"); await p.locator(".atalho").first().click(); e = await est(); ok("o atalho leva ao Adulto", e.modo === "adu" && e.rot === "Adulto", e);
+  e = await voltar(); ok("do atalho volta à Pediatria com a busca", e.modo === "ped" && e.rot === "Pediatria" && e.q === "cefalotina", e);
+  await busca("glasgow"); await p.locator(".atalho").first().click(); e = await voltar(); ok("do atalho das Escalas volta à Pediatria", e.modo === "ped", e);
+  await p.click("#modoEsc"); await busca(""); await p.locator("#rol .it").nth(0).click(); await p.locator("#rol .it").nth(1).click(); await p.locator("#rol .it").nth(1).click(); e = await est();
+  ok("Escalas: tocar na linha aberta fecha, sem abrir a anterior", e.h3 === null, e);
+  /* Receita de adulto a partir das Escalas */
+  await p.click("#modoAdu"); await busca("ciclobenzaprina"); if ((await est()).h3 === null) await it("Ciclobenzaprina").click(); await p.locator("#det .btn", { hasText: "+ Receita" }).first().click();
+  await p.click("#modoPed"); await p.click("#modoEsc"); await p.click("#abaRx"); e = await est();
+  ok("receita com item de adulto abre na aba Adulto", e.modo === "adu" && e.rx && e.rot === "Adulto", e);
+  e = await voltar(); ok("da receita volta às Escalas", e.modo === "esc" && !e.rx, e);
+  await p.goForward(); await p.waitForTimeout(120); e = await est(); ok("avançar reabre a receita", e.rx && e.modo === "adu", e);
+  await p.click("#painel", { position: { x: 5, y: 5 } }); ok("tocar no fundo fecha a receita", !(await est()).rx, await est());
+  /* Rolagem */
+  await busca(""); await p.click("#modoAdu"); await p.evaluate(() => window.scrollTo(0, 500)); const y0 = (await est()).y; await classe(/^Analg/).evaluate(b => b.click()); e = await voltar();
+  ok("a rolagem da tela anterior volta", y0 > 300 && Math.abs(e.y - y0) < 40, [y0, e]);
+  /* Fixados: sobrevivem a recarregar; conteúdo estranho no navegador não quebra */
+  await busca("captopril"); if ((await est()).h3 === null) await it("Captopril").click(); await p.locator(".fixa").first().click(); await p.reload(); await p.click("#modoAdu");
+  checa("fixados voltam depois de recarregar", (await p.locator(".casa .cel").first().innerText()) === "Captopril", await p.locator(".casa .cel").first().innerText());
+  for (const v of ["5", "[]", '"x"', "{quebrado", "null"]) { await p.evaluate(v => window.localStorage.setItem("fixados", v), v); await p.reload(); await p.click("#modoAdu"); await busca("captopril"); if ((await est()).h3 === null) await it("Captopril").click(); await p.locator(".fixa").first().click(); checa("fixados com conteúdo inválido (" + v + "): a estrela funciona", (await p.evaluate(() => window.localStorage.getItem("fixados"))) === '{"A:Captopril":1}'); }
+  const calc = await p.evaluate(() => { trocarModo("adu"); abrirItem(ADULTO.filter(x => x.nome === "Captopril")[0]); return !!document.querySelector("#det .dose-cx"); });
+  checa("a dose do cartão fica no quadro de destaque", calc);
+  checa("voltar: sem erro de JavaScript", m.erros.length === 0, m.erros.join(" | "));
+  await p.close();
+}
+
+const testes = [testeBase, testePS, testeConduta, testeMarcar, testeReceitaAdulto, testeDesempenho, testeFase2Dados, testeFase2Tela, testeFase2Emergencia, testeRevisaoFinal, testeDengue, testeRedesenho, testeRevisaoRedesenho, testeGruposAdulto, testeTema, testeReceitaPartes, testeNovoPaciente, testePendencias, testeMarcas, testeRevisaoE1, testeEscalas, testeMedsE2, testeRevisaoE2, testeNomeIcone, testeCriticos, testeEntradas, testeInfusoesTeto, testeEscalasCoerencia, testeDosesMedias, testeReceitaEditada, testeRevisao2, testeLote1, testeLote2, testeLote3, testeLote4, testeLote5, testeLote6, testeLote7, testeLote8, testeLote9, testeLote10, testeLote11, testeLote12, testeRevisaoGeral, testeInterface, testeVoltar]
   .filter(t => !process.env.SO || process.env.SO.split(",").indexOf(t.name) >= 0);   // SO=testeX,testeY roda só esses
 
 (async () => {

@@ -348,6 +348,97 @@
     .extras .ct { display: inline; }
   }
   @media (min-width: 1500px) { h1 small { display: inline; } }
+
+  /* ===== Realce da dose, tela inicial em blocos e celular com abas embaixo (dez/2026) =====
+     A dose fica num quadro próprio logo abaixo do nome; nada do texto do cartão é escondido. */
+.dose-cx{background:var(--accent-soft);border:0!important;border-radius:14px;padding:14px 16px!important;margin:12px 0 10px!important}
+.dose-cx .line{padding:0;margin:0}
+.dose-cx .line .k,.dose-cx .line.fx .k{display:block;font-size:13px;color:var(--text);text-transform:none;letter-spacing:0;margin:0 0 1px}
+.dose-cx .line .v{display:block;text-align:left;font-size:17px;line-height:1.3;max-width:none}
+.dose-cx .line.big .v{font-size:21px;line-height:1.25}
+.dose-cx.calc{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));grid-gap:12px 18px}
+.dose-cx.calc .line{display:block}
+.dose-cx.calc .line.big{grid-column:1/-1;order:-1}
+.dose-cx.calc .line.big .v{font-size:32px;line-height:1.1;letter-spacing:-.01em}
+.dose-cx .line.fx+.line.fx{margin-top:9px}
+.dose-cx.inf .line:not(.fx) .v{font-size:19px}.dose-cx.inf .line.big:not(.fx) .v{font-size:24px}
+.dose-cx.inf .line:not(.fx) .k{display:inline;color:var(--text)}
+.vazio{color:var(--muted);padding:28px 16px;text-align:center}
+.dose-cx.inf .line:not(.fx){margin-top:8px}
+.card .btn.acao{background:var(--accent);color:var(--on-accent);min-height:44px}
+.card .btn.acao:hover{background:var(--accent)}
+.card .btn.acao.on{background:transparent;color:var(--accent)}
+.card.med h3{padding-right:44px;position:relative}
+.fixa{position:absolute;right:-8px;top:-8px;width:44px;height:44px;border:0;background:transparent;color:var(--muted);font-size:22px;line-height:1;cursor:pointer;border-radius:10px}
+.fixa:hover{background:var(--card-2)}.fixa.on{color:var(--accent)}
+#rol h2.menor{border-top:1px solid var(--line);margin-top:6px;text-transform:none;letter-spacing:0;font-weight:500}
+.it.on .rs{color:var(--text)}
+.atalho{display:block;width:100%;text-align:left;margin:0 0 10px;min-height:44px}
+.casa h2{font-size:14px;text-transform:none;letter-spacing:0;color:var(--text);margin:18px 2px 8px}
+.casa h2:first-child{margin-top:2px}
+.grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(196px,1fr));grid-gap:8px}
+.cel{display:flex;align-items:center;justify-content:space-between;min-height:48px;padding:7px 12px;text-align:left;font:inherit;font-size:14.5px;font-weight:600;line-height:1.2;color:var(--text);background:var(--card);border:1px solid var(--line);border-radius:12px;cursor:pointer}
+.cel.abrecat{margin:0}
+.cel:hover{background:var(--card-2);border-color:var(--hover-line)}
+.cel:active{transform:scale(.98)}
+.cel span{font-weight:400;font-size:13px;color:var(--muted);margin-left:8px}
+.casa .emerg .cel{background:var(--accent-soft);border-color:transparent}
+.dicafix{font-size:13.5px;color:var(--muted);margin:0 2px}
+#abaRx,#rotModo{display:none}
+.modo svg{display:none}
+#rol h2.menor:first-child{border-top:0;margin-top:0}
+.dose-cx.inf .line:not(.fx):not(.ent){display:block}
+.dose-cx.inf .line:not(.fx):not(.ent) .k{display:block}
+@media(min-width:980px){
+ body.semchips .filtros{display:none}
+ .card.med{max-width:980px}
+}
+@media(min-width:980px){.modo #modoEsc{border-radius:0 10px 10px 0}.dose-cx.calc{grid-template-columns:repeat(auto-fit,minmax(165px,1fr))}#temaM{display:none!important}}
+@media(max-width:979px){
+ header{padding-bottom:7px}
+ h1,.extras,#barra,body.temrx #barra{display:none!important}
+ .inputs{margin:0 -4px}
+ #rotModo{display:flex;align-items:center;order:0;margin:3px 4px;padding:0 10px;border-radius:10px;background:var(--accent);color:var(--on-accent);font-size:13px;font-weight:700}
+ #campoPeso{flex:1 1 62px;order:1}#campoIdade{flex:1 1 100px;order:2}
+ #rotModo{padding:0 8px;font-size:12.5px}
+ #campoPeso,#campoIdade{display:block;position:relative;padding:15px 2px 0 6px}
+ #campoPeso label,#campoIdade label{position:absolute;left:10px;top:4px;font-size:11.5px;line-height:1.1}
+ #campoPeso input,#campoIdade input,#campoIdade select{padding:2px 4px 3px}
+ #peso{min-width:50px}#idade{min-width:36px}
+ #novoM{order:3;margin:3px 4px;padding:0 12px;min-height:44px}
+ .field.busca{order:4}
+ .field{min-height:44px}
+ body.adulto #campoPeso{flex-grow:1}
+ .modo{position:fixed;left:0;right:0;bottom:0;margin:0;z-index:7;background:var(--card);border-top:1px solid var(--line);padding:4px 4px calc(4px + env(safe-area-inset-bottom))}
+ .modo .btn,.modo .btn:first-child,.modo .btn:last-child{flex:1 1 0;min-width:0;border:0;border-radius:10px;padding:5px 0 4px;min-height:50px;font-size:12px;color:var(--muted);background:transparent;position:relative}
+ .modo .btn.on{background:var(--accent-soft);color:var(--accent)}
+ .modo .btn.on:hover{background:var(--accent-soft);box-shadow:none;filter:none}
+ .modo svg{display:block;margin:0 auto 2px;width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+ #abaRx{display:block}
+ #abaRx.cheia{color:var(--accent)}
+ #abaRx b{position:absolute;top:3px;left:calc(50% + 6px);min-width:18px;height:18px;border-radius:9px;background:var(--accent);color:var(--on-accent);font-size:11.5px;line-height:18px}
+ .layout,body.temrx .layout{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+ #escRes{bottom:calc(68px + env(safe-area-inset-bottom))}
+ .filtros{display:none}
+ body.adulto:not(.temrx) #painel.aberto{display:flex!important}
+ body.fichamodo #barra,body.fichamodo.temrx #barra{display:block!important;bottom:calc(58px + env(safe-area-inset-bottom));padding:8px 14px}
+ body.fichamodo .layout{padding-bottom:calc(150px + env(safe-area-inset-bottom))!important}
+ .migalha{display:flex;align-items:center;margin:0 0 8px}
+ .migalha .btn{min-height:44px}
+ .migalha strong{margin-left:12px}
+ .grade{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .cel{font-size:14px}
+ select,input,textarea,.card select,.bloco select,#rxTexto,.rxParte textarea,details.prompt textarea{font-size:16px!important}
+ .card .btn,.bloco .btn,.op,.ck,.chip,#painel .btn{min-height:44px}
+ .it{min-height:52px;padding:7px 12px}
+ #det .card.med{padding:14px}
+ #rol #det{padding:6px 6px 8px}
+ #det .card.med h3{margin-bottom:6px}
+ .apres{margin-bottom:6px}
+ .alert{padding:7px 12px;font-size:13.5px}
+ body.escalas .filtros{display:flex}body.escalas .chips{display:flex}
+}
+@media(min-width:980px){#novoM,.migalha{display:none}}
 </style>
 </head>
 <body class="ped">
@@ -356,16 +447,16 @@
     <div class="topo">
       <h1 title="Dose e Conduta"><svg class="logo" aria-hidden="true" focusable="false" width="26" height="26" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><linearGradient id="icb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b2632"/><stop offset="1" stop-color="#0e1318"/></linearGradient><linearGradient id="icg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6db3ff"/><stop offset="1" stop-color="#5fd4c4"/></linearGradient></defs><rect width="64" height="64" rx="14" fill="url(#icb)"/><path d="M32 8C32 8 49 27 49 39a17 17 0 0 1-34 0C15 27 32 8 32 8z" fill="url(#icg)"/><path d="M32 30v17M23.5 38.5h17" stroke="#0e1318" stroke-width="5" stroke-linecap="round"/></svg><span class="nomeApp">Dose e Conduta</span> <small>revisadas em 21/12/2026</small></h1>
       <div class="modo" role="group" aria-label="Seção">
-        <button class="btn on" id="modoPed" type="button">Pediatria</button>
-        <button class="btn" id="modoAdu" type="button">Adulto</button>
-        <button class="btn" id="modoFicha" type="button">Ficha</button>
-        <button class="btn" id="modoEsc" type="button">Escalas</button>
+        <button class="btn on" id="modoPed" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="4.5"/><path d="M10.4 9.6q1.6 1.4 3.2 0M5 21c0-4 3-6 7-6s7 2 7 6"/></svg><span>Pediatria</span></button>
+        <button class="btn" id="modoAdu" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="3.6"/><path d="M4.5 21v-2.5c0-3.3 3-5 7.5-5s7.5 1.7 7.5 5V21"/></svg><span>Adulto</span></button>
+        <button class="btn" id="modoFicha" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM9.5 11h6M9.5 15h6"/></svg><span>Ficha</span></button>
+        <button class="btn" id="modoEsc" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18a8.5 8.5 0 1 1 16 0M12 16l4-5"/></svg><span>Escalas</span></button><button class="btn" id="abaRx" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4H5v17h14V4h-2M8.5 2.5h7v3.5h-7zM9 11h6M9 15h4"/></svg><span>Receita</span></button>
       </div>
       <div class="extras">
         <button class="btn" id="novoPac" type="button" title="Novo paciente: limpa peso, idade, busca, receita e ficha"><span class="lg">Novo paciente</span><span class="ct">Novo</span></button>
         <button class="btn" id="tema" type="button"></button>
       </div>
-      <div class="inputs">
+      <div class="inputs"><span id="rotModo">Pediatria</span>
       <div class="field" id="campoPeso">
         <label for="peso">Peso (kg)</label>
         <input id="peso" type="text" inputmode="decimal" placeholder="—" autocomplete="off" autofocus>
@@ -377,6 +468,7 @@
           <select id="idadeUn" aria-label="Unidade da idade"><option value="a">anos</option><option value="m">meses</option></select>
         </div>
       </div>
+      <button class="btn" id="novoM" type="button" aria-label="Novo paciente">Novo</button>
       <div class="field busca">
         <label for="busca">Buscar medicamento</label>
         <input id="busca" type="search" placeholder="ex.: amoxicilina" autocomplete="off">
@@ -395,6 +487,7 @@
     <div id="alertas"></div>
     <div id="lista"></div>
     <footer>
+      <button class="btn" id="temaM" type="button" style="display:block;margin:0 0 12px;min-height:44px">Trocar tema claro/escuro</button>
       Ferramenta de apoio para médicos. Não substitui bula, protocolo institucional nem julgamento clínico.
       Na seção de adulto, confira sempre a diluição realmente preparada: a vazão calculada só vale para o preparo indicado no cartão.
       Confira sempre a concentração do frasco ou da ampola em mãos, a indicação, a função renal e hepática e alergias.
@@ -5192,7 +5285,7 @@ function addConduta(texto) {
 /* Mostra na aba Ficha quantos itens a conduta já tem. */
 function rotuloFicha() {
   const n = itensConduta().length;
-  $("modoFicha").textContent = n > 1 ? "Ficha (" + n + ")" : "Ficha";
+  $("modoFicha").lastElementChild.textContent = n > 1 ? "Ficha (" + n + ")" : "Ficha";
 }
 /* Procura medicamentos de adulto com linha de prescrição. Devolve [{ item, nome, linha }]; linha nula = falta o peso. */
 function buscarPS(texto, w) {
@@ -5460,6 +5553,7 @@ function abrirPrimeiro(q, planos) {
     itens.filter(x => t.split(" ").filter(p => LIGACAO.indexOf(p) < 0).every(p => inicio(x.m.nome, p) || sin(p).some(y => inicio(x.m.nome, y))))[0] || planos[0];
 }
 const problemasPed = nome => PROBLEMAS_PED.filter(p => p[1].indexOf(nome) >= 0).map(p => p[0]).join(" ");
+Object.assign(APELIDOS, { iot: ["intubacao"], hnf: ["heparina"] });
 function limpaBusca(t) { return semAcento(t || "").replace(/[^a-z0-9,.%]+/g, " ").trim(); }
 function casaBusca(q, nome, resto, marcas) {
   if (!q || !q.trim()) return true;
@@ -5467,7 +5561,7 @@ function casaBusca(q, nome, resto, marcas) {
   if (!termos.length) return false;   // só sinais: nada a procurar
   const cheios = termos.filter(t => LIGACAO.indexOf(t) < 0), frase = FRASES.get(cheios.join(" "));
   if (frase) return frase.some(x => casaBusca(x, nome, resto, marcas));
-  const n = " " + limpaBusca(nome) + " ", r = " " + limpaBusca(resto) + " ", mk = " " + limpaBusca(marcas);
+  const n = " " + limpaBusca(nome) + " ", r = " " + limpaBusca(resto) + " ", mk = " " + limpaBusca(marcas), sin = x => Object.prototype.hasOwnProperty.call(APELIDOS, x) ? APELIDOS[x] : [];
   /* Nome comercial digitado inteiro ("neo mistatin", "verutex b", "omcilon-a orabase"): vale a frase, mesmo com palavra de 1 a 3 letras. */
   if (termos.length > 1 && termos.join(" ").length >= 4 && mk.indexOf(" " + termos.join(" ")) >= 0) return true;
   if (cheios.length) termos = cheios;
@@ -5855,6 +5949,32 @@ const MARCAS = {
 /* MARCAS-FIM */
 const marcasDe = m => m.marcas || MARCAS[m.nome] || [];   // `marcas` no item: quando a Pediatria e o adulto têm o mesmo nome e formas diferentes
 const textoItem = m => (m.apres || "") + " " + (m.ind || "") + " " + (m.aps || []).map(x => x.rot).join(" ") + " " + (m.via || "") + " " + (m.cat || "") + (ehChaveAdulto(chave(m)) ? "" : " " + problemasPed(m.nome));
+/* Ordem dos resultados: 0-2 = o nome (ou a marca) é o que foi digitado; 3-4 = o termo só aparece na indicação ou na classe. */
+function notaBusca(q, nome, marcas) {
+  const t = limpaBusca(q), ts = t.split(" ").filter(Boolean), n = limpaBusca(nome), ws = n.split(" "), mk = " " + limpaBusca(marcas), sin = x => Object.prototype.hasOwnProperty.call(APELIDOS, x) ? APELIDOS[x] : [];
+  if (n.indexOf(t) === 0) return 0;
+  if (ts.every(x => ws.some(p => p.indexOf(x) === 0))) return 1;
+  if (t.length >= 4 && mk.indexOf(" " + t) >= 0) return 2;
+  if (ts.some(x => sin(x).some(a => n.indexOf(a) === 0))) return 2;
+  if (ts.some(x => sin(x).some(a => (" " + n).indexOf(" " + a) >= 0))) return 3;
+  return 4;
+}
+function distancia(a, b) {
+  const d = []; for (let i = 0; i <= a.length; i++) { d[i] = [i]; for (let j = 1; j <= b.length; j++) d[i][j] = i ? Math.min(d[i-1][j] + 1, d[i][j-1] + 1, d[i-1][j-1] + (a[i-1] === b[j-1] ? 0 : 1), i > 1 && j > 1 && a[i-1] === b[j-2] && a[i-2] === b[j-1] ? d[i-2][j-2] + 1 : 99) : j; }
+  return d[a.length][b.length];
+}
+function parecidos(q) {
+  const t = limpaBusca(q); if (t.length < 5) return [];
+  const lim = t.length >= 8 ? 2 : 1, op = (a, b) => /^hiper/.test(a) && /^hipo/.test(b);   // hiper e hipo nunca são "parecidos"
+  return listaAtual().map(m => ({ m: m, d: Math.min.apply(null, limpaBusca(m.nome + " " + marcasDe(m).join(" ")).split(" ").filter(p => p.length >= 5).map(p => op(t, p) || op(p, t) ? 99 : distancia(t, p)).concat(99)) })).filter(x => x.d <= lim).sort((a, b) => a.d - b.d).map(x => x.m);
+}
+/* Fixados: só nomes de medicamentos, guardados neste navegador; nada do paciente. */
+let fixados = {}; try { const f = JSON.parse(window.localStorage.getItem("fixados") || "{}"); if (f && typeof f === "object" && !Array.isArray(f)) fixados = f; } catch (e) {}
+function alternaFixo(id) { if (fixados[id]) delete fixados[id]; else fixados[id] = 1; try { window.localStorage.setItem("fixados", JSON.stringify(fixados)); } catch (e) {} }
+function abrirItem(m) { navegar(() => { catAtual = m.cat; if (modoApp === "adu") grupoAdu = ehEmerg(m.cat) ? "emerg" : "geral"; montarChips(); recomecarLista(); selItem[modoApp] = chave(m); aberto = true; focoNaLista = true; medirCabecalho(); render(); }); }
+let aberto = false;   // celular: há um item aberto por toque?
+let ultimoMed = "ped";
+const buscaDe = { med: "", esc: "" };
 function contaSel() { return Object.keys(selecionados).length; }
 /* As chaves de receita dos itens de adulto começam por "A:"; as de Pediatria (medicamentos e tópicos) são o próprio nome. */
 const ehChaveAdulto = k => /^A:/.test(k);
@@ -5866,11 +5986,12 @@ function lerEntradas() {
 }
 
 function escolherCat(c) {
+  navegar(() => {
   catAtual = c; recomecarLista();
   if (modoApp === "adu" && c !== "Todos") grupoAdu = ehEmerg(c) ? "emerg" : "geral";   // aberta pela tela de classes: o topo acompanha
   montarChips();
   medirCabecalho();
-  render();
+  render(); });
 }
 
 function montarChips() {
@@ -5880,7 +6001,7 @@ function montarChips() {
     const b = el("button", "btn" + (g[0] === grupoAdu ? " on" : ""), g[1]);
     b.type = "button";
     b.onclick = () => { grupoAdu = g[0]; catAtual = "Todos"; $("busca").value = ""; recomecarLista(); montarChips(); medirCabecalho(); render();
-      const on = document.querySelector("#grupos .btn.on"); if (on) on.focus(); };   // o foco acompanha o grupo escolhido
+      const cel = document.querySelector(g[0] === "emerg" ? ".casa .emerg .abrecat" : ".casa .geral .abrecat"); if (cel) cel.focus(); };   // o foco acompanha o grupo escolhido
     gr.appendChild(b);
   });
   cats().forEach(c => {
@@ -5943,7 +6064,7 @@ function blocoInfusao(m, w, pesoOk, aoMudar) {
   };
   campo.addEventListener("input", atualiza); atualiza();
   const esq = el("span", "k"); esq.appendChild(rot); esq.appendChild(campo);
-  ln.appendChild(esq); ln.appendChild(saida); box.appendChild(ln);
+  ln.className += " ent"; ln.appendChild(esq); ln.appendChild(saida); box.appendChild(ln);
   return box;
 }
 
@@ -6094,6 +6215,17 @@ function cartao(m0, w, i, pesoOk) {
 
   if (m.obs || m.obsAp) { const c = el("div", "cuid"); c.appendChild(el("div", "rot", "Cuidados")); c.appendChild(el("div", "obs", [m.obs, m.obsAp].filter(Boolean).join(" "))); card.appendChild(c); }
   if (m.sus || m.fonte || m.nv) card.appendChild(el("div", "fonte", [m.sus ? "SUS: " + m.sus : "", m.fonte ? "Fonte: " + m.fonte : "", m.nv ? "Não verificado em fonte: " + m.nv : ""].filter(Boolean).join(" ")));
+  return arrumarCartao(card, m0);
+}
+/* Só muda a ordem e o realce: nenhum texto do cartão é criado, cortado ou retirado. */
+function arrumarCartao(card, m0) {
+  [].forEach.call(card.querySelectorAll(":scope > .res"), d => { d.classList.add("dose-cx"); if (!d.classList.contains("inf") && !d.querySelector(".line.fx")) d.classList.add("calc"); });
+  const fim = card.querySelector(":scope > .cuid") || card.querySelector(":scope > .fonte");
+  [".obs.ind", ".marcas"].forEach(c => { const x = card.querySelector(":scope > " + c); if (x) card.insertBefore(x, fim); });
+  [].forEach.call(card.querySelectorAll(".bloco > .btn"), b => b.classList.add("acao"));
+  const id = chave(m0), st = el("button", "fixa" + (fixados[id] ? " on" : ""), fixados[id] ? "★" : "☆"); st.type = "button";
+  st.title = fixados[id] ? "Tirar dos fixados" : "Fixar na tela inicial"; st.setAttribute("aria-label", st.title); st.setAttribute("aria-pressed", String(!!fixados[id]));
+  st.onclick = () => { alternaFixo(id); render(); }; card.querySelector("h3").appendChild(st);
   return card;
 }
 
@@ -6114,7 +6246,7 @@ let focoNaLista = false;   // devolver o foco ao item escolhido depois de redese
 let rolagemLista = 0;      // posição de rolagem da lista, preservada entre desenhos
 let listaNova = false;     // busca, categoria ou modo mudaram: a lista recomeça do topo
 /* Uma lista diferente (busca ou categoria nova) abre no primeiro item. */
-function recomecarLista() { delete selItem[modoApp]; listaNova = true; }
+function recomecarLista() { aberto = false; delete selItem[modoApp]; listaNova = true; }
 const telaEstreita = () => window.innerWidth < 980;
 
 /* Setas para cima e para baixo percorrem a lista. */
@@ -6125,11 +6257,12 @@ function teclaLista(ev) {
   if (!a || !a.classList || !a.classList.contains("it")) return;
   const its = Array.prototype.slice.call(document.querySelectorAll("#rol .it")), k = its.indexOf(a) + (ev.key === "ArrowDown" ? 1 : -1);
   if (k < 0 || k >= its.length) return;
-  ev.preventDefault();
+  ev.preventDefault(); aberto = true;
   selItem[modoApp] = its[k].getAttribute("data-id"); focoNaLista = true; render();
 }
 
 function render() {
+  temBusca = !!$("busca").value.trim();
   if (modoApp === "ficha") { atualizarFicha(); return; }
   if (modoApp === "esc") { renderEscalas(); return; }
   const e = lerEntradas(), w = e.w, i = e.i;
@@ -6149,7 +6282,6 @@ function render() {
   if (!ped && w != null && w < 30) alertas.appendChild(el("div", "alert danger", "Modo adulto com peso < 30 kg: confira o peso. Para crianças, use o modo Pediatria."));
   const pesoOk = w != null && w >= (ped ? 3 : 30) && w <= (ped ? 150 : 300);   // fora da faixa do modo, nada é calculado
   if (ped && pesoOk && i == null) alertas.appendChild(el("div", "alert warn", "Informe a idade: vários tetos e doses dependem dela (oseltamivir, prednisolona, adrenalina, anti-histamínicos e outros)."));
-  if (!ped && !pesoOk && !alertas.children.length) alertas.appendChild(el("div", "alert warn", "Doses fixas já aparecem. Digite o peso para as doses por kg e para a vazão das infusões por kg."));
 
   const lista = $("lista");
   rolagemLista = listaNova || !$("rol") ? 0 : $("rol").scrollTop;
@@ -6160,22 +6292,20 @@ function render() {
   lista.textContent = "";
   let total = 0;
 
-  const soCategorias = !ped && catAtual === "Todos" && !q;   // lista grande: abre uma categoria por vez
+  const soCategorias = catAtual === "Todos" && !q && (!ped || telaEstreita());   // lista grande: abre uma categoria por vez
+  document.body.classList.toggle("semchips", !!q || soCategorias);
   if (soCategorias) {
-    const blocos = [["Pronto-socorro geral e alta", catsMed().filter(c => !ehEmerg(c)), "Medicamentos de uso comum no pronto-socorro e na alta, com a linha para a conduta e o texto da receita."],
-                    ["Emergência", CATS_EMERG, "Drogas de emergência, com preparo, infusão e a linha para a conduta."]];
-    if (grupoAdu === "emerg") blocos.reverse();
-    blocos.forEach((g, k) => {
-      if (!g[1].length) return;
-      lista.appendChild(el("h2", null, g[0]));
-      const card = el("div", "card");
-      card.appendChild(el("div", "apres", g[2] + (k === 0 ? " Escolha uma classe ou digite na busca o nome do medicamento ou a indicação." : "")));
-      g[1].forEach(cat => {
-        const n = listaAtual().filter(m => m.cat === cat).length, bt = el("button", "btn abrecat", cat + " (" + n + ")");
-        bt.type = "button"; bt.onclick = () => { escolherCat(cat); const on = document.querySelector("#chips .chip.on"); if (on) on.focus(); }; card.appendChild(bt); total += n;
-      });
-      lista.appendChild(card);
-    });
+    const casa = el("div", "casa"), fx = listaAtual().filter(m => fixados[chave(m)]);
+    const grade = (tit, cls, itens) => { casa.appendChild(el("h2", null, tit)); const g = el("div", "grade " + cls); itens.forEach(x => { const b = el("button", "cel" + (x[1] != null || x[0] === DOMI ? " abrecat" : ""), x[0]); b.type = "button"; if (x[1] != null) b.appendChild(el("span", null, x[1])); b.onclick = x[2]; g.appendChild(b); }); casa.appendChild(g); };
+    const classe = c => { const n = c === DOMI ? null : c === "Tópicos" ? TOPICOS.length : listaAtual().filter(m => m.cat === c).length; total += n || 0; return [c, n, () => { escolherCat(c); window.scrollTo(0, 0); const on = document.querySelector("#chips .chip.on"); if (on) on.focus(); }]; };
+    if (fx.length) grade("Fixados", "", fx.map(m => [m.nome, null, () => abrirItem(m)]));
+    else { casa.appendChild(el("h2", null, "Fixados")); casa.appendChild(el("p", "dicafix", "Toque na estrela ☆ de um cartão para deixá-lo aqui, a um toque.")); }
+    if (ped) grade("Classes", "", cats().filter(c => c !== "Todos").map(classe));
+    else { grade("Emergência", "emerg", CATS_EMERG.map(classe)); grade("Pronto-socorro geral e alta", "geral", catsMed().filter(c => !ehEmerg(c)).map(classe)); }
+    lista.appendChild(casa);
+  } else if (!q && telaEstreita()) {
+    const mg = el("div", "migalha"), b = el("button", "btn", "‹ Classes"); b.type = "button"; b.onclick = () => { escolherCat("Todos"); window.scrollTo(0, 0); };
+    mg.appendChild(b); mg.appendChild(el("strong", null, catAtual)); lista.appendChild(mg);
   }
   /* Lista à esquerda (um item por medicamento) e, à direita, o cartão do item escolhido. */
   const grupos = [];
@@ -6185,21 +6315,54 @@ function render() {
       (!q || casaBusca(q, m.nome, textoItem(m), marcasDe(m).join(" "))));
     if (itens.length) grupos.push({ cat: cat, itens: itens.map(m => ({ id: chave(m), m: m })) });
   });
-  const topicos = ped && (catAtual === "Todos" || catAtual === DOMI || catAtual === "Tópicos") ? TOPICOS.filter(t => !q || casaBusca(q, t[0], t[1], (MARCAS[t[0]] || []).join(" "))) : [];
+  /* Pediatria no computador: os fixados abrem a lista. */
+  if (ped && !q && !soCategorias && catAtual === "Todos") {
+    const f = []; grupos.forEach(g => { g.itens = g.itens.filter(x => { if (fixados[x.id]) { f.push(x); return false; } return true; }); });
+    for (let k = grupos.length - 1; k >= 0; k--) if (!grupos[k].itens.length) grupos.splice(k, 1);
+    if (f.length) grupos.unshift({ cat: "Fixados", itens: f });
+  }
+  const topicos = ped && !soCategorias && (catAtual === "Todos" || catAtual === DOMI || catAtual === "Tópicos") ? TOPICOS.filter(t => !q || casaBusca(q, t[0], t[1], (MARCAS[t[0]] || []).join(" "))) : [];
   if (topicos.length) grupos.push({ cat: "Tópicos", itens: [{ id: "__topicos" }] });
+  /* Busca: primeiro o que tem o nome digitado, depois o que só o cita. */
+  let nNome = 0, aprox = false, preferido = null;
+  if (q) {
+    let ach = grupos.reduce((a, g) => a.concat(g.itens), []);
+    const outra = ach.length ? [] : (ped ? ADULTO : MEDS).filter(m => notaBusca(q, m.nome, marcasDe(m).join(" ")) <= 2);
+    if (outra.length) { const b = el("button", "btn atalho", "Só na aba " + (ped ? "Adulto (dose de adulto)" : "Pediatria (dose por peso)") + ": " + outra.slice(0, 3).map(m => m.nome).join(", ") + " ›"); b.type = "button"; b.onclick = () => navegar(() => trocarModo(ped ? "adu" : "ped")); lista.appendChild(b); total++; }
+    if (!ach.length && !outra.length) { ach = parecidos(q).map(m => ({ id: chave(m), m: m })); aprox = ach.length > 0; }
+    ach.forEach((x, k) => { x.nota = aprox ? 4 : x.m ? notaBusca(q, x.m.nome, marcasDe(x.m).join(" ")) : topicos.some(t => limpaBusca(t[0]).indexOf(limpaBusca(q)) >= 0 || (limpaBusca(q).length >= 4 && (" " + limpaBusca((MARCAS[t[0]] || []).join(" "))).indexOf(" " + limpaBusca(q)) >= 0)) ? 2 : 5; x.k = k; });
+    ach.sort((a, b) => a.nota - b.nota || a.k - b.k);
+    const pn = ach.filter(x => x.nota <= 2), ct = ach.filter(x => x.nota > 2); nNome = pn.length;
+    /* O item de 1ª escolha para o que foi digitado (ver `abrirPrimeiro`) encabeça a lista. */
+    preferido = aprox || !ach.length ? null : abrirPrimeiro(q, pn.concat(ct));
+    if (preferido) { [pn, ct].forEach(l => { const k = l.indexOf(preferido); if (k >= 0) l.splice(k, 1); }); (pn.length || preferido.nota <= 2 ? pn : ct).unshift(preferido); }
+    grupos.length = 0;
+    if (pn.length) grupos.push({ cat: "Resultados", itens: pn, nome: true });
+    if (ct.length) grupos.push({ cat: aprox ? "Nomes parecidos" : pn.length ? "Também citam “" + $("busca").value.trim() + "”" : "Indicação ou classe com “" + $("busca").value.trim() + "”", itens: ct, menor: true });
+    if (aprox) lista.appendChild(el("div", "alert warn", "Nada com “" + $("busca").value.trim() + "”. Confira se é um destes nomes parecidos."));
+    const es = ESCALAS.filter(e => limpaBusca(q).length >= 3 && (" " + limpaBusca(e.nome + " " + e.sigla)).indexOf(" " + limpaBusca(q)) >= 0);
+    if (es.length) { const b = el("button", "btn atalho", "Ver em Escalas: " + es.map(e => e.sigla || e.nome).slice(0, 3).join(", ") + " ›"); b.type = "button"; b.onclick = () => navegar(() => { buscaDe.esc = $("busca").value; trocarModo("esc"); }); lista.appendChild(b); total++; }
+  }
   const planos = grupos.reduce((a, g) => a.concat(g.itens), []);
   if (planos.length) {
+    if (!preferido) preferido = planos[0];
     total += planos.filter(x => x.m).length + topicos.length;
-    const atual = planos.filter(x => x.id === selItem[modoApp])[0] || abrirPrimeiro(q, planos);
+    /* No celular, a escolha anterior só vale com o cartão aberto; e cartão nenhum fica aberto se o item saiu da lista. */
+    const escolhido = aberto || !telaEstreita() ? planos.filter(x => x.id === selItem[modoApp])[0] : null;
+    if (!escolhido) aberto = false;
+    const atual = escolhido || preferido;
+    /* Nome parecido nunca abre sozinho. No celular, só abre sozinho quando há um único medicamento com o nome digitado;
+       com dois ou mais, o cartão abre logo abaixo da linha tocada, para não parecer de outro item. */
+    const mostra = aberto || (!aprox && (!telaEstreita() || planos.length === 1 || (nNome === 1 && atual.nota <= 2)));
     selItem[modoApp] = atual.id;
     const md = el("div", "md"), rol = el("div"), det = el("div"); rol.id = "rol"; det.id = "det";
     const marcado = m0 => !!selecionados[chave(m0)] || (m0.aps || []).some((ap, k) => selecionados[chave(m0) + "|" + k]);
     let linhaAtual = null;
     grupos.forEach(g => {
-      const t = el("h2", null, g.cat); t.setAttribute("data-n", g.itens.length > 1 ? g.itens.length : ""); if (g.itens.length < 2) t.removeAttribute("data-n");
+      const t = el("h2", g.menor ? "menor" : null, g.cat); t.setAttribute("data-n", g.itens.length > 1 ? g.itens.length : ""); if (g.itens.length < 2) t.removeAttribute("data-n");
       rol.appendChild(t);
       g.itens.forEach(x => {
-        const b = el("button", "it" + (x === atual ? " on" : "")), l1 = el("span", "l1"), nm = el("span", "nm", x.m ? x.m.nome : "Tópicos, nasais e soro para inalação");
+        const b = el("button", "it" + (x === atual && mostra ? " on" : "")), l1 = el("span", "l1"), nm = el("span", "nm", x.m ? x.m.nome : "Tópicos, nasais e soro para inalação");
         b.type = "button"; b.setAttribute("data-id", x.id);
         const esq = el("span", "esq"); esq.appendChild(nm);
         if (x.m ? marcado(x.m) : topicos.some(t => selecionados[t[0]])) esq.appendChild(el("span", "mk", "✓ na receita"));
@@ -6207,9 +6370,9 @@ function render() {
         if (x.m) { const v = efetivo(x.m).via; l1.appendChild(el("span", "via " + viaClasse(v), v)); }
         b.appendChild(l1);
         const rd = x.m ? resumoDose(x.m, w, i, pesoOk) : { txt: "sem cálculo por peso" }, rs = el("span", "rs" + (rd.alerta ? " alerta" : ""), rd.txt);
-        rs.title = rd.txt; b.appendChild(rs);
+        rs.title = rd.txt; if (q && x.m && !rd.alerta) rs.appendChild(el("span", "cl", " · " + x.m.cat)); b.appendChild(rs);
         b.tabIndex = x === atual ? 0 : -1;   // só o item escolhido entra na ordem do Tab; as setas percorrem os demais
-        b.onclick = () => { selItem[modoApp] = x.id; focoNaLista = true; render(); };
+        b.onclick = () => { if (telaEstreita() && mostra && x.id === selItem[modoApp]) { if (aberto) { aberto = false; render(); } return; } const abre = () => { selItem[modoApp] = x.id; aberto = true; focoNaLista = true; render(); }; if (telaEstreita()) navegar(abre); else abre(); };
         rol.appendChild(b);
         if (x === atual) linhaAtual = b;
       });
@@ -6230,7 +6393,7 @@ function render() {
     }
     md.appendChild(rol);
     /* Em tela estreita o detalhe abre logo abaixo do item escolhido; no computador, ao lado da lista. */
-    if (telaEstreita()) rol.insertBefore(det, linhaAtual.nextSibling); else md.appendChild(det);
+    if (telaEstreita()) { if (mostra) rol.insertBefore(det, linhaAtual.nextSibling); } else { if (!mostra) { det.textContent = ""; det.appendChild(el("div", "card vazio", "Escolha na lista o medicamento certo.")); } md.appendChild(det); }
     lista.appendChild(md);
     rol.scrollTop = rolagemLista;
     if (!telaEstreita()) {   // o item escolhido fica sempre à vista na lista
@@ -6247,12 +6410,14 @@ function render() {
     }
   }
 
+  medirCabecalho();
   if (!total) lista.appendChild(el("div", "empty", "Nenhum medicamento encontrado."));
   else if (ped && !pesoOk && !alertas.children.length) alertas.appendChild(el("div", "alert warn", "Digite o peso para calcular as doses."));
 
   /* Receita: sempre refeita a partir dos itens marcados. */
   const n = contaSel();
-  document.body.className = (ped ? "ped " : "adulto ") + (n ? "temrx" : "");
+  document.body.className = (ped ? "ped " : "adulto ") + (n ? "temrx " : "") + (q || soCategorias ? "semchips " : "");
+  pintaAbaRx();
   $("painelTitulo").textContent = "Receita";
   $("rxTexto").placeholder = "Marque “+ Receita” nos medicamentos de uso domiciliar. O texto aparece aqui, pronto para copiar.";
   $("abrirRx").textContent = "Ver receita (" + n + ")";
@@ -6281,9 +6446,11 @@ function render() {
   $("copiarRx").textContent = partes.length > 1 ? "Copiar 1 de " + partes.length + ": " + partes[0].titulo : "Copiar";
 }
 
-$("abrirRx").onclick = () => { $("painel").className = ($("painel").className.replace(/\s*aberto/g, "") + " aberto").trim(); };
-$("fecharRx").onclick = () => { $("painel").className = $("painel").className.replace(/\s*aberto/g, "").trim(); };
-$("painel").onclick = ev => { if (ev.target.id === "painel") $("painel").className = ""; };
+function pintaAbaRx() { const n = contaSel(), b = $("abaRx"), v = b.querySelector("b"); if (v) b.removeChild(v); b.classList.toggle("cheia", !!n); if (n) b.appendChild(el("b", null, String(n))); }
+function abrePainel(sim) { $("painel").className = ($("painel").className.replace(/\s*aberto/g, "") + (sim ? " aberto" : "")).trim(); }
+$("abrirRx").onclick = () => navegar(() => abrePainel(true));
+$("fecharRx").onclick = () => abrePainel(false);
+$("painel").onclick = ev => { if (ev.target.id === "painel") abrePainel(false); };
 $("limparRx").onclick = () => {
   if (modoApp === "ficha") {   // limpar a ficha é começar um paciente novo: a receita, que não aparece nesta aba, também sai
     const nRx = contaSel(), algo = nRx || textoFicha() || $("peso").value.trim() || $("idade").value.trim() || Object.keys(escSel).some(k => Object.keys(escSel[k]).length);   // só pergunta se houver o que perder
@@ -6332,12 +6499,14 @@ pintarTema();
 
 /* Novo paciente: limpa tudo o que é do atendimento (peso, idade, busca, receita, ficha e escolhas), mantendo modo, grupo e tema. */
 function limparPaciente() {
-  $("peso").value = ""; $("idade").value = ""; $("idadeUn").value = "a"; $("busca").value = "";
+  $("peso").value = ""; $("idade").value = ""; $("idadeUn").value = "a"; $("busca").value = ""; buscaDe.med = buscaDe.esc = ""; aberto = false; atendimento++;
   [selecionados, apSel, durSel, alvoSel, infSel, psSel, opSel, selItem, escSel, escNada, painelGuardado].forEach(o => { Object.keys(o).forEach(k => { delete o[k]; }); });
   ficha = fichaNova(ficha.caixa); catAtual = "Todos"; listaNova = true; $("painel").className = ""; painelAssin = null;
   if (modoApp === "ficha") montarFicha(); else montarChips();
-  rotuloFicha(); render(); medirCabecalho();
+  rotuloFicha(); render(); medirCabecalho(); pintaAbaRx();
 }
+$("novoM").onclick = () => $("novoPac").onclick();
+$("abaRx").onclick = () => navegar(() => { if (modoApp === "ficha" || modoApp === "esc") { const ks = Object.keys(selecionados); trocarModo(ks.length ? (ks.some(ehChaveAdulto) ? "adu" : "ped") : ultimoMed); } abrePainel(true); });
 $("novoPac").onclick = () => {
   if ((contaSel() || textoFicha()) && !window.confirm("Limpar peso, receita e ficha para um novo paciente?")) return;
   limparPaciente(); window.scrollTo(0, 0); $("peso").focus();
@@ -6352,6 +6521,9 @@ $("chips").addEventListener("wheel", ev => { const c = $("chips"); if (ev.deltaY
 let eraEstreita = telaEstreita();
 window.addEventListener("resize", () => { medirCabecalho(); if (telaEstreita() !== eraEstreita) { eraEstreita = telaEstreita(); render(); } });
 document.addEventListener("keydown", teclaLista);
+document.addEventListener("keydown", ev => { const a = document.activeElement, campo = a && /INPUT|TEXTAREA|SELECT/.test(a.tagName);
+  if (ev.key === "/" && !campo && modoApp !== "ficha") { ev.preventDefault(); $("busca").focus(); $("busca").select(); }
+  else if (ev.key === "Escape" && a && a.id === "busca" && a.value) { a.value = ""; catAtual = "Todos"; montarChips(); recomecarLista(); render(); } });
 
 /* ===== Aba Escalas =====
    Cada escala é um objeto de dados. modo "soma": soma os pontos dos itens e lê a faixa em interp;
@@ -6600,27 +6772,28 @@ function renderEscalas() {
   $("alertas").textContent = ""; lista.textContent = ""; listaNova = false;
   const vis = ESCALAS.filter(e => (catAtual === "Todos" || e.grupo === catAtual) && casaBusca(q, "", e.nome + " " + e.sigla + " " + e.grupo + " " + e.quando + " " + (e.busca || ""), ""));
   if (!vis.length) { lista.appendChild(el("div", "card", "Nenhuma escala encontrada.")); return; }
-  const atual = vis.filter(e => e.id === selItem.esc)[0] || vis[0];
+  if (!vis.some(e => e.id === selItem.esc)) aberto = false;
+  const atual = vis.filter(e => e.id === selItem.esc)[0] || vis[0], mostra = !telaEstreita() || aberto || vis.length === 1;
   const md = el("div", "md"), rol = el("div"), det = el("div"); rol.id = "rol"; det.id = "det";
   let grupo = null, linhaAtual = null;
   vis.forEach(e => {
     if (e.grupo !== grupo) { grupo = e.grupo; rol.appendChild(el("h2", null, grupo)); }
-    const b = el("button", "it" + (e === atual ? " on" : "")), l1 = el("span", "l1"), esq = el("span", "esq");
+    const b = el("button", "it" + (e === atual && mostra ? " on" : "")), l1 = el("span", "l1"), esq = el("span", "esq");
     b.type = "button"; b.setAttribute("data-id", e.id); b.tabIndex = e === atual ? 0 : -1;
     esq.appendChild(el("span", "nm", e.nome)); l1.appendChild(esq); b.appendChild(l1);
     b.appendChild(el("span", "rs", e.quando));
-    b.onclick = () => { selItem.esc = e.id; focoNaLista = true; render(); };
+    b.onclick = () => { if (telaEstreita() && aberto && e.id === selItem.esc) { aberto = false; render(); return; } const abre = () => { selItem.esc = e.id; aberto = true; focoNaLista = true; render(); }; if (telaEstreita()) navegar(abre); else abre(); };
     rol.appendChild(b);
     if (e === atual) linhaAtual = b;
   });
   det.appendChild(cartaoEscala(atual));
   md.appendChild(rol);
-  if (telaEstreita()) rol.insertBefore(det, linhaAtual.nextSibling); else md.appendChild(det);
+  if (telaEstreita()) { if (mostra) rol.insertBefore(det, linhaAtual.nextSibling); } else md.appendChild(det);
   lista.appendChild(md);
   rol.scrollTop = rolAnt;
   vis.forEach(pintarEscalaLista);
-  pintarEscala(atual);
-  if (focoNaLista) { focoNaLista = false; linhaAtual.focus(); }
+  if (mostra) pintarEscala(atual);
+  if (focoNaLista) { focoNaLista = false; linhaAtual.focus(); if (telaEstreita()) window.scrollTo(0, Math.max(0, linhaAtual.getBoundingClientRect().top + window.pageYOffset - document.querySelector("header").offsetHeight - 6)); }
 }
 /* Resumo do resultado na linha da lista, para as escalas já respondidas. */
 function pintarEscalaLista(e) {
@@ -6630,7 +6803,8 @@ function pintarEscalaLista(e) {
 }
 
 function trocarModo(novo) {
-  modoApp = novo; catAtual = "Todos"; $("busca").value = ""; listaNova = true;
+  if (modoApp !== "ficha") buscaDe[modoApp === "esc" ? "esc" : "med"] = $("busca").value; modoApp = novo; if (novo === "ped" || novo === "adu") ultimoMed = novo; catAtual = "Todos"; aberto = false; $("busca").value = novo === "ficha" ? "" : buscaDe[novo === "esc" ? "esc" : "med"];
+  $("rotModo").textContent = novo === "ped" ? "Pediatria" : novo === "adu" ? "Adulto" : novo === "esc" ? "Escalas" : "Ficha"; listaNova = true;
   $("modoPed").className = "btn" + (novo === "ped" ? " on" : "");
   $("modoAdu").className = "btn" + (novo === "adu" ? " on" : "");
   $("modoFicha").className = "btn" + (novo === "ficha" ? " on" : "");
@@ -6640,21 +6814,62 @@ function trocarModo(novo) {
   if (novo === "ficha") montarFicha(); else montarChips();
   render(); medirCabecalho(); window.scrollTo(0, 0);
 }
-$("modoPed").onclick = () => trocarModo("ped");
-$("modoAdu").onclick = () => trocarModo("adu");
-$("modoFicha").onclick = () => trocarModo("ficha");
-$("modoEsc").onclick = () => trocarModo("esc");
+/* Voltar do navegador (ou o gesto no celular): desfaz a última navegação em vez de sair do app.
+   Cada passo guarda a aba, a classe, se havia busca, o item aberto, a receita aberta, a rolagem, o número do atendimento e a ordem; nunca o que foi digitado.
+   Fechar pelo botão ou tocando na linha não mexe no histórico: o "voltar" seguinte pula os passos que não mudariam nada na tela. */
+let voltando = false, nNav = 0, atendimento = Date.now(), temBusca = false;
+const painelAberto = () => /aberto/.test($("painel").className);
+function estadoNav() { return { m: modoApp, c: catAtual, q: modoApp !== "ficha" && !!$("busca").value.trim(), s: aberto ? selItem[modoApp] || null : null, a: aberto, p: painelAberto(), t: atendimento, n: nNav, y: window.pageYOffset }; }
+const telaNav = e => [e.m, e.c, e.q, e.a ? e.s : "", e.p].join("|");
+function gravaNav(e, novo) { try { window.history[novo ? "pushState" : "replaceState"](e, ""); } catch (x) {} }
+/* Faz a mudança de tela `muda`: antes, regrava o passo atual como a tela está; depois, acrescenta um passo se a tela mudou.
+   Trocar um cartão aberto por outro não acrescenta passo: voltar leva à lista. */
+function navegar(muda, antes) {
+  if (voltando) { muda(); return; }
+  const a = antes || estadoNav(); gravaNav(a); muda();
+  const d = estadoNav();
+  if (telaNav(a) === telaNav(d)) return;
+  if (a.a && d.a && a.m === d.m && a.c === d.c && a.q === d.q && a.p === d.p) { gravaNav(d); return; }
+  d.n = ++nNav; gravaNav(d, true);
+}
+window.addEventListener("popstate", ev => {
+  const e = ev.state; if (!e || !e.m) return;
+  const tela = telaNav(estadoNav()), volta = e.n < nNav, outro = e.t !== atendimento;   // passo de outro paciente: só a aba e a classe
+  const soPainel = !outro && painelAberto() && !e.p && e.m === modoApp && e.c === catAtual;
+  nNav = e.n; voltando = true; clearTimeout(esperaBusca);
+  abrePainel(e.p && !outro);
+  if (!soPainel) {
+    if (e.m !== modoApp) trocarModo(e.m);
+    if (e.m !== "ficha") {
+      if (!e.q || outro) $("busca").value = "";
+      if (e.c !== catAtual) { catAtual = e.c; if (modoApp === "adu" && e.c !== "Todos") grupoAdu = ehEmerg(e.c) ? "emerg" : "geral"; montarChips(); }
+      aberto = e.a && !outro; if (aberto) selItem[modoApp] = e.s;
+      render(); medirCabecalho();
+      if (telaEstreita()) window.scrollTo(0, e.y || 0);
+    }
+  }
+  voltando = false;
+  if (volta && e.n > 0 && telaNav(estadoNav()) === tela) window.history.back();
+});
+$("modoPed").onclick = () => navegar(() => trocarModo("ped"));
+$("modoAdu").onclick = () => navegar(() => trocarModo("adu"));
+$("modoFicha").onclick = () => navegar(() => trocarModo("ficha"));
+$("modoEsc").onclick = () => navegar(() => trocarModo("esc"));
 
 montarChips();
 ["peso", "idade"].forEach(id => $(id).addEventListener("input", () => render()));
+$("temaM").onclick = () => $("tema").onclick();
 let esperaBusca = null;
 /* A busca vale para todas as classes: ao digitar, a classe aberta dá lugar a "Todos". */
 $("busca").addEventListener("input", () => { clearTimeout(esperaBusca); esperaBusca = setTimeout(() => {
-  if ($("busca").value.trim() && catAtual !== "Todos") { catAtual = "Todos"; montarChips(); medirCabecalho(); }
-  recomecarLista(); render(); }, 150); });
+  const muda = () => { if ($("busca").value.trim() && catAtual !== "Todos") { catAtual = "Todos"; montarChips(); medirCabecalho(); }
+  recomecarLista(); render(); };
+  if (!temBusca && $("busca").value.trim()) navegar(muda, Object.assign(estadoNav(), { q: false })); else muda(); }, 150); });
 $("idadeUn").addEventListener("change", render);
 render();
 medirCabecalho();
+try { nNav = (window.history.state && window.history.state.n) || 0; } catch (e) {}
+gravaNav(estadoNav());
 </script>
 </body>
 </html>
