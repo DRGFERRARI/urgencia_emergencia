@@ -483,7 +483,7 @@ async function testeDengue(browser) {
 async function testeRedesenho(browser) {
   const { page, erros } = await abrir(browser, 1366, "dark");
   const fundo = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
-  checa("computador em modo escuro abre no tema escuro", fundo === "rgb(14, 19, 24)", fundo);
+  checa("computador em modo escuro abre no tema escuro", fundo === "rgb(11, 12, 14)", fundo);
   await page.fill("#peso", "14"); await page.fill("#idade", "3");
   checa("Pediatria: lista de itens e um cartão de detalhe", (await page.locator("#rol .it").count()) > 50 && (await page.locator("#det .card.med").count()) === 1);
   const corPed = await page.evaluate(() => getComputedStyle(document.body).getPropertyValue("--accent").trim());
@@ -492,7 +492,7 @@ async function testeRedesenho(browser) {
 
   await page.click("#modoAdu"); await page.fill("#peso", "70");
   const corAdu = await page.evaluate(() => getComputedStyle(document.body).getPropertyValue("--accent").trim());
-  checa("cor de destaque diferente em Pediatria e Adulto", corPed === "#5fd4c4" && corAdu === "#6db3ff", corPed + " / " + corAdu);
+  checa("cor de destaque diferente em Pediatria e Adulto", corPed === "#3fd6a0" && corAdu === "#8fb0ff", corPed + " / " + corAdu);
   checa("cabeçalho em 1366 px não passa de 135 px", (await page.locator("header").evaluate(e => e.offsetHeight)) <= 135, String(await page.locator("header").evaluate(e => e.offsetHeight)));
   checa("'Todos' no Adulto continua só com as categorias", (await page.locator("#rol").count()) === 0 && (await page.locator(".abrecat").count()) > 20);
   await page.locator(".abrecat", { hasText: /^Dor e febre/ }).click();
@@ -622,12 +622,12 @@ async function testeTema(browser) {
   const { page, erros } = await abrir(browser, 1366);
   const lido = () => page.evaluate(() => ({ tema: document.documentElement.getAttribute("data-tema"), fundo: getComputedStyle(document.body).backgroundColor, texto: getComputedStyle(document.body).color, cor: getComputedStyle(document.body).getPropertyValue("--accent").trim() }));
   const a = await lido();
-  checa("computador em modo claro abre no tema claro", a.tema === "claro" && a.fundo === "rgb(241, 244, 248)" && a.cor === "#076c63", JSON.stringify(a));
+  checa("computador em modo claro abre no tema claro", a.tema === "claro" && a.fundo === "rgb(236, 234, 228)" && a.cor === "#00704c", JSON.stringify(a));
   await page.click("#modoAdu");
-  checa("tema claro: Adulto em azul", (await lido()).cor === "#0b5cab", JSON.stringify(await lido()));
+  checa("tema claro: Adulto em azul", (await lido()).cor === "#1747d1", JSON.stringify(await lido()));
   await page.click("#tema");
   const b = await lido();
-  checa("o botão troca para o tema escuro", b.tema === "escuro" && b.fundo === "rgb(14, 19, 24)" && b.cor === "#6db3ff", JSON.stringify(b));
+  checa("o botão troca para o tema escuro", b.tema === "escuro" && b.fundo === "rgb(11, 12, 14)" && b.cor === "#8fb0ff", JSON.stringify(b));
   await page.reload();
   checa("a escolha de tema fica lembrada no navegador", (await lido()).tema === "escuro");
   await page.click("#tema");
@@ -638,7 +638,7 @@ async function testeTema(browser) {
     const lum = c => { const v = c.match(/\d+/g).slice(0, 3).map(x => { x /= 255; return x <= 0.03928 ? x / 12.92 : Math.pow((x + 0.055) / 1.055, 2.4); }); return 0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2]; };
     const razao = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
     const par = (sel, fundoSel) => razao(getComputedStyle(document.querySelector(sel)).color, getComputedStyle(document.querySelector(fundoSel)).backgroundColor);
-    return [par("#rol .it .rs", "#rol"), par(".cuid .obs", ".cuid"), par("#det .line.big .v", "#det .card"), par("#det .fonte", "#det .card"), par("#rol .it.on .nm", "#rol .it.on")].map(x => Math.round(x * 10) / 10);
+    return [par("#rol .it .rs", "#rol"), par(".cuid .obs", "#det .card"), par("#det .line.big .v", "#det .card"), par("#det .fonte", "#det .card"), par("#rol .it.on .nm", "#rol .it.on")].map(x => Math.round(x * 10) / 10);
   });
   checa("tema claro com contraste de leitura (4,5:1 ou mais)", cr.every(x => x >= 4.5), cr.join(" / "));
   checa("tema sem erro de JavaScript", erros.length === 0, erros.join(" | "));
@@ -1072,10 +1072,11 @@ async function testeNomeIcone(browser) {
   const fs = require("fs");
   const { page, erros } = await abrir(browser, 1366);
   const d = await page.evaluate(() => { const l = document.querySelector('link[rel="icon"]'), a = document.querySelector('link[rel="apple-touch-icon"]'), h = document.querySelector("header h1");
-    return { titulo: document.title, h1: h.textContent, svg: !!h.querySelector("svg"), nomeVisivel: h.querySelector(".nomeApp").getBoundingClientRect().width, icone: l ? l.getAttribute("href").slice(0, 25) : "", gota: l ? /M32 8C32 8/.test(decodeURIComponent(l.getAttribute("href"))) : false,
+    return { titulo: document.title, h1: h.textContent, svg: !!h.querySelector("svg"), nomeVisivel: h.querySelector(".nomeApp").getBoundingClientRect().width, icone: l ? l.getAttribute("href").slice(0, 25) : "", marca: l ? !/linearGradient|M32 8C32 8/.test(decodeURIComponent(l.getAttribute("href"))) && /prefers-color-scheme:dark/.test(decodeURIComponent(l.getAttribute("href"))) : false, logo: h.querySelector("svg.logo") ? h.querySelector("svg.logo").getBoundingClientRect().width : 0, letras: h.querySelectorAll("svg.logo path.ml").length,
       toque: a ? a.getAttribute("href") : "", app: (document.querySelector('meta[name="apple-mobile-web-app-title"]') || {}).content, antigo: /Doses — P/.test(document.documentElement.outerHTML) }; });
   checa("título e cabeçalho com o nome Dose e Conduta", d.titulo === "Dose e Conduta" && /^Dose e Conduta/.test(d.h1.trim()) && d.svg && d.nomeVisivel > 80 && !d.antigo && d.app === "Dose e Conduta", JSON.stringify(d));
-  checa("ícone da aba embutido na página (a gota), sem depender de rede", d.icone === "data:image/svg+xml,%3Csvg" && d.gota, d.icone);
+  checa("ícone da aba embutido na página (a marca D/C, que inverte no tema escuro), sem depender de rede", d.icone === "data:image/svg+xml,%3Csvg" && d.marca, d.icone);
+  checa("cabeçalho com a marca D/C desenhada (três letras), com 30 px ou mais de largura", d.logo >= 30 && d.letras === 3, d.logo + " / " + d.letras);
   const arq = path.resolve(__dirname, "..", d.toque || "x");
   const png = fs.existsSync(arq) ? fs.readFileSync(arq) : Buffer.alloc(0);
   checa("ícone de atalho em PNG de 180 × 180", d.toque === "icone-180.png" && png.length > 500 && png.slice(1, 4).toString() === "PNG" && png.readUInt32BE(16) === 180 && png.readUInt32BE(20) === 180, d.toque + " " + png.length);
@@ -4898,6 +4899,220 @@ async function testeVoltar(browser) {
   await p.close();
 }
 
+/* ---------- Identidade visual "Rótulo" (22/12/2026): só aparência; nenhum texto de cartão pode mudar ---------- */
+async function testeIdentidade(browser) {
+  /* Letras embutidas, sem pedir nada à rede */
+  const pedidos = [];
+  const page = await browser.newPage({ viewport: { width: 1366, height: 768 }, colorScheme: "light" }); page.setDefaultTimeout(8000);
+  const erros = []; page.on("pageerror", e => erros.push(e.message)); page.on("console", m => { if (m.type() === "error") erros.push(m.text()); });
+  page.on("request", r => { if (!/^(file|data|about):/.test(r.url())) pedidos.push(r.url()); });
+  await page.goto("file://" + path.resolve(__dirname, "..", "index.html"));
+  const f = await page.evaluate(async () => { await document.fonts.ready; await Promise.all(['400 16px Barlow', '500 16px Barlow', '600 16px Barlow', '700 16px Barlow', '600 16px "Barlow SC"', '700 16px "Barlow SC"'].map(x => document.fonts.load(x, "Dose 7,4 mL ≥ ≤ ≈")));
+    const faces = []; document.fonts.forEach(x => faces.push(x.family.replace(/["']/g, "") + " " + x.weight + " " + x.status));
+    return { faces: faces.sort(), corpo: getComputedStyle(document.body).fontFamily, h1: getComputedStyle(document.querySelector("header h1")).fontFamily, receita: getComputedStyle(document.getElementById("rxTexto")).fontFamily }; });
+  checa("identidade: seis letras embutidas e carregadas (Barlow 400 a 700, Barlow SC 600 e 700)", f.faces.join("|") === "Barlow 400 loaded|Barlow 500 loaded|Barlow 600 loaded|Barlow 700 loaded|Barlow SC 600 loaded|Barlow SC 700 loaded", f.faces.join("|"));
+  checa("identidade: o texto usa Barlow e os títulos Barlow SC, com a letra do sistema de reserva", /^"?Barlow"?,.*sans-serif$/.test(f.corpo) && /^"?Barlow SC"?,/.test(f.h1), f.corpo + " // " + f.h1);
+  checa("identidade: o texto da receita continua em letra de largura fixa", /mono/i.test(f.receita), f.receita);
+  const semGlifo = await page.evaluate(() => { const usados = {}; const junta = t => { for (const c of String(t)) usados[c] = 1; };
+    MEDS.concat(ADULTO).forEach(m => junta(JSON.stringify(m))); const c = document.createElement("canvas").getContext("2d");
+    /* um caractere que a Barlow não tem precisa cair na letra do sistema com largura maior que zero (sem sumir) */
+    return Object.keys(usados).filter(ch => ch.charCodeAt(0) > 32 && !/[\u0300-\u036f]/.test(ch)).filter(ch => { c.font = '16px Barlow, sans-serif'; return !(c.measureText(ch).width > 0); }); });
+  checa("identidade: nenhum caractere dos medicamentos fica sem desenho", semGlifo.length === 0, semGlifo.join(" "));
+
+  /* Contraste nos dois temas */
+  const contraste = () => page.evaluate(() => {
+    const lum = c => { const v = c.match(/[\d.]+/g).slice(0, 3).map(x => { x /= 255; return x <= 0.03928 ? x / 12.92 : Math.pow((x + 0.055) / 1.055, 2.4); }); return 0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2]; };
+    const razao = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
+    const cor = v => { const e = document.createElement("i"); e.style.color = "var(" + v + ")"; document.body.appendChild(e); const r = getComputedStyle(e).color; e.remove(); return r; };
+    const pares = [["--text", "--card"], ["--text", "--bg"], ["--muted", "--card"], ["--muted", "--bg"], ["--cuid", "--card"], ["--accent", "--card"], ["--on-accent", "--accent"], ["--on-ink", "--ink"], ["--warn-text", "--warn-bg"], ["--danger-text", "--card"], ["--vo", "--vo-bg"], ["--im", "--im-bg"], ["--iv", "--iv-bg"], ["--text", "--accent-soft"], ["--text", "--card-2"], ["--ph", "--card"]];
+    const r = {}; pares.forEach(p => { r[p[0] + " sobre " + p[1]] = Math.round(razao(cor(p[0]), cor(p[1])) * 100) / 100; });
+    r["branco sobre --perigo"] = Math.round(razao("rgb(255,255,255)", cor("--perigo")) * 100) / 100;
+    r["faixa da via IV sobre o fundo"] = Math.round(razao(cor("--iv-bg"), cor("--bg")) * 100) / 100; r["faixa da via VO sobre o fundo"] = Math.round(razao(cor("--vo-bg"), cor("--bg")) * 100) / 100; r["faixa da via IM sobre o fundo"] = Math.round(razao(cor("--im-bg"), cor("--bg")) * 100) / 100;
+    return r; });
+  const fracos = r => Object.keys(r).filter(k => r[k] < (/faixa/.test(k) ? 3 : 4.5)).map(k => k + " " + r[k]);
+  for (const modo of ["#modoPed", "#modoAdu"]) { await page.click(modo); const r = await contraste(); checa("identidade: contraste no tema claro, " + modo, fracos(r).length === 0, fracos(r).join("; ")); }
+  await page.click("#tema");
+  for (const modo of ["#modoPed", "#modoAdu"]) { await page.click(modo); const r = await contraste(); checa("identidade: contraste no tema escuro, " + modo, fracos(r).length === 0, fracos(r).join("; ")); }
+  checa("identidade: no tema escuro a barra do navegador acompanha o cartão", (await page.evaluate(() => document.querySelector('meta[name="theme-color"]').content)) === "#141618");
+  await page.click("#tema");
+
+  /* A dose: número grande, unidade menor, texto igual */
+  await page.click("#modoPed"); await page.fill("#peso", "14"); await page.fill("#idade", "3"); await page.fill("#busca", "ceftriaxona"); await page.waitForTimeout(230);
+  if (!(await page.locator("#det h3").count())) await page.locator("#rol .it").first().click();
+  let d = await page.evaluate(() => { const v = document.querySelector("#det .dose-cx.calc .line.big .v"), n = v.querySelector(".num"), u = v.querySelector(".un"), c = document.querySelector("#det .card.med");
+    const freq = [].filter.call(document.querySelectorAll("#det .dose-cx .line .v"), x => x.textContent === "1x/dia")[0];
+    return { texto: v.textContent, num: n && n.textContent, un: u && u.textContent, filhos: v.childNodes.length, px: n ? parseFloat(getComputedStyle(n).fontSize) : 0, pxUn: u ? parseFloat(getComputedStyle(u).fontSize) : 0, cor: getComputedStyle(v).color, tinta: getComputedStyle(c).color, classe: c.className, faixa: getComputedStyle(c).borderLeftWidth + " " + getComputedStyle(c).borderLeftColor, freq: freq ? freq.children.length : -1,
+      unVis: u ? getComputedStyle(u).display + " " + getComputedStyle(u).visibility + " " + (u.getBoundingClientRect().width > 8) : "", aDireita: !!u && u.getBoundingClientRect().left >= n.getBoundingClientRect().right - 1 && u.getBoundingClientRect().bottom <= v.getBoundingClientRect().bottom + 1 && u.getBoundingClientRect().top >= n.getBoundingClientRect().top - 1 }; });
+  checa("identidade: a dose calculada continua com o mesmo texto, partida em número e unidade", d.texto === "7,4 – 11,1 mL" && d.num === "7,4 – 11,1" && d.un === " mL" && d.filhos === 2, JSON.stringify(d));
+  checa("identidade: no computador a dose tem 60 px ou mais, na cor do texto, e a unidade é menor", d.px >= 60 && d.cor === d.tinta && d.pxUn < d.px * 0.6 && d.pxUn >= d.px * 0.4 && d.pxUn >= 24, JSON.stringify(d));
+  checa("identidade: a unidade da dose aparece na mesma linha, logo à direita do número", d.unVis === "inline visible true" && d.aDireita, JSON.stringify(d));
+  checa("identidade: valor que não é número + unidade (1x/dia) fica inteiro", d.freq === 0, String(d.freq));
+  checa("identidade: cartão de remédio IV tem a faixa lateral de 8 px na cor da via", /\br-iv\b/.test(d.classe) && /^8px rgb\(111, 47, 150\)$/.test(d.faixa), d.classe + " / " + d.faixa);
+  const vias = await page.evaluate(() => { const r = {}; MEDS.concat(ADULTO).forEach(m => { const c = cartao(m, 20, 6, true), v = c.querySelector("h3 .via"); const k = (/\bvia (\w+)/.exec(v.className) || [, "nenhuma"])[1]; const tem = (/\br-(\w+)/.exec(c.className) || [, "nenhuma"])[1]; if (k !== tem) r[m.nome] = k + "≠" + tem; }); return Object.keys(r).map(n => n + " " + r[n]); });
+  checa("identidade: em todos os cartões a faixa lateral é a da via do título", vias.length === 0, vias.slice(0, 5).join("; "));
+
+  /* Nenhum texto muda: o mesmo cartão, com e sem a divisão do valor, para todos os itens e vários pesos */
+  const dif = await page.evaluate(() => { const fora = [], pesos = [[4, 0.3], [14, 3], [32, 9], [70, 40]], original = window.partirValor, rotulo = window.rotuloCaixa; let partidos = 0, vistos = 0;
+    ["ped", "adu"].forEach(modo => { trocarModo(modo); (modo === "ped" ? MEDS : ADULTO).forEach(m => pesos.forEach(pw => {
+      const a = cartao(m, pw[0], pw[1], true); window.partirValor = window.rotuloCaixa = () => {}; const b = cartao(m, pw[0], pw[1], true); window.partirValor = original; window.rotuloCaixa = rotulo; vistos++;
+      partidos += a.querySelectorAll(".v .num").length;
+      [].forEach.call(a.querySelectorAll(".v"), v => { const n = v.querySelector(".num"), u = v.querySelector(".un");
+        /* todo algarismo do valor fica na parte grande: nem a unidade nem o parêntese pequeno levam número; e "número + unidade curta" é sempre partido */
+        if (!n) { if (/^\d[\d.,]*\s+[^\d\s(]{1,8}$/.test(v.textContent) && !v.parentNode.querySelector("input")) fora.push(m.nome + ": valor simples sem partir (" + v.textContent + ")"); return; }
+        /* a parte grande é um número ou uma faixa inteira; a parte pequena é só a unidade, sem nenhum algarismo (senão "2,6 a 5,1 mL/h" mostraria o 2,6 grande e o 5,1 pequeno) */
+        const o = v.children[2];   // um parêntese sem número no fim ("5 gotas (dose máxima)") pode vir num terceiro elemento, do tamanho da unidade
+        if (v.children.length > 3 || v.children[0] !== n || v.children[1] !== u || !/^\s[^\d(]+$/.test(u.textContent) || u.textContent.length > 15 || !/^\d(?:[\d.,]*\d)?(?:(?:\s*[–-]\s*|\s+a\s+)\d(?:[\d.,]*\d)?)?$/.test(n.textContent) || (o && (o.className !== "ob" || !/^\s+\([^()\d]*\)$/.test(o.textContent)))) fora.push(m.nome + ": valor mal partido (" + v.textContent + ")"); });
+      if (a.textContent !== b.textContent || b.querySelector(".num") || b.querySelector(".kq")) fora.push(m.nome + " " + pw[0] + " kg"); })); });
+    trocarModo("ped"); return { fora: fora, partidos: partidos, vistos: vistos }; });
+  checa("identidade: o texto de todos os cartões é igual com e sem a divisão do valor e do rótulo (" + dif.vistos + " cartões, " + dif.partidos + " valores partidos)", dif.fora.length === 0 && dif.vistos > 1500 && dif.partidos > 1000, dif.fora.slice(0, 5).join("; ") + " " + dif.vistos + "/" + dif.partidos);
+
+  /* Maiúsculas por CSS só em texto da interface. Dose, unidade e sigla (mcg, mL, mEq, qSOFA, ClCr, fator Xa) ficam como foram escritas:
+     o rótulo sobe a caixa só quando é feito de palavras comuns, e só até o parêntese. */
+  const cx = await page.evaluate(() => {
+    const UN = /(^|[^A-Za-zÀ-ÿ])(mcg|mg|µg|kg|mL|ml|dL|mEq|mmol|mOsm|mmHg)(?![A-Za-zÀ-ÿ])|\d\s*(g|h|L|min)(?![A-Za-zÀ-ÿ])/;
+    const MISTA = /[a-zà-ÿ₀-₉][A-Z]|(^|\s)[b-df-np-z](?![A-Za-zÀ-ÿ])|[A-Za-zÀ-ÿ]\s+[A-Z][a-z]{1,2}(?![A-Za-zÀ-ÿ])/, fora = {}, grande = {}; let vistos = 0, kq = 0, sobe = 0;
+    const varre = (raiz, onde) => { const w = document.createTreeWalker(raiz, NodeFilter.SHOW_TEXT); let n;
+      while ((n = w.nextNode())) { const t = n.nodeValue, e = n.parentElement; if (!t.trim() || /^(SCRIPT|STYLE)$/.test(e.tagName)) continue; const tt = getComputedStyle(e).textTransform; if (tt === "none") continue; sobe++;
+        if (tt !== "uppercase" || UN.test(t) || MISTA.test(t) || (e.closest(".card") && /\d/.test(t.replace(/\d{1,2}[ªº]/g, "")) && !e.closest("button"))) fora[t.trim().slice(0, 50)] = onde; } };   // ordinal ("1ª dose") não é quantidade
+    /* a linha principal só é gigante quando é número + unidade; texto vai menor, e texto longo menor ainda */
+    const mede = (c, nome) => [].forEach.call(c.querySelectorAll(".dose-cx .line.big .v"), v => { const px = parseFloat(getComputedStyle(v).fontSize), n = v.textContent.length, num = v.querySelector(".num"), resto = v.querySelector(".ob") || v.querySelector(".un");
+      /* partido: na dose calculada o número tem 60 px ou mais, e a unidade e o parêntese ficam entre 24 e 36 px; inteiro: tamanho único, menor quanto mais longo */
+      if (num ? (v.closest(".dose-cx.calc") && (parseFloat(getComputedStyle(num).fontSize) < 60 || parseFloat(getComputedStyle(resto).fontSize) < 24 || parseFloat(getComputedStyle(resto).fontSize) > 36)) : px > (n > 60 ? 24 : n > 24 ? 32 : 46)) grande[nome + ": " + px + " px para " + n + " caracteres"] = 1; });
+    /* linhas secundárias: texto longo também encolhe (a linha principal não pode ficar mais leve que as de baixo); unidade e parêntese nunca abaixo de 14 px; caixa de dose vazia não aparece */
+    const mede2 = (c, nome) => { [].forEach.call(c.querySelectorAll(".dose-cx .line:not(.big) .v"), v => { const px = parseFloat(getComputedStyle(v).fontSize), n = v.textContent.length; if (!v.querySelector(".num") && !v.parentNode.querySelector("input") && n > 60 && px > 18) grande[nome + ": linha secundária de " + n + " caracteres a " + px + " px"] = 1; });
+      [].forEach.call(c.querySelectorAll(".dose-cx .v .un, .dose-cx .v .ob"), u => { const px = parseFloat(getComputedStyle(u).fontSize); if (px < 14) grande[nome + ": unidade a " + px + " px"] = 1; });
+      [].forEach.call(c.querySelectorAll(".dose-cx"), d => { if (!d.textContent.trim() && d.offsetHeight > 0) grande[nome + ": caixa de dose vazia com " + d.offsetHeight + " px"] = 1; }); };
+    const host = document.createElement("div"); host.id = "det"; document.body.appendChild(host);   // fora da lista, que é refeita a cada troca de modo
+    [["ped", MEDS], ["adu", ADULTO]].forEach(x => { trocarModo(x[0]); varre(document.body, "tela " + x[0]);
+      x[1].forEach(m => [[14, 3, true], [70, 40, true], [3, 0.1, true], [0, 0, false]].forEach(pw => { const c = cartao(m, pw[0], pw[1], pw[2]); host.appendChild(c); varre(c, m.nome); mede(c, m.nome); mede2(c, m.nome); kq += c.querySelectorAll(".k .kq").length; vistos++; host.removeChild(c); })); });
+    ESCALAS.forEach(e => { const c = cartaoEscala(e); host.appendChild(c); varre(c, e.nome); host.removeChild(c); });
+    host.remove(); trocarModo("ficha"); varre(document.body, "ficha"); trocarModo("esc"); varre(document.body, "escalas"); trocarModo("ped");
+    /* a lista de regras de CSS que mexem na caixa é fechada: uma regra nova precisa entrar aqui de propósito */
+    const regras = {}; const anda = rs => [].forEach.call(rs, r => { if (r.style && r.style.textTransform) r.selectorText.split(/\s*,\s*/).forEach(q => { regras[q + " = " + r.style.textTransform] = 1; }); if (r.cssRules) anda(r.cssRules); });
+    [].forEach.call(document.styleSheets, f => { if (!f.ownerNode || f.ownerNode.id !== "__caixa") anda(f.cssRules); });
+    return { fora: Object.keys(fora).map(k => k + " [" + fora[k] + "]"), vistos: vistos, kq: kq, sobe: sobe, grande: Object.keys(grande), regras: Object.keys(regras).filter(r => !/= none$/.test(r)).sort() }; });
+  checa("identidade: nenhuma dose, unidade ou sigla de caixa mista aparece em maiúsculas, em nenhum cartão, escala ou tela (" + cx.vistos + " cartões)", cx.fora.length === 0 && cx.vistos > 1900 && cx.kq > 100 && cx.sobe > 5000, cx.fora.length + " textos: " + cx.fora.slice(0, 8).join("; "));
+  checa("identidade: a linha principal só é gigante quando é número + unidade; texto longo vai em letra menor, em qualquer linha; nenhuma caixa de dose vazia", cx.grande.length === 0, cx.grande.length + ": " + cx.grande.slice(0, 5).join("; "));
+  const CAIXA = ["h1", "h2", ".field label", "#rotModo", ".modo .btn", ".modo .btn:first-child", ".modo .btn:last-child", "#novoPac", "#novoM", "#temaM", "#grupos .btn", ".capa .nome", ".casa h2", ".via", ".it .mk",
+    ".line.fx .k", ".dose-cx .line .k", ".dose-cx .line.fx .k", ".bloco .rot", ".cuid .rot", ".card .btn.acao", "#painel h2", "#painel .acoes .btn", "#abrirRx", "#rxExtras .btn", ".rxTit", ".escNivel", ".escAcoes .btn", ".ftopo .btn", ".prompt .btn", ".migalha .btn"];
+  checa("identidade: a lista de regras de CSS que põem texto em maiúsculas é a combinada", JSON.stringify(cx.regras) === JSON.stringify(CAIXA.map(x => x + " = uppercase").sort()), JSON.stringify(cx.regras.filter(x => CAIXA.indexOf(x.replace(" = uppercase", "")) < 0)) + " // faltam " + JSON.stringify(CAIXA.filter(x => cx.regras.indexOf(x + " = uppercase") < 0)));
+  /* As duas regras, postas à prova com textos que o app pode vir a ter: o que é quantidade, unidade ou sigla nunca sobe a caixa nem fica na parte pequena */
+  const regra = await page.evaluate(() => { const k = t => { const e = document.createElement("div"); e.className = "k"; e.textContent = t; rotuloCaixa(e); return e.classList.contains("kq") ? "=" : [].map.call(e.childNodes, n => n.nodeType === 3 ? n.nodeValue.toUpperCase() : "[" + n.textContent + "]").join(""); };
+    const v = t => { const l = document.createElement("div"), e = document.createElement("span"); e.className = "v"; l.appendChild(e); e.textContent = t; partirValor(e); return e.children.length ? [].map.call(e.children, n => n.className + ":" + n.textContent).join("|") : e.className.replace("v ", ""); };
+    return { k: ["Dose em mg", "Mg sérico", "Na gestante", "Hb alvo", "Inibidor do fator Xa", "Hib tipo b", "Bólus (10%) em 1 min", "Dose por min", "Se 4/4 h", "Máx. por dia", "Adjuvante, 1ª semana", "Com indutor (carbamazepina), sem valproato", "Faixa (0,05–1 mcg/kg/min)", "Dose desejada (mcg/kg/min)"].map(k),
+      v: ["2.500 UI", "9 mg (2,2 mg/kg)", "5 gotas (dose máxima)", "0,5–1 mg/kg à noite (7–14 mg)", "2,6 a 5,1 mL/h", "8 UI (sensível: 4); afastar cetoacidose", "1.000.000 – 2.500.000 UI", "22,5 mg, a 45 mL/h", "6/6 h"].map(v) }; });
+  checa("identidade: rótulo com unidade, símbolo químico, sigla ou quantidade fica como foi escrito; o resto sobe só fora do parêntese",
+    JSON.stringify(regra.k) === JSON.stringify(["=", "=", "=", "=", "=", "=", "=", "=", "=", "MÁX. POR DIA", "ADJUVANTE, 1ª SEMANA", "COM INDUTOR [(carbamazepina)], SEM VALPROATO", "FAIXA [(0,05–1 mcg/kg/min)]", "DOSE DESEJADA [(mcg/kg/min)]"]), JSON.stringify(regra.k));
+  checa("identidade: o valor só é partido quando é número (ou faixa) + unidade curta; com outro número no meio ou no parêntese, vai inteiro",
+    JSON.stringify(regra.v) === JSON.stringify(["num:2.500|un: UI", "t1", "num:5|un: gotas|ob: (dose máxima)", "t2", "num:2,6 a 5,1|un: mL/h", "t2", "num:1.000.000 – 2.500.000|un: UI", "t1", "t1"]), JSON.stringify(regra.v));
+  /* Faixa escrita com "a": o limite de cima não pode ficar na parte pequena */
+  await page.click("#modoPed"); await page.fill("#peso", "14"); await page.fill("#idade", "3");
+  const faixaA = await page.evaluate(() => { const m = MEDS.filter(x => /^Adrenalina — infusão/.test(x.nome))[0], c = cartao(m, 14, 3, true), v = [].filter.call(c.querySelectorAll(".v"), x => /^[\d,]+ a [\d,]+ mL\/h$/.test(x.textContent))[0];
+    return v ? [v.textContent, (v.querySelector(".num") || {}).textContent, (v.querySelector(".un") || {}).textContent] : null; });
+  checa("identidade: faixa escrita com 'a' (2,6 a 5,1 mL/h) fica inteira na parte grande", !!faixaA && faixaA[1] === faixaA[0].replace(/ mL\/h$/, "") && faixaA[2] === " mL/h", JSON.stringify(faixaA));
+  await page.click("#modoAdu"); await page.fill("#peso", "70"); await page.fill("#busca", "noradrenalina"); await page.waitForTimeout(230);
+  if (!(await page.locator("#det h3").count())) await page.locator("#rol .it").first().click();
+  const rk = await page.evaluate(() => { const ks = [].slice.call(document.querySelectorAll("#det .dose-cx .line .k")), tt = e => e ? getComputedStyle(e).textTransform : "?";
+    const k = ks.filter(x => /^Faixa \(/.test(x.textContent))[0], lb = document.querySelector("#det .dose-cx .line label.k"), lp = document.querySelector('label[for="peso"]');
+    const q = e => e && e.querySelector(".kq");
+    return { k: k && [k.textContent, k.firstChild.nodeValue, q(k) && q(k).textContent, tt(k), tt(q(k))], lb: lb && [lb.textContent, q(lb) && q(lb).textContent, tt(lb), tt(q(lb)), !!document.getElementById(lb.htmlFor)],
+      lp: [lp.textContent, q(lp) && q(lp).textContent, tt(lp), tt(q(lp))] }; });
+  checa("identidade: rótulo com dose: maiúsculas só no nome, a dose e a unidade como foram escritas", JSON.stringify(rk.k) === JSON.stringify(["Faixa (0,05–1 mcg/kg/min)", "Faixa ", "(0,05–1 mcg/kg/min)", "uppercase", "none"]), JSON.stringify(rk.k));
+  checa("identidade: o rótulo do campo da dose desejada segue ligado ao campo, com a unidade como foi escrita", JSON.stringify(rk.lb) === JSON.stringify(["Dose desejada (mcg/kg/min)", "(mcg/kg/min)", "uppercase", "none", true]), JSON.stringify(rk.lb));
+  checa("identidade: no cabeçalho, 'Peso (kg)' mantém o kg em minúsculas", JSON.stringify(rk.lp) === JSON.stringify(["Peso (kg)", "(kg)", "uppercase", "none"]), JSON.stringify(rk.lp));
+
+  /* Infusão: a dose digitada reescreve a saída, que fica inteira */
+  await page.click("#modoAdu"); await page.fill("#peso", "70"); await page.fill("#busca", "noradrenalina"); await page.waitForTimeout(230);
+  if (!(await page.locator("#det h3").count())) await page.locator("#rol .it").first().click();
+  const saida = () => page.evaluate(() => { const v = document.querySelector("#det .dose-cx.inf input.dose").closest(".line").querySelector(".v"); return { t: v.textContent, filhos: v.children.length }; });
+  await page.fill("#det .dose-cx.inf input.dose", "0,3"); const s1 = await saida(); await page.fill("#det .dose-cx.inf input.dose", "0,5"); const s2 = await saida();
+  checa("identidade: na infusão a vazão da dose digitada aparece inteira e muda com a dose", s1.t === "19,7 mL/h" && s2.t === "32,8 mL/h" && s1.filhos === 0 && s2.filhos === 0, JSON.stringify([s1, s2]));
+  const faixa = await page.evaluate(() => { const v = document.querySelector("#det .dose-cx.inf .line.big .v"); return { t: v.textContent, num: (v.querySelector(".num") || {}).textContent, px: parseFloat(getComputedStyle(v).fontSize) }; });
+  checa("identidade: a faixa de vazão da infusão tem 36 px ou mais", faixa.t === "3,3 – 65,6 mL/h" && faixa.num === "3,3 – 65,6" && faixa.px >= 36, JSON.stringify(faixa));
+
+  /* Aviso clínico sólido */
+  await page.click("#modoPed"); await page.fill("#peso", "14"); await page.fill("#idade", "3"); await page.fill("#busca", "ceftriaxona"); await page.waitForTimeout(230);
+  if (!(await page.locator("#det h3").count())) await page.locator("#rol .it").first().click();
+  const av = await page.evaluate(() => { const t = document.querySelector("#det .tag.warn"); const e = getComputedStyle(t); return { txt: t.textContent, fundo: e.backgroundColor, cor: e.color, px: parseFloat(e.fontSize), peso: e.fontWeight }; });
+  checa("identidade: o aviso do cartão é uma etiqueta amarela sólida com texto escuro", /nunca vai na veia/.test(av.txt) && av.fundo === "rgb(255, 214, 10)" && av.cor === "rgb(22, 18, 0)" && av.px >= 13 && +av.peso >= 600, JSON.stringify(av));
+
+  /* Contraste do que está de fato na tela (cor calculada de cada texto contra o fundo que ele tem), nos dois temas */
+  const fracosTela = () => page.evaluate(() => {
+    const num = c => (c.match(/[\d.]+/g) || []).map(Number), lum = v => { const f = x => { x /= 255; return x <= 0.03928 ? x / 12.92 : Math.pow((x + 0.055) / 1.055, 2.4); }; return 0.2126 * f(v[0]) + 0.7152 * f(v[1]) + 0.0722 * f(v[2]); };
+    const sobre = (c, a, b) => [0, 1, 2].map(i => c[i] * a + b[i] * (1 - a));
+    const fundo = e => { const camadas = []; let base = [255, 255, 255]; for (let x = e; x; x = x.parentElement) { const b = num(getComputedStyle(x).backgroundColor), a = b.length > 3 ? b[3] : 1; if (a >= 0.99) { base = b; break; } if (a > 0) camadas.push([b, a]); }
+      return camadas.reverse().reduce((f, c) => sobre(c[0], c[1], f), base); };
+    const fora = {}; let vistos = 0; const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); let n;
+    while ((n = w.nextNode())) { const e = n.parentElement, t = n.nodeValue.trim(); if (!t || /^(SCRIPT|STYLE|OPTION|TEXTAREA)$/.test(e.tagName) || !e.getClientRects().length || e.closest("[disabled],[aria-disabled=true]")) continue;
+      const cs = getComputedStyle(e); if (cs.visibility === "hidden") continue; let op = 1; for (let x = e; x; x = x.parentElement) op *= parseFloat(getComputedStyle(x).opacity);
+      const f = fundo(e), c0 = num(cs.color), c = sobre(c0, (c0.length > 3 ? c0[3] : 1) * op, f), a = lum(c), b = lum(f), r = (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05), px = parseFloat(cs.fontSize); vistos++;
+      if (r < (px >= 24 || (px >= 18.66 && +cs.fontWeight >= 700) ? 3 : 4.5)) fora[e.tagName.toLowerCase() + "." + String(e.className).split(" ").join(".") + " “" + t.slice(0, 24) + "” " + r.toFixed(2)] = 1; }
+    return { fora: Object.keys(fora), vistos: vistos }; });
+  const cenas = [["dipirona injetável, 8 kg e 5 meses (etiqueta vermelha)", async () => { await page.click("#modoPed"); await page.fill("#peso", "8"); await page.fill("#idade", "5"); await page.selectOption("#idadeUn", "m"); await page.fill("#busca", "dipirona injetável"); }],
+    ["noradrenalina, 70 kg", async () => { await page.click("#modoAdu"); await page.fill("#peso", "70"); await page.fill("#busca", "noradrenalina"); }], ["escala de Glasgow", async () => { await page.click("#modoEsc"); await page.fill("#busca", "glasgow"); }], ["ficha", async () => { await page.click("#modoFicha"); }]];
+  for (const tema of ["claro", "escuro"]) { for (const cena of cenas) { await cena[1](); await page.waitForTimeout(230); if (cena[0] !== "ficha" && !(await page.locator("#det h3").count())) await page.locator("#rol .it").first().click();
+      const r = await fracosTela(); checa("identidade: todo texto visível com contraste suficiente no tema " + tema + ", " + cena[0], r.fora.length === 0 && r.vistos > 40, r.fora.slice(0, 5).join("; ") + " (" + r.vistos + " textos)"); }
+    await page.click("#tema"); }
+  await page.click("#modoPed"); await page.selectOption("#idadeUn", "a");
+
+  /* No papel a etiqueta de aviso e a da via não podem sumir: imprimem com a cor de fundo */
+  await page.fill("#peso", "8"); await page.fill("#idade", "5"); await page.selectOption("#idadeUn", "m"); await page.fill("#busca", "dipirona injetável"); await page.waitForTimeout(230);
+  if (!(await page.locator("#det h3").count())) await page.locator("#rol .it").first().click();
+  await page.emulateMedia({ media: "print" });
+  const papel = await page.evaluate(() => ["#det .tag.danger", "#det .tag.warn", "#det h3 .via"].map(q => { const e = document.querySelector(q); if (!e) return q + " ausente"; const cs = getComputedStyle(e); return cs.printColorAdjust || cs.webkitPrintColorAdjust; }));
+  await page.emulateMedia({ media: "screen" });
+  checa("identidade: na impressão, as etiquetas de perigo, de aviso e da via saem com a cor de fundo", papel.join() === "exact,exact,exact", papel.join());
+  await page.selectOption("#idadeUn", "a");
+
+  /* Capa só no celular; sem estouro lateral em nenhuma largura */
+  checa("identidade: no computador a tela inicial não repete a marca", await page.evaluate(() => { trocarModo("adu"); document.getElementById("busca").value = ""; document.getElementById("busca").dispatchEvent(new Event("input", { bubbles: true })); return true; }) && (await page.waitForTimeout(230), await page.evaluate(() => { const c = document.querySelector(".casa .capa"); return !!c && getComputedStyle(c).display === "none"; })));
+  await page.close();
+  for (const larg of [320, 360, 390, 1024, 1366]) {
+    const q = await browser.newPage({ viewport: { width: larg, height: 800 }, colorScheme: "light" }); q.setDefaultTimeout(8000);
+    await q.goto("file://" + path.resolve(__dirname, "..", "index.html")); await q.evaluate(() => document.fonts.ready);
+    await q.click("#modoAdu"); await q.waitForTimeout(120);
+    const cels = async () => q.evaluate(() => [].filter.call(document.querySelectorAll(".casa .cel"), c => { const n = c.querySelector("span"), t = c.firstChild, r = document.createRange(); if (!t || t.nodeType !== 3) return false; r.selectNodeContents(t);
+      const rn = document.createRange(); if (n) rn.selectNodeContents(n);   // a contagem é uma caixa: só o texto de dentro mostra se ela quebrou
+      return (n && rn.getClientRects().length > 1) || r.getClientRects().length > t.nodeValue.trim().split(/\s+|-(?=.)/).length; }).map(c => c.textContent));   // quebrar depois do hífen ("Anti-/histamínicos") é quebra normal
+    const quebradas = await cels();
+    const ini = await q.evaluate(() => { const c = document.querySelector(".casa .capa"); return { sw: document.documentElement.scrollWidth, capa: c ? getComputedStyle(c).display : "sem", txt: c ? c.textContent : "", logo: c && c.querySelector("svg.logo") ? c.querySelector("svg.logo").getBoundingClientRect().width : 0, primeiro: c && c === document.querySelector(".casa").firstElementChild }; });
+    checa("identidade: tela inicial sem estouro lateral em " + larg + " px", ini.sw <= larg, String(ini.sw));
+    await q.click("#modoPed"); await q.waitForTimeout(120); const quebradasPed = await cels(); await q.click("#modoAdu"); await q.waitForTimeout(120);
+    checa("identidade: nas classes da tela inicial (" + larg + " px) a contagem fica numa linha só e nenhuma palavra é partida ao meio", quebradas.length === 0 && quebradasPed.length === 0, quebradas.concat(quebradasPed).slice(0, 6).join("; "));
+    if (larg < 980) checa("identidade: no celular (" + larg + " px) a tela inicial abre com a marca, o nome e a data da revisão", ini.capa !== "none" && ini.primeiro && /^Dose e Condutarevisadas em \d\d\/\d\d\/\d{4}$/.test(ini.txt) && ini.logo >= 30, JSON.stringify(ini));
+    await q.evaluate(() => { trocarModo("ped"); document.getElementById("peso").value = "14"; document.getElementById("peso").dispatchEvent(new Event("input", { bubbles: true })); document.getElementById("idade").value = "3"; document.getElementById("idade").dispatchEvent(new Event("input", { bubbles: true })); abrirItem(MEDS.filter(x => /^Sulfametoxazol/.test(x.nome))[0]); });
+    await q.waitForTimeout(200);
+    const cart = await q.evaluate(() => { const v = document.querySelector("#det .dose-cx.calc .line.big .v"), h = document.querySelector("#det h3"), c = document.querySelector("#det .card.med").getBoundingClientRect(); return { sw: document.documentElement.scrollWidth, h3: h ? h.childNodes[0].data : null, px: v && v.querySelector(".num") ? parseFloat(getComputedStyle(v.querySelector(".num")).fontSize) : 0, dentro: v ? v.getBoundingClientRect().right <= c.right + 0.5 : false }; });
+    checa("identidade: cartão de nome longo sem estouro lateral em " + larg + " px, com a dose dentro do cartão", cart.sw <= larg && /^Sulfametoxazol/.test(cart.h3 || "") && cart.dentro, JSON.stringify(cart));
+    if (larg < 980) checa("identidade: no celular (" + larg + " px) a dose tem 52 px ou mais", cart.px >= 52, String(cart.px));
+    /* valor principal que é um texto longo: cabe no cartão, em poucas linhas, sem empurrar os avisos para fora da tela */
+    await q.evaluate(() => abrirItem(MEDS.filter(x => /^Lamotrigina/.test(x.nome))[0])); await q.waitForTimeout(200);
+    const longo = await q.evaluate(() => { const c = document.querySelector("#det .card.med").getBoundingClientRect(); let pior = null;
+      [].forEach.call(document.querySelectorAll("#det .dose-cx .line.big .v"), v => { const r = v.getBoundingClientRect(), cs = getComputedStyle(v), lh = parseFloat(cs.lineHeight) || parseFloat(cs.fontSize) * 1.2, tx = document.createRange(); tx.selectNodeContents(v);   // o texto em si, para pegar o que vazar ou for cortado
+        const x = { n: v.textContent.length, px: parseFloat(cs.fontSize), linhas: Math.round(r.height / lh), dentro: r.right <= c.right + 0.5 && tx.getBoundingClientRect().right <= c.right + 0.5 }; if (!pior || x.n > pior.n) pior = x; });
+      return { sw: document.documentElement.scrollWidth, pior: pior }; });
+    checa("identidade: valor principal longo (lamotrigina) em " + larg + " px: letra de até 24 px, até " + (larg < 980 ? 9 : larg < 1280 ? 8 : 5) + " linhas, dentro do cartão", !!longo.pior && longo.pior.n > 100 && longo.pior.px <= 24 && longo.pior.linhas <= (larg < 980 ? 9 : larg < 1280 ? 8 : 5) && longo.pior.dentro && longo.sw <= larg, JSON.stringify(longo));
+    /* A marca "✓ na receita" da lista aparece inteira: dentro da coluna do nome e sem ficar atrás da etiqueta da via (Clonazepam tem a etiqueta mais larga) */
+    if (larg === 320 || larg === 1366) {
+      await q.evaluate(() => trocarModo("adu")); await q.waitForTimeout(120); await q.fill("#peso", "70"); await q.evaluate(() => abrirItem(ADULTO.filter(x => /^Clonazepam/.test(x.nome))[0])); await q.waitForTimeout(230);
+      await q.evaluate(() => [].forEach.call(document.querySelectorAll("#det .bloco .btn"), b => { if (/Receita/.test(b.textContent)) b.click(); })); await q.waitForTimeout(230);
+      const mk = await q.evaluate(() => { const it = document.querySelector("#rol .it.on"), m = it && it.querySelector(".mk"), v = it && it.querySelector(".via"); if (!m || !v) return null; const a = m.getBoundingClientRect(), b = v.getBoundingClientRect(), p = m.parentElement.getBoundingClientRect();
+        return { nome: it.textContent.slice(0, 10), txt: m.textContent, sobre: a.right > b.left + 0.5 && a.left < b.right - 0.5 && a.bottom > b.top + 0.5 && a.top < b.bottom - 0.5, dentro: a.right <= p.right + 0.5 && a.left >= p.left - 0.5, linhas: m.getClientRects().length }; });
+      checa("identidade: na lista (" + larg + " px), a marca '✓ na receita' aparece inteira, sem ficar atrás da etiqueta da via", !!mk && mk.nome === "Clonazepam" && mk.txt === "✓ na receita" && !mk.sobre && mk.dentro && mk.linhas === 1, JSON.stringify(mk));
+      await q.evaluate(() => { trocarModo("adu"); }); await q.fill("#peso", "");
+    }
+    /* se a letra embutida não carregar, a de reserva declarada no app (Arial e parecidas, mais largas que a Barlow) não pode estourar a tela */
+    await q.addStyleTag({ content: ':root{--f:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif!important;--fc:"Arial Narrow",Arial,sans-serif!important}' });
+    const reserva = [], saiu = [];
+    for (const modo of ["adu", "ped"]) { await q.evaluate(m => { trocarModo(m); document.getElementById("busca").value = ""; document.getElementById("busca").dispatchEvent(new Event("input", { bubbles: true })); }, modo); await q.waitForTimeout(200); reserva.push(await q.evaluate(() => document.documentElement.scrollWidth));
+      saiu.push.apply(saiu, await q.evaluate(() => [].filter.call(document.querySelectorAll(".casa .cel"), c => { const n = c.querySelector("span"), cs = getComputedStyle(c); return n && n.getBoundingClientRect().right > c.getBoundingClientRect().right - parseFloat(cs.paddingRight) + 0.5; }).map(c => c.textContent))); }
+    checa("identidade: com a letra de reserva a tela inicial não estoura em " + larg + " px, e a contagem não sai do quadro da classe", reserva.every(x => x <= larg) && saiu.length === 0, reserva.join() + " // " + saiu.slice(0, 5).join("; "));
+    await q.close();
+  }
+  checa("identidade: nada é pedido à rede, nem ao abrir nem depois (as letras vão dentro do arquivo)", pedidos.length === 0, pedidos.join(" "));
+  checa("identidade sem erro de JavaScript", erros.length === 0, erros.join(" | "));
+}
+
 /* Preparo para os colegas (22/12/2026): Ficha com um só campo de subjetivo, sinônimos da busca, siglas de escala sem espaço e rodapé. */
 async function testeColegas(browser) {
   const m = await abrir(browser, 390), p = m.page;
@@ -4950,11 +5165,28 @@ async function testeColegas(browser) {
   await p.close();
 }
 
-const testes = [testeBase, testePS, testeConduta, testeMarcar, testeReceitaAdulto, testeDesempenho, testeFase2Dados, testeFase2Tela, testeFase2Emergencia, testeRevisaoFinal, testeDengue, testeRedesenho, testeRevisaoRedesenho, testeGruposAdulto, testeTema, testeReceitaPartes, testeNovoPaciente, testePendencias, testeMarcas, testeRevisaoE1, testeEscalas, testeMedsE2, testeRevisaoE2, testeNomeIcone, testeCriticos, testeEntradas, testeInfusoesTeto, testeEscalasCoerencia, testeDosesMedias, testeReceitaEditada, testeRevisao2, testeLote1, testeLote2, testeLote3, testeLote4, testeLote5, testeLote6, testeLote7, testeLote8, testeLote9, testeLote10, testeLote11, testeLote12, testeRevisaoGeral, testeInterface, testeVoltar, testeColegas]
+const testes = [testeBase, testePS, testeConduta, testeMarcar, testeReceitaAdulto, testeDesempenho, testeFase2Dados, testeFase2Tela, testeFase2Emergencia, testeRevisaoFinal, testeDengue, testeRedesenho, testeRevisaoRedesenho, testeGruposAdulto, testeTema, testeReceitaPartes, testeNovoPaciente, testePendencias, testeMarcas, testeRevisaoE1, testeEscalas, testeMedsE2, testeRevisaoE2, testeNomeIcone, testeCriticos, testeEntradas, testeInfusoesTeto, testeEscalasCoerencia, testeDosesMedias, testeReceitaEditada, testeRevisao2, testeLote1, testeLote2, testeLote3, testeLote4, testeLote5, testeLote6, testeLote7, testeLote8, testeLote9, testeLote10, testeLote11, testeLote12, testeRevisaoGeral, testeInterface, testeVoltar, testeColegas, testeIdentidade]
   .filter(t => !process.env.SO || process.env.SO.split(",").indexOf(t.name) >= 0);   // SO=testeX,testeY roda só esses
+
+/* Os testes conferem o que está escrito, não a caixa que o CSS aplica: rótulos e botões em maiúsculas são só aparência
+   (text-transform), e innerText devolveria "DOSE" onde o texto é "Dose", o que faria uma checagem de ausência passar sem conferir nada.
+   Aqui a leitura de innerText desliga a caixa do elemento lido, só durante a leitura; a aparência (rótulo em maiúsculas,
+   unidade que nunca muda de caixa) é conferida à parte, em testeIdentidade, pelo estilo calculado. */
+function lerComoEscrito() {
+  const nativo = Object.getOwnPropertyDescriptor(HTMLElement.prototype, "innerText");
+  Object.defineProperty(HTMLElement.prototype, "innerText", { configurable: true, enumerable: true, set: nativo.set, get: function () {
+    if (!document.getElementById("__caixa")) { const s = document.createElement("style"); s.id = "__caixa"; s.textContent = "[data-caixa],[data-caixa] *{text-transform:none!important}"; document.documentElement.appendChild(s); }
+    this.setAttribute("data-caixa", ""); try { return nativo.get.call(this); } finally { this.removeAttribute("data-caixa"); } } });
+}
 
 (async () => {
   const browser = await chromium.launch();
+  const novoContexto = browser.newContext.bind(browser);
+  browser.newContext = async o => { const c = await novoContexto(o); await c.addInitScript(lerComoEscrito); return c; };   // newPage também passa por aqui
+  /* locator.innerText() roda num mundo isolado do Playwright, onde a troca acima não vale: passa a ler na própria página. */
+  { const pg = await browser.newPage(), L = Object.getPrototypeOf(pg.locator("html")); await pg.close();
+    L.innerText = function () { return this.evaluate(e => e.innerText); };
+    L.allInnerTexts = function () { return this.evaluateAll(es => es.map(e => e.innerText)); }; }
   for (const t of testes) {
     try { await t(browser); } catch (e) { falhas.push(t.name + ": exceção — " + e.message.split("\n")[0] + (process.env.PILHA ? " @ " + (e.stack.match(/app\.test\.js:\d+/g) || []).join(" ") : "")); total++; }
   }
