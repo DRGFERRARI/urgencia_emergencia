@@ -1556,15 +1556,15 @@ async function testeReceitaEditada(browser) {
   checa("receita de texto fixo: mudar a idade também refaz", (await page.inputValue("#rxTexto")) === fixo);
   /* ida e volta da Ficha: cada painel mostra o seu texto e a edição da receita volta */
   await page.fill("#rxTexto", fixo + "\nRETORNO SE PIORA");
-  await page.click("#modoFicha"); await page.fill("#f-qd", "dor abdominal");
+  await page.click("#modoFicha"); await page.fill("#f-subj", "dor abdominal");
   const naFicha = await page.inputValue("#rxTexto");
   await page.fill("#rxTexto", naFicha + "\nNOTA DA FICHA");
   await page.click("#modoPed");
   const deVolta = await page.inputValue("#rxTexto");
   await page.click("#modoEsc"); await page.click("#modoFicha");
   const fichaDeNovo = await page.inputValue("#rxTexto");
-  checa("ida e volta da Ficha: a receita não mostra texto da ficha e a edição dela volta", /QD: DOR ABDOMINAL/.test(naFicha) && !/USO /.test(naFicha) && deVolta === fixo + "\nRETORNO SE PIORA", JSON.stringify([naFicha, deVolta]));
-  checa("a ficha editada também volta ao retornar à aba Ficha", /NOTA DA FICHA/.test(fichaDeNovo) && /QD: DOR ABDOMINAL/.test(fichaDeNovo), fichaDeNovo);
+  checa("ida e volta da Ficha: a receita não mostra texto da ficha e a edição dela volta", /S: DOR ABDOMINAL/.test(naFicha) && !/USO /.test(naFicha) && deVolta === fixo + "\nRETORNO SE PIORA", JSON.stringify([naFicha, deVolta]));
+  checa("a ficha editada também volta ao retornar à aba Ficha", /NOTA DA FICHA/.test(fichaDeNovo) && /S: DOR ABDOMINAL/.test(fichaDeNovo), fichaDeNovo);
   await page.click("#modoPed"); await page.click("#limparRx");
   await page.fill("#rxTexto", "TEXTO SOLTO"); await page.click("#limparRx");
   checa("“Limpar” da receita apaga também texto digitado com a receita vazia", (await page.inputValue("#rxTexto")) === "");
@@ -1641,8 +1641,8 @@ async function testeRevisao2(browser) {
   await page.click("#modoFicha");
   let n0 = pergs.length; await page.click("#limparRx");
   checa("“Limpar” da Ficha com tudo vazio não pergunta", pergs.length === n0);
-  await page.fill("#f-qd", "dor torácica"); n0 = pergs.length; await page.click("#limparRx");
-  checa("“Limpar” da Ficha com texto na ficha e sem receita pergunta antes de apagar", pergs.length === n0 + 1 && await page.evaluate(() => !ficha.qd), pergs.slice(n0).join(" | "));
+  await page.fill("#f-subj", "dor torácica"); n0 = pergs.length; await page.click("#limparRx");
+  checa("“Limpar” da Ficha com texto na ficha e sem receita pergunta antes de apagar", pergs.length === n0 + 1 && await page.evaluate(() => !ficha.subj), pergs.slice(n0).join(" | "));
   await page.fill("#peso", "70"); n0 = pergs.length; await page.click("#limparRx");
   checa("“Limpar” da Ficha só com peso digitado também pergunta", pergs.length === n0 + 1 && await page.inputValue("#peso") === "");
   /* Conclusão digitada em minúsculas conta como o mesmo desfecho */
@@ -4898,7 +4898,46 @@ async function testeVoltar(browser) {
   await p.close();
 }
 
-const testes = [testeBase, testePS, testeConduta, testeMarcar, testeReceitaAdulto, testeDesempenho, testeFase2Dados, testeFase2Tela, testeFase2Emergencia, testeRevisaoFinal, testeDengue, testeRedesenho, testeRevisaoRedesenho, testeGruposAdulto, testeTema, testeReceitaPartes, testeNovoPaciente, testePendencias, testeMarcas, testeRevisaoE1, testeEscalas, testeMedsE2, testeRevisaoE2, testeNomeIcone, testeCriticos, testeEntradas, testeInfusoesTeto, testeEscalasCoerencia, testeDosesMedias, testeReceitaEditada, testeRevisao2, testeLote1, testeLote2, testeLote3, testeLote4, testeLote5, testeLote6, testeLote7, testeLote8, testeLote9, testeLote10, testeLote11, testeLote12, testeRevisaoGeral, testeInterface, testeVoltar]
+/* Preparo para os colegas (22/12/2026): Ficha com um só campo de subjetivo, sinônimos da busca, siglas de escala sem espaço e rodapé. */
+async function testeColegas(browser) {
+  const m = await abrir(browser, 390), p = m.page;
+  const busca = async t => { await p.fill("#busca", t); await p.waitForTimeout(230); return p.evaluate(() => Array.prototype.map.call(document.querySelectorAll("#rol .it .nm"), e => e.textContent)); };
+  /* Ficha */
+  await p.click("#modoFicha");
+  const campos = await p.evaluate(() => ({ subj: !!document.getElementById("f-subj"), qd: !!document.getElementById("f-qd"), hma: !!document.getElementById("f-hma"), tag: (document.getElementById("f-subj") || {}).tagName, rot: document.querySelector("main").innerText }));
+  checa("colegas: a Ficha tem um só campo de subjetivo, de várias linhas, no lugar de QD e HMA", campos.subj && !campos.qd && !campos.hma && campos.tag === "TEXTAREA" && /Subjetivo/.test(campos.rot) && !/História da moléstia atual|Queixa e duração\n/.test(campos.rot), JSON.stringify([campos.subj, campos.qd, campos.hma, campos.tag]));
+  await p.fill("#f-subj", "dor abdominal há 2 dias\ncom náuseas"); await p.fill("#f-ant", "has");
+  const txt = await p.evaluate(() => textoFicha ? textoFicha() : "");
+  checa("colegas: o texto da ficha sai com S: e sem QD nem HMA", /^S:\nDOR ABDOMINAL HÁ 2 DIAS\nCOM NÁUSEAS\nANTECEDENTES: HAS/.test(txt) && !/QD:|HMA:/.test(txt), txt);
+  checa("colegas: o prompt da Ficha pede o subjetivo em um item só", await p.evaluate(() => /\nS: subjetivo/.test(PROMPT_FICHA) && !/QD|HMA/.test(PROMPT_FICHA)));
+  p.once("dialog", d => d.accept()); await p.click("#abrirRx"); await p.click("#limparRx"); await p.waitForTimeout(80);
+  checa("colegas: Limpar apaga o subjetivo", await p.evaluate(() => !ficha.subj && !ficha.ant && document.getElementById("f-subj").value === ""));
+  await p.click("#fecharRx").catch(() => {});
+  /* Busca, Adulto */
+  await p.click("#modoAdu");
+  const tem = async (q, n) => { const l = await busca(q); checa("colegas: “" + q + "” no Adulto traz " + n, l.indexOf(n) >= 0, l.slice(0, 8).join(" | ")); return l; };
+  await tem("dor torácica", "AAS"); await tem("dor no peito", "AAS"); await tem("hda", "Omeprazol injetável"); await tem("hemorragia digestiva alta", "Terlipressina");
+  await tem("gastrite", "Omeprazol oral"); await tem("corrimento", "Metronidazol"); await tem("fibrilação atrial", "Amiodarona — taquiarritmia com pulso"); await tem("fibrilação", "Varfarina");
+  const fib = await busca("fibrilação"); checa("colegas: “fibrilação” também traz o controle de frequência", fib.indexOf("Metoprolol injetável") >= 0, fib.join(" | "));
+  const gas = await p.evaluate(() => document.querySelector("#lista").innerText); await busca("gastrite");
+  checa("colegas: “gastrite” não cai mais em nomes parecidos", !/Nomes parecidos/i.test(await p.evaluate(() => document.querySelector("#lista").innerText)), gas.slice(0, 80));
+  /* Não trazer lixo: os sinônimos novos não mudam buscas vizinhas */
+  const dor = await busca("dor"); checa("colegas: “dor” sozinho não vira busca de infarto", dor.indexOf("Alteplase — IAM com supra") < 0 && dor.indexOf("Dipirona injetável") >= 0, dor.slice(0, 6).join(" | "));
+  /* Escalas */
+  await p.click("#modoEsc");
+  for (const par of [["curb65", "CURB-65"], ["hasbled", "HAS-BLED"], ["ckdepi", "TFG estimada — CKD-EPI 2021 (creatinina, sem raça)"], ["has-bled", "HAS-BLED"], ["curb", "CURB-65"]]) {
+    const l = await busca(par[0]); checa("colegas: escala por “" + par[0] + "”", l.length >= 1 && l.length <= 2 && l.indexOf(par[1]) >= 0, l.join(" | ")); }
+  const nada = await busca("xyzw"); checa("colegas: sigla inexistente continua sem achar escala", nada.length === 0, nada.join(" | "));
+  await p.click("#modoAdu"); await busca("curb65");
+  checa("colegas: “curb65” no Adulto oferece o atalho para Escalas", /Ver em Escalas: CURB-65/.test(await p.evaluate(() => document.querySelector("#lista").innerText)));
+  /* Rodapé */
+  const rod = await p.evaluate(() => { const f = document.querySelector("footer"), a = f.querySelector("a"); return { t: f.innerText, href: a && a.getAttribute("href"), vis: f.getBoundingClientRect().height > 0, cab: (document.querySelector("h1 small") || {}).textContent }; });
+  checa("colegas: o rodapé mostra o nome, a data da revisão (a mesma do cabeçalho) e o link do registro", rod.vis && /Dose e Conduta/.test(rod.t) && rod.href === "REVISAO.md" && /revisadas em (\d\d\/\d\d\/\d{4})/.test(rod.t) && rod.t.match(/revisadas em (\d\d\/\d\d\/\d{4})/)[1] === (rod.cab.match(/(\d\d\/\d\d\/\d{4})/) || [])[1], JSON.stringify(rod).slice(0, 300));
+  checa("colegas: sem erro de JavaScript", m.erros.length === 0, m.erros.join(" | "));
+  await p.close();
+}
+
+const testes = [testeBase, testePS, testeConduta, testeMarcar, testeReceitaAdulto, testeDesempenho, testeFase2Dados, testeFase2Tela, testeFase2Emergencia, testeRevisaoFinal, testeDengue, testeRedesenho, testeRevisaoRedesenho, testeGruposAdulto, testeTema, testeReceitaPartes, testeNovoPaciente, testePendencias, testeMarcas, testeRevisaoE1, testeEscalas, testeMedsE2, testeRevisaoE2, testeNomeIcone, testeCriticos, testeEntradas, testeInfusoesTeto, testeEscalasCoerencia, testeDosesMedias, testeReceitaEditada, testeRevisao2, testeLote1, testeLote2, testeLote3, testeLote4, testeLote5, testeLote6, testeLote7, testeLote8, testeLote9, testeLote10, testeLote11, testeLote12, testeRevisaoGeral, testeInterface, testeVoltar, testeColegas]
   .filter(t => !process.env.SO || process.env.SO.split(",").indexOf(t.name) >= 0);   // SO=testeX,testeY roda só esses
 
 (async () => {

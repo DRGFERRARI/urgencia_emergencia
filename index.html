@@ -197,6 +197,7 @@
   .card .btn.abrecat { display: inline-block; margin: 8px 8px 0 0; }
   ul.ref .btn { font-size: 12px; padding: 3px 8px; margin: 4px 0 0; display: block; }
   footer { font-size: 12px; color: var(--muted); margin-top: 22px; }
+  footer a { color: inherit; text-decoration: underline; }
 
   /* Lista de medicamentos (esquerda) e detalhe do item escolhido (direita). */
   #rol { background: var(--card); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; margin-bottom: 10px; }
@@ -488,11 +489,12 @@
     <div id="lista"></div>
     <footer>
       <button class="btn" id="temaM" type="button" style="display:block;margin:0 0 12px;min-height:44px">Trocar tema claro/escuro</button>
+      <strong>Dose e Conduta</strong> · doses revisadas em 21/12/2026.
       Ferramenta de apoio para médicos. Não substitui bula, protocolo institucional nem julgamento clínico.
       Na seção de adulto, confira sempre a diluição realmente preparada: a vazão calculada só vale para o preparo indicado no cartão.
       Confira sempre a concentração do frasco ou da ampola em mãos, a indicação, a função renal e hepática e alergias.
       Neonatos (&lt; 28 dias) estão fora do escopo. Vários tetos dependem da idade: informe-a sempre que possível.
-      A origem de cada dose aparece no rodapé do cartão; o resumo da revisão está no arquivo REVISAO.md.
+      A origem de cada dose aparece no rodapé do cartão; o que foi conferido e o que ficou sem confirmação estão no <a href="REVISAO.md" target="_blank" rel="noopener">registro de revisões</a>.
     </footer>
   </main>
   <aside id="painel" aria-label="Receita">
@@ -5199,8 +5201,7 @@ function gerarReceita(w, i) { return partesReceita(w, i).map(p => p.texto).join(
    Para mudar as frases de exame normal, edite o campo `normal` abaixo.
    ==================================================================== */
 const FICHA_ANAMNESE = [
-  { id: "qd", sig: "QD", rot: "Queixa e duração", ph: "ex.: dor abdominal há 2 dias" },
-  { id: "hma", sig: "HMA", rot: "História da moléstia atual", area: 4 },
+  { id: "subj", sig: "S", rot: "Subjetivo (queixa, duração e história)", ph: "ex.: dor abdominal há 2 dias, em cólica, com náuseas; sem febre", area: 5 },
   { id: "ant", sig: "ANTECEDENTES", rot: "Antecedentes pessoais", area: 2, rapido: ["Nega comorbidades"] },
   { id: "muc", sig: "MUC", rot: "Medicações de uso contínuo", area: 2, rapido: ["Nega"] },
   { id: "ale", sig: "ALERGIAS", rot: "Alergias medicamentosas", rapido: ["Nega alergias medicamentosas"] },
@@ -5234,13 +5235,12 @@ REGRAS
 2. Copie números, doses, datas e tempos exatamente como foram escritos.
 3. Corrija ortografia e organize as frases, sem mudar o sentido. Mantenha as abreviaturas médicas usuais.
 4. Escreva tudo em MAIÚSCULAS.
-5. Se QD, HMA, antecedentes, medicações de uso contínuo ou alergias não forem mencionados, escreva "NÃO INFORMADO" no item.
+5. Se o subjetivo, antecedentes, medicações de uso contínuo ou alergias não forem mencionados, escreva "NÃO INFORMADO" no item.
 6. No exame físico, inclua apenas os sistemas citados. Se as anotações disserem que um sistema está normal, use a frase padrão abaixo. Se disserem só "exame físico normal" ou equivalente, use as frases padrão de AO EXAME, ACV, AP, ABDOME, MMII e NEUROLÓGICO. Oroscopia e otoscopia só entram se forem citadas.
 7. Se houver nome, documento ou número de prontuário nas anotações, não os reproduza e avise.
 
 FORMATO DA FICHA (nesta ordem)
-QD: queixa principal e duração
-HMA: história da moléstia atual, em texto corrido
+S: subjetivo — queixa principal, duração e história da moléstia atual, em texto corrido
 ANTECEDENTES: antecedentes pessoais
 MUC: medicações de uso contínuo
 ALERGIAS: alergias medicamentosas
@@ -5555,6 +5555,11 @@ function abrirPrimeiro(q, planos) {
 }
 const problemasPed = nome => PROBLEMAS_PED.filter(p => p[1].indexOf(nome) >= 0).map(p => p[0]).join(" ");
 Object.assign(APELIDOS, { iot: ["intubacao"], hnf: ["heparina"], gripe: ["gripal"], influenza: ["gripal"] });
+Object.assign(APELIDOS, { hda: ["hemorragia digestiva"], corrimento: ["vaginose", "tricomoniase", "candidiase vulvovaginal"], gastrite: ["dispepsia"], fibrilacao: ["fa"] });
+[["dor toracica", ["infarto"]], ["dor peito", ["infarto"]], ["dor precordial", ["infarto"]], ["fibrilacao atrial", ["fa"]], ["hemorragia digestiva alta", ["hemorragia digestiva"]]].forEach(f => FRASES.set(f[0], f[1]));
+/* Sigla de escala digitada sem espaço nem hífen ("curb65", "hasbled", "ckdepi"). */
+const junto = s => semAcento(s || "").replace(/[^a-z0-9]/g, "");
+const siglaEsc = (q, e) => junto(q).length >= 4 && (junto(e.sigla).indexOf(junto(q)) >= 0 || junto(e.nome).indexOf(junto(q)) >= 0);
 function limpaBusca(t) { return semAcento(t || "").replace(/[^a-z0-9,.%]+/g, " ").trim(); }
 function casaBusca(q, nome, resto, marcas) {
   if (!q || !q.trim()) return true;
@@ -6342,7 +6347,7 @@ function render() {
     if (pn.length) grupos.push({ cat: "Resultados", itens: pn, nome: true });
     if (ct.length) grupos.push({ cat: aprox ? "Nomes parecidos" : pn.length ? "Também citam “" + $("busca").value.trim() + "”" : "Indicação ou classe com “" + $("busca").value.trim() + "”", itens: ct, menor: true });
     if (aprox) lista.appendChild(el("div", "alert warn", "Nada com “" + $("busca").value.trim() + "”. Confira se é um destes nomes parecidos."));
-    const es = ESCALAS.filter(e => limpaBusca(q).length >= 3 && (" " + limpaBusca(e.nome + " " + e.sigla)).indexOf(" " + limpaBusca(q)) >= 0);
+    const es = ESCALAS.filter(e => limpaBusca(q).length >= 3 && ((" " + limpaBusca(e.nome + " " + e.sigla)).indexOf(" " + limpaBusca(q)) >= 0 || siglaEsc(q, e)));
     if (es.length) { const b = el("button", "btn atalho", "Ver em Escalas: " + es.map(e => e.sigla || e.nome).slice(0, 3).join(", ") + " ›"); b.type = "button"; b.onclick = () => navegar(() => { buscaDe.esc = $("busca").value; trocarModo("esc"); }); lista.appendChild(b); total++; }
   }
   const planos = grupos.reduce((a, g) => a.concat(g.itens), []);
@@ -6773,7 +6778,7 @@ function renderEscalas() {
   const lista = $("lista"), q = semAcento($("busca").value.trim());
   const rolAnt = listaNova || !$("rol") ? 0 : $("rol").scrollTop;
   $("alertas").textContent = ""; lista.textContent = ""; listaNova = false;
-  const vis = ESCALAS.filter(e => (catAtual === "Todos" || e.grupo === catAtual) && casaBusca(q, "", e.nome + " " + e.sigla + " " + e.grupo + " " + e.quando + " " + (e.busca || ""), ""));
+  const vis = ESCALAS.filter(e => (catAtual === "Todos" || e.grupo === catAtual) && (casaBusca(q, "", e.nome + " " + e.sigla + " " + e.grupo + " " + e.quando + " " + (e.busca || ""), "") || siglaEsc(q, e)));
   if (!vis.length) { aberto = false; lista.appendChild(el("div", "card", "Nenhuma escala encontrada.")); return; }
   if (!vis.some(e => e.id === selItem.esc)) aberto = false;
   const atual = vis.filter(e => e.id === selItem.esc)[0] || vis[0], mostra = !telaEstreita() || aberto || (vis.length === 1 && !recolhido);

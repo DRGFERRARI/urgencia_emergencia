@@ -1386,3 +1386,30 @@ Não verificado: Safari e iPhone real, inclusive o gesto de voltar (os testes ro
 - Revisão independente: mais de 2.500 cartões abertos e fechados pelos dois modos (toque e voltar), nenhum abriu outro; no computador, 2.319 passos iguais à versão anterior. Ela achou o mesmo efeito ao avançar até a receita, corrigido e com teste.
 - Ficou como está: em Escalas, abrir a receita e voltar reabre a mesma escala única que estava fechada.
 - `testeVoltar` ganhou 9 verificações. Suíte inteira: 860.
+
+# Preparo para compartilhar com colegas (22/12/2026)
+
+Pedido de Gabriel: deixar o app pronto para os colegas de plantão. O app foi percorrido como por quem nunca o usou (cerca de 130 buscas por problema clínico nas abas Pediatria, Adulto e Escalas, receita, ficha, celular e computador), e foram conferidos os itens de navegação N1 a N12 do relatório de 14/12. Nenhuma dose, cálculo ou texto clínico mudou.
+
+## O que mudou
+
+- **Ficha**: os campos "Queixa e duração" (QD) e "História da moléstia atual" (HMA) deram lugar a um só, "Subjetivo", que sai no texto como `S:`. O prompt de organização de anotações acompanha. A ficha continua sem gravar nada no aparelho.
+- **Busca, Adulto**: "dor torácica", "dor no peito", "hda" e "corrimento" não achavam nada; "gastrite" caía em "nomes parecidos"; "fibrilação" não trazia o controle de frequência. Entraram como sinônimos (`APELIDOS` e `FRASES`).
+- **Escalas**: sigla digitada sem espaço nem hífen ("curb65", "hasbled", "ckdepi") não achava a escala.
+- **Rodapé**: mostra o nome do app e a data da revisão das doses (antes, a data só aparecia em telas de 1500 px ou mais) e traz o link para este registro, que antes era citado sem link.
+
+## Itens de navegação do relatório de 14/12
+
+Resolvidos antes desta entrega e conferidos de novo: N1 e N2 (campos de peso e idade legíveis de 980 a 1440 px), N3 (topo do celular), N4 (nenhum campo com letra menor que 16 px), N6 (a busca fica ao trocar de aba), N7 a N9 (sinônimos, erro de digitação, busca por problema na Pediatria, item que abre), N11 (voltar) e N12. N10 fechado nesta entrega. De N5 resta o seletor de anos/meses, com 28 px de altura.
+
+## Ficou como está
+
+- "Alergia" no Adulto lista primeiro os antibióticos indicados "na alergia a penicilina", antes dos anti-histamínicos: a lista segue a ordem das classes.
+- "Febre" na Pediatria traz a doxiciclina da febre maculosa em 2º lugar, entre a dipirona e o paracetamol.
+- Sem uso offline: o app precisa de internet para abrir. Sem aviso de versão nova para quem deixa a página aberta por dias. Sem canal para o colega relatar erro. São recursos novos, a decidir.
+
+Não verificado: Safari e iPhone real (os testes rodam em Chromium).
+
+## Testes
+
+- `testeColegas`, 24 verificações. Três testes antigos da Ficha passaram a usar o campo novo. Suíte inteira: 884.
