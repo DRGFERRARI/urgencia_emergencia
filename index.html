@@ -460,7 +460,7 @@ input,select,textarea{border-radius:3px;border-width:1.5px}
 .btn{font-family:var(--fc);font-weight:700;letter-spacing:.015em;border-radius:3px;border:1.5px solid var(--ink);color:var(--ink);font-size:14px}
 /* maiúsculas só em botão de interface, de texto fixo; botão que carrega texto clínico (atalho com nome de remédio ou de escala,
    texto rápido da Ficha, linha de conduta) fica como foi escrito */
-.modo .btn,#novoPac,#novoM,#temaM,#grupos .btn,.card .btn.acao,#painel .acoes .btn,#abrirRx,#rxExtras .btn,.escAcoes .btn,.ftopo .btn,.prompt .btn{text-transform:uppercase;letter-spacing:.06em}
+.modo .btn,#novoPac,#novoM,#temaM,#grupos .btn,.card .btn.acao,#painel .acoes .btn,#abrirRx,#rxExtras .btn,.escAcoes .btn,.ftopo .btn,.prompt .btn,.migalha .btn{text-transform:uppercase;letter-spacing:.06em}
 .btn:hover{background:var(--card-2)}
 .btn.on,.btn.solid{background:var(--ink);color:var(--on-ink);border-color:var(--ink)}
 .btn.on:hover,.btn.solid:hover{background:var(--ink);box-shadow:none;filter:none;opacity:.88}
@@ -517,6 +517,9 @@ h2{font-family:var(--fc);font-weight:700;letter-spacing:.1em;color:var(--text);f
 .dose-cx .line.big .v.t3,.dose-cx.calc .line.big .v.t3,.dose-cx.inf .line.big:not(.fx) .v.t3{font-size:20px;line-height:1.28;letter-spacing:0;font-weight:600}
 .dose-cx.calc .line:not(.big){border-top:1px solid var(--line);padding-top:8px}
 .dose-cx.inf .line:not(.fx) .v{font-size:22px}.dose-cx.inf .line.big:not(.fx) .v{font-size:40px;line-height:1}
+.dose-cx .line:not(.big) .v.t2{font-size:19px;line-height:1.22}
+.dose-cx .line:not(.big) .v.t3{font-size:17px;line-height:1.3;font-weight:600;letter-spacing:0}
+.dose-cx:empty{display:none}
 .bloco{border-radius:3px;background:var(--card);border-color:var(--line)}
 .bloco .rot,.cuid .rot,.rxTit,.escNivel{font-family:var(--fc);font-weight:700;font-size:12.5px;letter-spacing:.1em;color:var(--text)}
 .pslinha{font-family:var(--fc);font-weight:600;font-size:15.5px;letter-spacing:.02em;background:var(--card-2);border-radius:2px;border-left:3px solid var(--ink)}
@@ -534,9 +537,10 @@ h2{font-family:var(--fc);font-weight:700;letter-spacing:.1em;color:var(--text);f
 .capa .rev{margin-left:auto;font-size:12.5px;color:var(--muted)}
 .casa h2{font-family:var(--fc);font-weight:700;text-transform:uppercase;letter-spacing:.1em;font-size:13px;margin:20px 2px 8px}
 .cel{border-radius:3px;border:1px solid var(--line);font-family:var(--fc);font-weight:600;font-size:17px;letter-spacing:.003em;overflow-wrap:anywhere}
-.cel span{font-family:var(--fc);font-weight:700;font-size:15px;color:var(--muted);font-variant-numeric:tabular-nums}
+.cel span{font-family:var(--fc);font-weight:700;font-size:15px;color:var(--muted);font-variant-numeric:tabular-nums;flex:none;white-space:nowrap}
 .casa .emerg .cel{background:var(--card);border-color:var(--line);box-shadow:inset 5px 0 0 var(--accent);padding-left:15px}
 .cel:hover{border-color:var(--ink)}
+@media(max-width:359px){.cel{font-size:15px;padding-left:9px;padding-right:9px}.casa .emerg .cel{padding-left:13px}}
 /* escalas */
 .op,.ck{border-radius:3px}#escRes{border-radius:3px;border-width:1.5px}
 #escRes .tot{font-family:var(--fc);font-size:34px}
@@ -6371,26 +6375,32 @@ function cartao(m0, w, i, pesoOk) {
   return arrumarCartao(card, m0);
 }
 /* Número grande, unidade menor: "7,4 – 11,1 mL" vira dois elementos, sem mudar um caractere do texto (o espaço vai junto com a unidade).
-   A parte grande é um número ou uma faixa inteira ("2,6 a 5,1"); a unidade é curta e não tem algarismo; um parêntese só, no fim
-   ("9 mg (2,2 mg/kg)"), vira um terceiro elemento, do tamanho da unidade. Qualquer outro valor ("22,5 mg, a 45 mL/h", "6/6 h", um texto)
-   fica inteiro, num tamanho só, menor quanto mais longo (t1, t2, t3): assim nenhuma quantidade fica menor que outra por engano.
+   A parte grande é um número ou uma faixa inteira ("2,6 a 5,1"); a unidade é curta e não tem algarismo; um parêntese só, no fim e
+   sem algarismo ("5 gotas (dose máxima)"), vira um terceiro elemento, do tamanho da unidade. Qualquer outro valor ("9 mg (2,2 mg/kg)",
+   "22,5 mg, a 45 mL/h", "6/6 h", um texto) fica inteiro, num tamanho só, menor quanto mais longo (t1, t2, t3): todo algarismo de um
+   valor tem o mesmo tamanho, e nenhuma quantidade fica menor que outra por engano.
    A saída da dose digitada na infusão também fica inteira, porque é reescrita a cada tecla. */
-const VALOR_NUM = "\\d(?:[\\d.,]*\\d)?", VALOR = new RegExp("^(" + VALOR_NUM + "(?:(?:\\s*[–-]\\s*|\\s+a\\s+)" + VALOR_NUM + ")?)(\\s+[^\\d(]+?)(\\s+\\([^()]*\\))?$");
+const VALOR_NUM = "\\d(?:[\\d.,]*\\d)?", VALOR = new RegExp("^(" + VALOR_NUM + "(?:(?:\\s*[–-]\\s*|\\s+a\\s+)" + VALOR_NUM + ")?)(\\s+[^\\d(]+?)(\\s+\\([^()\\d]*\\))?$");
 function partirValor(v) {
   if (v.children.length || v.parentNode.querySelector("input")) return;
   const t = v.textContent, p = VALOR.exec(t);
   if (!p || p[2].trim().length > 14) { v.classList.add(t.length > 60 ? "t3" : t.length > 24 ? "t2" : "t1"); return; }
   v.textContent = ""; v.appendChild(el("span", "num", p[1])); v.appendChild(el("span", "un", p[2])); if (p[3]) v.appendChild(el("span", "ob", p[3]));
 }
-/* O rótulo vai em maiúsculas (pelo CSS) só quando é feito de palavras comuns, e só até o parêntese: "FAIXA (0,05–1 mcg/kg/min)".
-   Rótulo com algarismo, símbolo, letra solta ou sigla de caixa mista ("Se 4/4 h", "Inibidor do fator Xa", "tipo b", "ClCr < 30 mL/min")
-   fica como foi escrito. O texto não muda; dose, unidade e sigla nunca trocam de caixa. */
-const PALAVRA_COMUM = /^(?:[a-zà-ÿ]{2,}|[aeoàé]|[A-ZÀ-Ý]{2,}|[A-ZÀ-Ý][a-zà-ÿ]{3,})$/;
+/* O rótulo vai em maiúsculas (pelo CSS) só quando tudo o que está fora do parêntese é feito de palavras comuns; o parêntese fica
+   sempre como foi escrito: "FAIXA (0,05–1 mcg/kg/min)", "COM INDUTOR (carbamazepina), SEM VALPROATO". Rótulo com quantidade, unidade,
+   símbolo, letra solta ou sigla de caixa mista ("Se 4/4 h", "Dose em mg", "Inibidor do fator Xa", "tipo b", "Bólus (10%) em 1 min")
+   fica inteiro como foi escrito. Palavra curta com inicial maiúscula só conta se estiver na lista (para "Mg", "Na" ou "Hb" nunca
+   virarem "MG", "NA", "HB"); número só conta como ordinal ("1ª semana"). O texto não muda; dose, unidade e sigla nunca trocam de caixa. */
+const PALAVRA_COMUM = /^(?:[a-zà-ÿ]{2,}|[aeoàé]|[A-ZÀ-Ý]{2,}|[A-ZÀ-Ý][a-zà-ÿ]{3,}|\d{1,2}[ªº])\.?$/,
+  PALAVRA_CURTA = /^(?:Se|Com|Sem|Em|Via|Dor|Uso|Do|Da|De|Ou|Até|Por|Pó|Ao|Não|Um|Uma|Dia|Mês|Sob|Pré|Pós|Máx|Mín)\.?$/,
+  PALAVRA_UNIDADE = /^(?:mcg|mg|µg|μg|ng|g|kg|ml|l|dl|meq|mmol|mosm|mmhg|ui|u|gts|kcal|bpm|rpm|min|seg|h)\.?$/i;
 function rotuloCaixa(k) {
   if (k.children.length) return;
-  const t = k.textContent, i = t.indexOf("("), cab = i < 0 ? t : t.slice(0, i), ps = cab.trim().split(/[\s\/,:;–—-]+/).filter(Boolean);
-  if (!ps.length || !ps.every((p, j) => PALAVRA_COMUM.test(p) || (j === 0 && /^[A-ZÀ-Ý][a-zà-ÿ]+$/.test(p)))) { k.classList.add("kq"); return; }
-  if (i >= 0) { k.textContent = cab; k.appendChild(el("span", "kq", t.slice(i))); }
+  const t = k.textContent, i = t.indexOf("("), j = i < 0 ? -1 : t.lastIndexOf(")"), cab = i < 0 ? t : t.slice(0, i), cauda = j > i ? t.slice(j + 1) : "";
+  const ps = (cab + " " + cauda).trim().split(/[\s\/,:;–—-]+/).filter(Boolean);
+  if (!cab.trim() || !ps.every((p, n) => !PALAVRA_UNIDADE.test(p) && (PALAVRA_COMUM.test(p) || (n === 0 && PALAVRA_CURTA.test(p))))) { k.classList.add("kq"); return; }
+  if (i >= 0) { k.textContent = cab; k.appendChild(el("span", "kq", cauda ? t.slice(i, j + 1) : t.slice(i))); if (cauda) k.appendChild(document.createTextNode(cauda)); }
 }
 /* Só muda a ordem e o realce: nenhum texto do cartão é criado, cortado ou retirado. */
 function arrumarCartao(card, m0) {

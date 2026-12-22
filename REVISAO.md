@@ -1439,9 +1439,9 @@ Gabriel pediu um desenho próprio para compartilhar o app com os colegas, "sem p
 
 - Cores: preto sobre branco (e o inverso no tema escuro). A cor ficou só como código: o modo (Adulto azul, Pediatria verde), a via (VO verde, IM e SC laranja, IV roxo) e o aviso (amarelo sólido; perigo em vermelho).
 - Letras: Barlow no texto e Barlow Semi Condensed nos títulos, rótulos, botões e números. Vão embutidas no arquivo, num subconjunto só com os caracteres que o app usa (cerca de 90 KB), para o app seguir sendo um arquivo só e abrir sem rede. Licença SIL Open Font License 1.1, texto em `docs/licencas/OFL-Barlow.txt`. O que a Barlow não tem (α, β, ₂, ☆, ✓) cai na letra do sistema.
-- Dose calculada: o número é o maior texto da tela (64 px no computador, 56 px no celular), com a unidade menor ao lado. Uma faixa ("7,4 – 11,1 mL", "2,6 a 5,1 mL/h") fica inteira na parte grande. Um parêntese no fim ("31 mg (2,2 mg/kg)") vai no tamanho da unidade. Qualquer outro valor ("22,5 mg, a 45 mL/h", um texto) fica inteiro, num tamanho só, menor quanto mais longo: nenhuma quantidade fica menor que outra por engano.
+- Dose calculada: o número é o maior texto da tela (64 px no computador, 56 px no celular), com a unidade menor ao lado. Uma faixa ("7,4 – 11,1 mL", "2,6 a 5,1 mL/h") fica inteira na parte grande. Um parêntese sem número no fim ("5 gotas (dose máxima)") vai no tamanho da unidade. Qualquer outro valor ("31 mg (2,2 mg/kg)", "2,5 mL (1,25 mg)", "22,5 mg, a 45 mL/h", um texto) fica inteiro, num tamanho só, menor quanto mais longo (44, 30 ou 22 px no computador): todo algarismo de um valor tem o mesmo tamanho, e nenhuma quantidade fica menor que outra por engano. Nas linhas de baixo o texto longo também encolhe (19 ou 17 px), para a linha principal continuar sendo a mais forte.
 - Cartão: faixa lateral na cor da via; nome do remédio maior; avisos como etiquetas sólidas.
-- Rótulos e botões da interface em maiúsculas. Dose, unidade e sigla nunca mudam de caixa: o rótulo só vai em maiúsculas quando é feito de palavras comuns, e só até o parêntese ("FAIXA (0,05–1 mcg/kg/min)"); "Se 4/4 h", "Inibidor do fator Xa" e "ClCr < 30 mL/min" ficam como foram escritos. Botão com texto clínico (atalho com nome de remédio ou de escala, texto rápido da Ficha) também.
+- Rótulos e botões da interface em maiúsculas. Dose, unidade e sigla nunca mudam de caixa: o rótulo só vai em maiúsculas quando tudo o que está fora do parêntese é feito de palavras comuns, e o parêntese fica sempre como foi escrito ("FAIXA (0,05–1 mcg/kg/min)", "COM INDUTOR (carbamazepina), SEM VALPROATO"); "Se 4/4 h", "Dose em mg", "Inibidor do fator Xa", "Bólus (10%) em 1 min" e "ClCr < 30 mL/min" ficam inteiros como foram escritos. Palavra curta com inicial maiúscula só sobe se estiver numa lista fechada (para "Mg", "Na" ou "Hb" nunca virarem "MG", "NA", "HB"), e número só conta como ordinal ("1ª SEMANA"). Botão com texto clínico (atalho com nome de remédio ou de escala, texto rápido da Ficha) também.
 - Marca "D/C" no cabeçalho, na tela inicial do celular e no ícone do site (`icone.svg`, `icone-180.png`).
 - Cabeçalho em 1024 px e no celular: ajustes de largura para peso, idade e busca continuarem inteiros com a letra nova.
 - Na impressão, as etiquetas de aviso e de via saem com a cor de fundo.
@@ -1453,17 +1453,29 @@ Gabriel pediu um desenho próprio para compartilhar o app com os colegas, "sem p
 - Corrigido depois dela: valor principal que é um texto longo aparecia inteiro em 64 px (a lamotrigina ocupava 9 linhas e empurrava os avisos para fora da tela); a faixa "2,6 a 5,1 mL/h" mostrava o 2,6 grande e o 5,1 pequeno; "qSOFA", "fator Xa" e "tipo b" iam para maiúsculas; a etiqueta vermelha quase sumia na impressão; a marca "na receita" ficava cortada em 5 linhas da lista; com uma letra de reserva mais larga a tela inicial estourava em 320 px.
 - Seis defeitos plantados de propósito depois das correções (maiúsculas em alerta, unidade escondida, etiqueta de perigo apagada, texto longo gigante, texto cinza no tema escuro, valor sem quebra de linha): todos pegos por `testeIdentidade`.
 
+## Segunda revisão independente (só das correções)
+
+- Texto igual ao da versão publicada, de novo: 7.741 cartões (2.761 da Pediatria, 4.950 do Adulto e 30 escalas, em 11 combinações de peso e idade), tanto o texto do cartão quanto o texto que a pessoa copia ao selecionar. Só muda a caixa de rótulos, etiquetas de via e botões.
+- Achou uma regressão da primeira rodada de correções: na tela inicial do celular a contagem das classes quebrava em duas linhas ("1" em cima, "0" embaixo) e, em 320 px, partia palavras ("Cardiovascul/ar"). Corrigido: a contagem não encolhe nem quebra, e abaixo de 360 px os quadros das classes usam letra e margem menores.
+- Ênfase: nas linhas de baixo, a dose do paciente entre parênteses ("0,5–1 mg/kg à noite (7–14 mg)") ficava menor que a regra por kg. Corrigido com a regra de cima: valor com número no parêntese vai inteiro, num tamanho só.
+- Caixa de dose vazia (já existia na versão publicada, em 12 itens do Adulto como Sugamadex e Complexo protrombínico): agora some.
+- Rótulos irmãos no mesmo cartão em caixas diferentes ("Adjuvante, 1ª semana" ao lado de "ADJUVANTE, MANUTENÇÃO"; "Máx." como escrito): corrigido com o ordinal e a abreviatura com ponto. O botão "‹ Classes" do celular passou a seguir os outros botões da interface.
+- Dez defeitos plantados depois destas correções (contagem que encolhe, parêntese com número na parte pequena, caixa vazia à mostra, linha de baixo longa em letra grande, unidade em maiúsculas no rótulo, "Na"/"Hb" em maiúsculas, marca "na receita" atrás da etiqueta da via, quadros das classes sem o ajuste de 320 px, botão fora da lista de maiúsculas, letra de reserva sem quebra): todos pegos por `testeIdentidade`, depois de dois testes refeitos porque deixavam passar.
+
 ## Testes
 
-- `testeIdentidade`, 58 verificações: letras embutidas e nada pedido à rede; contraste das cores e de todo texto visível, nos dois temas; divisão do valor sem mudar o texto em 2.040 cartões; nenhuma dose, unidade ou sigla em maiúsculas em nenhum cartão, escala ou tela; lista fechada das regras de CSS que põem texto em maiúsculas; tamanho da dose e do texto longo; impressão; sem estouro lateral de 320 a 1366 px, inclusive com a letra de reserva.
+- `testeIdentidade`, 73 verificações: letras embutidas e nada pedido à rede; contraste das cores e de todo texto visível, nos dois temas; divisão do valor sem mudar o texto em 2.040 cartões; nenhuma dose, unidade ou sigla em maiúsculas em nenhum cartão, escala ou tela; lista fechada das regras de CSS que põem texto em maiúsculas; tamanho da dose e do texto longo; impressão; sem estouro lateral de 320 a 1366 px, inclusive com a letra de reserva.
 - Os testes passaram a ler o texto como está escrito, sem a caixa que o CSS aplica: com rótulos em maiúsculas só na aparência, uma checagem de ausência passaria sem conferir nada.
 - Cores fixadas em `testeRedesenho` e `testeTema` e o ícone em `testeNomeIcone` atualizados.
-- Suíte inteira: 964 verificações.
+- Suíte inteira: 979 verificações.
 
 ## Ficou como está
 
 - "✓ Na receita" fica vazado e "+ Receita" sólido: o botão sólido é a ação disponível.
 - O texto das linhas de conduta ("NORADRENALINA 16 MG DE BASE...") já era escrito em maiúsculas pelo app, como prescrição; não é efeito do desenho.
 - A data "revisadas em" não mudou: não houve revisão clínica.
+- "1 gotas (0,25 mg)" (Fenoterol em nebulização, 3 kg) já está assim na versão publicada; é texto do app, fora do escopo do desenho.
+- Em 320 px, a faixa "1.000.000 – 2.500.000 UI" (penicilina cristalina) ocupa quatro linhas, com o travessão sozinho numa delas. Legível; de 360 px para cima cabe em duas.
+- "A termo, peso adequado" e rótulos que começam por letra solta ficam como foram escritos.
 
 Não verificado: Safari, iPhone real e impressora real (os testes rodam em Chromium).
