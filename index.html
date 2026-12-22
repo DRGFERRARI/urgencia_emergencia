@@ -197,6 +197,7 @@
   .card .btn.abrecat { display: inline-block; margin: 8px 8px 0 0; }
   ul.ref .btn { font-size: 12px; padding: 3px 8px; margin: 4px 0 0; display: block; }
   footer { font-size: 12px; color: var(--muted); margin-top: 22px; }
+  footer a { color: inherit; text-decoration: underline; }
 
   /* Lista de medicamentos (esquerda) e detalhe do item escolhido (direita). */
   #rol { background: var(--card); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; margin-bottom: 10px; }
@@ -488,11 +489,12 @@
     <div id="lista"></div>
     <footer>
       <button class="btn" id="temaM" type="button" style="display:block;margin:0 0 12px;min-height:44px">Trocar tema claro/escuro</button>
+      <strong>Dose e Conduta</strong> · doses revisadas em 21/12/2026.
       Ferramenta de apoio para médicos. Não substitui bula, protocolo institucional nem julgamento clínico.
       Na seção de adulto, confira sempre a diluição realmente preparada: a vazão calculada só vale para o preparo indicado no cartão.
       Confira sempre a concentração do frasco ou da ampola em mãos, a indicação, a função renal e hepática e alergias.
       Neonatos (&lt; 28 dias) estão fora do escopo. Vários tetos dependem da idade: informe-a sempre que possível.
-      A origem de cada dose aparece no rodapé do cartão; o resumo da revisão está no arquivo REVISAO.md.
+      A origem de cada dose aparece no rodapé do cartão; o que foi conferido e o que ficou sem confirmação estão no <a href="https://github.com/DRGFERRARI/urgencia_emergencia/blob/main/REVISAO.md" target="_blank" rel="noopener">registro de revisões</a>.
     </footer>
   </main>
   <aside id="painel" aria-label="Receita">
@@ -5199,23 +5201,23 @@ function gerarReceita(w, i) { return partesReceita(w, i).map(p => p.texto).join(
    Para mudar as frases de exame normal, edite o campo `normal` abaixo.
    ==================================================================== */
 const FICHA_ANAMNESE = [
-  { id: "qd", sig: "QD", rot: "Queixa e duração", ph: "ex.: dor abdominal há 2 dias" },
-  { id: "hma", sig: "HMA", rot: "História da moléstia atual", area: 4 },
+  { id: "subj", sig: "S", rot: "Subjetivo (queixa, duração e história)", ph: "ex.: dor abdominal há 2 dias, em cólica, com náuseas; sem febre", area: 5 },
   { id: "ant", sig: "ANTECEDENTES", rot: "Antecedentes pessoais", area: 2, rapido: ["Nega comorbidades"] },
   { id: "muc", sig: "MUC", rot: "Medicações de uso contínuo", area: 2, rapido: ["Nega"] },
   { id: "ale", sig: "ALERGIAS", rot: "Alergias medicamentosas", rapido: ["Nega alergias medicamentosas"] },
 ];
 /* [id, rótulo, unidade, exemplo] */
-const FICHA_VITAIS = [["pa", "PA", "mmHg", "120x80"], ["fc", "FC", "bpm", "80"], ["fr", "FR", "irpm", "16"], ["sat", "SatO2", "%", "98"], ["tax", "Tax", "°C", "36,5"], ["hgt", "HGT", "mg/dL", "100"]];
+/* O 5º valor é o nome por extenso, usado no texto da ficha; o rótulo curto fica só na tela. */
+const FICHA_VITAIS = [["pa", "PA", "mmHg", "120x80", "PRESSÃO ARTERIAL"], ["fc", "FC", "bpm", "80", "FREQUÊNCIA CARDÍACA"], ["fr", "FR", "irpm", "16", "FREQUÊNCIA RESPIRATÓRIA"], ["sat", "SatO2", "%", "98", "SATURAÇÃO DE OXIGÊNIO"], ["tax", "Tax", "°C", "36,5", "TEMPERATURA AXILAR"], ["hgt", "HGT", "mg/dL", "100", "GLICEMIA CAPILAR"]];
 const FICHA_EXAME = [
-  { id: "geral", pre: "AO EXAME", rot: "Geral", normal: "BEG, CHAAA, EUPNEIA" },
-  { id: "acv", pre: "ACV", rot: "Cardiovascular", normal: "BRNF 2T S/S" },
-  { id: "ap", pre: "AP", rot: "Pulmonar", normal: "MV+ BILATERAL S/RA" },
-  { id: "abd", pre: "ABDOME", rot: "Abdome", normal: "FLÁCIDO, RHA+, S/VCM, INDOLOR À PALPAÇÃO SUPERFICIAL E PROFUNDA, DB -, MURPHY -, GIORDANO AUSENTE" },
-  { id: "mmii", pre: "MMII", rot: "Membros", normal: "SIMÉTRICOS, S/ EDEMA, PULSOS PRESENTES E CHEIOS BILATERALMENTE, TEC < 3 S" },
-  { id: "neuro", pre: "NEUROLÓGICO", rot: "Neurológico", normal: "ECG 15, PIFR, S/ SINAL MENÍNGEO, S/ SINAL LOCALIZATÓRIO" },
-  { id: "oro", pre: "OROSCOPIA", rot: "Oroscopia (se avaliada)", normal: "S/ HIPEREMIA, S/ EXSUDATO, TONSILAS EUTRÓFICAS" },
-  { id: "oto", pre: "OTOSCOPIA", rot: "Otoscopia (se avaliada)", normal: "MT ÍNTEGRAS E TRANSLÚCIDAS BILATERALMENTE, CAE S/ ALTERAÇÕES" },
+  { id: "geral", pre: "AO EXAME", rot: "Geral", normal: "BOM ESTADO GERAL, CORADO, HIDRATADO, ACIANÓTICO, ANICTÉRICO, EUPNEICO" },
+  { id: "acv", pre: "APARELHO CARDIOVASCULAR", rot: "Cardiovascular", normal: "BULHAS RÍTMICAS E NORMOFONÉTICAS EM 2 TEMPOS, SEM SOPROS" },
+  { id: "ap", pre: "APARELHO RESPIRATÓRIO", rot: "Pulmonar", normal: "MURMÚRIO VESICULAR PRESENTE BILATERALMENTE, SEM RUÍDOS ADVENTÍCIOS" },
+  { id: "abd", pre: "ABDOME", rot: "Abdome", normal: "FLÁCIDO, RUÍDOS HIDROAÉREOS PRESENTES, SEM VISCEROMEGALIAS, INDOLOR À PALPAÇÃO SUPERFICIAL E PROFUNDA, DESCOMPRESSÃO BRUSCA NEGATIVA, SINAL DE MURPHY NEGATIVO, SINAL DE GIORDANO NEGATIVO" },
+  { id: "mmii", pre: "MEMBROS INFERIORES", rot: "Membros", normal: "SIMÉTRICOS, SEM EDEMA, PULSOS PRESENTES E CHEIOS BILATERALMENTE, TEMPO DE ENCHIMENTO CAPILAR MENOR QUE 3 SEGUNDOS" },
+  { id: "neuro", pre: "NEUROLÓGICO", rot: "Neurológico", normal: "ESCALA DE COMA DE GLASGOW 15, PUPILAS ISOCÓRICAS E FOTORREAGENTES, SEM SINAIS MENÍNGEOS, SEM SINAIS LOCALIZATÓRIOS" },
+  { id: "oro", pre: "OROSCOPIA", rot: "Oroscopia (se avaliada)", normal: "MUCOSA ORAL ÚMIDA E SEM LESÕES, OROFARINGE SEM HIPEREMIA E SEM EXSUDATO, TONSILAS PALATINAS EUTRÓFICAS, ÚVULA CENTRADA" },
+  { id: "oto", pre: "OTOSCOPIA", rot: "Otoscopia (se avaliada)", normal: "CONDUTOS AUDITIVOS EXTERNOS PÉRVIOS, SEM HIPEREMIA, EDEMA OU SECREÇÃO; MEMBRANAS TIMPÂNICAS ÍNTEGRAS, TRANSLÚCIDAS E BRILHANTES, COM TRIÂNGULO LUMINOSO PRESENTE, SEM ABAULAMENTO OU RETRAÇÃO, BILATERALMENTE" },
 ];
 const FICHA_FIM = [
   { id: "esc", sig: "ESCORES", rot: "Escalas e escores (opcional; a aba Escalas envia para cá)", area: 2 },
@@ -5224,7 +5226,7 @@ const FICHA_FIM = [
 /* Conduta: lista numerada só com o que é feito na unidade. O item 1 é fixo. */
 const FICHA_ITEM1 = "ANAMNESE + EXAME FÍSICO";
 const FICHA_EXAMES = ["RAIO X DE TÓRAX", "RAIO X", "HEMOGRAMA", "URINA 1", "ELETRÓLITOS + FUNÇÃO RENAL", "ECG", "GLICEMIA CAPILAR", "TROPONINA", "TOMOGRAFIA", "ULTRASSOM", "HIDRATAÇÃO VENOSA", "OXIGÊNIO SUPLEMENTAR", "OBSERVAÇÃO"];
-const FICHA_PADRAO = ["RECEITA DOMICILIAR", "ORIENTO SOBRE SINAIS DE ALARME E RETORNO S/N"];
+const FICHA_PADRAO = ["RECEITA DOMICILIAR", "ORIENTO SOBRE SINAIS DE ALARME E RETORNO SE NECESSÁRIO"];
 const FICHA_DESTINOS = ["ALTA", "INTERNAÇÃO", "TRANSFERÊNCIA"];   // excluem-se entre si
 const FICHA_CONCLUSOES = ["ALTA", "REAVALIAÇÃO APÓS MEDIDAS", "INTERNAÇÃO", "TRANSFERÊNCIA", "OBSERVAÇÃO"];
 const PROMPT_FICHA = `Você vai organizar anotações soltas de um atendimento de pronto-socorro em uma ficha de atendimento. As anotações chegam abreviadas, fora de ordem e com erros de digitação.
@@ -5232,31 +5234,23 @@ const PROMPT_FICHA = `Você vai organizar anotações soltas de um atendimento d
 REGRAS
 1. Use somente o que está nas anotações. Não invente, não deduza achados e não complete exame físico que não foi descrito.
 2. Copie números, doses, datas e tempos exatamente como foram escritos.
-3. Corrija ortografia e organize as frases, sem mudar o sentido. Mantenha as abreviaturas médicas usuais.
+3. Corrija ortografia e organize as frases, sem mudar o sentido. No exame físico, escreva por extenso, sem abreviaturas; no restante, mantenha as abreviaturas médicas usuais.
 4. Escreva tudo em MAIÚSCULAS.
-5. Se QD, HMA, antecedentes, medicações de uso contínuo ou alergias não forem mencionados, escreva "NÃO INFORMADO" no item.
-6. No exame físico, inclua apenas os sistemas citados. Se as anotações disserem que um sistema está normal, use a frase padrão abaixo. Se disserem só "exame físico normal" ou equivalente, use as frases padrão de AO EXAME, ACV, AP, ABDOME, MMII e NEUROLÓGICO. Oroscopia e otoscopia só entram se forem citadas.
+5. Se o subjetivo, antecedentes, medicações de uso contínuo ou alergias não forem mencionados, escreva "NÃO INFORMADO" no item.
+6. No exame físico, inclua apenas os sistemas citados. Se as anotações disserem que um sistema está normal, use a frase padrão abaixo. Se disserem só "exame físico normal" ou equivalente, use as frases padrão de AO EXAME, APARELHO CARDIOVASCULAR, APARELHO RESPIRATÓRIO, ABDOME, MEMBROS INFERIORES e NEUROLÓGICO. Oroscopia e otoscopia só entram se forem citadas.
 7. Se houver nome, documento ou número de prontuário nas anotações, não os reproduza e avise.
 
 FORMATO DA FICHA (nesta ordem)
-QD: queixa principal e duração
-HMA: história da moléstia atual, em texto corrido
+S: subjetivo — queixa principal, duração e história da moléstia atual, em texto corrido
 ANTECEDENTES: antecedentes pessoais
 MUC: medicações de uso contínuo
 ALERGIAS: alergias medicamentosas
-Exame físico em um único parágrafo, nesta ordem: AO EXAME, SSVV (se houver sinais vitais), ACV, AP, ABDOME, MMII, NEUROLÓGICO, OROSCOPIA, OTOSCOPIA
+Exame físico em um único parágrafo, nesta ordem: AO EXAME, SINAIS VITAIS (se houver), APARELHO CARDIOVASCULAR, APARELHO RESPIRATÓRIO, ABDOME, MEMBROS INFERIORES, NEUROLÓGICO, OROSCOPIA, OTOSCOPIA
 HD: hipótese diagnóstica (só se estiver nas anotações)
 CONDUTA: conduta (só se estiver nas anotações)
 
 FRASES PADRÃO DE EXAME NORMAL
-AO EXAME: BEG, CHAAA, EUPNEIA.
-ACV: BRNF 2T S/S.
-AP: MV+ BILATERAL S/RA.
-ABDOME: FLÁCIDO, RHA+, S/VCM, INDOLOR À PALPAÇÃO SUPERFICIAL E PROFUNDA, DB -, MURPHY -, GIORDANO AUSENTE.
-MMII: SIMÉTRICOS, S/ EDEMA, PULSOS PRESENTES E CHEIOS BILATERALMENTE, TEC < 3 S.
-NEUROLÓGICO: ECG 15, PIFR, S/ SINAL MENÍNGEO, S/ SINAL LOCALIZATÓRIO.
-OROSCOPIA: S/ HIPEREMIA, S/ EXSUDATO, TONSILAS EUTRÓFICAS.
-OTOSCOPIA: MT ÍNTEGRAS E TRANSLÚCIDAS BILATERALMENTE, CAE S/ ALTERAÇÕES.
+${FICHA_EXAME.map(c => c.pre + ": " + c.normal + ".").join("\n")}
 
 SAÍDA
 Devolva a ficha dentro de um bloco de código, pronta para copiar. Depois do bloco, em uma lista curta chamada "PENDÊNCIAS", aponte o que faltou ou ficou ambíguo nas anotações. Não escreva mais nada.
@@ -5318,11 +5312,11 @@ function textoFicha() {
   const item = c => { const t = v(c.id); if (t) out.push(c.sig + ":" + (t.indexOf("\n") >= 0 ? "\n" : " ") + (c.semCaixa ? t : cx(t))); };
   const out = [];
   FICHA_ANAMNESE.forEach(item);
-  const vit = FICHA_VITAIS.filter(x => v(x[0])).map(x => x[1] + " " + v(x[0]) + (/^[\d.,x\/ ]+$/i.test(v(x[0])) ? (x[2] === "%" ? "" : " ") + x[2] : ""));
+  const vit = FICHA_VITAIS.filter(x => v(x[0])).map(x => x[4] + " " + v(x[0]) + (/^[\d.,x\/ ]+$/i.test(v(x[0])) ? (x[2] === "%" ? "" : " ") + x[2] : ""));
   const ex = [];
   FICHA_EXAME.forEach(c => {
     if (v(c.id)) ex.push(c.pre + ": " + ponto(cx(v(c.id))));
-    if (c.id === "geral" && vit.length) ex.push("SSVV: " + vit.join(", ") + ".");
+    if (c.id === "geral" && vit.length) ex.push("SINAIS VITAIS: " + vit.join(", ") + ".");
   });
   if (ex.length) out.push(ex.join(" "));
   FICHA_FIM.forEach(item);
@@ -5399,7 +5393,7 @@ function montarFicha() {
   FICHA_VITAIS.forEach(x => vit.appendChild(campoFicha({ id: x[0], rot: x[1] + " (" + x[2] + ")", ph: x[3] })));
   FICHA_EXAME.forEach(c => {
     const d = el("div", "fcampo"), topo = el("div", "ftopo"), rot = el("label", null, c.rot + " — " + c.pre), e = el("textarea");
-    e.rows = 2; e.id = "f-" + c.id; rot.htmlFor = e.id; e.value = ficha[c.id] || "";
+    e.rows = c.normal.length > 160 ? 4 : c.normal.length > 110 ? 3 : 2; e.id = "f-" + c.id; rot.htmlFor = e.id; e.value = ficha[c.id] || "";
     const poe = t => { e.value = t; ficha[c.id] = t; atualizarFicha(); };
     e.addEventListener("input", () => { ficha[c.id] = e.value; atualizarFicha(); });
     const bn = el("button", "btn", "Normal"), bl = el("button", "btn", "Apagar");
@@ -5555,6 +5549,12 @@ function abrirPrimeiro(q, planos) {
 }
 const problemasPed = nome => PROBLEMAS_PED.filter(p => p[1].indexOf(nome) >= 0).map(p => p[0]).join(" ");
 Object.assign(APELIDOS, { iot: ["intubacao"], hnf: ["heparina"], gripe: ["gripal"], influenza: ["gripal"] });
+Object.assign(APELIDOS, { hda: ["hemorragia digestiva"], corrimento: ["vaginose", "tricomoniase", "candidiase vulvovaginal"], gastrite: ["dispepsia"] });
+/* "fibrilação atrial" soma os itens que citam FA aos que escrevem por extenso; "fibrilação" sozinha não ganha sinônimo (traria verapamil em "fibrilação ventricular"). */
+[["dor toracica", ["infarto"]], ["dor peito", ["infarto"]], ["dor precordial", ["infarto"]], ["fibrilacao atrial", ["fa", "atrial fibrilacao"]], ["corrimento vaginal", ["corrimento"]]].forEach(f => FRASES.set(f[0], f[1]));
+/* Sigla de escala digitada sem espaço nem hífen ("curb65", "hasbled", "ckdepi"): vale do início de uma palavra da sigla ou do nome em diante, nunca do meio de uma palavra. */
+const junto = s => limpaBusca(s).replace(/[^a-z0-9]/g, "");
+const siglaEsc = (q, e) => { const j = junto(q); return j.length >= 4 && [e.sigla, e.nome].some(t => { const p = limpaBusca(t).split(" "); return p.some((x, k) => junto(p.slice(k).join("")).indexOf(j) === 0); }); };
 function limpaBusca(t) { return semAcento(t || "").replace(/[^a-z0-9,.%]+/g, " ").trim(); }
 function casaBusca(q, nome, resto, marcas) {
   if (!q || !q.trim()) return true;
@@ -6342,7 +6342,8 @@ function render() {
     if (pn.length) grupos.push({ cat: "Resultados", itens: pn, nome: true });
     if (ct.length) grupos.push({ cat: aprox ? "Nomes parecidos" : pn.length ? "Também citam “" + $("busca").value.trim() + "”" : "Indicação ou classe com “" + $("busca").value.trim() + "”", itens: ct, menor: true });
     if (aprox) lista.appendChild(el("div", "alert warn", "Nada com “" + $("busca").value.trim() + "”. Confira se é um destes nomes parecidos."));
-    const es = ESCALAS.filter(e => limpaBusca(q).length >= 3 && (" " + limpaBusca(e.nome + " " + e.sigla)).indexOf(" " + limpaBusca(q)) >= 0);
+    let es = ESCALAS.filter(e => limpaBusca(q).length >= 3 && (" " + limpaBusca(e.nome + " " + e.sigla)).indexOf(" " + limpaBusca(q)) >= 0);
+    if (!es.length && !pn.length && !ct.length) es = ESCALAS.filter(e => siglaEsc(q, e));   // sigla colada: só se nenhum medicamento apareceu
     if (es.length) { const b = el("button", "btn atalho", "Ver em Escalas: " + es.map(e => e.sigla || e.nome).slice(0, 3).join(", ") + " ›"); b.type = "button"; b.onclick = () => navegar(() => { buscaDe.esc = $("busca").value; trocarModo("esc"); }); lista.appendChild(b); total++; }
   }
   const planos = grupos.reduce((a, g) => a.concat(g.itens), []);
@@ -6773,7 +6774,9 @@ function renderEscalas() {
   const lista = $("lista"), q = semAcento($("busca").value.trim());
   const rolAnt = listaNova || !$("rol") ? 0 : $("rol").scrollTop;
   $("alertas").textContent = ""; lista.textContent = ""; listaNova = false;
-  const vis = ESCALAS.filter(e => (catAtual === "Todos" || e.grupo === catAtual) && casaBusca(q, "", e.nome + " " + e.sigla + " " + e.grupo + " " + e.quando + " " + (e.busca || ""), ""));
+  const daCat = ESCALAS.filter(e => catAtual === "Todos" || e.grupo === catAtual);
+  let vis = daCat.filter(e => casaBusca(q, "", e.nome + " " + e.sigla + " " + e.grupo + " " + e.quando + " " + (e.busca || ""), ""));
+  if (!vis.length) vis = daCat.filter(e => siglaEsc(q, e));   // só quando a busca comum não acha nada
   if (!vis.length) { aberto = false; lista.appendChild(el("div", "card", "Nenhuma escala encontrada.")); return; }
   if (!vis.some(e => e.id === selItem.esc)) aberto = false;
   const atual = vis.filter(e => e.id === selItem.esc)[0] || vis[0], mostra = !telaEstreita() || aberto || (vis.length === 1 && !recolhido);

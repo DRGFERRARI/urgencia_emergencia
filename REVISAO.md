@@ -1386,3 +1386,43 @@ Não verificado: Safari e iPhone real, inclusive o gesto de voltar (os testes ro
 - Revisão independente: mais de 2.500 cartões abertos e fechados pelos dois modos (toque e voltar), nenhum abriu outro; no computador, 2.319 passos iguais à versão anterior. Ela achou o mesmo efeito ao avançar até a receita, corrigido e com teste.
 - Ficou como está: em Escalas, abrir a receita e voltar reabre a mesma escala única que estava fechada.
 - `testeVoltar` ganhou 9 verificações. Suíte inteira: 860.
+
+# Preparo para compartilhar com colegas (22/12/2026)
+
+Pedido de Gabriel: deixar o app pronto para os colegas de plantão. O app foi percorrido como por quem nunca o usou (cerca de 130 buscas por problema clínico nas abas Pediatria, Adulto e Escalas, receita, ficha, celular e computador), e foram conferidos os itens de navegação N1 a N12 do relatório de 14/12. Nenhuma dose, cálculo ou texto clínico mudou.
+
+## O que mudou
+
+- **Ficha**: os campos "Queixa e duração" (QD) e "História da moléstia atual" (HMA) deram lugar a um só, "Subjetivo", que sai no texto como `S:`. O prompt de organização de anotações acompanha. A ficha continua sem gravar nada no aparelho.
+- **Ficha, exame físico**: as frases de exame normal e os rótulos saem por extenso, sem abreviações (pedido de Gabriel): "BEG, CHAAA" virou "BOM ESTADO GERAL, CORADO, HIDRATADO, ACIANÓTICO, ANICTÉRICO" ("afebril" saiu da frase por escolha de Gabriel: a temperatura tem campo próprio, e a frase contradizia uma temperatura febril digitada); ACV, AP e MMII viraram APARELHO CARDIOVASCULAR, APARELHO RESPIRATÓRIO e MEMBROS INFERIORES; os sinais vitais saem com o nome inteiro (na tela, o rótulo curto continua). Oroscopia e otoscopia passam a descrever o exame normal. "RETORNO S/N" virou "RETORNO SE NECESSÁRIO" (era a única ocorrência de "s/n" no app). As frases padrão do prompt passam a ser tiradas da mesma tabela.
+- **Busca, Adulto**: "dor torácica", "dor no peito", "dor precordial", "hda" e "corrimento" não achavam nada; "gastrite" caía em "nomes parecidos"; "fibrilação atrial" não trazia amiodarona, metoprolol, verapamil nem deslanosídeo, que escrevem "FA". Entraram como sinônimos (`APELIDOS` e `FRASES`).
+- **Escalas**: sigla digitada sem espaço nem hífen ("curb65", "hasbled", "ckdepi") não achava a escala. Vale só quando a busca comum não acha nada, e só a partir do início de uma palavra.
+- **Rodapé**: mostra o nome do app e a data da revisão das doses (antes, a data só aparecia em telas de 1500 px ou mais) e traz o link para este registro no GitHub, que antes era citado sem link.
+
+## Itens de navegação do relatório de 14/12
+
+Resolvidos antes desta entrega e conferidos de novo: N1 e N2 (campos de peso e idade legíveis de 980 a 1440 px), N3 (topo do celular), N4 (nenhum campo com letra menor que 16 px), N6 (a busca fica ao trocar de aba), N7 a N9 (sinônimos, erro de digitação, busca por problema na Pediatria, item que abre), N11 (voltar) e N12. N10 fechado nesta entrega. De N5 resta o seletor de anos/meses, com 28 px de altura.
+
+## Ficou como está
+
+- "Alergia" no Adulto lista primeiro os antibióticos indicados "na alergia a penicilina", antes dos anti-histamínicos: a lista segue a ordem das classes.
+- "Febre" na Pediatria traz a doxiciclina da febre maculosa em 2º lugar, entre a dipirona e o paracetamol.
+- "Gastrite" lista os mesmos itens de "dispepsia", na ordem das classes (bromoprida antes do omeprazol). "Dor torácica" traz só os itens de síndrome coronariana.
+- Na Ficha, MUC, HD e S continuam em sigla: o pedido foi sobre o exame físico.
+- Sem uso offline: o app precisa de internet para abrir. Sem aviso de versão nova para quem deixa a página aberta por dias. Sem canal para o colega relatar erro. São recursos novos, a decidir.
+
+Não verificado: Safari e iPhone real (os testes rodam em Chromium).
+
+## Testes
+
+- `testeColegas`, 44 verificações. Três testes antigos da Ficha passaram a usar o campo novo. Suíte inteira: 904.
+
+## Revisão independente
+
+Primeira revisão (1.384 buscas comparadas com a versão anterior nas três abas, em 390 e 1366 px; 18 mutações). Corrigido: "fibrilação atrial" perdia varfarina, apixabana e digoxina; "fibrilação ventricular" trazia verapamil; a sigla colada casava no meio de palavras e oferecia escala ao digitar "ator", "dopa" ou "atro", além de tirar a precisão de "ECG-P" e "CHA2DS2-VA". Todos com teste.
+
+Segunda revisão, só das correções (1.384 buscas de novo, 4.094 prefixos digitados, 12 mutações): nenhum defeito grave. Corrigido: "prev" oferecia a escala de Glasgow pediátrica (de "pré-verbal"); a sigla colada agora só vale no atalho quando nenhum medicamento aparece. Apontado: a frase normal do exame geral dizia "AFEBRIL" mesmo com temperatura febril digitada (resolvido, ver acima); um clique em "Normal" na otoscopia registra seis achados.
+
+## Uso no computador
+
+Conferido em 1366 × 768: peso, idade e busca pelo teclado (Tab, setas, Enter, / e Esc), Ficha com o texto ao lado e botão Copiar. O app não tem impressão: receita e ficha são copiadas para o prontuário. No navegador ficam guardados só o tema e os itens fixados; nada do paciente. O código não usa recursos recentes de JavaScript (deve abrir em Chrome e Edge antigos; não testado neles).
