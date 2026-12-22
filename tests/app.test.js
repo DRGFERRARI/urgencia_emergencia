@@ -1237,7 +1237,7 @@ async function testeCriticos(browser) {
   aceitar4 = true;
   await page.locator("#det select").first().selectOption("1");
   r = await page.evaluate(() => ({ ap: apSel["Acebrofilina"], rx: $("rxTexto").value }));
-  checa("ao confirmar, a receita passa para a apresentação escolhida", r.ap === 1 && /xarope adulto/.test(r.rx) && /10 mL/.test(r.rx), JSON.stringify(r));
+  checa("ao confirmar, a receita passa para a apresentação escolhida", r.ap === 1 && /xarope adulto/.test(r.rx) && /abaixo de 12 anos: usar o xarope pediátrico/.test(r.rx) && !/10 mL/.test(r.rx.split("\n").slice(3).join(" ")), JSON.stringify(r));
   await page.close();
 
   /* 5. Peso e idade inteiros à vista em qualquer largura de computador */
@@ -4633,7 +4633,105 @@ async function testeLote12(browser) {
 }
 /* LOTE12-FIM */
 
-const testes = [testeBase, testePS, testeConduta, testeMarcar, testeReceitaAdulto, testeDesempenho, testeFase2Dados, testeFase2Tela, testeFase2Emergencia, testeRevisaoFinal, testeDengue, testeRedesenho, testeRevisaoRedesenho, testeGruposAdulto, testeTema, testeReceitaPartes, testeNovoPaciente, testePendencias, testeMarcas, testeRevisaoE1, testeEscalas, testeMedsE2, testeRevisaoE2, testeNomeIcone, testeCriticos, testeEntradas, testeInfusoesTeto, testeEscalasCoerencia, testeDosesMedias, testeReceitaEditada, testeRevisao2, testeLote1, testeLote2, testeLote3, testeLote4, testeLote5, testeLote6, testeLote7, testeLote8, testeLote9, testeLote10, testeLote11, testeLote12]
+/* ---------- Revisão geral de 21/12/2026 ---------- */
+/* Escrito à mão a partir das bulas: [item, apresentação, kg, meses, texto da receita, com o intervalo]. */
+const REVGERAL_RX = [
+  ["Paracetamol", 0, 20, 72, "Dar 20 gotas por via oral de 6 em 6 horas, se dor ou febre."], ["Paracetamol", 0, 45, 143, "Dar 35 gotas por via oral de 6 em 6 horas, se dor ou febre."], ["Paracetamol", 0, 45, 144, "Dar 45 gotas por via oral de 6 em 6 horas, se dor ou febre."], ["Paracetamol", 0, 60, 180, "Dar 55 gotas por via oral de 6 em 6 horas, se dor ou febre."], ["Paracetamol", 0, 100, 200, "Dar 55 gotas por via oral de 6 em 6 horas, se dor ou febre."], ["Paracetamol", 0, 60, null, "Dar 35 gotas por via oral de 6 em 6 horas, se dor ou febre."],
+  ["Ibuprofeno", 0, 20, 72, "Dar 40 gotas por via oral de 8 em 8 horas, se dor ou febre, após alimentação."], ["Ibuprofeno", 0, 60, 143, "Dar 40 gotas por via oral de 8 em 8 horas, se dor ou febre, após alimentação."], ["Ibuprofeno", 0, 60, 144, "Dar 80 gotas por via oral de 8 em 8 horas, se dor ou febre, após alimentação."], ["Ibuprofeno", 0, 60, null, "Dar 40 gotas por via oral de 8 em 8 horas, se dor ou febre, após alimentação."],
+  ["Ibuprofeno", 1, 20, 72, "Dar 20 gotas por via oral de 8 em 8 horas, se dor ou febre, após alimentação."], ["Ibuprofeno", 1, 60, 143, "Dar 20 gotas por via oral de 8 em 8 horas, se dor ou febre, após alimentação."], ["Ibuprofeno", 1, 60, 144, "Dar 40 gotas por via oral de 8 em 8 horas, se dor ou febre, após alimentação."],
+  ["Paracetamol", 3, 58, 180, "Tomar 1 comprimido por via oral de 6 em 6 horas, se dor ou febre."], ["Paracetamol", 3, 60, 180, "Tomar 2 comprimidos por via oral de 6 em 6 horas, se dor ou febre."], ["Paracetamol", 3, 100, 200, "Tomar 2 comprimidos por via oral de 6 em 6 horas, se dor ou febre."],
+  ["Paracetamol", 4, 50, 180, "Tomar 1 comprimido por via oral de 6 em 6 horas, se dor ou febre."], ["Paracetamol", 4, 100, 200, "Tomar 1 comprimido por via oral de 6 em 6 horas, se dor ou febre."],
+  ["Ibuprofeno", 4, 60, 180, "Tomar 1 comprimido por via oral de 8 em 8 horas, se dor ou febre, após alimentação."], ["Ibuprofeno", 4, 90, 200, "Tomar 1 comprimido por via oral de 8 em 8 horas, se dor ou febre, após alimentação."],
+  ["Cefalexina", 2, 40, 150, "Tomar 1 cápsula por via oral de 6 em 6 horas por 7 dias."], ["Cefalexina", 2, 52, 170, "Tomar 1 cápsula por via oral de 6 em 6 horas por 7 dias."],
+  ["Azitromicina", 1, 46, 150, "Tomar 1 comprimido por via oral 1 vez ao dia por 3 dias."],
+  ["Claritromicina", 2, 40, 150, "Tomar 1 comprimido por via oral de 12 em 12 horas por 7 dias."], ["Claritromicina", 2, 60, 180, "Tomar 1 comprimido por via oral de 12 em 12 horas por 7 dias."], ["Claritromicina", 3, 45, 150, "[esta apresentação não se ajusta a 45 kg — escolher forma líquida]"], ["Claritromicina", 3, 65, 180, "Tomar 1 comprimido por via oral de 12 em 12 horas por 7 dias."],
+  ["Metronidazol — giardíase", 1, 40, 150, "Tomar 1 comprimido por via oral de 8 em 8 horas por 5 dias."],
+  ["Paracetamol", 3, 45, null, "[só a partir de 12 anos] Tomar 1 comprimido por via oral de 6 em 6 horas, se dor ou febre."], ["Claritromicina", 2, 35, null, "[só a partir de 12 anos] Tomar 1 comprimido por via oral de 12 em 12 horas por 7 dias."],
+  ["Acetilcisteína", 2, 45, 150, "Tomar 15 mL por via oral 1 vez ao dia, à noite, por 5 dias."], ["Acetilcisteína", 3, 45, 150, "Dissolver 1 envelope em meio copo de água e tomar 1 vez ao dia, à noite, por 5 dias."], ["Acebrofilina", 1, 45, 150, "Tomar 10 mL por via oral de 12 em 12 horas por 5 dias."],
+];
+/* Problema digitado na Pediatria -> itens que têm de aparecer. */
+const REVGERAL_BUSCA = {
+  "febre": ["Dipirona oral", "Paracetamol", "Ibuprofeno"], "dor de cabeça": ["Paracetamol"], "otite": ["Amoxicilina — dose alta", "Ciprofloxacino + hidrocortisona otológico"], "dor de garganta": ["Penicilina benzatina", "Amoxicilina — dose padrão"],
+  "pneumonia": ["Amoxicilina — dose padrão", "Azitromicina"], "itu": ["Cefalexina", "Sulfametoxazol + trimetoprima"], "asma": ["Salbutamol spray — crise", "Ipratrópio", "Prednisolona / prednisona"], "laringite": ["Dexametasona — crupe"],
+  "vômito": ["Ondansetrona oral"], "diarreia": ["Zinco", "Plano C — desidratação grave"], "convulsão": ["Diazepam — crise convulsiva", "Midazolam — crise convulsiva", "Fenitoína — ataque"], "anafilaxia": ["Adrenalina — anafilaxia"], "alergia": ["Loratadina"],
+  "epinefrina": ["Adrenalina — anafilaxia", "Adrenalina — PCR"], "sarna": ["Ivermectina", "Permetrina 5% loção"], "piolho": ["Ivermectina", "Permetrina 1% loção"], "prisão de ventre": ["Lactulose", "Macrogol 3350"], "influenza": ["Oseltamivir"], "sapinho": ["Nistatina suspensão oral"], "tosse": ["Ambroxol"], "conjuntivite": ["Tobramicina colírio"],
+};
+const REVGERAL_BUSCA_ADU = {
+  "crise hipertensiva": ["Captopril", "Nitroprussiato de sódio"], "infarto": ["AAS", "Alteplase — IAM com supra"], "parada": ["Adrenalina — PCR"], "convulsão": ["Diazepam — crise convulsiva", "Midazolam IM — crise convulsiva"], "epinefrina": ["Adrenalina — PCR", "Adrenalina — anafilaxia"],
+  "labirintite": ["Meclizina"], "pílula do dia seguinte": ["Levonorgestrel"], "dst": ["Ceftriaxona", "Penicilina benzatina"], "coluna": ["Ciclobenzaprina"],
+};
+/* Busca -> item que abre, em cada aba: o médico em pressa lê o primeiro cartão. */
+const REVGERAL_ABRE = { ped: { "anafilaxia": "Adrenalina — anafilaxia", "choque anafilático": "Adrenalina — anafilaxia", "choque": "Expansão volêmica — choque", "choque séptico": "Expansão volêmica — choque", "asma": "Salbutamol spray — crise", "crise de asma": "Salbutamol spray — crise",
+    "convulsão": "Diazepam — crise convulsiva", "convulsão febril": "Diazepam — crise convulsiva", "parada cardíaca": "Adrenalina — PCR", "parada": "Adrenalina — PCR", "meningite": "Ceftriaxona — meningite / infecção grave", "febre": "Dipirona oral", "sarna": "Tópicos, nasais e soro para inalação", "cefa": "Cefalexina", "dia": "Diazepam — crise convulsiva", "herpes": "Aciclovir — gengivoestomatite herpética", "coqueluche": "Azitromicina", "astro": "Azitromicina", "varicela": "Aciclovir — varicela", "diarreia": "Soro de reidratação oral — Plano A (domicílio)", "desidratação": "Soro de reidratação oral — Plano B", "giardíase": "Metronidazol — giardíase", "amebíase": "Metronidazol — amebíase", "estado de mal": "Diazepam — crise convulsiva", "opioide": "Naloxona", "reação alérgica": "Dexclorfeniramina" },
+  adu: { "parada": "Adrenalina — PCR", "parada cardíaca": "Adrenalina — PCR", "parada cardiorrespiratória": "Adrenalina — PCR", "infarto": "AAS", "infarto agudo do miocárdio": "AAS", "convulsão": "Diazepam — crise convulsiva", "anafilaxia": "Adrenalina — anafilaxia", "choque": "Noradrenalina", "asma": "Salbutamol", "crise asmática": "Salbutamol", "tep": "Enoxaparina", "dramin": "Dimenidrinato injetável (DL)", "iam": "AAS", "sepse": "Noradrenalina", "meningite": "Ceftriaxona", "estado de mal": "Diazepam — crise convulsiva", "cad": "Insulina regular — cetoacidose e estado hiperosmolar", "constructor": null } };
+async function testeRevisaoGeral(browser) {
+  const { page, erros } = await abrir(browser);
+  const r = await page.evaluate(([RX, BP, BA]) => {
+    const sai = { adulto: [], rx: [], varre: [], glic: [], textos: [], busca: [], nomes: [], nVarre: 0 }, ped = n => MEDS.filter(x => x.nome === n)[0];
+    const card = (m, w, i) => calcular(m, w, i).linhas.map(l => l.join(": ")).join("; ");
+    /* 1) Apresentações de adulto do mucolítico: abaixo de 12 anos não há dose, nem no cartão nem na receita */
+    [["Acetilcisteína", 2, "15 mL", "xarope pediátrico"], ["Acetilcisteína", 3, "1 envelope", "granulado de 100 mg"], ["Acebrofilina", 1, "10 mL", "xarope pediátrico"]].forEach(([n, k, dose, outra]) => {
+      const m = efetivo(ped(n), k);
+      if (m.idadeMin !== 144) sai.adulto.push(n + " " + k + ": idade mínima " + m.idadeMin);
+      for (let i = 0; i <= 215; i++) { const t = itemReceita(m, 30, i).texto, c = card(m, 30, i), ok = i >= 144;
+        if ((t.indexOf(dose) >= 0) !== ok || (c.indexOf(dose) >= 0) !== ok || (!ok && (t.indexOf(outra) < 0 || c.indexOf(outra) < 0 || /\d+ ?(mL|envelope)/.test(t)))) sai.adulto.push(n + " " + k + " " + i + " m: " + t + " // " + c); }
+      if (itemReceita(m, 30, null).texto.indexOf("[só a partir de 12 anos] ") !== 0) sai.adulto.push(n + " " + k + " sem idade: " + itemReceita(m, 30, null).texto);
+    });
+    /* 2) Receitas conferidas à mão */
+    RX.forEach(([n, k, w, i, esp]) => { const t = itemReceita(efetivo(ped(n), k), w, i).texto; if (t !== esp) sai.rx.push([n, k, w, i].join(" ") + ": " + t); });
+    /* 3) Formas sólidas com dose de adulto: de 12 anos em diante sempre há dose a partir do peso escrito, sem passar do teto do adulto; abaixo de 12 anos a dose de adulto nunca entra */
+    const TETO = { "Paracetamol": 1000, "Ibuprofeno": 400, "Cefalexina": 1000, "Claritromicina": 500, "Metronidazol — giardíase": 250 }, com = [];
+    MEDS.forEach(m0 => (m0.aps || []).forEach((ap, k) => { if (!ap.adulto) return; com.push(m0.nome + "|" + k + "|" + ap.adulto.join("|"));
+      const m = efetivo(m0, k);
+      for (let w = 20; w <= 150; w++) [96, 143, 144, 215, null].forEach(i => { sai.nVarre++;
+        const f = faixaDose(m, w, i), u = unidadesDose(m, w, f, i), c = card(m, w, i), t = itemReceita(m, w, i).texto, grande = i != null && i >= 144;
+        if (grande && w >= ap.adulto[1] && (!u || /não se ajusta/.test(c + t))) sai.varre.push(m0.nome + " " + k + " " + w + " kg " + i + ": " + c);
+        if (u && u.n * m.mg > TETO[m0.nome]) sai.varre.push(m0.nome + " " + k + " " + w + " kg " + i + ": acima do teto, " + c);
+        if (u && u.adulto !== /dose usual do adulto/.test(c)) sai.varre.push(m0.nome + " " + k + " " + w + " kg " + i + ": rótulo, " + c);
+        if (!grande && /dose usual do adulto/.test(c)) sai.varre.push(m0.nome + " " + k + " " + w + " kg " + i + ": dose de adulto em criança"); }); }));
+    sai.com = com.join("; ");
+    sai.ps = linhasPSped(efetivo(ped("Paracetamol"), 3), 60, 180).join(" | ") + " // " + linhasPSped(efetivo(ped("Ibuprofeno"), 4), 90, 180).join(" | ");
+    /* 4) Glicose: 25 g por dose, no máximo, nas duas concentrações */
+    for (let w = 3; w <= 150; w++) [[0, 5, 10, 250], [1, 2, 4, 100]].forEach(([k, mn, mx, teto]) => { const f = faixaDose(efetivo(ped("Glicose — hipoglicemia"), k), w, 60);
+      if (Math.abs(f.a - Math.min(mn * w, teto)) > 1e-9 || Math.abs(f.b - Math.min(mx * w, teto)) > 1e-9) sai.glic.push(k + " " + w + " kg: " + f.a + "-" + f.b); });
+    /* Gotas: cartão, linha de conduta e receita com o mesmo teto; rótulo da dose de adulto escrito à mão */
+    sai.gotas = [[80, 143], [80, 180]].map(x => { const m = efetivo(ped("Paracetamol"), 0); return card(m, x[0], x[1]).match(/Gotas: ([^;]+)/)[1] + ", " + linhasPSped(m, x[0], x[1]).map(l => l.match(/\d+ GOTAS/)[0]).join(" e "); }).join(" | ");
+    sai.rotulo = [["Paracetamol", 3, 60], ["Cefalexina", 2, 52], ["Claritromicina", 2, 50]].map(x => card(efetivo(ped(x[0]), x[1]), x[2], 180).match(/Unidades: ([^;]+)/)[1]).join(" | ") + " || " + ["Acebrofilina"].map(n => card(efetivo(ped(n), 1), 45, 150));
+    sai.claIdade = [2, 3].map(k => efetivo(ped("Claritromicina"), k).idadeMin + " " + /contraindicado em menores de 12 anos/.test(efetivo(ped("Claritromicina"), k).obsAp) + " " + (efetivo(ped("Claritromicina"), k).obsAp.match(/[\d.]+ mg/g) || []).join("/")).join("; ");
+    sai.glicTxt = card(efetivo(ped("Glicose — hipoglicemia"), 0), 60, 180);
+    /* 5) Textos */
+    [["Paracetamol", "freq", "sem passar de 4 g/dia"], ["Glicose — hipoglicemia", "obs", "no máximo 25 g por dose (250 mL de SG 10% ou 100 mL de SG 25%)"], ["Paracetamol", "obs", "limita as gotas a 55 por dose (há bula mais nova que admite 70)"], ["Expansão volêmica — choque", "obs", "não tem teto em mL"], ["Soro de reidratação oral — Plano B", "obs", "não fixa teto de volume"]].forEach(x => { if (ped(x[0])[x[1]].indexOf(x[2]) < 0) sai.textos.push(x[0]); });
+    $("peso").value = "50"; $("idade").value = "15"; render(); sai.alerta = $("alertas").textContent;
+    /* 6) Busca por problema */
+    const acha = (L, q) => L.filter(m => casaBusca(q, m.nome, textoItem(m), marcasDe(m).join(" "))).map(m => m.nome).concat(L === MEDS ? TOPICOS.filter(t => casaBusca(q, t[0], t[1], "")).map(t => t[0]) : []);
+    [[MEDS, BP], [ADULTO, BA]].forEach(([L, B]) => Object.keys(B).forEach(q => { const a = acha(L, q); B[q].forEach(n => { if (a.indexOf(n) < 0) sai.busca.push(q + " não acha " + n); }); }));
+    PROBLEMAS_PED.forEach(p => p[1].forEach(n => { if (n !== "__topicos" && !ped(n)) sai.nomes.push(n); }));
+    sai.adultoLimpo = textoItem(ADULTO.filter(m => m.nome === "Paracetamol")[0]).indexOf("cefaleia enxaqueca") < 0;
+    return sai;
+  }, [REVGERAL_RX, REVGERAL_BUSCA, REVGERAL_BUSCA_ADU]);
+  const abre = await page.evaluate(A => { const sai = [];
+    ["ped", "adu"].forEach(modo => { trocarModo(modo); $("peso").value = modo === "ped" ? "18" : "70"; $("idade").value = modo === "ped" ? "5" : "";
+      Object.keys(A[modo]).forEach(q => { $("busca").value = q; delete selItem[modo]; render(); const on = document.querySelector("#rol .it.on .nm"), v = on ? on.textContent : null; if (v !== A[modo][q]) sai.push(modo + " " + q + ": abriu " + v); }); });
+    const nomes = L => q => L.filter(m => casaBusca(q, m.nome, textoItem(m), marcasDe(m).join(" "))).map(m => m.nome), P = nomes(MEDS), D = nomes(ADULTO);
+    if (P("febre").indexOf("Morfina") >= 0 || P("organofosforado").length || D("infarto").indexOf("Adenosina") >= 0 || D("parada cardíaca").indexOf("Amiodarona — PCR") < 0 || P("ist").length || D("dor de garganta").indexOf("Benzidamina") < 0 || D("dor de cabeça").indexOf("Orfenadrina + dipirona + cafeína") < 0) sai.push("lixo ou falta na busca: " + D("infarto").join(", ") + " // " + P("ist").join(", ") + " // " + D("dor de garganta").join(", "));
+    $("busca").value = ""; return sai; }, REVGERAL_ABRE);
+  checa("revisão geral: a busca por problema abre o item de 1ª escolha (anafilaxia, choque, parada, asma, convulsão, infarto e outros)", abre.length === 0, abre.join(" | "));
+  checa("revisão geral: acetilcisteína 40 mg/mL e 600 mg e acebrofilina 10 mg/mL só a partir de 12 anos, no cartão e na receita", r.adulto.length === 0, r.adulto.slice(0, 4).join(" | "));
+  checa("revisão geral: " + REVGERAL_RX.length + " receitas de criança e adolescente escritas à mão (gotas e formas sólidas)", r.rx.length === 0, r.rx.join(" | "));
+  checa("revisão geral: forma sólida com dose de adulto a partir de 12 anos, sem buraco de peso, sem passar do teto e nunca abaixo de 12 anos", r.varre.length === 0 && r.nVarre === 6 * 131 * 5, r.nVarre + "; " + r.varre.slice(0, 4).join(" | "));
+  checa("revisão geral: paracetamol em gotas com o mesmo teto no cartão e na linha (35 até 12 anos; 55 depois)", r.gotas === "35 gotas, 35 GOTAS | 55 gotas, 55 GOTAS", r.gotas);
+  checa("revisão geral: rótulo da dose de adulto e frequência da acebrofilina, escritos à mão", r.rotulo === "2 comprimidos (1.000 mg) — dose usual do adulto (12 anos ou mais), fora da faixa por kg | 1 cápsula (500 mg) — dose usual do adulto (12 anos ou mais), fora da faixa por kg | 1 comprimido (250 mg) — dose usual do adulto (12 anos ou mais), fora da faixa por kg || Dose: 100 mg (10 mL); Frequência: 12/12 h", r.rotulo);
+  checa("revisão geral: claritromicina em comprimido só a partir de 12 anos, com a dose de bula nos cuidados", r.claIdade === "144 true 250 mg/500 mg; 144 true 250 mg/500 mg", r.claIdade);
+  checa("revisão geral: apresentações com dose de adulto e seus pesos mínimos", r.com === "Paracetamol|3|2|50; Paracetamol|4|1|50; Ibuprofeno|4|1|40; Cefalexina|2|1|40; Claritromicina|2|1|39; Metronidazol — giardíase|1|1|40", r.com);
+  checa("revisão geral: a linha de conduta usa a mesma dose do cartão", /^PARACETAMOL 1\.000 MG \(2 COMPRIMIDOS\) VO/.test(r.ps) && /IBUPROFENO 300 MG \(1 COMPRIMIDO\) VO/.test(r.ps), r.ps);
+  checa("revisão geral: glicose com teto de 25 g por dose, de 3 a 150 kg, nas duas concentrações", r.glic.length === 0 && /250 mL/.test(r.glicTxt), r.glicTxt + " " + r.glic.slice(0, 3).join(" | "));
+  checa("revisão geral: avisos de teto diário do paracetamol, de volume em adolescente e de peso ≥ 40 kg", r.textos.length === 0 && /infusões contínuas e os volumes de soro seguem só o peso/.test(r.alerta), r.textos.join(", ") + " " + r.alerta);
+  checa("revisão geral: a busca acha por problema clínico na Pediatria e por sinônimo no adulto", r.busca.length === 0 && r.nomes.length === 0 && r.adultoLimpo, r.busca.concat(r.nomes).join(" | "));
+  checa("revisão geral: sem erro de JavaScript", erros.length === 0, erros.join(" | "));
+  await page.close();
+}
+
+const testes = [testeBase, testePS, testeConduta, testeMarcar, testeReceitaAdulto, testeDesempenho, testeFase2Dados, testeFase2Tela, testeFase2Emergencia, testeRevisaoFinal, testeDengue, testeRedesenho, testeRevisaoRedesenho, testeGruposAdulto, testeTema, testeReceitaPartes, testeNovoPaciente, testePendencias, testeMarcas, testeRevisaoE1, testeEscalas, testeMedsE2, testeRevisaoE2, testeNomeIcone, testeCriticos, testeEntradas, testeInfusoesTeto, testeEscalasCoerencia, testeDosesMedias, testeReceitaEditada, testeRevisao2, testeLote1, testeLote2, testeLote3, testeLote4, testeLote5, testeLote6, testeLote7, testeLote8, testeLote9, testeLote10, testeLote11, testeLote12, testeRevisaoGeral]
   .filter(t => !process.env.SO || process.env.SO.split(",").indexOf(t.name) >= 0);   // SO=testeX,testeY roda só esses
 
 (async () => {

@@ -354,7 +354,7 @@
 <header>
   <div class="wrap">
     <div class="topo">
-      <h1 title="Dose e Conduta"><svg class="logo" aria-hidden="true" focusable="false" width="26" height="26" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><linearGradient id="icb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b2632"/><stop offset="1" stop-color="#0e1318"/></linearGradient><linearGradient id="icg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6db3ff"/><stop offset="1" stop-color="#5fd4c4"/></linearGradient></defs><rect width="64" height="64" rx="14" fill="url(#icb)"/><path d="M32 8C32 8 49 27 49 39a17 17 0 0 1-34 0C15 27 32 8 32 8z" fill="url(#icg)"/><path d="M32 30v17M23.5 38.5h17" stroke="#0e1318" stroke-width="5" stroke-linecap="round"/></svg><span class="nomeApp">Dose e Conduta</span> <small>revisadas em 11/12/2026</small></h1>
+      <h1 title="Dose e Conduta"><svg class="logo" aria-hidden="true" focusable="false" width="26" height="26" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><linearGradient id="icb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b2632"/><stop offset="1" stop-color="#0e1318"/></linearGradient><linearGradient id="icg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6db3ff"/><stop offset="1" stop-color="#5fd4c4"/></linearGradient></defs><rect width="64" height="64" rx="14" fill="url(#icb)"/><path d="M32 8C32 8 49 27 49 39a17 17 0 0 1-34 0C15 27 32 8 32 8z" fill="url(#icg)"/><path d="M32 30v17M23.5 38.5h17" stroke="#0e1318" stroke-width="5" stroke-linecap="round"/></svg><span class="nomeApp">Dose e Conduta</span> <small>revisadas em 21/12/2026</small></h1>
       <div class="modo" role="group" aria-label="Seção">
         <button class="btn on" id="modoPed" type="button">Pediatria</button>
         <button class="btn" id="modoAdu" type="button">Adulto</button>
@@ -435,7 +435,8 @@
      faixas: doses fixas por peso [{ate: kg (exclusivo), txt}]
      fn(peso, idadeMeses, med): cálculo próprio — devolve linhas [rótulo, valor]
      aps: apresentações alternativas; cada uma pode trocar qualquer campo acima
-     rx: dados da receita — nome, alvo (dose escolhida) ou alvos (opções de dose), int (intervalo), durs (durações), gotas, maxGotas, perto (folga da forma sólida em torno da dose escolhida), maxAlvo (teto da dose da receita, por tomada), txt()
+     rx: dados da receita — nome, alvo (dose escolhida) ou alvos (opções de dose), int (intervalo), durs (durações), gotas, perto (folga da forma sólida em torno da dose escolhida), maxAlvo (teto da dose da receita, por tomada), txt()
+     adulto: [unidades, peso mínimo], na apresentação sólida — dose usual do adulto, usada a partir de 12 anos quando nenhum número de unidades cabe na faixa por kg
      fonte: de onde veio a dose      nv: o que NÃO foi confirmado em fonte lida
    ==================================================================== */
 
@@ -518,17 +519,17 @@ const MEDS = [
     fonte: "Bula Novalgina injetável (cópia em agregador); RENAME 2024." },
   { cat: "Analgésicos", nome: "Paracetamol", via: "VO", unid: true,
     modo: "dose", min: 10, max: 15, teto: (w, i) => adol(i) ? 1000 : 467, tetoIdade: true,
-    freq: "4/4 a 6/6 h (máx. 5 doses/dia)",
-    obs: "Máx. 75 mg/kg/dia, sem passar de 4 g/dia. Em < 12 anos o teto de bula é 35 gotas por dose. Existem três concentrações líquidas (200, 100 e 32 mg/mL): cite sempre a concentração na receita. Em < 2 anos ou < 11 kg a bula pede orientação médica.",
+    freq: "4/4 a 6/6 h (máx. 5 doses/dia, sem passar de 4 g/dia)",
+    obs: "Máx. 75 mg/kg/dia, sem passar de 4 g/dia. Em < 12 anos o teto de bula é 35 gotas por dose; a partir de 12 anos o app limita as gotas a 55 por dose (há bula mais nova que admite 70). Existem três concentrações líquidas (200, 100 e 32 mg/mL): cite sempre a concentração na receita. Em < 2 anos ou < 11 kg a bula pede orientação médica.",
     fonte: "Bula Tylenol gotas (cópia em agregador); RENAME 2024.",
     nv: "Tabelas das suspensões de 100 e 32 mg/mL e gotas/mL dos genéricos.",
     rx: { alvo: 12.5, int: "de 6 em 6 horas, se dor ou febre" },
     aps: [
-      { rot: "Gotas 200 mg/mL (≈ 15 gotas/mL)", conc: 200, gotas: 15, rx: { nome: "Paracetamol 200 mg/mL, solução oral (gotas)", gotas: true, alvo: 200 / 15, maxGotas: 35 } },
+      { rot: "Gotas 200 mg/mL (≈ 15 gotas/mL)", conc: 200, gotas: 15, teto: (w, i) => adol(i) ? 55 * 200 / 15 : 467, rx: { nome: "Paracetamol 200 mg/mL, solução oral (gotas)", gotas: true, alvo: 200 / 15 } },
       { rot: "Suspensão “bebê” 100 mg/mL (com seringa)", conc: 100, rx: { nome: "Paracetamol 100 mg/mL, suspensão oral" } },
       { rot: "Suspensão “criança” 32 mg/mL", conc: 32, rx: { nome: "Paracetamol 32 mg/mL, suspensão oral" } },
-      { rot: "Comprimido 500 mg (≥ 12 anos)", forma: "comprimido", mg: 500, idadeMin: 144, rx: { nome: "Paracetamol 500 mg, comprimido" } },
-      { rot: "Comprimido 750 mg (≥ 12 anos)", forma: "comprimido", mg: 750, idadeMin: 144, rx: { nome: "Paracetamol 750 mg, comprimido" } },
+      { rot: "Comprimido 500 mg (≥ 12 anos)", forma: "comprimido", mg: 500, idadeMin: 144, adulto: [2, 50], rx: { nome: "Paracetamol 500 mg, comprimido" } },
+      { rot: "Comprimido 750 mg (≥ 12 anos)", forma: "comprimido", mg: 750, idadeMin: 144, adulto: [1, 50], rx: { nome: "Paracetamol 750 mg, comprimido" } },
     ] },
   { cat: "Analgésicos", nome: "Ibuprofeno", via: "VO", unid: true,
     modo: "dose", min: 5, max: 10, teto: (w, i) => adol(i) ? 400 : 200, tetoIdade: true, freq: "6/6 a 8/8 h", idadeMin: 6,
@@ -537,11 +538,11 @@ const MEDS = [
     nv: "Posologia pediátrica dos comprimidos.",
     rx: { alvo: 10, int: "de 8 em 8 horas, se dor ou febre, após alimentação" },
     aps: [
-      { rot: "Gotas 50 mg/mL (10 gotas/mL; 5 mg/gota)", conc: 50, gotas: 10, rx: { nome: "Ibuprofeno 50 mg/mL, suspensão oral (gotas)", gotas: true, maxGotas: 40 } },
-      { rot: "Gotas 100 mg/mL (10 gotas/mL; 10 mg/gota)", conc: 100, gotas: 10, rx: { nome: "Ibuprofeno 100 mg/mL, suspensão oral (gotas)", gotas: true, maxGotas: 20 } },
+      { rot: "Gotas 50 mg/mL (10 gotas/mL; 5 mg/gota)", conc: 50, gotas: 10, rx: { nome: "Ibuprofeno 50 mg/mL, suspensão oral (gotas)", gotas: true } },
+      { rot: "Gotas 100 mg/mL (10 gotas/mL; 10 mg/gota)", conc: 100, gotas: 10, rx: { nome: "Ibuprofeno 100 mg/mL, suspensão oral (gotas)", gotas: true } },
       { rot: "Suspensão 30 mg/mL (com seringa)", conc: 30, rx: { nome: "Ibuprofeno 30 mg/mL, suspensão oral" } },
       { rot: "Comprimido 200 mg (≥ 12 anos)", forma: "comprimido", mg: 200, idadeMin: 144, rx: { nome: "Ibuprofeno 200 mg, comprimido" } },
-      { rot: "Comprimido 300 mg (≥ 12 anos)", forma: "comprimido", mg: 300, idadeMin: 144, rx: { nome: "Ibuprofeno 300 mg, comprimido" } },
+      { rot: "Comprimido 300 mg (≥ 12 anos)", forma: "comprimido", mg: 300, idadeMin: 144, adulto: [1, 40], rx: { nome: "Ibuprofeno 300 mg, comprimido" } },
     ] },
   { cat: "Analgésicos", nome: "Morfina", via: "IV",
     modo: "dose", min: 0.05, max: 0.1, conc: 1, maxDose: 5, teto: (w, i) => i != null && i < 12 ? 0.05 * w : Infinity,
@@ -605,7 +606,7 @@ const MEDS = [
     aps: [
       { rot: "Suspensão 250 mg/5 mL (50 mg/mL)", conc: 50, rx: { nome: "Cefalexina 250 mg/5 mL, suspensão oral" } },
       { rot: "Gotas 100 mg/mL (dosar em mL)", conc: 100, rx: { nome: "Cefalexina 100 mg/mL, suspensão oral (gotas)" } },
-      { rot: "Cápsula 500 mg", forma: "cápsula", mg: 500, rx: { nome: "Cefalexina 500 mg, cápsula" } },
+      { rot: "Cápsula 500 mg", forma: "cápsula", mg: 500, adulto: [1, 40], rx: { nome: "Cefalexina 500 mg, cápsula" } },
     ] },
   { cat: "Antibióticos VO", nome: "Azitromicina", via: "VO",
     modo: "dose", min: 10, max: 10, maxDose: 500, freq: "1x/dia por 3 dias", idadeMin: 6,
@@ -657,8 +658,8 @@ const MEDS = [
     aps: [
       { rot: "Suspensão 250 mg/5 mL (50 mg/mL)", conc: 50, rx: { nome: "Claritromicina 250 mg/5 mL, suspensão oral" } },
       { rot: "Suspensão 125 mg/5 mL (25 mg/mL)", conc: 25, rx: { nome: "Claritromicina 125 mg/5 mL, suspensão oral" } },
-      { rot: "Comprimido 250 mg", forma: "comprimido", mg: 250, rx: { nome: "Claritromicina 250 mg, comprimido" } },
-      { rot: "Comprimido 500 mg", forma: "comprimido", mg: 500, rx: { nome: "Claritromicina 500 mg, comprimido" } },
+      { rot: "Comprimido 250 mg", forma: "comprimido", mg: 250, idadeMin: 144, adulto: [1, 39], obsAp: "Comprimido contraindicado em menores de 12 anos (bula): usar a suspensão. A partir de 12 anos, a bula usa 250 mg de 12 em 12 horas, e 500 mg nas infecções graves.", rx: { nome: "Claritromicina 250 mg, comprimido" } },
+      { rot: "Comprimido 500 mg", forma: "comprimido", mg: 500, idadeMin: 144, obsAp: "Comprimido contraindicado em menores de 12 anos (bula): usar a suspensão. A partir de 12 anos, a bula usa 250 mg de 12 em 12 horas, e 500 mg nas infecções graves.", rx: { nome: "Claritromicina 500 mg, comprimido" } },
     ] },
   { cat: "Antibióticos VO", nome: "Metronidazol — giardíase", via: "VO",
     modo: "dia", min: 15, max: 15, div: 3, maxDose: 250, freq: "8/8 h por 5 dias",
@@ -667,7 +668,7 @@ const MEDS = [
     rx: { alvo: 15, int: "de 8 em 8 horas", durs: [[5, "5 dias"], [7, "7 dias"]] },
     aps: [
       { rot: "Suspensão de benzoilmetronidazol 40 mg/mL (= 25 mg/mL de metronidazol)", conc: 25, rx: { nome: "Benzoilmetronidazol 40 mg/mL, suspensão oral" } },
-      { rot: "Comprimido 250 mg", forma: "comprimido", mg: 250, rx: { nome: "Metronidazol 250 mg, comprimido" } },
+      { rot: "Comprimido 250 mg", forma: "comprimido", mg: 250, adulto: [1, 40], rx: { nome: "Metronidazol 250 mg, comprimido" } },
     ] },
   { cat: "Antibióticos VO", nome: "Metronidazol — amebíase", via: "VO",
     modo: "dia", min: 50, max: 50, div: 4, maxDose: 500, freq: "6/6 h",
@@ -1132,7 +1133,7 @@ const MEDS = [
   { cat: "Respiratório", nome: "Acetilcisteína", via: "VO", idadeMin: 24,
     obs: "Dose fixa de bula por idade (regra geral de bula: 9–15 mg/kg/dia; pode ser dobrada a critério médico). Formas agudas: 5 a 10 dias. CONTRAINDICADA em < 2 anos. Não associar a antitussígenos; em asmáticos, suspender se houver broncoespasmo. Antibiótico oral: dar com 2 horas de intervalo. Xarope aberto vale 14 dias.",
     fonte: "Bula Fluimucil (Zambon, profissional, 2024); bula acetilcisteína granulado (Eurofarma, cópia). Não consta na RENAME 2024.",
-    nv: "Idade a partir da qual se pode usar as apresentações de uso adulto.",
+    nv: "Idade a partir da qual se pode usar as apresentações de uso adulto: a bula só diz “uso adulto”, e o app adota 12 anos.",
     rx: {},
     aps: [
       { rot: "Xarope pediátrico 20 mg/mL",
@@ -1145,19 +1146,19 @@ const MEDS = [
                                 : [["Dose", "1 envelope (100 mg)"], ["Frequência", i < 48 ? "2–3x/dia" : "3–4x/dia"]],
         rx: { nome: "Acetilcisteína 100 mg, granulado (envelope)",
           txt: (w, i) => "Dissolver 1 envelope em meio copo de água e dar por via oral " + (i == null ? "[de 12 em 12 horas se 2–4 anos | de 8 em 8 horas se > 4 anos]" : i < 48 ? "de 12 em 12 horas" : "de 8 em 8 horas") + " por 5 dias." } },
-      { rot: "Xarope adulto 40 mg/mL (uso adulto)", tags: ["Uso adulto na bula"],
-        fn: () => [["Dose", "600 mg (15 mL)"], ["Frequência", "1x/dia, de preferência à noite"]],
+      { rot: "Xarope adulto 40 mg/mL (a partir de 12 anos)", idadeMin: 144, tags: ["Uso adulto na bula"],
+        fn: (w, i) => i != null && !adol(i) ? [["Dose", "abaixo de 12 anos: usar o xarope pediátrico"]] : [["Dose", "600 mg (15 mL)"], ["Frequência", "1x/dia, de preferência à noite"]],
         rx: { nome: "Acetilcisteína 40 mg/mL, xarope adulto",
-          txt: (w, i) => (adol(i) ? "" : "[apresentação de uso adulto] ") + "Tomar 15 mL por via oral 1 vez ao dia, à noite, por 5 dias." } },
-      { rot: "Granulado ou efervescente 600 mg (uso adulto)", tags: ["Uso adulto na bula"],
-        fn: () => [["Dose", "600 mg (1 envelope ou comprimido)"], ["Frequência", "1x/dia, de preferência à noite"]],
+          txt: (w, i) => i != null && !adol(i) ? "[abaixo de 12 anos: usar o xarope pediátrico]" : (i == null ? "[só a partir de 12 anos] " : "") + "Tomar 15 mL por via oral 1 vez ao dia, à noite, por 5 dias." } },
+      { rot: "Granulado ou efervescente 600 mg (a partir de 12 anos)", idadeMin: 144, tags: ["Uso adulto na bula"],
+        fn: (w, i) => i != null && !adol(i) ? [["Dose", "abaixo de 12 anos: usar o granulado de 100 mg"]] : [["Dose", "600 mg (1 envelope ou comprimido)"], ["Frequência", "1x/dia, de preferência à noite"]],
         rx: { nome: "Acetilcisteína 600 mg, granulado (envelope)",
-          txt: (w, i) => (adol(i) ? "" : "[apresentação de uso adulto] ") + "Dissolver 1 envelope em meio copo de água e tomar 1 vez ao dia, à noite, por 5 dias." } },
+          txt: (w, i) => i != null && !adol(i) ? "[abaixo de 12 anos: usar o granulado de 100 mg]" : (i == null ? "[só a partir de 12 anos] " : "") + "Dissolver 1 envelope em meio copo de água e tomar 1 vez ao dia, à noite, por 5 dias." } },
     ] },
   { cat: "Respiratório", nome: "Acebrofilina", via: "VO", idadeMin: 24,
     obs: "Dose de bula por idade; de 2 a 3 anos, 2 mg/kg/dia divididos em 2 tomadas. A bula não fixa duração. CONTRAINDICADA em < 2 anos, em doença hepática, renal ou cardiovascular grave, úlcera péptica ativa, história de convulsões e hipersensibilidade a xantinas ou ao ambroxol. Macrolídeos, ciprofloxacino e cimetidina aumentam o nível de teofilina; com salbutamol pode haver taquicardia e hipocalemia.",
-    fonte: "Bula Brondilat (Aché, profissional, cópia em agregador). Não consta na RENAME 2024.",
-    nv: "Dose para 12 a 18 anos (a bula só cita adultos) e duração (a receita usa 5 dias).",
+    fonte: "Bula Brondilat (Aché, profissional, cópia em agregador); bula de acebrofilina xarope 50 mg/5 mL (cópia: adultos e a partir de 12 anos, 10 mL de 12/12 h). Não consta na RENAME 2024.",
+    nv: "Duração (a receita usa 5 dias).",
     rx: {},
     aps: [
       { rot: "Xarope pediátrico 25 mg/5 mL (5 mg/mL)",
@@ -1170,10 +1171,10 @@ const MEDS = [
           txt: (w, i) => i != null && i >= 144 ? "[≥ 12 anos: usar o xarope adulto]" :
             "Dar " + (i == null ? "[" + fmt(volumeReceita(w / 5, w / 5)) + " mL se 2–3 anos | 5 mL se 3–6 anos | 10 mL se 6–12 anos]" : i < 36 ? fmt(volumeReceita(w / 5, w / 5)) + " mL" : i < 72 ? "5 mL" : "10 mL") +
             " por via oral de 12 em 12 horas por 5 dias." } },
-      { rot: "Xarope adulto 50 mg/5 mL (10 mg/mL)", tags: ["Uso adulto na bula"],
-        fn: () => [["Dose", "100 mg (10 mL)"], ["Frequência", "12/12 h"]],
+      { rot: "Xarope adulto 50 mg/5 mL (10 mg/mL; a partir de 12 anos)", idadeMin: 144, tags: ["Uso adulto na bula"],
+        fn: (w, i) => i != null && !adol(i) ? [["Dose", "abaixo de 12 anos: usar o xarope pediátrico"]] : [["Dose", "100 mg (10 mL)"], ["Frequência", "12/12 h"]],
         rx: { nome: "Acebrofilina 50 mg/5 mL, xarope adulto",
-          txt: (w, i) => (adol(i) ? "" : "[apresentação de uso adulto] ") + "Tomar 10 mL por via oral de 12 em 12 horas por 5 dias." } },
+          txt: (w, i) => i != null && !adol(i) ? "[abaixo de 12 anos: usar o xarope pediátrico]" : (i == null ? "[só a partir de 12 anos] " : "") + "Tomar 10 mL por via oral de 12 em 12 horas por 5 dias." } },
     ] },
   { cat: "Respiratório", nome: "Budesonida spray nasal", via: "Nasal", idadeMin: 72,
     obs: "A partir de 6 anos em todas as bulas lidas. Usar a menor dose eficaz: a receita sai com metade do teto de bula. Agitar o frasco; crianças aplicam com supervisão de adulto. O corticoide nasal pode reduzir a velocidade de crescimento.",
@@ -1463,11 +1464,11 @@ const MEDS = [
     fonte: "Diretrizes brasileiras de intoxicações por agrotóxicos (Ministério da Saúde); posição conjunta AACT/EAPCCT sobre carvão em dose única. RENAME 2024." },
   { cat: "Emergência", nome: "Glicose — hipoglicemia", via: "IV / IO", un: "mL", modo: "dose",
     freq: "bólus; reavaliar a glicemia em 15 min",
-    obs: "0,5–1 g/kg. No neonato e na hipoglicemia leve usa-se 2 mL/kg de SG 10% (0,2 g/kg). Preparar SG 10%: 1 parte de G50% + 4 partes de AD. Evitar G50% pura em crianças.",
-    fonte: "SBC, Atualização da Diretriz de RCP 2019; RENAME 2024.", nv: "Dose de 2 mL/kg.",
+    obs: "0,5–1 g/kg, no máximo 25 g por dose (250 mL de SG 10% ou 100 mL de SG 25%). No neonato e na hipoglicemia leve usa-se 2 mL/kg de SG 10% (0,2 g/kg). Preparar SG 10%: 1 parte de G50% + 4 partes de AD. Evitar G50% pura em crianças.",
+    fonte: "SBC, Atualização da Diretriz de RCP 2019; teto de 25 g: guia de antídotos do CIUSSS Capitale-Nationale (Quebec) e protocolo de emergência da Nova Escócia; RENAME 2024.", nv: "Dose de 2 mL/kg.",
     aps: [
-      { rot: "SG 10% (0,1 g/mL)", min: 5, max: 10, psNome: "Glicose 10%" },
-      { rot: "SG 25% (0,25 g/mL)", min: 2, max: 4, psNome: "Glicose 25%" },
+      { rot: "SG 10% (0,1 g/mL)", min: 5, max: 10, maxDose: 250, psNome: "Glicose 10%" },
+      { rot: "SG 25% (0,25 g/mL)", min: 2, max: 4, maxDose: 100, psNome: "Glicose 25%" },
     ] },
 
   /* ---------- Hidratação ---------- */
@@ -1542,8 +1543,8 @@ const MEDS = [
                       : { prep: "50 U (0,5 mL, medido em seringa de insulina) + SF 0,9% até 50 mL (1 U/mL)", ps: "50 U + SF 0,9% até 50 mL", conc: 1, vol: 50 } })),
   { cat: "Hidratação", nome: "Expansão volêmica — choque", via: "IV / IO", apres: "SF 0,9% ou Ringer lactato", psNome: "SF 0,9%",
     modo: "dose", min: 10, max: 20, un: "mL", freq: "em bólus; reavaliar e repetir",
-    obs: "Reavaliar após cada alíquota (perfusão, ausculta, fígado). Na desidratação grave por diarreia, usar o Plano C.",
-    fonte: "SBP 2021 (recomendações de PCR, resumindo a AHA 2020); RENAME 2024.", nv: "Tempo do bólus e volume reduzido na disfunção cardíaca." },
+    obs: "Reavaliar após cada alíquota (perfusão, ausculta, fígado). A conta por kg não tem teto em mL: em adolescentes o bólus fica grande (60 kg: 600 a 1.200 mL); calcular pelo peso ideal e reavaliar antes de repetir. Na desidratação grave por diarreia, usar o Plano C.",
+    fonte: "SBP 2021 (recomendações de PCR, resumindo a AHA 2020); algoritmo pediátrico da Surviving Sepsis Campaign (10–20 mL/kg pelo peso ideal); RENAME 2024.", nv: "Tempo do bólus e volume reduzido na disfunção cardíaca." },
   { cat: "Hidratação", nome: "Plano C — desidratação grave", via: "IV", apres: "SF 0,9% ou Ringer lactato",
     fn: (w, i) => {
       const a = fmt(30 * w) + " mL", b = fmt(70 * w) + " mL";
@@ -1555,7 +1556,7 @@ const MEDS = [
     fonte: "Ministério da Saúde, cartaz “Manejo do paciente com diarreia”.", nv: "O guia da SBP traz 10 mL/kg em 30 min para ≥ 1 ano: conferir o cartaz do serviço." },
   { cat: "Hidratação", nome: "Soro de reidratação oral — Plano B", via: "VO", apres: "SRO",
     modo: "dose", min: 50, max: 100, un: "mL", freq: "volume total em 4–6 h, em pequenos goles",
-    obs: "Média de 75 mL/kg. Reavaliar durante o período.",
+    obs: "Média de 75 mL/kg. O cartaz não fixa teto de volume: em adolescentes a conta fica grande (60 kg: 3.000 a 6.000 mL); guiar pela sede e pelos sinais de desidratação. Reavaliar durante o período.",
     fonte: "Ministério da Saúde, cartaz “Manejo do paciente com diarreia”; SBP 2023." },
   { cat: "Hidratação", nome: "Soro de reidratação oral — Plano A (domicílio)", via: "VO", apres: "SRO",
     fn: (w, i) => i == null ? [["< 1 ano", "50–100 mL após cada evacuação"], ["1–10 anos", "100–200 mL após cada evacuação"], ["> 10 anos", "quanto aceitar"]]
@@ -4859,6 +4860,13 @@ function unidadesSolidas(m, f, alvo) {
   return d >= (m.rx && (m.rx.perto || m.rx.maxAlvo != null) ? Math.min(f.a, alvo) : f.a) * 0.85 && d <= f.b * (m.semFolga ? 1.0001 : 1.1) ? n : null;   // semFolga: o teto diário é limite de bula, sem os 10% de tolerância
 }
 
+/* Unidades da forma sólida: { n, adulto }. Primeiro a conta por kg; se nada couber, a partir de 12 anos vale a dose usual do adulto da apresentação (campo `adulto`). */
+function unidadesDose(m, w, f, i) {
+  const n = unidadesSolidas(m, f, doseAlvo(m, w, f, i));
+  if (n) return { n: n, adulto: false };
+  return m.adulto && adol(i) && w >= m.adulto[1] ? { n: m.adulto[0], adulto: true } : null;
+}
+
 /* Devolve { linhas: [[rótulo, valor]], teto, piso } */
 function calcular(m, w, i) {
   if (m.fn) return { linhas: m.fn(w, i, m) };
@@ -4871,8 +4879,8 @@ function calcular(m, w, i) {
   const f = faixaDose(m, w, i);
   const linhas = [["Dose", faixa(f.a, f.b, un)]];
   if (m.mg) {
-    const da = doseAlvo(m, w, f, i), u = unidadesSolidas(m, f, da);
-    linhas.push(["Unidades", u ? unidades(u, m.forma) + " (" + fmt(u * m.mg) + " " + un + ")" + (da < f.a - 1e-9 ? " — dose de início da receita, abaixo desta faixa" : "") : "não se ajusta a este peso — usar forma líquida"]);
+    const da = doseAlvo(m, w, f, i), ud = unidadesDose(m, w, f, i), u = ud && ud.n;
+    linhas.push(["Unidades", u ? unidades(u, m.forma) + " (" + fmt(u * m.mg) + " " + un + ")" + (da < f.a - 1e-9 ? " — dose de início da receita, abaixo desta faixa" : ud.adulto ? " — dose usual do adulto (12 anos ou mais), fora da faixa por kg" : "") : "não se ajusta a este peso — usar forma líquida"]);
   } else if (m.conc) {
     linhas.push(["Volume", faixa(f.a / m.conc, f.b / m.conc, "mL") + (m.volSuf || "")]);
     if (m.gotas) {
@@ -4969,7 +4977,7 @@ function linhasPSped(m, w, i) {
       const f = faixaDose(mv, w, i);
       let partes = [];
       if (m.mg) {   // forma sólida: só por via oral, na unidade que cabe na faixa
-        const u = v === "VO" ? unidadesSolidas(mv, f, doseAlvo(mv, w, f, i)) : null;
+        const ud = v === "VO" ? unidadesDose(mv, w, f, i) : null, u = ud && ud.n;
         if (u) partes = [fmt(u * m.mg) + " " + un + " (" + unidades(u, m.forma) + ")"];
       } else if (m.gotas && m.conc) {   // gotas: a dose escrita é a das gotas inteiras, sem sair da faixa
         const hi = Math.floor(f.b / m.conc * m.gotas + 1e-9), lo = Math.min(Math.max(1, Math.ceil(f.a / m.conc * m.gotas - 1e-9)), hi);
@@ -5020,10 +5028,10 @@ function itemReceita(m, w, i) {
   const dur = duracao(m);
   const cauda = " por via oral " + rx.int + (dur.txt ? (rx.int.indexOf(",") >= 0 ? ", " : " ") + dur.txt : "") + ".";
   if (m.mg) {
-    const u = unidadesSolidas(m, f, dose);
+    const ud = unidadesDose(m, w, f, i), u = ud && ud.n;
     if (!u) return { titulo: rx.nome, texto: "[esta apresentação não se ajusta a " + fmt(w) + " kg — escolher forma líquida]" };
     const tot = dur.dias && vezes ? Math.ceil(u * vezes * dur.dias - 1e-9) : null;
-    return { titulo: rx.nome + (tot ? " — " + unidades(tot, m.forma) : ""), texto: "Tomar " + unidades(u, m.forma) + cauda };
+    return { titulo: rx.nome + (tot ? " — " + unidades(tot, m.forma) : ""), texto: (i == null && m.idadeMin ? "[só a partir de " + idadeTxt(m.idadeMin) + "] " : "") + "Tomar " + unidades(u, m.forma) + cauda };
   }
   const conc = m.conc || 1;
   if (rx.gotas) {
@@ -5031,7 +5039,6 @@ function itemReceita(m, w, i) {
     const gb = Math.min(f.b, tetoAlvo(m, i));
     if (g / m.gotas * conc > gb * 1.0001) g = Math.floor(gb / conc * m.gotas + 1e-9);
     g = Math.max(1, g);
-    if (rx.maxGotas) g = Math.min(g, rx.maxGotas);
     return { titulo: rx.nome, texto: "Dar " + g + (g === 1 ? " gota" : " gotas") + cauda };
   }
   const v = volumeReceita(dose / conc, Math.min(f.b, tetoAlvo(m, i)) / conc, rx.naFaixa ? f.a / conc : null);   // o teto da dose inicial vale também para o arredondamento
@@ -5370,19 +5377,104 @@ function semAcento(s) { return s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]
      com 5 ou mais, em qualquer posição ("amigdalite" acha "faringoamigdalite");
    - nome comercial: 4 letras ou mais, no início da palavra ("dor" não acha Dormonid).
    Sinais como hífen, barra e dois-pontos separam termos, na consulta e no texto, do mesmo jeito. */
-const APELIDOS = { itu: ["urinaria", "cistite", "pielonefrite"], sf: ["fisiologico"], sg: ["glicosado"], ev: ["iv"], sro: ["reidratacao"], sca: ["coronariana", "iam"], pcr: ["parada"] };
+const APELIDOS = { itu: ["urinaria", "cistite", "pielonefrite"], sf: ["fisiologico"], sg: ["glicosado"], ev: ["iv"], sro: ["reidratacao"], sca: ["coronariana", "iam"], pcr: ["parada"], iam: ["coronariana", "sca"], sepse: ["septico"], cad: ["cetoacidose"],
+  parada: ["pcr"], infarto: ["iam com supra", "coronariana", "sca"], epinefrina: ["adrenalina"], norepinefrina: ["noradrenalina"], labirintite: ["vertigem"], convulsao: ["convulsiva", "epileptico"], convulsoes: ["convulsiva", "epileptico"],
+  coluna: ["lombalgia", "cervicalgia"], dst: ["uretrite", "sifilis", "gonorreia"], pilula: ["anticoncepcao"], piolho: ["pediculose"], piolhos: ["pediculose"], sarna: ["escabiose"], sapinho: ["candidiase"], cefaleia: ["cabeca"] };
+/* Expressões que não se resolvem palavra por palavra (sem "de", "do", "da"...): a consulta inteira é trocada por estas, e basta uma casar. */
+const FRASES = new Map([["crise hipertensiva", ["hipertensiva"]], ["pilula dia seguinte", ["anticoncepcao emergencia"]],
+  ["dor cabeca", ["cabeca", "enxaqueca", "cefaleia"]], ["dor costas", ["lombalgia"]], ["dor garganta", ["garganta", "amigdalite"]], ["dor ouvido", ["ouvido", "otite"]], ["prisao ventre", ["constipacao"]],
+  ["parada cardiaca", ["pcr"]], ["parada cardiorrespiratoria", ["pcr"]], ["parada respiratoria", ["pcr"]], ["infarto agudo", ["infarto"]], ["infarto agudo miocardio", ["infarto"]],
+  ["choque anafilatico", ["anafilaxia"]], ["reacao alergica", ["alergia"]], ["choque hipovolemico", ["choque"]], ["crise asmatica", ["asma"]], ["convulsao febril", ["convulsao"]], ["ist", ["uretrite", "sifilis", "gonorreia"]]]);
+const LIGACAO = ["de", "do", "da", "dos", "das", "e", "com", "por", "no", "na", "nas", "em"];
+/* Pediatria: os itens não têm o campo `ind`, então a busca por problema clínico usa esta lista. Só para a busca: não aparece no cartão nem é indicação por si.
+   A ordem dentro de cada linha importa: o primeiro item que estiver na lista é o que abre (ver `abrirPrimeiro`). */
+const PROBLEMAS_PED = [
+  ["febre dor cabeca enxaqueca", ["Dipirona oral", "Dipirona injetável", "Paracetamol", "Ibuprofeno", "Cetoprofeno gotas"]],
+  ["dor intensa", ["Morfina"]],
+  ["colica dor abdominal", ["Escopolamina gotas"]],
+  ["gases colica", ["Simeticona"]],
+  ["otite media", ["Amoxicilina — dose padrão", "Amoxicilina — dose alta", "Amoxicilina + clavulanato", "Cefuroxima", "Cefaclor", "Ceftriaxona — dose padrão"]],
+  ["otite externa", ["Ciprofloxacino + hidrocortisona otológico"]],
+  ["sinusite", ["Amoxicilina — dose padrão", "Amoxicilina — dose alta", "Amoxicilina + clavulanato", "Cefuroxima"]],
+  ["pneumonia", ["Amoxicilina — dose padrão", "Amoxicilina — dose alta", "Amoxicilina + clavulanato", "Azitromicina", "Claritromicina", "Cefuroxima", "Ceftriaxona — dose padrão", "Ampicilina", "Penicilina cristalina"]],
+  ["faringoamigdalite faringite garganta estreptococica", ["Penicilina benzatina", "Amoxicilina — dose padrão", "Penicilina V", "Cefalexina", "Cefadroxila", "Azitromicina", "Claritromicina", "Eritromicina", "Cefuroxima"]],
+  ["infeccao urinaria cistite pielonefrite", ["Cefalexina", "Cefadroxila", "Cefuroxima", "Sulfametoxazol + trimetoprima", "Amoxicilina + clavulanato", "Ceftriaxona — dose padrão", "Gentamicina", "Amicacina"]],
+  ["infeccao de pele impetigo celulite abscesso", ["Cefalexina", "Cefadroxila", "Cefuroxima", "Oxacilina", "Cefazolina", "Clindamicina"]],
+  ["meningite", ["Ceftriaxona — meningite / infecção grave", "Cefotaxima", "Ampicilina", "Vancomicina"]],
+  ["neutropenia febril", ["Cefepima", "Meropenem", "Piperacilina + tazobactam"]],
+  ["asma crise broncoespasmo sibilancia chiado", ["Salbutamol spray — crise", "Salbutamol nebulização", "Fenoterol nebulização", "Ipratrópio", "Prednisolona / prednisona", "Dexametasona — crise de asma", "Hidrocortisona", "Metilprednisolona", "Sulfato de magnésio — asma grave"]],
+  ["asma manutencao", ["Beclometasona spray — manutenção", "Fluticasona spray — manutenção", "Salmeterol + fluticasona", "Formoterol + budesonida 6 + 100 mcg", "Montelucaste"]],
+  ["laringite estridor", ["Dexametasona — crupe", "Adrenalina nebulização — crupe", "Budesonida nebulização — crupe"]],
+  ["alergia urticaria coceira prurido", ["Dexclorfeniramina", "Loratadina", "Hidroxizina", "Desloratadina", "Cetirizina", "Prometazina", "Dexclorfeniramina + betametasona", "Fexofenadina"]],
+  ["anafilaxia", ["Adrenalina — anafilaxia", "Expansão volêmica — choque", "Salbutamol spray — crise", "Salbutamol nebulização", "Metilprednisolona", "Prometazina", "Adrenalina — infusão contínua"]],
+  ["alergia", ["Adrenalina — anafilaxia"]],
+  ["rinite", ["Loratadina", "Desloratadina", "Cetirizina", "Fexofenadina", "Dexclorfeniramina", "Montelucaste", "Budesonida spray nasal", "Mometasona spray nasal", "Fluticasona spray nasal"]],
+  ["vomito vomitos nausea nauseas enjoo", ["Ondansetrona injetável", "Ondansetrona oral", "Bromoprida oral", "Bromoprida injetável", "Metoclopramida injetável", "Dimenidrinato gotas", "Dimenidrinato injetável (DL)", "Domperidona"]],
+  ["tosse catarro mucolitico expectorante", ["Acetilcisteína", "Acebrofilina", "Ambroxol"]],
+  ["diarreia gastroenterite", ["Soro de reidratação oral — Plano A (domicílio)", "Soro de reidratação oral — Plano B", "Plano C — desidratação grave", "Zinco", "Saccharomyces boulardii", "Racecadotrila"]],
+  ["desidratacao", ["Soro de reidratação oral — Plano B", "Plano C — desidratação grave", "Soro de reidratação oral — Plano A (domicílio)"]],
+  ["constipacao intestino preso", ["Lactulose", "Macrogol 3350"]],
+  ["verme vermes verminose parasitose oxiuros ascaris", ["Albendazol", "Mebendazol", "Nitazoxanida", "Ivermectina"]],
+  ["giardiase", ["Metronidazol — giardíase", "Secnidazol", "Nitazoxanida"]],
+  ["ameba amebiase", ["Metronidazol — amebíase", "Secnidazol", "Nitazoxanida"]],
+  ["giardiase", ["Albendazol"]],
+  ["escabiose pediculose", ["__topicos", "Ivermectina"]],
+  ["candidiase oral", ["Nistatina suspensão oral"]],
+  ["catapora varicela", ["Aciclovir — varicela"]],
+  ["herpes gengivoestomatite", ["Aciclovir — gengivoestomatite herpética"]],
+  ["herpes varicela encefalite", ["Aciclovir injetável"]],
+  ["coqueluche", ["Azitromicina", "Claritromicina", "Eritromicina"]],
+  ["mordedura", ["Amoxicilina + clavulanato"]],
+  ["parada cardiaca pcr", ["Adrenalina — PCR", "Amiodarona — PCR"]],
+  ["influenza gripe", ["Oseltamivir"]],
+  ["convulsao convulsoes estado de mal epileptico", ["Diazepam — crise convulsiva", "Diazepam — via retal", "Midazolam — crise convulsiva", "Fenitoína — ataque", "Fenobarbital — ataque", "Levetiracetam — estado de mal"]],
+  ["epilepsia", ["Fenobarbital oral", "Ácido valproico / valproato de sódio", "Carbamazepina", "Levetiracetam", "Oxcarbazepina", "Lamotrigina", "Topiramato", "Clobazam", "Etossuximida", "Fenitoína oral"]],
+  ["choque septico sepse", ["Expansão volêmica — choque", "Adrenalina — infusão contínua", "Noradrenalina", "Dopamina", "Dobutamina", "Milrinona"]],
+  ["sepse", ["Ceftriaxona — meningite / infecção grave"]],
+  ["opioide", ["Naloxona"]],
+  ["intoxicacao envenenamento", ["Carvão ativado", "Naloxona", "Flumazenil", "Bicarbonato de sódio 8,4%"]],
+  ["hipercalemia hipocalcemia", ["Gluconato de cálcio 10%"]],
+  ["hipercalemia acidose", ["Bicarbonato de sódio 8,4%"]],
+  ["bradicardia", ["Atropina", "Adrenalina — infusão contínua"]],
+  ["taquicardia supraventricular arritmia", ["Adenosina"]],
+  ["edema agudo de pulmao congestao", ["Furosemida"]],
+  ["diabetes cad", ["Insulina regular — cetoacidose"]],
+  ["anemia", ["Sulfato ferroso gotas"]],
+  ["conjuntivite", ["Tobramicina colírio", "Cetotifeno colírio"]],
+  ["dermatite eczema", ["Desonida creme", "Mometasona creme"]],
+  ["anestesia puncao", ["Lidocaína + prilocaína"]],
+];
+/* Adulto: a lista segue a ordem das classes; nestes problemas, este é o item que abre. */
+const PRIMEIRO_ADU = [["infarto coronariana iam sca", ["AAS"]], ["choque septico sepse", ["Noradrenalina"]], ["anafilaxia", ["Adrenalina — anafilaxia"]], ["parada cardiaca pcr", ["Adrenalina — PCR"]],
+  ["convulsao estado de mal epileptico", ["Diazepam — crise convulsiva"]], ["meningite", ["Ceftriaxona"]], ["tep", ["Enoxaparina"]], ["cetoacidose cad", ["Insulina regular — cetoacidose e estado hiperosmolar"]]];
+/* Com a busca digitada, qual item abre: o de nome ou marca que começa pelo texto; depois, a 1ª escolha do problema digitado; depois, o que tem os termos (ou sinônimos) em início de palavra do nome; por fim, o primeiro da lista. */
+function abrirPrimeiro(q, planos) {
+  const t = limpaBusca(q);
+  if (!t) return planos[0];
+  const inicio = (x, p) => (" " + limpaBusca(x)).indexOf(" " + p) >= 0, itens = planos.filter(x => x.m), nome = x => x.m ? x.m.nome : x.id;
+  const sin = p => Object.prototype.hasOwnProperty.call(APELIDOS, p) ? APELIDOS[p] : [];
+  const linhas = (modoApp === "ped" ? PROBLEMAS_PED : PRIMEIRO_ADU).filter(p => casaBusca(q, "", p[0], ""));
+  return itens.filter(x => limpaBusca(x.m.nome).indexOf(t) === 0)[0] ||
+    (t.length >= 4 ? itens.filter(x => marcasDe(x.m).some(b => limpaBusca(b).indexOf(t) === 0))[0] : null) ||
+    linhas.reduce((a, p) => a || p[1].map(n => planos.filter(x => nome(x) === n)[0]).filter(Boolean)[0], null) ||
+    itens.filter(x => t.split(" ").filter(p => LIGACAO.indexOf(p) < 0).every(p => inicio(x.m.nome, p) || sin(p).some(y => inicio(x.m.nome, y))))[0] || planos[0];
+}
+const problemasPed = nome => PROBLEMAS_PED.filter(p => p[1].indexOf(nome) >= 0).map(p => p[0]).join(" ");
 function limpaBusca(t) { return semAcento(t || "").replace(/[^a-z0-9,.%]+/g, " ").trim(); }
 function casaBusca(q, nome, resto, marcas) {
   if (!q || !q.trim()) return true;
-  const termos = limpaBusca(q).split(" ").filter(Boolean);
+  let termos = limpaBusca(q).split(" ").filter(Boolean);
   if (!termos.length) return false;   // só sinais: nada a procurar
+  const cheios = termos.filter(t => LIGACAO.indexOf(t) < 0), frase = FRASES.get(cheios.join(" "));
+  if (frase) return frase.some(x => casaBusca(x, nome, resto, marcas));
   const n = " " + limpaBusca(nome) + " ", r = " " + limpaBusca(resto) + " ", mk = " " + limpaBusca(marcas);
   /* Nome comercial digitado inteiro ("neo mistatin", "verutex b", "omcilon-a orabase"): vale a frase, mesmo com palavra de 1 a 3 letras. */
   if (termos.length > 1 && termos.join(" ").length >= 4 && mk.indexOf(" " + termos.join(" ")) >= 0) return true;
+  if (cheios.length) termos = cheios;
   const um = t => (t.length >= 3 ? n.indexOf(t) >= 0 : n.indexOf(" " + t + " ") >= 0) ||
     (t.length >= 5 ? r.indexOf(t) >= 0 : t.length >= 3 ? r.indexOf(" " + t) >= 0 : r.indexOf(" " + t + " ") >= 0) ||
     (t.length >= 4 && mk.indexOf(" " + t) >= 0);
-  return termos.every(t => um(t) || (APELIDOS[t] || []).some(um));
+  return termos.every(t => um(t) || (Object.prototype.hasOwnProperty.call(APELIDOS, t) ? APELIDOS[t] : []).some(um));
 }
 /* Nomes comerciais por item, só para a busca e para a linha "Nomes comerciais" do cartão:
    nunca entram na conduta nem na receita, que seguem pelo nome genérico. */
@@ -5762,7 +5854,7 @@ const MARCAS = {
 };
 /* MARCAS-FIM */
 const marcasDe = m => m.marcas || MARCAS[m.nome] || [];   // `marcas` no item: quando a Pediatria e o adulto têm o mesmo nome e formas diferentes
-const textoItem = m => (m.apres || "") + " " + (m.ind || "") + " " + (m.aps || []).map(x => x.rot).join(" ") + " " + (m.via || "") + " " + (m.cat || "");
+const textoItem = m => (m.apres || "") + " " + (m.ind || "") + " " + (m.aps || []).map(x => x.rot).join(" ") + " " + (m.via || "") + " " + (m.cat || "") + (ehChaveAdulto(chave(m)) ? "" : " " + problemasPed(m.nome));
 function contaSel() { return Object.keys(selecionados).length; }
 /* As chaves de receita dos itens de adulto começam por "A:"; as de Pediatria (medicamentos e tópicos) são o próprio nome. */
 const ehChaveAdulto = k => /^A:/.test(k);
@@ -6053,7 +6145,7 @@ function render() {
   if (modoApp === "ped" && i != null && i > 216) alertas.appendChild(el("div", "alert warn", "Idade acima de 18 anos: confira o valor e a unidade. Para adulto, use a aba Adulto."));
   else if (modoApp === "ped" && i != null && i < 1) alertas.appendChild(el("div", "alert danger", "Neonato: doses e intervalos são diferentes — esta calculadora não se aplica."));
   const ped = modoApp === "ped";
-  if (ped && w != null && w >= 40 && w <= 150) alertas.appendChild(el("div", "alert warn", "Peso ≥ 40 kg: em geral usa-se a dose de adulto. Os tetos por dose já limitam o cálculo, mas confira."));
+  if (ped && w != null && w >= 40 && w <= 150) alertas.appendChild(el("div", "alert warn", "Peso ≥ 40 kg: em geral usa-se a dose de adulto. Vários itens têm teto por dose, mas as infusões contínuas e os volumes de soro seguem só o peso: confira."));
   if (!ped && w != null && w < 30) alertas.appendChild(el("div", "alert danger", "Modo adulto com peso < 30 kg: confira o peso. Para crianças, use o modo Pediatria."));
   const pesoOk = w != null && w >= (ped ? 3 : 30) && w <= (ped ? 150 : 300);   // fora da faixa do modo, nada é calculado
   if (ped && pesoOk && i == null) alertas.appendChild(el("div", "alert warn", "Informe a idade: vários tetos e doses dependem dela (oseltamivir, prednisolona, adrenalina, anti-histamínicos e outros)."));
@@ -6098,7 +6190,7 @@ function render() {
   const planos = grupos.reduce((a, g) => a.concat(g.itens), []);
   if (planos.length) {
     total += planos.filter(x => x.m).length + topicos.length;
-    const atual = planos.filter(x => x.id === selItem[modoApp])[0] || planos[0];
+    const atual = planos.filter(x => x.id === selItem[modoApp])[0] || abrirPrimeiro(q, planos);
     selItem[modoApp] = atual.id;
     const md = el("div", "md"), rol = el("div"), det = el("div"); rol.id = "rol"; det.id = "det";
     const marcado = m0 => !!selecionados[chave(m0)] || (m0.aps || []).some((ap, k) => selecionados[chave(m0) + "|" + k]);
