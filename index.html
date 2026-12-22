@@ -6,6 +6,8 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#141618">
 <meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="version" content="2026.12.22">
 <title>Dose e Conduta</title>
 <meta name="application-name" content="Dose e Conduta">
 <meta name="apple-mobile-web-app-title" content="Dose e Conduta">
@@ -723,13 +725,30 @@ dialog.caso.largo{width:min(96vw,720px)}
 .marcaFarmacia{margin-top:12px;font-weight:600;font-size:15px;line-height:1.35;overflow-wrap:anywhere}
 .marcaFarmacia .btn,#preferenciaFarmacia .btn,.registro .abrirConferida{white-space:normal;max-width:100%;margin-top:5px;min-height:42px}
 
+
+#avisoOffline,#copiaLocal{padding:9px 10px;font-size:13px;line-height:1.35;background:var(--card-2);color:var(--text);overflow-wrap:anywhere}
+#avisoOffline{border-left:3px solid var(--accent);margin:0 0 8px}
+#copiaLocal{margin-top:12px}
+#avisoOffline a{color:var(--accent);text-decoration:underline}
+#baixarOffline{display:block;padding:11px 9px;min-height:44px;width:fit-content;max-width:100%;white-space:normal;margin:0 0 7px;text-decoration:none;color:var(--ink)}
+@media(min-width:1160px) and (max-width:1439px){
+  h1 .nomeApp{display:inline;font-size:clamp(15px,1.29vw,19px)}
+  .modo .btn{padding-inline:7px;letter-spacing:.02em}
+  .inputs{margin-inline:6px}
+  #peso{width:66px;min-width:66px}
+  #idade{width:50px;min-width:50px}
+}
+@media(min-width:980px) and (max-width:1439px){h1 .logo{width:34px;height:22px;margin-right:5px}}
+@media(min-width:1440px){h1 small{display:block;font-size:12px;text-align:right;margin:0}}
+@media(min-width:1440px){h1{display:grid;grid-template-columns:auto 1fr}h1 .logo{grid-row:1/3}h1 .nomeApp{line-height:1.1}}
+
 </style>
 </head>
 <body class="ped">
 <header>
   <div class="wrap">
     <div class="topo">
-      <h1 title="Dose e Conduta"><svg class="logo" aria-hidden="true" focusable="false" width="40" height="26" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 98 64"><rect class="mf" width="98" height="64" rx="5"/><path class="ml" d="M16.38 47.21V16.79Q16.38 16.57 16.54 16.41Q16.7 16.25 16.93 16.25H26.6Q29.62 16.25 31.93 17.38Q34.25 18.5 35.51 20.57Q36.77 22.64 36.77 25.39V38.62Q36.77 41.36 35.51 43.43Q34.25 45.5 31.93 46.62Q29.62 47.75 26.6 47.75H16.93Q16.7 47.75 16.54 47.59Q16.38 47.44 16.38 47.21ZM22.95 42.3 26.64 42.26Q28.31 42.26 29.34 41.07Q30.38 39.88 30.43 37.89V26.11Q30.43 24.08 29.39 22.89Q28.35 21.7 26.64 21.7H22.95Q22.73 21.7 22.73 21.92V42.08Q22.73 42.3 22.95 42.3Z"/><path class="ml mb" d="M40.56 47.12 51.31 16.7Q51.45 16.25 51.9 16.25H57.07Q57.34 16.25 57.48 16.41Q57.61 16.57 57.52 16.88L46.81 47.3Q46.68 47.75 46.23 47.75H41.01Q40.74 47.75 40.6 47.59Q40.47 47.44 40.56 47.12Z"/><path class="ml" d="M62.44 38.21V25.7Q62.44 22.78 63.72 20.55Q65 18.32 67.34 17.11Q69.69 15.89 72.75 15.89Q75.8 15.89 78.14 17.08Q80.48 18.28 81.77 20.44Q83.05 22.6 83.05 25.48V25.7Q83.05 25.93 82.89 26.11Q82.73 26.29 82.51 26.29L77.25 26.51Q76.7 26.51 76.7 26.02V25.43Q76.7 23.59 75.62 22.46Q74.55 21.34 72.75 21.34Q70.94 21.34 69.86 22.46Q68.78 23.59 68.78 25.43V38.62Q68.78 40.46 69.86 41.56Q70.94 42.66 72.75 42.66Q74.55 42.66 75.62 41.56Q76.7 40.46 76.7 38.62V38.03Q76.7 37.53 77.25 37.53L82.51 37.76Q82.73 37.76 82.89 37.92Q83.05 38.08 83.05 38.3V38.44Q83.05 41.31 81.77 43.52Q80.48 45.73 78.14 46.92Q75.8 48.11 72.75 48.11Q69.69 48.11 67.34 46.89Q65 45.68 63.72 43.43Q62.44 41.18 62.44 38.21Z"/></svg><span class="nomeApp">Dose e Conduta</span> <small>revisadas em 21/12/2026</small></h1>
+      <h1 title="Dose e Conduta"><svg class="logo" aria-hidden="true" focusable="false" width="40" height="26" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 98 64"><rect class="mf" width="98" height="64" rx="5"/><path class="ml" d="M16.38 47.21V16.79Q16.38 16.57 16.54 16.41Q16.7 16.25 16.93 16.25H26.6Q29.62 16.25 31.93 17.38Q34.25 18.5 35.51 20.57Q36.77 22.64 36.77 25.39V38.62Q36.77 41.36 35.51 43.43Q34.25 45.5 31.93 46.62Q29.62 47.75 26.6 47.75H16.93Q16.7 47.75 16.54 47.59Q16.38 47.44 16.38 47.21ZM22.95 42.3 26.64 42.26Q28.31 42.26 29.34 41.07Q30.38 39.88 30.43 37.89V26.11Q30.43 24.08 29.39 22.89Q28.35 21.7 26.64 21.7H22.95Q22.73 21.7 22.73 21.92V42.08Q22.73 42.3 22.95 42.3Z"/><path class="ml mb" d="M40.56 47.12 51.31 16.7Q51.45 16.25 51.9 16.25H57.07Q57.34 16.25 57.48 16.41Q57.61 16.57 57.52 16.88L46.81 47.3Q46.68 47.75 46.23 47.75H41.01Q40.74 47.75 40.6 47.59Q40.47 47.44 40.56 47.12Z"/><path class="ml" d="M62.44 38.21V25.7Q62.44 22.78 63.72 20.55Q65 18.32 67.34 17.11Q69.69 15.89 72.75 15.89Q75.8 15.89 78.14 17.08Q80.48 18.28 81.77 20.44Q83.05 22.6 83.05 25.48V25.7Q83.05 25.93 82.89 26.11Q82.73 26.29 82.51 26.29L77.25 26.51Q76.7 26.51 76.7 26.02V25.43Q76.7 23.59 75.62 22.46Q74.55 21.34 72.75 21.34Q70.94 21.34 69.86 22.46Q68.78 23.59 68.78 25.43V38.62Q68.78 40.46 69.86 41.56Q70.94 42.66 72.75 42.66Q74.55 42.66 75.62 41.56Q76.7 40.46 76.7 38.62V38.03Q76.7 37.53 77.25 37.53L82.51 37.76Q82.73 37.76 82.89 37.92Q83.05 38.08 83.05 38.3V38.44Q83.05 41.31 81.77 43.52Q80.48 45.73 78.14 46.92Q75.8 48.11 72.75 48.11Q69.69 48.11 67.34 46.89Q65 45.68 63.72 43.43Q62.44 41.18 62.44 38.21Z"/></svg><span class="nomeApp">Dose e Conduta</span> <small>Revisão parcial · 22/12/2026</small></h1>
       <div class="modo" role="group" aria-label="Seção">
         <button class="btn on" id="modoPed" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="4.5"/><path d="M10.4 9.6q1.6 1.4 3.2 0M5 21c0-4 3-6 7-6s7 2 7 6"/></svg><span>Pediatria</span></button>
         <button class="btn" id="modoAdu" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="3.6"/><path d="M4.5 21v-2.5c0-3.3 3-5 7.5-5s7.5 1.7 7.5 5V21"/></svg><span>Adulto</span></button>
@@ -768,6 +787,7 @@ dialog.caso.largo{width:min(96vw,720px)}
 
 <div class="layout">
   <main>
+    <div id="avisoOffline" role="status" hidden>Versão local 2026.12.22 · revisão parcial de 22/12/2026. Esta cópia não recebe atualizações. <a href="https://doseeconduta.com.br/" target="_blank" rel="noopener noreferrer">Conferir versão publicada</a></div>
     <div id="contexto">
       <details id="perfilCaso">
         <summary id="casoAtual">Atendimento</summary>
@@ -785,13 +805,17 @@ dialog.caso.largo{width:min(96vw,720px)}
     <div id="lista"></div>
     <footer>
       <button class="btn" id="temaM" type="button" style="display:block;margin:0 0 12px;min-height:44px">Trocar tema claro/escuro</button>
-      <strong>Dose e Conduta</strong> · doses revisadas em 21/12/2026.
+      <strong>Dose e Conduta</strong> · versão 2026.12.22 · Revisão parcial · 22/12/2026. Revisão anterior em 21/12/2026.
       Ferramenta de apoio para médicos. Não substitui bula, protocolo institucional nem julgamento clínico.
       Na seção de adulto, confira sempre a diluição realmente preparada: a vazão calculada só vale para o preparo indicado no cartão.
       Confira sempre a concentração do frasco ou da ampola em mãos, a indicação, a função renal e hepática e alergias.
-      Neonatos (&lt; 28 dias) estão fora do escopo. Vários tetos dependem da idade: informe-a sempre que possível.
+      A calculadora não gera condutas ou receitas para menores de 1 mês. Vários tetos dependem da idade: informe-a sempre que possível.
       A origem de cada dose aparece no rodapé do cartão; o que foi conferido e o que ficou sem confirmação estão no <a href="https://github.com/DRGFERRARI/urgencia_emergencia/blob/main/REVISAO.md" target="_blank" rel="noopener">registro de revisões</a>.
       Achou um erro ou tem uma sugestão? Escreva para <a id="contato" href="mailto:gaferrari2707@icloud.com?subject=Dose%20e%20Conduta%3A%20erro%20ou%20sugest%C3%A3o">gaferrari2707@icloud.com</a>, dizendo o medicamento ou a escala, o peso e a idade usados e o que apareceu.
+      <div id="copiaLocal">
+        <a class="btn" id="baixarOffline" href="./index.html" download="Dose e Conduta - 2026.12.22.html">Baixar para consulta offline</a>
+        O arquivo contém o aplicativo sem os dados do atendimento. Substitua a cópia quando a versão publicada mudar.
+      </div>
     </footer>
   </main>
   <aside id="painel" aria-label="Receita">
@@ -802,7 +826,7 @@ dialog.caso.largo{width:min(96vw,720px)}
       <div id="mudancaTexto" hidden></div>
       <div id="rxPartes" role="status"></div>
       <div class="rxTit" id="rxTit0"></div>
-      <textarea id="rxTexto" spellcheck="false" placeholder="Marque “+ Receita” nos medicamentos de uso domiciliar. O texto aparece aqui, pronto para copiar."></textarea>
+      <textarea id="rxTexto" autocomplete="off" spellcheck="false" placeholder="Marque “+ Receita” nos medicamentos de uso domiciliar. O texto aparece aqui, pronto para copiar."></textarea>
       <div class="acoes">
         <button class="btn solid" id="copiarRx" type="button">Copiar</button>
         <button class="btn" id="limparRx" type="button">Limpar</button>
@@ -2687,11 +2711,11 @@ const ADULTO = [
     ind: "Crise convulsiva sem acesso venoso (1ª linha).",
     obs: "Dose única. Depressão respiratória: monitorar e ter material de via aérea.",
     sus: SUS_INJ, fonte: "Algoritmo da AES 2016; bula Dormire (Cristália)." },
-  { cat: "Neurológico", nome: "Fenitoína", via: "IV", apres: "Ampola 250 mg/5 mL (50 mg/mL)",
+  { cat: "Neurológico", nome: "Fenitoína", cargaPendente:true, via: "IV", apres: "Ampola 250 mg/5 mL (50 mg/mL)",
     modo: "dose", min: 20, max: 20, conc: 50, maxDose: 1500, freq: "dose de ataque",
     ind: "Estado de mal epiléptico, após benzodiazepínico (2ª linha).",
     obs: "Diluir só em SF 0,9%, usar filtro de 0,22 micra e lavar o acesso com SF antes e depois. Infundir a no máximo 50 mg/min, mais devagar em idosos e cardiopatas, com monitor cardíaco. Hipotensão e arritmias. Contraindicada em bradicardia sinusal, bloqueio sinoatrial e BAV de 2º/3º grau. Extravasamento causa necrose. Manutenção: 100 mg a cada 6–8 h. A bula cita 10–15 mg/kg e registra 20 mg/kg da literatura. Alternativas de 2ª linha, se disponíveis: levetiracetam 60 mg/kg (máx. 4.500 mg) ou valproato 40 mg/kg (máx. 3.000 mg).",
-    sus: SUS_B, fonte: "Algoritmo da AES 2016; bula Fenital (Cristália).", nv: "Teto de 1.500 mg (a AES o define para a fosfenitoína) e velocidade de 25 mg/min em idosos." },
+    sus: SUS_B, fonte: "Algoritmo da AES 2016; bula Fenital (Cristália).", nv: "O teto de 1.500 mg vinha de referência para fosfenitoína. Divergência na carga de fenitoína, na diluição e na velocidade. Linha automática suspensa." },
   { cat: "Neurológico", nome: "Fenobarbital", via: "IV", apres: "Ampola 200 mg/2 mL (100 mg/mL)",
     modo: "dose", min: 15, max: 20, conc: 100, freq: "dose de ataque",
     ind: "Estado de mal epiléptico (2ª linha, alternativa à fenitoína).",
@@ -3689,11 +3713,11 @@ const ADULTO_PS = [
     ps: ["Prometazina 25 mg (1 cp) VO"],
     rx: { nome: "Cloridrato de prometazina 25 mg, comprimido", opc: [["À noite por 5 dias", "Tomar 1 comprimido por via oral à noite por 5 dias. Pode causar sono."]] } },
   { cat: "Alergia", nome: "Difenidramina injetável", via: "IV / IM", apres: "Ampola 50 mg/mL (1 mL)",
-    sus: "não consta na RENAME 2024 (a opção do SUS é a prometazina injetável).", fonte: "bula Difenidrin (cópia).", nv: "velocidade da injeção IV.",
+    sus: "não consta na RENAME 2024 (a opção do SUS é a prometazina injetável).", fonte: "Bula Difenidrin (cópia). Administração IV direta conforme Manual de Injetáveis SES-DF, p. 125.",
     ind: "Reações alérgicas e urticária (adjuvante); reação extrapiramidal aguda.",
-    fx: [["Dose", "10–50 mg IV lento ou IM profunda; máx. 400 mg/dia"]],
+    fx: [["Dose", "10–50 mg IV lento (máx. 25 mg/min e mínimo de 2 min) ou IM profunda, máx. 400 mg/dia"]],
     obs: "Sedação, efeitos anticolinérgicos e hipotensão. Contraindicada na crise de asma, na hipertrofia prostática sintomática, no glaucoma de ângulo estreito e na lactação. Na anafilaxia, só após a adrenalina.",
-    ps: ["Difenidramina 50 mg (1 amp) EV lento", "Difenidramina 25 mg (1/2 amp) EV lento", "Difenidramina 50 mg (1 amp) IM"] },
+    ps: ["Difenidramina 50 mg (1 amp) EV em pelo menos 2 min (máx. 25 mg/min)", "Difenidramina 25 mg (1/2 amp) EV em pelo menos 2 min (máx. 25 mg/min)", "Difenidramina 50 mg (1 amp) IM"] },
 
   /* ---------- Nariz e garganta ---------- */
   { cat: "Nariz e garganta", nome: "Soro fisiológico nasal", via: "Nasal", apres: "Cloreto de sódio 0,9%, frasco ou flaconetes",
@@ -5636,6 +5660,7 @@ function blocoEnox(m,w) {
 }
 /* Linhas prontas de prescrição na unidade para o item (já fundido por `efetivo`), em maiúsculas. */
 function restricaoPreparo(m,linha) {
+  if(m?.cargaPendente)return "Linha automática suspensa. Confira a dose de ataque, a diluição e a velocidade com a bula e o protocolo do serviço.";
   if (/_{2,}|\[\s*[\d.,]+\s*ML\]/i.test(linha||""))
     return /__/.test(linha) ? "Informe uma dose válida para calcular a vazão" : "Confirme o volume do diluente com a farmácia. Linha automática suspensa";
   if (m && ((m.nome==="Pantoprazol injetável" && /BIC|ML\/H/i.test(linha)) ||
@@ -6553,10 +6578,14 @@ function montarFicha() {
 
 /* ---------- Interface ---------- */
 const $ = id => document.getElementById(id);
+/* O navegador baixa a origem estática do site. Não serializar a página preenchida. */
+$("avisoOffline").hidden=location.protocol!=="file:";
+$("copiaLocal").hidden=location.protocol==="file:";
 let catAtual = "Todos";
 
 function el(tag, cls, txt) {
   const e = document.createElement(tag);
+  if(["input","textarea","select"].includes(tag))e.setAttribute("autocomplete","off");
   if (cls) e.className = cls;
   if (txt != null) e.textContent = txt;
   return e;
@@ -7064,7 +7093,7 @@ const COD_ROTA = new Map([
   ["anafilaxia","ana"],["choque anafilatico","ana"],["sri","sri"],["iot","sri"],["sequencia rapida de intubacao","sri"],
   ["avci","avci"],["avc isquemico","avci"],["eap","eap"],["edema agudo de pulmao","eap"],
   ["ehh","ehh"],["estado hiperosmolar","ehh"],["iamcsst","iam"],["iam com supra","iam"],
-  ["choque","choque"],["dor toracica","dor"],["dor no peito","dor"],["dor precordial","dor"]
+  ["alergia","alergia"],["alergias","alergia"],["choque","choque"],["dor toracica","dor"],["dor no peito","dor"],["dor precordial","dor"]
 ]);
 const temasPorModo=new Map();
 function temaClinico(q,modo) {
@@ -7092,6 +7121,7 @@ function temaClinico(q,modo) {
       ["Consultar após avaliação",["Insulina regular — cetoacidose e estado hiperosmolar"]]]],
     iam:["IAMCSST · infarto com supra de ST","Confira ECG, início dos sintomas, contraindicações e acesso à reperfusão. Acione o fluxo de referência do serviço.",[
       ["Antiagregação",["AAS"]],["Somente se indicada fibrinólise",["Alteplase — IAM com supra","Tenecteplase — IAM com supra"]]]],
+    alergia:["Alergia · defina o contexto","Quer registrar uma alergia medicamentosa ou consultar um quadro clínico?",[["Consultar anti-histamínicos",["Cetirizina","Desloratadina","Dexclorfeniramina","Fexofenadina","Hidroxizina","Loratadina"]]]],
     choque:["Choque · defina o contexto","A busca isolada não define a causa. Escolha o quadro ou procure o fármaco pelo nome.",[]],
     dor:["Dor torácica · defina o contexto","Avalie a estabilidade e as causas graves. A escolha da conduta depende do diagnóstico.",[]]
   };
@@ -7185,6 +7215,12 @@ function roteiroClinico(t) {
     else if(temaClinico(q,perfilAtivo))box.appendChild(botaoAcao("Ver em "+nomePerfil(perfilAtivo),()=>consultarTema(q,perfilAtivo)));
   }
   const lista=ped?MEDS:ADULTO;
+  if(t.id==="alergia")box.append(
+    botaoAcao("Registrar alergia",()=>{
+      abrePainel(false);
+      if(modoApp!=="ficha")navegar(()=>trocarModo("ficha"));
+      $("alergiaEstado").scrollIntoView({block:"center"});$("alergiaEstado").focus();
+    }),botaoAcao("Anafilaxia",()=>consultarTema("anafilaxia",t.modo)));
   if(t.id==="choque"||t.id==="dor") {
     const sugestoes=t.id==="choque"?["Anafilaxia","Choque séptico","PCR"]:ped?["Pneumonia","Asma"]:["IAMCSST","TEP","Pneumonia"];
     for(const termo of sugestoes) box.appendChild(botaoAcao(termo,()=>consultarTema(termo,t.modo)));
@@ -7582,6 +7618,7 @@ function resumoDose(m0, w, i, pesoOk) {
   const m = efetivo(m0), ped = modoApp === "ped";
   if (m.idadeMin && i != null && i < m.idadeMin) return { txt: "abaixo da idade mínima: " + idadeTxt(m.idadeMin), alerta: true };
   if (m.pesoMin && pesoOk && w < m.pesoMin) return { txt: "abaixo do peso mínimo: " + fmt(m.pesoMin) + " kg", alerta: true };
+  if (m.cargaPendente)return {txt:"Conferir o protocolo de ataque IV",alerta:true};
   if (m.enox) return {txt:"Conferir indicação, idade e ClCr"};
   if (pesoOk && w >= (ped ? 3 : 30) && (ped || precisaPeso(m))) {
     const ls = calcular(m, w, i).linhas, d = ls.filter(l => l[0] === "Dose")[0];
@@ -7667,7 +7704,600 @@ const FONTES_ROTAS = {
     ]
   ]
 };
+/* Índice de origem editorial. Valores são linhas estáveis do registro histórico no commit indicado. */
+const ETAPAS_CATALOGO = {
+  "1": [
+    "08/12/2026",
+    "Pediatria"
+  ],
+  "67": [
+    "08/12/2026",
+    "Urgência e emergência"
+  ],
+  "141": [
+    "08/12/2026",
+    "Prescrição de adulto · fase 2"
+  ],
+  "317": [
+    "11/12/2026",
+    "Medicamentos e escalas"
+  ],
+  "482": [
+    "20/12/2026",
+    "Lote 1"
+  ],
+  "552": [
+    "20/12/2026",
+    "Lote 2"
+  ],
+  "635": [
+    "20/12/2026",
+    "Lote 3"
+  ],
+  "714": [
+    "20/12/2026",
+    "Lote 4"
+  ],
+  "799": [
+    "20/12/2026",
+    "Lote 5"
+  ],
+  "878": [
+    "20/12/2026",
+    "Lote 6"
+  ],
+  "954": [
+    "20/12/2026",
+    "Lote 7"
+  ],
+  "1014": [
+    "21/12/2026",
+    "Lote 8"
+  ],
+  "1071": [
+    "21/12/2026",
+    "Lote 9"
+  ],
+  "1131": [
+    "21/12/2026",
+    "Lote 10"
+  ],
+  "1237": [
+    "21/12/2026",
+    "Lote 12"
+  ]
+};
+const ORIGEM_CATALOGO = {
+  "Dipirona oral": 1,
+  "Dipirona injetável": 1,
+  "Paracetamol": 1,
+  "Ibuprofeno": 1,
+  "Morfina": 1,
+  "Amoxicilina — dose padrão": 1,
+  "Amoxicilina — dose alta": 1,
+  "Amoxicilina + clavulanato": 1,
+  "Cefalexina": 1,
+  "Azitromicina": 1,
+  "Sulfametoxazol + trimetoprima": 1,
+  "Claritromicina": 1,
+  "Metronidazol — giardíase": 1,
+  "Metronidazol — amebíase": 1,
+  "Penicilina benzatina": 1,
+  "Ceftriaxona — dose padrão": 1,
+  "Ceftriaxona — meningite / infecção grave": 1,
+  "Ampicilina": 1,
+  "Oxacilina": 1,
+  "Gentamicina": 1,
+  "Clindamicina": 1,
+  "Penicilina cristalina": 1,
+  "Dexclorfeniramina": 1,
+  "Loratadina": 1,
+  "Hidroxizina": 1,
+  "Prometazina": 1,
+  "Ondansetrona injetável": 1,
+  "Ondansetrona oral": 1,
+  "Bromoprida oral": 1,
+  "Bromoprida injetável": 1,
+  "Metoclopramida injetável": 1,
+  "Dimenidrinato gotas": 1,
+  "Dimenidrinato injetável (DL)": 1,
+  "Prednisolona / prednisona": 1,
+  "Dexametasona — crupe": 1,
+  "Hidrocortisona": 1,
+  "Salbutamol spray — crise": 1,
+  "Salbutamol nebulização": 1,
+  "Fenoterol nebulização": 1,
+  "Ipratrópio": 1,
+  "Adrenalina nebulização — crupe": 1,
+  "Adrenalina — anafilaxia": 1,
+  "Adrenalina — PCR": 1,
+  "Diazepam — crise convulsiva": 1,
+  "Diazepam — via retal": 1,
+  "Midazolam — crise convulsiva": 1,
+  "Fenitoína — ataque": 1,
+  "Fenobarbital — ataque": 1,
+  "Glicose — hipoglicemia": 1,
+  "Expansão volêmica — choque": 1,
+  "Plano C — desidratação grave": 1,
+  "Soro de reidratação oral — Plano B": 1,
+  "Soro de reidratação oral — Plano A (domicílio)": 1,
+  "Zinco": 1,
+  "Manutenção — Holliday-Segar": 1,
+  "Oseltamivir": 1,
+  "Lactulose": 1,
+  "Ivermectina": 1,
+  "Albendazol": 1,
+  "Nistatina suspensão oral": 1,
+  "Dexclorfeniramina + betametasona": 1,
+  "Acetilcisteína": 1,
+  "Acebrofilina": 1,
+  "Budesonida spray nasal": 1,
+  "A:Adrenalina — PCR": 67,
+  "A:Amiodarona — PCR": 67,
+  "A:Amiodarona — taquiarritmia com pulso": 67,
+  "A:Lidocaína": 67,
+  "A:Adenosina": 67,
+  "A:Atropina — bradicardia": 67,
+  "A:Metoprolol injetável": 67,
+  "A:Verapamil injetável": 67,
+  "A:Deslanosídeo": 67,
+  "A:Noradrenalina": 67,
+  "A:Adrenalina — infusão": 67,
+  "A:Vasopressina": 67,
+  "A:Dopamina": 67,
+  "A:Dobutamina": 67,
+  "A:Nitroglicerina": 67,
+  "A:Nitroprussiato de sódio": 67,
+  "A:Esmolol": 67,
+  "A:Hidralazina injetável": 67,
+  "A:Fentanil": 67,
+  "A:Etomidato": 67,
+  "A:Cetamina": 67,
+  "A:Propofol": 67,
+  "A:Midazolam": 67,
+  "A:Succinilcolina (suxametônio)": 67,
+  "A:Rocurônio": 67,
+  "A:Dexmedetomidina": 67,
+  "A:Morfina": 67,
+  "A:Tramadol": 67,
+  "A:Dipirona injetável": 67,
+  "A:Cetoprofeno injetável": 67,
+  "A:Escopolamina (hioscina)": 67,
+  "A:Ondansetrona": 67,
+  "A:Metoclopramida": 67,
+  "A:Bromoprida": 67,
+  "A:Dimenidrinato injetável (DL)": 67,
+  "A:AAS": 67,
+  "A:Clopidogrel": 67,
+  "A:Enoxaparina": 67,
+  "A:Heparina não fracionada": 67,
+  "A:Alteplase — IAM com supra": 67,
+  "A:Alteplase — TEP": 67,
+  "A:Tenecteplase — IAM com supra": 67,
+  "A:Estreptoquinase — IAM com supra": 67,
+  "A:Furosemida": 67,
+  "A:Dinitrato de isossorbida sublingual": 67,
+  "A:Captopril": 67,
+  "A:Alteplase — AVC isquêmico": 67,
+  "A:Diazepam — crise convulsiva": 67,
+  "A:Midazolam IM — crise convulsiva": 67,
+  "A:Fenitoína": 67,
+  "A:Fenobarbital": 67,
+  "A:Manitol 20%": 67,
+  "A:Haloperidol": 67,
+  "A:Dexametasona injetável": 67,
+  "A:Adrenalina — anafilaxia": 67,
+  "A:Salbutamol": 67,
+  "A:Ipratrópio": 67,
+  "A:Hidrocortisona": 67,
+  "A:Metilprednisolona": 67,
+  "A:Prednisona": 67,
+  "A:Prometazina": 67,
+  "A:Glicose hipertônica — hipoglicemia": 67,
+  "A:Insulina regular — hipercalemia": 67,
+  "A:Insulina regular — cetoacidose e estado hiperosmolar": 67,
+  "A:Cloreto de potássio": 67,
+  "A:Gluconato de cálcio 10%": 67,
+  "A:Bicarbonato de sódio 8,4%": 67,
+  "A:Sulfato de magnésio": 67,
+  "A:Cloreto de sódio hipertônico 3%": 67,
+  "A:Poliestirenossulfonato de cálcio": 67,
+  "A:Tiamina": 67,
+  "A:Naloxona": 67,
+  "A:Flumazenil": 67,
+  "A:Atropina — organofosforados e carbamatos": 67,
+  "A:Acetilcisteína IV — paracetamol": 67,
+  "A:Carvão ativado": 67,
+  "A:Fitomenadiona (vitamina K1)": 67,
+  "A:Protamina": 67,
+  "A:Biperideno": 67,
+  "A:Ácido tranexâmico": 67,
+  "A:Omeprazol injetável": 67,
+  "A:Terlipressina": 67,
+  "A:Octreotida": 67,
+  "A:Dipirona oral": 141,
+  "A:Paracetamol": 141,
+  "A:Ibuprofeno": 141,
+  "A:Cetoprofeno": 141,
+  "A:Diclofenaco": 141,
+  "A:Cetorolaco": 141,
+  "A:Tenoxicam": 141,
+  "A:Naproxeno": 141,
+  "A:Nimesulida": 141,
+  "A:Paracetamol + codeína": 141,
+  "A:Tramadol oral": 141,
+  "A:Ciclobenzaprina": 141,
+  "A:Orfenadrina + dipirona + cafeína": 141,
+  "A:Colchicina": 141,
+  "A:Sumatriptano": 141,
+  "A:Dipirona + isometepteno + cafeína": 141,
+  "A:Clorpromazina injetável": 141,
+  "A:Dexametasona — uso no pronto-socorro": 141,
+  "A:Ondansetrona oral": 141,
+  "A:Metoclopramida oral": 141,
+  "A:Bromoprida oral": 141,
+  "A:Dimenidrinato": 141,
+  "A:Betaistina": 141,
+  "A:Meclizina": 141,
+  "A:Omeprazol oral": 141,
+  "A:Pantoprazol": 141,
+  "A:Hidróxido de alumínio + hidróxido de magnésio": 141,
+  "A:Simeticona": 141,
+  "A:Escopolamina oral": 141,
+  "A:Loperamida": 141,
+  "A:Sais de reidratação oral": 141,
+  "A:Lactulose": 141,
+  "A:Bisacodil": 141,
+  "A:Óleo mineral": 141,
+  "A:Enema de fosfato de sódio": 141,
+  "A:Supositório de glicerina": 141,
+  "A:Amoxicilina": 141,
+  "A:Amoxicilina + clavulanato": 141,
+  "A:Cefalexina": 141,
+  "A:Cefuroxima": 141,
+  "A:Azitromicina": 141,
+  "A:Claritromicina": 141,
+  "A:Doxiciclina": 141,
+  "A:Ciprofloxacino": 141,
+  "A:Levofloxacino": 141,
+  "A:Norfloxacino": 141,
+  "A:Nitrofurantoína": 141,
+  "A:Fosfomicina trometamol": 141,
+  "A:Sulfametoxazol + trimetoprima": 141,
+  "A:Metronidazol": 141,
+  "A:Secnidazol": 141,
+  "A:Clindamicina oral": 141,
+  "A:Fluconazol": 141,
+  "A:Aciclovir": 141,
+  "A:Valaciclovir": 141,
+  "A:Oseltamivir": 141,
+  "A:Ivermectina": 141,
+  "A:Albendazol": 141,
+  "A:Nistatina oral": 141,
+  "A:Ceftriaxona": 141,
+  "A:Penicilina benzatina": 141,
+  "A:Ampicilina + sulbactam": 141,
+  "A:Piperacilina + tazobactam": 141,
+  "A:Cefepima": 141,
+  "A:Meropenem": 141,
+  "A:Vancomicina": 141,
+  "A:Oxacilina": 141,
+  "A:Clindamicina injetável": 141,
+  "A:Metronidazol injetável": 141,
+  "A:Ciprofloxacino injetável": 141,
+  "A:Prednisolona": 141,
+  "A:Beclometasona inalatória": 141,
+  "A:Budesonida inalatória": 141,
+  "A:Formoterol + budesonida": 141,
+  "A:Acetilcisteína": 141,
+  "A:Ambroxol": 141,
+  "A:Levodropropizina": 141,
+  "A:Loratadina": 141,
+  "A:Desloratadina": 141,
+  "A:Fexofenadina": 141,
+  "A:Dexclorfeniramina": 141,
+  "A:Hidroxizina": 141,
+  "A:Prometazina oral": 141,
+  "A:Difenidramina injetável": 141,
+  "A:Soro fisiológico nasal": 141,
+  "A:Budesonida nasal": 141,
+  "A:Oximetazolina nasal": 141,
+  "A:Tobramicina colírio": 141,
+  "A:Ciprofloxacino colírio": 141,
+  "A:Lágrima artificial": 141,
+  "A:Olopatadina": 141,
+  "A:Pomada oftálmica epitelizante": 141,
+  "A:Ciprofloxacino otológico": 141,
+  "A:Polimixina B + neomicina + hidrocortisona": 141,
+  "A:Removedor de cerúmen": 141,
+  "A:Mupirocina": 141,
+  "A:Ácido fusídico": 141,
+  "A:Neomicina + bacitracina": 141,
+  "A:Sulfadiazina de prata": 141,
+  "A:Hidrocortisona creme": 141,
+  "A:Dexametasona creme": 141,
+  "A:Betametasona creme": 141,
+  "A:Cetoconazol creme": 141,
+  "A:Miconazol creme": 141,
+  "A:Terbinafina creme": 141,
+  "A:Aciclovir creme": 141,
+  "A:Permetrina": 141,
+  "A:Diclofenaco gel": 141,
+  "A:Lidocaína gel": 141,
+  "A:Fenazopiridina": 141,
+  "A:Tansulosina": 141,
+  "A:Miconazol vaginal": 141,
+  "A:Metronidazol vaginal": 141,
+  "A:Levonorgestrel": 141,
+  "A:Clonidina": 141,
+  "A:Anlodipino": 141,
+  "A:Losartana": 141,
+  "A:Furosemida oral": 141,
+  "A:Propranolol": 141,
+  "A:Rivaroxabana": 141,
+  "A:Diazepam oral": 141,
+  "A:Clonazepam": 141,
+  "A:Haloperidol oral": 141,
+  "A:Midazolam IM — agitação": 141,
+  "A:Soro fisiológico 0,9%": 141,
+  "A:Ringer lactato": 141,
+  "A:Soro glicosado 5%": 141,
+  "A:Insulina regular — correção subcutânea": 141,
+  "A:Cloreto de potássio oral": 141,
+  "A:Complexo B injetável": 141,
+  "A:Lidocaína — anestesia local": 141,
+  "A:Profilaxia do tétano": 141,
+  "Hidratação oral na dengue (grupos A e B)": 141,
+  "A:Hidratação oral na dengue (grupos A e B)": 141,
+  "A:Salbutamol spray (alta)": 317,
+  "A:Ipratrópio (alta)": 317,
+  "A:Gentamicina colírio": 317,
+  "A:Tetraciclina pomada oftálmica": 317,
+  "A:Hipromelose colírio": 317,
+  "A:Colírio anestésico (uso na unidade)": 317,
+  "A:Fluoresceína colírio": 317,
+  "A:Polimixina B + neomicina + fluocinolona + lidocaína": 317,
+  "A:Enoxaparina — profilaxia de TEV": 317,
+  "A:Fenitoína — manutenção": 317,
+  "A:Pantoprazol injetável": 317,
+  "Sulfato de magnésio — asma grave": 482,
+  "A:Dexclorfeniramina + betametasona": 482,
+  "A:Naratriptana": 482,
+  "A:Alprazolam": 482,
+  "A:Lorazepam": 482,
+  "A:Bromazepam": 482,
+  "A:Zolpidem": 482,
+  "A:Sertralina": 482,
+  "A:Fluoxetina": 482,
+  "A:Escitalopram": 482,
+  "A:Amitriptilina": 482,
+  "A:Nortriptilina": 482,
+  "A:Venlafaxina": 482,
+  "A:Trazodona": 482,
+  "A:Quetiapina": 482,
+  "A:Risperidona": 482,
+  "A:Olanzapina": 482,
+  "A:Clorpromazina oral": 482,
+  "A:Levomepromazina": 482,
+  "A:Carbonato de lítio": 482,
+  "A:Ácido valproico / valproato de sódio": 482,
+  "A:Carbamazepina": 482,
+  "A:Lamotrigina": 482,
+  "A:Fenobarbital oral": 482,
+  "A:Levetiracetam": 482,
+  "A:Topiramato": 482,
+  "A:Gabapentina": 482,
+  "A:Pregabalina": 482,
+  "Cefuroxima": 552,
+  "Cefadroxila": 552,
+  "Desloratadina": 552,
+  "Cetirizina": 552,
+  "Domperidona": 552,
+  "Budesonida nebulização — crupe": 552,
+  "Levetiracetam — estado de mal": 552,
+  "Nitazoxanida": 552,
+  "Mebendazol": 552,
+  "Racecadotrila": 552,
+  "Escopolamina gotas": 552,
+  "Simeticona": 552,
+  "A:Sugamadex": 552,
+  "A:Nalbufina": 552,
+  "A:Petidina (meperidina)": 552,
+  "A:Levetiracetam injetável — estado de mal": 552,
+  "A:Terbutalina": 552,
+  "A:Glucagon": 552,
+  "A:Gentamicina": 552,
+  "A:Amicacina": 552,
+  "A:Cefazolina": 552,
+  "A:Cefalotina": 552,
+  "A:Ampicilina": 552,
+  "A:Penicilina cristalina": 552,
+  "A:Aciclovir injetável": 552,
+  "A:Levofloxacino injetável": 552,
+  "A:Fluconazol injetável": 552,
+  "A:Azitromicina injetável": 552,
+  "A:Cefadroxila": 552,
+  "A:Nitazoxanida": 552,
+  "A:Tinidazol": 552,
+  "A:Itraconazol": 552,
+  "A:Domperidona": 552,
+  "A:Flunarizina": 552,
+  "A:Cetirizina": 552,
+  "A:Diosmina + hesperidina": 552,
+  "A:Policresuleno + cinchocaína": 552,
+  "A:Racecadotrila": 552,
+  "A:Saccharomyces boulardii": 552,
+  "A:Trimebutina": 552,
+  "A:Paroxetina": 552,
+  "A:Duloxetina": 552,
+  "A:Mirtazapina": 552,
+  "A:Bupropiona": 552,
+  "A:Aripiprazol": 552,
+  "Dexametasona — crise de asma": 635,
+  "Metilprednisolona": 635,
+  "Fentanil": 635,
+  "Cetamina": 635,
+  "Midazolam — sedação": 635,
+  "Etomidato": 635,
+  "Rocurônio": 635,
+  "Succinilcolina": 635,
+  "Atropina": 635,
+  "Adenosina": 635,
+  "Amiodarona — PCR": 635,
+  "Naloxona": 635,
+  "Flumazenil": 635,
+  "Gluconato de cálcio 10%": 635,
+  "Bicarbonato de sódio 8,4%": 635,
+  "Furosemida": 635,
+  "Carvão ativado": 635,
+  "A:Metaraminol": 635,
+  "A:Tiopental": 635,
+  "A:Ticagrelor": 635,
+  "A:Prasugrel": 635,
+  "A:Nimodipino": 635,
+  "A:Neostigmina": 635,
+  "A:Pralidoxima": 635,
+  "A:Hidroxocobalamina": 635,
+  "A:Azul de metileno": 635,
+  "A:Complexo protrombínico": 635,
+  "A:Atenolol": 635,
+  "A:Metoprolol succinato": 635,
+  "A:Carvedilol": 635,
+  "A:Enalapril": 635,
+  "A:Hidroclorotiazida": 635,
+  "A:Espironolactona": 635,
+  "A:Atorvastatina": 635,
+  "A:Sinvastatina": 635,
+  "A:Varfarina": 635,
+  "A:Apixabana": 635,
+  "A:Metildopa": 635,
+  "A:Nifedipino retard": 635,
+  "A:Hidralazina oral": 635,
+  "A:Digoxina": 635,
+  "A:Amiodarona oral": 635,
+  "A:Fenoterol": 714,
+  "A:Salmeterol + fluticasona": 714,
+  "A:Formoterol + beclometasona": 714,
+  "A:Fluticasona + vilanterol": 714,
+  "A:Tiotrópio": 714,
+  "A:Umeclidínio + vilanterol": 714,
+  "A:Tiotrópio + olodaterol": 714,
+  "A:Fluticasona + umeclidínio + vilanterol": 714,
+  "A:Fluticasona nasal": 714,
+  "A:Mometasona nasal": 714,
+  "A:Benzidamina": 714,
+  "A:Triancinolona em orabase": 714,
+  "A:Clotrimazol creme": 714,
+  "A:Cetoconazol + betametasona": 714,
+  "A:Betametasona + gentamicina + tolnaftato + clioquinol": 714,
+  "A:Clobetasol": 714,
+  "A:Mometasona creme": 714,
+  "A:Desonida": 714,
+  "A:Colagenase": 714,
+  "A:Polissulfato de mucopolissacarídeo": 714,
+  "A:Ácido fusídico + betametasona": 714,
+  "A:Lidocaína + prilocaína": 714,
+  "A:Nistatina vaginal": 714,
+  "A:Clotrimazol vaginal": 714,
+  "A:Fenticonazol": 714,
+  "A:Moxifloxacino colírio": 714,
+  "A:Tobramicina + dexametasona colírio": 714,
+  "A:Cetotifeno colírio": 714,
+  "Cetoprofeno gotas": 799,
+  "Fexofenadina": 799,
+  "Beclometasona spray — manutenção": 799,
+  "Fluticasona spray — manutenção": 799,
+  "Salmeterol + fluticasona": 799,
+  "Formoterol + budesonida 6 + 100 mcg": 799,
+  "Montelucaste": 799,
+  "Ambroxol": 799,
+  "Mometasona spray nasal": 799,
+  "Fluticasona spray nasal": 799,
+  "Tobramicina colírio": 799,
+  "Cetotifeno colírio": 799,
+  "Ciprofloxacino + hidrocortisona otológico": 799,
+  "Lidocaína + prilocaína": 799,
+  "Desonida creme": 799,
+  "Mometasona creme": 799,
+  "Cefaclor": 878,
+  "Doxiciclina — febre maculosa": 878,
+  "Rifampicina — contato de meningite": 878,
+  "Cefazolina": 878,
+  "Cefepima": 878,
+  "Ceftazidima": 878,
+  "Cefotaxima": 878,
+  "Vancomicina": 878,
+  "Meropenem": 878,
+  "Meropenem — meningite": 878,
+  "Piperacilina + tazobactam": 878,
+  "Ampicilina + sulbactam": 878,
+  "Amicacina": 878,
+  "Metronidazol injetável": 878,
+  "Aciclovir injetável": 878,
+  "A:Ceftazidima": 954,
+  "A:Cefotaxima": 954,
+  "A:Cefuroxima injetável": 954,
+  "A:Amoxicilina + clavulanato injetável": 954,
+  "A:Ertapenem": 954,
+  "A:Imipenem + cilastatina": 954,
+  "A:Teicoplanina": 954,
+  "A:Linezolida injetável": 954,
+  "A:Polimixina B": 954,
+  "A:Sulfametoxazol + trimetoprima injetável": 954,
+  "A:Moxifloxacino injetável": 954,
+  "A:Linezolida": 954,
+  "A:Moxifloxacino": 954,
+  "A:Rifampicina — contato de meningite": 954,
+  "Eritromicina": 1014,
+  "Penicilina V": 1014,
+  "Saccharomyces boulardii": 1014,
+  "Sulfato ferroso gotas": 1014,
+  "Macrogol 3350": 1014,
+  "A:Macrogol 3350": 1014,
+  "A:Montelucaste": 1014,
+  "A:Sulfato ferroso": 1014,
+  "A:Ácido fólico": 1014,
+  "Adrenalina — infusão contínua": 1071,
+  "Noradrenalina": 1071,
+  "Dopamina": 1071,
+  "Dobutamina": 1071,
+  "Milrinona": 1071,
+  "Midazolam — infusão contínua": 1071,
+  "Fentanil — infusão contínua": 1071,
+  "Insulina regular — cetoacidose": 1071,
+  "Aciclovir — varicela": 1131,
+  "Aciclovir — gengivoestomatite herpética": 1131,
+  "Secnidazol": 1131,
+  "Fenobarbital oral": 1131,
+  "Ácido valproico / valproato de sódio": 1131,
+  "Carbamazepina": 1131,
+  "Levetiracetam": 1131,
+  "Oxcarbazepina": 1131,
+  "Lamotrigina": 1237,
+  "Topiramato": 1237,
+  "Clobazam": 1237,
+  "Etossuximida": 1237,
+  "Fenitoína oral": 1237
+};
+function referenciaDados(m,id) {
+  const reg=ORIGEM_CATALOGO[id], d=el("details","referencias referenciaDados"),antiga=ETAPAS_CATALOGO[reg];
+  d.appendChild(el("summary",null,"Origem dos dados e limites da revisão"));
+  const vinculos=["Dose, via e intervalo"];
+  if(m.aps||m.apres||m.inf||m.conc||m.psInf)vinculos.push("apresentação e concentração");
+  if(m.maxDose||m.maxDia||m.teto||m.pesoMin||m.idadeMin||m.inf?.tetoH||m.enox)vinculos.push("limites aplicáveis");
+  d.append(el("strong",null,vinculos.join(" · ")),el("p",null,m.fonte||"Consulte o registro do catálogo."));
+  if(antiga){
+    const a=el("a",null,"Registro original · "+antiga[1]+" · "+antiga[0]);
+    a.href="https://github.com/DRGFERRARI/urgencia_emergencia/blob/1a389610e061080238a738f06b5ddb0ba603e27c/REVISAO.md?plain=1#L"+reg;
+    a.target="_blank";a.rel="noreferrer noopener";d.appendChild(a);
+  }
+  d.appendChild(el("p",null,"A data do registro identifica a etapa de inclusão no catálogo. A fonte histórica pode reunir vários itens sem discriminar a página de cada parâmetro."));
+  if(m.nv||m.nvDose)d.appendChild(el("p",null,"Pendente de conferência · "+(m.nv||"Não há linha automática para esta dose.")));
+  if(FONTES_PONTUAIS[id])d.appendChild(el("p",null,"A revisão parcial de 22/12/2026 cobre apenas os campos identificados nos links deste cartão."));
+  return d;
+}
 const FONTES_PONTUAIS = {
+  "A:Fenitoína":[["Cristália · Fenital IV, posologia no estado de mal, p. 13","https://cristalia.com.br/produto/191/bula-profissional#page=13"],["Leeds NHS · carga e velocidade de infusão em adultos, p. 1","https://www.leedsformulary.nhs.uk/docs/files/4.08%20Phenytoin%20for%20Status%20Epilepticus%20November%202025%20update%20FINAL%20.pdf#page=1"]],"Cefotaxima":[["DailyMed · Claforan, preparo de 1 g IV com 10 mL, tabela de reconstituição","https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=434fb630-c8d6-4583-b3ee-8e4ba6552c3d"]],"A:Difenidramina injetável":[["SES-DF · manual de injetáveis, administração IV direta, p. 125","https://www.saude.df.gov.br/documents/37101/0/Formatacao_Manual_Injetaveis_FINAL_ABRIL2025-07-05-25.pdf/cfce3f0e-a8c0-88e8-e71f-9ded9e052835?t=1746619798361#page=125"]],
   "A:Noradrenalina": [["Hipolabor · equivalência entre base e sal por mL, p. 2 (cópia)","https://uploads.consultaremedios.com.br/drug_leaflet/pro/Bula-Hemitartarato-de-Norepinefrina-Hopolabor-Profissional-Consulta-Remedios.pdf#page=2"]],
   "Noradrenalina": [["Hipolabor · equivalência entre base e sal por mL, p. 2 (cópia)","https://uploads.consultaremedios.com.br/drug_leaflet/pro/Bula-Hemitartarato-de-Norepinefrina-Hopolabor-Profissional-Consulta-Remedios.pdf#page=2"]],
   "A:Insulina regular — cetoacidose e estado hiperosmolar": [["Novolin R · concentração e diluente, uso IV, p. 4","https://www.novonordisk.com.br/content/dam/nncorp/br/pt/pdfs/bulas/hcp/Novolin%20R%20Frasco%20-%20Bula%20Profissional.pdf#page=4"]],
@@ -7709,7 +8339,7 @@ function cartao(m0, w, i, pesoOk) {
   const h = el("h3", null, m.nome);
   h.appendChild(el("span", "via " + viaClasse(m.via), m.via));
   card.appendChild(h);
-  const r = regra(m, i);
+  const r = m.cargaPendente ? "" : regra(m, i);
   if (m0.aps && m0.aps.length > 1) {
     card.appendChild(seletor(m0.aps.map(a => a.rot), apSel[chave(m)] || 0, "Apresentação de " + m.nome, k => {
       /* Na Pediatria a receita é marcada pelo medicamento: trocar a apresentação trocaria o texto da receita sem aviso. */
@@ -7723,16 +8353,17 @@ function cartao(m0, w, i, pesoOk) {
   } else card.appendChild(el("div", "apres", m.apres + (r ? " — " + r : "")));
   if (marcasDe(m0).length) card.appendChild(el("div", "apres marcas", "Nomes comerciais: " + marcasDe(m0).join(", ") + " (confira forma e concentração)."));
 
+  if(m.cargaPendente)card.appendChild(el("div","alert danger","Ataque IV · a bula de Fenital indica 10–15 mg/kg no estado de mal. O protocolo de Leeds descreve 20 mg/kg, com revisão da velocidade em idosos ou cardiopatas. Confira qual esquema e diluição se aplicam ao serviço. Cálculo e linha automática suspensos."));
   if (m.ind) { const d = el("div", "obs ind"); d.appendChild(el("strong", null, "Indicação: ")); d.appendChild(document.createTextNode(m.ind)); card.appendChild(d); }
   if (m.fx) {
     const box = el("div", "res");
     m.fx.forEach((l, k) => { const ln = el("div", "line fx" + (k === 0 ? " big" : "")); ln.appendChild(el("span", "k", l[0])); ln.appendChild(el("span", "v", l[1])); box.appendChild(ln); });
     card.appendChild(box);
   }
-  if (precisaPeso(m) && !pesoOk && modoApp === "adu") card.appendChild(w != null ? el("span", "tag danger", "Peso fora da faixa de adulto (30 a 300 kg): dose não calculada") : el("span", "tag warn", "Digite o peso para calcular a dose"));
+  if (!m.cargaPendente && precisaPeso(m) && !pesoOk && modoApp === "adu") card.appendChild(w != null ? el("span", "tag danger", "Peso fora da faixa de adulto (30 a 300 kg): dose não calculada") : el("span", "tag warn", "Digite o peso para calcular a dose"));
   if (modoApp === "ped" && !pesoOk && w != null) card.appendChild(el("span", "tag danger", "Peso fora da faixa (3 a 150 kg): dose não calculada"));
   if (m.enox) card.appendChild(blocoEnox(m,w));
-  if (!m.enox && pesoOk && (modoApp === "ped" || precisaPeso(m))) {
+  if (!m.enox && !m.cargaPendente && pesoOk && (modoApp === "ped" || precisaPeso(m))) {
     const res = calcular(m, w, i);
     const box = el("div", "res");
     const temVol = res.linhas.some(l => l[0] === "Volume" || l[0] === "Unidades");
@@ -7859,6 +8490,7 @@ function cartao(m0, w, i, pesoOk) {
   if (m.sus || m.fonte || m.nv) card.appendChild(el("div", "fonte", [m.sus ? "SUS: " + m.sus : "", m.fonte ? "Fonte: " + m.fonte : "", m.nv ? "Não verificado em fonte: " + m.nv : ""].filter(Boolean).join(" ")));
   card.appendChild(marcaFarmacia(m0));
   fontesCartao(card,chave(m0));
+  card.appendChild(referenciaDados(m,chave(m0)));
   return arrumarCartao(card, m0);
 }
 /* Número grande, unidade menor: "7,4 – 11,1 mL" vira dois elementos, sem mudar um caractere do texto (o espaço vai junto com a unidade).

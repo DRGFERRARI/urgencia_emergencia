@@ -556,3 +556,71 @@ caso("recursos","farmácia por apresentação e unidade, sem guardar o caso",asy
   ok(await p.evaluate(()=>!!document.querySelector("#somenteConferidos")&&!/71[.,]25|456/.test(JSON.stringify(localStorage))),"estado clínico persistiu");
   await p.reload();ok(await p.locator("#somenteConferidos").count()&&!(await p.inputValue("#peso")),"preferência ou paciente errado");
 });
+
+caso("integracao","alergia exige contexto e não sugere antibiótico como primeira ação",async({p,ok,ficha})=>{
+  await p.click("#modoAdu");await p.fill("#peso","70");await p.fill("#busca","alergia");await p.waitForTimeout(245);
+  ok(await p.locator("#roteiro").count()&&!await p.locator("#rol .it.on").count()&&!await p.locator("#rol .it").filter({hasText:/Levofloxacino|Clindamicina/}).count(),"antibiótico em alergia");
+  await ficha();await p.fill("#f-busca-med","alergia");
+  await p.locator("#f-res").getByRole("button",{name:/Registrar alergia/}).click();
+  ok(await p.evaluate(()=>document.activeElement.id==="alergiaEstado"&&itensConduta().length===0),"não chegou à alergia");
+});
+caso("integracao","rede, cópia offline limpa e versão da página",async({p,ok})=>{
+  const fs=require("node:fs"),fonte=fs.readFileSync(path.resolve(__dirname,"../index.html"));
+  const req=[],http=require("node:http");
+  const servidor=http.createServer((pedido,resposta)=>{
+    if(pedido.url==="/icone-180.png") {
+      resposta.setHeader("Content-Type","image/png");resposta.end(fs.readFileSync(path.resolve(__dirname,"../icone-180.png")));return;
+    }
+    resposta.setHeader("Content-Type","text/html; charset=utf-8");resposta.end(fonte);
+  });
+  await new Promise((ok,falha)=>servidor.on("error",falha).listen(0,"127.0.0.1",ok));
+  const origem="http://127.0.0.1:"+servidor.address().port;
+  try {
+  p.on("request",r=>req.push(r.url()));
+  await p.goto(origem+"/");await p.fill("#peso","19,27");await p.click("#modoFicha");await p.fill("#f-subj","FICTICIO-EXCLUSIVO-DESSE-CASO");
+  ok(req.every(u=>u===origem+"/"||u===origem+"/icone-180.png"),"comunicações inesperadas "+req.join(" | "));
+  ok(await p.locator("#baixarOffline").count(),"sem opção offline");
+  const [dl]=await Promise.all([p.waitForEvent("download"),p.click("#baixarOffline")]);
+  const file=await dl.path(),bytes=fs.readFileSync(file);
+  ok(fonte.equals(bytes)&&!bytes.includes("FICTICIO-EXCLUSIVO"),"arquivo com estado do médico ou diferente da fonte");
+  const os=require("node:os"),dir=fs.mkdtempSync(path.join(os.tmpdir(),"dose-teste-"));
+  try {
+    const local=path.join(dir,"download.html");fs.copyFileSync(file,local);
+    // Algumas versões do WebKit do Playwright bloqueiam até file: em modo offline.
+    // Interceptar HTTP e HTTPS desde a abertura e desligar a rede no cálculo.
+    const tentativas=[];
+    await p.route(/^https?:/,r=>{tentativas.push(r.request().url());return r.abort();});
+    if(!process.env.WEBKIT)await p.context().setOffline(true);
+    await p.goto(pathToFileURL(local).href);await p.context().setOffline(true);
+    await p.click("#modoFicha");
+    ok(await p.locator("#avisoOffline").isVisible()&&/versão|revisão/i.test(await p.locator("#avisoOffline").textContent()),"sem data de referência");
+    ok(!await p.inputValue("#f-subj")&&!await p.inputValue("#peso"),"dados do paciente no arquivo offline");
+    await p.click("#modoAdu");await p.fill("#peso","70");await p.fill("#busca","noradrenalina");await p.locator("#det input.dose").fill("0,1");
+    ok(/6,6 mL\/h/.test(await p.locator("#det .contextoAlvo").evaluate(x=>x.parentNode.textContent)),"cálculo offline falhou");
+    ok(!tentativas.length,"tentou acessar "+tentativas.join(" | "));
+  } finally {await p.context().setOffline(false);fs.rmSync(dir,{recursive:true,force:true});}
+  } finally {servidor.close();servidor.closeAllConnections?.();}
+});
+caso("integracao","Novo apaga atendimento inclusive após voltar",async({p,ok,botao})=>{
+  await p.click("#modoAdu");await p.fill("#peso","72");await p.fill("#busca","noradrenalina");
+  await p.locator("#det input.dose").fill("0,1");await botao("+ Conduta").click();
+  await p.locator("#det .revisarFicha").click();await p.click("#editarCampos");await p.fill("#f-subj","DADO-NAO-PERSISTIR");
+  await p.click("#abrirTransferencia");await p.fill("#tr-motivo","CASO-SEM-NOME");await p.click("#fecharTransferencia");
+  p.once("dialog",d=>d.accept());await p.click("#novoM");await p.goBack();await p.waitForTimeout(120);
+  const a=await p.evaluate(()=>[textoFicha(),$("peso").value,perfilAtivo,retornoConsulta,bombaAtual,origemRenal,transferenciaPreenchida(),itensConduta().length,contaSel(),$("rxTexto").value]);
+  ok(!a.some(Boolean),"Novo restaurou atendimento "+JSON.stringify(a));
+  ok(!/DADO-NAO|CASO-SEM|noradrenalina/i.test(await p.evaluate(()=>[location.href,JSON.stringify(localStorage),JSON.stringify(sessionStorage)].join("|"))),"dados em URL ou armazenamento");
+},390);
+
+caso("integracao","preparos com limitação e referências próximas da dose",async({p,ok,abrir,botao,ficha})=>{
+  await abrir("Fenitoína","adu",70,840);
+  ok(!await p.locator("#det .dose-cx").count()&&await botao("+ Conduta").isDisabled()&&/bula|suspensa/i.test(await p.locator("#det .acoes2").innerText()),"ataque com divergência foi liberado");
+  await ficha();await p.fill("#f-busca-med","fenitoína");
+  ok(!await p.locator("#f-res button").filter({hasText:/FENITOÍNA 1\.400 MG/}).count(),"linha contornou restrição");
+  await abrir("Difenidramina injetável","adu",70,840);
+  const v=await p.evaluate(()=>linhasPS(ADULTO.find(m=>m.nome==="Difenidramina injetável"),70));
+  ok(v.filter(t=>/EV/.test(t)).every(t=>/2 MIN/.test(t)&&/25 MG\/MIN/.test(t))&&v.some(t=>/\bIM$/.test(t)&&!/\bMIN\b/.test(t)),"velocidade ou via");
+  await abrir("Cefotaxima","ped",15,36);
+  ok(await p.locator('#det a[href*="dailymed"]').count()>0,"sem fonte da diluição");
+  ok(await p.locator("#det .referenciaDados").count()>0,"sem distinção de campos");
+});

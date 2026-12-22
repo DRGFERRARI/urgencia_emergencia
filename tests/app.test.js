@@ -344,7 +344,7 @@ async function testeFase2Emergencia(browser) {
     return {
       semLinha: ADULTO.filter(m => CATS_EMERG.indexOf(m.cat) >= 0 && !temPS(m)).map(m => m.nome),
       eto: ls("Etomidato", 70), feno120: ls("Fenobarbital", 120), feno70: ls("Fenobarbital", 70),
-      feni70: ls("Fenitoína", 70), feni45: ls("Fenitoína", 45), enox: ls("Enoxaparina", 64),
+      feni70: rascunhosPS(item("Fenitoína"), 70), feni45: rascunhosPS(item("Fenitoína"), 45), enox: ls("Enoxaparina", 64),
       altIam: ls("Alteplase — IAM com supra", 65), altCard: calcular(item("Alteplase — IAM com supra"), 65, null).linhas.map(l => l[1]).join(" | "),
       mg: ls("Sulfato de magnésio", 70, 0), kcl: ls("Cloreto de potássio", 70, 0), dip: ls("Dipirona injetável", 70),
       sux0: ls("Succinilcolina (suxametônio)", 70, 0), dex: ls("Cetamina", 95, 0), nacl: ls("Cloreto de sódio hipertônico 3%", 70),
@@ -355,7 +355,7 @@ async function testeFase2Emergencia(browser) {
   checa("etomidato: dose arredondada ao mL e tempo da bula", r.eto[0] === "ETOMIDATO 20 MG (10 ML; 0,3 MG/KG) EV LENTO EM 30–60 S" && r.eto.length === 2, JSON.stringify(r.eto));
   checa("linha por kg não aparece sem peso", r.semPeso.length === 0, JSON.stringify(r.semPeso));
   checa("fenobarbital nunca passa de 50 mg/min", r.feno120[1] === "FENOBARBITAL 2.400 MG (24 ML; 20 MG/KG) EV LENTO EM 50 MIN (MÁX. 50 MG/MIN)" && r.feno70[0] === "FENOBARBITAL 1.050 MG (10,5 ML; 15 MG/KG) EV LENTO EM 30 MIN (MÁX. 50 MG/MIN)", JSON.stringify([r.feno120, r.feno70]));
-  checa("fenitoína: diluição a pelo menos 5 mg/mL e no máximo 50 mg/min", r.feni70[0] === "FENITOÍNA 1.400 MG (28 ML) + SF 0,9% 150 ML EV EM 30 MIN (MÁX. 50 MG/MIN)" && r.feni45[0] === "FENITOÍNA 900 MG (18 ML) + SF 0,9% 100 ML EV EM 20 MIN (MÁX. 50 MG/MIN)", JSON.stringify([r.feni70, r.feni45]));
+  checa("fenitoína: preserva a comparação aritmética histórica na linha suspensa, sem uso na prescrição", r.feni70[0] === "FENITOÍNA 1.400 MG (28 ML) + SF 0,9% 150 ML EV EM 30 MIN (MÁX. 50 MG/MIN)" && r.feni45[0] === "FENITOÍNA 900 MG (18 ML) + SF 0,9% 100 ML EV EM 20 MIN (MÁX. 50 MG/MIN)", JSON.stringify([r.feni70, r.feni45]));
   checa("sem indicação, idade e função renal a enoxaparina não gera linha", r.enox.length===0, JSON.stringify(r.enox));
   checa("alteplase no IAM: dose cheia a partir de 65 kg, na linha e no cartão", r.altIam[1] === "ALTEPLASE 50 MG (50 ML) EV EM BIC A 100 ML/H POR 30 MIN" && r.altIam[2] === "ALTEPLASE 35 MG (35 ML) EV EM BIC A 35 ML/H POR 60 MIN" && /50 mg, a 100 mL\/h/.test(r.altCard) && /35 mg, a 35 mL\/h/.test(r.altCard), JSON.stringify([r.altIam, r.altCard]));
   checa("sulfato de magnésio: toda linha diz a indicação", r.mg.length === 4 && r.mg.every(l => /\((ASMA GRAVE|ECLÂMPSIA[^)]*|TORSADES[^)]*)\)$/.test(l)) && /ASMA GRAVE/.test(r.mg[0]), JSON.stringify(r.mg));
@@ -5102,7 +5102,7 @@ async function testeIdentidade(browser) {
     checa("identidade: tela inicial sem estouro lateral em " + larg + " px", ini.sw <= larg, String(ini.sw));
     await q.click("#modoPed"); await q.waitForTimeout(120); const quebradasPed = await cels(); await q.click("#modoAdu"); await q.waitForTimeout(120);
     checa("identidade: nas classes da tela inicial (" + larg + " px) a contagem fica numa linha só e nenhuma palavra é partida ao meio", quebradas.length === 0 && quebradasPed.length === 0, quebradas.concat(quebradasPed).slice(0, 6).join("; "));
-    if (larg < 980) checa("identidade: no celular (" + larg + " px) a tela inicial abre com a marca, o nome e a data da revisão", ini.capa !== "none" && ini.primeiro && /^Dose e Condutarevisadas em \d\d\/\d\d\/\d{4}$/.test(ini.txt) && ini.logo >= 30, JSON.stringify(ini));
+    if (larg < 980) checa("identidade: no celular (" + larg + " px) a tela inicial abre com a marca, o nome e a data da revisão", ini.capa !== "none" && ini.primeiro && /^Dose e CondutaRevisão parcial · \d\d\/\d\d\/\d{4}$/.test(ini.txt) && ini.logo >= 30, JSON.stringify(ini));
     await q.evaluate(() => { trocarModo("ped"); document.getElementById("peso").value = "14"; document.getElementById("peso").dispatchEvent(new Event("input", { bubbles: true })); document.getElementById("idade").value = "3"; document.getElementById("idade").dispatchEvent(new Event("input", { bubbles: true })); abrirItem(MEDS.filter(x => /^Sulfametoxazol/.test(x.nome))[0]); });
     await q.waitForTimeout(200);
     const cart = await q.evaluate(() => { const v = document.querySelector("#det .dose-cx.calc .line.big .v"), h = document.querySelector("#det h3"), c = document.querySelector("#det .card.med").getBoundingClientRect(); return { sw: document.documentElement.scrollWidth, h3: h ? h.childNodes[0].data : null, px: v && v.querySelector(".num") ? parseFloat(getComputedStyle(v.querySelector(".num")).fontSize) : 0, dentro: v ? v.getBoundingClientRect().right <= c.right + 0.5 : false }; });
@@ -5181,7 +5181,7 @@ async function testeColegas(browser) {
   checa("colegas: “curb65” no Adulto oferece o atalho para Escalas", /Ver em Escalas: CURB-65/.test(await p.evaluate(() => document.querySelector("#lista").innerText)));
   /* Rodapé */
   const rod = await p.evaluate(() => { const f = document.querySelector("footer"), a = f.querySelector("a"); return { t: f.innerText, href: a && a.getAttribute("href"), alvo: a && a.target, vis: f.getBoundingClientRect().height > 0, cab: (document.querySelector("h1 small") || {}).textContent }; });
-  checa("colegas: o rodapé mostra o nome, a data da revisão (a mesma do cabeçalho) e o link do registro", rod.vis && /Dose e Conduta/.test(rod.t) && rod.href === "https://github.com/DRGFERRARI/urgencia_emergencia/blob/main/REVISAO.md" && rod.alvo === "_blank" && /revisadas em (\d\d\/\d\d\/\d{4})/.test(rod.t) && rod.t.match(/revisadas em (\d\d\/\d\d\/\d{4})/)[1] === (rod.cab.match(/(\d\d\/\d\d\/\d{4})/) || [])[1], JSON.stringify(rod).slice(0, 300));
+  checa("colegas: o rodapé mostra o nome, a data da revisão (a mesma do cabeçalho) e o link do registro", rod.vis && /Dose e Conduta/.test(rod.t) && rod.href === "https://github.com/DRGFERRARI/urgencia_emergencia/blob/main/REVISAO.md" && rod.alvo === "_blank" && /Revisão parcial · (\d\d\/\d\d\/\d{4})/.test(rod.t) && rod.t.match(/Revisão parcial · (\d\d\/\d\d\/\d{4})/)[1] === (rod.cab.match(/(\d\d\/\d\d\/\d{4})/) || [])[1], JSON.stringify(rod).slice(0, 300));
   const ct = await p.evaluate(() => { const a = document.getElementById("contato"), u = a && new URL(a.href); return a ? { prot: u.protocol, para: decodeURIComponent(u.pathname), as: u.searchParams.get("subject"), txt: a.textContent, rod: !!a.closest("footer"), alt: a.getBoundingClientRect().height, larg: document.documentElement.scrollWidth <= window.innerWidth } : null; });
   checa("colegas: o rodapé traz o contato para relatar erro, com o mesmo endereço no texto e no link", ct && ct.prot === "mailto:" && ct.para === ct.txt && /^[^@\s]+@[^@\s]+\.[a-z]+$/.test(ct.txt) && ct.as === "Dose e Conduta: erro ou sugestão" && ct.rod && ct.alt > 0 && ct.larg && /Achou um erro/.test(rod.t), JSON.stringify(ct));
   checa("colegas: sem erro de JavaScript", m.erros.length === 0, m.erros.join(" | "));

@@ -92,8 +92,8 @@
 **Files:** `index.html`, `tests/plantao.test.js`, `tests/app.test.js`, `REVISAO.md`.
 **Interfaces:** Consome todas as interfaces anteriores. Produz versão testada e registro de revisão.
 
-- [ ] Escrever os casos no grupo `integracao`. Usar novo paciente e voltar sem recuperar dados anteriores. Zero pedidos externos espontâneos. Executar testes antigos e novos e conferir o arquivo publicado.
-- [ ] Rodar `node tests/plantao.test.js integracao`. Espera-se falha no comportamento atual.
-- [ ] Confirmar regressões, acessibilidade, fontes, ausência de gravação de dados do caso, modo local sem rede, temas e tamanhos de tela. Atualizar o registro e as referências sem alegar revisão clínica integral.
-- [ ] Rodar `node tests/plantao.test.js` e a suíte original. Conferir a ausência de regressões e de exceções.
-- [ ] Conferir o diff e registrar a etapa com `git commit -m "Verificação integrada e registro"`.
+- [x] Escrever os casos no grupo `integracao`. Usar novo paciente e voltar sem recuperar dados anteriores. Zero pedidos externos espontâneos. Executar testes antigos e novos e conferir o arquivo publicado.
+- [x] Rodar `node tests/plantao.test.js integracao`. Espera-se falha no comportamento atual.
+- [x] Confirmar regressões, acessibilidade, fontes, ausência de gravação de dados do caso, modo local sem rede, temas e tamanhos de tela. Atualizar o registro e as referências sem alegar revisão clínica integral.
+- [x] Rodar `node tests/plantao.test.js` e a suíte original. Conferir a ausência de regressões e de exceções.
+- [x] Conferir o diff e registrar a etapa com `git commit -m "Verificação integrada e registro"`.
