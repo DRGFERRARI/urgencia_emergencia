@@ -580,7 +580,10 @@ caso("integracao","rede, cópia offline limpa e versão da página",async({p,ok}
   await p.goto(origem+"/");await p.fill("#peso","19,27");await p.click("#modoFicha");await p.fill("#f-subj","FICTICIO-EXCLUSIVO-DESSE-CASO");
   ok(req.every(u=>u===origem+"/"||u===origem+"/icone-180.png"),"comunicações inesperadas "+req.join(" | "));
   ok(await p.locator("#baixarOffline").count(),"sem opção offline");
+  const versao=await p.locator('meta[name="version"]').getAttribute("content");
+  ok(versao&&(await p.innerText("footer")).includes(versao)&&(await p.textContent("#avisoOffline")).includes(versao),"versão divergente na consulta offline");
   const [dl]=await Promise.all([p.waitForEvent("download"),p.click("#baixarOffline")]);
+  ok(dl.suggestedFilename().includes(versao),"nome do download não indica a versão");
   const file=await dl.path(),bytes=fs.readFileSync(file);
   ok(fonte.equals(bytes)&&!bytes.includes("FICTICIO-EXCLUSIVO"),"arquivo com estado do médico ou diferente da fonte");
   const os=require("node:os"),dir=fs.mkdtempSync(path.join(os.tmpdir(),"dose-teste-"));
@@ -973,3 +976,78 @@ caso("auditoria","repetir a auditoria de vazões, entradas inválidas e equival�
   ok(!r.erros.length,JSON.stringify(r));
   ok(r.ad===744&&r.ped===402&&r.invalidos===110&&r.pares===3886,JSON.stringify(r));
 });
+
+caso("consultaPed","Ficha encaminha a apresentação pediátrica e não insere dose por conta própria",async({p,ok,ficha,botao})=>{
+  await p.fill("#peso","32");await p.fill("#idade","8");await ficha();
+  await p.fill("#f-subj","ENSAIO DE CONTINUIDADE");
+  await p.fill("#f-busca-med","adrenalina pcr");
+  const link=p.locator("#f-res a.consultaPed").first();
+  ok(await link.isVisible()&&/Adrenalina — PCR/.test(await link.innerText()),"sem ligação ao cartão pediátrico");
+  ok(!await p.locator("#f-res button").count()&&!/1 MG|1 mg/.test(await p.innerText("#f-res")),"ofereceu dose antes de conferir");
+  ok(await link.evaluate(e=>e.getBoundingClientRect().height>=44&&document.documentElement.scrollWidth<=innerWidth),"alvo apertado ou estouro");
+  await p.keyboard.press("Tab");
+  ok(await link.evaluate(a=>document.activeElement===a),"teclado pulou o cartão pediátrico");
+  await p.keyboard.press("Enter");
+  ok(await p.inputValue("#busca")==="adrenalina pcr"&&/0,32 MG \(3,2 ML/.test(await p.innerText("#det .pslinha")),"abriu outra indicação ou abandonou a busca");
+  ok(!await p.evaluate(()=>itensConduta().length||contaSel())&&await p.inputValue("#peso")==="32","alterou o plano ou o paciente");
+  await botao("+ Conduta").click();await p.click("#det .revisarFicha");
+  const t=await p.inputValue("#rxTexto");
+  ok(/ENSAIO DE CONTINUIDADE/.test(t)&&/0,32 MG \(3,2 ML/.test(t)&&!/ 1 MG /.test(t),"alterou a evolução ou a dose");
+  await p.click("#editarCampos");
+  ok(await p.inputValue("#f-busca-med")==="adrenalina pcr","perdeu a consulta da Ficha");
+  ok(!/adrenalina|continuidade/i.test(await p.evaluate(()=>JSON.stringify(history.state)+location.href)),"busca no histórico");
+},320);
+
+caso("consultaPed","o primeiro resultado acompanha Pediatria em nomes, indicações, marcas e tópicos",async({p,ok})=>{
+  const r=await p.evaluate(()=>{
+    selecionarPerfil("ped");$("peso").value="16";$("idade").value="4";
+    const amostras=MEDS.map(m=>m.nome).concat(TOPICOS.map(t=>t[0]),["febre","pneumonia","amoxicilina","dor","vômitos","novalgina","tylenol","lavagem nasal","constipação","broncoespasmo","diarreia","adrenalina pcr"]);
+    const exatos=new Map(MEDS.map(m=>[m.nome,chave(m)]).concat(TOPICOS.map(t=>[t[0],"__topicos"])));
+    const lista=[];
+    for(const q of amostras){
+      $("busca").value=q;recomecarLista();render();
+      const id=document.querySelector("#rol .it")?.dataset.id;
+      if(!temaClinico(q,"ped"))lista.push({q,id});
+    }
+    trocarModo("ficha");const dif=[];
+    for(const {q,id} of lista){
+      $("f-busca-med").value=q;resultadosPS();
+      const outro=document.querySelector("#f-res .consultaPed")?.dataset.id;
+      if(!id||id!==outro||exatos.has(q)&&exatos.get(q)!==id||document.querySelector("#f-res button"))dif.push([q,id,outro]);
+    }
+    return [lista.length,dif];
+  });
+  ok(r[0]>=177&&!r[1].length,JSON.stringify(r[1].slice(0,5)));
+});
+
+caso("consultaPed","restrições no retorno, tópicos e farmácia da unidade",async({p,ok,ficha})=>{
+  await p.fill("#peso","4,5");await p.selectOption("#idadeUn","m");await p.fill("#idade","4");await ficha();
+  await p.fill("#f-busca-med","dipirona oral");
+  const link=p.locator("#f-res a.consultaPed").first();
+  ok(await link.isVisible(),"sem link de consulta mesmo com alerta");
+  await link.click();
+  ok(await p.locator("#det .bloco button").filter({hasText:"+ Receita"}).isDisabled(),"contornou o limite de peso");
+  await p.goBack();await p.waitForSelector("#f-busca-med");
+  ok(await p.inputValue("#f-busca-med")==="dipirona oral"&&await p.inputValue("#peso")==="4,5","voltar perdeu a consulta");
+  await p.fill("#f-busca-med","lavagem nasal");await link.click();
+  ok(await p.isVisible("#volumeNasal")&&!await p.evaluate(()=>contaSel()),"tópico ausente ou incluído sozinho");
+  await ficha();await p.fill("#f-busca-med","noradrenalina");
+  await p.evaluate(()=>{filtroFarmacia=true;resultadosPS();});
+  ok(!await link.count()&&/conferida/i.test(await p.innerText("#f-res")),"filtro ignorado");
+  await p.evaluate(()=>{filtroFarmacia=false;limparPaciente();});
+  ok(!await p.inputValue("#f-busca-med")&&!await link.count(),"Novo manteve resultado");
+},390);
+
+caso("consultaPed","quem começa pela Ficha escolhe o perfil, sem inferir idade pelo peso",async({p,ok,ficha})=>{
+  await ficha();await p.fill("#peso","14");await p.fill("#f-busca-med","lavagem nasal");
+  ok(await p.locator("#f-res a.irPerfil").isVisible()&&!await p.locator("#f-res .consultaPed,#f-res button").count(),"faltou a escolha explícita de perfil");
+  await p.keyboard.press("Tab");
+  ok(await p.locator("#f-res a.irPerfil").evaluate(a=>document.activeElement===a),"teclado pulou o perfil");
+  await p.keyboard.press("Enter");await p.selectOption("#perfil","ped");
+  await p.fill("#anosCaso","3");
+  ok(/3 anos/.test(await p.innerText("#f-res"))&&await p.locator("#f-res a.consultaPed").count()===1,"perfil não refletido na busca");
+  await p.fill("#anosCaso","30");
+  ok(await p.locator("#f-res a.irPerfil").isVisible()&&!await p.locator("#f-res button").count(),"perfil incompatível sem correção");
+  await p.selectOption("#perfil","adu");await p.fill("#f-busca-med","dipirona");
+  ok(await p.locator("#f-res a.irPerfil").isVisible()&&/abaixo de 30 kg/.test(await p.innerText("#f-res"))&&!await p.locator("#f-res button").count(),"peso incompatível");
+},390);
