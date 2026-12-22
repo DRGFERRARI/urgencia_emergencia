@@ -1394,9 +1394,10 @@ Pedido de Gabriel: deixar o app pronto para os colegas de plantão. O app foi pe
 ## O que mudou
 
 - **Ficha**: os campos "Queixa e duração" (QD) e "História da moléstia atual" (HMA) deram lugar a um só, "Subjetivo", que sai no texto como `S:`. O prompt de organização de anotações acompanha. A ficha continua sem gravar nada no aparelho.
-- **Busca, Adulto**: "dor torácica", "dor no peito", "hda" e "corrimento" não achavam nada; "gastrite" caía em "nomes parecidos"; "fibrilação" não trazia o controle de frequência. Entraram como sinônimos (`APELIDOS` e `FRASES`).
-- **Escalas**: sigla digitada sem espaço nem hífen ("curb65", "hasbled", "ckdepi") não achava a escala.
-- **Rodapé**: mostra o nome do app e a data da revisão das doses (antes, a data só aparecia em telas de 1500 px ou mais) e traz o link para este registro, que antes era citado sem link.
+- **Ficha, exame físico**: as frases de exame normal e os rótulos saem por extenso, sem abreviações (pedido de Gabriel): "BEG, CHAAA" virou "BOM ESTADO GERAL, CORADO, HIDRATADO, ACIANÓTICO, ANICTÉRICO, AFEBRIL"; ACV, AP e MMII viraram APARELHO CARDIOVASCULAR, APARELHO RESPIRATÓRIO e MEMBROS INFERIORES; os sinais vitais saem com o nome inteiro (na tela, o rótulo curto continua). Oroscopia e otoscopia passam a descrever o exame normal. "RETORNO S/N" virou "RETORNO SE NECESSÁRIO" (era a única ocorrência de "s/n" no app). As frases padrão do prompt passam a ser tiradas da mesma tabela.
+- **Busca, Adulto**: "dor torácica", "dor no peito", "dor precordial", "hda" e "corrimento" não achavam nada; "gastrite" caía em "nomes parecidos"; "fibrilação atrial" não trazia amiodarona, metoprolol, verapamil nem deslanosídeo, que escrevem "FA". Entraram como sinônimos (`APELIDOS` e `FRASES`).
+- **Escalas**: sigla digitada sem espaço nem hífen ("curb65", "hasbled", "ckdepi") não achava a escala. Vale só quando a busca comum não acha nada, e só a partir do início de uma palavra.
+- **Rodapé**: mostra o nome do app e a data da revisão das doses (antes, a data só aparecia em telas de 1500 px ou mais) e traz o link para este registro no GitHub, que antes era citado sem link.
 
 ## Itens de navegação do relatório de 14/12
 
@@ -1406,10 +1407,20 @@ Resolvidos antes desta entrega e conferidos de novo: N1 e N2 (campos de peso e i
 
 - "Alergia" no Adulto lista primeiro os antibióticos indicados "na alergia a penicilina", antes dos anti-histamínicos: a lista segue a ordem das classes.
 - "Febre" na Pediatria traz a doxiciclina da febre maculosa em 2º lugar, entre a dipirona e o paracetamol.
+- "Gastrite" lista os mesmos itens de "dispepsia", na ordem das classes (bromoprida antes do omeprazol). "Dor torácica" traz só os itens de síndrome coronariana.
+- Na Ficha, MUC, HD e S continuam em sigla: o pedido foi sobre o exame físico.
 - Sem uso offline: o app precisa de internet para abrir. Sem aviso de versão nova para quem deixa a página aberta por dias. Sem canal para o colega relatar erro. São recursos novos, a decidir.
 
 Não verificado: Safari e iPhone real (os testes rodam em Chromium).
 
 ## Testes
 
-- `testeColegas`, 24 verificações. Três testes antigos da Ficha passaram a usar o campo novo. Suíte inteira: 884.
+- `testeColegas`, 42 verificações. Três testes antigos da Ficha passaram a usar o campo novo. Suíte inteira: 902.
+
+## Revisão independente
+
+Primeira revisão (1.384 buscas comparadas com a versão anterior nas três abas, em 390 e 1366 px; 18 mutações). Corrigido: "fibrilação atrial" perdia varfarina, apixabana e digoxina; "fibrilação ventricular" trazia verapamil; a sigla colada casava no meio de palavras e oferecia escala ao digitar "ator", "dopa" ou "atro", além de tirar a precisão de "ECG-P" e "CHA2DS2-VA". Todos com teste.
+
+## Uso no computador
+
+Conferido em 1366 × 768: peso, idade e busca pelo teclado (Tab, setas, Enter, / e Esc), Ficha com o texto ao lado e botão Copiar. O app não tem impressão: receita e ficha são copiadas para o prontuário. No navegador ficam guardados só o tema e os itens fixados; nada do paciente. O código não usa recursos recentes de JavaScript (deve abrir em Chrome e Edge antigos; não testado neles).

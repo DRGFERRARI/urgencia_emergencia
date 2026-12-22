@@ -4913,12 +4913,22 @@ async function testeColegas(browser) {
   p.once("dialog", d => d.accept()); await p.click("#abrirRx"); await p.click("#limparRx"); await p.waitForTimeout(80);
   checa("colegas: Limpar apaga o subjetivo", await p.evaluate(() => !ficha.subj && !ficha.ant && document.getElementById("f-subj").value === ""));
   await p.click("#fecharRx").catch(() => {});
+  /* Exame físico por extenso */
+  for (const b of await p.locator(".fcampo button", { hasText: /^Normal$/ }).all()) await b.click();
+  for (const par of [["pa", "120x80"], ["fc", "80"], ["fr", "16"], ["sat", "98"], ["tax", "36,5"], ["hgt", "100"]]) await p.fill("#f-" + par[0], par[1]);
+  await p.locator("button", { hasText: "ORIENTO SOBRE SINAIS DE ALARME" }).click();
+  const ex = await p.evaluate(() => textoFicha());
+  checa("colegas: exame físico normal sai por extenso, sem abreviações", /^AO EXAME: BOM ESTADO GERAL, CORADO, HIDRATADO, ACIANÓTICO, ANICTÉRICO, AFEBRIL, EUPNEICO\. SINAIS VITAIS: PRESSÃO ARTERIAL 120x80 mmHg, FREQUÊNCIA CARDÍACA 80 bpm, FREQUÊNCIA RESPIRATÓRIA 16 irpm, SATURAÇÃO DE OXIGÊNIO 98%, TEMPERATURA AXILAR 36,5 °C, GLICEMIA CAPILAR 100 mg\/dL\. APARELHO CARDIOVASCULAR: BULHAS RÍTMICAS E NORMOFONÉTICAS EM 2 TEMPOS, SEM SOPROS\. APARELHO RESPIRATÓRIO: MURMÚRIO VESICULAR PRESENTE BILATERALMENTE, SEM RUÍDOS ADVENTÍCIOS\. ABDOME: FLÁCIDO, RUÍDOS HIDROAÉREOS PRESENTES, SEM VISCEROMEGALIAS, INDOLOR À PALPAÇÃO SUPERFICIAL E PROFUNDA, DESCOMPRESSÃO BRUSCA NEGATIVA, SINAL DE MURPHY NEGATIVO, SINAL DE GIORDANO NEGATIVO\. MEMBROS INFERIORES: SIMÉTRICOS, SEM EDEMA, PULSOS PRESENTES E CHEIOS BILATERALMENTE, TEMPO DE ENCHIMENTO CAPILAR MENOR QUE 3 SEGUNDOS\. NEUROLÓGICO: ESCALA DE COMA DE GLASGOW 15, PUPILAS ISOCÓRICAS E FOTORREAGENTES, SEM SINAIS MENÍNGEOS, SEM SINAIS LOCALIZATÓRIOS\. OROSCOPIA: MUCOSA ORAL ÚMIDA E SEM LESÕES, OROFARINGE SEM HIPEREMIA E SEM EXSUDATO, TONSILAS PALATINAS EUTRÓFICAS, ÚVULA CENTRADA\. OTOSCOPIA: CONDUTOS AUDITIVOS EXTERNOS PÉRVIOS, SEM HIPEREMIA, EDEMA OU SECREÇÃO; MEMBRANAS TIMPÂNICAS ÍNTEGRAS, TRANSLÚCIDAS E BRILHANTES, COM TRIÂNGULO LUMINOSO PRESENTE, SEM ABAULAMENTO OU RETRAÇÃO, BILATERALMENTE\.\n/.test(ex), ex);
+  checa("colegas: nenhuma abreviação antiga no texto nem no prompt, e “se necessário” por extenso", [ex, await p.evaluate(() => PROMPT_FICHA)].every(t => !/S\/N|S\/ |S\/RA|S\/S|S\/VCM|BEG|CHAAA|BRNF|MV\+|RHA\+|PIFR|\bTEC\b|\bDB\b|\bMT\b|\bCAE\b|SSVV|MMII|\bACV\b|\bAP:|ECG 15/.test(t)) && /ORIENTO SOBRE SINAIS DE ALARME E RETORNO SE NECESSÁRIO/.test(ex) && /OTOSCOPIA: CONDUTOS AUDITIVOS EXTERNOS PÉRVIOS/.test(await p.evaluate(() => PROMPT_FICHA)), ex.slice(-200));
+  p.once("dialog", d => d.accept()); await p.click("#abrirRx"); await p.click("#limparRx"); await p.waitForTimeout(80); await p.click("#fecharRx").catch(() => {});
   /* Busca, Adulto */
   await p.click("#modoAdu");
   const tem = async (q, n) => { const l = await busca(q); checa("colegas: “" + q + "” no Adulto traz " + n, l.indexOf(n) >= 0, l.slice(0, 8).join(" | ")); return l; };
   await tem("dor torácica", "AAS"); await tem("dor no peito", "AAS"); await tem("hda", "Omeprazol injetável"); await tem("hemorragia digestiva alta", "Terlipressina");
-  await tem("gastrite", "Omeprazol oral"); await tem("corrimento", "Metronidazol"); await tem("fibrilação atrial", "Amiodarona — taquiarritmia com pulso"); await tem("fibrilação", "Varfarina");
-  const fib = await busca("fibrilação"); checa("colegas: “fibrilação” também traz o controle de frequência", fib.indexOf("Metoprolol injetável") >= 0, fib.join(" | "));
+  await tem("gastrite", "Omeprazol oral"); await tem("corrimento", "Metronidazol"); await tem("fibrilação atrial", "Amiodarona — taquiarritmia com pulso"); await tem("fibrilação atrial", "Varfarina"); await tem("fibrilação atrial", "Digoxina"); await tem("fibrilação", "Varfarina");
+  await tem("dor precordial", "AAS"); await tem("corrimento vaginal", "Metronidazol"); await tem("corrimento vaginal", "Secnidazol");
+  const fv = await busca("fibrilação ventricular"); checa("colegas: “fibrilação ventricular” não traz verapamil", fv.indexOf("Verapamil injetável") < 0, fv.join(" | "));
+  for (const q of ["ator", "dopa", "aden", "atro", "imip"]) { await busca(q); checa("colegas: “" + q + "” não oferece atalho de escala", !/Ver em Escalas/.test(await p.evaluate(() => document.querySelector("#lista").innerText))); }
   const gas = await p.evaluate(() => document.querySelector("#lista").innerText); await busca("gastrite");
   checa("colegas: “gastrite” não cai mais em nomes parecidos", !/Nomes parecidos/i.test(await p.evaluate(() => document.querySelector("#lista").innerText)), gas.slice(0, 80));
   /* Não trazer lixo: os sinônimos novos não mudam buscas vizinhas */
@@ -4927,12 +4937,13 @@ async function testeColegas(browser) {
   await p.click("#modoEsc");
   for (const par of [["curb65", "CURB-65"], ["hasbled", "HAS-BLED"], ["ckdepi", "TFG estimada — CKD-EPI 2021 (creatinina, sem raça)"], ["has-bled", "HAS-BLED"], ["curb", "CURB-65"]]) {
     const l = await busca(par[0]); checa("colegas: escala por “" + par[0] + "”", l.length >= 1 && l.length <= 2 && l.indexOf(par[1]) >= 0, l.join(" | ")); }
+  for (const par of [["ECG-P", 1], ["CHA2DS2-VA", 1], ["abcd", 1], ["heart", 1], ["chadsvasc", 1], ["wellstep", 1]]) { const l = await busca(par[0]); checa("colegas: “" + par[0] + "” em Escalas traz " + par[1], l.length === par[1], l.join(" | ")); }
   const nada = await busca("xyzw"); checa("colegas: sigla inexistente continua sem achar escala", nada.length === 0, nada.join(" | "));
   await p.click("#modoAdu"); await busca("curb65");
   checa("colegas: “curb65” no Adulto oferece o atalho para Escalas", /Ver em Escalas: CURB-65/.test(await p.evaluate(() => document.querySelector("#lista").innerText)));
   /* Rodapé */
-  const rod = await p.evaluate(() => { const f = document.querySelector("footer"), a = f.querySelector("a"); return { t: f.innerText, href: a && a.getAttribute("href"), vis: f.getBoundingClientRect().height > 0, cab: (document.querySelector("h1 small") || {}).textContent }; });
-  checa("colegas: o rodapé mostra o nome, a data da revisão (a mesma do cabeçalho) e o link do registro", rod.vis && /Dose e Conduta/.test(rod.t) && rod.href === "REVISAO.md" && /revisadas em (\d\d\/\d\d\/\d{4})/.test(rod.t) && rod.t.match(/revisadas em (\d\d\/\d\d\/\d{4})/)[1] === (rod.cab.match(/(\d\d\/\d\d\/\d{4})/) || [])[1], JSON.stringify(rod).slice(0, 300));
+  const rod = await p.evaluate(() => { const f = document.querySelector("footer"), a = f.querySelector("a"); return { t: f.innerText, href: a && a.getAttribute("href"), alvo: a && a.target, vis: f.getBoundingClientRect().height > 0, cab: (document.querySelector("h1 small") || {}).textContent }; });
+  checa("colegas: o rodapé mostra o nome, a data da revisão (a mesma do cabeçalho) e o link do registro", rod.vis && /Dose e Conduta/.test(rod.t) && rod.href === "https://github.com/DRGFERRARI/urgencia_emergencia/blob/main/REVISAO.md" && rod.alvo === "_blank" && /revisadas em (\d\d\/\d\d\/\d{4})/.test(rod.t) && rod.t.match(/revisadas em (\d\d\/\d\d\/\d{4})/)[1] === (rod.cab.match(/(\d\d\/\d\d\/\d{4})/) || [])[1], JSON.stringify(rod).slice(0, 300));
   checa("colegas: sem erro de JavaScript", m.erros.length === 0, m.erros.join(" | "));
   await p.close();
 }
