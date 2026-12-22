@@ -1561,3 +1561,9 @@ Os casos de perfis diferentes usam **Novo** entre pacientes. Os testes que simul
 Em `node tests/plantao.test.js auditoria`, a referência aritmética usa outra tabela de concentrações e unidades, separada do cálculo da tela. Um mês abaixo do mínimo registrado, nenhuma das 95 apresentações avaliadas liberou inclusão ou cópia. Na idade mínima, 74 ficaram disponíveis para os pesos simulados e 21 mantiveram impedimentos próprios da apresentação, da faixa de peso, da instrução ou do preparo. Esses resultados avaliam o comportamento do aplicativo.
 
 Nos ensaios de layout, a página ficou sem transbordamento horizontal em 7.370 estados. Foram 701 apresentações, 30 escalas, as quatro abas iniciais, a reavaliação e a transferência em dez larguras de 320 a 1.440 px. O ensaio não atesta toda combinação de conteúdo clínico ou de dispositivo.
+
+## Consulta pediátrica na Ficha · versão 2026.12.22-r2
+
+Com o perfil de Pediatria, a busca da Ficha abre o cartão indicado e mantém o nome pesquisado, os dados do atendimento e a evolução. A dose continua sujeita à apresentação, à conferência e à ação de inclusão no cartão. O peso isolado não seleciona o perfil. A busca mantém o filtro de apresentações da unidade e deixa as sugestões por grafia semelhante na biblioteca.
+
+Os testes em Chromium e WebKit compararam o primeiro resultado da Ficha e de Pediatria em 177 buscas, incluindo 152 títulos, 13 tópicos e 12 consultas por marca, problema ou indicação. O teste de download compara a versão no nome do arquivo com a da página, do rodapé e do aviso offline. A revisão r2 não altera as fórmulas ou as referências clínicas da versão 2026.12.22.

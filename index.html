@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#141618">
 <meta name="robots" content="noindex">
 <meta name="referrer" content="no-referrer">
-<meta name="version" content="2026.12.22">
+<meta name="version" content="2026.12.22-r2">
 <title>Dose e Conduta</title>
 <meta name="application-name" content="Dose e Conduta">
 <meta name="apple-mobile-web-app-title" content="Dose e Conduta">
@@ -757,6 +757,9 @@ ul.ref .alert{margin-top:6px}
 #f-res .irPerfil{color:var(--accent)}
 .biblioteca{padding:6px}
 .biblioteca summary{font-weight:700;cursor:pointer;min-height:44px;padding:10px 4px}
+#f-res .consultaPed{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px;border-bottom:1px solid var(--line);padding:7px 3px;text-decoration:none;color:var(--accent);font-weight:600;overflow-wrap:anywhere}
+#f-res .consultaPed::after{content:"›";font-size:21px}
+#f-res .consultaPed:hover,#f-res .consultaPed:focus-visible{text-decoration:underline;text-underline-offset:3px}
 </style>
 </head>
 <body class="ped">
@@ -802,7 +805,7 @@ ul.ref .alert{margin-top:6px}
 
 <div class="layout">
   <main>
-    <div id="avisoOffline" role="status" hidden>Versão local 2026.12.22 · revisão parcial de 22/12/2026. Esta cópia não recebe atualizações. <a href="https://doseeconduta.com.br/" target="_blank" rel="noopener noreferrer">Conferir versão publicada</a></div>
+    <div id="avisoOffline" role="status" hidden>Versão local 2026.12.22-r2 · revisão parcial de 22/12/2026. Esta cópia não recebe atualizações. <a href="https://doseeconduta.com.br/" target="_blank" rel="noopener noreferrer">Conferir versão publicada</a></div>
     <div id="contexto">
       <details id="perfilCaso">
         <summary id="casoAtual">Atendimento</summary>
@@ -821,7 +824,7 @@ ul.ref .alert{margin-top:6px}
     <div id="lista"></div>
     <footer>
       <button class="btn" id="temaM" type="button" style="display:block;margin:0 0 12px;min-height:44px">Trocar tema claro/escuro</button>
-      <strong>Dose e Conduta</strong> · versão 2026.12.22 · Revisão parcial · 22/12/2026. Revisão anterior em 21/12/2026.
+      <strong>Dose e Conduta</strong> · versão 2026.12.22-r2 · Revisão parcial · 22/12/2026. Revisão anterior em 21/12/2026.
       Ferramenta de apoio para médicos. Não substitui bula, protocolo institucional nem julgamento clínico.
       Na seção de adulto, confira sempre a diluição realmente preparada: a vazão calculada só vale para o preparo indicado no cartão.
       Confira sempre a concentração do frasco ou da ampola em mãos, a indicação, a função renal e hepática e alergias.
@@ -829,7 +832,7 @@ ul.ref .alert{margin-top:6px}
       A origem de cada dose aparece no rodapé do cartão; o que foi conferido e o que ficou sem confirmação estão no <a href="https://github.com/DRGFERRARI/urgencia_emergencia/blob/main/REVISAO.md" target="_blank" rel="noopener">registro de revisões</a>.
       Achou um erro ou tem uma sugestão? Escreva para <a id="contato" href="mailto:gaferrari2707@icloud.com?subject=Dose%20e%20Conduta%3A%20erro%20ou%20sugest%C3%A3o">gaferrari2707@icloud.com</a>, dizendo o medicamento ou a escala, o peso e a idade usados e o que apareceu.
       <div id="copiaLocal">
-        <a class="btn" id="baixarOffline" href="./index.html" download="Dose e Conduta - 2026.12.22.html">Baixar para consulta offline</a>
+        <a class="btn" id="baixarOffline" href="./index.html" download="Dose e Conduta - 2026.12.22-r2.html">Baixar para consulta offline</a>
         O arquivo contém o aplicativo sem os dados do atendimento. Substitua a cópia quando a versão publicada mudar.
       </div>
     </footer>
@@ -5618,7 +5621,7 @@ function validarSaidas() {
 }
 /* Peso digitado, só se estiver na faixa de adulto (30 a 300 kg): é o que vale para as linhas de conduta por kg. */
 function pesoAdulto() { const w = lerEntradas().w; return w != null && w >= 30 && w <= 300 ? w : null; }
-/* Peso digitado abaixo de 30 kg: é criança. As linhas de conduta são doses de adulto e ficam bloqueadas. */
+/* Abaixo do limite de peso da biblioteca adulta, a saída automática fica bloqueada. */
 function pesoCrianca() { const w = lerEntradas().w; return w != null && w < 30; }
 /* Alguma linha deste item (já fundido) depende do peso? */
 function psPorPeso(m) { return (m.ps || []).some(l => typeof l === "function") || !!(m.inf && m.inf.ps && precisaPesoInf(m.inf)); }
@@ -6528,28 +6531,75 @@ function atualizarFicha() {
   if ($("f-busca-med")) resultadosPS();
 }
 
+function topicosDaBusca(q){
+  return TOPICOS.filter(t=>!q||casaBusca(q,t[0],t[1],(MARCAS[t[0]]||[]).join(" ")));
+}
+/* Mesma prioridade na biblioteca e nos atalhos da Ficha. Só a biblioteca sugere grafias semelhantes. */
+function ordenarConsulta(q,ach,topicos,modo,aprox=false){
+  const termo=limpaBusca(q);
+  const topicoExato=topicos.some(t=>limpaBusca(t[0]).includes(termo)||
+    (termo.length>=4&&(" "+limpaBusca((MARCAS[t[0]]||[]).join(" "))).includes(" "+termo)));
+  for(const x of ach){
+    x.nota=aprox?4:x.m?notaBusca(q,x.m.nome,marcasDe(x.m).join(" ")):topicoExato?2:5;
+  }
+  ach.sort((a,b)=>a.nota-b.nota);
+  const pn=ach.filter(x=>x.nota<=2),ct=ach.filter(x=>x.nota>2),nomes=pn.length;
+  const primeiro=aprox||!ach.length?null:abrirPrimeiro(q,ach,modo);
+  if(primeiro){
+    const origem=primeiro.nota<=2?pn:ct;
+    origem.splice(origem.indexOf(primeiro),1);
+    (pn.length||primeiro.nota<=2?pn:ct).unshift(primeiro);
+  }
+  return {pn,ct,primeiro,nomes};
+}
+function conferirPerfilNaBusca(box,motivo){
+  box.appendChild(el("div","alert danger",motivo+"."));
+  const rever=el("a","irPerfil","Conferir perfil e idade");
+  rever.href="#perfilCaso";rever.tabIndex=0;
+  rever.onclick=ev=>{ev.preventDefault();editarPerfil();};
+  box.appendChild(rever);
+}
+function consultaPedNaFicha(box,texto){
+  const q=semAcento(texto.trim());
+  const {w,i}=lerEntradas(),motivo=impedimento(null,true,w,i);
+  if(motivo)conferirPerfilNaBusca(box,motivo);
+  const ach=MEDS.filter(m=>permitidoFarmacia(m)&&correspondeMedicamento(q,m,"ped")).map(m=>({id:chave(m),m}));
+  const topicos=filtroFarmacia?[]:topicosDaBusca(q);
+  if(topicos.length)ach.push({id:"__topicos"});
+  if(!ach.length){
+    box.appendChild(el("div","apres",filtroFarmacia?"Nenhuma apresentação pediátrica conferida para esta busca.":"Nenhum cartão de Pediatria encontrado. Confira a grafia."));
+    return;
+  }
+  const {pn,ct}=ordenarConsulta(q,ach,topicos,"ped");
+  const lista=pn.concat(ct);
+  const perfil=!motivo&&i!=null?"Pediatria · "+idadeTxt(i):"Pediatria";
+  box.appendChild(el("div","fgrupo",perfil+" · abra o cartão para conferir a apresentação"));
+  for(const {m,id} of lista.slice(0,6)){
+    const nome=m?m.nome:topicos.length===1?topicos[0][0]:"Tópicos · "+topicos.length+" resultados";
+    const link=el("a","consultaPed",nome);
+    link.href="#det";link.tabIndex=0;link.dataset.id=id;
+    link.setAttribute("aria-label","Abrir em Pediatria · "+nome);
+    link.onclick=ev=>{ev.preventDefault();consultarTema(texto,"ped",m,id);};
+    box.appendChild(link);
+  }
+  if(lista.length>6)box.appendChild(el("div","apres","Há mais resultados. Digite mais letras para refinar a busca."));
+}
 /* Desenha os resultados da busca de medicamento dentro da aba Ficha. */
 function resultadosPS() {
-  const box = $("f-res"), bruto = lerEntradas().w, w = pesoAdulto(), res = buscarPS($("f-busca-med").value, w);
-  box.textContent = "";
-  const tema=temaClinico($("f-busca-med").value,perfilAtivo||"adu");
+  const box=$("f-res"),texto=$("f-busca-med").value;
+  box.replaceChildren();
+  const rotulo=document.querySelector('label[for="f-busca-med"]');
+  if(rotulo)rotulo.textContent=perfilAtivo==="ped"?"Consultar medicamento em Pediatria":"Adicionar medicamento à conduta";
+  const tema=temaClinico(texto,perfilAtivo||"adu");
   if(tema) {box.appendChild(roteiroClinico(tema));return;}
-  if (!res.length) return;
-  if (pesoCrianca()) {   // nada clicável: dose fixa de adulto não entra na conduta de uma criança
-    box.appendChild(el("div", "alert danger", "Peso abaixo de 30 kg (" + fmt3(bruto) + " kg): esta busca só tem doses de adulto e fica bloqueada. Calcule a dose na aba Pediatria ou corrija o peso no topo da página."));
-    return;
-  }
-  const idade = lerEntradas().i;   // o campo de idade fica escondido nesta aba, mas o valor digitado continua valendo
-  const trava = impedimento(null,false,bruto,idade) || (!perfilAtivo && "Escolha o perfil do atendimento antes de incluir uma dose de adulto");
-  if (trava) {
-    box.textContent = "";
-    box.appendChild(el("div","alert danger",trava + ". Consulte o cartão correspondente."));
-    const rever=el("a","irPerfil","Conferir perfil e idade");
-    rever.href="#perfilCaso";rever.onclick=ev=>{ev.preventDefault();editarPerfil();};box.appendChild(rever);
-    return;
-  }
-  if (bruto != null && w == null) box.appendChild(el("div", "alert danger", "Peso fora da faixa de adulto (30 a 300 kg): as linhas por kg não foram calculadas."));
-  else if (w != null && res.some(r => r.porPeso)) box.appendChild(el("div", "apres", "Linhas por kg calculadas para " + fmt(w) + " kg."));
+  if(texto.trim().length<2)return;
+  if(!perfilAtivo){conferirPerfilNaBusca(box,"Escolha o perfil do atendimento antes de consultar as apresentações");return;}
+  if(perfilAtivo==="ped"){consultaPedNaFicha(box,texto);return;}
+  const {w:bruto,i:idade}=lerEntradas(),trava=impedimento(null,false,bruto,idade);
+  if(trava){conferirPerfilNaBusca(box,trava);return;}
+  const w=pesoAdulto(),res=buscarPS(texto,w);
+  if(!res.length)return;
+  if(w!=null&&res.some(r=>r.porPeso))box.appendChild(el("div","apres","Linhas por kg calculadas para "+fmt(w)+" kg."));
   let ultimo = null;
   res.forEach(r => {
     if (r.nome !== ultimo) { box.appendChild(el("div", "fgrupo", r.nome)); ultimo = r.nome; }
@@ -7377,12 +7427,12 @@ function temaClinico(q,modo) {
     itens:grupos.flatMap(g=>g[1]),fontes:FONTES_ROTAS[id+(ped&&["pcr","sri"].includes(id)?"Ped":"")]||[]};
   temasPorModo.set(k,tema);return tema;
 }
-function consultarTema(q,modo,med) {
+function consultarTema(q,modo,med,alvo=med?chave(med):"") {
   navegar(()=>{
     abrePainel(false);
     if(modoApp!==modo) trocarModo(modo);
     $("busca").value=q; catAtual=med&&!q?med.cat:"Todos";recomecarLista();montarChips();
-    if(med){selItem[modo]=chave(med);aberto=true;focoNaLista=true;}
+    if(alvo){selItem[modo]=alvo;aberto=true;focoNaLista=true;}
     render();medirCabecalho();
     if(!med)window.scrollTo(0,0);
   });
@@ -8609,7 +8659,7 @@ function cartao(m0, w, i, pesoOk) {
   if(cruzado) {
     const aviso=el("div","alert danger avisoPerfil","Referência de "+nomePerfil(modoApp)+" incompatível com o atendimento. "+impedimento(m,ped,w,i)+".");
     const a=el("a","irPerfil","Conferir perfil e idade");
-    a.href="#perfilCaso";a.onclick=ev=>{ev.preventDefault();editarPerfil();};
+    a.href="#perfilCaso";a.tabIndex=0;a.onclick=ev=>{ev.preventDefault();editarPerfil();};
     aviso.appendChild(a);card.appendChild(aviso);
   }
   if (m0.aps && m0.aps.length > 1) {
@@ -8981,7 +9031,7 @@ function render() {
     for (let k = grupos.length - 1; k >= 0; k--) if (!grupos[k].itens.length) grupos.splice(k, 1);
     if (f.length) grupos.unshift({ cat: "Fixados", itens: f });
   }
-  const topicos = !filtroFarmacia && ped && !soCategorias && (catAtual === "Todos" || catAtual === DOMI || catAtual === "Tópicos") ? TOPICOS.filter(t => !q || casaBusca(q, t[0], t[1], (MARCAS[t[0]] || []).join(" "))) : [];
+  const topicos = !filtroFarmacia && ped && !soCategorias && (catAtual === "Todos" || catAtual === DOMI || catAtual === "Tópicos") ? topicosDaBusca(q) : [];
   if (topicos.length) grupos.push({ cat: "Tópicos", itens: [{ id: "__topicos" }] });
   /* Busca: primeiro o que tem o nome digitado, depois o que só o cita. */
   let nNome = 0, aprox = false, preferido = null;
@@ -8990,12 +9040,8 @@ function render() {
     const outra = ach.length||filtroFarmacia ? [] : (ped ? ADULTO : MEDS).filter(m => notaBusca(q, m.nome, marcasDe(m).join(" ")) <= 2);
     if (outra.length) { const b = el("button", "btn atalho", "Só na aba " + (ped ? "Adulto (dose de adulto)" : "Pediatria (dose por peso)") + ": " + outra.slice(0, 3).map(m => m.nome).join(", ") + " ›"); b.type = "button"; b.onclick = () => navegar(() => trocarModo(ped ? "adu" : "ped")); lista.appendChild(b); total++; }
     if (!filtroFarmacia&&!ach.length && !outra.length) { ach = parecidos(q).map(m => ({ id: chave(m), m: m })); aprox = ach.length > 0; }
-    ach.forEach((x, k) => { x.nota = aprox ? 4 : x.m ? notaBusca(q, x.m.nome, marcasDe(x.m).join(" ")) : topicos.some(t => limpaBusca(t[0]).indexOf(limpaBusca(q)) >= 0 || (limpaBusca(q).length >= 4 && (" " + limpaBusca((MARCAS[t[0]] || []).join(" "))).indexOf(" " + limpaBusca(q)) >= 0)) ? 2 : 5; x.k = k; });
-    ach.sort((a, b) => a.nota - b.nota || a.k - b.k);
-    const pn = ach.filter(x => x.nota <= 2), ct = ach.filter(x => x.nota > 2); nNome = pn.length;
-    /* O item de 1ª escolha para o que foi digitado (ver `abrirPrimeiro`) encabeça a lista. */
-    preferido = aprox || !ach.length ? null : abrirPrimeiro(q, pn.concat(ct));
-    if (preferido) { [pn, ct].forEach(l => { const k = l.indexOf(preferido); if (k >= 0) l.splice(k, 1); }); (pn.length || preferido.nota <= 2 ? pn : ct).unshift(preferido); }
+    const {pn,ct,primeiro,nomes}=ordenarConsulta(q,ach,topicos,modoApp,aprox);
+    preferido=primeiro; nNome=nomes;
     grupos.length = 0;
     if (pn.length) grupos.push({ cat: "Resultados", itens: pn, nome: true });
     if (ct.length) grupos.push({ cat: aprox ? "Nomes parecidos" : pn.length ? "Também citam “" + $("busca").value.trim() + "”" : "Indicação ou classe com “" + $("busca").value.trim() + "”", itens: ct, menor: true });
