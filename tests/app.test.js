@@ -483,7 +483,7 @@ async function testeDengue(browser) {
 async function testeRedesenho(browser) {
   const { page, erros } = await abrir(browser, 1366, "dark");
   const fundo = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
-  checa("computador em modo escuro abre no tema escuro", fundo === "rgb(14, 19, 24)", fundo);
+  checa("computador em modo escuro abre no tema escuro", fundo === "rgb(11, 12, 14)", fundo);
   await page.fill("#peso", "14"); await page.fill("#idade", "3");
   checa("Pediatria: lista de itens e um cartão de detalhe", (await page.locator("#rol .it").count()) > 50 && (await page.locator("#det .card.med").count()) === 1);
   const corPed = await page.evaluate(() => getComputedStyle(document.body).getPropertyValue("--accent").trim());
@@ -492,7 +492,7 @@ async function testeRedesenho(browser) {
 
   await page.click("#modoAdu"); await page.fill("#peso", "70");
   const corAdu = await page.evaluate(() => getComputedStyle(document.body).getPropertyValue("--accent").trim());
-  checa("cor de destaque diferente em Pediatria e Adulto", corPed === "#5fd4c4" && corAdu === "#6db3ff", corPed + " / " + corAdu);
+  checa("cor de destaque diferente em Pediatria e Adulto", corPed === "#3fd6a0" && corAdu === "#8fb0ff", corPed + " / " + corAdu);
   checa("cabeçalho em 1366 px não passa de 135 px", (await page.locator("header").evaluate(e => e.offsetHeight)) <= 135, String(await page.locator("header").evaluate(e => e.offsetHeight)));
   checa("'Todos' no Adulto continua só com as categorias", (await page.locator("#rol").count()) === 0 && (await page.locator(".abrecat").count()) > 20);
   await page.locator(".abrecat", { hasText: /^Dor e febre/ }).click();
@@ -622,12 +622,12 @@ async function testeTema(browser) {
   const { page, erros } = await abrir(browser, 1366);
   const lido = () => page.evaluate(() => ({ tema: document.documentElement.getAttribute("data-tema"), fundo: getComputedStyle(document.body).backgroundColor, texto: getComputedStyle(document.body).color, cor: getComputedStyle(document.body).getPropertyValue("--accent").trim() }));
   const a = await lido();
-  checa("computador em modo claro abre no tema claro", a.tema === "claro" && a.fundo === "rgb(241, 244, 248)" && a.cor === "#076c63", JSON.stringify(a));
+  checa("computador em modo claro abre no tema claro", a.tema === "claro" && a.fundo === "rgb(236, 234, 228)" && a.cor === "#00704c", JSON.stringify(a));
   await page.click("#modoAdu");
-  checa("tema claro: Adulto em azul", (await lido()).cor === "#0b5cab", JSON.stringify(await lido()));
+  checa("tema claro: Adulto em azul", (await lido()).cor === "#1747d1", JSON.stringify(await lido()));
   await page.click("#tema");
   const b = await lido();
-  checa("o botão troca para o tema escuro", b.tema === "escuro" && b.fundo === "rgb(14, 19, 24)" && b.cor === "#6db3ff", JSON.stringify(b));
+  checa("o botão troca para o tema escuro", b.tema === "escuro" && b.fundo === "rgb(11, 12, 14)" && b.cor === "#8fb0ff", JSON.stringify(b));
   await page.reload();
   checa("a escolha de tema fica lembrada no navegador", (await lido()).tema === "escuro");
   await page.click("#tema");
@@ -638,7 +638,7 @@ async function testeTema(browser) {
     const lum = c => { const v = c.match(/\d+/g).slice(0, 3).map(x => { x /= 255; return x <= 0.03928 ? x / 12.92 : Math.pow((x + 0.055) / 1.055, 2.4); }); return 0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2]; };
     const razao = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
     const par = (sel, fundoSel) => razao(getComputedStyle(document.querySelector(sel)).color, getComputedStyle(document.querySelector(fundoSel)).backgroundColor);
-    return [par("#rol .it .rs", "#rol"), par(".cuid .obs", ".cuid"), par("#det .line.big .v", "#det .card"), par("#det .fonte", "#det .card"), par("#rol .it.on .nm", "#rol .it.on")].map(x => Math.round(x * 10) / 10);
+    return [par("#rol .it .rs", "#rol"), par(".cuid .obs", "#det .card"), par("#det .line.big .v", "#det .card"), par("#det .fonte", "#det .card"), par("#rol .it.on .nm", "#rol .it.on")].map(x => Math.round(x * 10) / 10);
   });
   checa("tema claro com contraste de leitura (4,5:1 ou mais)", cr.every(x => x >= 4.5), cr.join(" / "));
   checa("tema sem erro de JavaScript", erros.length === 0, erros.join(" | "));
@@ -1072,10 +1072,11 @@ async function testeNomeIcone(browser) {
   const fs = require("fs");
   const { page, erros } = await abrir(browser, 1366);
   const d = await page.evaluate(() => { const l = document.querySelector('link[rel="icon"]'), a = document.querySelector('link[rel="apple-touch-icon"]'), h = document.querySelector("header h1");
-    return { titulo: document.title, h1: h.textContent, svg: !!h.querySelector("svg"), nomeVisivel: h.querySelector(".nomeApp").getBoundingClientRect().width, icone: l ? l.getAttribute("href").slice(0, 25) : "", gota: l ? /M32 8C32 8/.test(decodeURIComponent(l.getAttribute("href"))) : false,
+    return { titulo: document.title, h1: h.textContent, svg: !!h.querySelector("svg"), nomeVisivel: h.querySelector(".nomeApp").getBoundingClientRect().width, icone: l ? l.getAttribute("href").slice(0, 25) : "", marca: l ? !/linearGradient|M32 8C32 8/.test(decodeURIComponent(l.getAttribute("href"))) && /prefers-color-scheme:dark/.test(decodeURIComponent(l.getAttribute("href"))) : false, logo: h.querySelector("svg.logo") ? h.querySelector("svg.logo").getBoundingClientRect().width : 0, letras: h.querySelectorAll("svg.logo path.ml").length,
       toque: a ? a.getAttribute("href") : "", app: (document.querySelector('meta[name="apple-mobile-web-app-title"]') || {}).content, antigo: /Doses — P/.test(document.documentElement.outerHTML) }; });
   checa("título e cabeçalho com o nome Dose e Conduta", d.titulo === "Dose e Conduta" && /^Dose e Conduta/.test(d.h1.trim()) && d.svg && d.nomeVisivel > 80 && !d.antigo && d.app === "Dose e Conduta", JSON.stringify(d));
-  checa("ícone da aba embutido na página (a gota), sem depender de rede", d.icone === "data:image/svg+xml,%3Csvg" && d.gota, d.icone);
+  checa("ícone da aba embutido na página (a marca D/C, que inverte no tema escuro), sem depender de rede", d.icone === "data:image/svg+xml,%3Csvg" && d.marca, d.icone);
+  checa("cabeçalho com a marca D/C desenhada (três letras), com 30 px ou mais de largura", d.logo >= 30 && d.letras === 3, d.logo + " / " + d.letras);
   const arq = path.resolve(__dirname, "..", d.toque || "x");
   const png = fs.existsSync(arq) ? fs.readFileSync(arq) : Buffer.alloc(0);
   checa("ícone de atalho em PNG de 180 × 180", d.toque === "icone-180.png" && png.length > 500 && png.slice(1, 4).toString() === "PNG" && png.readUInt32BE(16) === 180 && png.readUInt32BE(20) === 180, d.toque + " " + png.length);
@@ -4898,11 +4899,147 @@ async function testeVoltar(browser) {
   await p.close();
 }
 
-const testes = [testeBase, testePS, testeConduta, testeMarcar, testeReceitaAdulto, testeDesempenho, testeFase2Dados, testeFase2Tela, testeFase2Emergencia, testeRevisaoFinal, testeDengue, testeRedesenho, testeRevisaoRedesenho, testeGruposAdulto, testeTema, testeReceitaPartes, testeNovoPaciente, testePendencias, testeMarcas, testeRevisaoE1, testeEscalas, testeMedsE2, testeRevisaoE2, testeNomeIcone, testeCriticos, testeEntradas, testeInfusoesTeto, testeEscalasCoerencia, testeDosesMedias, testeReceitaEditada, testeRevisao2, testeLote1, testeLote2, testeLote3, testeLote4, testeLote5, testeLote6, testeLote7, testeLote8, testeLote9, testeLote10, testeLote11, testeLote12, testeRevisaoGeral, testeInterface, testeVoltar]
+/* ---------- Identidade visual "Rótulo" (22/12/2026): só aparência; nenhum texto de cartão pode mudar ---------- */
+async function testeIdentidade(browser) {
+  /* Letras embutidas, sem pedir nada à rede */
+  const pedidos = [];
+  const page = await browser.newPage({ viewport: { width: 1366, height: 768 }, colorScheme: "light" }); page.setDefaultTimeout(8000);
+  const erros = []; page.on("pageerror", e => erros.push(e.message)); page.on("console", m => { if (m.type() === "error") erros.push(m.text()); });
+  page.on("request", r => { if (!/^(file|data|about):/.test(r.url())) pedidos.push(r.url()); });
+  await page.goto("file://" + path.resolve(__dirname, "..", "index.html"));
+  const f = await page.evaluate(async () => { await document.fonts.ready; await Promise.all(['400 16px Barlow', '500 16px Barlow', '600 16px Barlow', '700 16px Barlow', '600 16px "Barlow SC"', '700 16px "Barlow SC"'].map(x => document.fonts.load(x, "Dose 7,4 mL ≥ ≤ ≈")));
+    const faces = []; document.fonts.forEach(x => faces.push(x.family.replace(/["']/g, "") + " " + x.weight + " " + x.status));
+    return { faces: faces.sort(), corpo: getComputedStyle(document.body).fontFamily, h1: getComputedStyle(document.querySelector("header h1")).fontFamily, receita: getComputedStyle(document.getElementById("rxTexto")).fontFamily }; });
+  checa("identidade: seis letras embutidas e carregadas (Barlow 400 a 700, Barlow SC 600 e 700)", f.faces.join("|") === "Barlow 400 loaded|Barlow 500 loaded|Barlow 600 loaded|Barlow 700 loaded|Barlow SC 600 loaded|Barlow SC 700 loaded", f.faces.join("|"));
+  checa("identidade: o texto usa Barlow e os títulos Barlow SC, com a letra do sistema de reserva", /^"?Barlow"?,.*sans-serif$/.test(f.corpo) && /^"?Barlow SC"?,/.test(f.h1), f.corpo + " // " + f.h1);
+  checa("identidade: o texto da receita continua em letra de largura fixa", /mono/i.test(f.receita), f.receita);
+  checa("identidade: a página abre sem pedir nada à rede", pedidos.length === 0, pedidos.join(" "));
+  const semGlifo = await page.evaluate(() => { const usados = {}; const junta = t => { for (const c of String(t)) usados[c] = 1; };
+    MEDS.concat(ADULTO).forEach(m => junta(JSON.stringify(m))); const c = document.createElement("canvas").getContext("2d");
+    /* um caractere que a Barlow não tem precisa cair na letra do sistema com largura maior que zero (sem sumir) */
+    return Object.keys(usados).filter(ch => ch.charCodeAt(0) > 32 && !/[\u0300-\u036f]/.test(ch)).filter(ch => { c.font = '16px Barlow, sans-serif'; return !(c.measureText(ch).width > 0); }); });
+  checa("identidade: nenhum caractere dos medicamentos fica sem desenho", semGlifo.length === 0, semGlifo.join(" "));
+
+  /* Contraste nos dois temas */
+  const contraste = () => page.evaluate(() => {
+    const lum = c => { const v = c.match(/[\d.]+/g).slice(0, 3).map(x => { x /= 255; return x <= 0.03928 ? x / 12.92 : Math.pow((x + 0.055) / 1.055, 2.4); }); return 0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2]; };
+    const razao = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
+    const cor = v => { const e = document.createElement("i"); e.style.color = "var(" + v + ")"; document.body.appendChild(e); const r = getComputedStyle(e).color; e.remove(); return r; };
+    const pares = [["--text", "--card"], ["--text", "--bg"], ["--muted", "--card"], ["--muted", "--bg"], ["--cuid", "--card"], ["--accent", "--card"], ["--on-accent", "--accent"], ["--on-ink", "--ink"], ["--warn-text", "--warn-bg"], ["--danger-text", "--card"], ["--vo", "--vo-bg"], ["--im", "--im-bg"], ["--iv", "--iv-bg"], ["--text", "--accent-soft"], ["--text", "--card-2"], ["--ph", "--card"]];
+    const r = {}; pares.forEach(p => { r[p[0] + " sobre " + p[1]] = Math.round(razao(cor(p[0]), cor(p[1])) * 100) / 100; });
+    r["branco sobre --perigo"] = Math.round(razao("rgb(255,255,255)", cor("--perigo")) * 100) / 100;
+    r["faixa da via IV sobre o fundo"] = Math.round(razao(cor("--iv-bg"), cor("--bg")) * 100) / 100; r["faixa da via VO sobre o fundo"] = Math.round(razao(cor("--vo-bg"), cor("--bg")) * 100) / 100; r["faixa da via IM sobre o fundo"] = Math.round(razao(cor("--im-bg"), cor("--bg")) * 100) / 100;
+    return r; });
+  const fracos = r => Object.keys(r).filter(k => r[k] < (/faixa/.test(k) ? 3 : 4.5)).map(k => k + " " + r[k]);
+  for (const modo of ["#modoPed", "#modoAdu"]) { await page.click(modo); const r = await contraste(); checa("identidade: contraste no tema claro, " + modo, fracos(r).length === 0, fracos(r).join("; ")); }
+  await page.click("#tema");
+  for (const modo of ["#modoPed", "#modoAdu"]) { await page.click(modo); const r = await contraste(); checa("identidade: contraste no tema escuro, " + modo, fracos(r).length === 0, fracos(r).join("; ")); }
+  checa("identidade: no tema escuro a barra do navegador acompanha o cartão", (await page.evaluate(() => document.querySelector('meta[name="theme-color"]').content)) === "#141618");
+  await page.click("#tema");
+
+  /* A dose: número grande, unidade menor, texto igual */
+  await page.click("#modoPed"); await page.fill("#peso", "14"); await page.fill("#idade", "3"); await page.fill("#busca", "ceftriaxona"); await page.waitForTimeout(230);
+  if (!(await page.locator("#det h3").count())) await page.locator("#rol .it").first().click();
+  let d = await page.evaluate(() => { const v = document.querySelector("#det .dose-cx.calc .line.big .v"), n = v.querySelector(".num"), u = v.querySelector(".un"), c = document.querySelector("#det .card.med");
+    const freq = [].filter.call(document.querySelectorAll("#det .dose-cx .line .v"), x => x.textContent === "1x/dia")[0];
+    return { texto: v.textContent, num: n && n.textContent, un: u && u.textContent, filhos: v.childNodes.length, px: parseFloat(getComputedStyle(v).fontSize), pxUn: u ? parseFloat(getComputedStyle(u).fontSize) : 0, cor: getComputedStyle(v).color, tinta: getComputedStyle(c).color, classe: c.className, faixa: getComputedStyle(c).borderLeftWidth + " " + getComputedStyle(c).borderLeftColor, freq: freq ? freq.children.length : -1 }; });
+  checa("identidade: a dose calculada continua com o mesmo texto, partida em número e unidade", d.texto === "7,4 – 11,1 mL" && d.num === "7,4 – 11,1" && d.un === " mL" && d.filhos === 2, JSON.stringify(d));
+  checa("identidade: no computador a dose tem 60 px ou mais, na cor do texto, e a unidade é menor", d.px >= 60 && d.cor === d.tinta && d.pxUn < d.px * 0.6, JSON.stringify(d));
+  checa("identidade: valor que não é número + unidade (1x/dia) fica inteiro", d.freq === 0, String(d.freq));
+  checa("identidade: cartão de remédio IV tem a faixa lateral de 8 px na cor da via", /\br-iv\b/.test(d.classe) && /^8px rgb\(111, 47, 150\)$/.test(d.faixa), d.classe + " / " + d.faixa);
+  const vias = await page.evaluate(() => { const r = {}; MEDS.concat(ADULTO).forEach(m => { const c = cartao(m, 20, 6, true), v = c.querySelector("h3 .via"); const k = (/\bvia (\w+)/.exec(v.className) || [, "nenhuma"])[1]; const tem = (/\br-(\w+)/.exec(c.className) || [, "nenhuma"])[1]; if (k !== tem) r[m.nome] = k + "≠" + tem; }); return Object.keys(r).map(n => n + " " + r[n]); });
+  checa("identidade: em todos os cartões a faixa lateral é a da via do título", vias.length === 0, vias.slice(0, 5).join("; "));
+
+  /* Nenhum texto muda: o mesmo cartão, com e sem a divisão do valor, para todos os itens e vários pesos */
+  const dif = await page.evaluate(() => { const fora = [], pesos = [[4, 0.3], [14, 3], [32, 9], [70, 40]], original = window.partirValor, rotulo = window.rotuloCaixa; let partidos = 0, vistos = 0;
+    ["ped", "adu"].forEach(modo => { trocarModo(modo); (modo === "ped" ? MEDS : ADULTO).forEach(m => pesos.forEach(pw => {
+      const a = cartao(m, pw[0], pw[1], true); window.partirValor = window.rotuloCaixa = () => {}; const b = cartao(m, pw[0], pw[1], true); window.partirValor = original; window.rotuloCaixa = rotulo; vistos++;
+      partidos += a.querySelectorAll(".v .num").length;
+      [].forEach.call(a.querySelectorAll(".v"), v => { if (v.querySelector(".num") && (v.children.length !== 2 || !/^\s/.test(v.querySelector(".un").textContent) || !v.querySelector(".num").textContent)) fora.push(m.nome + ": valor mal partido"); });
+      if (a.textContent !== b.textContent || b.querySelector(".num") || b.querySelector(".kq")) fora.push(m.nome + " " + pw[0] + " kg"); })); });
+    trocarModo("ped"); return { fora: fora, partidos: partidos, vistos: vistos }; });
+  checa("identidade: o texto de todos os cartões é igual com e sem a divisão do valor e do rótulo (" + dif.vistos + " cartões, " + dif.partidos + " valores partidos)", dif.fora.length === 0 && dif.vistos > 1500 && dif.partidos > 1000, dif.fora.slice(0, 5).join("; ") + " " + dif.vistos + "/" + dif.partidos);
+
+  /* Unidade nunca muda de caixa: o rótulo fica em maiúsculas só até o primeiro número ou parêntese (mcg, mL e mEq ficam como foram escritos) */
+  const cx = await page.evaluate(() => {
+    const UN = /(^|[^A-Za-zÀ-ÿ])(mcg|mg|µg|kg|mL|ml|dL|mEq|mmol|mOsm|mmHg)(?![A-Za-zÀ-ÿ])|\d\s*(g|h|L|min)(?![A-Za-zÀ-ÿ])/, fora = {}; let vistos = 0, kq = 0;
+    const varre = (raiz, onde) => { const w = document.createTreeWalker(raiz, NodeFilter.SHOW_TEXT); let n;
+      while ((n = w.nextNode())) { const t = n.nodeValue; if (UN.test(t) && getComputedStyle(n.parentElement).textTransform !== "none") fora[t.trim().slice(0, 50)] = onde; } };
+    const host = document.createElement("div"); host.id = "det"; document.body.appendChild(host);   // fora da lista, que é refeita a cada troca de modo
+    [["ped", MEDS], ["adu", ADULTO]].forEach(x => { trocarModo(x[0]); varre(document.body, "tela " + x[0]);
+      x[1].forEach(m => [[14, 3], [70, 40]].forEach(pw => { const c = cartao(m, pw[0], pw[1], true); host.appendChild(c); varre(c, m.nome); kq += c.querySelectorAll(".k .kq").length; vistos++; host.removeChild(c); })); });
+    ESCALAS.forEach(e => { const c = cartaoEscala(e); host.appendChild(c); varre(c, e.nome); host.removeChild(c); });
+    host.remove(); trocarModo("ped");
+    return { fora: Object.keys(fora).map(k => k + " [" + fora[k] + "]"), vistos: vistos, kq: kq }; });
+  checa("identidade: nenhuma unidade (mcg, mg, mL, mEq…) aparece em maiúsculas, em nenhum cartão, escala ou tela (" + cx.vistos + " cartões)", cx.fora.length === 0 && cx.vistos > 900 && cx.kq > 100, cx.fora.length + " textos: " + cx.fora.slice(0, 6).join("; "));
+  await page.click("#modoAdu"); await page.fill("#peso", "70"); await page.fill("#busca", "noradrenalina"); await page.waitForTimeout(230);
+  if (!(await page.locator("#det h3").count())) await page.locator("#rol .it").first().click();
+  const rk = await page.evaluate(() => { const ks = [].slice.call(document.querySelectorAll("#det .dose-cx .line .k")), tt = e => e ? getComputedStyle(e).textTransform : "?";
+    const k = ks.filter(x => /^Faixa \(/.test(x.textContent))[0], lb = document.querySelector("#det .dose-cx .line label.k"), lp = document.querySelector('label[for="peso"]');
+    const q = e => e && e.querySelector(".kq");
+    return { k: k && [k.textContent, k.firstChild.nodeValue, q(k) && q(k).textContent, tt(k), tt(q(k))], lb: lb && [lb.textContent, q(lb) && q(lb).textContent, tt(lb), tt(q(lb)), !!document.getElementById(lb.htmlFor)],
+      lp: [lp.textContent, q(lp) && q(lp).textContent, tt(lp), tt(q(lp))] }; });
+  checa("identidade: rótulo com dose: maiúsculas só no nome, a dose e a unidade como foram escritas", JSON.stringify(rk.k) === JSON.stringify(["Faixa (0,05–1 mcg/kg/min)", "Faixa ", "(0,05–1 mcg/kg/min)", "uppercase", "none"]), JSON.stringify(rk.k));
+  checa("identidade: o rótulo do campo da dose desejada segue ligado ao campo, com a unidade como foi escrita", JSON.stringify(rk.lb) === JSON.stringify(["Dose desejada (mcg/kg/min)", "(mcg/kg/min)", "uppercase", "none", true]), JSON.stringify(rk.lb));
+  checa("identidade: no cabeçalho, 'Peso (kg)' mantém o kg em minúsculas", JSON.stringify(rk.lp) === JSON.stringify(["Peso (kg)", "(kg)", "uppercase", "none"]), JSON.stringify(rk.lp));
+
+  /* Infusão: a dose digitada reescreve a saída, que fica inteira */
+  await page.click("#modoAdu"); await page.fill("#peso", "70"); await page.fill("#busca", "noradrenalina"); await page.waitForTimeout(230);
+  if (!(await page.locator("#det h3").count())) await page.locator("#rol .it").first().click();
+  const saida = () => page.evaluate(() => { const v = document.querySelector("#det .dose-cx.inf input.dose").closest(".line").querySelector(".v"); return { t: v.textContent, filhos: v.children.length }; });
+  await page.fill("#det .dose-cx.inf input.dose", "0,3"); const s1 = await saida(); await page.fill("#det .dose-cx.inf input.dose", "0,5"); const s2 = await saida();
+  checa("identidade: na infusão a vazão da dose digitada aparece inteira e muda com a dose", s1.t === "19,7 mL/h" && s2.t === "32,8 mL/h" && s1.filhos === 0 && s2.filhos === 0, JSON.stringify([s1, s2]));
+  const faixa = await page.evaluate(() => { const v = document.querySelector("#det .dose-cx.inf .line.big .v"); return { t: v.textContent, num: (v.querySelector(".num") || {}).textContent, px: parseFloat(getComputedStyle(v).fontSize) }; });
+  checa("identidade: a faixa de vazão da infusão tem 36 px ou mais", faixa.t === "3,3 – 65,6 mL/h" && faixa.num === "3,3 – 65,6" && faixa.px >= 36, JSON.stringify(faixa));
+
+  /* Aviso clínico sólido */
+  await page.click("#modoPed"); await page.fill("#peso", "14"); await page.fill("#idade", "3"); await page.fill("#busca", "ceftriaxona"); await page.waitForTimeout(230);
+  if (!(await page.locator("#det h3").count())) await page.locator("#rol .it").first().click();
+  const av = await page.evaluate(() => { const t = document.querySelector("#det .tag.warn"); const e = getComputedStyle(t); return { txt: t.textContent, fundo: e.backgroundColor, cor: e.color, px: parseFloat(e.fontSize), peso: e.fontWeight }; });
+  checa("identidade: o aviso do cartão é uma etiqueta amarela sólida com texto escuro", /nunca vai na veia/.test(av.txt) && av.fundo === "rgb(255, 214, 10)" && av.cor === "rgb(22, 18, 0)" && av.px >= 13 && +av.peso >= 600, JSON.stringify(av));
+
+  /* Capa só no celular; sem estouro lateral em nenhuma largura */
+  checa("identidade: no computador a tela inicial não repete a marca", await page.evaluate(() => { trocarModo("adu"); document.getElementById("busca").value = ""; document.getElementById("busca").dispatchEvent(new Event("input", { bubbles: true })); return true; }) && (await page.waitForTimeout(230), await page.evaluate(() => { const c = document.querySelector(".casa .capa"); return !!c && getComputedStyle(c).display === "none"; })));
+  await page.close();
+  for (const larg of [320, 390, 1024, 1366]) {
+    const q = await browser.newPage({ viewport: { width: larg, height: 800 }, colorScheme: "light" }); q.setDefaultTimeout(8000);
+    await q.goto("file://" + path.resolve(__dirname, "..", "index.html")); await q.evaluate(() => document.fonts.ready);
+    await q.click("#modoAdu"); await q.waitForTimeout(120);
+    const ini = await q.evaluate(() => { const c = document.querySelector(".casa .capa"); return { sw: document.documentElement.scrollWidth, capa: c ? getComputedStyle(c).display : "sem", txt: c ? c.textContent : "", logo: c && c.querySelector("svg.logo") ? c.querySelector("svg.logo").getBoundingClientRect().width : 0, primeiro: c && c === document.querySelector(".casa").firstElementChild }; });
+    checa("identidade: tela inicial sem estouro lateral em " + larg + " px", ini.sw <= larg, String(ini.sw));
+    if (larg < 980) checa("identidade: no celular (" + larg + " px) a tela inicial abre com a marca, o nome e a data da revisão", ini.capa !== "none" && ini.primeiro && /^Dose e Condutarevisadas em \d\d\/\d\d\/\d{4}$/.test(ini.txt) && ini.logo >= 30, JSON.stringify(ini));
+    await q.evaluate(() => { trocarModo("ped"); document.getElementById("peso").value = "14"; document.getElementById("peso").dispatchEvent(new Event("input", { bubbles: true })); document.getElementById("idade").value = "3"; document.getElementById("idade").dispatchEvent(new Event("input", { bubbles: true })); abrirItem(MEDS.filter(x => /^Sulfametoxazol/.test(x.nome))[0]); });
+    await q.waitForTimeout(200);
+    const cart = await q.evaluate(() => { const v = document.querySelector("#det .dose-cx.calc .line.big .v"), h = document.querySelector("#det h3"), c = document.querySelector("#det .card.med").getBoundingClientRect(); return { sw: document.documentElement.scrollWidth, h3: h ? h.childNodes[0].data : null, px: v ? parseFloat(getComputedStyle(v).fontSize) : 0, dentro: v ? v.getBoundingClientRect().right <= c.right + 0.5 : false }; });
+    checa("identidade: cartão de nome longo sem estouro lateral em " + larg + " px, com a dose dentro do cartão", cart.sw <= larg && /^Sulfametoxazol/.test(cart.h3 || "") && cart.dentro, JSON.stringify(cart));
+    if (larg < 980) checa("identidade: no celular (" + larg + " px) a dose tem 52 px ou mais", cart.px >= 52, String(cart.px));
+    await q.close();
+  }
+  checa("identidade sem erro de JavaScript", erros.length === 0, erros.join(" | "));
+}
+
+const testes = [testeBase, testePS, testeConduta, testeMarcar, testeReceitaAdulto, testeDesempenho, testeFase2Dados, testeFase2Tela, testeFase2Emergencia, testeRevisaoFinal, testeDengue, testeRedesenho, testeRevisaoRedesenho, testeGruposAdulto, testeTema, testeReceitaPartes, testeNovoPaciente, testePendencias, testeMarcas, testeRevisaoE1, testeEscalas, testeMedsE2, testeRevisaoE2, testeNomeIcone, testeCriticos, testeEntradas, testeInfusoesTeto, testeEscalasCoerencia, testeDosesMedias, testeReceitaEditada, testeRevisao2, testeLote1, testeLote2, testeLote3, testeLote4, testeLote5, testeLote6, testeLote7, testeLote8, testeLote9, testeLote10, testeLote11, testeLote12, testeRevisaoGeral, testeInterface, testeVoltar, testeIdentidade]
   .filter(t => !process.env.SO || process.env.SO.split(",").indexOf(t.name) >= 0);   // SO=testeX,testeY roda só esses
+
+/* Os testes conferem o que está escrito, não a caixa que o CSS aplica: rótulos e botões em maiúsculas são só aparência
+   (text-transform), e innerText devolveria "DOSE" onde o texto é "Dose", o que faria uma checagem de ausência passar sem conferir nada.
+   Aqui a leitura de innerText desliga a caixa do elemento lido, só durante a leitura; a aparência (rótulo em maiúsculas,
+   unidade que nunca muda de caixa) é conferida à parte, em testeIdentidade, pelo estilo calculado. */
+function lerComoEscrito() {
+  const nativo = Object.getOwnPropertyDescriptor(HTMLElement.prototype, "innerText");
+  Object.defineProperty(HTMLElement.prototype, "innerText", { configurable: true, enumerable: true, set: nativo.set, get: function () {
+    if (!document.getElementById("__caixa")) { const s = document.createElement("style"); s.id = "__caixa"; s.textContent = "[data-caixa],[data-caixa] *{text-transform:none!important}"; document.documentElement.appendChild(s); }
+    this.setAttribute("data-caixa", ""); try { return nativo.get.call(this); } finally { this.removeAttribute("data-caixa"); } } });
+}
 
 (async () => {
   const browser = await chromium.launch();
+  const novoContexto = browser.newContext.bind(browser);
+  browser.newContext = async o => { const c = await novoContexto(o); await c.addInitScript(lerComoEscrito); return c; };   // newPage também passa por aqui
+  /* locator.innerText() roda num mundo isolado do Playwright, onde a troca acima não vale: passa a ler na própria página. */
+  { const pg = await browser.newPage(), L = Object.getPrototypeOf(pg.locator("html")); await pg.close();
+    L.innerText = function () { return this.evaluate(e => e.innerText); };
+    L.allInnerTexts = function () { return this.evaluateAll(es => es.map(e => e.innerText)); }; }
   for (const t of testes) {
     try { await t(browser); } catch (e) { falhas.push(t.name + ": exceção — " + e.message.split("\n")[0] + (process.env.PILHA ? " @ " + (e.stack.match(/app\.test\.js:\d+/g) || []).join(" ") : "")); total++; }
   }
