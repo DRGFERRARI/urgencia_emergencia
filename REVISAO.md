@@ -1342,3 +1342,39 @@ Não verificado em fonte:
 
 - Idade exata para as apresentações de uso adulto da acetilcisteína (a bula só diz "uso adulto"; o app adota 12 anos).
 - Safari e iPhone real (os testes rodam em Chromium).
+
+# Nova interface (22/12/2026)
+
+Pedido de Gabriel: explorar melhorias de interface que juntem estética e praticidade. Ele viu a comparação e o protótipo e escolheu "Tudo, com realce suave". Desenho em `docs/superpowers/specs/2026-12-21-nova-interface-design.md`. Nenhuma dose, cálculo ou texto clínico mudou.
+
+## O que mudou
+
+- Cartão: a dose fica num quadro claro logo abaixo do nome; indicação e nomes comerciais vêm depois dos botões.
+- Celular: o topo caiu de 289 para 119 px e a dose da ceftriaxona subiu de 715 para 345 px (tela simulada de 440 × 800). Abas embaixo, com a Receita e o número de itens.
+- Busca: primeiro o item de 1ª escolha e os que têm o nome digitado; depois, em seção própria, os que só citam o termo. Sugere nomes parecidos e aponta o item que só existe na outra aba.
+- Tela inicial com classes em blocos e Fixados. Tecla / e Esc no computador.
+- Voltar do navegador desfaz a última navegação.
+- Adulto: "gripe" não achava nada e "influenza" abria a rifampicina; agora trazem o oseltamivir. "Ampicilina" abria a associação com sulbactam; agora abre a ampicilina.
+
+## Revisão independente
+
+Três revisões: do protótipo, da implementação e das correções. Corrigido:
+
+- Protótipo: nome parecido abria sozinho; cartão colado ao item errado no celular; a aba Receita trocava Pediatria por Adulto; barra da Ficha sobre os botões.
+- Implementação: fechar a receita ou um cartão no celular podia abrir o cartão de outro medicamento, e voltar depois de "Novo" reabria cartão do paciente anterior. O histórico foi reescrito.
+- Correções: 4.058 passos sorteados sem cartão errado. Ficou um "voltar" sem efeito no computador e item que só cita o termo abrindo sozinho no celular; os dois foram corrigidos depois dessa revisão e têm teste.
+
+## Testes
+
+- `testeInterface` e `testeVoltar`, 77 verificações. De 12 defeitos plantados de propósito, 11 são pegos; o que escapa (rolagem ao voltar) o navegador já restaura sozinho.
+- 701 cartões comparados com a versão anterior em 6 combinações de peso e idade: nenhuma diferença de texto, dose ou botão.
+- 2.144 buscas comparadas com a versão anterior: nenhum item perdido; só "ampicilina" e "influenza", no Adulto, abrem outro item, como descrito acima.
+- Testes antigos ajustados à tela nova (cliques nas classes em blocos e na aba Receita).
+- Suíte inteira: 851 verificações.
+
+## Ficou como está
+
+- "Intubação" no Adulto abre o metaraminol, antes de fentanil e etomidato, como já era. A ordem é decisão médica.
+- O desenho da Ficha não mudou.
+
+Não verificado: Safari e iPhone real, inclusive o gesto de voltar (os testes rodam em Chromium).
