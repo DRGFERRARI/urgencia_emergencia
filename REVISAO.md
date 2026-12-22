@@ -1426,3 +1426,7 @@ Segunda revisão, só das correções (1.384 buscas de novo, 4.094 prefixos digi
 ## Uso no computador
 
 Conferido em 1366 × 768: peso, idade e busca pelo teclado (Tab, setas, Enter, / e Esc), Ficha com o texto ao lado e botão Copiar. O app não tem impressão: receita e ficha são copiadas para o prontuário. No navegador ficam guardados só o tema e os itens fixados; nada do paciente. O código não usa recursos recentes de JavaScript (deve abrir em Chrome e Edge antigos; não testado neles).
+
+## Contato para relatar erro (22/12/2026)
+
+O rodapé ganhou o e-mail que Gabriel indicou para os colegas relatarem erro ou sugestão, com link que abre a mensagem já com o assunto. Ele foi avisado de que o endereço fica público no site. `testeColegas` ganhou 1 verificação. Suíte inteira: 905.

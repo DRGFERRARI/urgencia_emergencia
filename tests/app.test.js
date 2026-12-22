@@ -4944,6 +4944,8 @@ async function testeColegas(browser) {
   /* Rodapé */
   const rod = await p.evaluate(() => { const f = document.querySelector("footer"), a = f.querySelector("a"); return { t: f.innerText, href: a && a.getAttribute("href"), alvo: a && a.target, vis: f.getBoundingClientRect().height > 0, cab: (document.querySelector("h1 small") || {}).textContent }; });
   checa("colegas: o rodapé mostra o nome, a data da revisão (a mesma do cabeçalho) e o link do registro", rod.vis && /Dose e Conduta/.test(rod.t) && rod.href === "https://github.com/DRGFERRARI/urgencia_emergencia/blob/main/REVISAO.md" && rod.alvo === "_blank" && /revisadas em (\d\d\/\d\d\/\d{4})/.test(rod.t) && rod.t.match(/revisadas em (\d\d\/\d\d\/\d{4})/)[1] === (rod.cab.match(/(\d\d\/\d\d\/\d{4})/) || [])[1], JSON.stringify(rod).slice(0, 300));
+  const ct = await p.evaluate(() => { const a = document.getElementById("contato"), u = a && new URL(a.href); return a ? { prot: u.protocol, para: decodeURIComponent(u.pathname), as: u.searchParams.get("subject"), txt: a.textContent, rod: !!a.closest("footer"), alt: a.getBoundingClientRect().height, larg: document.documentElement.scrollWidth <= window.innerWidth } : null; });
+  checa("colegas: o rodapé traz o contato para relatar erro, com o mesmo endereço no texto e no link", ct && ct.prot === "mailto:" && ct.para === ct.txt && /^[^@\s]+@[^@\s]+\.[a-z]+$/.test(ct.txt) && ct.as === "Dose e Conduta: erro ou sugestão" && ct.rod && ct.alt > 0 && ct.larg && /Achou um erro/.test(rod.t), JSON.stringify(ct));
   checa("colegas: sem erro de JavaScript", m.erros.length === 0, m.erros.join(" | "));
   await p.close();
 }
