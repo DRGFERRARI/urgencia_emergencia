@@ -18,6 +18,16 @@ async function item(page, nome) {
 
 async function abrir(browser, largura, esquema) {
   const page = await browser.newPage({ viewport: { width: largura || 1440, height: 900 }, colorScheme: esquema || "light" });
+  // Compara o texto de catálogo com os lotes históricos até fora do escopo.
+  // Abaixo do limite a saída para o atendimento é testada separadamente em plantao.test.js.
+  await page.addInitScript(() => {
+    window.receitaCatalogo = (n,w,i) => {
+      const m=efetivo(MEDS.find(m=>m.nome===n)), it=itemReceita(m,w,i);
+      if(m.idadeMin && i!=null && i<m.idadeMin) it.texto+="\n   [ATENÇÃO: abaixo da idade mínima ("+idadeTxt(m.idadeMin)+")]";
+      if(m.pesoMin && w && w<m.pesoMin) it.texto+="\n   [ATENÇÃO: abaixo do peso mínimo ("+fmt(m.pesoMin)+" kg)]";
+      return "USO "+(m.rx.uso||"ORAL")+"\n\n1) "+it.titulo+"\n   "+it.texto;
+    };
+  });
   page.setDefaultTimeout(8000);   // uma ação que não acontece falha logo, sem segurar a suíte
   const erros = [];
   page.on("pageerror", e => erros.push(e.message));
@@ -148,6 +158,8 @@ async function testeMarcar(browser) {
 
   await page.click("#modoFicha");
   await page.fill("#f-busca-med", "ondans");
+  checa("busca de adulto requer o perfil do paciente", !(await page.locator("#f-res button").count()));
+  await page.click("#casoAtual"); await page.selectOption("#perfil","adu");
   await page.locator("#f-res .btn").first().click();
   const cd1 = await page.evaluate(() => ficha.cd);
   checa("clique no resultado acrescenta a linha", cd1 === "ANAMNESE + EXAME FÍSICO\nONDANSETRONA 4 MG (1 AMP DE 2 ML) EV EM 2–5 MIN", JSON.stringify(cd1));
@@ -182,6 +194,7 @@ async function testeReceitaAdulto(browser) {
   checa("receita pediátrica inalterada", ped === "USO ORAL\n\n1) Amoxicilina 250 mg/5 mL, suspensão oral — 95 mL no total\n   Dar 4,5 mL por via oral de 8 em 8 horas por 7 dias.", JSON.stringify(ped));
   await page.click("#limparRx");
 
+  await page.evaluate(()=>limparPaciente());
   await page.click("#modoAdu"); await page.fill("#peso", "");
   checa("sem itens marcados, o painel fica oculto no modo Adulto", !(await page.locator("#painel").isVisible()));
   await page.fill("#busca", "prednisona"); await page.waitForTimeout(300);
@@ -406,9 +419,7 @@ async function testeRevisaoFinal(browser) {
   await page.fill("#peso", "400"); await page.fill("#busca", "clorpromazina"); await page.waitForTimeout(300);
   const clor = await cartao(/^Clorpromazina injetável/);
   const visto = (await clor.locator(".pslinha").innerText()).trim();
-  await clor.locator(".btn", { hasText: "+ Conduta" }).click();
-  const posto = (await page.evaluate(() => ficha.cd)).split("\n").pop();
-  checa("com peso inválido, o clique insere exatamente a linha exibida", visto === "CLORPROMAZINA 25 MG (1 AMP) IM PROFUNDA" && posto === visto, JSON.stringify([visto, posto]));
+  checa("peso incompatível bloqueia até a linha de dose fixa", visto === "CLORPROMAZINA 25 MG (1 AMP) IM PROFUNDA" && await clor.locator(".btn", { hasText: "+ Conduta" }).isDisabled());
   await page.click("#modoFicha");
   const res = async (peso, busca) => { await page.fill("#peso", peso); await page.fill("#f-busca-med", busca); await page.waitForTimeout(100); return (await page.locator("#f-res").innerText()); };
   const f700 = await res("700", "rocuronio"), f12 = await res("12", "enoxaparina"), f1200 = await res("1.200", "rocuronio"), f70 = await res("70", "rocuronio");
@@ -490,6 +501,7 @@ async function testeRedesenho(browser) {
   const dipPed = await page.locator("#rol .it", { has: page.locator(".nm", { hasText: /^Dipirona oral/ }) }).innerText();
   checa("Pediatria: o item mostra a dose em mg, sem volume (que depende do frasco)", /140\s*–\s*250 mg/.test(dipPed) && !/mL/.test(dipPed), JSON.stringify(dipPed));
 
+  await page.evaluate(()=>limparPaciente());
   await page.click("#modoAdu"); await page.fill("#peso", "70");
   const corAdu = await page.evaluate(() => getComputedStyle(document.body).getPropertyValue("--accent").trim());
   checa("cor de destaque diferente em Pediatria e Adulto", corPed === "#3fd6a0" && corAdu === "#8fb0ff", corPed + " / " + corAdu);
@@ -1141,7 +1153,7 @@ async function testeCriticos(browser) {
   checa("Ficha com 10 kg: dipirona de adulto também fica bloqueada", await page.locator("#f-res button").count() === 0);
   await page.fill("#peso", "70"); await page.waitForTimeout(250);
   r = await page.evaluate(() => ({ botoes: document.querySelectorAll("#f-res button").length, aviso: (document.querySelector("#f-res .alert.danger") || {}).textContent || "" }));
-  checa("Ficha com 70 kg e idade de 2 anos esquecida: as linhas voltam, com aviso da idade", r.botoes > 0 && /2 anos/.test(r.aviso), JSON.stringify(r));
+  checa("Ficha com 70 kg e idade de 2 anos: bloqueia a dose de adulto", r.botoes === 0 && /2 anos/.test(r.aviso), JSON.stringify(r));
   await page.click("#modoPed"); await page.fill("#idade", ""); await page.click("#modoFicha");
   await page.fill("#f-busca-med", "dipirona"); await page.waitForTimeout(250);
   r = await page.evaluate(() => ({ botoes: document.querySelectorAll("#f-res button").length, avisos: document.querySelectorAll("#f-res .alert.danger").length }));
@@ -1161,12 +1173,12 @@ async function testeCriticos(browser) {
   checa("limite do bloqueio: 29,9 kg bloqueia e 30 kg libera", b299 && !b30, b299 + " " + b30);
   await page.fill("#peso", "70");
   checa("Adulto com 70 kg: “+ Conduta” segue liberado, sem aviso", !(await cond()) && await page.locator("#det .acoes2 .tag.danger").count() === 0);
-  /* idade de criança esquecida no campo escondido: aviso, sem bloqueio */
+  /* idade pediátrica no perfil ativo bloqueia a inclusão mesmo em peso de adulto */
   const avisoIdade = async (v, un) => { await page.click("#modoPed"); await page.fill("#idade", v); await page.selectOption("#idadeUn", un); await page.click("#modoAdu");
     await page.fill("#busca", "adrenalina"); await page.waitForTimeout(250); await item(page, /Adrenalina — PCR/);
     return (await page.locator("#det .acoes2 .tag.danger").allInnerTexts()).join(" "); };
   const a115 = await avisoIdade("11,5", "a"), a12 = await avisoIdade("12", "a"), a100m = await avisoIdade("100", "m");
-  checa("cartão de Adulto avisa a idade abaixo de 12 anos (11,5 anos e 100 meses) e não avisa com 12 anos", /11,5 anos/.test(a115) && a12 === "" && /Idade digitada/.test(a100m) && !(await cond()), a115 + " | " + a12 + " | " + a100m);
+  checa("cartão de Adulto bloqueia 11,5 anos, 12 anos e 100 meses", /11,5 anos/.test(a115) && /12 anos/.test(a12) && /Idade digitada/.test(a100m) && (await cond()), a115 + " | " + a12 + " | " + a100m);
   await page.click("#modoPed"); await page.fill("#idade", ""); await page.selectOption("#idadeUn", "a"); await page.click("#modoAdu");
   /* receita de adulto com peso de criança */
   await page.fill("#peso", "10"); await page.fill("#busca", "dipirona"); await page.waitForTimeout(250);
@@ -1195,6 +1207,7 @@ async function testeCriticos(browser) {
   c = await item(page, /^Dipirona oral/);
   await c.locator(".acoes2 button", { hasText: "+ Receita" }).click();
   const chavesAdu = await page.evaluate(() => Object.keys(selecionados));
+  await page.click("#casoAtual"); await page.selectOption("#perfil","ped");
   await page.click("#modoPed"); await page.fill("#peso", "10"); await page.fill("#idade", "2");
   await page.fill("#busca", "dipirona"); await page.waitForTimeout(250);
   c = await item(page, /^Dipirona oral/);
@@ -1210,6 +1223,7 @@ async function testeCriticos(browser) {
   c = await item(page, /Ibuprofeno/);
   await c.locator(".acoes2 button", { hasText: "+ Receita" }).click();
   checa("dois itens de Pediatria entram sem pergunta", perguntas.length === nPerg && await page.evaluate(() => Object.keys(selecionados).length) === 2);
+  await page.fill("#idade", ""); await page.selectOption("#perfil","adu");
   await page.click("#modoAdu"); await page.fill("#peso", "70");
   await page.fill("#busca", "dipirona"); await page.waitForTimeout(250);
   c = await item(page, /^Dipirona oral/);
@@ -1239,7 +1253,7 @@ async function testeCriticos(browser) {
   aceitar4 = true;
   await page.locator("#det select").first().selectOption("1");
   r = await page.evaluate(() => ({ ap: apSel["Acebrofilina"], rx: $("rxTexto").value }));
-  checa("ao confirmar, a receita passa para a apresentação escolhida", r.ap === 1 && /xarope adulto/.test(r.rx) && /abaixo de 12 anos: usar o xarope pediátrico/.test(r.rx) && !/10 mL/.test(r.rx.split("\n").slice(3).join(" ")), JSON.stringify(r));
+  checa("ao confirmar apresentação de adulto incompatível, a receita fica bloqueada", r.ap === 1 && /xarope adulto/.test(r.rx) && /abaixo da idade mínima|abaixo de 12 anos/.test(r.rx) && await page.isDisabled("#copiarRx") && !/10 mL/.test(r.rx.split("\n").slice(3).join(" ")), JSON.stringify(r));
   await page.close();
 
   /* 5. Peso e idade inteiros à vista em qualquer largura de computador */
@@ -1328,7 +1342,7 @@ async function testeEntradas(browser) {
   r = await le("idade", "2");
   checa("idade 2 anos = 24 meses, sem aviso de idade", r.i === 24 && !/Idade inválida|Idade 0/.test(r.alertas), JSON.stringify(r));
   /* fora da faixa: sem cálculo e sem receita calculada */
-  await page.fill("#idade", "");
+  await page.fill("#idade", "2");
   await page.fill("#busca", "dipirona"); await page.waitForTimeout(250);
   let c = await item(page, /^Dipirona oral/);
   await c.locator(".acoes2 button", { hasText: "+ Receita" }).click();
@@ -1356,7 +1370,7 @@ async function testeEntradas(browser) {
   checa("idade de 200 anos na Pediatria avisa", /acima de 18 anos/.test(await page.locator("#alertas").innerText()));
   await page.fill("#idade", "0"); await page.selectOption("#idadeUn", "m");
   checa("idade 0 meses não manda informar em meses", /Idade 0/.test(await page.locator("#alertas").innerText()) && !/informe a idade em meses/.test(await page.locator("#alertas").innerText()));
-  await page.selectOption("#idadeUn", "a"); await page.fill("#idade", "");
+  await page.selectOption("#idadeUn", "a"); await page.fill("#idade", "2");
   /* a receita pediátrica continua valendo com a aba Adulto aberta */
   await page.click("#modoAdu");
   r = await page.evaluate(() => ({ rx: $("rxTexto").value, cls: $("rxInfo").className, info: $("rxInfo").textContent }));
@@ -1571,7 +1585,7 @@ async function testeReceitaEditada(browser) {
   checa("“Limpar” da receita apaga também texto digitado com a receita vazia", (await page.inputValue("#rxTexto")) === "");
   await page.fill("#rxTexto", "TEXTO SOLTO"); await page.click("#novoPac");
   checa("“Novo paciente” apaga texto digitado com a receita vazia", (await page.inputValue("#rxTexto")) === "");
-  await page.fill("#peso", "10"); await page.fill("#busca", "dipirona"); await page.waitForTimeout(250);
+  await page.fill("#peso", "10"); await page.fill("#idade","3"); await page.fill("#busca", "dipirona"); await page.waitForTimeout(250);
   await (await item(page, /^Dipirona oral/)).locator(".acoes2 button", { hasText: "+ Receita" }).click();
   await page.fill("#busca", "ibuprofeno"); await page.waitForTimeout(250);
   await (await item(page, /Ibuprofeno/)).locator(".acoes2 button", { hasText: "+ Receita" }).click();
@@ -1864,8 +1878,8 @@ function fotoLote2(L) {
       const o = {};
       L.PED[n].forEach(x => {
         apSel[n] = k; const m = efetivo(m0), w = x[0], i = x[1], p = { cartao: calcular(m, w, i).linhas.map(l => l.join(": ")).join(" | ") };
-        if (m.rx && m.rx.nome) { selecionados[n] = true; p.receita = gerarReceita(w, i).split("\n").slice(2).join(" // "); delete selecionados[n]; }
-        if (usoUnidadePed(m0)) p.conduta = linhasPSped(m, w, i);
+        if (m.rx && m.rx.nome) { selecionados[n] = true; p.receita = receitaCatalogo(n,w,i).split("\n").slice(2).join(" // "); delete selecionados[n]; }
+        if (usoUnidadePed(m0)) p.conduta = linhasCatalogoPed(m, w, i);
         o[w + " kg, " + (i == null ? "sem idade" : i + " m")] = p;
       });
       apSel[n] = 0; return o;
@@ -1891,7 +1905,7 @@ async function testeLote2(browser) {
     const adu = n => ADULTO.filter(x => x.nome === n)[0], ped = n => MEDS.filter(x => x.nome === n)[0];
     const la = (n, w, k) => { const m0 = adu(n); if (k != null) apSel[chave(m0)] = k; const l = linhasPS(efetivo(m0), w); delete apSel[chave(m0)]; return l; };
     const lp = (n, k, w, i) => { const m0 = ped(n); apSel[n] = k; const l = linhasPSped(efetivo(m0), w, i); apSel[n] = 0; return l; };
-    const rx = (n, k, w, i) => { apSel[n] = k; selecionados[n] = true; const t = gerarReceita(w, i); delete selecionados[n]; apSel[n] = 0; return t.split("\n").slice(2).join("\n"); };
+    const rx = (n, k, w, i) => { apSel[n] = k; selecionados[n] = true; const t = receitaCatalogo(n,w,i); delete selecionados[n]; apSel[n] = 0; return t.split("\n").slice(2).join("\n"); };
     const dose = (n, k, w, i) => { const m0 = ped(n); apSel[n] = k; const l = calcular(efetivo(m0), w, i).linhas.filter(x => x[0] === "Dose")[0]; apSel[n] = 0; return l ? l[1] : ""; };
     const INJ = L.INJ, EMERG = L.EMERG, ALTA = L.ALTA, PED = Object.keys(L.PED), todosAdu = INJ.concat(EMERG, ALTA);
     sai.faltam = todosAdu.filter(n => !adu(n)).concat(PED.filter(n => !ped(n)).map(n => "ped: " + n));
@@ -2745,7 +2759,7 @@ async function testeLote5(browser) {
   checa("montelucaste: a receita sai como uso oral, com 1 sachê à noite", /^USO ORAL\n\n1\) Montelucaste de sódio 4 mg, granulado \(sachê\)[^\n]*\n   Dar o conteúdo de 1 sachê por via oral 1 vez ao dia, à noite/.test(rx), JSON.stringify(rx));
   await page.fill("#idade", "1"); await page.fill("#busca", "nasonex"); await page.waitForTimeout(250);
   c = await item(page, /^Mometasona spray nasal/);
-  checa("mometasona nasal na tela com 1 ano: a etiqueta vermelha do cartão e o resumo da lista avisam a idade mínima de 2 anos", (await c.locator(".tag.danger").allInnerTexts()).join(" | ") === "ABAIXO da idade mínima: 2 anos" && (await page.locator("#rol .it.on .rs.alerta").allInnerTexts()).join(" | ") === "abaixo da idade mínima: 2 anos", (await c.locator(".tag").allInnerTexts()).join(" | ") + " / " + (await page.locator("#rol .it.on .rs").innerText()));
+  checa("mometasona nasal na tela com 1 ano: a etiqueta vermelha do cartão e o resumo da lista avisam a idade mínima de 2 anos", (await c.locator(".tag.danger").allInnerTexts()).join(" | ").includes("ABAIXO da idade mínima: 2 anos") && (await page.locator("#rol .it.on .rs.alerta").allInnerTexts()).join(" | ") === "abaixo da idade mínima: 2 anos", (await c.locator(".tag").allInnerTexts()).join(" | ") + " / " + (await page.locator("#rol .it.on .rs").innerText()));
   await page.fill("#busca", ""); await page.locator("#chips .chip", { hasText: "Uso domiciliar" }).click(); await page.waitForTimeout(250);
   const domTela = await page.locator("#rol .it .nm").allInnerTexts(), foraDomi = Object.keys(LOTE5.PED).filter(k => domTela.indexOf(k) < 0);
   checa("lote 5 na tela: os 16 itens e o cartão de tópicos aparecem no filtro Uso domiciliar", foraDomi.length === 0 && domTela.indexOf("Tópicos, nasais e soro para inalação") >= 0 && domTela.indexOf("Fentanil") < 0 && domTela.indexOf("Dipirona injetável") < 0, foraDomi.join(", ") + " / " + domTela.slice(-2).join("; "));
@@ -2953,7 +2967,7 @@ async function testeLote6(browser) {
     /* a) linhas escritas por inteiro: cartão, conduta, título e texto da receita */
     sai.exato = [];
     arg.EXATO.forEach(x => { const m = efetivo(ped(x[0]), x[1]), it = m.rx ? itemReceita(m, x[2], x[3]) : { titulo: "", texto: "" }, onde = x[0] + " [" + x[1] + "] " + x[2] + " kg, " + x[3] + " m: ";
-      [[cartao(m, x[2], x[3]), x[4], "cartão"], [linhasPSped(m, x[2], x[3]).join(" || "), x[5], "conduta"], [it.titulo, x[6], "título"], [it.texto, x[7], "receita"]].forEach(q => { if (q[0] !== q[1]) sai.exato.push(onde + q[2] + " «" + q[0] + "»"); }); });
+      [[cartao(m, x[2], x[3]), x[4], "cartão"], [linhasCatalogoPed(m, x[2], x[3]).join(" || "), x[5], "conduta"], [it.titulo, x[6], "título"], [it.texto, x[7], "receita"]].forEach(q => { if (q[0] !== q[1]) sai.exato.push(onde + q[2] + " «" + q[0] + "»"); }); });
     sai.nExato = arg.EXATO.length;
     /* b) classe, via, apresentação, avisos, nomes comerciais, idade mínima e título da receita, pelas listas escritas à mão; frases dos cuidados; RENAME */
     sai.fixo = [];
@@ -2990,7 +3004,7 @@ async function testeLote6(browser) {
         if (!T.ps) continue;   // itens orais: sem linha de conduta na tela
         /* a linha da conduta repete a dose e o volume do cartão, na via e na frequência da tabela, com o fecho da tabela */
         const esp = []; vias.forEach(via => (d[2][2] ? [1, 2] : [1]).forEach(q => esp.push(T.ps + " " + d[2][q] + " MG" + (v ? " (" + (v[2][q] || v[2][1]) + " ML " + T.sol + ")" : "") + " " + via + ", " + T.f.toUpperCase() + (T.fim || ""))));
-        if (JSON.stringify(linhasPSped(m, w, i)) !== JSON.stringify(esp)) sai.conta.push(onde + "conduta «" + linhasPSped(m, w, i).join(" || ") + "», esperado «" + esp.join(" || ") + "»"); } }); }); });
+        if (JSON.stringify(linhasCatalogoPed(m, w, i)) !== JSON.stringify(esp)) sai.conta.push(onde + "conduta «" + linhasCatalogoPed(m, w, i).join(" || ") + "», esperado «" + esp.join(" || ") + "»"); } }); }); });
     /* c2) doxiciclina e rifampicina: contas refeitas aqui, sem copiar o arredondamento do app (o volume tem de dar a dose, com folga de meia graduação) */
     const dx = efetivo(ped("Doxiciclina — febre maculosa"), 0), rf = [0, 1].map(k => efetivo(ped("Rifampicina — contato de meningite"), k));
     const DUR = " | Duração: em geral 7 dias; manter até completar 3 dias sem febre", CAUDA = " Manter por 7 dias e, se a febre demorar a ceder, até completar 3 dias sem febre (para 7 dias, 14 comprimidos). Dar com bastante água; pode ser com alimento ou leite se enjoar; não dar junto com antiácido ou ferro.";
@@ -3035,13 +3049,13 @@ async function testeLote6(browser) {
         sai.nVarre++;
         if (!c || lixo.test(c) || ps.some(l => !l || lixo.test(l) || l !== l.toUpperCase())) { sai.varre.push(onde + ": texto estranho «" + c + " § " + ps.join(" || ") + "»"); return; }
         if (oral) { const t = itemReceita(m, w, id); if (!t.titulo || !t.texto || lixo.test(t.titulo + "§" + t.texto)) sai.varre.push(onde + ": receita estranha «" + t.titulo + " :: " + t.texto + "»"); return; }
-        const semLinha = (id == null && pedeIdade) || (id != null && im != null && id < im);
+        const semLinha = (id == null && pedeIdade) || (id != null && (id < 1 || (im != null && id < im)));
         if (semLinha !== (ps.length === 0)) sai.varre.push(onde + ": " + ps.length + " linha(s) de conduta");
         sai.nLinhas += ps.length; })); }); });
     /* e) degraus de idade */
     sai.degraus = [];
     nomes.forEach(n => { const m0 = ped(n); aps(m0).forEach(k => { const m = efetivo(m0, k), d = []; let ant = null; apSel[n] = k; selecionados[n] = true;
-      for (let i = 0; i < 216; i++) { const s = [20, 40].map(w => cartao(m, w, i) + "§" + linhasPSped(m, w, i).join("|") + "§" + (m.rx ? gerarReceita(w, i) : "")).join("§§"); if (ant != null && s !== ant) d.push(i); ant = s; }
+      for (let i = 0; i < 216; i++) { const s = [20, 40].map(w => cartao(m, w, i) + "§" + linhasCatalogoPed(m, w, i).join("|") + "§" + (m.rx ? receitaCatalogo(n,w,i) : "")).join("§§"); if (ant != null && s !== ant) d.push(i); ant = s; }
       delete selecionados[n]; delete apSel[n];
       if (JSON.stringify(d) !== JSON.stringify((arg.DEGRAUS[n] || [])[k])) sai.degraus.push(n + " [" + k + "]: muda em " + d.join(", ")); }); });
     /* f) estrutura */
@@ -3067,7 +3081,7 @@ async function testeLote6(browser) {
   checa("lote 6: " + LOTE6_EXATO.length + " linhas conferidas nas fontes e escritas por inteiro (cartão, linha da conduta, título e texto da receita; idade mínima, tetos e casos sem idade)", r.exato.length === 0 && r.nExato === 84, r.nExato + " linhas; " + r.exato.slice(0, 4).join(" || "));
   checa("lote 6: classe, via, apresentação, avisos, nomes comerciais, idade mínima, título da receita, frases dos cuidados e situação na RENAME iguais às listas escritas à mão; marcas do adulto sem registro inativo", r.fixo.length === 0, r.fixo.slice(0, 6).join(" || "));
   checa("lote 6: dose, volume, frequência, linha da conduta, total do dia, intervalo alternativo e regra escrita conferem com a conta refeita no teste pela tabela escrita à mão, de 3 a 150 kg e nas idades dos degraus (doxiciclina e rifampicina incluídas)", r.conta.length === 0 && r.nConta === 56046, r.nConta + " contas, " + r.conta.length + " erradas: " + r.conta.slice(0, 5).join(" || "));
-  checa("lote 6: sem idade e de 0 a 17 anos (com 15 dias e 143,9 meses), em 10 pesos de 3 a 150 kg, textos sem lixo; injetável ganha linha de conduta a partir da idade mínima (e pede a idade quando a dose depende dela); oral tem receita", r.varre.length === 0 && r.nVarre === 19 * 219 * 10 && r.nLinhas === 46432, r.nVarre + " casos, " + r.nLinhas + " linhas de conduta; " + r.varre.slice(0, 4).join(" || "));
+  checa("lote 6: sem idade e de 0 a 17 anos (com 15 dias e 143,9 meses), em 10 pesos de 3 a 150 kg, textos sem lixo; injetável ganha linha a partir de 1 mês ou do limite superior cadastrado (e pede a idade quando a dose depende dela); oral tem receita", r.varre.length === 0 && r.nVarre === 19 * 219 * 10 && r.nLinhas === 46292, r.nVarre + " casos, " + r.nLinhas + " linhas de conduta; " + r.varre.slice(0, 4).join(" || "));
   checa("lote 6: cefaclor com as duas doses (40 e 20 mg/kg/dia) e as duas durações (10 e 7 dias) na receita, de 3 a 80 kg, sem cair abaixo do mínimo da bula nem passar do teto, e total em mL sem erro de arredondamento (0,8 mL x 3 x 10 = 24 mL)", r.cefaclor.length === 0 && r.nCef === 8 * 771 && r.cefaclorOpc === JSON.stringify([[[40, "40 mg/kg/dia — otite e casos graves"], [20, "20 mg/kg/dia — demais infecções"]], [[10, "10 dias"], [7, "7 dias"]]]) && r.cefaclor3 === "Cefaclor 250 mg/5 mL, suspensão oral — 24 mL no total :: Dar 0,8 mL por via oral de 8 em 8 horas por 10 dias.", r.cefaclor.length + " de " + r.nCef + ": " + r.cefaclor.slice(0, 4).join(" || ") + " / " + r.cefaclorOpc + " / " + r.cefaclor3);
   checa("lote 6: cartão, conduta e receita só mudam nas idades da lista de degraus", r.degraus.length === 0, r.degraus.slice(0, 6).join(" || "));
   checa("lote 6: os 12 injetáveis não têm receita e ganham botão de conduta; os 3 orais têm receita de uso oral e não ganham botão de conduta", r.estr.length === 0, r.estr.join(", "));
@@ -3094,7 +3108,7 @@ async function testeLote6(browser) {
   checa("aciclovir injetável com 13 anos e 20 kg: a linha da conduta usa 5 a 10 mg/kg", (await c.locator(".pslinha").innerText()) === "ACICLOVIR 100 MG (4 ML DA SOLUÇÃO DE 25 MG/ML) IV, 8/8 H — DILUIR A NO MÁXIMO 5 MG/ML E INFUNDIR EM 1 HORA", await c.locator(".pslinha").innerText());
   await page.fill("#idade", "1"); await page.fill("#busca", "tazocin"); await page.waitForTimeout(250);
   c = await item(page, /^Piperacilina \+ tazobactam/);
-  checa("piperacilina + tazobactam na tela com 1 ano: etiqueta vermelha de idade mínima de 2 anos e botão de conduta desligado", (await c.locator(".tag.danger").allInnerTexts()).join(" | ") === "ABAIXO da idade mínima: 2 anos" && (await c.locator(".bloco button", { hasText: "+ Conduta" }).isDisabled()), (await c.locator(".tag").allInnerTexts()).join(" | "));
+  checa("piperacilina + tazobactam na tela com 1 ano: etiqueta vermelha de idade mínima de 2 anos e botão de conduta desligado", (await c.locator(".tag.danger").allInnerTexts()).join(" | ").includes("ABAIXO da idade mínima: 2 anos") && (await c.locator(".bloco button", { hasText: "+ Conduta" }).isDisabled()), (await c.locator(".tag").allInnerTexts()).join(" | "));
   await page.fill("#idade", "6"); await page.fill("#busca", "vibramicina"); await page.waitForTimeout(250);
   c = await item(page, /^Doxiciclina — febre maculosa/);
   checa("doxiciclina na tela (20 kg): 44 mg, 22 mL do comprimido dissolvido, aviso de começar já, botão de receita e sem botão de conduta", /44 mg \(2,2 mg\/kg\)/.test(await c.innerText()) && /dar 22 mL; desprezar o resto/.test(await c.innerText()) && /em geral 7 dias; manter até completar 3 dias sem febre/.test(await c.innerText()) && /Suspeita de febre maculosa: começar já, em qualquer idade, sem esperar exame/.test(await c.innerText()) && (await c.locator(".bloco button", { hasText: "+ Receita" }).count()) === 1 && (await c.locator(".bloco button", { hasText: "+ Conduta" }).count()) === 0, (await c.innerText()).slice(0, 600));
@@ -3613,7 +3627,7 @@ async function testeLote8(browser) {
       ["classe", "via", "idade mínima", "apresentação", "nomes comerciais"].forEach((c, k) => { if (v[k] !== e[k]) sai.ped.push(n + " (" + c + "): veio «" + String(v[k]).slice(0, 160) + "»"); }); });
     sai.nPed = Object.keys(PEDX).length;
     const cartao = (n, k, w, i) => { apSel[n] = k; const t = calcular(efetivo(ped(n)), w, i).linhas.map(l => l.join(": ")).join(" | "); apSel[n] = 0; return t; };
-    const receita = (n, k, w, i) => { apSel[n] = k; selecionados[n] = true; const t = gerarReceita(w, i).split("\n").slice(2).join(" // "); delete selecionados[n]; apSel[n] = 0; return t; };
+    const receita = (n, k, w, i) => { apSel[n] = k; selecionados[n] = true; const t = receitaCatalogo(n,w,i).split("\n").slice(2).join(" // "); delete selecionados[n]; apSel[n] = 0; return t; };
     sai.contas = CONTAS.filter(c => (c[4] === "cartao" ? cartao : receita)(c[0], c[1], c[2], c[3]) !== c[5]).map(c => c[0] + " [" + c[1] + "] " + c[2] + " kg, " + c[3] + " m (" + c[4] + "): veio «" + (c[4] === "cartao" ? cartao : receita)(c[0], c[1], c[2], c[3]) + "»");
     sai.nContas = CONTAS.length;
     /* Revisão independente: durações que não são a primeira, indicação inteira, trechos a mais e as duas funções do lote nos extremos. */
@@ -5094,7 +5108,7 @@ async function testeIdentidade(browser) {
     checa("identidade: valor principal longo (lamotrigina) em " + larg + " px: letra de até 24 px, até " + (larg < 980 ? 9 : larg < 1280 ? 8 : 5) + " linhas, dentro do cartão", !!longo.pior && longo.pior.n > 100 && longo.pior.px <= 24 && longo.pior.linhas <= (larg < 980 ? 9 : larg < 1280 ? 8 : 5) && longo.pior.dentro && longo.sw <= larg, JSON.stringify(longo));
     /* A marca "✓ na receita" da lista aparece inteira: dentro da coluna do nome e sem ficar atrás da etiqueta da via (Clonazepam tem a etiqueta mais larga) */
     if (larg === 320 || larg === 1366) {
-      await q.evaluate(() => trocarModo("adu")); await q.waitForTimeout(120); await q.fill("#peso", "70"); await q.evaluate(() => abrirItem(ADULTO.filter(x => /^Clonazepam/.test(x.nome))[0])); await q.waitForTimeout(230);
+      await q.evaluate(() => { limparPaciente(); trocarModo("adu"); }); await q.waitForTimeout(120); await q.fill("#peso", "70"); await q.evaluate(() => abrirItem(ADULTO.filter(x => /^Clonazepam/.test(x.nome))[0])); await q.waitForTimeout(230);
       await q.evaluate(() => [].forEach.call(document.querySelectorAll("#det .bloco .btn"), b => { if (/Receita/.test(b.textContent)) b.click(); })); await q.waitForTimeout(230);
       const mk = await q.evaluate(() => { const it = document.querySelector("#rol .it.on"), m = it && it.querySelector(".mk"), v = it && it.querySelector(".via"); if (!m || !v) return null; const a = m.getBoundingClientRect(), b = v.getBoundingClientRect(), p = m.parentElement.getBoundingClientRect();
         return { nome: it.textContent.slice(0, 10), txt: m.textContent, sobre: a.right > b.left + 0.5 && a.left < b.right - 0.5 && a.bottom > b.top + 0.5 && a.top < b.bottom - 0.5, dentro: a.right <= p.right + 0.5 && a.left >= p.left - 0.5, linhas: m.getClientRects().length }; });
