@@ -356,7 +356,7 @@ async function testeFase2Emergencia(browser) {
   checa("linha por kg não aparece sem peso", r.semPeso.length === 0, JSON.stringify(r.semPeso));
   checa("fenobarbital nunca passa de 50 mg/min", r.feno120[1] === "FENOBARBITAL 2.400 MG (24 ML; 20 MG/KG) EV LENTO EM 50 MIN (MÁX. 50 MG/MIN)" && r.feno70[0] === "FENOBARBITAL 1.050 MG (10,5 ML; 15 MG/KG) EV LENTO EM 30 MIN (MÁX. 50 MG/MIN)", JSON.stringify([r.feno120, r.feno70]));
   checa("fenitoína: diluição a pelo menos 5 mg/mL e no máximo 50 mg/min", r.feni70[0] === "FENITOÍNA 1.400 MG (28 ML) + SF 0,9% 150 ML EV EM 30 MIN (MÁX. 50 MG/MIN)" && r.feni45[0] === "FENITOÍNA 900 MG (18 ML) + SF 0,9% 100 ML EV EM 20 MIN (MÁX. 50 MG/MIN)", JSON.stringify([r.feni70, r.feni45]));
-  checa("enoxaparina arredondada para a seringa", r.enox[0] === "ENOXAPARINA 60 MG SC DE 12/12 H (1 MG/KG)" && /1 VEZ AO DIA/.test(r.enox[1]), JSON.stringify(r.enox));
+  checa("sem indicação, idade e função renal a enoxaparina não gera linha", r.enox.length===0, JSON.stringify(r.enox));
   checa("alteplase no IAM: dose cheia a partir de 65 kg, na linha e no cartão", r.altIam[1] === "ALTEPLASE 50 MG (50 ML) EV EM BIC A 100 ML/H POR 30 MIN" && r.altIam[2] === "ALTEPLASE 35 MG (35 ML) EV EM BIC A 35 ML/H POR 60 MIN" && /50 mg, a 100 mL\/h/.test(r.altCard) && /35 mg, a 35 mL\/h/.test(r.altCard), JSON.stringify([r.altIam, r.altCard]));
   checa("sulfato de magnésio: toda linha diz a indicação", r.mg.length === 4 && r.mg.every(l => /\((ASMA GRAVE|ECLÂMPSIA[^)]*|TORSADES[^)]*)\)$/.test(l)) && /ASMA GRAVE/.test(r.mg[0]), JSON.stringify(r.mg));
   checa("potássio: só a linha periférica, com velocidade máxima", r.kcl.length === 1 && r.kcl[0] === "KCL 19,1% 16 ML (40 MEQ) + SF 0,9% 1.000 ML EV EM BIC A ATÉ 250 ML/H (MÁX. 10 MEQ/H)", JSON.stringify(r.kcl));
@@ -404,7 +404,7 @@ async function testeRevisaoFinal(browser) {
   const p0 = await mg.locator(".pslinha").innerText();
   await mg.locator("select.ps").selectOption("3");
   const p3 = await mg.locator(".pslinha").innerText();
-  checa("prévia da linha de conduta acompanha o seletor", /\(ASMA GRAVE\)$/.test(p0.trim()) && /\(TORSADES OU PCR\)$/.test(p3.trim()), JSON.stringify([p0, p3]));
+  checa("prévia da linha de conduta acompanha o seletor", /\(ASMA GRAVE\)$/.test(p0.trim()) && /\(TORSADES RECORRENTE COM PULSO E QT LONGO\)$/.test(p3.trim()), JSON.stringify([p0, p3]));
   await page.fill("#busca", "deslanosídeo"); await page.waitForTimeout(300);
   checa("item de linha única também mostra a prévia", (await (await cartao(/^Deslanosídeo/)).locator(".pslinha").innerText()).trim() === "DESLANOSÍDEO 0,4 MG (1 AMP) EV LENTO");
 
@@ -907,11 +907,13 @@ async function testeEscalas(browser) {
   /* Wells TEP: meios pontos e duas leituras */
   c = await abrirEscala(page, "wells tep", /Wells para tromboembolismo/);
   await c.locator("label.ck", { hasText: "Frequência cardíaca" }).click(); await c.locator("label.ck", { hasText: "Hemoptise" }).click(); await c.locator("label.ck", { hasText: "Diagnóstico alternativo" }).click();
+  await page.click("#escRestantes");
   const wt = await page.locator("#escRes").innerText();
   checa("Wells TEP 1,5 + 1 + 3 = 5,5: TEP provável (> 4), com a leitura em três níveis ao lado", /5,5/.test(wt) && /TEP provável/.test(wt) && /três níveis: probabilidade moderada/i.test(wt), wt);
   /* CURB-65: soma com critérios de sim/não */
   c = await abrirEscala(page, "curb", /CURB-65/);
   await c.locator("label.ck").nth(0).click(); await c.locator("label.ck").nth(2).click();
+  await page.click("#escRestantes");
   checa("CURB-65 com dois critérios = 2", (await page.locator("#escRes .tot").innerText()).trim() === "2", await page.locator("#escRes").innerText());
   await page.click("#escFicha");
   checa("a Ficha junta as linhas de escalas diferentes", await page.evaluate(() => ficha.esc.split("\n").length === 2 && /CURB-65 2/.test(ficha.esc)), await page.evaluate(() => ficha.esc));
@@ -1001,7 +1003,7 @@ async function testeMedsE2(browser) {
   checa("gentamicina colírio 2 gotas; tetraciclina a 5 mg/g", /2 gotas/.test(d.genta) && /5 mg\/g/.test(d.tetra), d.genta + " ## " + d.tetra);
   checa("colírio anestésico: sem receita, com linha de conduta e aviso de não levar para casa", d.anest && d.anestPs.length >= 1 && /não prescrever/i.test(d.anestObs), JSON.stringify([d.anest, d.anestPs, d.anestObs]));
   checa("gota otológica: contraindicada na perfuração do tímpano", /perfuração/i.test(d.oto), d.oto);
-  checa("enoxaparina profilática: 40 mg e 20 mg na insuficiência renal", /40 MG SC 1 VEZ AO DIA/.test(d.enox[0]) && /20 MG SC 1 VEZ AO DIA/.test(d.enox[1]), d.enox.join(" | "));
+  checa("profilaxia exige confirmação do contexto clínico e renal", d.enox.length===0, d.enox.join(" | "));
   checa("tenecteplase: segunda linha com meia dose por faixa de peso", d.tnk72.length === 2 && /40 MG \(8 ML\)/.test(d.tnk72[0]) && /20 MG \(4 ML\)/.test(d.tnk72[1]) && /MEIA DOSE/.test(d.tnk72[1]) && /22,5 MG \(4,5 ML\)/.test(d.tnk85[1]) && /15 MG \(3 ML\)/.test(d.tnk59[1]), JSON.stringify([d.tnk72, d.tnk85, d.tnk59]));
   checa("fenitoína de manutenção: 100 mg de 8/8 h, receita de controle especial", /100 MG/.test(d.fen[0]) && /8\/8 H/.test(d.fen[0]) && d.fenCtrl === "c1", JSON.stringify([d.fen, d.fenCtrl]));
   checa("pantoprazol: bólus de 80 mg e infusão de 8 mg/h a 12 mL/h", /80 MG/.test(d.panto[0]) && d.panto.some(l => /12 ML\/H \(8 MG\/H\)/.test(l)), d.panto.join(" | "));
@@ -1019,7 +1021,7 @@ async function testeRevisaoE2(browser) {
   const { page, erros } = await abrir(browser, 1366);
   await page.click("#modoEsc");
   const n = await page.evaluate(() => ["1.4", "1,4", "1.000", "1 000", "7.5", "1.234,5", "0,85", "70", "abc", "-1", "1.4.2", ""].map(numEsc));
-  checa("números das escalas: ponto ou vírgula decimal, ponto de milhar só com 3 dígitos", JSON.stringify(n) === JSON.stringify([1.4, 1.4, 1000, 1000, 7.5, 1234.5, 0.85, 70, null, null, null, null]), JSON.stringify(n));
+  checa("números das escalas: ponto ou vírgula decimal, rejeita ambiguidade e espaços internos", JSON.stringify(n) === JSON.stringify([1.4, 1.4, null, null, 7.5, 1234.5, 0.85, 70, null, null, null, null]), JSON.stringify(n));
   let c = await abrirEscala(page, "cockcroft", /Cockcroft/);
   await c.locator("input[data-id='idade']").fill("72"); await c.locator("input[data-id='peso']").fill("68"); await c.locator("input[data-id='cr']").fill("1.4");
   await c.locator(".escItem", { hasText: "Sexo" }).locator("button.op", { hasText: "Feminino" }).click();
@@ -1049,6 +1051,7 @@ async function testeRevisaoE2(browser) {
   /* Wells TEP: a leitura em três níveis não traz conduta */
   c = await abrirEscala(page, "wells tep", /Wells para tromboembolismo/);
   await c.locator("label.ck", { hasText: "Diagnóstico alternativo" }).click();
+  await page.click("#escRestantes");
   const wt = await page.locator("#escRes").innerText();
   checa("Wells TEP 3: uma conduta só (D-dímero); os três níveis dão só a prevalência", /Dosar D-dímero/.test(wt) && /três níveis: probabilidade moderada/i.test(wt) && !/Exame de imagem/.test(wt), wt);
   /* NIHSS com item não testável; PERC e CURB-65 sem nada marcado; Killip */
@@ -1306,9 +1309,9 @@ async function testeCriticos(browser) {
   checa("CURB-65 com “Nenhum critério presente”: resultado 0 liberado", !r.off && /^CURB-65 0/.test(r.linha) && /nenhum critério presente/.test(r.linha) && r.on === "true", JSON.stringify(r));
   await c.locator("label.ck").nth(0).click();
   r = { linha: await page.locator("#escLinha").innerText(), on: await page.getAttribute("#escNenhum", "aria-pressed") };
-  checa("marcar um critério desfaz a confirmação de nenhum", /^CURB-65 1/.test(r.linha) && !/nenhum critério/.test(r.linha) && r.on === "false", JSON.stringify(r));
-  r = { off: await page.locator("#escNenhum").isDisabled() }; await page.locator("#escNenhum").click({ force: true });
-  checa("com critério marcado, “Nenhum critério presente” fica desligado e não apaga as marcas", r.off && /^CURB-65 1/.test(await page.locator("#escLinha").innerText()));
+  checa("marcar um critério desfaz a confirmação e mantém a leitura parcial", !r.linha && r.on==="false" && await page.isDisabled("#escFicha"), JSON.stringify(r));
+  await page.click("#escRestantes");
+  checa("com critério marcado só se confirmam os restantes", await page.isDisabled("#escNenhum") && /^CURB-65 1/.test(await page.locator("#escLinha").innerText()));
   await c.locator("label.ck").nth(0).click();
   checa("desmarcar tudo volta a pedir a confirmação", await page.locator("#escFicha").isDisabled() && /Marque os critérios/.test(await page.locator("#escRes").innerText()));
   await page.click("#escNenhum"); await page.click("#escLimpar");
@@ -1465,7 +1468,7 @@ async function testeEscalasCoerencia(browser) {
     delete escSel.heart; return { alta: alta, lim: lim, neg: neg, alto: alto }; });
   checa("HEART 3 com troponina 2: não é baixo risco nem alta precoce", r.alta.tot === 3 && !/Apoia conduta conservadora/.test(r.alta.txt) && /não cabe alta precoce/.test(r.alta.txt) && /troponina/i.test(r.alta.curta) && /TROPONINA ELEVADA|troponina elevada/.test(r.alta.linha) && !/— baixo risco$/.test(r.alta.linha), JSON.stringify(r.alta));
   checa("HEART 3 com troponina 1: mesmo aviso", r.lim.tot === 3 && !/Apoia conduta conservadora/.test(r.lim.txt) && /troponina/i.test(r.lim.curta), JSON.stringify(r.lim));
-  checa("HEART 3 com troponina normal: baixo risco, como antes", r.neg.tot === 3 && r.neg.curta === "baixo risco" && /alta precoce/.test(r.neg.txt), JSON.stringify(r.neg));
+  checa("HEART 3 com troponina normal: confirmar tempo e ECG antes de discutir alta", r.neg.tot === 3 && /verificar/.test(r.neg.curta) && /isolado não autoriza alta precoce/.test(r.neg.txt), JSON.stringify(r.neg));
   checa("HEART 8: alto risco, sem mudança", r.alto.tot === 8 && r.alto.curta === "alto risco", JSON.stringify(r.alto));
   /* creatinina como digitada */
   r = await page.evaluate(() => { const e = ESCALAS.filter(x => x.id === "cockcroft_gault")[0], k = ESCALAS.filter(x => x.id === "ckd_epi_2021")[0];
@@ -1476,9 +1479,10 @@ async function testeEscalasCoerencia(browser) {
   /* Parkland */
   r = await page.evaluate(() => { const e = ESCALAS.filter(x => x.id === "parkland")[0];
     const f = (h, inf) => { escSel.parkland = { 0: "70", 1: "30", 4: 0 }; if (h != null) escSel.parkland[2] = h; if (inf != null) escSel.parkland[3] = inf; const x = escResultado(e); return x.ok ? x.linha : null; };
-    const out = { nada: f(null, null), soVol: f(null, "1000"), zero: f("0", "1000"), duas: f("2", null) }; delete escSel.parkland; return out; });
+    const out = { nada: f(null, null), soVol: f(null, "1000"), zero: f("0", "1000"), duas: f("2", "0"), semVol:f("2",null) }; delete escSel.parkland; return out; });
   checa("Parkland sem o tempo: a vazão vem marcada como válida só se começar na hora da queimadura", /525 mL\/h se iniciado na hora da queimadura/.test(r.nada), r.nada);
   checa("Parkland com volume já feito e sem o tempo: a linha não traz vazão das primeiras 8 h", r.soVol && !/primeiras 8 h \(\d/.test(r.soVol) && /informe o tempo/i.test(r.soVol), r.soVol);
+  checa("Parkland sem volume, com duas horas transcorridas: não pressupõe zero", !/mL\/h/.test(r.semVol));
   checa("Parkland com tempo informado: vazão calculada como antes", /400 mL\/h/.test(r.zero) && /700 mL\/h nas 6 h/.test(r.duas), JSON.stringify([r.zero, r.duas]));
   checa("coerência das escalas sem erro de JavaScript", erros.length === 0, erros.join(" | "));
   await page.close();
@@ -1708,7 +1712,7 @@ async function testeLote1(browser) {
   c = await item(page, /^Ceftriaxona — dose padrão/);
   await c.locator("select").first().selectOption({ index: 2 });
   c = page.locator("#det .card.med");
-  const L1 = "CEFTRIAXONA 700 MG (2,8 ML DA SOLUÇÃO DE 250 MG/ML) IM, 1X/DIA", L2 = "CEFTRIAXONA 1.000 MG (4 ML DA SOLUÇÃO DE 250 MG/ML) IM, 1X/DIA";
+  const L1 = "CEFTRIAXONA 700 MG (2,46 ML DA SOLUÇÃO DE 285 MG/ML) IM, 1X/DIA — LIDOCAÍNA 1%, NUNCA IV", L2 = "CEFTRIAXONA 1.000 MG (3,51 ML DA SOLUÇÃO DE 285 MG/ML) IM, 1X/DIA — LIDOCAÍNA 1%, NUNCA IV";
   checa("ceftriaxona IM 14 kg: linha de conduta com dose, volume e concentração do frasco IM", (await c.locator(".pslinha").innerText()) === L1, await c.locator(".pslinha").innerText());
   await c.locator(".bloco button", { hasText: "+ Conduta" }).click();
   checa("ceftriaxona IM: a linha entra na conduta da Ficha", (await page.evaluate(() => ficha.cd)).split("\n").pop() === L1, await page.evaluate(() => ficha.cd));
@@ -1717,12 +1721,12 @@ async function testeLote1(browser) {
   await c.locator(".bloco button", { hasText: "+ Conduta" }).click();
   checa("o botão acrescenta a linha escolhida, não a primeira", (await page.evaluate(() => ficha.cd)).split("\n").pop() === L2, await page.evaluate(() => ficha.cd));
   await page.fill("#peso", "9");
-  checa("mudar o peso devolve a escolha à primeira linha (a posição guardada seria outra dose)", (await page.locator("#det .card.med .pslinha").innerText()) === "CEFTRIAXONA 450 MG (1,8 ML DA SOLUÇÃO DE 250 MG/ML) IM, 1X/DIA", await page.locator("#det .card.med .pslinha").innerText());
+  checa("mudar o peso devolve a escolha à primeira linha (a posição guardada seria outra dose)", (await page.locator("#det .card.med .pslinha").innerText()) === "CEFTRIAXONA 450 MG (1,58 ML DA SOLUÇÃO DE 285 MG/ML) IM, 1X/DIA — LIDOCAÍNA 1%, NUNCA IV", await page.locator("#det .card.med .pslinha").innerText());
   await page.fill("#peso", "14");
   c = page.locator("#det .card.med");
   await c.locator(".bloco button", { hasText: "+ Receita" }).click();
   let rx = await page.inputValue("#rxTexto");
-  checa("ceftriaxona IM na receita: uso injetável, 50 mg/kg por 3 dias", rx === "USO INJETÁVEL\n\n1) Ceftriaxona 1 g, pó para solução injetável intramuscular (com diluente de lidocaína 1%)\n   Aplicar 700 mg (2,8 mL da solução: 1 frasco de 1 g dissolvido nos 3,5 mL do diluente) por via intramuscular profunda, 1 vez ao dia, por 3 dias (3 frascos). Aplicar em serviço de saúde.", JSON.stringify(rx));
+  checa("ceftriaxona IM na receita: uso injetável, 50 mg/kg por 3 dias", rx === "USO INJETÁVEL\n\n1) Ceftriaxona 1 g, pó para solução injetável intramuscular (com diluente de lidocaína 1%)\n   Aplicar 700 mg (≈ 2,46 mL a 285 mg/mL, referência Rocefin 1 g em 2,9 mL de lidocaína 1%, nunca IV) por via intramuscular profunda, 1 vez ao dia, por 3 dias (3 frascos). Aplicar em serviço de saúde.", JSON.stringify(rx));
   await page.locator("#det .card.med .bloco select[aria-label='Duração na receita']").selectOption({ index: 1 });
   rx = await page.inputValue("#rxTexto");
   checa("duração “dose única” muda o texto da receita", /intramuscular profunda, em dose única\. Aplicar em serviço de saúde\.$/.test(rx) && !/3 dias/.test(rx), JSON.stringify(rx));
@@ -1733,7 +1737,7 @@ async function testeLote1(browser) {
   checa("trocar para o frasco IV avisa que ele não tem receita", /não tem receita/.test(aviso) && /retirar o item da receita/.test(aviso), aviso);
   checa("trocar para o frasco IV tira a ceftriaxona da receita e não deixa item sem nome", !/undefined/.test(rx) && !/Ceftriaxona/.test(rx) && !(await page.evaluate(() => !!selecionados["Ceftriaxona — dose padrão"])), JSON.stringify(rx));
   c = page.locator("#det .card.med");
-  checa("frasco IV: linha de conduta venosa, e o bloco de receita sem seletor de duração", (await c.locator(".pslinha").innerText()) === "CEFTRIAXONA 700 MG (7,4 ML DA SOLUÇÃO DE 95 MG/ML) IV, 1X/DIA" && (await c.locator("select[aria-label='Duração na receita']").count()) === 0 && /não tem receita/.test(await c.innerText()), await c.locator(".pslinha").innerText());
+  checa("frasco IV: linha de conduta venosa, e o bloco de receita sem seletor de duração", (await c.locator(".pslinha").innerText()) === "CEFTRIAXONA 700 MG (7 ML DA SOLUÇÃO DE 100 MG/ML) IV, 1X/DIA — DILUIR SEM CÁLCIO E INFUNDIR EM PELO MENOS 30 MIN" && (await c.locator("select[aria-label='Duração na receita']").count()) === 0 && /não tem receita/.test(await c.innerText()), await c.locator(".pslinha").innerText());
   /* Sem idade, item com idade mínima não gera linha */
   await page.fill("#idade", "");
   c = await item(page, /^Prometazina/);
@@ -1809,8 +1813,8 @@ async function testeLote1(browser) {
   checa("penicilina benzatina 25 kg: 1.200.000 UI na conduta", r.benz[0] === "PENICILINA BENZATINA 1.200.000 UI IM, DOSE ÚNICA", r.benz.join(" | "));
   checa("penicilina benzatina na receita: 600.000 UI abaixo de 20 kg e 1.200.000 UI a partir de 20 kg", /^USO INJETÁVEL\n\n1\) Benzilpenicilina benzatina[^\n]*\n   Aplicar 600\.000 UI \(metade do frasco/.test(r.rxBenz[0]) && /Aplicar 1\.200\.000 UI \(1 frasco\)/.test(r.rxBenz[1]), JSON.stringify(r.rxBenz));
   checa("receita de ceftriaxona IM: dose que não cabe no frasco de 500 mg manda usar o de 1 g", /\[dose de 700 mg: usar o frasco de 1 g\]/.test(r.rxCef[0]), r.rxCef[0]);
-  checa("receita de ceftriaxona IM: teto de 1 g (30 kg)", /Aplicar 1\.000 mg \(4 mL da solução: 1 frasco de 1 g/.test(r.rxCef[1]), r.rxCef[1]);
-  checa("receita de ceftriaxona IM no frasco de 500 mg, dose única (9 kg)", /Aplicar 450 mg \(2 mL da solução: 1 frasco de 500 mg dissolvido nos 2 mL do diluente\) por via intramuscular profunda, em dose única/.test(r.rxCef[2]), r.rxCef[2]);
+  checa("receita de ceftriaxona IM: teto de 1 g (30 kg)", /Aplicar 1\.000 mg \(≈ 3,51 mL a 285 mg\/mL, referência Rocefin 1 g/.test(r.rxCef[1]), r.rxCef[1]);
+  checa("receita de ceftriaxona IM no frasco de 500 mg, dose única (9 kg)", /Aplicar 450 mg \(≈ 1,8 mL a 250 mg\/mL, referência Rocefin 500 mg em 1,7 mL de lidocaína 1%, nunca IV\) por via intramuscular profunda, em dose única/.test(r.rxCef[2]), r.rxCef[2]);
   checa("os 27 itens novos de adulto existem", r.faltam.length === 0, r.faltam.join(", "));
   checa("itens novos com nome comercial", r.semMarca.length === 0, r.semMarca.join(", "));
   checa("itens novos com receita em todas as apresentações", r.semRx.length === 0, r.semRx.join(", "));
@@ -2803,7 +2807,7 @@ const LOTE6_TAB = {
   "Cefepima": [{ m: "dose", fx: [[0, 50, 50]], n: 1, td: 2000, c: 90, ps: "CEFEPIMA", sol: "DA SOLUÇÃO DE 90 MG/ML", f: "12/12 h" }, { m: "dose", fx: [[0, 50, 50]], n: 1, td: 2000, c: 160, ps: "CEFEPIMA", sol: "DA SOLUÇÃO DE 160 MG/ML", f: "12/12 h" }],
   "Ceftazidima": [{ m: "dia", fx: [[0, 100, 150]], n: 3, tdia: 6000, ps: "CEFTAZIDIMA", f: "8/8 h" }],
   "Cefotaxima": [{ m: "dia", fx: [[0, 100, 200]], n: 4, td: 2000, c: 95, ps: "CEFOTAXIMA", sol: "DA SOLUÇÃO DE 95 MG/ML", f: "6/6 h", alt: [3, "8/8 h"] }],
-  "Vancomicina": [{ m: "dose", fx: [[0, 10, 10], [3, 10, 15]], n: 1, td: 750, c: 49, ps: "VANCOMICINA", sol: "DA SOLUÇÃO DE 49 MG/ML", f: "6/6 h", fim: " — DILUIR A NO MÁXIMO 5 MG/ML E INFUNDIR EM PELO MENOS 60 MIN" }],
+  "Vancomicina": [{ m: "dose", fx: [[0, 10, 10], [3, 10, 15]], n: 1, td: 750, c: 50, ps: "VANCOMICINA", sol: "DA SOLUÇÃO DE 50 MG/ML", f: "6/6 h", fim: " — DILUIR A NO MÁXIMO 5 MG/ML E INFUNDIR EM PELO MENOS 60 MIN" }],
   "Meropenem": [{ m: "dose", fx: [[0, 10, 20]], n: 1, td: 1000, c: 50, ps: "MEROPENEM", sol: "DA SOLUÇÃO DE 50 MG/ML", f: "8/8 h" }],
   "Meropenem — meningite": [{ m: "dose", fx: [[0, 40, 40]], n: 1, td: 2000, c: 50, ps: "MEROPENEM", sol: "DA SOLUÇÃO DE 50 MG/ML", f: "8/8 h" }],
   "Piperacilina + tazobactam": [{ m: "dose", fx: [[0, 100, 100]], n: 1, td: 4000, c: 174, ps: "PIPERACILINA + TAZOBACTAM (DOSE EM PIPERACILINA)", sol: "DA SOLUÇÃO DO FRASCO DE 4,5 G RECONSTITUÍDO COM 20 ML", f: "8/8 h" }],
@@ -2880,14 +2884,14 @@ const LOTE6_EXATO = [
   ["Cefotaxima",0,3,1,"Dose: 75 – 150 mg | Volume: 0,79 – 1,6 mL | Frequência: 6/6 h | Se 8/8 h: 100 – 200 mg por dose (1,1 – 2,1 mL) | Total/dia (6/6 h): 300 – 600 mg","CEFOTAXIMA 75 MG (0,79 ML DA SOLUÇÃO DE 95 MG/ML) IV, 6/6 H || CEFOTAXIMA 150 MG (1,6 ML DA SOLUÇÃO DE 95 MG/ML) IV, 6/6 H","",""],
   ["Cefotaxima",0,20,72,"Dose: 500 – 1.000 mg | Volume: 5,3 – 10,5 mL | Frequência: 6/6 h | Se 8/8 h: 667 – 1.333 mg por dose (7 – 14 mL) | Total/dia (6/6 h): 2.000 – 4.000 mg","CEFOTAXIMA 500 MG (5,3 ML DA SOLUÇÃO DE 95 MG/ML) IV, 6/6 H || CEFOTAXIMA 1.000 MG (10,5 ML DA SOLUÇÃO DE 95 MG/ML) IV, 6/6 H","",""],
   ["Cefotaxima",0,70,180,"Dose: 1.750 – 2.000 mg | Volume: 18,4 – 21,1 mL | Frequência: 6/6 h | Se 8/8 h: 2.000 mg por dose (21,1 mL) | Total/dia (6/6 h): 7.000 – 8.000 mg","CEFOTAXIMA 1.750 MG (18,4 ML DA SOLUÇÃO DE 95 MG/ML) IV, 6/6 H || CEFOTAXIMA 2.000 MG (21,1 ML DA SOLUÇÃO DE 95 MG/ML) IV, 6/6 H","",""],
-  ["Vancomicina",0,3,1,"Dose: 30 mg | Volume: 0,61 mL | Frequência: 6/6 h","VANCOMICINA 30 MG (0,61 ML DA SOLUÇÃO DE 49 MG/ML) IV, 6/6 H — DILUIR A NO MÁXIMO 5 MG/ML E INFUNDIR EM PELO MENOS 60 MIN","",""],
-  ["Vancomicina",0,5,2.9,"Dose: 50 mg | Volume: 1 mL | Frequência: 6/6 h","VANCOMICINA 50 MG (1 ML DA SOLUÇÃO DE 49 MG/ML) IV, 6/6 H — DILUIR A NO MÁXIMO 5 MG/ML E INFUNDIR EM PELO MENOS 60 MIN","",""],
-  ["Vancomicina",0,5,3,"Dose: 50 – 75 mg | Volume: 1 – 1,5 mL | Frequência: 6/6 h","VANCOMICINA 50 MG (1 ML DA SOLUÇÃO DE 49 MG/ML) IV, 6/6 H — DILUIR A NO MÁXIMO 5 MG/ML E INFUNDIR EM PELO MENOS 60 MIN || VANCOMICINA 75 MG (1,5 ML DA SOLUÇÃO DE 49 MG/ML) IV, 6/6 H — DILUIR A NO MÁXIMO 5 MG/ML E INFUNDIR EM PELO MENOS 60 MIN","",""],
-  ["Vancomicina",0,40,null,"Dose: 400 – 600 mg | Volume: 8,2 – 12,2 mL | Frequência: 6/6 h","","",""],
-  ["Vancomicina",0,20,72,"Dose: 200 – 300 mg | Volume: 4,1 – 6,1 mL | Frequência: 6/6 h","VANCOMICINA 200 MG (4,1 ML DA SOLUÇÃO DE 49 MG/ML) IV, 6/6 H — DILUIR A NO MÁXIMO 5 MG/ML E INFUNDIR EM PELO MENOS 60 MIN || VANCOMICINA 300 MG (6,1 ML DA SOLUÇÃO DE 49 MG/ML) IV, 6/6 H — DILUIR A NO MÁXIMO 5 MG/ML E INFUNDIR EM PELO MENOS 60 MIN","",""],
-  ["Vancomicina",0,50,144,"Dose: 500 – 750 mg | Volume: 10,2 – 15,3 mL | Frequência: 6/6 h","VANCOMICINA 500 MG (10,2 ML DA SOLUÇÃO DE 49 MG/ML) IV, 6/6 H — DILUIR A NO MÁXIMO 5 MG/ML E INFUNDIR EM PELO MENOS 60 MIN || VANCOMICINA 750 MG (15,3 ML DA SOLUÇÃO DE 49 MG/ML) IV, 6/6 H — DILUIR A NO MÁXIMO 5 MG/ML E INFUNDIR EM PELO MENOS 60 MIN","",""],
-  ["Vancomicina",0,51,150,"Dose: 510 – 750 mg | Volume: 10,4 – 15,3 mL | Frequência: 6/6 h","VANCOMICINA 510 MG (10,4 ML DA SOLUÇÃO DE 49 MG/ML) IV, 6/6 H — DILUIR A NO MÁXIMO 5 MG/ML E INFUNDIR EM PELO MENOS 60 MIN || VANCOMICINA 750 MG (15,3 ML DA SOLUÇÃO DE 49 MG/ML) IV, 6/6 H — DILUIR A NO MÁXIMO 5 MG/ML E INFUNDIR EM PELO MENOS 60 MIN","",""],
-  ["Vancomicina",0,150,200,"Dose: 750 mg | Volume: 15,3 mL | Frequência: 6/6 h","VANCOMICINA 750 MG (15,3 ML DA SOLUÇÃO DE 49 MG/ML) IV, 6/6 H — DILUIR A NO MÁXIMO 5 MG/ML E INFUNDIR EM PELO MENOS 60 MIN","",""],
+  ["Vancomicina",0,3,1,"Dose: 30 mg | Volume: 0,6 mL | Frequência: 6/6 h","VANCOMICINA 30 MG (0,6 ML DA SOLUÇÃO DE 50 MG/ML) IV, 6/6 H — DILUIR A NO MÁXIMO 5 MG/ML E INFUNDIR EM PELO MENOS 60 MIN","",""],
+  ["Vancomicina",0,5,2.9,"Dose: 50 mg | Volume: 1 mL | Frequência: 6/6 h","VANCOMICINA 50 MG (1 ML DA SOLUÇÃO DE 50 MG/ML) IV, 6/6 H — DILUIR A NO MÁXIMO 5 MG/ML E INFUNDIR EM PELO MENOS 60 MIN","",""],
+  ["Vancomicina",0,5,3,"Dose: 50 – 75 mg | Volume: 1 – 1,5 mL | Frequência: 6/6 h","VANCOMICINA 50 MG (1 ML DA SOLUÇÃO DE 50 MG/ML) IV, 6/6 H — DILUIR A NO MÁXIMO 5 MG/ML E INFUNDIR EM PELO MENOS 60 MIN || VANCOMICINA 75 MG (1,5 ML DA SOLUÇÃO DE 50 MG/ML) IV, 6/6 H — DILUIR A NO MÁXIMO 5 MG/ML E INFUNDIR EM PELO MENOS 60 MIN","",""],
+  ["Vancomicina",0,40,null,"Dose: 400 – 600 mg | Volume: 8 – 12 mL | Frequência: 6/6 h","","",""],
+  ["Vancomicina",0,20,72,"Dose: 200 – 300 mg | Volume: 4 – 6 mL | Frequência: 6/6 h","VANCOMICINA 200 MG (4 ML DA SOLUÇÃO DE 50 MG/ML) IV, 6/6 H — DILUIR A NO MÁXIMO 5 MG/ML E INFUNDIR EM PELO MENOS 60 MIN || VANCOMICINA 300 MG (6 ML DA SOLUÇÃO DE 50 MG/ML) IV, 6/6 H — DILUIR A NO MÁXIMO 5 MG/ML E INFUNDIR EM PELO MENOS 60 MIN","",""],
+  ["Vancomicina",0,50,144,"Dose: 500 – 750 mg | Volume: 10 – 15 mL | Frequência: 6/6 h","VANCOMICINA 500 MG (10 ML DA SOLUÇÃO DE 50 MG/ML) IV, 6/6 H — DILUIR A NO MÁXIMO 5 MG/ML E INFUNDIR EM PELO MENOS 60 MIN || VANCOMICINA 750 MG (15 ML DA SOLUÇÃO DE 50 MG/ML) IV, 6/6 H — DILUIR A NO MÁXIMO 5 MG/ML E INFUNDIR EM PELO MENOS 75 MIN","",""],
+  ["Vancomicina",0,51,150,"Dose: 510 – 750 mg | Volume: 10,2 – 15 mL | Frequência: 6/6 h","VANCOMICINA 510 MG (10,2 ML DA SOLUÇÃO DE 50 MG/ML) IV, 6/6 H — DILUIR A NO MÁXIMO 5 MG/ML E INFUNDIR EM PELO MENOS 60 MIN || VANCOMICINA 750 MG (15 ML DA SOLUÇÃO DE 50 MG/ML) IV, 6/6 H — DILUIR A NO MÁXIMO 5 MG/ML E INFUNDIR EM PELO MENOS 75 MIN","",""],
+  ["Vancomicina",0,150,200,"Dose: 750 mg | Volume: 15 mL | Frequência: 6/6 h","VANCOMICINA 750 MG (15 ML DA SOLUÇÃO DE 50 MG/ML) IV, 6/6 H — DILUIR A NO MÁXIMO 5 MG/ML E INFUNDIR EM PELO MENOS 75 MIN","",""],
   ["Meropenem",0,5,2,"Dose: 50 – 100 mg | Volume: 1 – 2 mL | Frequência: 8/8 h","","",""],
   ["Meropenem",0,5,3,"Dose: 50 – 100 mg | Volume: 1 – 2 mL | Frequência: 8/8 h","MEROPENEM 50 MG (1 ML DA SOLUÇÃO DE 50 MG/ML) IV, 8/8 H || MEROPENEM 100 MG (2 ML DA SOLUÇÃO DE 50 MG/ML) IV, 8/8 H","",""],
   ["Meropenem",0,20,72,"Dose: 200 – 400 mg | Volume: 4 – 8 mL | Frequência: 8/8 h","MEROPENEM 200 MG (4 ML DA SOLUÇÃO DE 50 MG/ML) IV, 8/8 H || MEROPENEM 400 MG (8 ML DA SOLUÇÃO DE 50 MG/ML) IV, 8/8 H","",""],
@@ -2929,7 +2933,7 @@ const LOTE6_FIXO = {
   "Cefepima": {"cat":"Antibióticos IV/IM","via":"IV","ap":["Frasco 1 g + 10 mL de AD (≈ 90 mg/mL)","Frasco 2 g + 10 mL de AD (≈ 160 mg/mL)"],"tags":["Neutropenia febril: a mesma dose a cada 8 horas"],"marcas":["Clocef","Unifepim"],"idade":[2,2],"rx":[null,null],"regra":["50 mg/kg/dose · máx. 2.000 mg/dose / 50 mg/kg/dose · máx. 2.000 mg/dose / 50 mg/kg/dose · máx. 2.000 mg/dose / 50 mg/kg/dose · máx. 2.000 mg/dose","50 mg/kg/dose · máx. 2.000 mg/dose / 50 mg/kg/dose · máx. 2.000 mg/dose / 50 mg/kg/dose · máx. 2.000 mg/dose / 50 mg/kg/dose · máx. 2.000 mg/dose"],"fonte":"Rótulo americano da cefepima (DailyMed); bula Maxcef (cópia em agregador: uso pediátrico acima de 2 meses, reconstituição e superdose). Não consta na RENAME 2024.","nv":"Posologia pediátrica na bula brasileira do profissional (a cópia lida é a do paciente, sem doses).","apresPai":"","obsAp":["",""]},
   "Ceftazidima": {"cat":"Antibióticos IV/IM","via":"IV","ap":["Frasco 1 g + 10 mL de AD"],"tags":[],"marcas":["Kefadim","Ceftazidon","Cefazima"],"idade":[2],"rx":[null],"regra":["100–150 mg/kg/dia ÷ 3 · máx. 6.000 mg/dia / 100–150 mg/kg/dia ÷ 3 · máx. 6.000 mg/dia / 100–150 mg/kg/dia ÷ 3 · máx. 6.000 mg/dia / 100–150 mg/kg/dia ÷ 3 · máx. 6.000 mg/dia"],"fonte":"Bula Fortaz (GSK, cópia em agregador); rótulo americano da ceftazidima (DailyMed). Não consta na RENAME 2024.","nv":"Concentração depois de reconstituído (a cópia de bula lida não traz o volume final): calcular o volume pelo rótulo.","apresPai":"Frasco 1 g + 10 mL de AD","obsAp":[]},
   "Cefotaxima": {"cat":"Antibióticos IV/IM","via":"IV","ap":["Frasco 1 g + 10 mL de AD (≈ 95 mg/mL)"],"tags":["Volume calculado para 1 g reconstituído com 10 mL: com os 4 mL do diluente que vem na caixa a solução fica bem mais concentrada"],"marcas":["Clafordil","Cetazima"],"idade":[1],"rx":[null],"regra":["100–200 mg/kg/dia ÷ 4 · máx. 2.000 mg/dose / 100–200 mg/kg/dia ÷ 4 · máx. 2.000 mg/dose / 100–200 mg/kg/dia ÷ 4 · máx. 2.000 mg/dose / 100–200 mg/kg/dia ÷ 4 · máx. 2.000 mg/dose"],"fonte":"Bula Claforan (Sanofi, cópia em agregador); rótulo americano da cefotaxima (DailyMed: 1 g + 10 mL, 95 mg/mL); RENAME 2024 (frasco de 500 mg).","nv":"Teto de 2 g por dose; preferência sobre a ceftriaxona no lactente pequeno; concentração com os 4 mL de diluente; bula brasileira do profissional (as cópias lidas são resumos de agregador).","apresPai":"Frasco 1 g + 10 mL de AD (≈ 95 mg/mL)","obsAp":[]},
-  "Vancomicina": {"cat":"Antibióticos IV/IM","via":"IV","ap":["Frasco 500 mg + 10 mL de AD (≈ 49 mg/mL)"],"tags":["Infundir em pelo menos 60 min, diluída a no máximo 5 mg/mL; nunca em bólus","Abaixo de 3 meses: só 10 mg/kg (informe a idade)"],"marcas":["Vancocina CP","Vancoson","Novamicin"],"idade":[1],"rx":[null],"regra":["10–15 mg/kg/dose · máx. 750 mg/dose / 10 mg/kg/dose · máx. 750 mg/dose / 10–15 mg/kg/dose · máx. 750 mg/dose / 10–15 mg/kg/dose · máx. 750 mg/dose"],"fonte":"Bula de cloridrato de vancomicina (cópia em agregador); rótulo americano da vancomicina (DailyMed); diretriz ASHP/IDSA/PIDS/SIDP de monitorização da vancomicina, 2020 (resumo executivo, doi:10.1093/jpids/piaa057). Não consta na RENAME 2024.","nv":"Texto integral da diretriz de 2020 (lido só o resumo executivo).","apresPai":"Frasco 500 mg + 10 mL de AD (≈ 49 mg/mL)","obsAp":[]},
+  "Vancomicina": {"cat":"Antibióticos IV/IM","via":"IV","ap":["Novamicin 500 mg + 10 mL de água para injetáveis (≈ 50 mg/mL). Diluir antes de infundir"],"tags":["Máximo de 10 mg/min e de 5 mg/mL. Mínimo de 60 min por dose, 75 min para 750 mg. Nunca em bólus","Abaixo de 3 meses: só 10 mg/kg (informe a idade)"],"marcas":["Vancocina CP","Vancoson","Novamicin"],"idade":[1],"rx":[null],"regra":["10–15 mg/kg/dose · máx. 750 mg/dose / 10 mg/kg/dose · máx. 750 mg/dose / 10–15 mg/kg/dose · máx. 750 mg/dose / 10–15 mg/kg/dose · máx. 750 mg/dose"],"fonte":"Bula profissional de Novamicin (Fresenius Kabi), seção 8; rótulo americano da vancomicina (DailyMed); diretriz ASHP/IDSA/PIDS/SIDP de monitorização da vancomicina, 2020 (resumo executivo, doi:10.1093/jpids/piaa057). Não consta na RENAME 2024.","nv":"Texto integral da diretriz de 2020 (lido só o resumo executivo).","apresPai":"Novamicin 500 mg + 10 mL de água para injetáveis (≈ 50 mg/mL). Diluir antes de infundir","obsAp":[]},
   "Meropenem": {"cat":"Antibióticos IV/IM","via":"IV","ap":["Frasco 500 mg + 10 mL ou 1 g + 20 mL de AD (≈ 50 mg/mL)"],"tags":[],"marcas":["Meronem"],"idade":[3],"rx":[null],"regra":["10–20 mg/kg/dose · máx. 1.000 mg/dose / 10–20 mg/kg/dose · máx. 1.000 mg/dose / 10–20 mg/kg/dose · máx. 1.000 mg/dose / 10–20 mg/kg/dose · máx. 1.000 mg/dose"],"fonte":"Bula de meropeném (cópia em agregador); rótulo americano do meropenem (DailyMed). Não consta na RENAME 2024.","nv":"","apresPai":"Frasco 500 mg + 10 mL ou 1 g + 20 mL de AD (≈ 50 mg/mL)","obsAp":[]},
   "Meropenem — meningite": {"cat":"Antibióticos IV/IM","via":"IV","ap":["Frasco 500 mg + 10 mL ou 1 g + 20 mL de AD (≈ 50 mg/mL)"],"tags":[],"marcas":["Meronem"],"idade":[3],"rx":[null],"regra":["40 mg/kg/dose · máx. 2.000 mg/dose / 40 mg/kg/dose · máx. 2.000 mg/dose / 40 mg/kg/dose · máx. 2.000 mg/dose / 40 mg/kg/dose · máx. 2.000 mg/dose"],"fonte":"Bula de meropeném (cópia em agregador); rótulo americano do meropenem (DailyMed). Não consta na RENAME 2024.","nv":"","apresPai":"Frasco 500 mg + 10 mL ou 1 g + 20 mL de AD (≈ 50 mg/mL)","obsAp":[]},
   "Piperacilina + tazobactam": {"cat":"Antibióticos IV/IM","via":"IV","ap":["Frasco 4,5 g (4 g de piperacilina + 0,5 g de tazobactam) + 20 mL (volume final ≈ 23 mL; ≈ 174 mg/mL de piperacilina)"],"tags":["Dose escrita em piperacilina: 100 mg/kg = 112,5 mg/kg da associação"],"marcas":["Tazocin"],"idade":[24],"rx":[null],"regra":["100 mg/kg/dose · máx. 4.000 mg/dose / 100 mg/kg/dose · máx. 4.000 mg/dose / 100 mg/kg/dose · máx. 4.000 mg/dose / 100 mg/kg/dose · máx. 4.000 mg/dose"],"fonte":"Bula Tazocin (Pfizer, cópia em agregador: 20 mL de diluente e volume final de cerca de 23 mL); rótulo americano de piperacilina + tazobactam (DailyMed). Não consta na RENAME 2024.","nv":"","apresPai":"Frasco 4,5 g (4 g de piperacilina + 0,5 g de tazobactam) + 20 mL (volume final ≈ 23 mL; ≈ 174 mg/mL de piperacilina)","obsAp":[]},
@@ -3003,7 +3007,7 @@ async function testeLote6(browser) {
         else if (se) sai.conta.push(onde + "intervalo alternativo fora da tabela");
         if (!T.ps) continue;   // itens orais: sem linha de conduta na tela
         /* a linha da conduta repete a dose e o volume do cartão, na via e na frequência da tabela, com o fecho da tabela */
-        const esp = []; vias.forEach(via => (d[2][2] ? [1, 2] : [1]).forEach(q => esp.push(T.ps + " " + d[2][q] + " MG" + (v ? " (" + (v[2][q] || v[2][1]) + " ML " + T.sol + ")" : "") + " " + via + ", " + T.f.toUpperCase() + (T.fim || ""))));
+        const esp = []; vias.forEach(via => (d[2][2] ? [1, 2] : [1]).forEach(q => esp.push(T.ps + " " + d[2][q] + " MG" + (v ? " (" + (v[2][q] || v[2][1]) + " ML " + T.sol + ")" : "") + " " + via + ", " + T.f.toUpperCase() + (T.ps==="VANCOMICINA" ? T.fim.replace("60 MIN",Math.max(60,Math.ceil((q===1?a:b)/10))+" MIN") : T.fim || ""))));
         if (JSON.stringify(linhasCatalogoPed(m, w, i)) !== JSON.stringify(esp)) sai.conta.push(onde + "conduta «" + linhasCatalogoPed(m, w, i).join(" || ") + "», esperado «" + esp.join(" || ") + "»"); } }); }); });
     /* c2) doxiciclina e rifampicina: contas refeitas aqui, sem copiar o arredondamento do app (o volume tem de dar a dose, com folga de meia graduação) */
     const dx = efetivo(ped("Doxiciclina — febre maculosa"), 0), rf = [0, 1].map(k => efetivo(ped("Rifampicina — contato de meningite"), k));
@@ -4957,7 +4961,7 @@ async function testeIdentidade(browser) {
     const freq = [].filter.call(document.querySelectorAll("#det .dose-cx .line .v"), x => x.textContent === "1x/dia")[0];
     return { texto: v.textContent, num: n && n.textContent, un: u && u.textContent, filhos: v.childNodes.length, px: n ? parseFloat(getComputedStyle(n).fontSize) : 0, pxUn: u ? parseFloat(getComputedStyle(u).fontSize) : 0, cor: getComputedStyle(v).color, tinta: getComputedStyle(c).color, classe: c.className, faixa: getComputedStyle(c).borderLeftWidth + " " + getComputedStyle(c).borderLeftColor, freq: freq ? freq.children.length : -1,
       unVis: u ? getComputedStyle(u).display + " " + getComputedStyle(u).visibility + " " + (u.getBoundingClientRect().width > 8) : "", aDireita: !!u && u.getBoundingClientRect().left >= n.getBoundingClientRect().right - 1 && u.getBoundingClientRect().bottom <= v.getBoundingClientRect().bottom + 1 && u.getBoundingClientRect().top >= n.getBoundingClientRect().top - 1 }; });
-  checa("identidade: a dose calculada continua com o mesmo texto, partida em número e unidade", d.texto === "7,4 – 11,1 mL" && d.num === "7,4 – 11,1" && d.un === " mL" && d.filhos === 2, JSON.stringify(d));
+  checa("identidade: a dose calculada continua com o mesmo texto, partida em número e unidade", d.texto === "7 – 10,5 mL" && d.num === "7 – 10,5" && d.un === " mL" && d.filhos === 2, JSON.stringify(d));
   checa("identidade: no computador a dose tem 60 px ou mais, na cor do texto, e a unidade é menor", d.px >= 60 && d.cor === d.tinta && d.pxUn < d.px * 0.6 && d.pxUn >= d.px * 0.4 && d.pxUn >= 24, JSON.stringify(d));
   checa("identidade: a unidade da dose aparece na mesma linha, logo à direita do número", d.unVis === "inline visible true" && d.aDireita, JSON.stringify(d));
   checa("identidade: valor que não é número + unidade (1x/dia) fica inteiro", d.freq === 0, String(d.freq));

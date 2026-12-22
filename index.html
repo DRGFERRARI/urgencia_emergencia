@@ -609,6 +609,13 @@ h2{font-family:var(--fc);font-weight:700;letter-spacing:.1em;color:var(--text);f
 button:disabled{cursor:not-allowed}
 @media (max-width:979px){#casoAtual{padding:11px 0}#perfilCaso .linha-caso label:first-child{flex-basis:108px}}
 
+.contexto-enox{display:grid;gap:9px;margin:12px 0}
+.contexto-enox label{font-size:14px;font-weight:600;min-width:0}
+.contexto-enox .btn{justify-self:start}
+.contexto-enox .res{margin-bottom:0}
+.referencias{margin-top:8px;color:var(--muted);font-size:14px}
+.referencias summary{padding:7px 0;cursor:pointer;font-weight:600}
+.referencias a{display:block;overflow-wrap:anywhere;line-height:1.4;padding:7px 0;color:var(--accent)}
 </style>
 </head>
 <body class="ped">
@@ -1023,27 +1030,28 @@ const MEDS = [
     fonte: "Diretrizes Brasileiras de Febre Reumática (SBC/SBP/SBR); bula Benzetacil (agregador); RENAME 2024." },
   { cat: "Antibióticos IV/IM", nome: "Ceftriaxona — dose padrão", via: "IV / IM",
     modo: "dose", min: 50, max: 75, maxDose: 2000, freq: "1x/dia",
-    tags: ["Frasco IM (com lidocaína) nunca vai na veia"],
+    tags: ["Frasco IM (com lidocaína) nunca vai na veia", "Dose fracionada por peso · confirme a tabela do produto. O volume corresponde à solução reconstituída antes da diluição final."],
     obs: "Bula: 20–80 mg/kg 1x/dia (15 dias a 12 anos). Otite média aguda: 50 mg/kg (máx. 1 g) IM ou IV em dose única; na falha de amoxicilina + clavulanato, 50 mg/kg 1x/dia por 3 dias. Doses ≥ 50 mg/kg por via IV: infundir em pelo menos 30 min. Não reconstituir nem diluir com Ringer ou soluções com cálcio; contraindicada no neonato que recebe cálcio IV. IM: o frasco IM traz lidocaína 1% como diluente (1 g em 3,5 mL; 500 mg em 2 mL), aplicação profunda no glúteo, no máximo 1 g por local e por aplicação (por isso os frascos IM têm teto de 1 g); se o volume for grande para a musculatura da criança, dividir em dois locais; afastar alergia à lidocaína.",
-    fonte: "Bula Ceftriona (Fresenius, profissional); bula ceftriaxona IM (Eurofarma); AAP 2013 e protocolo de otite média aguda do Children's Hospital of Philadelphia (otite); RENAME 2024.",
-    nv: "Concentração do frasco IM depois de reconstituído (aproximada pelo volume final da bula americana: cerca de 4 mL para 1 g e 2,2 mL para 500 mg).",
+    fonte: "Rocefin, tabela de dose por peso. Ceftriona (Fresenius), bula ceftriaxona IM (Eurofarma), AAP 2013 e protocolo de otite média aguda do Children's Hospital of Philadelphia (otite); RENAME 2024.",
+    cef:true,
     rx: { uso: "INJETÁVEL", durs: [[3, "3 dias — otite com falha do antibiótico oral"], [1, "dose única — otite sem via oral"]],
       txt: (w, i, m) => { const d = Math.min(50 * w, 1000), dur = (m.rx.durs[durSel[m.nome] || 0] || m.rx.durs[0])[0];
         if (d > m.fr) return "[dose de " + fmt(d) + " mg: usar o frasco de 1 g]";
-        return "Aplicar " + fmt(d) + " mg (" + fmt(Math.round(d / m.conc * 10) / 10) + " mL da solução: 1 frasco de " + (m.fr === 1000 ? "1 g" : "500 mg") + " dissolvido nos " + (m.fr === 1000 ? "3,5" : "2") + " mL do diluente) por via intramuscular profunda, " + (dur === 1 ? "em dose única" : "1 vez ao dia, por " + dur + " dias (" + dur + " frascos)") + ". Aplicar em serviço de saúde."; } },
+        const volume=fmtPeso(d/m.conc), rot=m.fr===1000 ? "1 g em 2,9 mL" : "500 mg em 1,7 mL";
+        return "Aplicar " + fmt(d) + " mg (≈ " + volume + " mL a " + m.conc + " mg/mL, referência Rocefin " + rot + " de lidocaína 1%, nunca IV) por via intramuscular profunda, " + (dur === 1 ? "em dose única" : "1 vez ao dia, por " + dur + " dias (" + dur + " frascos)") + ". Aplicar em serviço de saúde."; } },
     aps: [
-      { rot: "IV: frasco 1 g + 10 mL de AD (≈ 95 mg/mL)", conc: 95, vias: ["IV"] },
-      { rot: "IV: frasco 500 mg + 5 mL de AD (≈ 96 mg/mL)", conc: 96, vias: ["IV"] },
-      { rot: "IM: frasco 1 g + 3,5 mL de lidocaína 1% (≈ 250 mg/mL)", conc: 250, vias: ["IM"], fr: 1000, maxDose: 1000, rx: { nome: "Ceftriaxona 1 g, pó para solução injetável intramuscular (com diluente de lidocaína 1%)" } },
-      { rot: "IM: frasco 500 mg + 2 mL de lidocaína 1% (≈ 225 mg/mL)", conc: 225, vias: ["IM"], fr: 500, maxDose: 1000, rx: { nome: "Ceftriaxona 500 mg, pó para solução injetável intramuscular (com diluente de lidocaína 1%)" } },
+      { rot: "IV: Rocefin 1 g + 9,4 mL de AD (100 mg/mL)", conc: 100, vias: ["IV"] },
+      { rot: "IV: Rocefin 500 mg + 4,7 mL de AD (100 mg/mL)", conc: 100, vias: ["IV"] },
+      { rot: "IM: Rocefin 1 g + 2,9 mL de lidocaína 1% (285 mg/mL)", conc: 285, vias: ["IM"], fr: 1000, maxDose: 1000, rx: { nome: "Ceftriaxona 1 g, pó para solução injetável intramuscular (com diluente de lidocaína 1%)" } },
+      { rot: "IM: Rocefin 500 mg + 1,7 mL de lidocaína 1% (250 mg/mL)", conc: 250, vias: ["IM"], fr: 500, maxDose: 1000, rx: { nome: "Ceftriaxona 500 mg, pó para solução injetável intramuscular (com diluente de lidocaína 1%)" } },
     ] },
-  { cat: "Antibióticos IV/IM", nome: "Ceftriaxona — meningite / infecção grave", via: "IV",
+  { cat: "Antibióticos IV/IM", nome: "Ceftriaxona — meningite / infecção grave", via: "IV", cef:true,
     modo: "dia", min: 100, max: 100, div: 2, maxDose: 2000, freq: "12/12 h",
     obs: "100 mg/kg/dia, máx. 4 g/dia; a bula admite dose única diária. Infundir em pelo menos 30 min; não usar com soluções que contenham cálcio.",
-    fonte: "Bula Ceftriona (Fresenius, profissional).",
+    fonte: "Bula Ceftriona (Fresenius). Reconstituição de Rocefin por peso, tabela 1.",
     aps: [
-      { rot: "Frasco 1 g + 10 mL de AD (≈ 95 mg/mL)", conc: 95 },
-      { rot: "Frasco 500 mg + 5 mL de AD (≈ 96 mg/mL)", conc: 96 },
+      { rot: "IV: Rocefin 1 g + 9,4 mL de AD (100 mg/mL)", conc: 100 },
+      { rot: "IV: Rocefin 500 mg + 4,7 mL de AD (100 mg/mL)", conc: 100 },
     ] },
   { cat: "Antibióticos IV/IM", nome: "Ampicilina", via: "IV",
     modo: "dia", min: 100, max: 200, div: 4, maxDose: 2000, freq: "6/6 h",
@@ -1102,11 +1110,11 @@ const MEDS = [
     obs: "Cefalosporina de 3ª geração; opção à ceftriaxona no lactente pequeno e quando há cálcio IV ou icterícia. Bula: até 12 anos e menos de 50 kg, 50 a 100 mg/kg/dia a cada 6 a 12 horas; infecções graves, 150 a 200 mg/kg/dia; a partir de 50 kg, dose de adulto. Recém-nascidos (rótulo americano): até 7 dias, 50 mg/kg a cada 12 horas; de 8 a 28 dias, 50 mg/kg a cada 8 horas. O cartão mostra a faixa de 100 a 200 mg/kg/dia. IV lenta em 3 a 5 min ou infusão: bólus em menos de 1 min por cateter central causou arritmia grave.",
     fonte: "Bula Claforan (Sanofi, cópia em agregador); rótulo americano da cefotaxima (DailyMed: 1 g + 10 mL, 95 mg/mL); RENAME 2024 (frasco de 500 mg).",
     nv: "Teto de 2 g por dose; preferência sobre a ceftriaxona no lactente pequeno; concentração com os 4 mL de diluente; bula brasileira do profissional (as cópias lidas são resumos de agregador)." },
-  { cat: "Antibióticos IV/IM", nome: "Vancomicina", via: "IV", apres: "Frasco 500 mg + 10 mL de AD (≈ 49 mg/mL)", idadeMin: 1,
-    modo: "dose", min: 10, max: 15, porIdade: i => i != null && i < 3 ? [10, 10] : [10, 15], conc: 49, maxDose: 750, freq: "6/6 h", psFim: "diluir a no máximo 5 mg/mL e infundir em pelo menos 60 min",
-    tags: ["Infundir em pelo menos 60 min, diluída a no máximo 5 mg/mL; nunca em bólus", "Abaixo de 3 meses: só 10 mg/kg (informe a idade)"],
+  { cat: "Antibióticos IV/IM", nome: "Vancomicina", via: "IV", apres: "Novamicin 500 mg + 10 mL de água para injetáveis (≈ 50 mg/mL). Diluir antes de infundir", idadeMin: 1,
+    modo: "dose", min: 10, max: 15, porIdade: i => i != null && i < 3 ? [10, 10] : [10, 15], conc: 50, maxDose: 750, freq: "6/6 h", vanco:true,
+    tags: ["Máximo de 10 mg/min e de 5 mg/mL. Mínimo de 60 min por dose, 75 min para 750 mg. Nunca em bólus", "Abaixo de 3 meses: só 10 mg/kg (informe a idade)"],
     obs: "Bula (de 1 mês a 12 anos): 10 mg/kg a cada 6 horas (ou 20 mg/kg a cada 12 horas). Na infecção grave por estafilococo resistente, a diretriz americana de 2020 parte de 60 a 80 mg/kg/dia a cada 6 a 8 horas (a partir de 3 meses), ajustada pelo nível sérico; a maioria das crianças não precisa de mais de 3 g/dia (máximo empírico habitual: 3,6 g/dia). O cartão vai de 10 a 15 mg/kg por dose (abaixo de 3 meses, só os 10 mg/kg da bula) e para em 750 mg por dose (3 g/dia). Recém-nascidos: dose inicial de 15 mg/kg e depois 10 mg/kg a cada 12 horas (1ª semana) ou a cada 8 horas (até 1 mês). Infusão rápida causa a síndrome do homem vermelho e hipotensão. Nefro e ototóxica: ajustar pela função renal.",
-    fonte: "Bula de cloridrato de vancomicina (cópia em agregador); rótulo americano da vancomicina (DailyMed); diretriz ASHP/IDSA/PIDS/SIDP de monitorização da vancomicina, 2020 (resumo executivo, doi:10.1093/jpids/piaa057). Não consta na RENAME 2024.",
+    fonte: "Bula profissional de Novamicin (Fresenius Kabi), seção 8; rótulo americano da vancomicina (DailyMed); diretriz ASHP/IDSA/PIDS/SIDP de monitorização da vancomicina, 2020 (resumo executivo, doi:10.1093/jpids/piaa057). Não consta na RENAME 2024.",
     nv: "Texto integral da diretriz de 2020 (lido só o resumo executivo)." },
   { cat: "Antibióticos IV/IM", nome: "Meropenem", via: "IV", apres: "Frasco 500 mg + 10 mL ou 1 g + 20 mL de AD (≈ 50 mg/mL)", idadeMin: 3,
     modo: "dose", min: 10, max: 20, conc: 50, maxDose: 1000, freq: "8/8 h",
@@ -1255,7 +1263,7 @@ const MEDS = [
     modo: "dose", min: 0.15, max: 0.15, conc: 2, maxDose: 8, freq: "dose única; se necessário, até 8/8 h", idadeMin: 6,
     tags: ["Gastroenterite: fora de bula"],
     obs: "IV lento (2–5 min). Prolonga o QT de forma dose-dependente. A bula pediátrica só cita a via IV.",
-    fonte: "Bula Ondset (cópia em agregador). O injetável não consta na RENAME 2024.", nv: "Concentração de 2 mg/mL (não vista na página lida)." },
+    fonte: "Bula Ondset (cópia em agregador). Apresentação de Nausedron 2 mg/mL, Cristália. O injetável não consta na RENAME 2024." },
   { cat: "Antieméticos", nome: "Ondansetrona oral", via: "VO", idadeMin: 6,
     fn: (w, i, m) => {
       if (w < 8) return [["Dose", "< 8 kg: não usar a via oral; preferir IV"]];
@@ -1346,7 +1354,7 @@ const MEDS = [
   { cat: "Corticoides", nome: "Hidrocortisona", via: "IV", apres: "Frasco 100 mg reconstituído em 2 mL (50 mg/mL)",
     modo: "dose", min: 2, max: 4, conc: 50, maxDose: 100, freq: "6/6 h (ou 4/4 h)",
     obs: "Asma grave sem via oral. O volume só vale para o frasco de 100 mg em 2 mL; o de 500 mg tem outra concentração: calcular pelo rótulo. A diretriz brasileira admite teto de 250 mg.",
-    fonte: "SBPT 2012; protocolo de asma da SMSA-BH; BTS/SIGN; RENAME 2024.", nv: "Volume de diluente do frasco e uso na anafilaxia." },
+    fonte: "SBPT 2012; protocolo de asma da SMSA-BH; BTS/SIGN; RENAME 2024.", nv: "Uso na anafilaxia. O preparo exibido corresponde a Gliocort 100 mg." },
 
   { cat: "Corticoides", nome: "Dexametasona — crise de asma", via: "VO / IM",
     modo: "dose", min: 0.3, max: 0.6, maxDose: 12, freq: "1 vez ao dia, por 1 ou 2 dias",
@@ -1840,9 +1848,9 @@ const MEDS = [
     obs: "Manter alimentação habitual e aleitamento. Orientar sinais de alarme para retorno.",
     fonte: "Ministério da Saúde, cartaz “Manejo do paciente com diarreia”.", nv: "Preparo (1 envelope em 1 L) e validade de 24 h: conferir no envelope.",
     rx: { nome: "Sais para reidratação oral, envelope — 6 envelopes",
-      txt: (w, i) => "Preparar conforme a embalagem (1 envelope em 1 litro de água filtrada ou fervida). Oferecer " +
+      txt: (w, i) => "Dissolver o envelope em água filtrada ou fervida e já fria, no volume exato indicado na embalagem. Oferecer " +
         (i == null ? "[50 a 100 mL se < 1 ano | 100 a 200 mL se 1 a 10 anos]" :  i < 12 ? "50 a 100 mL" : i < 132 ? "100 a 200 mL" : "quanto aceitar") +
-        " após cada evacuação ou vômito, em pequenos goles. Desprezar a solução após 24 horas." } },
+        " após cada evacuação ou vômito, em pequenos goles. Respeitar a validade após preparo indicada na embalagem." } },
   { cat: "Hidratação", nome: "Hidratação oral na dengue (grupos A e B)", via: "VO", apres: "Sais de reidratação oral + líquidos caseiros",
     fn: (w, i) => i != null && i >= 156 ? dengueLinhas(w, false, " — regra do adulto (13 anos ou mais)") : dengueLinhas(w, true, i == null ? " — regra de < 13 anos; informe a idade" : ""),
     obs: "Dengue sem sinais de alarme (grupo A) e, em observação até o hemograma, grupo B. Menores de 13 anos: até 10 kg, 130 mL/kg/dia; acima de 10 até 20 kg, 100 mL/kg/dia; acima de 20 kg, 80 mL/kg/dia (a regra do manual tem degraus nas trocas de faixa); com 13 anos ou mais, 60 mL/kg/dia. Um terço em soro de reidratação oral e o restante em água, sucos e chás. Manter por toda a febre e por 24 a 48 horas depois. Não suspender a alimentação nem a amamentação. Paracetamol ou dipirona para os sintomas; não usar salicilatos, anti-inflamatórios nem corticoides. Vômitos persistentes ou recusa de líquidos: hidratação venosa (grupo C). Retorno no dia em que a febre ceder ou no 5º dia de doença.",
@@ -1864,11 +1872,11 @@ const MEDS = [
     nv: "Texto original do documento da ESPGHAN (lido em revisão que o cita); uso em prematuros.",
     rx: { nome: "Saccharomyces boulardii 200 mg, pó oral (sachê)",
       txt: () => "Dar o conteúdo de 1 sachê por via oral de 12 em 12 horas por 5 dias, direto na boca ou misturado a pouco líquido ou alimento em temperatura ambiente, meia hora antes da refeição." } },
-  { cat: "Hidratação", nome: "Manutenção — Holliday-Segar", via: "IV", apres: "Ministério da Saúde: SG 5% + SF 0,9% na proporção 4:1",
+  { cat: "Hidratação", nome: "Manutenção — Holliday-Segar", via: "IV", apres: "Estimativa de volume em 24 h. Escolha da solução em separado", psFim:"estimativa de volume. Definir composição e monitorização após avaliação",
     fn: w => { let v = w <= 10 ? 100 * w : w <= 20 ? 1000 + 50 * (w - 10) : 1500 + 20 * (w - 20);
       const teto = v > 2000; v = Math.min(v, 2000);
       return [["Volume/dia", fmt(v) + " mL" + (teto ? " (teto)" : "")], ["Vazão", fmt(v / 24) + " mL/h"]]; },
-    obs: "100 mL/kg até 10 kg + 50 mL/kg de 10 a 20 kg + 20 mL/kg acima de 20 kg, com teto de 2.000 mL/dia.",
+    obs: "Manutenção hospitalar de rotina (NICE NG29) começa com cristaloide isotônico. Avaliar balanço, eletrólitos e glicemia. A mistura SG 5% e SF 0,9% em 4:1 corresponde ao manejo da diarreia no Plano C do Ministério da Saúde. A estimativa deste cartão usa 100 mL/kg até 10 kg, mais 50 mL/kg de 10 a 20 kg e 20 mL/kg acima de 20 kg. O teto local do cálculo é 2.000 mL/dia.",
     fonte: "Ministério da Saúde, cartaz “Manejo do paciente com diarreia”; SBP 2023." },
 
   /* ---------- Outros ---------- */
@@ -2492,10 +2500,10 @@ const ADULTO = [
     obs: "Contraindicado em sangramento ativo.",
     sus: "consta na RENAME 2024 (componente Especializado).", fonte: "SBC 2015 e 2021; AHA/ASA 2026." },
   { cat: "Cardiovascular", nome: "Enoxaparina", via: "SC", apres: "Seringas de 20, 40, 60, 80 e 100 mg (100 mg/mL)",
-    modo: "dose", min: 1, max: 1, conc: 100, maxDose: 150, freq: "12/12 h",
+    enox:"tratamento", kg:true,
     ind: "Anticoagulação plena na SCA, no TEP e na TVP. A profilaxia de TEV está em item próprio.",
-    obs: "≥ 75 anos na SCA: 0,75 mg/kg 12/12 h, sem bólus, com máx. de 75 mg nas duas primeiras doses. Depuração de creatinina < 30 mL/min: 1 mg/kg 1x/dia (profilaxia: 20 mg/dia); abaixo de 15 mL/min, não usar e preferir heparina não fracionada. IAM com supra em < 75 anos tratado com fibrinolítico: bólus de 30 mg IV + 1 mg/kg SC (máx. 100 mg nas duas primeiras doses). TEV: alternativa de 1,5 mg/kg 1x/dia. Contraindicada em sangramento ativo e trombocitopenia induzida por heparina. Reversão parcial com protamina.",
-    sus: "as seringas de 40 e 60 mg constam na RENAME 2024 (Especializado, para gestantes com trombofilia); no hospital, compra hospitalar.", fonte: "Bula Clexane (cópia); SBC 2015 e 2021." },
+    obs: "No IAM com supra e fibrinólise, conferir o horário do fibrinolítico, bólus e doses já feitos. Dose inicial entre 15 minutos antes e 30 minutos após o início da fibrinólise. Não aplicar este esquema à angioplastia. Em TEV, esta ferramenta mostra o esquema fracionado com função renal preservada. Não usar em sangramento ativo importante ou trombocitopenia imunomediada por heparina recente. Rever plaquetas, risco de sangramento e apresentação disponível.",
+    sus: "as seringas de 40 e 60 mg constam na RENAME 2024 (Especializado, para gestantes com trombofilia); no hospital, compra hospitalar.", fonte: "Clexane, bula profissional brasileira, seção 8. HC-UFMG, síndrome coronariana aguda." },
   { cat: "Cardiovascular", nome: "Heparina não fracionada", via: "IV", un: "U", conc: 5000, modo: "dose", freq: "bólus; depois infusão contínua",
     tags: ["Use o frasco de 5.000 U/mL; a ampola de 5.000 UI/0,25 mL é subcutânea"],
     ind: "SCA e tromboembolismo venoso. Preferida na insuficiência renal grave e quando se prevê procedimento.",
@@ -2673,12 +2681,12 @@ const ADULTO = [
     obs: "Na hipercalemia não é rotina. Na acidose lática por hipoperfusão não é recomendado. Na cetoacidose, só com pH < 7,0, diluído (100 mEq em 400 mL em 2 h). Hipernatremia, hipocalemia, alcalose e sobrecarga de volume. Não infundir na mesma via que cálcio ou catecolaminas. No tricíclico, o alvo é pH sanguíneo de 7,45 a 7,55.",
     sus: SUS_B, fonte: "Centro de Intoxicações do Children's Hospital of Philadelphia (QT3, antidepressivo cíclico, 2025): 1 mEq/kg por bólus, máx. 50 mEq; Surviving Sepsis Campaign 2021; UK Kidney Association 2026; consenso ADA/EASD 2024.", nv: "Dose fora da intoxicação por tricíclico (PCR por hipercalemia, acidose metabólica): a fonte lida trata só do tricíclico." },
   { cat: "Metabólico e eletrólitos", nome: "Sulfato de magnésio", via: "IV",
-    ind: "Torsades de pointes; crise de asma grave; eclâmpsia e pré-eclâmpsia grave; hipomagnesemia.",
-    obs: "Monitorar reflexo patelar, frequência respiratória e diurese; suspender se houver arreflexia, FR < 16 ou diurese < 100 mL em 4 h. Creatinina > 1,3 mg/dL: metade da dose. Contraindicado na miastenia grave. Antídoto: gluconato de cálcio 1 g IV. Sem bomba de infusão, na eclâmpsia: esquema de Pritchard (4 g IV + 10 g IM, 5 g em cada glúteo; depois 5 g IM a cada 4 h). Não passar de 20% de concentração na via IV.",
-    sus: SUS_B, fonte: "GINA 2026; Ministério da Saúde, Manual de Gestação de Alto Risco 2022; label FDA; MSD Manual (torsades).", nv: "Dose no torsades pela AHA (texto não aberto).",
+    ind: "Torsades de pointes recorrente com QT longo. Não usar magnésio de rotina na parada cardíaca. A TV polimórfica sustentada requer choque não sincronizado imediato. Outras indicações incluem asma grave, eclâmpsia, pré-eclâmpsia grave e hipomagnesemia.",
+    obs: "Na eclâmpsia, monitorar reflexo patelar, frequência respiratória e diurese. Rever a manutenção conforme função renal e protocolo obstétrico. Suspender se houver arreflexia, FR < 16 ou diurese < 100 mL em 4 h. Contraindicado na miastenia grave. Antídoto: gluconato de cálcio 1 g IV. Sem bomba de infusão, na eclâmpsia: esquema de Pritchard (4 g IV + 10 g IM, 5 g em cada glúteo; depois 5 g IM a cada 4 h). Não passar de 20% de concentração na via IV.",
+    sus: SUS_B, fonte: "GINA 2026; Ministério da Saúde, Manual de Gestação de Alto Risco 2022; label FDA; AHA 2025 (indicação), RCUK 2025 v3 (dose) e HC-UFTM (diluição com pulso).",
     aps: [
-      { rot: "MgSO₄ 50% (1 g = 2 mL)", fx: [["Torsades / PCR", "2 g (4 mL) diluídos em 10 mL, IV em 1–2 min; repetir em 5–10 min"], ["Asma grave", "2 g (4 mL) em 100 mL de SF, em 20 min, dose única"], ["Eclâmpsia — ataque", "4 g (8 mL) + 12 mL de AD, IV em 5–15 min"], ["Eclâmpsia — manutenção", "1–2 g/h: 10 mL (5 g) + 240 mL de SF, a 50 mL/h = 1 g/h"], ["Nova convulsão", "mais 2 g IV"], ["Hipomagnesemia", "6 g (12 mL) em 500 mL, em 24 h"]] },
-      { rot: "MgSO₄ 10% (1 g = 10 mL)", fx: [["Torsades / PCR", "2 g (20 mL) IV em 1–2 min; repetir em 5–10 min"], ["Asma grave", "2 g (20 mL) em 100 mL de SF, em 20 min, dose única"], ["Eclâmpsia — ataque", "4 g (40 mL) IV em 5–15 min"], ["Eclâmpsia — manutenção", "1–2 g/h: 50 mL (5 g) + 200 mL de SF, a 50 mL/h = 1 g/h"], ["Nova convulsão", "mais 2 g IV"], ["Hipomagnesemia", "6 g (60 mL) em 500 mL, em 24 h"]] },
+      { rot: "MgSO₄ 50% (1 g = 2 mL)", fx: [["Torsades recorrente com pulso e QT longo", "2 g (4 mL, 8 mmol) em 50 mL de SG 5%, IV em 10 min"], ["Asma grave", "2 g (4 mL) em 100 mL de SF, em 20 min, dose única"], ["Eclâmpsia — ataque", "4 g (8 mL) + 12 mL de AD, IV em 5–15 min"], ["Eclâmpsia — manutenção", "1–2 g/h: 10 mL (5 g) + 240 mL de SF, a 50 mL/h = 1 g/h"], ["Nova convulsão", "mais 2 g IV"], ["Hipomagnesemia", "6 g (12 mL) em 500 mL, em 24 h"]] },
+      { rot: "MgSO₄ 10% (1 g = 10 mL)", fx: [["Torsades recorrente com pulso e QT longo", "2 g (20 mL, 8 mmol) em 50 mL de SG 5%, IV em 10 min"], ["Asma grave", "2 g (20 mL) em 100 mL de SF, em 20 min, dose única"], ["Eclâmpsia — ataque", "4 g (40 mL) IV em 5–15 min"], ["Eclâmpsia — manutenção", "1–2 g/h: 50 mL (5 g) + 200 mL de SF, a 50 mL/h = 1 g/h"], ["Nova convulsão", "mais 2 g IV"], ["Hipomagnesemia", "6 g (60 mL) em 500 mL, em 24 h"]] },
     ] },
   { cat: "Metabólico e eletrólitos", nome: "Cloreto de sódio hipertônico 3%", via: "IV", apres: "Preparo: 445 mL de SF 0,9% + 55 mL de NaCl 20% = 500 mL a 3%",
     fx: [["Hiponatremia grave sintomática", "150 mL em 20 min; dosar o sódio e repetir até 2 vezes, ou até subir 5 mEq/L"], ["Como fazer o bólus", "dos 500 mL preparados, programar 150 mL na bomba (450 mL/h por 20 min); o restante serve para repetir"], ["Hipertensão intracraniana", "250 mL em 15–30 min"]],
@@ -3433,9 +3441,9 @@ const ADULTO_PS = [
     sus: "não consta na RENAME 2024; compra hospitalar.", fonte: "bulas profissionais Novamicin (Fresenius Kabi) e vancomicina Blau; consenso ASHP/IDSA 2020.",
     ind: "Infecção grave por estafilococo resistente à meticilina; meningite bacteriana (associada à ceftriaxona); sepse com suspeita de Gram-positivo resistente.",
     fx: [["Ataque", "25–30 mg/kg de peso real (faixa do consenso: 20–35 mg/kg), dose única; máx. 3.000 mg"], ["Manutenção", "15–20 mg/kg a cada 8–12 h, ajustada por nível sérico e função renal (a linha de conduta não passa de 2.000 mg por dose)"]],
-    obs: "Diluir a no máximo 5 mg/mL e infundir a no máximo 10 mg/min (pelo menos 60 min por grama): infusão rápida causa rubor e hipotensão (síndrome do homem vermelho). Nefrotóxica e ototóxica.",
-    ps: [w => { const d = vancoDose(w, 25, 30, 3000), v = d <= 1250 ? 250 : d <= 2500 ? 500 : 1000; return "Vancomicina " + fmt(d) + " mg (ataque, " + vancoKg(d, w, 25, 3000) + ") + SF 0,9% " + fmt(v) + " mL EV em " + Math.max(60, Math.ceil(d / 10 / 30) * 30) + " min"; },
-         w => { const d = vancoDose(w, 15, 20, 2000), v = d <= 1250 ? 250 : 500; return "Vancomicina " + fmt(d) + " mg (" + vancoKg(d, w, 15, 2000) + ") + SF 0,9% " + fmt(v) + " mL EV em " + Math.max(60, Math.ceil(d / 10 / 30) * 30) + " min, de 12/12 h"; }] },
+    obs: "Diluir a no máximo 5 mg/mL e infundir a no máximo 10 mg/min (mínimo de 60 min por dose e de 100 min para 1 g): infusão rápida causa rubor e hipotensão (síndrome do homem vermelho). Nefrotóxica e ototóxica.",
+    ps: [w => { const d = vancoDose(w, 25, 30, 3000), v = d <= 1250 ? 250 : d <= 2500 ? 500 : 1000; return "Vancomicina " + fmt(d) + " mg (ataque, " + vancoKg(d, w, 25, 3000) + ") + SF 0,9% " + fmt(v) + " mL EV em " + Math.ceil(minutosVanco(d) / 30) * 30 + " min"; },
+         w => { const d = vancoDose(w, 15, 20, 2000), v = d <= 1250 ? 250 : 500; return "Vancomicina " + fmt(d) + " mg (" + vancoKg(d, w, 15, 2000) + ") + SF 0,9% " + fmt(v) + " mL EV em " + Math.ceil(minutosVanco(d) / 30) * 30 + " min, de 12/12 h"; }] },
   { cat: "Antibióticos injetáveis", nome: "Oxacilina", via: "IV", apres: "Frasco 500 mg (pó)",
     sus: "não consta na RENAME 2024; compra hospitalar.", fonte: "bula de oxacilina sódica (cópia).", nv: "infusão diluída em 100 mL (hábito comum; fora da faixa de concentração da bula lida).",
     ind: "Infecção por estafilococo sensível à meticilina: celulite grave, abscesso, osteomielite, endocardite.",
@@ -4034,9 +4042,9 @@ const ADULTO_PS = [
   { cat: "Cardiovascular", nome: "Enoxaparina — profilaxia de TEV", via: "SC", apres: "Seringa 40 mg/0,4 mL ou 20 mg/0,2 mL",
     sus: "as seringas de 40 e 60 mg constam na RENAME 2024 só no Especializado (gestantes com trombofilia); no hospital, compra hospitalar. A heparina sódica 5.000 UI/0,25 mL consta no Básico.", fonte: "bula Clexane (Sanofi, cópia de 2025).",
     ind: "Profilaxia de tromboembolismo venoso em paciente clínico acamado por doença aguda (insuficiência cardíaca, insuficiência respiratória, infecção grave, doença reumática).",
-    fx: [["Paciente clínico", "40 mg SC 1 vez ao dia"], ["Depuração de creatinina < 30 mL/min", "20 mg SC 1 vez ao dia"], ["Duração (bula)", "no mínimo 6 dias, até voltar a andar; máx. 14 dias"]],
-    obs: "Contraindicada em sangramento ativo de grande porte, AVC hemorrágico recente e trombocitopenia induzida por heparina nos últimos 100 dias. Contar plaquetas antes e durante o uso. Baixo peso (mulher < 45 kg, homem < 57 kg): maior exposição com a dose fixa. O ajuste renal não vale para a hemodiálise. Nunca por via IM; não expelir a bolha de ar das seringas de 20 e 40 mg. Cateter peridural: aguardar pelo menos 12 h após a dose.",
-    ps: ["Enoxaparina 40 mg SC 1 vez ao dia (profilaxia de TEV)", "Enoxaparina 20 mg SC 1 vez ao dia (profilaxia de TEV; depuração de creatinina < 30 mL/min)"] },
+
+    obs: "Contraindicada em sangramento ativo de grande porte, AVC hemorrágico recente e trombocitopenia induzida por heparina nos últimos 100 dias. Contar plaquetas antes e durante o uso. Baixo peso (mulher < 45 kg, homem < 57 kg): maior exposição com a dose fixa. Duração de 6 a 14 dias, conforme a mobilidade. O ajuste renal não vale para a hemodiálise. Nunca por via IM. Em procedimentos neuraxiais, revisar a bula e o protocolo com anestesia.",
+    enox:"profilaxia" },
   { cat: "Neurológico", nome: "Fenitoína — manutenção", via: "IV / VO", apres: "Ampola 250 mg/5 mL (50 mg/mL) | Comprimido 100 mg",
     sus: SUS_B, fonte: "bulas Hidantal e Fenital (Cristália, 2026).", nv: "intervalo entre o ataque e a primeira dose de manutenção (a bula diz só “seguido por”).",
     ind: "Manutenção após a dose de ataque no estado de mal epiléptico; epilepsia já em uso de fenitoína.",
@@ -4863,7 +4871,6 @@ const smxIV = (w, kgDia, n, fim, teto) => { const d = Math.min(Math.max(40, (tet
 const psSux = (k, passo, conc) => w => { const d = dPiso(w, k, passo); return "Succinilcolina " + fmt(d) + " mg (" + fmt(d / conc) + " mL da solução de " + conc + " mg/mL" + (conc === 10 ? " = " + Math.ceil(d / 100) + " fr" : "") + "; " + fmt(k) + " mg/kg) EV em bólus"; };
 const psRoc = k => w => { const d = dPiso(w, k, 5); return "Rocurônio " + fmt(d) + " mg (" + fmt(d / 10) + " mL = " + Math.ceil(d / 50) + " fr; " + fmt(k) + " mg/kg) EV em bólus"; };
 const psFeno = k => w => { const d = dPiso(w, k, 50); return "Fenobarbital " + fmt(d) + " mg (" + fmt(d / 100) + " mL; " + k + " mg/kg) EV lento em " + Math.max(30, Math.ceil(d / 50 / 5) * 5) + " min (máx. 50 mg/min)"; };
-const psEnox = (fim) => w => "Enoxaparina " + fmt(dKg(w, 1, 10, 150)) + " mg SC " + fim;
 const altIam = w => w >= 65 ? [50, 35] : [0.75 * w, 0.5 * w];   // bula: dose cheia a partir de 65 kg
 const tnk = w => w < 60 ? "30 mg (6 mL)" : w < 70 ? "35 mg (7 mL)" : w < 80 ? "40 mg (8 mL)" : w < 90 ? "45 mg (9 mL)" : "50 mg (10 mL)";
 /* Metade da dose por faixa de peso, para maiores de 75 anos (STREAM; ESC 2023; SBC 2015). */
@@ -4897,7 +4904,6 @@ const PS_ADULTO = {
   "Cetoprofeno injetável": ["Cetoprofeno 100 mg (1 fr-amp) + SF 0,9% 100 mL EV em 20 min"],
   "Escopolamina (hioscina)|0": ["Escopolamina 20 mg (1 amp) EV lento", "Escopolamina 20 mg (1 amp) IM"],
   "Escopolamina (hioscina)|1": ["Escopolamina 20 mg + dipirona 2,5 g (1 amp de 5 mL) + SF 0,9% 15 mL EV lento, em 5 min"],
-  "Enoxaparina": [psEnox("de 12/12 h (1 mg/kg)"), psEnox("1 vez ao dia (1 mg/kg; depuração de creatinina < 30 mL/min)")],
   "Alteplase — IAM com supra": ["Alteplase 15 mg (15 mL) EV em bólus",
     w => { const a = altIam(w)[0]; return "Alteplase " + fmt(a) + " mg (" + fmt(a) + " mL) EV em BIC a " + fmt(a * 2) + " mL/h por 30 min"; },
     w => { const b = altIam(w)[1]; return "Alteplase " + fmt(b) + " mg (" + fmt(b) + " mL) EV em BIC a " + fmt(b) + " mL/h por 60 min"; }],
@@ -4915,9 +4921,9 @@ const PS_ADULTO = {
   "Cloreto de potássio|0": ["KCl 19,1% 16 mL (40 mEq) + SF 0,9% 1.000 mL EV em BIC a até 250 mL/h (máx. 10 mEq/h)"],
   "Cloreto de potássio|1": ["KCl 10% 30 mL (40 mEq) + SF 0,9% 1.000 mL EV em BIC a até 250 mL/h (máx. 10 mEq/h)"],
   "Sulfato de magnésio|0": ["Sulfato de magnésio 50% 4 mL (2 g) + SF 0,9% 100 mL EV em 20 min (asma grave)", "Sulfato de magnésio 50% 8 mL (4 g) + AD 12 mL EV em 15 min (eclâmpsia: ataque)",
-    "Sulfato de magnésio 50% 10 mL (5 g) + SF 0,9% 240 mL EV em BIC a 50 mL/h (eclâmpsia: manutenção de 1 g/h)", "Sulfato de magnésio 50% 4 mL (2 g) + AD 10 mL EV em 2 min (torsades ou PCR)"],
+    "Sulfato de magnésio 50% 10 mL (5 g) + SF 0,9% 240 mL EV em BIC a 50 mL/h (eclâmpsia: manutenção de 1 g/h)", "Sulfato de magnésio 50% 4 mL (2 g) + SG 5% 50 mL EV em 10 min (torsades recorrente com pulso e QT longo)"],
   "Sulfato de magnésio|1": ["Sulfato de magnésio 10% 20 mL (2 g) + SF 0,9% 100 mL EV em 20 min (asma grave)", "Sulfato de magnésio 10% 40 mL (4 g) EV em 15 min (eclâmpsia: ataque)",
-    "Sulfato de magnésio 10% 50 mL (5 g) + SF 0,9% 200 mL EV em BIC a 50 mL/h (eclâmpsia: manutenção de 1 g/h)", "Sulfato de magnésio 10% 20 mL (2 g) EV em 2 min (torsades ou PCR)"],
+    "Sulfato de magnésio 10% 50 mL (5 g) + SF 0,9% 200 mL EV em BIC a 50 mL/h (eclâmpsia: manutenção de 1 g/h)", "Sulfato de magnésio 10% 20 mL (2 g) + SG 5% 50 mL EV em 10 min (torsades recorrente com pulso e QT longo)"],
   "Cloreto de sódio hipertônico 3%": ["NaCl 3% (SF 0,9% 445 mL + NaCl 20% 55 mL) 150 mL EV em 20 min (BIC a 450 mL/h)"],
   "Poliestirenossulfonato de cálcio": ["Poliestirenossulfonato de cálcio 15 g (1/2 envelope) diluído em água VO"],
   "Atropina — organofosforados e carbamatos": ["Atropina 2 mg (8 amp de 0,25 mg ou 4 amp de 0,5 mg) EV em bólus"],
@@ -5145,6 +5151,9 @@ function unidadesDose(m, w, f, i) {
 
 /* Para adrenalina pediátrica, usar a mesma precisão entre massa e volume.
    Evita que 0,045 mg seja mostrado como 0,05 mg ao lado de 0,45 mL. */
+function volumeCef(m,f) {
+  return [...new Set([fmtPeso(f.a/m.conc), fmtPeso(f.b/m.conc)])].join(" – ") + " mL";
+}
 function parAdrenalina(m,d) {
   if (!/^Adrenalina — (PCR|anafilaxia)$/.test(m.nome) || !m.conc) return null;
   const ml = Math.round(d / m.conc * 1e4) / 1e4;
@@ -5168,7 +5177,7 @@ function calcular(m, w, i) {
     const da = doseAlvo(m, w, f, i), ud = unidadesDose(m, w, f, i), u = ud && ud.n;
     linhas.push(["Unidades", u ? unidades(u, m.forma) + " (" + fmt(u * m.mg) + " " + un + ")" + (da < f.a - 1e-9 ? " — dose de início da receita, abaixo desta faixa" : ud.adulto ? " — dose usual do adulto (12 anos ou mais), fora da faixa por kg" : "") : "não se ajusta a este peso — usar forma líquida"]);
   } else if (m.conc) {
-    linhas.push(["Volume", (par ? par.volume + " mL" : faixa(f.a / m.conc, f.b / m.conc, "mL")) + (m.volSuf || "")]);
+    linhas.push(["Volume", (par ? par.volume + " mL" : m.cef ? volumeCef(m,f) : faixa(f.a / m.conc, f.b / m.conc, "mL")) + (m.volSuf || "")]);
     if (m.gotas) {
       const ga = Math.round(f.a / m.conc * m.gotas), gb = Math.round(f.b / m.conc * m.gotas);
       linhas.push(["Gotas", (ga === gb ? ga : ga + " – " + gb) + " gotas"]);
@@ -5234,7 +5243,7 @@ function exibirContexto() {
   $("perfil").options[0].disabled = !!perfil;
   $("anosCaso").value = $("idade").value;
   $("unCaso").value = $("idadeUn").value;
-  $("contexto").hidden = !perfil && !w && !pesoRuim && i == null && !idadeRuim && modoApp !== "ficha" && !contaSel() && !itensConduta().some(x=>x!==FICHA_ITEM1);
+  $("contexto").hidden = !perfil && !w && !pesoRuim && i == null && !idadeRuim && modoApp !== "ficha" && !$("perfilCaso").open && !contaSel() && !itensConduta().some(x=>x!==FICHA_ITEM1);
 }
 function selecionarPerfil(modo) {
   if (!perfilAtivo && (modo === "ped" || modo === "adu")) perfilAtivo = modo;
@@ -5300,9 +5309,71 @@ function pesoCrianca() { const w = lerEntradas().w; return w != null && w < 30; 
 /* Alguma linha deste item (já fundido) depende do peso? */
 function psPorPeso(m) { return (m.ps || []).some(l => typeof l === "function") || !!(m.inf && m.inf.ps && precisaPesoInf(m.inf)); }
 
+/* Escolhas do atendimento, separadas por indicação. O peso nunca escolhe o esquema. */
+const enoxOp = {};
+function opcaoRotulo(id, titulo, itens, atual, mudar) {
+  const l=el("label",null,titulo), s=el("select");
+  s.id=id; s.autocomplete="off";
+  for (const [v,t] of itens) s.appendChild(new Option(t,v));
+  s.value=atual || ""; s.onchange=()=>mudar(s.value);
+  l.appendChild(s);
+  return l;
+}
+function opcoesEnox(m) { return enoxOp[m.enox] || (enoxOp[m.enox]={}); }
+function esquemaEnox(m,w) {
+  const {i}=contextoPaciente(), op=opcoesEnox(m), {indicacao:ind,rim,fase}=op, prof=m.enox==="profilaxia";
+  const erro=impedimento(m,false,w,i);
+  if (erro) return {erro};
+  if (!w || i==null) return {erro:"Informe peso e idade no perfil do atendimento."};
+  if (!ind || (prof ? ind!=="prof" : !["tev","sca","iam"].includes(ind))) return {erro:"Confirme a indicação."};
+  if (!rim) return {erro:"Confirme o método e a faixa de depuração de creatinina."};
+  if (!["ok","ir"].includes(rim) || w>150) return {erro:"Revisão individual. Não há esquema automático para este contexto."};
+  const renal=rim==="ir", iam=ind==="iam", idoso=i>=900;
+  if (iam && !["inicio","segunda","depois"].includes(fase)) return {erro:"Confirme a dose em curso para não repetir o bólus ou o teto inicial."};
+  const rot={prof:"profilaxia clínica de TEV",tev:"tratamento de TVP/TEP",sca:"SCA sem supra",iam:"IAM com supra e fibrinólise"}[ind];
+  const fator=iam && idoso && !renal ? 0.75 : 1;
+  const inicio=iam && (fase==="inicio" || (!renal && fase==="segunda"));
+  const limite=inicio ? (idoso && !renal ? 75 : 100) : Infinity;
+  const dose=prof ? (renal ? 20 : 40) : Math.min(w*fator,limite);
+  const freq=prof || renal ? "1 vez ao dia" : "de 12/12 h";
+  const bolus=!iam ? "" : idoso ? "sem bólus IV" : fase==="inicio" ? "30 mg IV em bólus único + dose SC inicial" : "não repetir bólus";
+  const etapa=iam ? ({inicio:"1ª dose",segunda:"2ª dose",depois:"a partir da 3ª dose"}[fase]) : "";
+  const teto=inicio ? "teto de "+limite+" mg "+(renal ? "só na 1ª dose SC" : "em cada uma das 2 primeiras doses SC") : "";
+  const regra=prof ? "" : fmt(fator)+" mg/kg";
+  const faixa=renal ? "ClCr 15 a < 30 mL/min" : "ClCr ≥ 30 mL/min";
+  const doseTxt=dose.toLocaleString("pt-BR",{maximumFractionDigits:4})+" mg SC";
+  const linha="Enoxaparina "+(bolus ? bolus+" · " : "")+doseTxt+" "+freq+" ("+[rot,etapa,regra,teto,faixa].filter(Boolean).join(" · ")+")";
+  return {doseTxt,linha,nota:[rot,bolus,etapa,teto,freq].filter(Boolean).join(" · ")};
+}
+function blocoEnox(m,w) {
+  const box=el("div","ferramenta contexto-enox"), op=opcoesEnox(m), prof=m.enox==="profilaxia";
+  const campo=(id,rot,itens,k)=>box.appendChild(opcaoRotulo(id,rot,[["","Selecione…"],...itens],op[k],v=>{
+    op[k]=v; if(k==="indicacao") delete op.fase;
+    render();
+  }));
+  campo("enoxIndicacao","Indicação",prof ? [["prof","Profilaxia de TEV · paciente clínico acamado"]] :
+    [["tev","Tratamento · TVP/TEP"],["sca","SCA sem supra de ST"],["iam","IAM com supra · fibrinólise"]],"indicacao");
+  if (op.indicacao==="iam") campo("enoxFase","Dose subcutânea",[["inicio","Primeira · conferir bólus prévio"],["segunda","Segunda"],["depois","Terceira em diante"]],"fase");
+  if (lerEntradas().i==null) {
+    const b=el("button","btn","Informar idade"); b.type="button";
+    b.onclick=()=>{ $("contexto").hidden=false; $("perfilCaso").open=true; $("anosCaso").focus(); };
+    box.appendChild(b);
+  }
+  campo("enoxRim","ClCr · Cockcroft–Gault conferida, função estável",[
+    ["ok","≥ 30 mL/min"],["ir","15 a < 30 mL/min"],["rever","< 15, instável, diálise, extremo de peso ou dúvida"]],"rim");
+  const x=esquemaEnox(m,w);
+  if (x.erro) box.appendChild(el("div","alert warn",x.erro));
+  else {
+    const d=el("div","res dose-cx calc"), l=el("div","line big");
+    l.append(el("span","k","Dose SC"),el("span","v",x.doseTxt)); d.appendChild(l);
+    box.append(d,el("div","nota",x.nota+". Conferir graduação da seringa e protocolo antes de administrar."));
+  }
+  return box;
+}
 /* Linhas prontas de prescrição na unidade para o item (já fundido por `efetivo`), em maiúsculas. */
 function linhasPS(m, w) {
   if (m.nvDose) return [];
+  if (m.enox) { const x=esquemaEnox(m,w); return x.linha ? [x.linha.toLocaleUpperCase("pt-BR")] : []; }
   const out = [];
   (m.ps || []).forEach(l => { const t = typeof l === "function" ? (w ? l(w) : null) : l; if (t) out.push(t); });
   if (m.inf && m.inf.ps && (w || !precisaPesoInf(m.inf))) {
@@ -5321,6 +5392,7 @@ const usoUnidadePed = m0 => !m0.rx || m0.rx.uso === "INJETÁVEL" || !!m0.unid;
    Uma linha por via e por extremo da faixa de dose; fora da faixa de peso ou abaixo da idade ou do peso mínimos, nenhuma. */
 /* A linha deste item muda com a idade (idade mínima, via só IM no lactente, tabela por idade)? Sem idade, não há linha. */
 const psPedIdade = (m, w) => !!(m.idadeMin || m.soIM || (m.porIdade && [0, 1, 3, 12, 24, 72, 143, 144, 200].some(x => JSON.stringify(m.porIdade(x)) !== JSON.stringify(m.porIdade(6)))) || (m.fn && JSON.stringify(m.fn(w, 6, m)) !== JSON.stringify(m.fn(w, 200, m))));
+function minutosVanco(mg) { return Math.max(60,Math.ceil(mg / 10 - 1e-9)); }
 function linhasPSped(m, w, i) {
   if (restricaoPaciente(m, true, w, i)) return [];
   return linhasCatalogoPed(m, w, i);
@@ -5345,7 +5417,7 @@ function linhasCatalogoPed(m, w, i) {
       /* doseVia: faixa própria de uma via (midazolam IM e intranasal usam só 0,2 mg/kg). */
       const mv = m.doseVia && m.doseVia[v] ? Object.assign({}, m, { min: m.doseVia[v][0], max: m.doseVia[v][1] }) : m;
       const f = faixaDose(mv, w, i);
-      let partes = [];
+      let partes = [], dosesIV = [];
       if (m.mg) {   // forma sólida: só por via oral, na unidade que cabe na faixa
         const ud = v === "VO" ? unidadesDose(mv, w, f, i) : null, u = ud && ud.n;
         if (u) partes = [fmt(u * m.mg) + " " + un + " (" + unidades(u, m.forma) + ")"];
@@ -5355,12 +5427,18 @@ function linhasCatalogoPed(m, w, i) {
       } else {
         let doses = fmt(f.a) === fmt(f.b) ? [f.a] : [f.a, f.b];
         if (m.fr) doses = doses.filter(d => d <= m.fr * 1.0001);   // a dose tem de caber no frasco escolhido
+        dosesIV = doses;
         partes = doses.map(d => {
           const par = parAdrenalina(m,d);
-          return (par ? par.dose : fmt(d)) + " " + un + (m.conc ? " (" + (par ? par.volume : fmt(d / m.conc)) + " mL " + (m.psSol || "da solução de " + fmt(m.conc) + " " + un + "/mL") + ")" : "");
+          return (par ? par.dose : fmt(d)) + " " + un + (m.conc ? " (" + (par ? par.volume : m.cef ? fmtPeso(d/m.conc) : fmt(d / m.conc)) + " mL " + (m.psSol || "da solução de " + fmt(m.conc) + " " + un + "/mL") + ")" : "");
         });
       }
-      partes.forEach(t => out.push(nome + " " + t + " " + v + (m.freq ? ", " + m.freq : "") + fim));
+      partes.forEach((t,k) => {
+        let detalhe=fim;
+        if (m.vanco) detalhe=" — diluir a no máximo 5 mg/mL e infundir em pelo menos "+minutosVanco(dosesIV[k])+" min";
+        if (m.cef) detalhe=v==="IM" ? " — lidocaína 1%, nunca IV" : " — diluir sem cálcio e infundir em pelo menos 30 min";
+        out.push(nome + " " + t + " " + v + (m.freq ? ", " + m.freq : "") + detalhe);
+      });
     });
   }
   return out.map(t => t.toLocaleUpperCase("pt-BR")).filter((t, k, a) => a.indexOf(t) === k);
@@ -5369,7 +5447,7 @@ function linhasCatalogoPed(m, w, i) {
 function temPS(m0) {
   if (m0.nvDose) return false;
   const tem = x => !!(x.ps || (x.inf && x.inf.ps));
-  return tem(m0) || (m0.aps || []).some(tem);
+  return !!m0.enox || tem(m0) || (m0.aps || []).some(tem);
 }
 
 /* ---------- Receita ---------- */
@@ -5579,6 +5657,7 @@ function buscarPS(texto, w) {
     for (let k = 0; k < (m0.aps ? m0.aps.length : 1) && out.length < 12; k++) {
       apSel[chave(m0)] = k;
       const m = efetivo(m0), nome = m0.nome + (m0.aps && m0.aps.length > 1 ? " — " + m.apres : "");
+      if (m.enox) { out.push({item:m0.nome,nome,linha:null,abrir:m0}); continue; }
       if (!(m.ps || (m.inf && m.inf.ps))) continue;
       const ls = linhasPS(m, w), pp = psPorPeso(m);
       ls.forEach(l => { if (out.length < 12) out.push({ item: m0.nome, nome: nome, linha: l, porPeso: pp }); });
@@ -5649,6 +5728,11 @@ function resultadosPS() {
   let ultimo = null;
   res.forEach(r => {
     if (r.nome !== ultimo) { box.appendChild(el("div", "fgrupo", r.nome)); ultimo = r.nome; }
+    if (r.abrir) {
+      const abrir=el("button","btn","Conferir indicação, idade e ClCr");
+      abrir.type="button"; abrir.onclick=()=>{ trocarModo("adu"); abrirItem(r.abrir); };
+      box.appendChild(abrir); return;
+    }
     if (r.linha === null) { box.appendChild(el("div", "apres", "Informe o peso (30 a 300 kg) no topo da página para calcular as linhas por kg.")); return; }
     const b = el("button", "btn", r.linha); b.type = "button"; b.title = r.nome;
     b.onclick = () => { if (!addConduta(r.linha)) { b.textContent = "Já está na conduta"; setTimeout(() => { b.textContent = r.linha; }, 2000); } };
@@ -6373,6 +6457,7 @@ function resumoDose(m0, w, i, pesoOk) {
   const m = efetivo(m0), ped = modoApp === "ped";
   if (m.idadeMin && i != null && i < m.idadeMin) return { txt: "abaixo da idade mínima: " + idadeTxt(m.idadeMin), alerta: true };
   if (m.pesoMin && pesoOk && w < m.pesoMin) return { txt: "abaixo do peso mínimo: " + fmt(m.pesoMin) + " kg", alerta: true };
+  if (m.enox) return {txt:"Conferir indicação, idade e ClCr"};
   if (pesoOk && w >= (ped ? 3 : 30) && (ped || precisaPeso(m))) {
     const ls = calcular(m, w, i).linhas, d = ls.filter(l => l[0] === "Dose")[0];
     if (d && d[1]) return { txt: d[1] };
@@ -6384,6 +6469,36 @@ function resumoDose(m0, w, i, pesoOk) {
   return { txt: regra(m, i) || m.apres || "" };
 }
 
+/* Links só abrem por iniciativa do médico. Não incluir valores do caso na URL. */
+const FONTES_PONTUAIS = {
+  "Adrenalina — PCR": [["AHA/AAP 2025 · PCR pediátrica, dose e concentração","https://cpr.heart.org/-/media/CPR-Files/CPR-Guidelines-Files/2025-Algorithms/Algorithm-PALS-CA-250123.pdf?sc_lang=en"]],
+  "Dipirona oral": [["Novalgina Gotas 500 mg/mL · contraindicações","https://www.novalgina.com.br/produtos/infantil/gotas/bula"]],
+  "A:Sulfato de magnésio": [["AHA · TV polimórfica e PCR, limites de indicação","https://cpr.heart.org/en/resuscitation-science/cpr-and-ecc-guidelines/adult-advanced-life-support"],["RCUK · taquiarritmia com pulso, TV polimórfica e QT longo","https://www.resus.org.uk/sites/default/files/2026-03/Adult%20tachyarrhythmia%20algorithm%20V3%20March%202026.pdf"],["HC-UFTM · diluição de magnésio com pulso, p. 35","https://www.gov.br/hubrasil/pt-br/hospitais-universitarios/regiao-sudeste/hc-uftm/painel/gas/denf/servico-de-educacao-em-enfermagem/aulas-e-material-didatico/minicursos/minicursos-2017-1/material-suplementar-see-2017.pdf#page=35"],["NHS SPS · concentração e equivalência em mmol","https://sps.nhs.uk/articles/treating-acute-hypomagnesaemia-in-adults/"]],
+  "A:Enoxaparina": [["Clexane · bula brasileira, seção 8, pp. 18–19 (cópia)","https://uploads.consultaremedios.com.br/drug_leaflet/pro/Bula-Clexane-Profissional-Consulta-Remedios.pdf#page=18"],["HC-UFMG · síndrome coronariana, p. 23","https://www.gov.br/hubrasil/pt-br/hospitais-universitarios/regiao-sudeste/hc-ufmg/saude/protocolos-assistenciais-hc-ufmg-ebserh/PRT_UCO_003_Sindrome_coronariana_aguda_V05.pdf#page=23"],["Lovenox · IAM com supra, seção 2.4 (EUA)","https://products.sanofi.us/lovenox/lovenox.pdf"]],
+  "A:Enoxaparina — profilaxia de TEV": [["Clexane · bula brasileira, seção 8, pp. 18–19 (cópia)","https://uploads.consultaremedios.com.br/drug_leaflet/pro/Bula-Clexane-Profissional-Consulta-Remedios.pdf#page=18"]],
+  "Vancomicina": [["Novamicin · reconstituição e tempo de infusão, seção 8, p. 9","https://www.fresenius-kabi.com/content/dam/fresenius-kabi/br/documents/bulas/medicamentos/Novamicin%20%28Cloridrato%20de%20Vancomicina%29%20-%20Bula%20Profissional%20da%20Sa%C3%BAde.pdf.coredownload.inline.pdf#page=9"]],
+  "A:Vancomicina": [["Novamicin · reconstituição e tempo de infusão, seção 8, p. 9","https://www.fresenius-kabi.com/content/dam/fresenius-kabi/br/documents/bulas/medicamentos/Novamicin%20%28Cloridrato%20de%20Vancomicina%29%20-%20Bula%20Profissional%20da%20Sa%C3%BAde.pdf.coredownload.inline.pdf#page=9"]],
+  "Ceftriaxona — dose padrão": [["Rocefin IV · dose por peso, tabela 1, p. 18","https://dialogoroche.com.br/content/dam/roche-dialogo/dialogo-brazil-assets/downloadable-assets/produtos/bulas/rocefin/Rocefin_Bula_Pacientes.pdf#page=18"],["ABL · tempo de infusão IV, p. 10","https://www.ablbrasil.com.br/wp-content/uploads/2024/04/Ceftriaxona-Bula-Profissional_IB261023.pdf#page=10"],["Rocefin IM · dose por peso, tabela 1, p. 7","https://dialogoroche.com.br/content/dam/roche-dialogo/dialogo-brazil-assets/downloadable-assets/produtos/bulas/rocefin/Rocefin_Bula_Pacientes.pdf#page=7"],["Eurofarma IM · lidocaína e frações, pp. 12–13","https://eurofarma.com.br/produtos/bulas/healthcare/pt/bula-ceftriaxona-sodica-i-m.pdf#page=12"]],
+  "Ceftriaxona — meningite / infecção grave": [["Rocefin IV · dose por peso, tabela 1, p. 18","https://dialogoroche.com.br/content/dam/roche-dialogo/dialogo-brazil-assets/downloadable-assets/produtos/bulas/rocefin/Rocefin_Bula_Pacientes.pdf#page=18"],["ABL · tempo de infusão IV, p. 10","https://www.ablbrasil.com.br/wp-content/uploads/2024/04/Ceftriaxona-Bula-Profissional_IB261023.pdf#page=10"]],
+  "Manutenção — Holliday-Segar": [["MS · diarreia, Plano C, manutenção","https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/d/dtha/publicacoes/manejo-do-paciente-com-diarreia-cartaz/%40%40download/file"],["NICE NG29 · manutenção, 1.4.1 e 1.4.3","https://www.nice.org.uk/guidance/ng29/resources/intravenous-fluid-therapy-in-children-and-young-people-in-hospital-pdf-1837340295109#page=15"]],
+  "Ondansetrona injetável": [["Cristália · Nausedron, apresentações e concentração","https://www.cristalia.com.br/produto/solucao-injetavel-2-mgml"]],
+  "Hidrocortisona": [["Gliocort · frasco 100 mg, reconstituição, p. 11","https://www.fresenius-kabi.com/content/dam/fresenius-kabi/br/documents/bulas/medicamentos/Gliocort%20-%20Bula%20Profissional%20da%20Sa%C3%BAde.pdf.coredownload.inline.pdf#page=11"]],
+  "heart": [["SBC 2025 · avaliação da dor torácica, baixo risco e alta","https://www.scielo.br/j/abc/a/rLn3RmSgM5Gswg4kWTvm3WJ/?format=html&ilang=pt_BR&lang=pt"]],
+  "qsofa": [["SSC 2026 · rastreio de sepse","https://www.sccm.org/clinical-resources/guidelines/guidelines/surviving-sepsis-campaign-international-guidelines-for-management-of-sepsis-and-septic-shock-2026"]],
+  "parkland": [["ABA · ressuscitação do adulto, ≥ 20% de SCQ","https://pubmed.ncbi.nlm.nih.gov/38051821/"]],
+  "cockcroft_gault": [["NIDDK · ajuste de dose e escolha do método","https://www.niddk.nih.gov/research-funding/research-programs/kidney-clinical-research-epidemiology/laboratory/ckd-drug-dosing-providers?dkrd=www2.niddk.nih.gov"]],
+};
+function fontesCartao(card, id) {
+  const links=FONTES_PONTUAIS[id];
+  if (!links) return;
+  const d=el("details","referencias");
+  d.appendChild(el("summary",null,"Fontes por assunto · 22/12/2026"));
+  for (const [rot,url] of links) {
+    const a=el("a",null,rot); a.href=url; a.rel="noreferrer noopener"; a.target="_blank";
+    d.appendChild(a);
+  }
+  card.appendChild(d);
+}
 function cartao(m0, w, i, pesoOk) {
   const m = efetivo(m0), vc = viaClasse(m.via);
   const card = el("div", "card med" + (vc ? " r-" + vc : ""));   // a faixa lateral do cartão leva a cor da via
@@ -6412,7 +6527,8 @@ function cartao(m0, w, i, pesoOk) {
   }
   if (precisaPeso(m) && !pesoOk && modoApp === "adu") card.appendChild(w != null ? el("span", "tag danger", "Peso fora da faixa de adulto (30 a 300 kg): dose não calculada") : el("span", "tag warn", "Digite o peso para calcular a dose"));
   if (modoApp === "ped" && !pesoOk && w != null) card.appendChild(el("span", "tag danger", "Peso fora da faixa (3 a 150 kg): dose não calculada"));
-  if (pesoOk && (modoApp === "ped" || precisaPeso(m))) {
+  if (m.enox) card.appendChild(blocoEnox(m,w));
+  if (!m.enox && pesoOk && (modoApp === "ped" || precisaPeso(m))) {
     const res = calcular(m, w, i);
     const box = el("div", "res");
     const temVol = res.linhas.some(l => l[0] === "Volume" || l[0] === "Unidades");
@@ -6461,7 +6577,7 @@ function cartao(m0, w, i, pesoOk) {
     bc.onclick = () => { const l = escolhida(); if (!l || crianca) return; selecionarPerfil("adu"); bc.textContent = addConduta(l) ? "Adicionado à conduta ✓" : "Já está na conduta"; setTimeout(() => { bc.textContent = "+ Conduta"; }, 2000); };
     b.appendChild(bc);
     if (crianca) b.appendChild(el("span", "tag danger", crianca + ". Inclusão de adulto bloqueada."));
-    if (!crianca) {
+    if (!crianca && !m.enox) {
       if (wPs == null && psPorPeso(m)) b.appendChild(el("span", "tag warn", ls.length ? "Há linhas por kg: digite o peso (30 a 300 kg)" : "Digite o peso (30 a 300 kg) para gerar a linha da conduta"));
       else if (!ls.length) b.appendChild(el("span", "tag warn", "Esta apresentação não tem linha de conduta"));
     }
@@ -6511,6 +6627,7 @@ function cartao(m0, w, i, pesoOk) {
 
   if (m.obs || m.obsAp) { const c = el("div", "cuid"); c.appendChild(el("div", "rot", "Cuidados")); c.appendChild(el("div", "obs", [m.obs, m.obsAp].filter(Boolean).join(" "))); card.appendChild(c); }
   if (m.sus || m.fonte || m.nv) card.appendChild(el("div", "fonte", [m.sus ? "SUS: " + m.sus : "", m.fonte ? "Fonte: " + m.fonte : "", m.nv ? "Não verificado em fonte: " + m.nv : ""].filter(Boolean).join(" ")));
+  fontesCartao(card,chave(m0));
   return arrumarCartao(card, m0);
 }
 /* Número grande, unidade menor: "7,4 – 11,1 mL" vira dois elementos, sem mudar um caractere do texto (o espaço vai junto com a unidade).
@@ -6835,7 +6952,7 @@ pintarTema();
 function limparPaciente() {
   perfilAtivo=""; travasRx=[]; $("perfilCaso").open=false;
   $("peso").value = ""; $("idade").value = ""; $("idadeUn").value = "a"; $("busca").value = ""; buscaDe.med = buscaDe.esc = ""; aberto = recolhido = false; atendimento++;
-  [selecionados, apSel, durSel, alvoSel, infSel, psSel, psAssin, opSel, selItem, escSel, escNada, painelGuardado].forEach(o => { Object.keys(o).forEach(k => { delete o[k]; }); });
+  [selecionados, apSel, durSel, alvoSel, infSel, psSel, psAssin, opSel, selItem, escSel, escNada, painelGuardado, enoxOp].forEach(o => { Object.keys(o).forEach(k => { delete o[k]; }); });
   ficha = fichaNova(ficha.caixa); catAtual = "Todos"; listaNova = true; $("painel").className = ""; painelAssin = null;
   if (modoApp === "ficha") montarFicha(); else montarChips();
   rotuloFicha(); render(); medirCabecalho(); pintaAbaRx();
@@ -6870,7 +6987,7 @@ const ESCALAS = [
   {"id": "glasgow_p", "nome": "Glasgow com resposta pupilar (GCS-P)", "sigla": "ECG-P", "grupo": "Neurologia", "quando": "Trauma cranioencefálico: combina o Glasgow com a reatividade pupilar para estimar prognóstico (GCS-P = Glasgow − número de pupilas arreativas).", "modo": "soma", "itens": [{"rot": "Abertura ocular (O)", "tipo": "radio", "abrev": "AO", "ajuda": "Pontuar a melhor resposta observada. Estímulo: primeiro som (voz falada, depois gritada); depois pressão.", "opcoes": [["Espontânea — olhos abertos antes de qualquer estímulo", 4], ["Ao som — abre após ordem falada ou gritada", 3], ["À pressão — abre após pressão na ponta do dedo", 2], ["Ausente — não abre em nenhum momento, sem fator interferente", 1], ["NT (não testável) — olhos fechados por fator local", null]]}, {"rot": "Resposta verbal (V)", "tipo": "radio", "abrev": "RV", "ajuda": "Intubado/traqueostomizado: registrar V = NT, não V = 1.", "opcoes": [["Orientada — informa corretamente nome, local e data", 5], ["Confusa — não orientado, mas comunica-se de forma coerente", 4], ["Palavras — palavras isoladas inteligíveis", 3], ["Sons — apenas gemidos", 2], ["Ausente — nenhuma resposta audível, sem fator interferente", 1], ["NT (não testável) — fator que interfere na comunicação (ex.: tubo traqueal, traqueostomia)", null]]}, {"rot": "Melhor resposta motora (M)", "tipo": "radio", "abrev": "RM", "ajuda": "Locais de estímulo: pressão na ponta do dedo, pinçamento do trapézio ou incisura supraorbital.", "opcoes": [["Obedece a comandos — cumpre ordem de duas ações", 6], ["Localiza — leva a mão acima da clavícula ao estímulo em cabeça/pescoço", 5], ["Flexão normal — flexiona o cotovelo rapidamente, sem padrão predominantemente anormal", 4], ["Flexão anormal — flexiona o cotovelo com padrão claramente anormal (lenta, estereotipada, braço sobre o tórax, antebraço em rotação, polegar cerrado, perna em extensão)", 3], ["Extensão — estende o cotovelo", 2], ["Ausente — nenhum movimento em braços/pernas, sem fator interferente", 1], ["NT (não testável) — paralisia ou outro fator limitante", null]]}, {"rot": "Reatividade pupilar à luz", "tipo": "radio", "abrev": "pupilas", "ajuda": "Escore de reatividade pupilar (PRS) = número de pupilas arreativas (0, 1 ou 2), subtraído do Glasgow.", "opcoes": [["Ambas as pupilas reagem à luz", 0], ["Uma pupila não reage à luz", -1], ["Nenhuma pupila reage à luz (ambas arreativas)", -2]]}], "interp": [{"min": 3, "max": 15, "curta": "GCS-P 3–15", "txt": "Quanto menor o GCS-P, pior o desfecho, de forma progressiva em toda a faixa. Não há faixas leve/moderado/grave próprias do GCS-P: classificar a gravidade pelo Glasgow."}, {"min": 1, "max": 2, "curta": "GCS-P 1–2 (abaixo do piso do Glasgow)", "txt": "Só ocorre com Glasgow 3–4 e pupila(s) arreativa(s). Na base CRASH + IMPACT: Glasgow 3 = mortalidade 51% e desfecho desfavorável 70%; GCS-P 1 = mortalidade 74% e desfecho desfavorável 90%."}], "busca": "gcs coma tce pupilas", "obs": "Faixa possível: 1 a 15. Não substitui o registro separado de cada componente do Glasgow e das pupilas. Registrar sempre os três componentes (ex.: O3 V4 M5 = 12). Componente não testável: anotar NT, nunca 1, e NÃO informar o total. Antes de pontuar, checar fatores que interferem (sedação, bloqueio neuromuscular, barreira de idioma, lesões locais, lesão medular).", "fonte": "Brennan PM, Murray GD, Teasdale GM. J Neurosurg 2018;128(6):1612-1620; PMID 29631516", "nv": "texto integral de Brennan 2018; como tratar componente não testável na versão com pupilas."},
   {"id": "nihss", "nome": "Escala de AVC do NIH", "sigla": "NIHSS", "grupo": "Neurologia", "quando": "Suspeita de AVC agudo: quantifica o déficit neurológico na admissão e no seguimento (ex.: antes e após trombólise).", "modo": "soma", "itens": [{"rot": "1a. Nível de consciência", "tipo": "radio", "ajuda": "Sempre escolher uma resposta, mesmo com tubo traqueal, barreira de idioma ou trauma orotraqueal. Só pontuar 3 se não houver movimento (exceto postura reflexa) ao estímulo doloroso.", "opcoes": [["Alerta; responde prontamente", 0], ["Não alerta, mas desperta com estímulo mínimo para obedecer, responder ou reagir", 1], ["Não alerta: exige estímulo repetido para manter a atenção, ou está obnubilado e só se move (movimento não estereotipado) com estímulo forte ou doloroso", 2], ["Apenas respostas reflexas motoras ou autonômicas, ou totalmente irresponsivo, flácido e arreflexo", 3]]}, {"rot": "1b. Perguntas: mês atual e idade", "tipo": "radio", "ajuda": "Vale só a primeira resposta; sem crédito parcial e sem dicas. Afásico ou torporoso que não compreende = 2. Intubado, trauma orotraqueal, disartria grave, barreira de idioma ou outro problema não decorrente de afasia = 1.", "opcoes": [["Responde corretamente às duas", 0], ["Responde corretamente a uma", 1], ["Não responde corretamente a nenhuma", 2]]}, {"rot": "1c. Comandos: abrir e fechar os olhos; apertar e soltar a mão não parética", "tipo": "radio", "ajuda": "Só a primeira tentativa. Se não responder ao comando, demonstrar por mímica. Vale tentativa inequívoca não completada por fraqueza. Trocar por outro comando de uma etapa se as mãos não puderem ser usadas.", "opcoes": [["Executa as duas tarefas", 0], ["Executa uma tarefa", 1], ["Não executa nenhuma", 2]]}, {"rot": "2. Melhor olhar conjugado (só movimentos horizontais)", "tipo": "radio", "ajuda": "Desvio conjugado vencido por atividade voluntária ou reflexa = 1. Paresia isolada de III, IV ou VI nervo = 1. Testável em todo afásico; não se faz prova calórica.", "opcoes": [["Normal", 0], ["Paralisia parcial do olhar: anormal em um ou ambos os olhos, sem desvio forçado nem paresia total", 1], ["Desvio forçado ou paresia total do olhar, não vencidos pela manobra oculocefálica", 2]]}, {"rot": "3. Campos visuais", "tipo": "radio", "ajuda": "Confrontação (contagem de dedos ou ameaça visual), quadrantes superiores e inferiores. Pontuar 1 só com assimetria nítida (inclui quadrantanopsia). Cego por qualquer causa = 3. Extinção à estimulação dupla simultânea = 1 (e o achado vale para o item 11).", "opcoes": [["Sem perda visual", 0], ["Hemianopsia parcial", 1], ["Hemianopsia completa", 2], ["Hemianopsia bilateral (cego, inclusive cegueira cortical)", 3]]}, {"rot": "4. Paralisia facial", "tipo": "radio", "ajuda": "Pedir (ou mostrar por mímica) para mostrar os dentes, elevar as sobrancelhas e fechar os olhos. Pouco responsivo: avaliar a simetria da careta ao estímulo doloroso.", "opcoes": [["Movimentos normais e simétricos", 0], ["Paralisia leve (apagamento do sulco nasolabial, assimetria ao sorrir)", 1], ["Paralisia parcial (paralisia total ou quase total da face inferior)", 2], ["Paralisia completa de um ou ambos os lados (sem movimento nas faces superior e inferior)", 3]]}, {"rot": "5a. Motor — braço esquerdo", "tipo": "radio", "ajuda": "Braços estendidos, palmas para baixo. Testar um membro por vez, começando pelo não parético. Afásico: estimular com voz e mímica, sem estímulo doloroso.", "opcoes": [["Sem queda: mantém 90° (sentado) ou 45° (deitado) por 10 s", 0], ["Queda: mantém 90°/45°, mas cai antes de 10 s, sem tocar o leito ou outro apoio", 1], ["Algum esforço contra a gravidade: não alcança ou não mantém 90°/45°, cai até o leito", 2], ["Sem esforço contra a gravidade: o membro cai", 3], ["Sem movimento", 4], ["NT — amputação ou fusão articular no ombro (não pontua; registrar o motivo)", 0]]}, {"rot": "5b. Motor — braço direito", "tipo": "radio", "ajuda": "Braços estendidos, palmas para baixo. Testar um membro por vez, começando pelo não parético. Afásico: estimular com voz e mímica, sem estímulo doloroso.", "opcoes": [["Sem queda: mantém 90° (sentado) ou 45° (deitado) por 10 s", 0], ["Queda: mantém 90°/45°, mas cai antes de 10 s, sem tocar o leito ou outro apoio", 1], ["Algum esforço contra a gravidade: não alcança ou não mantém 90°/45°, cai até o leito", 2], ["Sem esforço contra a gravidade: o membro cai", 3], ["Sem movimento", 4], ["NT — amputação ou fusão articular no ombro (não pontua; registrar o motivo)", 0]]}, {"rot": "6a. Motor — perna esquerda", "tipo": "radio", "ajuda": "Sempre em decúbito dorsal, perna elevada a 30°. Testar um membro por vez, começando pelo não parético.", "opcoes": [["Sem queda: mantém 30° por 5 s", 0], ["Queda: cai ao fim de 5 s, sem tocar o leito", 1], ["Algum esforço contra a gravidade: cai no leito em até 5 s", 2], ["Sem esforço contra a gravidade: cai no leito imediatamente", 3], ["Sem movimento", 4], ["NT — amputação ou fusão articular no quadril (não pontua; registrar o motivo)", 0]]}, {"rot": "6b. Motor — perna direita", "tipo": "radio", "ajuda": "Sempre em decúbito dorsal, perna elevada a 30°. Testar um membro por vez, começando pelo não parético.", "opcoes": [["Sem queda: mantém 30° por 5 s", 0], ["Queda: cai ao fim de 5 s, sem tocar o leito", 1], ["Algum esforço contra a gravidade: cai no leito em até 5 s", 2], ["Sem esforço contra a gravidade: cai no leito imediatamente", 3], ["Sem movimento", 4], ["NT — amputação ou fusão articular no quadril (não pontua; registrar o motivo)", 0]]}, {"rot": "7. Ataxia de membros", "tipo": "radio", "ajuda": "Índex-nariz e calcanhar-joelho dos dois lados, de olhos abertos. Só pontuar se desproporcional à fraqueza. Ausente em quem não compreende ou está paralisado.", "opcoes": [["Ausente", 0], ["Presente em um membro", 1], ["Presente em dois membros", 2], ["NT — amputação ou fusão articular (não pontua; registrar o motivo)", 0]]}, {"rot": "8. Sensibilidade", "tipo": "radio", "ajuda": "Só conta perda atribuída ao AVC. Coma (item 1a = 3) = 2 automaticamente. AVC de tronco com perda bilateral = 2. Tetraplégico que não responde = 2. Torporoso ou afásico: em geral 0 ou 1.", "opcoes": [["Normal; sem perda sensitiva", 0], ["Perda leve a moderada: picada menos aguda ou romba no lado afetado, ou perde a dor superficial mas percebe o toque", 1], ["Perda grave ou total: não percebe o toque em face, braço e perna", 2]]}, {"rot": "9. Melhor linguagem", "tipo": "radio", "ajuda": "Descrever a figura, nomear os objetos e ler as frases do formulário. Intubado: pedir que escreva. Coma (item 1a = 3) = 3 automaticamente. Só pontuar 3 se mudo e sem cumprir nenhum comando de uma etapa.", "opcoes": [["Sem afasia; normal", 0], ["Afasia leve a moderada: perda evidente de fluência ou de compreensão, sem limitação importante das ideias expressas; o examinador identifica a figura ou os objetos pela resposta", 1], ["Afasia grave: comunicação por expressão fragmentada; o ouvinte precisa inferir e adivinhar; o examinador não identifica o material pela resposta", 2], ["Mudo, afasia global: sem fala útil nem compreensão auditiva", 3]]}, {"rot": "10. Disartria", "tipo": "radio", "ajuda": "Pedir para ler ou repetir as palavras da lista. Com afasia grave, avaliar a articulação da fala espontânea.", "opcoes": [["Normal", 0], ["Leve a moderada: arrasta ao menos algumas palavras; no pior caso é entendido com alguma dificuldade", 1], ["Grave: fala ininteligível (sem disfasia ou desproporcional a ela), ou mudo/anártrico", 2], ["NT — intubado ou outra barreira física à fala (não pontua; registrar o motivo)", 0]]}, {"rot": "11. Extinção e desatenção (negligência)", "tipo": "radio", "ajuda": "Nunca é 'não testável'. Perda visual grave com estímulo cutâneo normal = 0. Afásico que parece atentar para os dois lados = 0.", "opcoes": [["Sem anormalidade", 0], ["Desatenção visual, tátil, auditiva, espacial ou pessoal, ou extinção à estimulação bilateral simultânea em uma modalidade", 1], ["Hemidesatenção profunda ou extinção em mais de uma modalidade; não reconhece a própria mão ou só se orienta para um lado do espaço", 2]]}], "interp": [{"min": 0, "max": 0, "curta": "sem pontuação", "txt": "Nenhum item pontuado."}, {"min": 1, "max": 4, "curta": "leve", "txt": "1–4: AVC leve."}, {"min": 5, "max": 15, "curta": "moderado", "txt": "5–15: AVC moderado."}, {"min": 16, "max": 20, "curta": "moderado a grave", "txt": "16–20: AVC moderado a grave."}, {"min": 21, "max": 42, "curta": "grave", "txt": "21–42: AVC grave."}], "busca": "avc ave derrame trombólise", "obs": "Aplicar os itens na ordem, sem voltar para corrigir; pontuar o que o paciente faz, não o que se supõe que consiga; não treinar o paciente. 'Não testável' (NT/UN) só existe nos itens 5 e 6 (amputação ou fusão articular), 7 (amputação ou fusão articular) e 10 (intubação ou barreira física), sempre com o motivo anotado; nos demais itens o examinador é obrigado a escolher uma pontuação. As faixas de gravidade são convenção difundida, sem fonte primária única.", "fonte": "NIH Stroke Scale, formulário oficial NINDS/NIH (Rev 10/1/2003). Faixas de gravidade: tabela do Manual MSD/Merck (sem citação primária).", "nv": "fonte primária das faixas de gravidade (lidas no Manual MSD); itens não testáveis somados como 0, pela prática usual; a tradução é própria (a versão brasileira validada não foi consultada)."},
   {"id": "abcd2", "nome": "ABCD2", "sigla": "ABCD2", "grupo": "Neurologia", "quando": "Ataque isquêmico transitório (AIT) diagnosticado: estima o risco de AVC nos 2 dias seguintes.", "modo": "soma", "itens": [{"rot": "Idade ≥ 60 anos", "tipo": "check", "pts": 1}, {"rot": "Pressão arterial ≥ 140/90 mmHg", "tipo": "check", "pts": 1, "ajuda": "Sistólica ≥ 140 ou diastólica ≥ 90 mmHg na avaliação inicial."}, {"rot": "Quadro clínico", "tipo": "radio", "opcoes": [["Fraqueza unilateral", 2], ["Alteração da fala sem fraqueza", 1], ["Outros sintomas", 0]]}, {"rot": "Duração dos sintomas", "tipo": "radio", "opcoes": [["≥ 60 min", 2], ["10–59 min", 1], ["< 10 min", 0]]}, {"rot": "Diabetes", "tipo": "check", "pts": 1}], "interp": [{"min": 0, "max": 3, "curta": "baixo risco", "txt": "Risco de AVC em 2 dias de 1,0% (34% dos pacientes das coortes)."}, {"min": 4, "max": 5, "curta": "risco moderado", "txt": "Risco de AVC em 2 dias de 4,1% (45% dos pacientes)."}, {"min": 6, "max": 7, "curta": "alto risco", "txt": "Risco de AVC em 2 dias de 8,1% (21% dos pacientes); avaliação imediata."}], "busca": "ait avc", "obs": "Não usar isoladamente para decidir alta. NICE NG128 (2019), rec. 1.1.6: não usar escores como o ABCD2 para estimar o risco de AVC nem para definir a urgência do encaminhamento (isolados, discriminam mal baixo e alto risco). Declaração científica da AHA (2023): identificar o alto risco com protocolo que inclua imagem aguda do encéfalo e dos vasos, uso criterioso de escalas e exames complementares; escore moderado ou alto (≥ 4) pode ser considerado para internação. O escore é anterior à dupla antiagregação: em análise post hoc do POINT (2026), o risco observado em 2 dias com dupla antiagregação foi 1,3%, contra 5,1% previsto.", "fonte": "Johnston SC et al. Lancet 2007;369(9558):283-92; PMID 17258668", "nv": "texto integral da declaração da AHA de 2023 (lidos o resumo e o comunicado)."},
-  {"id": "heart", "nome": "HEART", "sigla": "HEART", "grupo": "Cardiologia", "quando": "Dor torácica no pronto-socorro, sem supradesnivelamento de ST: estima o risco de evento cardíaco maior (MACE) em 6 semanas para apoiar alta, observação ou estratégia invasiva.", "modo": "soma", "itens": [{"rot": "História", "tipo": "radio", "ajuda": "Avaliação clínica da anamnese (padrão da dor, início e duração, relação com esforço, sintomas associados, resposta a nitrato).", "opcoes": [["Pouco suspeita", 0], ["Moderadamente suspeita", 1], ["Altamente suspeita", 2]]}, {"rot": "ECG", "tipo": "radio", "ajuda": "1 ponto também para hipertrofia ventricular esquerda, efeito digitálico e alterações antigas inalteradas. 2 pontos: infra ou supradesnivelamento significativo de ST na ausência de bloqueio de ramo, hipertrofia ventricular esquerda ou digoxina.", "opcoes": [["Normal", 0], ["Alteração inespecífica da repolarização, bloqueio de ramo esquerdo ou marca-passo", 1], ["Desvio significativo do segmento ST", 2]]}, {"rot": "Idade", "tipo": "radio", "opcoes": [["≤ 45 anos", 0], ["46–64 anos", 1], ["≥ 65 anos", 2]]}, {"rot": "Fatores de risco", "tipo": "radio", "ajuda": "Fatores: hipercolesterolemia, hipertensão, diabetes melito, tabagismo, história familiar positiva, obesidade (IMC > 30 kg/m²). Doença aterosclerótica: infarto, revascularização coronária, AVC ou doença arterial periférica prévios.", "opcoes": [["Nenhum fator de risco conhecido", 0], ["1 ou 2 fatores de risco", 1], ["3 ou mais fatores de risco, ou história de doença aterosclerótica", 2]]}, {"rot": "Troponina", "tipo": "radio", "ajuda": "Primeira troponina da chegada, em relação ao limite de referência do ensaio local.", "opcoes": [["≤ limite superior da normalidade", 0], ["1 a 3 vezes o limite", 1], ["≥ 3 vezes o limite", 2]]}], "interp": [{"min": 0, "max": 3, "curta": "baixo risco", "txt": "MACE em 6 semanas de 1,7% (36,4% dos pacientes). Apoia conduta conservadora e alta precoce."}, {"min": 4, "max": 6, "curta": "risco intermediário", "txt": "MACE em 6 semanas de 16,6%. Alta imediata não é opção: observação clínica, troponina seriada e investigação não invasiva de isquemia."}, {"min": 7, "max": 10, "curta": "alto risco", "txt": "MACE em 6 semanas de 50,1%. Tratamento agressivo precoce, possivelmente estratégia invasiva sem teste não invasivo prévio."}], "busca": "dor torácica sca coronariana iam infarto", "obs": "MACE = infarto, angioplastia, cirurgia de revascularização ou morte por qualquer causa. Validado com troponina convencional; pacientes com supra de ST foram excluídos. Não seguir o escore às cegas: é ferramenta de estratificação. O site oficial traz dados agrupados (n = 6.174): MACE 1,9% (0–3), 13% (4–6) e 50% (7–10).", "fonte": "Six AJ, Backus BE, Kelder JC. Neth Heart J 2008;16(6):191-6; PMID 18665203. Backus BE et al. Int J Cardiol 2013;168(3):2153-8; PMID 23465250", "nv": "descritores lidos no folheto oficial e em Six 2008; os limites de idade se sobrepõem aos 45 e 65 anos nas fontes."},
+  {"id": "heart", "nome": "HEART", "sigla": "HEART", "grupo": "Cardiologia", "quando": "Dor torácica no pronto-socorro, sem supradesnivelamento de ST: estima o risco de evento cardíaco maior (MACE) em 6 semanas para apoiar alta, observação ou estratégia invasiva.", "modo": "soma", "itens": [{"rot": "História", "tipo": "radio", "ajuda": "Avaliação clínica da anamnese (padrão da dor, início e duração, relação com esforço, sintomas associados, resposta a nitrato).", "opcoes": [["Pouco suspeita", 0], ["Moderadamente suspeita", 1], ["Altamente suspeita", 2]]}, {"rot": "ECG", "tipo": "radio", "ajuda": "1 ponto também para hipertrofia ventricular esquerda, efeito digitálico e alterações antigas inalteradas. 2 pontos: infra ou supradesnivelamento significativo de ST na ausência de bloqueio de ramo, hipertrofia ventricular esquerda ou digoxina.", "opcoes": [["Normal", 0], ["Alteração inespecífica da repolarização, bloqueio de ramo esquerdo ou marca-passo", 1], ["Desvio significativo do segmento ST", 2]]}, {"rot": "Idade", "tipo": "radio", "opcoes": [["≤ 45 anos", 0], ["46–64 anos", 1], ["≥ 65 anos", 2]]}, {"rot": "Fatores de risco", "tipo": "radio", "ajuda": "Fatores: hipercolesterolemia, hipertensão, diabetes melito, tabagismo, história familiar positiva, obesidade (IMC > 30 kg/m²). Doença aterosclerótica: infarto, revascularização coronária, AVC ou doença arterial periférica prévios.", "opcoes": [["Nenhum fator de risco conhecido", 0], ["1 ou 2 fatores de risco", 1], ["3 ou mais fatores de risco, ou história de doença aterosclerótica", 2]]}, {"rot": "Troponina", "tipo": "radio", "ajuda": "Primeira troponina da chegada, em relação ao limite de referência do ensaio local.", "opcoes": [["≤ limite superior da normalidade", 0], ["1 a 3 vezes o limite", 1], ["≥ 3 vezes o limite", 2]]}], "interp": [{"min": 0, "max": 3, "curta": "baixo risco", "txt": "Confirmar o ECG, a avaliação clínica e o tempo de coleta das troponinas antes de definir o destino."}, {"min": 4, "max": 6, "curta": "risco intermediário", "txt": "MACE em 6 semanas de 16,6%. Alta imediata não é opção: observação clínica, troponina seriada e investigação não invasiva de isquemia."}, {"min": 7, "max": 10, "curta": "alto risco", "txt": "MACE em 6 semanas de 50,1%. Tratamento agressivo precoce, possivelmente estratégia invasiva sem teste não invasivo prévio."}], "busca": "dor torácica sca coronariana iam infarto", "obs": "MACE = infarto, angioplastia, cirurgia de revascularização ou morte por qualquer causa. Validado com troponina convencional; pacientes com supra de ST foram excluídos. Não seguir o escore às cegas: é ferramenta de estratificação. O site oficial traz dados agrupados (n = 6.174): MACE 1,9% (0–3), 13% (4–6) e 50% (7–10).", "fonte": "Six AJ, Backus BE, Kelder JC. Neth Heart J 2008;16(6):191-6; PMID 18665203. Backus BE et al. Int J Cardiol 2013;168(3):2153-8; PMID 23465250", "nv": "descritores lidos no folheto oficial e em Six 2008; os limites de idade se sobrepõem aos 45 e 65 anos nas fontes."},
   {"id": "timi_sca_sst", "nome": "TIMI para angina instável / IAM sem supra de ST", "sigla": "TIMI", "grupo": "Cardiologia", "quando": "Angina instável ou infarto sem supradesnivelamento de ST: estima o risco de morte, infarto ou isquemia recorrente grave em 14 dias.", "modo": "soma", "itens": [{"rot": "Idade ≥ 65 anos", "tipo": "check", "pts": 1}, {"rot": "3 ou mais fatores de risco para doença coronariana", "tipo": "check", "pts": 1, "ajuda": "História familiar de doença coronariana, hipertensão, hipercolesterolemia, diabetes, tabagismo atual."}, {"rot": "Estenose coronariana prévia ≥ 50%", "tipo": "check", "pts": 1, "ajuda": "Cateterismo prévio com pelo menos uma estenose ≥ 50%; sem cateterismo prévio = 0."}, {"rot": "Uso de AAS nos últimos 7 dias", "tipo": "check", "pts": 1}, {"rot": "Angina grave: 2 ou mais episódios nas últimas 24 h", "tipo": "check", "pts": 1}, {"rot": "Desvio do segmento ST ≥ 0,5 mm no ECG de admissão", "tipo": "check", "pts": 1}, {"rot": "Marcadores de necrose miocárdica elevados (CK-MB e/ou troponina)", "tipo": "check", "pts": 1}], "interp": [{"min": 0, "max": 1, "curta": "4,7% em 14 dias", "txt": "Evento composto em 14 dias: 4,7%."}, {"min": 2, "max": 2, "curta": "8,3% em 14 dias", "txt": "Evento composto em 14 dias: 8,3%."}, {"min": 3, "max": 3, "curta": "13,2% em 14 dias", "txt": "Evento composto em 14 dias: 13,2%."}, {"min": 4, "max": 4, "curta": "19,9% em 14 dias", "txt": "Evento composto em 14 dias: 19,9%."}, {"min": 5, "max": 5, "curta": "26,2% em 14 dias", "txt": "Evento composto em 14 dias: 26,2%."}, {"min": 6, "max": 7, "curta": "40,9% em 14 dias", "txt": "Evento composto em 14 dias: 40,9%."}], "busca": "dor torácica sca coronariana iam infarto angina", "obs": "Evento composto = morte por qualquer causa, infarto novo ou recorrente, ou isquemia recorrente grave com revascularização de urgência, em 14 dias (coorte de heparina não fracionada do TIMI 11B). Derivado e validado em pacientes de ensaios clínicos (TIMI 11B e ESSENCE) já com diagnóstico de angina instável ou infarto sem supra de ST.", "fonte": "Antman EM et al. JAMA 2000;284(7):835-42; PMID 10938172", "nv": "limiar de 0,5 mm do desvio de ST (vem da calculadora oficial do grupo TIMI, não do texto do JAMA)."},
   {"id": "killip", "nome": "Classificação de Killip-Kimball", "sigla": "Killip", "grupo": "Cardiologia", "quando": "Infarto agudo do miocárdio: classifica, pelo exame físico à beira do leito, a gravidade da insuficiência cardíaca e o risco de morte.", "modo": "soma", "itens": [{"rot": "Classe de Killip", "tipo": "radio", "opcoes": [["I — Sem sinais clínicos de insuficiência cardíaca", 1], ["II — Estertores pulmonares, terceira bulha (B3) e/ou pressão venosa jugular elevada", 2], ["III — Edema agudo de pulmão", 3], ["IV — Choque cardiogênico ou hipotensão (PAS < 90 mmHg) com sinais de vasoconstrição periférica (oligúria, cianose, sudorese)", 4]]}], "interp": [{"min": 1, "max": 1, "curta": "Killip I", "txt": "Mortalidade de 6% na série original (33% dos 250 pacientes)."}, {"min": 2, "max": 2, "curta": "Killip II", "txt": "Mortalidade de 17% na série original (38% dos pacientes)."}, {"min": 3, "max": 3, "curta": "Killip III", "txt": "Mortalidade de 38% na série original (10% dos pacientes)."}, {"min": 4, "max": 4, "curta": "Killip IV", "txt": "Mortalidade de 81% na série original (19% dos pacientes)."}], "soCurta": true, "busca": "iam infarto coronariana insuficiência cardíaca", "obs": "Mortalidades da série original de 1967 (250 pacientes com suspeita de infarto em uma unidade coronariana, era pré-reperfusão, sem ajuste para fatores de confusão): não usar os percentuais como risco atual. Na era da reperfusão a classe segue como preditor independente de mortalidade, com padrão semelhante no infarto com e sem supra de ST (coorte brasileira de 1.906 pacientes; Mello et al., 2014).", "fonte": "Killip T 3rd, Kimball JT. Am J Cardiol 1967;20(4):457-64; PMID 6059183 — citado conforme Mello BHG et al. Arq Bras Cardiol 2014; PMID 25014060", "nv": "artigo de 1967 não aberto: classes e mortalidade pela descrição em Mello e colaboradores (Arq Bras Cardiol 2014)."},
   {"id": "cha2ds2_va", "nome": "CHA₂DS₂-VA", "sigla": "CHA2DS2-VA", "grupo": "Cardiologia", "quando": "Fibrilação ou flutter atrial sem prótese valvar mecânica nem estenose mitral moderada a grave: estima o risco tromboembólico para decidir anticoagulação oral (versão sem sexo, adotada pela ESC 2024 e pela SBC 2025).", "modo": "soma", "itens": [{"rot": "Insuficiência cardíaca", "tipo": "check", "pts": 1, "ajuda": "Insuficiência cardíaca clínica ou disfunção ventricular esquerda moderada a grave."}, {"rot": "Hipertensão arterial", "tipo": "check", "pts": 1, "ajuda": "Hipertensão ou uso de anti-hipertensivo."}, {"rot": "Idade", "tipo": "radio", "opcoes": [["< 65 anos", 0], ["65–74 anos", 1], ["≥ 75 anos", 2]]}, {"rot": "Diabetes melito", "tipo": "check", "pts": 1}, {"rot": "AVC, AIT ou tromboembolismo arterial prévio", "tipo": "check", "pts": 2}, {"rot": "Doença vascular", "tipo": "check", "pts": 1, "ajuda": "Infarto prévio, doença arterial periférica, placa aórtica ou doença coronariana significativa na angiografia."}], "interp": [{"min": 0, "max": 0, "curta": "baixo risco — sem anticoagulação", "txt": "SBC 2025: sem indicação de terapia antitrombótica (classe I, nível A). ESC 2024: só os pacientes com escore 0 ficam sem anticoagulação."}, {"min": 1, "max": 1, "curta": "considerar anticoagulação", "txt": "ESC 2024: considerar anticoagulação oral (classe IIa). SBC 2025: pode ser instituída, pesando benefício clínico, risco de sangramento, forma de apresentação da FA e preferência do paciente (classe IIa, nível B)."}, {"min": 2, "max": 8, "curta": "anticoagulação recomendada", "txt": "ESC 2024 e SBC 2025 (classe I, nível A): anticoagulação oral recomendada; preferir anticoagulante oral direto a antagonista da vitamina K, exceto com prótese valvar mecânica ou estenose mitral moderada a grave."}], "busca": "fa fibrilação atrial avc anticoagulação", "obs": "A indicação depende dos fatores de risco, não do tipo de FA (paroxística, persistente ou permanente) nem do retorno ao ritmo sinusal. Anticoagular independentemente do escore: cardiomiopatia hipertrófica e amiloidose cardíaca (ESC 2024 e SBC 2025); a SBC inclui também hipertireoidismo. Após cardioversão: anticoagular por no mínimo 4 semanas em todos, qualquer que seja o escore (SBC 2025). Escore de sangramento alto não contraindica anticoagulação. Reavaliar o risco periodicamente. Não validado em gestantes.", "fonte": "Van Gelder IC et al. 2024 ESC Guidelines for AF. Eur Heart J 2024;45:3314-3414; PMID 39210723. Cintra FD et al. Diretriz Brasileira de Fibrilação Atrial – 2025. Arq Bras Cardiol 2025;122(9):e20250618; PMID 41294177", "nv": "texto integral da diretriz ESC 2024 (lido o artigo-resumo dos próprios autores)."},
@@ -6891,7 +7008,7 @@ const ESCALAS = [
   {"id": "ottawa_tornozelo", "nome": "Regras de Ottawa — tornozelo", "sigla": "Ottawa tornozelo", "grupo": "Trauma", "quando": "Adulto com trauma fechado agudo de tornozelo e dor na região maleolar: decide se é preciso radiografia de tornozelo.", "modo": "regra", "itens": [{"rot": "Dor à palpação óssea nos 6 cm distais da borda posterior da tíbia ou na ponta do maléolo medial", "tipo": "check", "nivel": "rx"}, {"rot": "Dor à palpação óssea nos 6 cm distais da borda posterior da fíbula ou na ponta do maléolo lateral", "tipo": "check", "nivel": "rx"}, {"rot": "Incapaz de apoiar o peso e dar 4 passos logo após o trauma E no pronto-socorro", "tipo": "check", "nivel": "rx"}], "niveis": [{"nivel": "rx", "curta": "radiografia de tornozelo indicada", "txt": "Dor na zona maleolar com pelo menos um critério: solicitar radiografia de tornozelo."}], "negativo": {"curta": "radiografia de tornozelo dispensável", "txt": "Nenhum critério: fratura muito improvável (sensibilidade agrupada 97,6%; menos de 1,4% de fraturas após regra negativa com prevalência de 15%). Reavaliar se os sintomas não melhorarem em alguns dias."}, "busca": "entorse radiografia", "obs": "Pré-requisito: dor na zona maleolar. Palpar a BORDA POSTERIOR dos maléolos, não a face anterior. Estudos originais em adultos. Excluídos nos estudos de validação: politrauma, rebaixamento do nível de consciência, gestantes e retorno para reavaliação da mesma lesão. Em crianças a evidência é escassa (razão de verossimilhança negativa 0,07; probabilidade de fratura pós-regra negativa 1,2%). Não substitui o julgamento clínico (intoxicação, déficit sensitivo no membro, outras lesões que distraem).", "fonte": "Stiell IG et al. Ann Emerg Med 1992;21:384-90 (PMID 1554175; doi:10.1016/s0196-0644(05)82656-3); JAMA 1993;269:1127-32 (PMID 8433468; doi:10.1001/jama.269.9.1127); JAMA 1994;271:827-32 (PMID 8114236). Bachmann LM et al. BMJ 2003;326:417 (PMID 12595378; doi:10.1136/bmj.326.7386.417).", "nv": "redação dos critérios lida em estudos de validação, não nos artigos originais de Stiell."},
   {"id": "ottawa_pe", "nome": "Regras de Ottawa — pé (mediopé)", "sigla": "Ottawa pé", "grupo": "Trauma", "quando": "Adulto com trauma fechado agudo de tornozelo/pé e dor na região do mediopé: decide se é preciso radiografia do pé.", "modo": "regra", "itens": [{"rot": "Dor à palpação óssea na base do 5º metatarso", "tipo": "check", "nivel": "rx"}, {"rot": "Dor à palpação óssea no navicular", "tipo": "check", "nivel": "rx"}, {"rot": "Incapaz de apoiar o peso e dar 4 passos logo após o trauma E no pronto-socorro", "tipo": "check", "nivel": "rx"}], "niveis": [{"nivel": "rx", "curta": "radiografia do pé indicada", "txt": "Dor na zona do mediopé com pelo menos um critério: solicitar radiografia do pé."}], "negativo": {"curta": "radiografia do pé dispensável", "txt": "Nenhum critério: fratura do mediopé muito improvável (sensibilidade 1,0 na validação da regra refinada, IC 95% 0,83–1,0; probabilidade de fratura com regra negativa 0%, IC 95% 0–0,4%)."}, "busca": "entorse radiografia", "obs": "Pré-requisito: dor na zona do mediopé. A regra não avalia antepé (dedos) nem retropé (calcâneo). Estudos originais em adultos. Excluídos nos estudos de validação: politrauma, rebaixamento do nível de consciência, gestantes e retorno para reavaliação da mesma lesão. Em crianças a evidência é escassa (razão de verossimilhança negativa 0,07; probabilidade de fratura pós-regra negativa 1,2%). Não substitui o julgamento clínico (intoxicação, déficit sensitivo no membro, outras lesões que distraem).", "fonte": "Stiell IG et al. Ann Emerg Med 1992;21:384-90 (PMID 1554175); JAMA 1993;269:1127-32 (PMID 8433468; doi:10.1001/jama.269.9.1127); JAMA 1994;271:827-32 (PMID 8114236). Bachmann LM et al. BMJ 2003;326:417 (PMID 12595378).", "nv": "redação dos critérios lida em estudos de validação, não nos artigos originais de Stiell."},
   {"id": "ottawa_joelho", "nome": "Regra de Ottawa — joelho", "sigla": "Ottawa joelho", "grupo": "Trauma", "quando": "Adulto com trauma agudo de joelho: decide se é preciso radiografia de joelho.", "modo": "regra", "itens": [{"rot": "Idade ≥ 55 anos", "tipo": "check", "nivel": "rx"}, {"rot": "Dor à palpação da cabeça da fíbula", "tipo": "check", "nivel": "rx"}, {"rot": "Dor à palpação isolada da patela", "tipo": "check", "nivel": "rx", "ajuda": "Sem dor em outro ponto ósseo do joelho."}, {"rot": "Incapaz de fletir o joelho a 90°", "tipo": "check", "nivel": "rx"}, {"rot": "Incapaz de apoiar o peso e dar 4 passos logo após o trauma E no pronto-socorro", "tipo": "check", "nivel": "rx", "ajuda": "Conta como capaz se der os 4 passos, mesmo mancando."}], "niveis": [{"nivel": "rx", "curta": "radiografia de joelho indicada", "txt": "Pelo menos um critério presente: solicitar radiografia de joelho."}], "negativo": {"curta": "radiografia de joelho dispensável", "txt": "Nenhum critério: fratura muito improvável — na validação prospectiva, sensibilidade 1,0 (IC 95% 0,94–1,0) para 63 fraturas clinicamente importantes e probabilidade de fratura com regra negativa de 0% (IC 95% 0–0,4%)."}, "busca": "trauma radiografia", "obs": "Estudos de derivação e validação em adultos. Excluídos nos estudos de validação: encaminhados já com radiografia, trauma há mais de 7 dias, retorno para reavaliação da mesma lesão, lesão só de pele, politrauma, gestantes, paraplégicos e rebaixamento do nível de consciência. Redução potencial de 28% das radiografias.", "fonte": "Stiell IG et al. Ann Emerg Med 1995;26:405-13 (PMID 7574120; doi:10.1016/s0196-0644(95)70106-0); JAMA 1996;275:611-5 (PMID 8594242).", "nv": "exclusões lidas em estudo de validação posterior, não no texto de Stiell."},
-  {"id": "parkland", "nome": "Reposição volêmica no grande queimado — Parkland e variantes", "sigla": "Parkland", "grupo": "Trauma", "quando": "Queimadura de 2º e 3º graus extensa (adulto > 20% da SCQ; fluidos IV já a partir de > 10%): calcula o volume inicial de Ringer lactato das primeiras 24 h.", "modo": "calc", "itens": [{"rot": "Peso", "tipo": "num", "id": "peso", "un": "kg"}, {"rot": "Superfície corporal queimada (só 2º e 3º graus)", "tipo": "num", "id": "scq", "un": "%"}, {"rot": "Tempo desde a queimadura", "tipo": "num", "id": "horas", "un": "h"}, {"rot": "Volume já infundido desde a queimadura", "tipo": "num", "id": "infundido", "un": "mL"}, {"rot": "Coeficiente", "tipo": "radio", "id": "coef", "opcoes": [["Parkland clássica — 4 mL/kg/%SCQ", 4], ["Adulto, taxa inicial reduzida (ABA 2023; ATLS 10ª ed.) — 2 mL/kg/%SCQ", 2], ["Criança < 14 anos ou < 30 kg (ATLS 10ª ed.) — 3 mL/kg/%SCQ", 3], ["Queimadura elétrica (ATLS 10ª ed.) — 4 mL/kg/%SCQ", 4]]}], "busca": "queimadura queimado hidratação", "formula": "Volume em 24 h (mL de Ringer lactato) = coeficiente (mL) × peso (kg) × SCQ (%). Metade nas primeiras 8 h CONTADAS A PARTIR DA HORA DA QUEIMADURA (não da chegada ao hospital); a outra metade nas 16 h seguintes. Taxa nas primeiras 8 h (mL/h) = (volume de 24 h ÷ 2 − volume já infundido) ÷ (8 − horas decorridas); taxa das 16 h seguintes = (volume de 24 h ÷ 2) ÷ 16. Exemplo (Parkland, 4 mL): 100 kg, 50% SCQ → 20.000 mL em 24 h; 10.000 mL nas primeiras 8 h e 10.000 mL nas 16 h seguintes.", "obs": "A fórmula é só o ponto de partida: titular a infusão pela diurese horária — meta 0,5 mL/kg/h no adulto e 1 mL/kg/h na criança com menos de 30 kg. Na SCQ entram apenas queimaduras de espessura parcial (2º grau) e total (3º grau); as superficiais (1º grau, só eritema) NÃO contam. Adulto: regra dos nove; criança: tabela de Lund-Browder; a mão inteira do paciente ≈ 1%. Criança: acrescentar soro de manutenção com glicose, calculado à parte (risco de hipoglicemia). A American Burn Association (2023) recomenda iniciar com 2 mL/kg/%SCQ em adultos com ≥ 20% de SCQ, em vez de 4 mL, para reduzir sobrecarga e edema. Usar Ringer lactato (grandes volumes de SF causam acidose hiperclorêmica).", "fonte": "Fórmula de Parkland (Baxter CR, Shires T, 1968). American Burn Association Clinical Practice Guidelines on Burn Shock Resuscitation (Cartotto R et al., 2023; PMID 38051821). ATLS — Advanced Trauma Life Support, 10ª ed., American College of Surgeons, 2018, cap. Thermal Injuries.", "nv": "o manual do ATLS (10ª ed.) não foi aberto: os coeficientes de 3 e 4 mL e as metas de diurese atribuídos a ele não foram conferidos; 2 mL/kg/%SCQ no adulto foi lido no resumo da diretriz da ABA."},
+  {"id": "parkland", "nome": "Reposição volêmica no grande queimado — Parkland e variantes", "sigla": "Parkland", "grupo": "Trauma", "quando": "Estimativa inicial de volume nas primeiras 24 h. A diretriz ABA para adultos com queimaduras de pelo menos 20% da SCQ sugere começar com 2 mL/kg/%SCQ.", "modo": "calc", "itens": [{"rot": "Peso", "tipo": "num", "id": "peso", "un": "kg"}, {"rot": "Superfície corporal queimada (só 2º e 3º graus)", "tipo": "num", "id": "scq", "un": "%"}, {"rot": "Tempo desde a queimadura", "tipo": "num", "id": "horas", "un": "h"}, {"rot": "Volume já infundido desde a queimadura", "tipo": "num", "id": "infundido", "un": "mL"}, {"rot": "Coeficiente", "tipo": "radio", "id": "coef", "opcoes": [["Parkland clássica — 4 mL/kg/%SCQ", 4], ["Adulto, taxa inicial reduzida (ABA 2024, ≥ 20% da SCQ) — 2 mL/kg/%SCQ", 2], ["Criança < 14 anos ou < 30 kg (ATLS 10ª ed.) — 3 mL/kg/%SCQ", 3], ["Queimadura elétrica (ATLS 10ª ed.) — 4 mL/kg/%SCQ", 4]]}], "busca": "queimadura queimado hidratação", "formula": "Volume em 24 h (mL de Ringer lactato) = coeficiente (mL) × peso (kg) × SCQ (%). Metade nas primeiras 8 h CONTADAS A PARTIR DA HORA DA QUEIMADURA (não da chegada ao hospital); a outra metade nas 16 h seguintes. Taxa nas primeiras 8 h (mL/h) = (volume de 24 h ÷ 2 − volume já infundido) ÷ (8 − horas decorridas); taxa das 16 h seguintes = (volume de 24 h ÷ 2) ÷ 16. Exemplo (Parkland, 4 mL): 100 kg, 50% SCQ → 20.000 mL em 24 h; 10.000 mL nas primeiras 8 h e 10.000 mL nas 16 h seguintes.", "obs": "A fórmula é só o ponto de partida: titular a infusão pela diurese horária — meta 0,5 mL/kg/h no adulto e 1 mL/kg/h na criança com menos de 30 kg. Na SCQ entram apenas queimaduras de espessura parcial (2º grau) e total (3º grau); as superficiais (1º grau, só eritema) NÃO contam. Adulto: regra dos nove; criança: tabela de Lund-Browder; a mão inteira do paciente ≈ 1%. Criança: acrescentar soro de manutenção com glicose, calculado à parte (risco de hipoglicemia). A American Burn Association (2023) recomenda iniciar com 2 mL/kg/%SCQ em adultos com ≥ 20% de SCQ, em vez de 4 mL, para reduzir sobrecarga e edema. Usar Ringer lactato (grandes volumes de SF causam acidose hiperclorêmica).", "fonte": "Fórmula de Parkland (Baxter CR, Shires T, 1968). American Burn Association Clinical Practice Guidelines on Burn Shock Resuscitation (Cartotto R et al., 2023; PMID 38051821). ATLS — Advanced Trauma Life Support, 10ª ed., American College of Surgeons, 2018, cap. Thermal Injuries.", "nv": "o manual do ATLS (10ª ed.) não foi aberto: os coeficientes de 3 e 4 mL e as metas de diurese atribuídos a ele não foram conferidos; 2 mL/kg/%SCQ no adulto foi lido no resumo da diretriz da ABA."},
   {"id": "glasgow_pediatrico", "nome": "Escala de coma de Glasgow pediátrica (lactente / pré-verbal)", "sigla": "ECG pediátrica", "grupo": "Pediatria", "quando": "Lactente ou criança pré-verbal (< 2 anos) com trauma craniano ou rebaixamento do nível de consciência: quantifica o nível de consciência.", "modo": "soma", "itens": [{"rot": "Abertura ocular", "tipo": "radio", "abrev": "AO", "opcoes": [["Espontânea", 4], ["Ao estímulo verbal", 3], ["Somente à dor", 2], ["Ausente", 1]]}, {"rot": "Resposta verbal", "tipo": "radio", "abrev": "RV", "opcoes": [["Balbucia, emite sons (arrulha)", 5], ["Choro irritado", 4], ["Chora à dor", 3], ["Geme à dor", 2], ["Ausente", 1]]}, {"rot": "Resposta motora", "tipo": "radio", "abrev": "RM", "opcoes": [["Movimentos espontâneos e intencionais", 6], ["Retira ao toque", 5], ["Retira à dor", 4], ["Flexão anormal à dor (decorticação)", 3], ["Extensão anormal à dor (descerebração)", 2], ["Ausente", 1]]}], "interp": [{"min": 13, "max": 15, "curta": "", "txt": "Se for trauma craniano: sem critério de gravidade pela nota da tabela-fonte. No trauma craniano com 14–15, aplicar a regra PECARN para decidir tomografia."}, {"min": 9, "max": 12, "curta": "", "txt": "Se for trauma craniano: escore ≤ 12 sugere traumatismo craniano grave (nota da tabela do Manual MSD). Na classificação usual do adulto, 9 a 12 é moderado."}, {"min": 3, "max": 8, "curta": "", "txt": "Se for trauma craniano: escore ≤ 8 sugere possível necessidade de intubação e ventilação e de monitorização da pressão intracraniana."}], "busca": "gcs coma tce criança lactente", "obs": "No paciente intubado, inconsciente ou pré-verbal, a resposta motora é a parte mais importante e deve ser avaliada com cuidado. Para crianças que já falam, usar os descritores verbais do adulto (5 orientado; 4 confuso; 3 palavras inapropriadas; 2 sons incompreensíveis; 1 ausente) e motor 6 = obedece a comandos, 5 = localiza a dor. Existem várias versões pediátricas com redações ligeiramente diferentes.", "fonte": "Tabela 'Modified Glasgow Coma Scale for Infants and Children', Manual MSD (versão para profissionais), adaptada de James H et al. 1985, Morray JP et al. Crit Care Med 1984;12:1018 e outros. Referências históricas: James HE. Pediatr Ann 1986;15:16-22 (PMID 3951884; doi:10.3928/0090-4481-19860101-05); Reilly PL et al. Childs Nerv Syst 1988;4:30-3 (PMID 3135935; doi:10.1007/BF00274080).", "nv": "descritores lidos na tabela do Manual MSD (adaptada de James e de Morray), não no ATLS nem no PALS; a tradução é própria."},
   {"id": "pecarn_menor2", "nome": "PECARN — TCE leve em menores de 2 anos", "sigla": "PECARN < 2 a", "grupo": "Pediatria", "quando": "Criança com menos de 2 anos, até 24 h após trauma craniano fechado, com Glasgow 14–15: decide entre tomografia de crânio, observação ou alta sem imagem.", "modo": "regra", "itens": [{"rot": "Glasgow 14", "tipo": "check", "nivel": "alto"}, {"rot": "Outros sinais de alteração do estado mental", "tipo": "check", "nivel": "alto", "ajuda": "Agitação, sonolência, perguntas repetitivas ou resposta lenta à comunicação verbal."}, {"rot": "Fratura de crânio palpável", "tipo": "check", "nivel": "alto", "ajuda": "Inclui exame duvidoso por edema ou deformidade do couro cabeludo."}, {"rot": "Hematoma de couro cabeludo occipital, parietal ou temporal", "tipo": "check", "nivel": "intermediario", "ajuda": "Hematoma frontal isolado não pontua."}, {"rot": "Perda de consciência por 5 segundos ou mais", "tipo": "check", "nivel": "intermediario"}, {"rot": "Mecanismo grave de trauma", "tipo": "check", "nivel": "intermediario", "ajuda": "Mecanismo grave: acidente automobilístico com ejeção, morte de outro ocupante ou capotamento; pedestre ou ciclista sem capacete atingido por veículo motorizado; queda de mais de 0,9 m; ou cabeça atingida por objeto de alto impacto."}, {"rot": "Não está agindo normalmente, segundo os pais", "tipo": "check", "nivel": "intermediario"}], "niveis": [{"nivel": "alto", "curta": "TC de crânio recomendada", "txt": "Risco de lesão intracraniana clinicamente importante de 4,4% (13,9% das crianças ficam neste ramo).", "titulo": "Risco alto"}, {"nivel": "intermediario", "curta": "Observação × TC", "txt": "Risco de 0,9% (32,6% das crianças). Decidir entre observar no pronto-socorro ou fazer TC conforme: experiência do médico; achados múltiplos × isolados; piora dos sinais ou sintomas durante a observação; idade menor que 3 meses; preferência dos pais.", "titulo": "Risco intermediário"}], "negativo": {"curta": "TC não recomendada", "txt": "Risco < 0,02% (53,5% das crianças), em geral menor que o risco de câncer induzido pela TC. Na validação: valor preditivo negativo 100% (IC 95% 99,7–100) e sensibilidade 100% (86,3–100)."}, "busca": "tce tomografia criança lactente", "obs": "Aplicar só a crianças com Glasgow 14–15 atendidas até 24 h após o trauma. Não se aplica a: mecanismo trivial (queda da própria altura ou choque contra objeto parado) sem sinais além de escoriação/laceração do couro cabeludo; trauma penetrante; tumor cerebral conhecido; doença neurológica prévia que dificulte a avaliação; derivação ventricular; distúrbio de coagulação; Glasgow < 14 (nesse caso o risco de lesão na TC passa de 20% e a TC é indicada). Desfecho (lesão clinicamente importante): morte por TCE, neurocirurgia, intubação por mais de 24 h ou internação por 2 noites ou mais. Achados ISOLADOS do ramo intermediário (perda de consciência, cefaleia ou vômito isolados; alguns hematomas isolados em maiores de 3 meses) têm risco bem abaixo de 1%.", "fonte": "Kuppermann N et al. (PECARN). Lancet 2009;374:1160-70; PMID 19758692; doi:10.1016/S0140-6736(09)61558-0."},
   {"id": "pecarn_2oumais", "nome": "PECARN — TCE leve em crianças de 2 anos ou mais", "sigla": "PECARN ≥ 2 a", "grupo": "Pediatria", "quando": "Criança ou adolescente de 2 a 17 anos, até 24 h após trauma craniano fechado, com Glasgow 14–15: decide entre tomografia de crânio, observação ou alta sem imagem.", "modo": "regra", "itens": [{"rot": "Glasgow 14", "tipo": "check", "nivel": "alto"}, {"rot": "Outros sinais de alteração do estado mental", "tipo": "check", "nivel": "alto", "ajuda": "Agitação, sonolência, perguntas repetitivas ou resposta lenta à comunicação verbal."}, {"rot": "Sinais de fratura de base de crânio", "tipo": "check", "nivel": "alto", "ajuda": "Equimose retroauricular (Battle), equimose periorbitária (guaxinim), hemotímpano, otorreia ou rinorreia de líquor."}, {"rot": "História de perda de consciência", "tipo": "check", "nivel": "intermediario"}, {"rot": "História de vômitos", "tipo": "check", "nivel": "intermediario"}, {"rot": "Mecanismo grave de trauma", "tipo": "check", "nivel": "intermediario", "ajuda": "Mecanismo grave: acidente automobilístico com ejeção, morte de outro ocupante ou capotamento; pedestre ou ciclista sem capacete atingido por veículo motorizado; queda de mais de 1,5 m; ou cabeça atingida por objeto de alto impacto."}, {"rot": "Cefaleia intensa", "tipo": "check", "nivel": "intermediario"}], "niveis": [{"nivel": "alto", "curta": "TC de crânio recomendada", "txt": "Risco de lesão intracraniana clinicamente importante de 4,3% (14,0% das crianças ficam neste ramo).", "titulo": "Risco alto"}, {"nivel": "intermediario", "curta": "Observação × TC", "txt": "Risco de 0,9% (27,7% das crianças). Decidir entre observar no pronto-socorro ou fazer TC conforme: experiência do médico; achados múltiplos × isolados; piora dos sinais ou sintomas durante a observação; preferência dos pais.", "titulo": "Risco intermediário"}], "negativo": {"curta": "TC não recomendada", "txt": "Risco < 0,05% (58,3% das crianças), em geral menor que o risco de câncer induzido pela TC. Na validação: valor preditivo negativo 99,95% (IC 95% 99,81–99,99) e sensibilidade 96,8% (89,0–99,6)."}, "busca": "tce tomografia criança", "obs": "Aplicar só a crianças com Glasgow 14–15 atendidas até 24 h após o trauma. Não se aplica a: mecanismo trivial (queda da própria altura ou choque contra objeto parado) sem sinais além de escoriação/laceração do couro cabeludo; trauma penetrante; tumor cerebral conhecido; doença neurológica prévia que dificulte a avaliação; derivação ventricular; distúrbio de coagulação; Glasgow < 14 (nesse caso o risco de lesão na TC passa de 20% e a TC é indicada). Desfecho (lesão clinicamente importante): morte por TCE, neurocirurgia, intubação por mais de 24 h ou internação por 2 noites ou mais. Achados ISOLADOS do ramo intermediário (perda de consciência, cefaleia ou vômito isolados; alguns hematomas isolados em maiores de 3 meses) têm risco bem abaixo de 1%.", "fonte": "Kuppermann N et al. (PECARN). Lancet 2009;374:1160-70; PMID 19758692; doi:10.1016/S0140-6736(09)61558-0."},
@@ -6899,27 +7016,25 @@ const ESCALAS = [
 ];
 /* ESCALAS-FIM */
 const escSel = {};   // respostas por escala: { id: { posição do item: valor } }
-const escNada = {};  // id da escala -> true quando o médico confirmou que avaliou todos os critérios e nenhum está presente
+const escNada = {};  // confirmação explícita de ausência dos critérios não marcados
 /* Escala só de caixas de marcar: sem nada marcado, não dá para saber se foi avaliada ou só aberta. */
 const escSoCaixas = e => e.modo !== "calc" && e.itens.every(it => it.tipo === "check");
-/* Número digitado numa escala: vírgula ou ponto decimal ("1,4" ou "1.4"); o ponto só é milhar quando vem seguido de
-   exatamente três algarismos ("1.000") ou quando há vírgula ("1.234,5"). O que for ambíguo ou negativo não é lido. */
+/* Aceita decimais e milhares explícitos com vírgula. Não colar algarismos separados
+   nem inferir se “1.400” significa 1,4 ou 1400. Mostra como digitar sem ambiguidade. */
 const numEsc = t => {
-  let x = String(t == null ? "" : t).replace(/\s+/g, "");
-  if (!/^\d+([.,]\d+)*$/.test(x)) return null;
-  if (x.indexOf(",") >= 0) { if (x.split(",").length > 2 || !/^\d{1,3}(\.\d{3})*,\d+$|^\d+,\d+$/.test(x)) return null; x = x.replace(/\./g, "").replace(",", "."); }
-  else if (/^\d{1,3}(\.\d{3})+$/.test(x)) x = x.replace(/\./g, "");
-  else if (x.split(".").length > 2) return null;
-  const v = parseFloat(x); return isFinite(v) ? v : null;
+  const x = String(t ?? "").trim();
+  if (!/^(?:\d+(?:[.,]\d+)?|\d{1,3}(?:\.\d{3})+,\d+)$/.test(x) || /^\d{1,3}\.\d{3}$/.test(x)) return null;
+  const v = Number(x.includes(",") ? x.replace(/\./g,"").replace(",",".") : x);
+  return Number.isFinite(v) ? v : null;
 };
 /* Fórmulas das escalas de cálculo: recebem os valores por id do item e devolvem { ok, tot, curta, txt, linha }. */
 /* Valor como foi digitado, com vírgula decimal: 1,44 e 1,40 não podem aparecer os dois como "1,4". */
-const comoDigitado = (t, v) => t ? String(t).trim().replace(/\s+/g, "").replace(".", ",") : fmt(v);
+const comoDigitado = (t, v) => t ? String(t).trim().replace(/\.(?=\d+$)/, ",") : fmt(v);
 const CALC_ESC = {
   cockcroft_gault: (v, e, bruto) => {
     if (!(v.idade >= 18 && v.idade < 120 && v.peso >= 30 && v.peso <= 300 && v.cr > 0 && v.cr < 30 && v.sexo)) return null;
-    const c = Math.round((140 - v.idade) * v.peso / (72 * v.cr) * v.sexo * 10) / 10;
-    return { ok: true, tot: c, curta: "mL/min", txt: "Depuração estimada, não indexada a 1,73 m². Vale só com creatinina estável. Confira os valores usados na linha abaixo.",
+    const brutoCl = (140 - v.idade) * v.peso / (72 * v.cr) * v.sexo, c = Math.round(brutoCl * 10) / 10;
+    return { ok: true, tot: c, brutoCl, curta: "mL/min", txt: "Depuração estimada, não indexada a 1,73 m². Vale só com creatinina estável. Confira os valores usados na linha abaixo.",
       linha: "ClCr (Cockcroft-Gault) " + fmt(c) + " mL/min (" + fmt(v.idade) + " anos, " + fmt(v.peso) + " kg, Cr " + comoDigitado(bruto && bruto.cr, v.cr) + " mg/dL, " + (v.sexo === 1 ? "homem" : "mulher") + ")" };
   },
   ckd_epi_2021: (v, e, bruto) => {
@@ -6937,15 +7052,21 @@ const CALC_ESC = {
     const feito = v.infundido > 0 ? v.infundido : 0, passou = temH && v.horas >= 8, resta = h != null ? 8 - h : 8;
     const falta8 = Math.max(0, met - (h != null ? feito : 0)), t16 = Math.round(met / 16 * 10) / 10;
     let p1 = fmt(Math.round(met)) + " mL nas primeiras 8 h";
+    const semVolume = temH && v.horas > 0 && v.infundido == null;
     if (!passou) {
-      if (!temH && feito) p1 += " (informe o tempo desde a queimadura para calcular a vazão: há volume já infundido)";
+      if (semVolume) p1 += " (" + (resta < 1 ? "resta menos de 1 h da janela. " : "") + "Informe o volume já infundido ou zero para estimar a vazão)";
+      else if (!temH && feito) p1 += " (informe o tempo desde a queimadura para calcular a vazão: há volume já infundido)";
       else if (resta < 1) p1 += " (resta menos de 1 h da janela: faltam " + fmt(Math.round(falta8)) + " mL; titular pela diurese)";
       else p1 += " (" + fmt(Math.round(falta8 / resta)) + " mL/h" + (h != null && (h > 0 || feito) ? " nas " + fmt(resta) + " h que restam" + (feito ? ", descontados " + fmt(feito) + " mL já feitos" : "") : !temH ? " se iniciado na hora da queimadura" : "") + ")";
     }
-    const linha = "Parkland (" + fmt(v.coef) + " mL/kg/%SCQ): " + fmt(v.peso) + " kg, " + fmt(v.scq) + "% de SCQ = " + fmt(Math.round(tot)) + " mL de Ringer lactato em 24 h; " + p1 + " e " + fmt(Math.round(met)) + " mL nas 16 h seguintes (" + fmt(t16) + " mL/h)";
-    return { ok: true, tot: Math.round(tot), curta: "mL de Ringer lactato em 24 h", linha: linha,
-      txt: p1 + "; " + fmt(Math.round(met)) + " mL nas 16 h seguintes (" + fmt(t16) + " mL/h). As 8 h contam a partir da hora da queimadura." + (passou ? " Já se passaram 8 h ou mais: titular pela diurese." : "") +
-        (feito && !temH ? " Informe o tempo desde a queimadura para descontar o volume já infundido." : "") + " A fórmula é só o ponto de partida: ajustar pela diurese." };
+    const tempo = temH ? " · " + fmtPeso(v.horas) + " h após a queimadura" : "";
+    const tardio = passou ? (v.horas >= 24 ? ". Janela de 24 h encerrada. Estimativa histórica, sem vazão atual" :
+      ". Primeira janela encerrada. Reavaliar diurese, volume recebido e perfusão antes de ajustar") : "";
+    const taxa = !passou && !semVolume && (temH || !feito) ? " (" + fmt(t16) + " mL/h)" : "";
+    const plano = p1 + " e " + fmt(Math.round(met)) + " mL nas 16 h seguintes" + taxa + tempo + tardio;
+    const linha = "Parkland (" + fmt(v.coef) + " mL/kg/%SCQ): " + fmt(v.peso) + " kg, " + fmt(v.scq) + "% de SCQ = " + fmt(Math.round(tot)) + " mL de Ringer lactato em 24 h. " + plano + ". Reavaliar pela diurese.";
+    return { ok:true, tot:Math.round(tot), curta:"mL de Ringer lactato em 24 h", linha,
+      txt:plano + ". As 8 h contam a partir da hora da queimadura. Ajustar à resposta clínica e à diurese." };
   }
 };
 /* NIHSS no coma (1a = 3), como [posição do item, posição da opção]. Obrigatórios pelo formulário do NINDS: 1b, 1c, sensibilidade e linguagem.
@@ -6956,11 +7077,50 @@ const NIHSS_COMA = [[1, 2], [2, 2], [11, 2], [12, 3]], NIHSS_MOTOR = [6, 7, 8, 9
 function escResp(e) { return escSel[e.id] || (escSel[e.id] = {}); }
 function escMostraPts(p) { return (p > 0 ? "+" : "") + fmt(p); }
 function escResultado(e) {
+  const x = pontuarEscala(e);
+  if (!x.ok) return x;
+  if (e.id === "heart") {
+    const r = escSel.heart || {}, sinais = [];
+    if (r[1] === 2) sinais.push("desvio significativo de ST");
+    if (r[4] > 0) sinais.push("troponina elevada");
+    if (x.tot <= 3) {
+      x.curta = sinais.length ? sinais.join(" e ") + (r[4] > 0 ? " — não é baixo risco" : " — rever ECG agora") : "0–3 pontos · verificar critérios clínicos";
+      x.txt = "O escore isolado não autoriza alta precoce. Rever o ECG para isquemia e confirmar troponinas negativas no tempo adequado ao ensaio, conforme o protocolo. Avaliar o quadro clínico.";
+      if (r[4]>0) x.txt += " Com troponina elevada, não cabe alta precoce pelo escore.";
+      if (r[1] === 2) x.txt += " Se houver supra de ST, o escore não se aplica.";
+      x.linha = "HEART " + x.tot + " — " + x.curta + ". " + x.txt;
+    } else if (sinais.length) {
+      const aviso = ". Rever de imediato " + sinais.join(" e ") + ". Não aplicar na presença de supra de ST.";
+      x.txt += aviso; x.linha += aviso;
+    }
+  }
+  if (e.id === "qsofa") x.linha += ". Não afasta sepse e não deve ser a única triagem.";
+  if (!escSoCaixas(e) || escNada[e.id] || x.vazio) return x;
+  const r = escSel[e.id] || {}, abertos = e.itens.filter((it,k) => !r[k]);
+  if (!abertos.length) return x;
+  // Um resultado é provisório se outro critério (inclusive de pontuação negativa)
+  // ainda puder alterar o nível clínico ou uma das interpretações alternativas.
+  let muda;
+  if (e.modo === "regra") muda = x.curta !== e.niveis[0].curta;
+  else {
+    const min = x.tot + abertos.reduce((s,it)=>s + Math.min(0,it.pts),0);
+    const max = x.tot + abertos.reduce((s,it)=>s + Math.max(0,it.pts),0);
+    muda = [e.interp, e.alt?.faixas].some(fs => fs && !fs.some(b=>b.min<=min && b.max>=max));
+  }
+  const parcial = "Parcial" + (x.tot == null ? "" : " · " + fmt(x.tot) + (x.tot===1 ? " ponto marcado" : " pontos marcados")) + ". ";
+  if (muda) return {ok:false, parcial:true, tot:x.tot, aviso:parcial +
+    (e.modo === "regra" ? "Achado já marcado em " + x.curta + ". Pode haver critério de maior gravidade. " : "") +
+    "Avalie os demais critérios e confirme os ausentes." + (e.id==="qsofa" ? " Não afasta sepse." : "") };
+  return {...x, parcial:true, curta:"Parcial · " + x.curta, linha:x.linha + " (parcial, demais critérios sem confirmação)"};
+}
+function pontuarEscala(e) {
   const r = escSel[e.id] || {};
   if (e.modo === "calc") {
     const v = {};
     e.itens.forEach((it, k) => { const j = r[k] == null ? it.padrao : r[k]; v[it.id || k] = it.tipo === "num" ? numEsc(r[k]) : it.tipo === "radio" ? (j == null ? null : it.opcoes[j][1]) : !!r[k]; });
     const bruto = {}; e.itens.forEach((it, k) => { if (it.tipo === "num") bruto[it.id || k] = String(r[k] == null ? "" : r[k]).trim(); });
+    const ruim = e.itens.find((it,k) => it.tipo === "num" && bruto[it.id || k] && v[it.id || k] == null);
+    if (ruim) return { ok:false, aviso:ruim.rot + " inválido. Use vírgula decimal e digite os milhares sem espaços ou pontos." };
     return CALC_ESC[e.id](v, e, bruto) || { ok: false, falta: 1 };
   }
   if (e.modo === "regra") {
@@ -6992,9 +7152,6 @@ function escResultado(e) {
     linha: e.sigla + (partes.length ? " " + partes.join(", ") : "") + " (total não informado: componente não testável)" };
   const faixa = fs => (fs || []).filter(x => tot >= x.min && tot <= x.max)[0];
   let b = faixa(e.interp) || { curta: "", txt: "" }; const b2 = e.alt ? faixa(e.alt.faixas) : null;
-  /* HEART de 0 a 3 só é baixo risco com troponina normal (HEART Pathway). */
-  if (e.id === "heart" && tot <= 3 && r[4] != null && e.itens[4].opcoes[r[4]][1] > 0)
-    b = { curta: "troponina elevada: não é baixo risco", txt: "Escore de 0 a 3, mas com troponina elevada: pela HEART Pathway isso não é baixo risco e não cabe alta precoce. Troponina seriada e investigação de síndrome coronariana aguda." };
   if (coma) b = { curta: b.curta, txt: b.txt + " Coma (1a = 3): os demais itens seguem a pontuação do coma; confira se olhar (2) e campos visuais (3) foram examinados (reflexo oculocefálico e resposta à ameaça)." +
     (NIHSS_MOTOR.some(k => r[k] === 5) ? " ATENÇÃO: “NT” nos itens 5 e 6 vale só para amputação ou fusão articular; membro sem movimento por causa do coma vale 4." : "") };
   const soCaixas = e.itens.every(it => it.tipo === "check"), vazio = soCaixas && !marc;
@@ -7013,9 +7170,15 @@ function pintarEscala(e) {
   const box = $("escRes"), res = escResultado(e);
   if (!box) return;
   box.textContent = ""; box.className = res.ok ? "" : "falta";
-  if ($("escNenhum")) { const bn = $("escNenhum"); bn.className = "btn" + (escNada[e.id] ? " on" : ""); bn.setAttribute("aria-pressed", escNada[e.id] ? "true" : "false");
-    bn.textContent = (escNada[e.id] ? "✓ " : "") + "Nenhum critério presente"; bn.disabled = Object.keys(escSel[e.id] || {}).length > 0; }   // com critério marcado, o botão não se aplica
-  if (!res.ok) box.appendChild(document.createTextNode(e.modo === "calc" ? "Preencha os campos para calcular." : res.aviso ? res.aviso : res.confirmar ? "Marque os critérios presentes. Se avaliou todos e nenhum está presente, clique em “Nenhum critério presente”." : (res.falta === 1 ? "Falta 1 item" : "Faltam " + res.falta + " itens") + " para o resultado."));
+  if ($("escNenhum")) {
+    const n = Object.values(escSel[e.id] || {}).filter(Boolean).length;
+    for (const [id,mostrar,rot] of [["escNenhum",!n,"Nenhum critério presente"],["escRestantes",n>0 && n<e.itens.length,"Demais critérios ausentes"]]) {
+      const bn=$(id), sim=!!(mostrar && escNada[e.id]);
+      bn.hidden=!mostrar; bn.disabled=!mostrar; bn.className="btn"+(sim ? " on" : "");
+      bn.setAttribute("aria-pressed",String(sim)); bn.textContent=(sim ? "✓ " : "")+rot;
+    }
+  }
+  if (!res.ok) box.appendChild(document.createTextNode(res.aviso ? res.aviso : e.modo === "calc" ? "Preencha os campos para calcular." : res.confirmar ? "Marque os critérios presentes. Se avaliou todos e nenhum está presente, clique em “Nenhum critério presente”." : (res.falta === 1 ? "Falta 1 item" : "Faltam " + res.falta + " itens") + " para o resultado."));
   else {
     if (res.tot != null) box.appendChild(el("span", "tot", fmt(res.tot)));
     box.appendChild(el("span", "curta", (res.vazio ? "Nenhum critério presente (confirmado): " : "") + (res.curta || "")));
@@ -7041,7 +7204,7 @@ function cartaoEscala(e) {
     if (it.tipo === "check") {
       const lb = el("label", "ck" + (r[k] ? " on" : "")), cb = el("input");
       cb.type = "checkbox"; cb.checked = !!r[k];
-      cb.onchange = () => { if (cb.checked) { r[k] = true; delete escNada[e.id]; } else delete r[k]; lb.className = "ck" + (cb.checked ? " on" : ""); pintarEscala(e); };
+      cb.onchange = () => { delete escNada[e.id]; if (cb.checked) r[k] = true; else delete r[k]; lb.className = "ck" + (cb.checked ? " on" : ""); pintarEscala(e); };
       lb.appendChild(cb); lb.appendChild(document.createTextNode(it.rot));
       if (e.modo === "soma") lb.appendChild(el("span", "pt", escMostraPts(it.pts)));
       if (it.ajuda) lb.appendChild(el("div", "escAjuda", it.ajuda));
@@ -7079,10 +7242,12 @@ function cartaoEscala(e) {
   bc.onclick = () => { const x = escResultado(e); if (!x.ok) return; const t = el("textarea"); t.value = ficha.caixa ? x.linha.toLocaleUpperCase("pt-BR") : x.linha; t.style.position = "fixed"; t.style.opacity = "0"; document.body.appendChild(t); copiarDe(t, bc); setTimeout(() => { if (t.parentNode) t.parentNode.removeChild(t); }, 600); };
   bl.onclick = () => { delete escSel[e.id]; delete escNada[e.id]; render(); };
   if (escSoCaixas(e)) {
-    const bn = el("button", "btn", "Nenhum critério presente"); bn.id = "escNenhum"; bn.type = "button";
-    bn.title = "Confirma que todos os critérios foram avaliados e nenhum está presente";
-    bn.onclick = () => { if (Object.keys(escSel[e.id] || {}).length) return; if (escNada[e.id]) delete escNada[e.id]; else escNada[e.id] = true; render(); };
-    ac.appendChild(bn);
+    for (const id of ["escNenhum","escRestantes"]) {
+      const bn = el("button","btn"); bn.id=id; bn.type="button";
+      bn.title="Confirma que todos os critérios não marcados foram avaliados e estão ausentes";
+      bn.onclick=()=>{ if (escNada[e.id]) delete escNada[e.id]; else escNada[e.id]=true; pintarEscala(e); };
+      ac.appendChild(bn);
+    }
   }
   if (e.id === "nihss" && r[0] === 3) {   // no coma, zerar os demais itens daria um escore falsamente baixo
     const bk = el("button", "btn", "Coma: pontuar os itens obrigatórios"); bk.type = "button"; bk.id = "escComa";
@@ -7098,6 +7263,7 @@ function cartaoEscala(e) {
   if (e.obs) { const o = el("div", "cuid"); o.appendChild(el("div", "rot", "Limites de uso")); o.appendChild(el("div", "obs", e.obs)); card.appendChild(o); }
   if (e.formula) card.appendChild(el("div", "apres", "Fórmula: " + e.formula));
   card.appendChild(el("div", "fonte", "Fonte: " + e.fonte.replace(/[.\s]*$/, ".") + (e.nv ? " Não verificado em fonte: " + e.nv : "")));
+  fontesCartao(card,e.id);
   return card;
 }
 function renderEscalas() {

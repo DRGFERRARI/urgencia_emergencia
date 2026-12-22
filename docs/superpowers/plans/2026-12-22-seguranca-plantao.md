@@ -44,11 +44,11 @@
 **Files:** `index.html`, `tests/plantao.test.js`, `tests/app.test.js`.
 **Interfaces:** Consome restricaoPaciente(), linhasPS(), escResultado(). Produz linhasPS(), escResultado(), escolha de indicação por apresentação.
 
-- [ ] Escrever os casos no grupo `clinica`. HEART 3 com desvio de ST sem apoio à alta, qSOFA parcial sem negativo, “1 4” inválido, 26 h sem vazão e ceftriaxona IV com tempo. Enoxaparina no IAM com supra após fibrinólise em 80 anos e 120 kg sem bólus, primeiras duas doses limitadas.
-- [ ] Rodar `node tests/plantao.test.js clinica`. Espera-se falha no comportamento atual.
-- [ ] Selecionar indicação, idade e função renal na enoxaparina. Corrigir cuidados com magnésio, ceftriaxona, vancomicina e hidratação. Tratar limites clínicos e dados parciais de HEART, qSOFA, Parkland e Cockcroft–Gault.
-- [ ] Rodar `node tests/plantao.test.js` e a suíte original. Conferir a ausência de regressões e de exceções.
-- [ ] Conferir o diff e registrar a etapa com `git commit -m "Conferência clínica e escalas"`.
+- [x] Escrever os casos no grupo `clinica`. HEART 3 com desvio de ST sem apoio à alta, qSOFA parcial sem negativo, “1 4” inválido, 26 h sem vazão e ceftriaxona IV com tempo. Enoxaparina no IAM com supra após fibrinólise em 80 anos e 120 kg sem bólus, primeiras duas doses limitadas.
+- [x] Rodar `node tests/plantao.test.js clinica`. Espera-se falha no comportamento atual.
+- [x] Selecionar indicação, idade e função renal na enoxaparina. Corrigir cuidados com magnésio, ceftriaxona, vancomicina e hidratação. Tratar limites clínicos e dados parciais de HEART, qSOFA, Parkland e Cockcroft–Gault.
+- [x] Rodar `node tests/plantao.test.js` e a suíte original. Conferir a ausência de regressões e de exceções.
+- [x] Conferir o diff e registrar a etapa com `git commit -m "Conferência clínica e escalas"`.
 
 
 ### Task 3: Ficha e integridade da prescrição

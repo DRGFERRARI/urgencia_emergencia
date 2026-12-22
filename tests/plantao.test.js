@@ -110,3 +110,78 @@ caso("perfil","todas as partes inclusive receituários de controle",async({p,ok,
     ok(!await p.locator("#copiarRx:enabled,#rxExtras button:enabled").count(),"cópia com idade "+v);
   }
 });
+
+caso("clinica","HEART, qSOFA e critérios em aberto",async({p,ok})=>{
+  const d=await p.evaluate(()=>{
+    const esc=(id,r,conf=false)=>{escSel[id]=r;escNada[id]=conf;return escResultado(ESCALAS.find(e=>e.id===id));};
+    const h=(e,t)=>esc("heart",[1,e,0,0,t]);
+    return {st:h(2,0),amb:h(0,0),t:h(0,1),q:esc("qsofa",{0:true}),qC:esc("qsofa",{0:true},true),q2:esc("qsofa",{0:true,1:true}),
+      w:esc("wells_tvp",{0:true,1:true}),d:esc("dengue_grupos",{4:true})};
+  });
+  ok(d.st.tot===3 && /ST/.test(d.st.linha) && !/baixo risco|apoia/i.test(d.st.linha+d.st.txt),JSON.stringify(d.st));
+  ok(/isolado|sozinho/i.test(d.amb.linha)&&/troponina/i.test(d.t.linha),"condições de interpretação");
+  ok(!d.q.ok && d.q.parcial && !/negativo/i.test(d.q.linha||""),"falso negativo");
+  ok(d.qC.ok && /sepse/i.test(d.qC.linha),"ressalva no envio");
+  ok(d.q2.ok && /positivo/i.test(d.q2.linha) && /parcial/i.test(d.q2.linha),"risco já identificado");
+  ok(!d.w.ok && !d.d.ok,"diferenciar critério negativo e classe superior desconhecida");
+});
+caso("clinica","entradas e janela de reposição",async({p,ok})=>{
+  const r=await p.evaluate(()=>{
+    const f=(id,r)=>{escSel[id]=r;return escResultado(ESCALAS.find(e=>e.id===id));};
+    return {c:["1 4","1.400","1,40","1,44"," 1.4 ","1,4.", "1e3"].map(c=>f("cockcroft_gault",["66","69",c,0])),
+      a:["2","8","24","26",""].map(h=>f("parkland",["70","30",h,"1800",1]))};});
+  ok(r.c.map(x=>x.ok?x.tot:"x").join("/")=== "x/x/50.7/49.2/50.7/x/x",JSON.stringify(r.c));
+  ok(/50 mL\/h nas 6 h/.test(r.a[0].linha),r.a[0].linha);
+  for(const [i,h] of [[1,8],[2,24],[3,26]])ok(!/mL\/h/.test(r.a[i].linha+r.a[i].txt) && r.a[i].linha.includes(h+" h"),r.a[i].linha);
+  ok(!/mL\/h/.test(r.a[4].linha),"sem tempo com volume infundido");
+});
+caso("clinica","tempos, via e veículos",async({p,ok,abrir})=>{
+  const a=await p.evaluate(()=>{
+    const lin=(n,k,w,i)=>linhasPSped(efetivo(MEDS.find(m=>m.nome===n),k),w,i);
+    return {iv:lin("Ceftriaxona — dose padrão",0,15,36), im:lin("Ceftriaxona — dose padrão",2,15,36),
+      v:lin("Vancomicina",0,55,144),mg:[0,1].flatMap(k=>linhasPS(efetivo(ADULTO.find(x=>x.nome==="Sulfato de magnésio"),k),70))};
+  });
+  ok(a.iv.every(v=>/30 MIN/.test(v))&&a.iv.length===2,a.iv.join());
+  ok(a.im.length && a.im.every(v=>/LIDOCAÍNA.*NUNCA IV/.test(v)),a.im.join());
+  ok(a.v.some(v=>/750 MG.*75 MIN/.test(v)),a.v.join());
+  ok(a.mg.filter(v=>/TORSADES.*QT LONGO/.test(v)).length===2 && a.mg.every(v=>!/OU PCR/.test(v)),a.mg.join().slice(-160));
+  await abrir("Manutenção — Holliday-Segar","ped",15,36);
+  const t=await p.locator("#det").textContent();ok(/1.250 mL/.test(t)&&/isotônic/i.test(t)&&/diarreia/.test(t),t.slice(-250));
+  ok(!/4:1/.test(await p.locator("#det .pslinha").textContent()),"mistura automática");
+});
+caso("clinica","enoxaparina por indicação, idade, fase e função renal",async({p,ok,abrir,botao})=>{
+  await abrir("Enoxaparina","adu",120,960);
+  const trava=()=>botao("+ Conduta").isDisabled(), linha=()=>p.locator("#det .pslinha").textContent();
+  ok(await trava(),"linha genérica");
+  await p.selectOption("#enoxIndicacao","iam"); await p.selectOption("#enoxFase","inicio");
+  ok(await trava(),"sem ClCr");
+  await p.selectOption("#enoxRim","ok");
+  const a=await linha();ok(/75 MG SC/.test(a)&&/SEM BÓLUS/.test(a)&&!/120 MG|90 MG/.test(a),a);
+  await p.selectOption("#enoxFase","depois");ok(/90 MG/.test(await linha()),"dose posterior");
+  await p.selectOption("#enoxRim","rever");ok(await trava(),"revisão individual");
+  await p.selectOption("#enoxRim","ok");await p.selectOption("#enoxIndicacao","tev");ok(/120 MG SC/.test(await linha()),"TEV");
+  await p.selectOption("#enoxIndicacao","iam");ok(await trava(),"fase não pode reaparecer");
+  await abrir("Enoxaparina","adu",120,888);await p.selectOption("#enoxFase","inicio");
+  ok(/30 MG IV/.test(await linha()) && /100 MG SC/.test(await linha()),"primeiras doses antes dos 75");
+  await p.evaluate(()=>limparPaciente());await abrir("Enoxaparina","adu",120,960);ok(await trava(),"Novo reaproveitou ramo anterior");
+});
+
+caso("clinica","confirmar os restantes, desfazer e enviar a ressalva",async({p,ok})=>{
+  await p.click("#modoEsc");await p.fill("#busca","qsofa");
+  await p.locator('#rol [data-id="qsofa"]').click();
+  await p.locator("#det label.ck").first().click();
+  ok(await p.isDisabled("#escFicha") && await p.isDisabled("#escCopiar"),"qSOFA parcial exportável");
+  await p.click("#escRestantes"); await p.click("#escFicha");
+  ok(/Não afasta sepse/.test(await p.evaluate(()=>ficha.esc)),"ressalva perdida");
+  await p.locator("#det label.ck").nth(1).click();
+  ok(await p.getAttribute("#escRestantes","aria-pressed")==="false","confirmação antiga");
+  await p.locator("#det label.ck").nth(1).click();ok(await p.isDisabled("#escFicha"),"desmarcação");
+},390);
+caso("clinica","esquemas de enoxaparina em fronteiras de idade e rim",async({p,ok,abrir})=>{
+  await abrir("Enoxaparina","adu",120,900);
+  const rr=await p.evaluate(()=>{
+    const calc=(enox,indicacao,rim,fase)=>{const m=ADULTO.find(x=>x.enox===enox);Object.assign(opcoesEnox(m),{indicacao,rim,fase});return linhasPS(m,120).join(" ")};
+    return [calc("tratamento","iam","ok","inicio"),calc("tratamento","iam","ir","inicio"),calc("tratamento","iam","ir","segunda"),calc("tratamento","sca","ok"),calc("profilaxia","prof","ir"),calc("profilaxia","prof","ok")];
+  });
+  for(const [i,r] of [/SEM BÓLUS.*75 MG SC/,/SEM BÓLUS.*100 MG SC 1 VEZ/,/120 MG SC 1 VEZ/,/120 MG SC DE 12/,/20 MG SC/,/40 MG SC/].entries())ok(r.test(rr[i]),rr[i]);
+});
