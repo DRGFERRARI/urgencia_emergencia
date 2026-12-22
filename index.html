@@ -5538,7 +5538,8 @@ const PROBLEMAS_PED = [
   ["anestesia puncao", ["Lidocaína + prilocaína"]],
 ];
 /* Adulto: a lista segue a ordem das classes; nestes problemas, este é o item que abre. */
-const PRIMEIRO_ADU = [["infarto coronariana iam sca", ["AAS"]], ["choque septico sepse", ["Noradrenalina"]], ["anafilaxia", ["Adrenalina — anafilaxia"]], ["parada cardiaca pcr", ["Adrenalina — PCR"]],
+const PRIMEIRO_ADU = [
+  ["influenza gripe", ["Oseltamivir"]],["infarto coronariana iam sca", ["AAS"]], ["choque septico sepse", ["Noradrenalina"]], ["anafilaxia", ["Adrenalina — anafilaxia"]], ["parada cardiaca pcr", ["Adrenalina — PCR"]],
   ["convulsao estado de mal epileptico", ["Diazepam — crise convulsiva"]], ["meningite", ["Ceftriaxona"]], ["tep", ["Enoxaparina"]], ["cetoacidose cad", ["Insulina regular — cetoacidose e estado hiperosmolar"]]];
 /* Com a busca digitada, qual item abre: o de nome ou marca que começa pelo texto; depois, a 1ª escolha do problema digitado; depois, o que tem os termos (ou sinônimos) em início de palavra do nome; por fim, o primeiro da lista. */
 function abrirPrimeiro(q, planos) {
@@ -5547,13 +5548,13 @@ function abrirPrimeiro(q, planos) {
   const inicio = (x, p) => (" " + limpaBusca(x)).indexOf(" " + p) >= 0, itens = planos.filter(x => x.m), nome = x => x.m ? x.m.nome : x.id;
   const sin = p => Object.prototype.hasOwnProperty.call(APELIDOS, p) ? APELIDOS[p] : [];
   const linhas = (modoApp === "ped" ? PROBLEMAS_PED : PRIMEIRO_ADU).filter(p => casaBusca(q, "", p[0], ""));
-  return itens.filter(x => limpaBusca(x.m.nome).indexOf(t) === 0)[0] ||
+  return itens.filter(x => limpaBusca(x.m.nome).indexOf(t) === 0 && (/\+/.test(q) || !/ \+ /.test(x.m.nome)))[0] || itens.filter(x => limpaBusca(x.m.nome).indexOf(t) === 0)[0] ||
     (t.length >= 4 ? itens.filter(x => marcasDe(x.m).some(b => limpaBusca(b).indexOf(t) === 0))[0] : null) ||
     linhas.reduce((a, p) => a || p[1].map(n => planos.filter(x => nome(x) === n)[0]).filter(Boolean)[0], null) ||
     itens.filter(x => t.split(" ").filter(p => LIGACAO.indexOf(p) < 0).every(p => inicio(x.m.nome, p) || sin(p).some(y => inicio(x.m.nome, y))))[0] || planos[0];
 }
 const problemasPed = nome => PROBLEMAS_PED.filter(p => p[1].indexOf(nome) >= 0).map(p => p[0]).join(" ");
-Object.assign(APELIDOS, { iot: ["intubacao"], hnf: ["heparina"] });
+Object.assign(APELIDOS, { iot: ["intubacao"], hnf: ["heparina"], gripe: ["gripal"], influenza: ["gripal"] });
 function limpaBusca(t) { return semAcento(t || "").replace(/[^a-z0-9,.%]+/g, " ").trim(); }
 function casaBusca(q, nome, resto, marcas) {
   if (!q || !q.trim()) return true;
@@ -5952,7 +5953,7 @@ const textoItem = m => (m.apres || "") + " " + (m.ind || "") + " " + (m.aps || [
 /* Ordem dos resultados: 0-2 = o nome (ou a marca) é o que foi digitado; 3-4 = o termo só aparece na indicação ou na classe. */
 function notaBusca(q, nome, marcas) {
   const t = limpaBusca(q), ts = t.split(" ").filter(Boolean), n = limpaBusca(nome), ws = n.split(" "), mk = " " + limpaBusca(marcas), sin = x => Object.prototype.hasOwnProperty.call(APELIDOS, x) ? APELIDOS[x] : [];
-  if (n.indexOf(t) === 0) return 0;
+  if (n.indexOf(t) === 0) return !/\+/.test(q) && / \+ /.test(nome) ? 0.5 : 0;   // a associação vem depois do medicamento sozinho
   if (ts.every(x => ws.some(p => p.indexOf(x) === 0))) return 1;
   if (t.length >= 4 && mk.indexOf(" " + t) >= 0) return 2;
   if (ts.some(x => sin(x).some(a => n.indexOf(a) === 0))) return 2;
@@ -6344,6 +6345,7 @@ function render() {
     if (es.length) { const b = el("button", "btn atalho", "Ver em Escalas: " + es.map(e => e.sigla || e.nome).slice(0, 3).join(", ") + " ›"); b.type = "button"; b.onclick = () => navegar(() => { buscaDe.esc = $("busca").value; trocarModo("esc"); }); lista.appendChild(b); total++; }
   }
   const planos = grupos.reduce((a, g) => a.concat(g.itens), []);
+  if (!planos.length) aberto = false;
   if (planos.length) {
     if (!preferido) preferido = planos[0];
     total += planos.filter(x => x.m).length + topicos.length;
@@ -6353,7 +6355,7 @@ function render() {
     const atual = escolhido || preferido;
     /* Nome parecido nunca abre sozinho. No celular, só abre sozinho quando há um único medicamento com o nome digitado;
        com dois ou mais, o cartão abre logo abaixo da linha tocada, para não parecer de outro item. */
-    const mostra = aberto || (!aprox && (!telaEstreita() || planos.length === 1 || (nNome === 1 && atual.nota <= 2)));
+    const mostra = aberto || (!aprox && (!telaEstreita() || (planos.length === 1 && !q) || (nNome === 1 && atual.nota <= 2)));
     selItem[modoApp] = atual.id;
     const md = el("div", "md"), rol = el("div"), det = el("div"); rol.id = "rol"; det.id = "det";
     const marcado = m0 => !!selecionados[chave(m0)] || (m0.aps || []).some((ap, k) => selecionados[chave(m0) + "|" + k]);
@@ -6771,7 +6773,7 @@ function renderEscalas() {
   const rolAnt = listaNova || !$("rol") ? 0 : $("rol").scrollTop;
   $("alertas").textContent = ""; lista.textContent = ""; listaNova = false;
   const vis = ESCALAS.filter(e => (catAtual === "Todos" || e.grupo === catAtual) && casaBusca(q, "", e.nome + " " + e.sigla + " " + e.grupo + " " + e.quando + " " + (e.busca || ""), ""));
-  if (!vis.length) { lista.appendChild(el("div", "card", "Nenhuma escala encontrada.")); return; }
+  if (!vis.length) { aberto = false; lista.appendChild(el("div", "card", "Nenhuma escala encontrada.")); return; }
   if (!vis.some(e => e.id === selItem.esc)) aberto = false;
   const atual = vis.filter(e => e.id === selItem.esc)[0] || vis[0], mostra = !telaEstreita() || aberto || vis.length === 1;
   const md = el("div", "md"), rol = el("div"), det = el("div"); rol.id = "rol"; det.id = "det";
@@ -6820,7 +6822,7 @@ function trocarModo(novo) {
 let voltando = false, nNav = 0, atendimento = Date.now(), temBusca = false;
 const painelAberto = () => /aberto/.test($("painel").className);
 function estadoNav() { return { m: modoApp, c: catAtual, q: modoApp !== "ficha" && !!$("busca").value.trim(), s: aberto ? selItem[modoApp] || null : null, a: aberto, p: painelAberto(), t: atendimento, n: nNav, y: window.pageYOffset }; }
-const telaNav = e => [e.m, e.c, e.q, e.a ? e.s : "", e.p].join("|");
+const telaNav = e => [e.m, e.c, e.q, e.a && telaEstreita() ? e.s : "", e.p].join("|");   // no computador há sempre um cartão ao lado da lista: ele não conta como passo
 function gravaNav(e, novo) { try { window.history[novo ? "pushState" : "replaceState"](e, ""); } catch (x) {} }
 /* Faz a mudança de tela `muda`: antes, regrava o passo atual como a tela está; depois, acrescenta um passo se a tela mudou.
    Trocar um cartão aberto por outro não acrescenta passo: voltar leva à lista. */
@@ -6829,7 +6831,7 @@ function navegar(muda, antes) {
   const a = antes || estadoNav(); gravaNav(a); muda();
   const d = estadoNav();
   if (telaNav(a) === telaNav(d)) return;
-  if (a.a && d.a && a.m === d.m && a.c === d.c && a.q === d.q && a.p === d.p) { gravaNav(d); return; }
+  if (telaEstreita() && a.a && d.a && a.m === d.m && a.c === d.c && a.q === d.q && a.p === d.p) { gravaNav(d); return; }
   d.n = ++nNav; gravaNav(d, true);
 }
 window.addEventListener("popstate", ev => {

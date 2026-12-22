@@ -4849,6 +4849,20 @@ async function testeVoltar(browser) {
   await busca("glasgow"); await p.locator(".atalho").first().click(); e = await voltar(); ok("do atalho das Escalas volta à Pediatria", e.modo === "ped", e);
   await p.click("#modoEsc"); await busca(""); await p.locator("#rol .it").nth(0).click(); await p.locator("#rol .it").nth(1).click(); await p.locator("#rol .it").nth(1).click(); e = await est();
   ok("Escalas: tocar na linha aberta fecha, sem abrir a anterior", e.h3 === null, e);
+  await p.click("#modoAdu"); e = await busca("covid"); ok("celular: item único que só cita o termo não abre sozinho", e.h3 === null && (await p.locator("#rol .it").count()) === 1, e);
+  await busca("gripe"); checa("Adulto: 'gripe' traz o oseltamivir em primeiro", (await p.locator("#rol .it .nm").first().innerText()) === "Oseltamivir");
+  await busca("influenza"); checa("Adulto: 'influenza' traz o oseltamivir antes da rifampicina", (await p.locator("#rol .it .nm").first().innerText()) === "Oseltamivir");
+  await busca("ampicilina"); checa("Adulto: o nome idêntico ao digitado vem primeiro", (await p.locator("#rol .it .nm").first().innerText()) === "Ampicilina");
+  e = await busca("meningite"); checa("Adulto no celular: 'meningite' põe a ceftriaxona em primeiro, sem abrir sozinha", e.h3 === null && (await p.locator("#rol .it .nm").first().innerText()) === "Ceftriaxona", JSON.stringify(e));
+  /* Cartão aberto numa aba, busca trocada na outra: voltar não abre outro item */
+  await p.click("#modoPed"); await busca("dipirona"); await it("Dipirona oral").click(); await p.click("#modoAdu"); await busca("ceftriaxona"); e = await voltar();
+  ok("cartão que saiu da lista não vira o cartão de outro item", e.modo === "ped" && e.h3 === null && e.q === "ceftriaxona", e);
+  /* Cartão aberto antes de 'Novo', em outra aba */
+  await busca(""); await p.click("#modoAdu"); await classe(/^Intubação/).click(); await it("Fentanil").click(); await p.click("#modoEsc"); await p.click("#novoM"); e = await voltar();
+  ok("cartão aberto do paciente anterior não reabre depois de 'Novo'", e.modo === "adu" && e.h3 === null, e);
+  /* Computador: clicar na aba já ativa não cria passo vazio */
+  { const d = await abrir(browser, 1366), q = d.page; await q.click("#modoAdu"); await q.fill("#busca", "oseltamivir"); await q.waitForTimeout(230); await q.locator("#rol .it").first().click(); await q.click("#modoAdu"); await q.goBack(); await q.waitForTimeout(120);
+    checa("computador: o primeiro voltar já muda a tela", (await q.inputValue("#busca")) === "" && (await q.locator(".abrecat").count()) > 20 && d.erros.length === 0); await q.close(); }
   /* Receita de adulto a partir das Escalas */
   await p.click("#modoAdu"); await busca("ciclobenzaprina"); if ((await est()).h3 === null) await it("Ciclobenzaprina").click(); await p.locator("#det .btn", { hasText: "+ Receita" }).first().click();
   await p.click("#modoPed"); await p.click("#modoEsc"); await p.click("#abaRx"); e = await est();

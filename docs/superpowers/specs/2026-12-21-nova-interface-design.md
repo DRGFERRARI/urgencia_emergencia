@@ -17,14 +17,15 @@ Chegar mais rápido e sem erro à dose, no iPhone e no computador, juntando est�
 - **Tela inicial:** classes em blocos, Emergência primeiro, e Fixados (estrela no cartão). No computador a Pediatria continua abrindo a lista, com os fixados no alto.
 - **Celular:** topo com modo, peso, idade, "Novo" e busca; abas embaixo, com a Receita; toque de 44 px; campos com letra de 16 px.
 - **Computador:** as classes continuam à vista ao navegar e somem durante a busca e na tela inicial, que já as mostra. Tecla / leva à busca e Esc a limpa.
+- **Aviso retirado:** "Doses fixas já aparecem. Digite o peso…", no Adulto sem peso. Cada cartão que depende do peso já pede o peso.
 - **Voltar** (navegador ou gesto) desfaz a última navegação em vez de sair do app.
 
 ## Regras de segurança
 
 - Nome parecido nunca abre sozinho, e "hiper" nunca é parecido com "hipo".
-- No celular, com dois ou mais itens de mesmo nome, nenhum abre sozinho; o cartão abre logo abaixo da linha tocada.
+- No celular, com dois ou mais itens de mesmo nome, nenhum abre sozinho, nem o item que só cita o termo; o cartão abre logo abaixo da linha tocada.
 - A aba Receita volta ao modo dos itens marcados: receita de Pediatria nunca leva ao Adulto.
-- O navegador guarda só o tema e os nomes dos medicamentos fixados. O histórico de "voltar" guarda aba, classe, item aberto e rolagem, nunca o que foi digitado.
+- O navegador guarda só o tema e os nomes dos medicamentos fixados. O histórico de "voltar" guarda aba, classe, se havia busca, item aberto e rolagem, nunca o que foi digitado. Depois de "Novo", nenhum passo antigo reabre cartão.
 
 ## Fora deste trabalho
 
