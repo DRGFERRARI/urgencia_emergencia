@@ -1378,3 +1378,11 @@ Três revisões: do protótipo, da implementação e das correções. Corrigido:
 - O desenho da Ficha não mudou.
 
 Não verificado: Safari e iPhone real, inclusive o gesto de voltar (os testes rodam em Chromium).
+
+## Correção de 22/12/2026: fechar um cartão no celular abria outro
+
+- Falha, na versão publicada pelo PR 31: com um só item de nome igual ao digitado, fechar outro cartão da lista abria esse item. Exemplo no Adulto: buscar "desonida", abrir a budesonida e fechar mostrava a desonida. Achada pela revisão automática do PR e reproduzida antes de corrigir.
+- Agora, depois que um cartão é fechado, nada abre sozinho até a busca, a classe ou a aba mudar. O cartão que abriu sozinho também fecha ao toque, inclusive em Escalas.
+- Revisão independente: mais de 2.500 cartões abertos e fechados pelos dois modos (toque e voltar), nenhum abriu outro; no computador, 2.319 passos iguais à versão anterior. Ela achou o mesmo efeito ao avançar até a receita, corrigido e com teste.
+- Ficou como está: em Escalas, abrir a receita e voltar reabre a mesma escala única que estava fechada.
+- `testeVoltar` ganhou 9 verificações. Suíte inteira: 860.

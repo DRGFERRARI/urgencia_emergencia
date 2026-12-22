@@ -5974,6 +5974,7 @@ let fixados = {}; try { const f = JSON.parse(window.localStorage.getItem("fixado
 function alternaFixo(id) { if (fixados[id]) delete fixados[id]; else fixados[id] = 1; try { window.localStorage.setItem("fixados", JSON.stringify(fixados)); } catch (e) {} }
 function abrirItem(m) { navegar(() => { catAtual = m.cat; if (modoApp === "adu") grupoAdu = ehEmerg(m.cat) ? "emerg" : "geral"; montarChips(); recomecarLista(); selItem[modoApp] = chave(m); aberto = true; focoNaLista = true; medirCabecalho(); render(); }); }
 let aberto = false;   // celular: há um item aberto por toque?
+let recolhido = false;   // celular: o médico acabou de fechar um cartão; nada abre sozinho até a lista mudar
 let ultimoMed = "ped";
 const buscaDe = { med: "", esc: "" };
 function contaSel() { return Object.keys(selecionados).length; }
@@ -6247,7 +6248,7 @@ let focoNaLista = false;   // devolver o foco ao item escolhido depois de redese
 let rolagemLista = 0;      // posição de rolagem da lista, preservada entre desenhos
 let listaNova = false;     // busca, categoria ou modo mudaram: a lista recomeça do topo
 /* Uma lista diferente (busca ou categoria nova) abre no primeiro item. */
-function recomecarLista() { aberto = false; delete selItem[modoApp]; listaNova = true; }
+function recomecarLista() { aberto = recolhido = false; delete selItem[modoApp]; listaNova = true; }
 const telaEstreita = () => window.innerWidth < 980;
 
 /* Setas para cima e para baixo percorrem a lista. */
@@ -6355,7 +6356,7 @@ function render() {
     const atual = escolhido || preferido;
     /* Nome parecido nunca abre sozinho. No celular, só abre sozinho quando há um único medicamento com o nome digitado;
        com dois ou mais, o cartão abre logo abaixo da linha tocada, para não parecer de outro item. */
-    const mostra = aberto || (!aprox && (!telaEstreita() || (planos.length === 1 && !q) || (nNome === 1 && atual.nota <= 2)));
+    const mostra = aberto || (!aprox && (!telaEstreita() || (!recolhido && ((planos.length === 1 && !q) || (nNome === 1 && atual.nota <= 2)))));
     selItem[modoApp] = atual.id;
     const md = el("div", "md"), rol = el("div"), det = el("div"); rol.id = "rol"; det.id = "det";
     const marcado = m0 => !!selecionados[chave(m0)] || (m0.aps || []).some((ap, k) => selecionados[chave(m0) + "|" + k]);
@@ -6374,7 +6375,7 @@ function render() {
         const rd = x.m ? resumoDose(x.m, w, i, pesoOk) : { txt: "sem cálculo por peso" }, rs = el("span", "rs" + (rd.alerta ? " alerta" : ""), rd.txt);
         rs.title = rd.txt; if (q && x.m && !rd.alerta) rs.appendChild(el("span", "cl", " · " + x.m.cat)); b.appendChild(rs);
         b.tabIndex = x === atual ? 0 : -1;   // só o item escolhido entra na ordem do Tab; as setas percorrem os demais
-        b.onclick = () => { if (telaEstreita() && mostra && x.id === selItem[modoApp]) { if (aberto) { aberto = false; render(); } return; } const abre = () => { selItem[modoApp] = x.id; aberto = true; focoNaLista = true; render(); }; if (telaEstreita()) navegar(abre); else abre(); };
+        b.onclick = () => { if (telaEstreita() && mostra && x.id === selItem[modoApp]) { aberto = false; recolhido = true; render(); return; } const abre = () => { selItem[modoApp] = x.id; aberto = true; focoNaLista = true; render(); }; if (telaEstreita()) navegar(abre); else abre(); };
         rol.appendChild(b);
         if (x === atual) linhaAtual = b;
       });
@@ -6501,7 +6502,7 @@ pintarTema();
 
 /* Novo paciente: limpa tudo o que é do atendimento (peso, idade, busca, receita, ficha e escolhas), mantendo modo, grupo e tema. */
 function limparPaciente() {
-  $("peso").value = ""; $("idade").value = ""; $("idadeUn").value = "a"; $("busca").value = ""; buscaDe.med = buscaDe.esc = ""; aberto = false; atendimento++;
+  $("peso").value = ""; $("idade").value = ""; $("idadeUn").value = "a"; $("busca").value = ""; buscaDe.med = buscaDe.esc = ""; aberto = recolhido = false; atendimento++;
   [selecionados, apSel, durSel, alvoSel, infSel, psSel, opSel, selItem, escSel, escNada, painelGuardado].forEach(o => { Object.keys(o).forEach(k => { delete o[k]; }); });
   ficha = fichaNova(ficha.caixa); catAtual = "Todos"; listaNova = true; $("painel").className = ""; painelAssin = null;
   if (modoApp === "ficha") montarFicha(); else montarChips();
@@ -6775,7 +6776,7 @@ function renderEscalas() {
   const vis = ESCALAS.filter(e => (catAtual === "Todos" || e.grupo === catAtual) && casaBusca(q, "", e.nome + " " + e.sigla + " " + e.grupo + " " + e.quando + " " + (e.busca || ""), ""));
   if (!vis.length) { aberto = false; lista.appendChild(el("div", "card", "Nenhuma escala encontrada.")); return; }
   if (!vis.some(e => e.id === selItem.esc)) aberto = false;
-  const atual = vis.filter(e => e.id === selItem.esc)[0] || vis[0], mostra = !telaEstreita() || aberto || vis.length === 1;
+  const atual = vis.filter(e => e.id === selItem.esc)[0] || vis[0], mostra = !telaEstreita() || aberto || (vis.length === 1 && !recolhido);
   const md = el("div", "md"), rol = el("div"), det = el("div"); rol.id = "rol"; det.id = "det";
   let grupo = null, linhaAtual = null;
   vis.forEach(e => {
@@ -6784,7 +6785,7 @@ function renderEscalas() {
     b.type = "button"; b.setAttribute("data-id", e.id); b.tabIndex = e === atual ? 0 : -1;
     esq.appendChild(el("span", "nm", e.nome)); l1.appendChild(esq); b.appendChild(l1);
     b.appendChild(el("span", "rs", e.quando));
-    b.onclick = () => { if (telaEstreita() && aberto && e.id === selItem.esc) { aberto = false; render(); return; } const abre = () => { selItem.esc = e.id; aberto = true; focoNaLista = true; render(); }; if (telaEstreita()) navegar(abre); else abre(); };
+    b.onclick = () => { if (telaEstreita() && mostra && e === atual) { aberto = false; recolhido = true; render(); return; } const abre = () => { selItem.esc = e.id; aberto = true; focoNaLista = true; render(); }; if (telaEstreita()) navegar(abre); else abre(); };
     rol.appendChild(b);
     if (e === atual) linhaAtual = b;
   });
@@ -6805,7 +6806,7 @@ function pintarEscalaLista(e) {
 }
 
 function trocarModo(novo) {
-  if (modoApp !== "ficha") buscaDe[modoApp === "esc" ? "esc" : "med"] = $("busca").value; modoApp = novo; if (novo === "ped" || novo === "adu") ultimoMed = novo; catAtual = "Todos"; aberto = false; $("busca").value = novo === "ficha" ? "" : buscaDe[novo === "esc" ? "esc" : "med"];
+  if (modoApp !== "ficha") buscaDe[modoApp === "esc" ? "esc" : "med"] = $("busca").value; modoApp = novo; if (novo === "ped" || novo === "adu") ultimoMed = novo; catAtual = "Todos"; aberto = recolhido = false; $("busca").value = novo === "ficha" ? "" : buscaDe[novo === "esc" ? "esc" : "med"];
   $("rotModo").textContent = novo === "ped" ? "Pediatria" : novo === "adu" ? "Adulto" : novo === "esc" ? "Escalas" : "Ficha"; listaNova = true;
   $("modoPed").className = "btn" + (novo === "ped" ? " on" : "");
   $("modoAdu").className = "btn" + (novo === "adu" ? " on" : "");
@@ -6841,11 +6842,12 @@ window.addEventListener("popstate", ev => {
   nNav = e.n; voltando = true; clearTimeout(esperaBusca);
   abrePainel(e.p && !outro);
   if (!soPainel) {
+    const mesma = e.m === modoApp && e.c === catAtual;   // voltar de um cartão para a lista dele: a lista fica fechada
     if (e.m !== modoApp) trocarModo(e.m);
     if (e.m !== "ficha") {
       if (!e.q || outro) $("busca").value = "";
       if (e.c !== catAtual) { catAtual = e.c; if (modoApp === "adu" && e.c !== "Todos") grupoAdu = ehEmerg(e.c) ? "emerg" : "geral"; montarChips(); }
-      aberto = e.a && !outro; if (aberto) selItem[modoApp] = e.s;
+      recolhido = !outro && mesma && (aberto || recolhido); aberto = e.a && !outro; if (aberto) selItem[modoApp] = e.s;
       render(); medirCabecalho();
       if (telaEstreita()) window.scrollTo(0, e.y || 0);
     }
