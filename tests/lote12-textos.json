@@ -14,9 +14,9 @@
  "ped": {
   "Lamotrigina": {
    "ind": "",
-   "obs": "Epilepsia em terapia combinada dos 2 aos 12 anos. A partir de 13 anos, seguir o esquema de adolescentes da bula profissional. O valproato determina a titulação mais lenta, mesmo com indutor. Indutores incluem carbamazepina, fenitoína, fenobarbital e primidona. Em interação desconhecida a bula orienta o esquema com valproato. O cálculo usa o limite de início do adulto e não arredonda para cima. Não dividir o comprimido nem a dispersão. Reavaliar peso e tolerabilidade a cada ajuste. Se interrupção maior que cinco meias-vidas, reiniciar escalonamento. Erupção, lesão de mucosa ou febre exigem suspensão e avaliação urgente. Não reiniciar por conta própria. Na insuficiência hepática, a bula orienta em geral reduzir as doses de início, titulação e manutenção em cerca de 50% no Child-Pugh B e 75% no C. Individualizar com especialista, sem aplicar a titulação padrão. Rever manutenção na disfunção renal importante.",
-   "fonte": "GSK, Lamictal dispersível, tabelas de epilepsia. PCDT de epilepsia, MS.",
-   "nv": "A bula da GSK lista o dispersível de 5 mg. Confirmar disponibilidade local antes de prescrever. Para não exceder a dose de início, arredonda-se para baixo. Se não couber uma unidade por tomada, definir outra estratégia com neurologia.",
+   "obs": "Epilepsia em terapia combinada dos 2 aos 12 anos. A partir de 13 anos, seguir o esquema de adolescentes da bula profissional. O valproato determina a titulação mais lenta, mesmo com indutor. Indutores incluem carbamazepina, fenitoína, fenobarbital e primidona. Em interação desconhecida a bula orienta o esquema com valproato. A conta exibe o alvo por peso e o que cabe em unidades de 5 mg. O limite adicional de início do adolescente é uma precaução da ferramenta. Se a unidade inteira mais próxima excede o alvo limitado, não há receita. No empate, usa a menor. O esquema das semanas 3 e 4 requer reavaliação. Não dividir o comprimido nem a dispersão. Se dispersar, usar água suficiente para cobrir e administrar todo o conteúdo. Usar somente a concentração confirmada. A caixa de 5 mg de Lamictal contém 30 dispersíveis. Não substituir por 25 mg de Lamitor CD. Reavaliar peso e tolerabilidade a cada ajuste. Se interrupção maior que cinco meias-vidas, reiniciar escalonamento. Erupção, lesão de mucosa ou febre exigem suspensão e avaliação urgente. Não reiniciar por conta própria. Na insuficiência hepática, a bula orienta em geral reduzir as doses de início, titulação e manutenção em cerca de 50% no Child-Pugh B e 75% no C. Individualizar com especialista, sem aplicar a titulação padrão. Rever manutenção na disfunção renal importante.",
+   "fonte": "GSK, Lamictal dispersível, bula de 08/05/2026, tabelas 2 e 3. MS, PCDT de epilepsia, anexo de 2026. Anvisa e CMED.",
+   "nv": "",
    "apresPai": "Comprimido dispersível 5 mg (Lamictal) e 25 mg",
    "kg": false,
    "marcas": "Lamictal | Lamitor CD",
@@ -40,9 +40,9 @@
   },
   "Clobazam": {
    "ind": "",
-   "obs": "Epilepsia adjuvante. De 3 a 15 anos, a bula cita início de 5 mg ao dia e manutenção habitual de 0,3–1 mg/kg/dia. O PCDT usa 5–10 mg/dia no início, aumentos semanais de 5 mg/dia e limite de 40 mg/dia em 1–2 tomadas. Não extrapolar o limite adulto de 80 mg. Confirmar formulação para dose de 5 mg. Benzodiazepínico, risco de dependência e depressão respiratória com opioides. Não suspender abruptamente. Na bula de Frisium há contraindicação de 6 meses a 3 anos, com exceção de indicação anticonvulsivante obrigatória. Não usar na insuficiência respiratória ou hepática grave.",
-   "fonte": "Frisium. Urbanil. MS, PCDT de epilepsia.",
-   "nv": "Frisium e Urbanil de 10 mg não devem ser partidos segundo as bulas consultadas. Sem atalho de receita para 5 mg.",
+   "obs": "Epilepsia adjuvante. De 3 a 15 anos, a bula cita início de 5 mg ao dia e manutenção habitual de 0,3–1 mg/kg/dia. O PCDT usa 5–10 mg/dia no início, aumentos semanais de 5 mg/dia e limite de 40 mg/dia em 1–2 tomadas. Não extrapolar o limite adulto de 80 mg. Frisium e Urbanil da Cellera devem ser ingeridos inteiros com líquido. Não partir, abrir ou mastigar. Para iniciar com 5 mg é necessária formulação adequada, validada por neurologia e farmácia. Não dobrar a dose inicial, usar dias alternados ou retirar parte de uma dispersão para compensar a falta de 5 mg. Benzodiazepínico, risco de dependência e depressão respiratória com opioides. Não suspender abruptamente. Na bula de Frisium há contraindicação de 6 meses a 3 anos, com exceção de indicação anticonvulsivante obrigatória. Não usar na insuficiência respiratória ou hepática grave.",
+   "fonte": "Clobazam. PCDT de epilepsia, MS. DOU de 06/07/2026. RENAME, 2ª edição. Cellera, Frisium e Urbanil VPS03, Bulário Anvisa de 29/10/2026.",
+   "nv": "Frisium 1.0440.0237 e Urbanil 1.0440.0239, Cellera. As bulas de 29/10/2026 proíbem partir os comprimidos de 10 e 20 mg. Sem receita automática de 5 mg.",
    "apresPai": "Comprimido 10 mg · não partir para obter 5 mg",
    "kg": false,
    "marcas": "Frisium | Urbanil",

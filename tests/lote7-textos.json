@@ -81,10 +81,10 @@
    "obsAp": ""
   },
   "Polimixina B": {
-   "ind": "Infecção grave por Gram-negativo resistente aos carbapenêmicos (Pseudomonas, Acinetobacter, Klebsiella), em geral em associação.",
-   "obs": "Reservar para infecção documentada com orientação da infectologia. Não confundir com colistimetato. Esquema da SBI para infecção grave fora de bula. ABL, 500.000 unidades internacionais com 2 mL de água para injetáveis, diluir em 300–500 mL de SF 0,9% ou SG 5% por frasco. Tempo de 60 min no esquema intermitente do consenso. Rever volume total, estabilidade e protocolo da farmácia. Vigiar nefrotoxicidade, bloqueio neuromuscular e ventilação. Evitar outros nefro ou neurotóxicos.",
-   "fonte": "SBI 2025. Bula ABL Brasil. SES-DF 2025. Consenso internacional de polimixinas, 2019.",
-   "nv": "Individualizar o preparo com a farmácia, sobretudo quando a dose requer vários frascos. Sem prescrição automática.",
+   "ind": "Opção de reserva para infecção comprovada por Gram-negativo resistente. Na infecção invasiva por Acinetobacter baumannii resistente a carbapenêmicos, a IDSA 2026 admite associação em circunstâncias específicas.",
+   "obs": "Não confundir com colistimetato. Não é primeira escolha geral para todo isolado resistente. Identificar microrganismo, sítio, sensibilidade e alternativas menos tóxicas com infectologia. Evitar polimixina B para infecção urinária pela baixa excreção urinária. ABL e Spox, via IV · reconstituir 500.000 unidades internacionais com 2 mL de água para injetáveis, SF 0,9% ou SG 5%. Para a apresentação de 500.000, diluir em 300–500 mL de SF 0,9% ou SG 5% por frasco. A tabela de preparo das bulas descreve infusão contínua. ABL recomenda uso imediato se preparado fora de capela qualificada. Regime intermitente em outro protocolo · a SES-DF e o consenso descrevem 60 min por dose, o InCor indica mínimo de 60 min. Não presumir o mesmo volume, estabilidade ou velocidade para doses maiores. Confirmar volume real e restrição hídrica. Vigiar nefrotoxicidade, diurese, eletrólitos, bloqueio neuromuscular e ventilação. Evitar nefro e neurotóxicos associados.",
+   "fonte": "SBI 2025. IDSA 2026. ABL 2026. Cristália, Spox. SES-DF 2025. InCor. Consenso internacional de polimixinas.",
+   "nv": "A unidade da dose é de polimixina B base. Preparo de múltiplos frascos, esquema renal e tempo dependem do protocolo validado com a farmácia.",
    "apresPai": "Frasco-ampola 500.000 unidades internacionais (pó)",
    "kg": true,
    "marcas": "Polixil B | Poly B | Polycid | Spox",
@@ -92,9 +92,9 @@
   },
   "Sulfametoxazol + trimetoprima injetável": {
    "ind": "Pneumocistose moderada a grave; infecção urinária grave e shigelose por germe sensível, quando não há via oral.",
-   "obs": "Bac-Sulfitrin IV. Em SG 5%, usar 5 mL em 125 mL, 10 mL em 250 mL ou 15 mL em 500 mL conforme bula, em geral em 30–60 min e nunca acima de 90 min. Usar em até 6 h. Restrição hídrica, 5 mL em 75 mL e usar em até 2 h. Não injetar sem diluir, não misturar e descartar se turvar ou cristalizar. Depuração 15–30 mL/min, metade do padrão. Abaixo de 15 mL/min, bula desaconselha. Na pneumocistose e diálise, individualizar com infectologia. Monitorar potássio, creatinina e hemograma. Contraindicado em alergia a sulfonamidas ou trimetoprima, lesão hepática grave, insuficiência renal grave sem monitorização regular da concentração plasmática e com dofetilida.",
-   "fonte": "Bac-Sulfitrin, bula profissional. Ministério da Saúde, PCDT HIV módulo 2. NIH. DailyMed.",
-   "nv": "Preparo e limite de dose dependem da indicação, função renal e volume tolerável. Sem linha automática para evitar extrapolar esquemas.",
+   "obs": "Bac-Sulfitrin IV. Adicionar o concentrado a SG 5%. As opções de bula são 5 mL em 125 mL, 10 mL em 250 mL ou 15 mL em 500 mL de diluente. Preparar para uso imediato e usar em até 6 h. Em restrição hídrica, 5 mL em 75 mL de SG 5% e usar em até 2 h, à temperatura ambiente e ao abrigo de luz solar direta. Infundir em geral em 30–60 min, nunca mais de 90 min. Não injetar sem diluição ou misturar outros medicamentos. Interromper se turvar ou cristalizar. Para o esquema padrão, depuração de 15–30 mL/min requer metade da dose. Abaixo de 15 mL/min a bula desaconselha. Na pneumocistose associada ao HIV, consultar a tabela do NIH e infectologia. Monitorar potássio, creatinina e hemograma. Contraindicado em alergia a sulfonamidas ou trimetoprima, lesão hepática grave, insuficiência renal grave sem monitorização da concentração plasmática e com dofetilida.",
+   "fonte": "Bac-Sulfitrin, bula profissional brasileira. Ministério da Saúde, PCDT HIV, módulo 2. NIH, tabela renal. DailyMed.",
+   "nv": "Conferir dose em trimetoprima (TMP), indicação, peso de cálculo, função renal e volume tolerado. Sem extrapolar diluentes para doses fracionadas.",
    "apresPai": "Ampola de 5 mL com 400 mg + 80 mg (80 mg/mL + 16 mg/mL)",
    "kg": true,
    "marcas": "Bac-Sulfitrin",

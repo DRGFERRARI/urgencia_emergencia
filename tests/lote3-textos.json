@@ -61,11 +61,11 @@
    "obsAp": ""
   },
   "Pralidoxima": {
-   "ind": "Intoxicação por organofosforados. O Ministério da Saúde faz recomendação condicional contrária ao uso de oximas. Priorizar suporte respiratório e atropina.",
-   "obs": "Reativa a colinesterase enquanto a ligação não envelheceu: quanto antes, melhor. O benefício clínico é incerto nos ensaios; a atropina e o suporte ventilatório são o tratamento que salva. Infusão rápida causa taquicardia, laringoespasmo e rigidez muscular. Ajustar na insuficiência renal. Discutir com o CIATox.",
-   "fonte": "MS, diretrizes para agrotóxicos, e Protopam Chloride, Baxter.",
-   "nv": "Conferir indicação com o CIATox, sal, produto e disponibilidade locais. Sem prescrição automática.",
-   "apresPai": "Exemplo exclusivo de Protopam cloreto de pralidoxima 1 g reconstituído com 20 mL de água para injetáveis, 50 mg/mL. Não converter automaticamente para outros sais ou apresentações.",
+   "ind": "Intoxicação colinérgica por organofosforado. A recomendação brasileira é condicional contra o uso de oximas. A AHA considera razoável a pralidoxima na intoxicação por organofosforado com risco de morte.",
+   "obs": "Não postergar suporte respiratório, descontaminação segura ou atropina para definir oxima. Para carbamato isolado, a evidência é insuficiente e o RCP de Contrathion não indica o uso. Se a classe for desconhecida em intoxicação grave por inibidor de colinesterase, a AHA orienta não excluir a oxima só pela incerteza. Discutir com o CIATox. Função renal reduzida exige ajuste. Infusão rápida pode piorar fraqueza e precipitar taquicardia, laringoespasmo ou parada cardíaca. A referência francesa expressa a dose em base, e a americana em cloreto. Não intercambiar sal, massas, volumes ou esquemas.",
+   "fonte": "Ministério da Saúde. AHA 2025. Baxter, Protopam Chloride. ANSM, Contrathion 2%.",
+   "nv": "Priorizar suporte ventilatório e atropina. Consultar o CIATox imediatamente para decidir sobre a oxima. Conferir sal e expressão da dose.",
+   "apresPai": "Cloreto de pralidoxima e metilsulfato de pralidoxima têm formulações diferentes.",
    "kg": false,
    "marcas": "",
    "obsAp": ""
@@ -81,11 +81,11 @@
    "obsAp": ""
   },
   "Azul de metileno": {
-   "ind": "Metemoglobinemia sintomática ou acima de 20–30% (dapsona, anestésicos locais, nitritos, anilina).",
-   "obs": "A bula europeia do Proveblue adota limites diferentes da americana, inclusive na disfunção renal. Não combinar esquemas. A bula americana permite diluir em 50 mL de SG 5%. Evitar soluções de cloreto de sódio. Contraindicado na deficiência de G6PD. Risco de hemólise e de síndrome serotoninérgica com serotoninérgicos e opioides. Pode interferir na oximetria. Confirmar a formulação com a farmácia e discutir repetição e rebote com o CIATox.",
-   "fonte": "ProvayBlue, bula dos EUA de novembro de 2026. EMA e Red de Antídotos.",
-   "nv": "A disponibilidade e a concentração locais impedem uma linha de volume universal.",
-   "apresPai": "Confirmar a concentração e grau farmacêutico. 0,5% = 5 mg/mL. 1% = 10 mg/mL. Não intercambiar volumes.",
+   "ind": "Metemoglobinemia adquirida com repercussão clínica. Na forma com risco de morte, a AHA recomenda azul de metileno. Considerar sintomas, comorbidades, agente e co-oximetria.",
+   "obs": "Interromper a exposição, ofertar oxigênio e avaliar co-oximetria. Não se guiar apenas pela oximetria de pulso. Contraindicado na deficiência de G6PD pelo risco de hemólise e ineficácia. Evitar associação a serotoninérgicos e opioides pelo risco de síndrome serotoninérgica grave. Confirmar acesso venoso antes de infundir. Não usar via subcutânea ou intratecal. Vigiar hemólise e rebote, especialmente com dapsona. A bula europeia contraindica o uso em intoxicação por clorato ou metemoglobinemia por nitrito no tratamento de intoxicação por cianeto. A decisão sobre repetição é específica do produto. Não somar esquemas.",
+   "fonte": "CIATox-ES e IJF. SES-SP. Anvisa. ProvayBlue, EUA. EMA, Proveblue. AHA 2025.",
+   "nv": "Nunca injetar solução de uso externo ou corante. A concentração de 1% também existe em antissépticos. Confirmar produto injetável e discutir com o CIATox.",
+   "apresPai": "Injetável IV. 0,5% = 5 mg/mL. 1% = 10 mg/mL. Confirmar via e concentração no rótulo.",
    "kg": false,
    "marcas": "",
    "obsAp": ""

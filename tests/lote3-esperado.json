@@ -122,11 +122,9 @@
   "Pralidoxima": {
    "cat": "Antídotos e reversores",
    "via": "IV",
-   "sus": "consta na RENAME 2024 (componente Básico).",
-   "apres": "Exemplo exclusivo de Protopam cloreto de pralidoxima 1 g reconstituído com 20 mL de água para injetáveis, 50 mg/mL. Não converter automaticamente para outros sais ou apresentações.",
-   "fx": [
-    "Referência internacional · Protopam cloreto de pralidoxima: 1–2 g IV em 100 mL de SF 0,9% em 15–30 min apenas se indicado pelo toxicologista"
-   ],
+   "sus": "a RENAME 2024, 2ª edição, lista apenas o metilsulfato de pralidoxima 200 mg no componente Básico. Isso não confirma aquisição, registro ativo ou estoque.",
+   "apres": "Cloreto de pralidoxima e metilsulfato de pralidoxima têm formulações diferentes.",
+   "fx": [],
    "tags": [
     "Não recomendada de rotina pelo Ministério da Saúde",
     "Consultar CIATox"
@@ -160,13 +158,9 @@
   "Azul de metileno": {
    "cat": "Antídotos e reversores",
    "via": "IV",
-   "sus": "não consta na RENAME 2024; compra hospitalar.",
-   "apres": "Confirmar a concentração e grau farmacêutico. 0,5% = 5 mg/mL. 1% = 10 mg/mL. Não intercambiar volumes.",
-   "fx": [
-    "ProvayBlue dos EUA · 5 mg/mL: 1 mg/kg (0,2 mL/kg) IV em 5–30 min. Se persistirem sintomas ou metemoglobina > 30% após 1 h, uma repetição. Máximo de 2 doses",
-    "TFGe 15–59 mL/min/1,73 m² · mesma bula: Dose única de 1 mg/kg. Se refratário, avaliar alternativa",
-    "Solução de 1% · Red de Antídotos: 1 mg/kg (0,1 mL/kg) em 50 mL de SG 5% em 15 min. Não confundir as concentrações"
-   ],
+   "sus": "o CIATox-ES descreve solução IV de 1% em ampola de 5 mL. A apresentação disponível depende da farmácia local.",
+   "apres": "Injetável IV. 0,5% = 5 mg/mL. 1% = 10 mg/mL. Confirmar via e concentração no rótulo.",
+   "fx": [],
    "tags": [],
    "aps": [
     {

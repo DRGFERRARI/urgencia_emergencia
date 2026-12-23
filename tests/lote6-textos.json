@@ -17,9 +17,9 @@
   },
   "Doxiciclina — febre maculosa": {
    "ind": "",
-   "obs": "Na suspeita de febre maculosa, notificar e iniciar imediatamente em qualquer idade, sem aguardar exames. A recomendação do Ministério da Saúde difere da restrição de bula para menores de 8 anos. Em caso grave ou absorção oral duvidosa, priorizar doxiciclina IV em internação. A apresentação oral da Pfizer admite dissolver o comprimido inteiro em 50 mL. Para doses fracionadas, este cartão usa exclusivamente o preparo de 10 mg/mL descrito no POP de Campinas, fora da bula. Confirmar forma solúvel, preparo e volume com a farmácia do serviço, sem retardar a primeira dose. Separar de ferro e antiácidos. Ingerir com água e não deitar logo após.",
+   "obs": "Na suspeita de febre maculosa, notificar e iniciar imediatamente em qualquer idade, sem aguardar exames. A picada isolada em assintomático não indica profilaxia. Vigiar sintomas por 14 dias após a exposição. A recomendação do Ministério da Saúde difere da restrição de bula para menores de 8 anos. Em caso grave ou absorção oral duvidosa, priorizar doxiciclina IV em internação. A apresentação oral da Pfizer admite dissolver o comprimido inteiro em 50 mL. Para doses fracionadas, este cartão usa exclusivamente o preparo de 10 mg/mL descrito no POP de Campinas, fora da bula. Não substituir por comprimido revestido. A receita arredonda o volume para a marca de 0,1 mL mais próxima e exige conferência do preparo e da medida, sem retardar a primeira dose. Separar de ferro e antiácidos. Ingerir com água e não deitar logo após.",
    "fonte": "MS, Notas 9/2023 e 49/2026. POP Campinas 18, 2025. Bula Vibramicina. CDC.",
-   "nv": "O preparo de 10 mg/mL para doses parciais é protocolo municipal e não instrução da bula. Conferir antes de usar.",
+   "nv": "Dose parcial somente com o POP de Campinas e o comprimido solúvel. Não medir em uma diluição de 50 mL o volume calculado para 10 mL.",
    "apresPai": "Comprimido solúvel de 100 mg",
    "kg": false,
    "marcas": "Vibramicina",

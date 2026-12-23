@@ -1107,6 +1107,10 @@ caso("cad","potássio para iniciar e para reavaliar a infusão no celular",async
   const travada=async()=>await botao("+ Conduta").isDisabled()&&!(await p.locator("#det .pslinha").count());
   const selecionar=(id,v)=>p.selectOption("#"+id,v);
   const conf=()=>p.check("#confirmaCad");
+  ok(await travada()&&await p.inputValue("#quadroCad")==="","quadro pré-escolhido");
+  await selecionar("quadroCad","misto");
+  ok(!await p.locator("#etapaCad").count()&&/osmolalidade/.test(await p.innerText("#cadPed"))&&await travada(),"misto liberado");
+  await selecionar("quadroCad","cad");
   ok(await travada()&&await p.inputValue("#etapaCad")==="","dose pré-escolhida");
   await selecionar("etapaCad","inicio");await selecionar("potassioCad","baixo");
   ok(await travada()&&/Adiar o início/.test(await p.innerText("#cadPed"))&&!await p.locator("#doseCad").count(),"início com K de 3 a <3,5");
@@ -1128,12 +1132,12 @@ caso("cad","potássio para iniciar e para reavaliar a infusão no celular",async
   ok(await p.evaluate(()=>!pendenciasPlano().length&&ficha.planos.length===1&&ficha.cd.includes("EM CURSO")),"falhou atualização");
   await selecionar("potassioCad","alto");ok(await travada()&&/Adiar|adiar/.test(await p.innerText("#cadPed")),"K >5,5");
   await p.fill("#peso","12");await p.fill("#peso","10");
-  ok(await travada()&&!await p.inputValue("#etapaCad")&&await p.evaluate(()=>!!pendenciasPlano().length),"voltou ao peso sem rever");
+  ok(await travada()&&!await p.inputValue("#quadroCad")&&await p.evaluate(()=>!!pendenciasPlano().length),"voltou ao peso sem rever");
   await p.evaluate(()=>limparPaciente());
-  await abrir(nome,"ped",4.9,8);await selecionar("etapaCad","inicio");await selecionar("potassioCad","usual");await selecionar("doseCad","reduzida");await conf();
+  await abrir(nome,"ped",4.9,8);await selecionar("quadroCad","cad");await selecionar("etapaCad","inicio");await selecionar("potassioCad","usual");await selecionar("doseCad","reduzida");await conf();
   ok(/1,225 ML\/H \(0,05 UNIDADE\/KG\/H/.test(await p.innerText("#det .pslinha"))&&/0,2 UNIDADE\/ML/.test(await p.innerText("#det .pslinha")),"concentração abaixo de 5 kg");
   await p.fill("#idade","9");
-  ok(await travada()&&await p.inputValue("#etapaCad")==="","nova idade");
+  ok(await travada()&&await p.inputValue("#quadroCad")==="","nova idade");
   await ficha();await p.fill("#f-busca-med","insulina regular");
   ok(!await p.locator("#f-res button:enabled").filter({hasText:/ML\/H/i}).count(),"Ficha contornou a conferência");
 },375);
@@ -1260,7 +1264,7 @@ caso("reperfusao","troca de fibrinolítico, repetição de bólus e continuidade
   ok(await p.isVisible("#conflitoEsquema")&&await p.evaluate(()=>ficha.planos.length===1),"duas drogas simultâneas");
   await p.getByRole("button",{name:"Cancelar"}).click();
   await ficha();await p.locator("[data-acao=realizado]").first().click();await p.click("#confirmarAcao");
-  for(const n of [iam,tnk,"Estreptoquinase — IAM com supra","Alteplase — TEP","Alteplase — AVC isquêmico"]){
+  for(const n of [iam,tnk,"Alteplase — TEP","Alteplase — AVC isquêmico"]){
     await abrir(n,"adu",70,600);await botao("+ Conduta").click();
     ok(await p.isVisible("#conflitoEsquema")&&/Já consta administração/.test(await p.innerText("#conflitoEsquema")),n);
     await p.getByRole("button",{name:"Cancelar"}).click();
@@ -1283,3 +1287,271 @@ caso("topicos","concentração por extenso no atalho, na receita e na volta da F
   await ficha();await p.click("#modoPed");await p.fill("#busca","Dermodex");
   ok(await nist.isVisible()&&/Na receita/i.test(await nist.locator("button").innerText()),"identificação na volta");
 });
+
+caso("ressalvas","conferência de produtos IV e reset em 320 px",async({p,ok,abrir,ficha})=>{
+  const texto=()=>p.locator(".conferenciaIV .refResultado").first().innerText();
+  const escolha=(k,v)=>p.selectOption("#iv-"+k,v);
+  const cabe=async()=>ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth&&[...document.querySelectorAll("#det select")].every(s=>s.offsetWidth===0||s.getBoundingClientRect().right<=innerWidth)),"extravasou a tela");
+  await abrir("Fenitoína","adu",70,720);
+  ok(!await p.isVisible("#iv-carga")&&!await texto(),"carga sem história");
+  await escolha("previa","uso");
+  ok(!await p.isVisible("#iv-carga")&&/nova carga integral/.test(await texto()),"tratamento em curso");
+  await escolha("previa","livre");
+  ok(!await p.isVisible("#iv-carga")&&!await p.inputValue("#iv-peso"),"peso ainda não conferido");
+  await escolha("peso","ajustar");
+  ok(!await p.isVisible("#iv-carga")&&/1,33/.test(await texto())&&!/mL/.test(await texto()),"obesidade sem conta automática");
+  await escolha("peso","direto");await escolha("carga","20");await escolha("velocidade","20");
+  ok(/1\.?400 mg = 28 mL/.test(await texto())&&/70 min/.test(await texto()),"HUWC "+await texto());
+  await cabe();
+  await escolha("carga","10");
+  ok(!await texto()&&!await p.inputValue("#iv-velocidade"),"velocidade mantida");
+  await escolha("velocidade","50");
+  ok(/700 mg = 14 mL/.test(await texto())&&/14 min/.test(await texto()),"bula");
+  await escolha("peso","ajustar");
+  ok(!/700 mg|14 mL/.test(await texto())&&!await p.inputValue("#iv-velocidade"),"peso de cálculo alterado");
+  await escolha("peso","direto");
+  ok(!await p.inputValue("#iv-carga")&&!await texto(),"voltou com carga pré-selecionada");
+  await p.fill("#peso","80");
+  ok(!await texto()&&!await p.inputValue("#iv-previa"),"peso não limpou");
+  await abrir("Manitol 20%","adu",70,600);
+  await escolha("manitol","0.5");await escolha("checagem","ok");
+  ok(/35 g = 175 mL.*5–15 min/.test(await texto())&&!/30–60/.test(await texto()),"manitol");
+  await escolha("manitol","1");
+  ok(!await texto(),"manitol manteve confirmação");
+  await escolha("checagem","ok");ok(/350 mL.*5–15 min/.test(await texto())&&/250 mL/.test(await texto()),"volume acima de uma bolsa");
+  await escolha("manitol","outro");ok(!/350 mL/.test(await texto()),"regime de bula misturado");
+  await abrir("Pralidoxima","adu",70,600);
+  await escolha("sal","cloreto");ok(/100 mL finais/.test(await texto())&&/200 mg\/min/.test(await texto()),"Protopam");
+  await escolha("sal","metilsulfato");ok(/20 mg\/mL/.test(await texto())&&!/50 mg\/mL/.test(await texto()),"Contrathion");
+  await escolha("sal","outro");ok(!/\d+ mg/.test(await texto()),"sal incerto");
+  await abrir("Azul de metileno","adu",70,600);
+  await escolha("produto","topico");
+  ok(!await p.isVisible("#iv-checagem")&&/Não injetar/.test(await texto()),"uso externo");
+  for(const [ap,ml] of [["br",7],["eua",14],["ue",14]]){
+    await escolha("produto",ap);
+    ok(!/70 mg =/.test(await texto()),"troca de produto ou volume anterior");
+    await escolha("checagem","ok");
+    ok((await texto()).includes("70 mg = "+ml+" mL")&&/1 mg\/kg/.test(await texto()),"concentração "+ap);
+    await cabe();
+    await escolha("checagem","renal");ok(!/70 mg =/.test(await texto())&&/Sem cálculo/.test(await texto()),"função renal "+ap);
+  }
+  await abrir("Estreptoquinase — IAM com supra","adu",70,600);
+  ok(!await p.locator("#det .pslinha").count()&&!await p.locator("#det button:enabled").filter({hasText:"+ Conduta"}).count(),"estreptoquinase liberada");
+  await ficha();await p.fill("#f-busca-med","estreptoquinase");await p.waitForTimeout(210);
+  ok(!await p.locator("#f-res button:enabled").filter({hasText:/ML\/H|1\.500\.000/}).count(),"estreptoquinase na Ficha");
+},320);
+
+caso("antibioticos","conferência de polimixina, TMP e diluente",async({p,ok,abrir})=>{
+  const texto=()=>p.locator(".conferenciaIV .refResultado").first().innerText();
+  const sel=(k,v)=>p.selectOption("#atb-"+k,v);
+  const cabe=async()=>ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth&&[...document.querySelectorAll("#det select")].every(s=>!s.offsetWidth||s.getBoundingClientRect().right<=innerWidth)),"largura");
+  await abrir("Polimixina B","adu",70,520);
+  ok(!await texto()&&!await p.isVisible("#atb-conferir"),"dose prévia");
+  await sel("fase","ataque");await sel("conferir","nao");
+  ok(!/140 mg/.test(await texto()),"ataque sem confirmar");await sel("conferir","ok");
+  ok(/140 mg/.test(await texto())&&/3 frascos/.test(await texto())&&/Não reunir/.test(await texto()),"conta do ataque");
+  await cabe();await sel("fase","alta");ok(!await texto(),"troca de fase");
+  await sel("conferir","ok");ok(/105 mg/.test(await texto()),"manutenção");
+  await p.fill("#peso","115");ok(!await texto(),"reset por peso");
+  await sel("fase","ataque");await sel("conferir","ok");ok(/excede/.test(await texto())&&!/230 mg/.test(await texto()),"acima do teto");
+  await abrir("Sulfametoxazol + trimetoprima injetável","adu",60,520);
+  await sel("objetivo","bula");
+  for(const [v,r] of [["um",130],["dois",260],["tres",515],["restricao",80]]){
+    await sel("ampola",v);
+    ok((await texto()).includes("somado de "+r+" mL")&&(await texto()).includes("até "+(r===80?2:6)+" h"),"preparo "+r);
+  }
+  await sel("objetivo","pcp");ok(!await texto()&&!await p.isVisible("#atb-intervalo"),"mistura entre modos");
+  for(const [v,t] of [["medio","12 h"],["baixo","24 h"],["hd","após hemodiálise"],["outro","Sem conta"]]){
+    await sel("rim",v);ok(!await p.isVisible("#atb-intervalo")&&(await texto()).includes(t)&&!/900 mg/.test(await texto()),"renal "+v);
+  }
+  await sel("rim","acima");await sel("intervalo","8");
+  ok(/900 mg/.test(await texto())&&/18,75 mL/.test(await texto()),"volume permitido "+await texto());
+  await sel("intervalo","6");
+  ok(/960 mg/.test(await texto())&&!/18,75 mL/.test(await texto()),"alerta limite EUA");
+  await cabe();await sel("rim","hd");ok(!/960 mg/.test(await texto())&&!await p.inputValue("#atb-intervalo"),"reset em diálise");
+},320);
+
+caso("orais","doxiciclina, sem presumir a forma ou a seringa",async({p,ok,abrir,botao})=>{
+  await abrir("Doxiciclina — febre maculosa","ped",25,72);
+  const box=p.locator("#det .medidaOral input");
+  ok(await botao("+ Receita").isDisabled()&&/5,5 mL \(55 mg\)/.test(await p.innerText("#det .medidaOral")),"fração");
+  await box.check();await botao("+ Receita").click();
+  ok(/100 mg em 10 mL.*5,5 mL/.test(await p.inputValue("#rxTexto")),"preparo de Campinas");
+  await p.fill("#peso","25.5");
+  ok(!await box.isChecked()&&!/5,5 mL/.test(await p.inputValue("#rxTexto"))&&/arredondamento/.test(await p.innerText("#det .medidaOral")),"peso alterado");
+  await p.fill("#peso","45");ok(!await box.count()&&!/dar imediatamente/i.test(await p.inputValue("#rxTexto")),"inteiro");
+},320);
+caso("orais","aciclovir oral, indicação e teto por tomada",async({p,ok,abrir,botao})=>{
+  const box=p.locator("#det .medidaOral input");
+  for(const [n,mg,dias] of [["Aciclovir — gengivoestomatite herpética",200,7],["Aciclovir — varicela",800,5]]){
+    await p.evaluate(()=>limparPaciente());await abrir(n,"ped",45,160);
+    const dose=p.locator('#det select[aria-label="Dose na receita"]');
+    ok(await dose.inputValue()==="-1"&&await botao("+ Receita").isDisabled(),"pré-seleção "+n);
+    await dose.selectOption("0");
+    ok(await botao("+ Receita").isDisabled()&&/função renal/.test(await p.innerText("#det .medidaOral")),"contraindicações");
+    await box.check();await botao("+ Receita").click();
+    const t=await p.inputValue("#rxTexto");
+    ok(t.includes(mg/40+" mL ("+mg+" mg)")&&t.includes(dias+" dias"),t);
+    await p.fill("#peso","36");
+    ok(!await p.locator("#det .medidaOral input:checked").count()&&!(await p.inputValue("#rxTexto")).includes(mg+" mg)"),"peso mudou");
+    ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),"largura");
+  }
+},320);
+
+caso("epilepsia","lamotrigina, comprimido disponível, idade e ajuste por peso",async({p,ok,abrir,botao})=>{
+  await abrir("Lamotrigina","ped",40,100);
+  const escolher=()=>p.selectOption('#det [aria-label="Dose na receita"]',"0");
+  const box=p.locator('#det .medidaOral input');
+  await escolher();
+  ok(await botao("+ Receita").isDisabled()&&/Alvo por peso de 6 mg.*5 mg por tomada/.test(await p.innerText("#det .medidaOral")),"dispersível de 5 mg");
+  await box.check();
+  ok(!await botao("+ Receita").isDisabled(),"esquema possível");
+  await p.fill("#peso","60");await escolher();
+  ok(!await box.count()&&await botao("+ Receita").isDisabled()&&/unidade mais próxima/.test(await p.innerText("#det")),"9 mg");
+  await p.fill("#peso","67");await escolher();
+  ok(!await box.isChecked()&&/10 mg por tomada/.test(await p.innerText("#det .medidaOral")),"mudança de peso");
+  await p.fill("#idade","156");await escolher();
+  ok(!await box.isChecked()&&/25 mg/.test(await p.innerText("#det .medidaOral")),"adolescente");
+  await abrir("Clobazam","ped",20,120);
+  ok(await botao("+ Receita").isDisabled()&&/Cellera/.test(await p.innerText("#det")),"Nova titular do clobazam");
+},320);
+
+caso("prazos","duração vinculada ao atendimento, indicação e dose de fexofenadina",async({p,ok,abrir,botao})=>{
+  await abrir("Fexofenadina","ped",10,20,0);
+  const prazo=p.locator("#det #dias-P072"),box=p.locator("#det .medidaOral input"),texto=()=>p.inputValue("#rxTexto");
+  ok(await prazo.inputValue()===""&&await botao("+ Receita").isDisabled(),"sem prazo automático");
+  await prazo.selectOption("4");
+  ok(await botao("+ Receita").isDisabled()&&/urticária/.test(await p.innerText("#det .medidaOral")),"confirmar indicação");
+  await box.check();await botao("+ Receita").click();
+  ok(/urticária.*2,5 mL.*4 dias/.test(await texto()),"receita do caso");
+  await prazo.selectOption("1");
+  ok(!await box.isChecked()&&!/2,5 mL/.test(await texto()),"também reconfirmar indicação após mudar o prazo");
+  await box.check();
+  ok(/por 1 dia\./.test(await texto()),"singular");
+  await p.fill("#peso","11");await p.fill("#peso","10");
+  ok(await prazo.inputValue()===""&&!/2,5 mL/.test(await texto()),"voltar ao peso anterior não restaura a duração");
+  await prazo.selectOption("15");await p.fill("#idade","22");await p.fill("#idade","20");
+  ok(await prazo.inputValue()==="","idade");
+  await prazo.selectOption("15");
+  await p.evaluate(()=>limparPaciente());
+  ok(!await p.evaluate(()=>Object.keys(prazosPed).length),"limpar paciente");
+},320);
+caso("prazos","sobreposição aos 12 anos e xarope de acebrofilina",async({p,ok,abrir,botao})=>{
+  await abrir("Acebrofilina","ped",41,144,0);
+  const prazo=p.locator("#det #dias-P069"),box=p.locator("#det .medidaOral input");
+  await prazo.selectOption("3");
+  ok(await botao("+ Receita").isDisabled()&&/50 mg, não 100 mg/.test(await p.innerText("#det .medidaOral")),"frasco pediátrico");
+  await box.check();
+  await p.locator("#det select").first().selectOption("1");
+  ok(await prazo.inputValue()===""&&await botao("+ Receita").isDisabled(),"trocou o produto");
+  await prazo.selectOption("2");
+  ok(!await box.isChecked()&&/100 mg/.test(await p.innerText("#det .medidaOral")),"novo frasco");
+  await box.check();await botao("+ Receita").click();
+  ok(/10 mL \(100 mg\) do xarope de 10 mg\/mL.*por 2 dias/.test(await p.inputValue("#rxTexto")),"concentração e dose");
+  ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),"largura");
+},320);
+
+caso("inalacao","propionato nasal aos 12, diretriz e frasco",async({p,abrir,botao,ok})=>{
+  await abrir("Fluticasona spray nasal","ped",40,144,1);
+  const box=p.locator("#det .medidaOral input");
+  ok(/consenso brasileiro/.test(await p.innerText("#det .medidaOral"))&&await botao("+ Receita").isDisabled(),"sem consentimento automático");
+  await box.check();await botao("+ Receita").click();
+  const t=await p.inputValue("#rxTexto");
+  ok(t.includes("Propionato de fluticasona 50")&&t.includes("2 jatos em cada narina")&&!t.includes("27,5 mcg"),"apresentação nasal");
+  await p.fill("#idade","145");
+  ok(!await box.isChecked()&&!/2 jatos/.test(await p.inputValue("#rxTexto")),"revalidar idade");
+},320);
+caso("inalacao","manutenção aos 5 anos exige técnica e plano",async({p,abrir,botao,ok})=>{
+  for(const [n,expr] of [["Formoterol + budesonida 6 + 100 mcg","Turbuhaler 6/100 de 12 em 12 horas"],["Beclometasona spray — manutenção","1 jato (50 mcg)"]]){
+    await p.evaluate(()=>limparPaciente());await abrir(n,"ped",19,60);
+    await p.locator('#det select[aria-label="Dose na receita"]').selectOption("0");
+    ok(await botao("+ Receita").isDisabled(),"dispositivo sem confirmação");
+    await p.locator("#det .medidaOral input").check();
+    await botao("+ Receita").click();
+    ok((await p.inputValue("#rxTexto")).includes(expr),"plano "+n);
+    ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),"largura");
+  }
+},320);
+
+caso("digestivo","racecadotrila sem botão de prescrição e sem marca de adulto",async({p,ok,abrir,botao})=>{
+  await abrir("Racecadotrila","ped",14,48);
+  const texto=()=>p.innerText("#det .card.med");
+  ok(!(await botao("+ Receita").count())&&!(await botao("+ Conduta").count())&&!(await p.locator("#det .acoes2 select").count()),"bloqueio real");
+  ok((await texto()).includes("ultrapassaria")&&(await texto()).includes("não usar antidiarreicos")&&!(await texto()).includes("Nomes comerciais: Tiorfan, Avide"),"14 kg");
+  await p.fill("#peso","15");
+  ok((await texto()).includes("somam 90 mg")&&/Tabela da bula/i.test(await texto())&&!(await botao("+ Receita").count()),"15 kg");
+},320);
+caso("digestivo","macrogol não duplica o regime sem nova decisão",async({p,ok,abrir,botao})=>{
+  await abrir("Macrogol 3350","ped",32.81,112);
+  await p.locator('#det select[aria-label="Dose na receita"]').selectOption("0");await botao("+ Receita").click();
+  const t=()=>p.inputValue("#rxTexto");
+  ok(/14 g em 125 mL.*1 vez ao dia/.test(await t()),"1 envelope");
+  await p.fill("#peso","32.82");
+  const escolha=p.locator('#det select[aria-label="Dose na receita"]');
+  ok(await escolha.inputValue()==="-1"&&await p.evaluate(()=>travasRx.length===1),"mudança de manutenção sem confirmar");
+  await escolha.selectOption("0");
+  ok(!/12 em 12 horas/.test(await t())&&/2 envelopes/.test(await p.innerText("#det .medidaOral")),"sem duplicar");
+  await p.check("#det .medidaOral input");
+  ok(/14 g em 125 mL.*12 em 12 horas/.test(await t()),"2 envelopes");
+  await p.fill("#peso","65.63");ok(!/12 em 12 horas/.test(await t()),"fora do limite");
+},320);
+caso("digestivo","escopolamina em gotas e diarreia",async({p,ok,abrir,botao})=>{
+  await abrir("Escopolamina gotas","ped",20,72);
+  await p.locator('#det select[aria-label="Dose na receita"]').selectOption("0");
+  ok(await botao("+ Receita").isDisabled(),"sem duração predefinida");
+  await p.selectOption("#det #dias-P135","1");await botao("+ Receita").click();
+  ok(/12 gotas \(6 mg\).*1 dia\..*diarreia/.test(await p.inputValue("#rxTexto")),"menor dose inteira do intervalo e alerta");
+  await p.fill("#idade","3");
+  ok(!/Dar \d+ gotas/.test(await p.inputValue("#rxTexto"))&&await p.isDisabled("#det #dias-P135"),"sem cálculo aos 3 meses");
+},320);
+
+caso("vinculo","recusar peso ou idade inválida sem reaproveitar a conferência IV",async({p,ok,abrir})=>{
+  const box=p.locator("#det .conferenciaIV");
+  for(const n of ["Fenitoína","Manitol 20%","Pralidoxima","Azul de metileno","Polimixina B","Sulfametoxazol + trimetoprima injetável"]){
+    await abrir(n,"adu",70,540);
+    ok(await box.isVisible(),"cartão válido "+n);
+    for(const [campo,x,v] of [["idade","13a","540"],["idade","1.2.3","540"],["peso","75kg","70"],["peso","301","70"],["peso","29","70"],["idade","215","540"]]){
+      if(campo==="idade")await p.evaluate(()=>editarPerfil());
+      const alvo=campo==="idade"?"#anosCaso":"#peso";
+      await p.fill(alvo,x);
+      ok(!await box.count()&&!!await p.locator("#det .alert.danger").count(),n+" recebeu "+x);
+      await p.fill(alvo,v);
+      ok(await box.isVisible()&&!await box.locator("select").first().inputValue(),n+" manteve a escolha");
+    }
+  }
+},320);
+caso("vinculo","troca de faixa etária depois de emitir receita de manutenção",async({p,abrir,ok,botao})=>{
+  const texto=()=>p.inputValue("#rxTexto"),s=p.locator('#det [aria-label="Dose na receita"]');
+  for(const n of ["Beclometasona spray — manutenção","Formoterol + budesonida 6 + 100 mcg"]){
+    await p.evaluate(()=>limparPaciente());await abrir(n,"ped",19,71);
+    await s.selectOption("0");await p.check("#det .medidaOral input");await botao("+ Receita").click();
+    ok(/Aplicar 1 jato|Fazer 1 inalação/.test(await texto()),"sem linha inicial "+n);
+    await p.fill("#idade","72");
+    ok(await s.inputValue()==="-1"&&!/Aplicar|Fazer/.test(await texto())&&await p.evaluate(()=>travasRx.length===1),"trocou a conduta sem nova confirmação "+n);
+    await s.selectOption("0");
+    ok(/Aplicar 2 jatos|Fazer 1 inalação/.test(await texto())&&await p.evaluate(()=>!travasRx.length),"nova linha "+n);
+    await p.fill("#peso","20");await p.fill("#peso","19");
+    ok(await s.inputValue()==="-1"&&!/Aplicar|Fazer/.test(await texto())&&await p.evaluate(()=>travasRx.length===1),"reutilizou escolha anterior "+n);
+  }
+},320);
+
+caso("formulacao","a referência acompanha a apresentação, mantendo a busca comercial",async({p,ok,abrir})=>{
+  const casos=[
+    ["Acetilcisteína",["Fluimucil","Eurofarma","Fluimucil","Fluimucil"]],
+    ["Aciclovir — varicela",["HPMix","Zovirax","Novartis"]],
+    ["Aciclovir — gengivoestomatite herpética",["HPMix","Zovirax"]],
+    ["Acebrofilina",["Brondilat","Eurofarma"]],
+    ["Fluticasona spray nasal",["Avamys","Flixonase"]]
+  ];
+  for(const [n,refs] of casos){
+    await abrir(n,"ped",24,100);
+    const a=p.locator('#det select[aria-label^="Apresentação de"]');
+    for(let k=0;k<refs.length;k++){
+      await a.selectOption(String(k));
+      const r=p.locator("#det .bulaAp");
+      ok(await r.count()===1&&(await r.innerText()).includes(refs[k])&&!(await p.locator("#det .marcas").count()),n+" · "+k);
+      ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),"largura "+n);
+    }
+  }
+  ok(await p.evaluate(()=>marcasDe(MEDS.find(x=>x.nome==="Fluticasona spray nasal")).includes("Flixonase")),"perdeu a busca de marca");
+},320);

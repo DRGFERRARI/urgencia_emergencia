@@ -145,31 +145,31 @@
      },
      "8 kg, 6 m": {
       "cartao": "Dose (nesta idade, só urticária): 15 mg (2,5 mL) | Frequência: 12/12 h",
-      "receita": "1) Cloridrato de fexofenadina 6 mg/mL, suspensão oral //    Para urticária, dar 2,5 mL por via oral de 12 em 12 horas por até 7 dias. Usar com água, sem suco de frutas. Separar por 2 horas de antiácidos com alumínio ou magnésio. Agitar o frasco antes de usar."
+      "receita": "1) Cloridrato de fexofenadina 6 mg/mL, suspensão oral //    [defina a duração para este atendimento]"
      },
      "11 kg, 23 m": {
       "cartao": "Dose (nesta idade, só urticária): 15 mg (2,5 mL) | Frequência: 12/12 h",
-      "receita": "1) Cloridrato de fexofenadina 6 mg/mL, suspensão oral //    Para urticária, dar 2,5 mL por via oral de 12 em 12 horas por até 7 dias. Usar com água, sem suco de frutas. Separar por 2 horas de antiácidos com alumínio ou magnésio. Agitar o frasco antes de usar."
+      "receita": "1) Cloridrato de fexofenadina 6 mg/mL, suspensão oral //    [defina a duração para este atendimento]"
      },
      "11 kg, 24 m": {
       "cartao": "Dose: 30 mg (5 mL) | Frequência: 12/12 h",
-      "receita": "1) Cloridrato de fexofenadina 6 mg/mL, suspensão oral //    Dar 5 mL por via oral de 12 em 12 horas por até 7 dias. Usar com água, sem suco de frutas. Separar por 2 horas de antiácidos com alumínio ou magnésio. Agitar o frasco antes de usar."
+      "receita": "1) Cloridrato de fexofenadina 6 mg/mL, suspensão oral //    [defina a duração para este atendimento]"
      },
      "10 kg, 30 m": {
       "cartao": "Dose (até 10,5 kg, somente urticária e rever idade/peso): 15 mg (2,5 mL) | Frequência: 12/12 h",
-      "receita": "1) Cloridrato de fexofenadina 6 mg/mL, suspensão oral //    Para urticária, dar 2,5 mL por via oral de 12 em 12 horas por até 7 dias. Usar com água, sem suco de frutas. Separar por 2 horas de antiácidos com alumínio ou magnésio. Agitar o frasco antes de usar."
+      "receita": "1) Cloridrato de fexofenadina 6 mg/mL, suspensão oral //    [defina a duração para este atendimento]"
      },
      "10.5 kg, 30 m": {
       "cartao": "Dose (até 10,5 kg, somente urticária e rever idade/peso): 15 mg (2,5 mL) | Frequência: 12/12 h",
-      "receita": "1) Cloridrato de fexofenadina 6 mg/mL, suspensão oral //    Para urticária, dar 2,5 mL por via oral de 12 em 12 horas por até 7 dias. Usar com água, sem suco de frutas. Separar por 2 horas de antiácidos com alumínio ou magnésio. Agitar o frasco antes de usar."
+      "receita": "1) Cloridrato de fexofenadina 6 mg/mL, suspensão oral //    [defina a duração para este atendimento]"
      },
      "10.6 kg, 30 m": {
       "cartao": "Dose: 30 mg (5 mL) | Frequência: 12/12 h",
-      "receita": "1) Cloridrato de fexofenadina 6 mg/mL, suspensão oral //    Dar 5 mL por via oral de 12 em 12 horas por até 7 dias. Usar com água, sem suco de frutas. Separar por 2 horas de antiácidos com alumínio ou magnésio. Agitar o frasco antes de usar."
+      "receita": "1) Cloridrato de fexofenadina 6 mg/mL, suspensão oral //    [defina a duração para este atendimento]"
      },
      "30 kg, 143 m": {
       "cartao": "Dose: 30 mg (5 mL) | Frequência: 12/12 h",
-      "receita": "1) Cloridrato de fexofenadina 6 mg/mL, suspensão oral //    Dar 5 mL por via oral de 12 em 12 horas por até 7 dias. Usar com água, sem suco de frutas. Separar por 2 horas de antiácidos com alumínio ou magnésio. Agitar o frasco antes de usar."
+      "receita": "1) Cloridrato de fexofenadina 6 mg/mL, suspensão oral //    [defina a duração para este atendimento]"
      },
      "30 kg, 144 m": {
       "cartao": "Indicação: Fora da idade deste esquema. Conferir a alternativa em Observações.",
@@ -219,7 +219,7 @@
      },
      "30 kg, 144 m": {
       "cartao": "Dose: 1 comprimido (120 mg) | Frequência: 1x/dia",
-      "receita": "1) Cloridrato de fexofenadina 120 mg, comprimido //    Tomar 1 comprimido por via oral 1 vez ao dia por até 7 dias. Usar com água, sem suco de frutas. Separar por 2 horas de antiácidos com alumínio ou magnésio."
+      "receita": "1) Cloridrato de fexofenadina 120 mg, comprimido //    [defina a duração para este atendimento]"
      },
      "20 kg, sem idade": {
       "cartao": "Idade: Informe a idade para calcular.",
@@ -265,7 +265,7 @@
      },
      "30 kg, 144 m": {
       "cartao": "Dose: 1 comprimido (180 mg) | Frequência: 1x/dia",
-      "receita": "1) Cloridrato de fexofenadina 180 mg, comprimido //    Tomar 1 comprimido por via oral 1 vez ao dia por até 7 dias. Usar com água, sem suco de frutas. Separar por 2 horas de antiácidos com alumínio ou magnésio."
+      "receita": "1) Cloridrato de fexofenadina 180 mg, comprimido //    [defina a duração para este atendimento]"
      },
      "20 kg, sem idade": {
       "cartao": "Idade: Informe a idade para calcular.",
@@ -587,27 +587,27 @@
      },
      "10 kg, 24 m": {
       "cartao": "Dose: 7,5 mg (2,5 mL do xarope de 3 mg/mL) | Frequência: 8/8 h",
-      "receita": "1) Cloridrato de ambroxol 15 mg/5 mL, xarope pediátrico //    Dar 2,5 mL do xarope de 3 mg/mL por via oral de 8 em 8 horas por até 5 dias."
+      "receita": "1) Cloridrato de ambroxol 15 mg/5 mL, xarope pediátrico //    [defina a duração para este atendimento]"
      },
      "20 kg, 71 m": {
       "cartao": "Dose: 7,5 mg (2,5 mL do xarope de 3 mg/mL) | Frequência: 8/8 h",
-      "receita": "1) Cloridrato de ambroxol 15 mg/5 mL, xarope pediátrico //    Dar 2,5 mL do xarope de 3 mg/mL por via oral de 8 em 8 horas por até 5 dias."
+      "receita": "1) Cloridrato de ambroxol 15 mg/5 mL, xarope pediátrico //    [defina a duração para este atendimento]"
      },
      "20 kg, 72 m": {
       "cartao": "Dose: 15 mg (5 mL do xarope de 3 mg/mL) | Frequência: 8/8 h",
-      "receita": "1) Cloridrato de ambroxol 15 mg/5 mL, xarope pediátrico //    Dar 5 mL do xarope de 3 mg/mL por via oral de 8 em 8 horas por até 5 dias."
+      "receita": "1) Cloridrato de ambroxol 15 mg/5 mL, xarope pediátrico //    [defina a duração para este atendimento]"
      },
      "40 kg, 143 m": {
       "cartao": "Dose: 15 mg (5 mL do xarope de 3 mg/mL) | Frequência: 8/8 h",
-      "receita": "1) Cloridrato de ambroxol 15 mg/5 mL, xarope pediátrico //    Dar 5 mL do xarope de 3 mg/mL por via oral de 8 em 8 horas por até 5 dias."
+      "receita": "1) Cloridrato de ambroxol 15 mg/5 mL, xarope pediátrico //    [defina a duração para este atendimento]"
      },
      "40 kg, 144 m": {
       "cartao": "Dose: 15 mg (5 mL do xarope de 3 mg/mL) | Frequência: 8/8 h",
-      "receita": "1) Cloridrato de ambroxol 15 mg/5 mL, xarope pediátrico //    Dar 5 mL do xarope de 3 mg/mL por via oral de 8 em 8 horas por até 5 dias."
+      "receita": "1) Cloridrato de ambroxol 15 mg/5 mL, xarope pediátrico //    [defina a duração para este atendimento]"
      },
      "45 kg, 155 m": {
       "cartao": "Dose: 15 mg (5 mL do xarope de 3 mg/mL) | Frequência: 8/8 h",
-      "receita": "1) Cloridrato de ambroxol 15 mg/5 mL, xarope pediátrico //    Dar 5 mL do xarope de 3 mg/mL por via oral de 8 em 8 horas por até 5 dias."
+      "receita": "1) Cloridrato de ambroxol 15 mg/5 mL, xarope pediátrico //    [defina a duração para este atendimento]"
      },
      "45 kg, 156 m": {
       "cartao": "Indicação: Fora da idade deste esquema. Conferir a alternativa em Observações.",
@@ -653,7 +653,7 @@
      },
      "45 kg, 156 m": {
       "cartao": "Dose: 30 mg (5 mL do xarope de 6 mg/mL) | Frequência: 3x/dia",
-      "receita": "1) Cloridrato de ambroxol 30 mg/5 mL, xarope adulto //    Tomar 5 mL por via oral 3 vezes ao dia por até 5 dias."
+      "receita": "1) Cloridrato de ambroxol 30 mg/5 mL, xarope adulto //    [defina a duração para este atendimento]"
      },
      "20 kg, sem idade": {
       "cartao": "Idade: Informe a idade para calcular.",
@@ -752,8 +752,8 @@
       "receita": "1) Propionato de fluticasona 50 mcg/dose, suspensão nasal — 1 frasco //    Aplicar 1 jato em cada narina 1 vez ao dia, pela manhã. Uso diário, mesmo sem sintomas, até a reavaliação."
      },
      "40 kg, 144 m": {
-      "cartao": "Apresentação: A bula brasileira consultada discrimina 4 a 11 anos e maiores de 12. Aos 12 anos completos, confirmar a dose no produto em mãos.",
-      "receita": "1) Propionato de fluticasona 50 mcg/dose, suspensão nasal — 1 frasco //    [A bula brasileira consultada discrimina 4 a 11 anos e maiores de 12. Aos 12 anos completos, confirmar a dose no produto em mãos.]"
+      "cartao": "Dose: 2 jatos de propionato 50 mcg em cada narina | Frequência: 1x/dia, pela manhã | Máx.: 4 jatos em cada narina por dia | Aos 12 anos: Diretriz brasileira para maiores de 11 anos. Conferir o propionato e a redação da bula do frasco",
+      "receita": "1) Propionato de fluticasona 50 mcg/dose, suspensão nasal — 1 frasco //    Aplicar 2 jatos em cada narina 1 vez ao dia, pela manhã. Uso diário, mesmo sem sintomas, até a reavaliação."
      },
      "20 kg, sem idade": {
       "cartao": "Idade: Informe a idade para calcular.",

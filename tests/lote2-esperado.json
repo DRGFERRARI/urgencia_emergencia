@@ -1378,56 +1378,43 @@
    "aps": [
     {
      "5 kg, 2 m": {
-      "cartao": "Apresentação: Fora da faixa deste esquema.",
-      "receita": "1) Racecadotrila em sachês //    [apresentação fora da faixa deste esquema ou somente para referência] //    [ATENÇÃO: abaixo da idade mínima (3 meses)]"
+      "cartao": "Apresentação: Fora da faixa deste esquema."
      },
      "8.99 kg, 12 m": {
-      "cartao": "Prioridade: Reidratação. O MS orienta não usar antidiarreicos no manejo de rotina. | Se indicação específica: 1 sachê de 10 mg por tomada (10 mg) | Frequência: 8/8 h. Total de 30 mg/dia. Até cessar, máximo 7 dias",
-      "receita": "1) Racecadotrila em sachês //    [Confirmar exceção, hidratação e ausência de sinais de alarme]"
+      "cartao": "Tabela da bula: 1 sachê de 10 mg por tomada (10 mg) | Em 24 h: 3 tomadas com 8 h de intervalo somam 30 mg (3,337 mg/kg/dia) | Comparação: A tabela equivale a 1,1123 mg/kg por tomada. Referência nominal de bula de 1,5 mg/kg. Não fracionar sachês nem acrescentar uma quarta dose"
      },
      "9 kg, 12 m": {
-      "cartao": "Apresentação: A faixa de sachês somaria 60 mg/dia e ultrapassaria o limite aproximado de 6 mg/kg/dia (54 mg). Não gerar dose.",
-      "receita": "1) Racecadotrila em sachês //    [A faixa de sachês somaria 60 mg/dia e ultrapassaria o limite aproximado de 6 mg/kg/dia (54 mg). Não gerar dose.]"
+      "cartao": "Apresentação: A faixa de sachês somaria 60 mg/dia e ultrapassaria o limite aproximado de 6 mg/kg/dia (54 mg). Não gerar dose."
      },
      "13.99 kg, 60 m": {
-      "cartao": "Apresentação: A tabela não cobre esta combinação de peso, idade e apresentação sem extrapolação. Priorizar reidratação.",
-      "receita": "1) Racecadotrila em sachês //    [A tabela não cobre esta combinação de peso, idade e apresentação sem extrapolação. Priorizar reidratação.]"
+      "cartao": "Apresentação: A tabela não cobre esta combinação de peso, idade e apresentação sem extrapolação. Priorizar reidratação."
      },
      "14 kg, 60 m": {
-      "cartao": "Apresentação: A faixa de sachês somaria 90 mg/dia e ultrapassaria o limite aproximado de 6 mg/kg/dia (84 mg). Não gerar dose.",
-      "receita": "1) Racecadotrila em sachês //    [A faixa de sachês somaria 90 mg/dia e ultrapassaria o limite aproximado de 6 mg/kg/dia (84 mg). Não gerar dose.]"
+      "cartao": "Apresentação: A faixa de sachês somaria 90 mg/dia e ultrapassaria o limite aproximado de 6 mg/kg/dia (84 mg). Não gerar dose."
      },
      "14 kg, 30 m": {
-      "cartao": "Apresentação: A tabela não cobre esta combinação de peso, idade e apresentação sem extrapolação. Priorizar reidratação.",
-      "receita": "1) Racecadotrila em sachês //    [A tabela não cobre esta combinação de peso, idade e apresentação sem extrapolação. Priorizar reidratação.]"
+      "cartao": "Apresentação: A tabela não cobre esta combinação de peso, idade e apresentação sem extrapolação. Priorizar reidratação."
      },
      "14 kg, 35 m": {
-      "cartao": "Apresentação: A tabela não cobre esta combinação de peso, idade e apresentação sem extrapolação. Priorizar reidratação.",
-      "receita": "1) Racecadotrila em sachês //    [A tabela não cobre esta combinação de peso, idade e apresentação sem extrapolação. Priorizar reidratação.]"
+      "cartao": "Apresentação: A tabela não cobre esta combinação de peso, idade e apresentação sem extrapolação. Priorizar reidratação."
      },
      "14 kg, 36 m": {
-      "cartao": "Apresentação: A faixa de sachês somaria 90 mg/dia e ultrapassaria o limite aproximado de 6 mg/kg/dia (84 mg). Não gerar dose.",
-      "receita": "1) Racecadotrila em sachês //    [A faixa de sachês somaria 90 mg/dia e ultrapassaria o limite aproximado de 6 mg/kg/dia (84 mg). Não gerar dose.]"
+      "cartao": "Apresentação: A faixa de sachês somaria 90 mg/dia e ultrapassaria o limite aproximado de 6 mg/kg/dia (84 mg). Não gerar dose."
      },
      "27 kg, 100 m": {
-      "cartao": "Prioridade: Reidratação. O MS orienta não usar antidiarreicos no manejo de rotina. | Se indicação específica: 1 sachê de 30 mg por tomada (30 mg) | Frequência: 8/8 h. Total de 90 mg/dia. Até cessar, máximo 7 dias",
-      "receita": "1) Racecadotrila em sachês //    [Confirmar exceção, hidratação e ausência de sinais de alarme]"
+      "cartao": "Tabela da bula: 1 sachê de 30 mg por tomada (30 mg) | Em 24 h: 3 tomadas com 8 h de intervalo somam 90 mg (3,3333 mg/kg/dia) | Comparação: A tabela equivale a 1,1111 mg/kg por tomada. Referência nominal de bula de 1,5 mg/kg. Não fracionar sachês nem acrescentar uma quarta dose"
      },
      "27.01 kg, 100 m": {
-      "cartao": "Apresentação: A faixa de sachês somaria 180 mg/dia e ultrapassaria o limite aproximado de 6 mg/kg/dia (162,06 mg). Não gerar dose.",
-      "receita": "1) Racecadotrila em sachês //    [A faixa de sachês somaria 180 mg/dia e ultrapassaria o limite aproximado de 6 mg/kg/dia (162,06 mg). Não gerar dose.]"
+      "cartao": "Apresentação: A faixa de sachês somaria 180 mg/dia e ultrapassaria o limite aproximado de 6 mg/kg/dia (162,06 mg). Não gerar dose."
      },
      "13.99 kg, sem idade": {
-      "cartao": "Idade: Informe a idade para calcular.",
-      "receita": "1) Racecadotrila em sachês //    [informe a idade para conferir o esquema]"
+      "cartao": "Idade: Informe a idade para calcular."
      },
      "14 kg, sem idade": {
-      "cartao": "Idade: Informe a idade para calcular.",
-      "receita": "1) Racecadotrila em sachês //    [informe a idade para conferir o esquema]"
+      "cartao": "Idade: Informe a idade para calcular."
      },
      "30 kg, sem idade": {
-      "cartao": "Idade: Informe a idade para calcular.",
-      "receita": "1) Racecadotrila em sachês //    [informe a idade para conferir o esquema]"
+      "cartao": "Idade: Informe a idade para calcular."
      }
     }
    ]
@@ -1441,19 +1428,19 @@
    "aps": [
     {
      "20 kg, 11 m": {
-      "cartao": "Apresentação: Em lactentes a dose fixa pode divergir da dose por peso. Avaliar a causa e individualizar antes de prescrever.",
-      "receita": "1) Butilbrometo de escopolamina 10 mg/mL, solução oral (gotas) //    [Em lactentes a dose fixa pode divergir da dose por peso. Avaliar a causa e individualizar antes de prescrever.]"
+      "cartao": "Apresentação: Menores de 1 ano, sem cálculo. As faixas por peso se sobrepõem aos 3 meses e a dose fixa de lactente pode divergir do peso. Avaliar a causa da dor.",
+      "receita": "1) Butilbrometo de escopolamina 10 mg/mL, solução oral (gotas) //    [Menores de 1 ano, sem cálculo. As faixas por peso se sobrepõem aos 3 meses e a dose fixa de lactente pode divergir do peso. Avaliar a causa da dor.]"
      },
      "20 kg, 12 m": {
-      "cartao": "Dose: 20 gotas (10 mg) de butilbrometo simples 10 mg/mL | Frequência: 8/8 h se necessário",
+      "cartao": "Dose: 12 gotas (6 mg) de butilbrometo simples 10 mg/mL | Frequência: 8/8 h se necessário, no máximo 3 tomadas em 24 h neste modelo | Por tomada: 0,3 mg/kg",
       "receita": "1) Butilbrometo de escopolamina 10 mg/mL, solução oral (gotas) //    [Confirmar causa da dor, sem diarreia]"
      },
      "20 kg, 83 m": {
-      "cartao": "Dose: 20 gotas (10 mg) de butilbrometo simples 10 mg/mL | Frequência: 8/8 h se necessário",
+      "cartao": "Dose: 12 gotas (6 mg) de butilbrometo simples 10 mg/mL | Frequência: 8/8 h se necessário, no máximo 3 tomadas em 24 h neste modelo | Por tomada: 0,3 mg/kg",
       "receita": "1) Butilbrometo de escopolamina 10 mg/mL, solução oral (gotas) //    [Confirmar causa da dor, sem diarreia]"
      },
      "20 kg, 84 m": {
-      "cartao": "Dose: 20 gotas (10 mg) de butilbrometo simples 10 mg/mL | Frequência: 8/8 h se necessário",
+      "cartao": "Dose: 20 gotas (10 mg) de butilbrometo simples 10 mg/mL | Frequência: 8/8 h se necessário, no máximo 3 tomadas em 24 h neste modelo | Por tomada: 0,5 mg/kg",
       "receita": "1) Butilbrometo de escopolamina 10 mg/mL, solução oral (gotas) //    [Confirmar causa da dor, sem diarreia]"
      },
      "20 kg, sem idade": {
