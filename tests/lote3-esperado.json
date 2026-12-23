@@ -8,7 +8,7 @@
    "apres": "Ampola 10 mg/mL (1 mL)",
    "fx": [
     "Preparo: 1 ampola (10 mg) + 19 mL de SF 0,9% = 0,5 mg/mL",
-    "Bólus: 0,5–1 mg (1–2 mL da solução), reavaliando a PA em 2–3 min (prática de anestesia e emergência; a bula pede 10 min antes de aumentar a dose, pelo efeito cumulativo)",
+    "Bólus: 0,5–1 mg (1–2 mL da solução). Monitorar PA continuamente e esperar ao menos 10 min antes de aumentar a dose, pelo efeito cumulativo",
     "Bula: 0,5–5 mg IV direto nas emergências graves"
    ],
    "tags": [],
@@ -26,18 +26,15 @@
    "cat": "Intubação e sedação",
    "via": "IV",
    "sus": "não consta na RENAME 2024; compra hospitalar.",
-   "apres": "Frasco-ampola 0,5 g ou 1 g (pó); 1 g + 40 mL de AD = 25 mg/mL",
+   "apres": "Frasco 500 mg ou 1 g. Reconstituir com 20 ou 40 mL de água para injetáveis, respectivamente, para 25 mg/mL",
    "fx": [
-    "Indução: 3–5 mg/kg EV em 20–30 s (2–4 mg/kg no idoso); máx. 1 g",
-    "Estado de mal refratário: bólus de 2–7 mg/kg e infusão de 0,5–5 mg/kg/h, com EEG"
+    "Indução titulada: 3–5 mg/kg IV em 20–30 s em adulto jovem hígido. Em mais velhos, 2–4 mg/kg. Máximo de 1 g na indução",
+    "Estado de mal refratário em UTI: Carga de 2–7 mg/kg, depois 0,5–5 mg/kg/h conforme EEG contínuo e protocolo. SES-DF usa 1–3 mg/kg/h em solução de 2–4 mg/mL"
    ],
    "tags": [],
    "aps": [
     {
-     "linhas": [
-      "TIOPENTAL 200 MG (8 ML DA SOLUÇÃO A 2,5% = 25 MG/ML: 1 G + 40 ML DE AD; 3 MG/KG) EV EM 20–30 S",
-      "TIOPENTAL 350 MG (14 ML DA SOLUÇÃO A 2,5% = 25 MG/ML: 1 G + 40 ML DE AD; 5 MG/KG) EV EM 20–30 S"
-     ],
+     "linhas": [],
      "rx": null
     }
    ]
@@ -49,14 +46,14 @@
    "apres": "Comprimido 90 mg",
    "fx": [
     "Ataque: 180 mg (2 comprimidos)",
-    "Manutenção: 90 mg de 12/12 h, por 12 meses"
+    "Manutenção: 90 mg de 12/12 h. Duração usual de 12 meses se baixo risco de sangramento, individualizar"
    ],
    "tags": [],
    "aps": [
     {
      "linhas": [
       "TICAGRELOR 180 MG (2 CP DE 90 MG) VO",
-      "TICAGRELOR 90 MG (1 CP) VO"
+      "TICAGRELOR 90 MG (1 CP) VO DE 12/12 H, MANUTENÇÃO"
      ],
      "rx": null
     }
@@ -83,21 +80,21 @@
   },
   "Nimodipino": {
    "cat": "Neurológico",
-   "via": "VO / sonda",
+   "via": "VO",
    "sus": "não consta na RENAME 2024.",
-   "apres": "Comprimido 30 mg (sem registro ativo na Anvisa em dez/2026)",
+   "apres": "Comprimido 30 mg para uso oral",
    "fx": [
-    "Dose: 60 mg (2 comprimidos) de 4/4 h, por 21 dias",
-    "Se hipotensão: fracionar em 30 mg de 2/2 h ou suspender temporariamente",
-    "Cirrose: 30 mg de 4/4 h"
+    "Dose enteral · HSA aneurismática: 60 mg (2 comprimidos de 30 mg VO) a cada 4 h por 21 dias",
+    "Cirrose: 30 mg a cada 4 h (rótulo de Nymalize)",
+    "Hipotensão: Reavaliar com a equipe neurointensiva. Evitar ajuste automático."
    ],
    "tags": [
-    "Sem produto registrado no Brasil (dez/2026)"
+    "Somente enteral · conferir produto"
    ],
    "aps": [
     {
      "linhas": [
-      "NIMODIPINO 60 MG (2 CP DE 30 MG) VO OU POR SONDA, DE 4/4 H"
+      "NIMODIPINO 60 MG (2 CP DE 30 MG) VO DE 4/4 H, COMPLETAR 21 DIAS DESDE O INÍCIO, MONITORAR PA"
      ],
      "rx": null
     }
@@ -109,14 +106,14 @@
    "sus": "não consta na RENAME 2024; compra hospitalar.",
    "apres": "Ampola 0,5 mg/mL (1 mL)",
    "fx": [
-    "Reversão do bloqueio: 0,03–0,07 mg/kg EV em pelo menos 1 min (máx. 5 mg), com atropina 0,4–1,2 mg",
-    "Pseudo-obstrução colônica: 2 mg EV em 3–5 min, com monitor e atropina à mão"
+    "Reversão do bloqueio: 0,03–0,07 mg/kg EV em 3–5 min. Máximo de 0,07 mg/kg ou 5 mg, o menor. Com antimuscarínico antes ou concomitante",
+    "Pseudo-obstrução colônica: Fora de bula, 2 mg (4 mL) EV em 3–5 min sob monitorização, atropina disponível"
    ],
    "tags": [],
    "aps": [
     {
      "linhas": [
-      "NEOSTIGMINA 2,5 MG (5 ML; 0,04 MG/KG) EV LENTO, COM ATROPINA"
+      "NEOSTIGMINA 2,8 MG (5,6 ML DE 0,5 MG/ML, 0,04 MG/KG) EV EM 3–5 MIN NA REVERSÃO APÓS RECUPERAÇÃO PARCIAL. ADMINISTRAR ANTIMUSCARÍNICO ANTES OU CONCOMITANTEMENTE. MONITORAR VENTILAÇÃO E BLOQUEIO"
      ],
      "rx": null
     }
@@ -126,20 +123,17 @@
    "cat": "Antídotos e reversores",
    "via": "IV",
    "sus": "consta na RENAME 2024 (componente Básico).",
-   "apres": "Frasco-ampola 200 mg (pó; reconstituir cada frasco em 10 mL). Contrathion com registro inativo na Anvisa",
+   "apres": "Exemplo exclusivo de Protopam cloreto de pralidoxima 1 g reconstituído com 20 mL de água para injetáveis, 50 mg/mL. Não converter automaticamente para outros sais ou apresentações.",
    "fx": [
-    "Ataque: 30 mg/kg (1–2 g) EV em 15–30 min (regra da OMS; a bula brasileira traz 200–400 mg)",
-    "Manutenção: 8–10 mg/kg/h em infusão"
+    "Referência internacional · Protopam cloreto de pralidoxima: 1–2 g IV em 100 mL de SF 0,9% em 15–30 min apenas se indicado pelo toxicologista"
    ],
    "tags": [
-    "Diretriz brasileira (2018): não recomenda oximas",
-    "Sem produto registrado no Brasil (dez/2026)"
+    "Não recomendada de rotina pelo Ministério da Saúde",
+    "Consultar CIATox"
    ],
    "aps": [
     {
-     "linhas": [
-      "PRALIDOXIMA 2.000 MG (10 FR DE 200 MG, CADA UM RECONSTITUÍDO EM 10 ML) EM SF 0,9% 100 ML EV EM 30 MIN"
-     ],
+     "linhas": [],
      "rx": null
     }
    ]
@@ -150,7 +144,7 @@
    "sus": "consta na RENAME 2024 (componente Estratégico).",
    "apres": "Frasco 5 g (pó)",
    "fx": [
-    "Dose: 5 g EV em 15 min",
+    "Dose: 5 g (200 mL reconstituídos) EV em 15 min",
     "Repetir: mais 5 g em 15 min a 2 h, conforme a gravidade (máx. 10 g)"
    ],
    "tags": [],
@@ -167,19 +161,16 @@
    "cat": "Antídotos e reversores",
    "via": "IV",
    "sus": "não consta na RENAME 2024; compra hospitalar.",
-   "apres": "Sem produto injetável registrado no Brasil: ampola manipulada, em geral a 1% (10 mg/mL). Conferir a concentração no rótulo: os volumes valem só para 1%",
+   "apres": "Confirmar a concentração e grau farmacêutico. 0,5% = 5 mg/mL. 1% = 10 mg/mL. Não intercambiar volumes.",
    "fx": [
-    "Dose: 1–2 mg/kg (0,1–0,2 mL/kg da solução a 1%) EV em 5 min",
-    "Repetir: após 1 hora, se preciso; total de até 7 mg/kg (4 mg/kg se a causa for dapsona ou anilina)",
-    "Insuficiência renal: TFG 30–59: total de até 2 mg/kg; TFG 15–29: dose única de 1 mg/kg"
+    "ProvayBlue dos EUA · 5 mg/mL: 1 mg/kg (0,2 mL/kg) IV em 5–30 min. Se persistirem sintomas ou metemoglobina > 30% após 1 h, uma repetição. Máximo de 2 doses",
+    "TFGe 15–59 mL/min/1,73 m² · mesma bula: Dose única de 1 mg/kg. Se refratário, avaliar alternativa",
+    "Solução de 1% · Red de Antídotos: 1 mg/kg (0,1 mL/kg) em 50 mL de SG 5% em 15 min. Não confundir as concentrações"
    ],
    "tags": [],
    "aps": [
     {
-     "linhas": [
-      "AZUL DE METILENO 1% 70 MG (7 ML; 1 MG/KG) EV LENTO EM 5 MIN",
-      "AZUL DE METILENO 1% 140 MG (14 ML; 2 MG/KG) EV LENTO EM 5 MIN"
-     ],
+     "linhas": [],
      "rx": null
     }
    ]
@@ -188,22 +179,19 @@
    "cat": "Sangramento",
    "via": "IV",
    "sus": "consta na RENAME 2024 (componente Estratégico, programa de coagulopatias); fora dele, compra hospitalar.",
-   "apres": "Frascos de 500 UI (Beriplex P/N, Octaplex), 600 UI (Prothromplex) ou 1.000 UI (Beriplex P/N): conferir as UI no rótulo",
+   "apres": "Cálculo exclusivo de Beriplex P/N 500 unidades internacionais com os 20 mL do diluente fornecido. Conferir potência de fator IX no frasco",
    "fx": [
-    "INR 2–3,9: 25 UI/kg (máx. 2.500 UI)",
-    "INR 4–6: 35 UI/kg (máx. 3.500 UI)",
-    "INR > 6: 50 UI/kg (máx. 5.000 UI)",
-    "Inibidor do fator Xa: 2.000 UI em dose fixa (ACC 2020), fora de bula",
-    "Velocidade: até 3 UI/kg/min, máx. 210 UI/min (cerca de 8 mL/min)"
+    "Beriplex · INR 2 a < 4: 25 unidades internacionais/kg (máx. 2.500 unidades internacionais)",
+    "Beriplex · INR 4–6: 35 unidades internacionais/kg (máx. 3.500 unidades internacionais)",
+    "Beriplex · INR > 6: 50 unidades internacionais/kg (máx. 5.000 unidades internacionais)",
+    "Beriplex · velocidade: até 3 unidades internacionais/kg/min e 210 unidades internacionais/min, observar também o limite de aproximadamente 8 mL/min",
+    "Octaplex 500 unidades internacionais: 20 mL de diluente. Iniciar a 1 mL/min, depois até 2–3 mL/min. Usar a posologia própria do produto",
+    "Prothromplex 600 unidades internacionais: 20 mL de diluente, 30 unidades internacionais/mL de fator IX. As faixas de INR usam 25, 35 ou 50 unidades internacionais/kg. Máximo de 2 mL/min"
    ],
    "tags": [],
    "aps": [
     {
-     "linhas": [
-      "COMPLEXO PROTROMBÍNICO 2.000 UI (REGRA DE 25 UI/KG, ARREDONDADA; = 4 FR SE O FRASCO FOR DE 500 UI) EV LENTO, MÁX. 210 UI/MIN",
-      "COMPLEXO PROTROMBÍNICO 2.500 UI (REGRA DE 35 UI/KG, ARREDONDADA; = 5 FR SE O FRASCO FOR DE 500 UI) EV LENTO, MÁX. 210 UI/MIN",
-      "COMPLEXO PROTROMBÍNICO 3.500 UI (REGRA DE 50 UI/KG, ARREDONDADA; = 7 FR SE O FRASCO FOR DE 500 UI) EV LENTO, MÁX. 210 UI/MIN"
-     ],
+     "linhas": [],
      "rx": null
     }
    ]
@@ -214,11 +202,17 @@
    "sus": "os comprimidos de 50 e 100 mg constam na RENAME 2024 (componente Básico).",
    "apres": "Comprimidos de 25, 50 e 100 mg",
    "fx": [
-    "Dose: 50–100 mg/dia, em 1 ou 2 tomadas (25 mg em idosos, na insuficiência renal ou para controle de frequência)"
+    "Hipertensão ou arritmia controlada: 50–100 mg VO 1 vez ao dia. A diretriz de hipertensão admite dividir a dose diária",
+    "Angina: 100 mg ao dia em uma tomada ou 50 mg de 12/12 h",
+    "FA · SBC: 25–100 mg/dia. Avaliar a função renal e a frequência cardíaca",
+    "ClCr 15–35 mL/min/1,73 m²: Até 50 mg/dia",
+    "ClCr <15 mL/min/1,73 m²: 25 mg ao dia ou 50 mg em dias alternados",
+    "Hemodiálise: A bula orienta 50 mg após cada sessão, sob supervisão hospitalar pelo risco de hipotensão. Não somar ao esquema diário"
    ],
    "tags": [],
    "aps": [
     {
+     "conferir": "Confirme a indicação e a depuração renal",
      "linhas": [],
      "rx": {
       "nome": "Atenolol 50 mg, comprimido",
@@ -226,7 +220,7 @@
       "uso": "",
       "opc": [
        "50 mg 1x/dia => Tomar 1 comprimido por via oral 1 vez ao dia. Uso contínuo.",
-       "25 mg 1x/dia => Tomar meio comprimido (25 mg) por via oral 1 vez ao dia. Uso contínuo."
+       "25 mg 1x/dia => Usar somente se o produto permitir divisão em doses iguais. Tomar meio comprimido (25 mg) por via oral 1 vez ao dia. Uso contínuo."
       ]
      }
     }
@@ -238,12 +232,15 @@
    "sus": "consta na RENAME 2024 (componente Básico).",
    "apres": "Comprimidos de liberação prolongada de 25, 50 e 100 mg",
    "fx": [
-    "Insuficiência cardíaca: começar com 12,5–25 mg/dia e dobrar a cada 2 semanas; alvo de 200 mg/dia",
-    "Hipertensão e angina: 50–100 mg 1 vez ao dia (até 200 mg)"
+    "ICFEr estável: 25 mg VO ao dia nas primeiras duas semanas. Na classe III–IV da NYHA, iniciar com 12,5 mg ao dia na primeira semana. Se tolerado, dobrar em intervalos de 2 semanas. Alvo de 200 mg/dia ou maior dose tolerada",
+    "Hipertensão: 50 mg ao dia, ajustar até 100–200 mg ao dia",
+    "Angina ou arritmia · Selozok: 100–200 mg VO 1 vez ao dia",
+    "Controle de frequência na FA: A SBC lista 50–400 mg/dia do succinato. Não extrapolar esse limite ao tratamento da IC nem usar doses altas sem supervisão especializada"
    ],
    "tags": [],
    "aps": [
     {
+     "conferir": "Confirme indicação e estabilidade clínica",
      "linhas": [],
      "rx": {
       "nome": "Succinato de metoprolol 25 mg, comprimido de liberação prolongada",
@@ -252,7 +249,7 @@
       "opc": [
        "25 mg 1x/dia (início na insuficiência cardíaca) => Tomar 1 comprimido por via oral 1 vez ao dia, sem mastigar nem triturar. Uso contínuo.",
        "50 mg 1x/dia (hipertensão) => Tomar 2 comprimidos (50 mg) por via oral 1 vez ao dia, sem mastigar nem triturar. Uso contínuo.",
-       "12,5 mg 1x/dia (insuficiência cardíaca classe III–IV, início) => Tomar meio comprimido (12,5 mg) por via oral 1 vez ao dia, sem mastigar nem triturar."
+       "12,5 mg 1x/dia (insuficiência cardíaca classe III–IV, início) => Usar Selozok de 25 mg ou outro comprimido que permita divisão em doses iguais. Tomar meio comprimido (12,5 mg) por via oral 1 vez ao dia, sem mastigar nem triturar."
       ]
      }
     }
@@ -264,12 +261,14 @@
    "sus": "consta na RENAME 2024 (componente Básico).",
    "apres": "Comprimidos de 3,125, 6,25, 12,5 e 25 mg",
    "fx": [
-    "Insuficiência cardíaca: começar com 3,125 mg de 12/12 h e dobrar a cada 2 semanas; alvo de 25 mg de 12/12 h (50 mg de 12/12 h acima de 85 kg)",
-    "Hipertensão: 12,5 mg 1 vez ao dia por 2 dias, depois 25 mg/dia; máx. 50 mg/dia, em 1 ou 2 tomadas"
+    "ICFEr estável: 3,125 mg de 12/12 h com alimento por 2 semanas. Se tolerado, subir para 6,25, 12,5 e 25 mg por tomada, com pelo menos 2 semanas entre aumentos",
+    "Alvo do PCDT: 25 mg de 12/12 h. Só em IC leve ou moderada com mais de 85 kg a bula admite até 50 mg de 12/12 h sob supervisão",
+    "Hipertensão: 12,5 mg 1 vez ao dia por 2 dias, depois 25 mg 1 vez ao dia. Ajustar com pelo menos 2 semanas, máximo 50 mg/dia em 1 ou 2 tomadas"
    ],
    "tags": [],
    "aps": [
     {
+     "conferir": "Confirmar dose em uso e estabilidade da IC",
      "linhas": [],
      "rx": {
       "nome": "Carvedilol 3,125 mg, comprimido",
@@ -289,12 +288,17 @@
    "sus": "consta na RENAME 2024 (componente Básico).",
    "apres": "Comprimidos de 5, 10 e 20 mg",
    "fx": [
-    "Hipertensão: começar com 10–20 mg 1 vez ao dia (bula); 5–40 mg/dia, em 1 ou 2 tomadas",
-    "Insuficiência cardíaca: começar com 2,5 mg de 12/12 h; alvo de 10–20 mg de 12/12 h"
+    "Hipertensão essencial: Bula, início 10–20 mg 1 vez ao dia. Diretriz, 5–40 mg/dia em 1–2 tomadas, máximo 40 mg/dia",
+    "Diurético e risco de hipovolemia: Reavaliar volemia e diurético. Se for mantido, iniciar com 5 mg ou menos e observar a resposta",
+    "Insuficiência cardíaca: Bula, primeira dose de 2,5 mg sob supervisão. PCDT de ICFEr, 2,5 mg de 12/12 h, alvo 10–20 mg de 12/12 h",
+    "ClCr >30 e <80 mL/min: Bula, início de 5–10 mg/dia",
+    "ClCr >10 a 30 mL/min: Bula, início de 2,5–5 mg/dia",
+    "ClCr ≤10 mL/min: Se em diálise, 2,5 mg nos dias de diálise. Ajustar nos demais pela resposta da PA. Individualizar fora de diálise"
    ],
    "tags": [],
    "aps": [
     {
+     "conferir": "Confirme indicação, volemia, creatinina e K",
      "linhas": [],
      "rx": {
       "nome": "Maleato de enalapril 10 mg, comprimido",
@@ -314,7 +318,8 @@
    "sus": "consta na RENAME 2024 (componente Básico).",
    "apres": "Comprimidos de 25 e 50 mg (a RENAME lista 12,5 e 25 mg)",
    "fx": [
-    "Dose: 25 mg 1 vez ao dia, pela manhã (12,5–50 mg; as diretrizes brasileiras trazem 25–50 mg)"
+    "Hipertensão · diretriz brasileira: 25–50 mg em 1 tomada matinal. A receita usa 25 mg. A bula de Clorana descreve início maior, 50–100 mg/dia, não adotado aqui",
+    "Doses menores: Há comprimidos de 12,5 mg. Não presumir divisibilidade do de 25 mg apenas pelo sulco. Não extrapolar posologia de edema para hipertensão"
    ],
    "tags": [],
    "aps": [
@@ -325,8 +330,7 @@
       "ctrl": "",
       "uso": "",
       "opc": [
-       "25 mg pela manhã => Tomar 1 comprimido por via oral 1 vez ao dia, pela manhã. Uso contínuo.",
-       "12,5 mg pela manhã => Tomar meio comprimido (12,5 mg) por via oral 1 vez ao dia, pela manhã. Uso contínuo."
+       "25 mg pela manhã => Tomar 1 comprimido por via oral 1 vez ao dia, pela manhã. Uso contínuo."
       ]
      }
     }
@@ -338,21 +342,24 @@
    "sus": "os comprimidos de 25 e 100 mg constam na RENAME 2024 (componente Básico).",
    "apres": "Comprimidos de 25, 50 e 100 mg",
    "fx": [
-    "Insuficiência cardíaca: 25 mg 1 vez ao dia (12,5–50 mg)",
-    "Ascite: 100 mg/dia pela manhã, até 400 mg/dia, em geral com furosemida (100:40)",
-    "Hipertensão resistente: 25–50 mg/dia"
+    "ICFEr · critérios de início: TFGe >30 mL/min/1,73 m² e K <5,0 mEq/L. Se TFGe =30 ou K =5,0, não iniciar pelo critério AHA/ACC/HFSA",
+    "ICFEr · PCDT: Início de 12,5–25 mg 1 vez ao dia, alvo de 25–50 mg/dia conforme tolerância. Confirmar apresentação para dose de 12,5 mg",
+    "Hipertensão resistente · SBC: 25–50 mg/dia, observar função renal e K",
+    "Ascite cirrótica: Primeiro episódio moderado, 100 mg/dia, titular até 400 mg/dia conforme resposta. Se recorrente, grave ou necessária diurese mais rápida, considerar associação com furosemida iniciando 100 + 40 mg/dia, máximos 400 + 160 mg/dia",
+    "Peso na ascite: Limitar perda a 0,5 kg/dia sem edema periférico ou 1 kg/dia com edema"
    ],
    "tags": [],
    "aps": [
     {
+     "conferir": "Confirme indicação, potássio e função renal",
      "linhas": [],
      "rx": {
       "nome": "Espironolactona 25 mg, comprimido",
       "ctrl": "",
       "uso": "",
       "opc": [
-       "25 mg 1x/dia => Tomar 1 comprimido por via oral 1 vez ao dia. Uso contínuo.",
-       "100 mg pela manhã => Tomar 4 comprimidos (100 mg) por via oral 1 vez ao dia, pela manhã. Uso contínuo."
+       "25 mg/dia · IC ou hipertensão resistente => Tomar 1 comprimido de 25 mg por via oral pela manhã até a reavaliação. Controlar potássio e função dos rins conforme orientação.",
+       "100 mg/dia · somente ascite => Tomar 4 comprimidos de 25 mg (100 mg no total) por via oral pela manhã até a reavaliação. Controlar o peso e realizar os exames orientados."
       ]
      }
     }
@@ -364,12 +371,14 @@
    "sus": "consta na RENAME 2024 (componente Especializado).",
    "apres": "Comprimidos de 10, 20, 40 e 80 mg",
    "fx": [
-    "Alta intensidade: 40–80 mg 1 vez ao dia",
-    "Moderada intensidade: 10–20 mg 1 vez ao dia"
+    "Alta intensidade: 40–80 mg VO 1 vez ao dia",
+    "Intensidade moderada: 10–20 mg VO 1 vez ao dia",
+    "Limite usual: 80 mg/dia. Conferir teto específico se houver interação. Reavaliar resposta em 2–4 semanas"
    ],
    "tags": [],
    "aps": [
     {
+     "conferir": "Confirmar alta intensidade e interações",
      "linhas": [],
      "rx": {
       "nome": "Atorvastatina cálcica 40 mg, comprimido",
@@ -389,11 +398,14 @@
    "sus": "consta na RENAME 2024 (componente Básico).",
    "apres": "Comprimidos de 10, 20 e 40 mg",
    "fx": [
-    "Dose: 20–40 mg 1 vez ao dia, à noite"
+    "Moderada intensidade: 20–40 mg VO 1 vez ao dia à noite. Dose de 10 mg tem intensidade menor",
+    "Amiodarona ou anlodipino: Máximo de 20 mg/dia de sinvastatina. O limite com anlodipino na bula consultada de Zocor é 40 mg, mas Norvasc, SBC e bula americana restringem a 20 mg",
+    "Verapamil ou diltiazem: Até 10 mg/dia pela bula americana. A bula brasileira de Zocor admite 20 mg. Adotado o menor limite por precaução"
    ],
    "tags": [],
    "aps": [
     {
+     "conferir": "Confirme a dose e as interações",
      "linhas": [],
      "rx": {
       "nome": "Sinvastatina 20 mg, comprimido",
@@ -413,20 +425,21 @@
    "sus": "os comprimidos de 1 e 5 mg constam na RENAME 2024 (componente Básico).",
    "apres": "Comprimidos de 2,5, 5 e 7,5 mg (Marevan); genérico de 5 mg",
    "fx": [
-    "Início: 5 mg/dia (2,5 mg em idosos, desnutridos e hepatopatas)",
-    "Ajuste: INR em 3–5 dias e depois semanal até estabilizar; alvo 2–3 (2,5–3,5 na prótese mitral mecânica)"
+    "Início: 2,5–5 mg/dia, individualizar. Usar dose inicial menor em pacientes sensíveis",
+    "Ajuste: INR basal e controle frequente desde o início, conforme resposta. Alvo usual de 2–3 no TEV e 2,5–3,5 na prótese mitral mecânica, conferir tipo de prótese e fatores de risco"
    ],
    "tags": [],
    "aps": [
     {
+     "conferir": "Confirme indicação, dose individual e programação de INR",
      "linhas": [],
      "rx": {
       "nome": "Varfarina sódica 5 mg, comprimido",
       "ctrl": "",
       "uso": "",
       "opc": [
-       "5 mg 1x/dia => Tomar 1 comprimido por via oral 1 vez ao dia, sempre no mesmo horário. Fazer o exame de INR na data marcada. Uso contínuo.",
-       "2,5 mg 1x/dia => Tomar meio comprimido (2,5 mg) por via oral 1 vez ao dia, sempre no mesmo horário. Fazer o exame de INR na data marcada. Uso contínuo."
+       "5 mg 1x/dia => Tomar 1 comprimido por via oral 1 vez ao dia, sempre no mesmo horário. Fazer o exame de INR na data marcada. Não mudar a dose por conta própria.",
+       "2,5 mg 1x/dia => Tomar meio comprimido (2,5 mg) por via oral 1 vez ao dia, sempre no mesmo horário. Fazer o exame de INR na data marcada. Não mudar a dose por conta própria."
       ]
      }
     }
@@ -436,22 +449,36 @@
    "cat": "Cardiovascular oral",
    "via": "VO",
    "sus": "não consta na RENAME 2024.",
-   "apres": "Comprimidos de 2,5 e 5 mg",
+   "apres": "Comprimido de 5 mg | Comprimido de 2,5 mg · redução na FA",
    "fx": [
     "Tromboembolismo venoso: 10 mg de 12/12 h por 7 dias; depois 5 mg de 12/12 h",
-    "Fibrilação atrial: 5 mg de 12/12 h; 2,5 mg de 12/12 h se houver 2 de 3: idade ≥ 80 anos, peso ≤ 60 kg, creatinina ≥ 1,5 mg/dL"
+    "Fibrilação atrial: 5 mg de 12/12 h; 2,5 mg de 12/12 h se houver pelo menos 2 de 3: idade ≥ 80 anos, peso ≤ 60 kg, creatinina ≥ 1,5 mg/dL"
    ],
    "tags": [],
    "aps": [
     {
+     "conferir": "Confira indicação, função renal, dose e interações",
      "linhas": [],
      "rx": {
       "nome": "Apixabana 5 mg, comprimido revestido",
       "ctrl": "",
       "uso": "",
       "opc": [
-       "Fibrilação atrial: 5 mg 12/12 h => Tomar 1 comprimido por via oral de 12 em 12 horas. Uso contínuo. Não interromper por conta própria.",
-       "TEV: 10 mg 12/12 h por 7 dias, depois 5 mg 12/12 h => Tomar 2 comprimidos (10 mg) por via oral de 12 em 12 horas por 7 dias; depois, 1 comprimido (5 mg) de 12 em 12 horas. Não interromper por conta própria."
+       "FA não valvar · 0 ou 1 dos 3 critérios, creatinina conferida => Tomar 1 comprimido de 5 mg por via oral de 12 em 12 horas. Uso contínuo. Não interromper por conta própria.",
+       "TEV agudo · início no primeiro dia => Tomar 2 comprimidos (10 mg por dose) por via oral de 12 em 12 horas durante os primeiros 7 dias. Do 8º dia em diante, tomar 1 comprimido (5 mg por dose) de 12 em 12 horas até reavaliação. Não interromper por conta própria.",
+       "TEV · manutenção após os primeiros 7 dias => Após completar os primeiros 7 dias de tratamento, tomar 1 comprimido de 5 mg por via oral de 12 em 12 horas até reavaliação. Não interromper por conta própria."
+      ]
+     }
+    },
+    {
+     "conferir": "Confira indicação, função renal, dose e interações",
+     "linhas": [],
+     "rx": {
+      "nome": "Apixabana 2,5 mg, comprimido revestido",
+      "ctrl": "",
+      "uso": "",
+      "opc": [
+       "FA não valvar · pelo menos 2 dos 3 critérios, creatinina conferida => Tomar 1 comprimido de 2,5 mg por via oral de 12 em 12 horas. Uso contínuo. Não interromper por conta própria."
       ]
      }
     }
@@ -463,11 +490,13 @@
    "sus": "o comprimido de 250 mg consta na RENAME 2024 (componente Básico).",
    "apres": "Comprimidos de 250 e 500 mg",
    "fx": [
-    "Dose: 250 mg de 8/8 h ou de 12/12 h, aumentando conforme a PA; 750–2.000 mg/dia, em 2 a 4 tomadas"
+    "Gestação · manutenção: MS e HU-UFGD, 750–2.000 mg por dia em 2 a 4 tomadas. Exemplo inicial de 250 mg VO de 8/8 h, total de 750 mg/dia",
+    "Bula geral: 250 mg 2–3 vezes ao dia nas primeiras 48 h. Ajustar em intervalos de pelo menos 2 dias. Teto geral de 3 g/dia, não extrapolar ao esquema obstétrico acima"
    ],
    "tags": [],
    "aps": [
     {
+     "conferir": "Confirme tratamento de manutenção e dose atual",
      "linhas": [],
      "rx": {
       "nome": "Metildopa 250 mg, comprimido",
@@ -485,14 +514,16 @@
    "cat": "Cardiovascular oral",
    "via": "VO",
    "sus": "o nifedipino de 10 mg consta na RENAME 2024 (componente Básico); as formas de liberação prolongada, não.",
-   "apres": "Comprimido de liberação prolongada (retard) de 20 mg. As formas de 30 e 60 mg de 1 vez ao dia perderam o produto de referência (Adalat Oros, registro cancelado em 2022): conferir a disponibilidade",
+   "apres": "Comprimido revestido de ação prolongada de 20 mg · Retard de 12 h",
    "fx": [
-    "Retard: 20 mg de 12/12 h (até 40 mg de 12/12 h; na gestação, 20–120 mg/dia)",
-    "Liberação em 24 h: 30–60 mg 1 vez ao dia (sem produto registrado em dez/2026)"
+    "Retard · bulas consultadas: 20 mg VO a cada 12 h, máximo de 60 mg ao dia. Não usar 40 mg de 12/12 h com base neste cartão",
+    "Manutenção obstétrica · MS: Manual cita 20–120 mg/dia em 1–3 tomadas. A faixa excede o limite das apresentações acima. Não extrapolar sem confirmar formulação e protocolo",
+    "Crise na gestação · outro produto: MS descreve nifedipino de ação rápida, 10 mg por via oral, repetir se necessário a cada 20–30 min sob monitorização, até 30 mg no esquema. Nunca usar a apresentação retardada ou a via sublingual para esse resgate"
    ],
    "tags": [],
    "aps": [
     {
+     "conferir": "Confira formulação, idade gestacional e bula",
      "linhas": [],
      "rx": {
       "nome": "Nifedipino 20 mg, comprimido de liberação prolongada (retard)",
@@ -511,20 +542,22 @@
    "sus": "consta na RENAME 2024 (componente Básico).",
    "apres": "Comprimidos revestidos (drágeas) de 25 e 50 mg",
    "fx": [
-    "Insuficiência cardíaca: 25 mg de 8/8 h, até 50–100 mg de 8/8 h, com dinitrato de isossorbida",
-    "Hipertensão: 25–50 mg de 8/8 h ou de 12/12 h (máx. 200 mg/dia)"
+    "Hipertensão · via oral: 25 mg de 12/12 h no início. Faixa de manutenção 50–200 mg/dia divididos, observar restrições de bula acima de 100 mg/dia",
+    "ICFEr associada a dinitrato de isossorbida oral: PCDT, hidralazina 12,5–25 mg de 8/8 h no início, alvo 50–100 mg de 8/8 h sob acompanhamento. Não obter 12,5 mg partindo a drágea de 25 mg. Não substituir pelo nitrato sublingual"
    ],
    "tags": [],
    "aps": [
     {
+     "conferir": "Confirmar indicação, dose ajustada e seguimento",
      "linhas": [],
      "rx": {
       "nome": "Cloridrato de hidralazina 25 mg, comprimido revestido (drágea)",
       "ctrl": "",
       "uso": "",
       "opc": [
-       "25 mg 8/8 h => Tomar 1 comprimido por via oral de 8 em 8 horas. Uso contínuo.",
-       "50 mg 8/8 h => Tomar 2 comprimidos (50 mg) por via oral de 8 em 8 horas. Uso contínuo."
+       "Hipertensão · 25 mg 12/12 h => Tomar 1 comprimido inteiro de 25 mg por via oral a cada 12 horas até a reavaliação.",
+       "IC com nitrato · 25 mg 8/8 h => Tomar 1 comprimido inteiro de 25 mg por via oral a cada 8 horas até a reavaliação.",
+       "IC com nitrato · manutenção 50 mg 8/8 h => Tomar 2 comprimidos inteiros de 25 mg (50 mg por tomada) por via oral a cada 8 horas até a reavaliação."
       ]
      }
     }
@@ -534,22 +567,39 @@
    "cat": "Cardiovascular oral",
    "via": "VO",
    "sus": "consta na RENAME 2024 (componente Básico).",
-   "apres": "Comprimido 0,25 mg; elixir 0,05 mg/mL",
+   "apres": "Comprimido 0,25 mg | Elixir 0,05 mg/mL",
    "fx": [
-    "Dose: 0,125–0,25 mg 1 vez ao dia",
-    "Idosos, baixo peso ou função renal reduzida: 0,125 mg/dia ou em dias alternados"
+    "Manutenção · adultos: 0,125–0,25 mg VO 1 vez ao dia em muitos adultos. Não é dose de ataque. Individualizar, principalmente se idoso, baixo peso ou ClCr reduzida",
+    "Sensibilidade aumentada: Pode bastar 0,0625 mg (62,5 mcg) ao dia, ou menos. O PCDT de ICFEr inclui 0,125 mg em dias alternados. Não improvisar quartos de comprimido",
+    "Elixir 0,05 mg/mL: 50 mcg/mL. 0,125 mg = 125 mcg = 2,5 mL. Medir o volume em mL, sem converter em gotas. Não somar ao comprimido",
+    "Coleta de manutenção: Antes da dose seguinte ou pelo menos 6 h depois da última. Não retardar atendimento em suspeita de intoxicação",
+    "ICFEr · AHA/ACC/HFSA: Alvo de 0,5 a menos de 0,9 ng/mL",
+    "FA · ACC/AHA/HRS: Se monitorada a concentração, alvo abaixo de 1,2 ng/mL. Não é meta de escalonamento. Se ICFEr associada, observar alvo mais baixo"
    ],
    "tags": [],
    "aps": [
     {
+     "conferir": "Confirme dose de manutenção, rim e interações",
      "linhas": [],
      "rx": {
       "nome": "Digoxina 0,25 mg, comprimido",
       "ctrl": "",
       "uso": "",
       "opc": [
-       "0,125 mg 1x/dia => Tomar meio comprimido (0,125 mg) por via oral 1 vez ao dia. Uso contínuo.",
-       "0,25 mg 1x/dia => Tomar 1 comprimido por via oral 1 vez ao dia. Uso contínuo."
+       "0,125 mg · só se divisível em doses iguais => Usar somente comprimido que permita divisão em doses iguais. Tomar meio comprimido (0,125 mg) por via oral uma vez ao dia, até a reavaliação. Não combinar com elixir. Não dobrar dose esquecida.",
+       "0,25 mg · manutenção já confirmada => Tomar 1 comprimido inteiro de 0,25 mg por via oral uma vez ao dia, conforme dose de manutenção, até a reavaliação. Não combinar com elixir. Não dobrar dose esquecida."
+      ]
+     }
+    },
+    {
+     "conferir": "Confirme dose de manutenção, rim e interações",
+     "linhas": [],
+     "rx": {
+      "nome": "Digoxina 0,05 mg/mL, elixir",
+      "ctrl": "",
+      "uso": "",
+      "opc": [
+       "0,125 mg · 2,5 mL a cada 24 h => Tomar 2,5 mL (0,125 mg) por via oral uma vez ao dia, até a reavaliação. Medir em mL com dosador oral graduado. Não usar em gotas nem combinar com o comprimido. Não dobrar dose esquecida."
       ]
      }
     }
@@ -561,20 +611,23 @@
    "sus": "o comprimido de 200 mg consta na RENAME 2024 (componente Básico).",
    "apres": "Comprimidos de 100 e 200 mg",
    "fx": [
-    "Ataque: 600–1.000 mg/dia, em 2 ou 3 tomadas, por 8–10 dias",
-    "Manutenção: 100–400 mg/dia (em geral 200 mg/dia)"
+    "Ataque oral · bula brasileira: 600–1.000 mg/dia por 8–10 dias. Definir carga total pela indicação e descontar o já administrado, inclusive por via IV",
+    "FA · controle de ritmo, ACC/AHA: Carga total de 6–10 g, 400–800 mg/dia divididos em 2–4 tomadas por 1–4 semanas conforme alvo. Não somar os protocolos. Exemplo para 6 g sem carga prévia, 200 mg de 8/8 h por 10 dias",
+    "Manutenção: Bula, 100–400 mg/dia, menor dose eficaz. Na FA geralmente 200 mg/dia. Não confundir com esquemas de emergência IV",
+    "Interações prioritárias: Reavaliar digoxina antes de associar, reduzir pela metade ou suspender conforme bula americana. Reduzir varfarina sob controle frequente do INR. Não exceder 20 mg/dia de sinvastatina"
    ],
    "tags": [],
    "aps": [
     {
+     "conferir": "Confira indicação e carga prévia IV e oral",
      "linhas": [],
      "rx": {
       "nome": "Cloridrato de amiodarona 200 mg, comprimido",
       "ctrl": "",
       "uso": "",
       "opc": [
-       "200 mg 1x/dia => Tomar 1 comprimido por via oral 1 vez ao dia. Uso contínuo.",
-       "Ataque: 200 mg 8/8 h por 10 dias, depois 200 mg 1x/dia => Tomar 1 comprimido por via oral de 8 em 8 horas por 10 dias; depois, 1 comprimido 1 vez ao dia. Uso contínuo."
+       "Manutenção · 200 mg a cada 24 h => Tomar 1 comprimido de 200 mg por via oral uma vez ao dia, até a reavaliação. Não reiniciar o esquema de ataque.",
+       "Carga oral de 6 g · somente sem carga prévia => Dias 1 a 10, tomar 1 comprimido de 200 mg por via oral de 8 em 8 horas. A partir do dia 11, tomar 1 comprimido de 200 mg uma vez ao dia até a reavaliação. Não repetir o esquema inicial."
       ]
      }
     }
@@ -585,53 +638,47 @@
   "Fentanil": {
    "cat": "Sedação e intubação",
    "via": "IV",
-   "idadeMin": null,
+   "idadeMin": 6,
    "tags": [
-    "Bula: segurança não estabelecida em < 2 anos"
+    "Abaixo de 2 anos · fora da bula Fentanest"
    ],
    "apres": "Ampola de 2 ou 5 mL e frasco-ampola de 10 mL (50 mcg/mL)",
    "aps": [
     {
      "4 kg, 2 m": {
-      "cartao": "Dose: 4 – 8 mcg | Volume: 0,08 – 0,16 mL | Frequência: lento, em 1–2 min; pode repetir após 5 min",
-      "conduta": [
-       "FENTANIL 4 MCG (0,08 ML DA SOLUÇÃO DE 50 MCG/ML) IV, LENTO, EM 1–2 MIN; PODE REPETIR APÓS 5 MIN",
-       "FENTANIL 8 MCG (0,16 ML DA SOLUÇÃO DE 50 MCG/ML) IV, LENTO, EM 1–2 MIN; PODE REPETIR APÓS 5 MIN"
-      ]
+      "cartao": "Apresentação: Fora da faixa deste esquema.",
+      "conduta": []
      },
      "15 kg, 48 m": {
-      "cartao": "Dose: 15 – 30 mcg | Volume: 0,3 – 0,6 mL | Frequência: lento, em 1–2 min; pode repetir após 5 min",
+      "cartao": "Dose: 7,5 – 30 mcg | Preparo: Adicionar 4 mL de SF 0,9% a 1 mL de fentanil 50 mcg/mL. São 5 mL a 10 mcg/mL. Administrar só o volume da dose. Conferir o rótulo e a unidade em microgramas. | Volume: 0,75 – 3 mL da solução diluída a 10 mcg/mL | Frequência: dose inicial para procedimento, em 3–5 min. Reavaliar antes de nova dose",
       "conduta": [
-       "FENTANIL 15 MCG (0,3 ML DA SOLUÇÃO DE 50 MCG/ML) IV, LENTO, EM 1–2 MIN; PODE REPETIR APÓS 5 MIN",
-       "FENTANIL 30 MCG (0,6 ML DA SOLUÇÃO DE 50 MCG/ML) IV, LENTO, EM 1–2 MIN; PODE REPETIR APÓS 5 MIN"
+       "FENTANIL 7,5 MCG (0,75 ML DA SOLUÇÃO DILUÍDA A 10 MCG/ML (1 ML DE 50 MCG/ML + 4 ML DE SF 0,9%)) IV, DOSE INICIAL PARA PROCEDIMENTO, EM 3–5 MIN. REAVALIAR ANTES DE NOVA DOSE",
+       "FENTANIL 30 MCG (3 ML DA SOLUÇÃO DILUÍDA A 10 MCG/ML (1 ML DE 50 MCG/ML + 4 ML DE SF 0,9%)) IV, DOSE INICIAL PARA PROCEDIMENTO, EM 3–5 MIN. REAVALIAR ANTES DE NOVA DOSE"
       ]
      },
      "50 kg, 150 m": {
-      "cartao": "Dose: 50 – 100 mcg | Volume: 1 – 2 mL | Frequência: lento, em 1–2 min; pode repetir após 5 min",
+      "cartao": "Dose: 25 – 50 mcg | Preparo: Adicionar 4 mL de SF 0,9% a 1 mL de fentanil 50 mcg/mL. São 5 mL a 10 mcg/mL. Administrar só o volume da dose. Conferir o rótulo e a unidade em microgramas. | Volume: 2,5 – 5 mL da solução diluída a 10 mcg/mL | Frequência: dose inicial para procedimento, em 3–5 min. Reavaliar antes de nova dose",
       "conduta": [
-       "FENTANIL 50 MCG (1 ML DA SOLUÇÃO DE 50 MCG/ML) IV, LENTO, EM 1–2 MIN; PODE REPETIR APÓS 5 MIN",
-       "FENTANIL 100 MCG (2 ML DA SOLUÇÃO DE 50 MCG/ML) IV, LENTO, EM 1–2 MIN; PODE REPETIR APÓS 5 MIN"
+       "FENTANIL 25 MCG (2,5 ML DA SOLUÇÃO DILUÍDA A 10 MCG/ML (1 ML DE 50 MCG/ML + 4 ML DE SF 0,9%)) IV, DOSE INICIAL PARA PROCEDIMENTO, EM 3–5 MIN. REAVALIAR ANTES DE NOVA DOSE",
+       "FENTANIL 50 MCG (5 ML DA SOLUÇÃO DILUÍDA A 10 MCG/ML (1 ML DE 50 MCG/ML + 4 ML DE SF 0,9%)) IV, DOSE INICIAL PARA PROCEDIMENTO, EM 3–5 MIN. REAVALIAR ANTES DE NOVA DOSE"
       ]
      },
      "51 kg, 150 m": {
-      "cartao": "Dose: 51 – 100 mcg | Volume: 1 – 2 mL | Frequência: lento, em 1–2 min; pode repetir após 5 min",
+      "cartao": "Dose: 25,5 – 50 mcg | Preparo: Adicionar 4 mL de SF 0,9% a 1 mL de fentanil 50 mcg/mL. São 5 mL a 10 mcg/mL. Administrar só o volume da dose. Conferir o rótulo e a unidade em microgramas. | Volume: 2,55 – 5 mL da solução diluída a 10 mcg/mL | Frequência: dose inicial para procedimento, em 3–5 min. Reavaliar antes de nova dose",
       "conduta": [
-       "FENTANIL 51 MCG (1 ML DA SOLUÇÃO DE 50 MCG/ML) IV, LENTO, EM 1–2 MIN; PODE REPETIR APÓS 5 MIN",
-       "FENTANIL 100 MCG (2 ML DA SOLUÇÃO DE 50 MCG/ML) IV, LENTO, EM 1–2 MIN; PODE REPETIR APÓS 5 MIN"
+       "FENTANIL 25,5 MCG (2,55 ML DA SOLUÇÃO DILUÍDA A 10 MCG/ML (1 ML DE 50 MCG/ML + 4 ML DE SF 0,9%)) IV, DOSE INICIAL PARA PROCEDIMENTO, EM 3–5 MIN. REAVALIAR ANTES DE NOVA DOSE",
+       "FENTANIL 50 MCG (5 ML DA SOLUÇÃO DILUÍDA A 10 MCG/ML (1 ML DE 50 MCG/ML + 4 ML DE SF 0,9%)) IV, DOSE INICIAL PARA PROCEDIMENTO, EM 3–5 MIN. REAVALIAR ANTES DE NOVA DOSE"
       ]
      },
      "100 kg, 170 m": {
-      "cartao": "Dose: 100 mcg | Volume: 2 mL | Frequência: lento, em 1–2 min; pode repetir após 5 min",
+      "cartao": "Dose: 50 mcg | Preparo: Adicionar 4 mL de SF 0,9% a 1 mL de fentanil 50 mcg/mL. São 5 mL a 10 mcg/mL. Administrar só o volume da dose. Conferir o rótulo e a unidade em microgramas. | Volume: 5 mL da solução diluída a 10 mcg/mL | Frequência: dose inicial para procedimento, em 3–5 min. Reavaliar antes de nova dose",
       "conduta": [
-       "FENTANIL 100 MCG (2 ML DA SOLUÇÃO DE 50 MCG/ML) IV, LENTO, EM 1–2 MIN; PODE REPETIR APÓS 5 MIN"
+       "FENTANIL 50 MCG (5 ML DA SOLUÇÃO DILUÍDA A 10 MCG/ML (1 ML DE 50 MCG/ML + 4 ML DE SF 0,9%)) IV, DOSE INICIAL PARA PROCEDIMENTO, EM 3–5 MIN. REAVALIAR ANTES DE NOVA DOSE"
       ]
      },
      "15 kg, sem idade": {
-      "cartao": "Dose: 15 – 30 mcg | Volume: 0,3 – 0,6 mL | Frequência: lento, em 1–2 min; pode repetir após 5 min",
-      "conduta": [
-       "FENTANIL 15 MCG (0,3 ML DA SOLUÇÃO DE 50 MCG/ML) IV, LENTO, EM 1–2 MIN; PODE REPETIR APÓS 5 MIN",
-       "FENTANIL 30 MCG (0,6 ML DA SOLUÇÃO DE 50 MCG/ML) IV, LENTO, EM 1–2 MIN; PODE REPETIR APÓS 5 MIN"
-      ]
+      "cartao": "Dose: 7,5 – 30 mcg | Preparo: Adicionar 4 mL de SF 0,9% a 1 mL de fentanil 50 mcg/mL. São 5 mL a 10 mcg/mL. Administrar só o volume da dose. Conferir o rótulo e a unidade em microgramas. | Volume: 0,75 – 3 mL da solução diluída a 10 mcg/mL | Frequência: dose inicial para procedimento, em 3–5 min. Reavaliar antes de nova dose",
+      "conduta": []
      }
     }
    ]
@@ -643,79 +690,73 @@
    "tags": [
     "Conferir no frasco: escetamina (S+) ou racêmica"
    ],
-   "apres": "Escetamina (dextrocetamina, S+) 50 mg/mL — Ketamin (frasco-ampola 10 mL) ou Ketamin NP (ampola 2 mL) | Cetamina racêmica 50 mg/mL (sem registro ativo nem preço na Anvisa em dez/2026: usar só se o frasco disser cetamina racêmica)",
+   "apres": "Indução · Escetamina (dextrocetamina, S+) 50 mg/mL — Ketamin (frasco-ampola 10 mL) ou Ketamin NP (ampola 2 mL) | Procedimento · Cetamina racêmica 50 mg/mL (confirmar no frasco)",
    "aps": [
     {
      "5 kg, 2 m": {
-      "cartao": "Dose: 2,5 – 5 mg | Volume: 0,05 – 0,1 mL | Frequência: pode repetir metade da dose, se preciso",
+      "cartao": "Apresentação: Fora da faixa deste esquema.",
       "conduta": []
      },
      "5 kg, 3 m": {
-      "cartao": "Dose: 2,5 – 5 mg | Volume: 0,05 – 0,1 mL | Frequência: pode repetir metade da dose, se preciso",
+      "cartao": "Dose IV: 2,5 – 5 mg | Volume IV: 0,25 – 0,5 mL da solução diluída a 10 mg/mL (para cada 1 mL de 50 mg/mL, adicionar 4 mL de SF 0,9%) | Frequência IV: indução em 2 min | Dose IM: 10 – 12,5 mg | Volume IM: 0,2 – 0,25 mL da solução de 50 mg/mL sem diluir | Frequência IM: indução, dose inicial",
       "conduta": [
-       "ESCETAMINA (DEXTROCETAMINA, S+) 2,5 MG (0,05 ML DA SOLUÇÃO DE 50 MG/ML) IV, PODE REPETIR METADE DA DOSE, SE PRECISO",
-       "ESCETAMINA (DEXTROCETAMINA, S+) 5 MG (0,1 ML DA SOLUÇÃO DE 50 MG/ML) IV, PODE REPETIR METADE DA DOSE, SE PRECISO",
-       "ESCETAMINA (DEXTROCETAMINA, S+) 10 MG (0,2 ML DA SOLUÇÃO DE 50 MG/ML) IM, PODE REPETIR METADE DA DOSE, SE PRECISO",
-       "ESCETAMINA (DEXTROCETAMINA, S+) 12,5 MG (0,25 ML DA SOLUÇÃO DE 50 MG/ML) IM, PODE REPETIR METADE DA DOSE, SE PRECISO"
+       "ESCETAMINA (DEXTROCETAMINA, S+) 2,5 MG (0,25 ML DA SOLUÇÃO DILUÍDA A 10 MG/ML (PARA CADA 1 ML DE 50 MG/ML, ADICIONAR 4 ML DE SF 0,9%)) IV, INDUÇÃO EM 2 MIN",
+       "ESCETAMINA (DEXTROCETAMINA, S+) 5 MG (0,5 ML DA SOLUÇÃO DILUÍDA A 10 MG/ML (PARA CADA 1 ML DE 50 MG/ML, ADICIONAR 4 ML DE SF 0,9%)) IV, INDUÇÃO EM 2 MIN",
+       "ESCETAMINA (DEXTROCETAMINA, S+) 10 MG (0,2 ML DA SOLUÇÃO DE 50 MG/ML SEM DILUIR) IM, INDUÇÃO, DOSE INICIAL",
+       "ESCETAMINA (DEXTROCETAMINA, S+) 12,5 MG (0,25 ML DA SOLUÇÃO DE 50 MG/ML SEM DILUIR) IM, INDUÇÃO, DOSE INICIAL"
       ]
      },
      "15 kg, 48 m": {
-      "cartao": "Dose: 7,5 – 15 mg | Volume: 0,15 – 0,3 mL | Frequência: pode repetir metade da dose, se preciso",
+      "cartao": "Dose IV: 7,5 – 15 mg | Volume IV: 0,75 – 1,5 mL da solução diluída a 10 mg/mL (para cada 1 mL de 50 mg/mL, adicionar 4 mL de SF 0,9%) | Frequência IV: indução em 2 min | Dose IM: 30 – 37,5 mg | Volume IM: 0,6 – 0,75 mL da solução de 50 mg/mL sem diluir | Frequência IM: indução, dose inicial",
       "conduta": [
-       "ESCETAMINA (DEXTROCETAMINA, S+) 7,5 MG (0,15 ML DA SOLUÇÃO DE 50 MG/ML) IV, PODE REPETIR METADE DA DOSE, SE PRECISO",
-       "ESCETAMINA (DEXTROCETAMINA, S+) 15 MG (0,3 ML DA SOLUÇÃO DE 50 MG/ML) IV, PODE REPETIR METADE DA DOSE, SE PRECISO",
-       "ESCETAMINA (DEXTROCETAMINA, S+) 30 MG (0,6 ML DA SOLUÇÃO DE 50 MG/ML) IM, PODE REPETIR METADE DA DOSE, SE PRECISO",
-       "ESCETAMINA (DEXTROCETAMINA, S+) 37,5 MG (0,75 ML DA SOLUÇÃO DE 50 MG/ML) IM, PODE REPETIR METADE DA DOSE, SE PRECISO"
+       "ESCETAMINA (DEXTROCETAMINA, S+) 7,5 MG (0,75 ML DA SOLUÇÃO DILUÍDA A 10 MG/ML (PARA CADA 1 ML DE 50 MG/ML, ADICIONAR 4 ML DE SF 0,9%)) IV, INDUÇÃO EM 2 MIN",
+       "ESCETAMINA (DEXTROCETAMINA, S+) 15 MG (1,5 ML DA SOLUÇÃO DILUÍDA A 10 MG/ML (PARA CADA 1 ML DE 50 MG/ML, ADICIONAR 4 ML DE SF 0,9%)) IV, INDUÇÃO EM 2 MIN",
+       "ESCETAMINA (DEXTROCETAMINA, S+) 30 MG (0,6 ML DA SOLUÇÃO DE 50 MG/ML SEM DILUIR) IM, INDUÇÃO, DOSE INICIAL",
+       "ESCETAMINA (DEXTROCETAMINA, S+) 37,5 MG (0,75 ML DA SOLUÇÃO DE 50 MG/ML SEM DILUIR) IM, INDUÇÃO, DOSE INICIAL"
       ]
      },
      "70 kg, 170 m": {
-      "cartao": "Dose: 35 – 70 mg | Volume: 0,7 – 1,4 mL | Frequência: pode repetir metade da dose, se preciso",
+      "cartao": "Dose IV: 35 – 70 mg | Volume IV: 3,5 – 7 mL da solução diluída a 10 mg/mL (para cada 1 mL de 50 mg/mL, adicionar 4 mL de SF 0,9%) | Frequência IV: indução em 2 min | Dose IM: 140 – 175 mg | Volume IM: 2,8 – 3,5 mL da solução de 50 mg/mL sem diluir | Frequência IM: indução, dose inicial",
       "conduta": [
-       "ESCETAMINA (DEXTROCETAMINA, S+) 35 MG (0,7 ML DA SOLUÇÃO DE 50 MG/ML) IV, PODE REPETIR METADE DA DOSE, SE PRECISO",
-       "ESCETAMINA (DEXTROCETAMINA, S+) 70 MG (1,4 ML DA SOLUÇÃO DE 50 MG/ML) IV, PODE REPETIR METADE DA DOSE, SE PRECISO",
-       "ESCETAMINA (DEXTROCETAMINA, S+) 140 MG (2,8 ML DA SOLUÇÃO DE 50 MG/ML) IM, PODE REPETIR METADE DA DOSE, SE PRECISO",
-       "ESCETAMINA (DEXTROCETAMINA, S+) 175 MG (3,5 ML DA SOLUÇÃO DE 50 MG/ML) IM, PODE REPETIR METADE DA DOSE, SE PRECISO"
+       "ESCETAMINA (DEXTROCETAMINA, S+) 35 MG (3,5 ML DA SOLUÇÃO DILUÍDA A 10 MG/ML (PARA CADA 1 ML DE 50 MG/ML, ADICIONAR 4 ML DE SF 0,9%)) IV, INDUÇÃO EM 2 MIN",
+       "ESCETAMINA (DEXTROCETAMINA, S+) 70 MG (7 ML DA SOLUÇÃO DILUÍDA A 10 MG/ML (PARA CADA 1 ML DE 50 MG/ML, ADICIONAR 4 ML DE SF 0,9%)) IV, INDUÇÃO EM 2 MIN"
       ]
      },
      "15 kg, sem idade": {
-      "cartao": "Dose: 7,5 – 15 mg | Volume: 0,15 – 0,3 mL | Frequência: pode repetir metade da dose, se preciso",
+      "cartao": "Dose IV: 7,5 – 15 mg | Volume IV: 0,75 – 1,5 mL da solução diluída a 10 mg/mL (para cada 1 mL de 50 mg/mL, adicionar 4 mL de SF 0,9%) | Frequência IV: indução em 2 min | Dose IM: 30 – 37,5 mg | Volume IM: 0,6 – 0,75 mL da solução de 50 mg/mL sem diluir | Frequência IM: indução, dose inicial",
       "conduta": []
      }
     },
     {
      "5 kg, 2 m": {
-      "cartao": "Dose: 5 – 10 mg | Volume: 0,1 – 0,2 mL | Frequência: pode repetir metade da dose, se preciso",
+      "cartao": "Apresentação: Fora da faixa deste esquema.",
       "conduta": []
      },
      "5 kg, 3 m": {
-      "cartao": "Dose: 5 – 10 mg | Volume: 0,1 – 0,2 mL | Frequência: pode repetir metade da dose, se preciso",
+      "cartao": "Dose IV: 5 – 7,5 mg | Volume IV: 0,5 – 0,75 mL da solução diluída a 10 mg/mL (para cada 1 mL de 50 mg/mL, adicionar 4 mL de SF 0,9%) | Frequência IV: procedimento, dose inicial em 2 min | Dose IM: 20 mg | Volume IM: 0,4 mL da solução de 50 mg/mL sem diluir | Frequência IM: procedimento, dose inicial",
       "conduta": [
-       "CETAMINA RACÊMICA 5 MG (0,1 ML DA SOLUÇÃO DE 50 MG/ML) IV, PODE REPETIR METADE DA DOSE, SE PRECISO",
-       "CETAMINA RACÊMICA 10 MG (0,2 ML DA SOLUÇÃO DE 50 MG/ML) IV, PODE REPETIR METADE DA DOSE, SE PRECISO",
-       "CETAMINA RACÊMICA 20 MG (0,4 ML DA SOLUÇÃO DE 50 MG/ML) IM, PODE REPETIR METADE DA DOSE, SE PRECISO",
-       "CETAMINA RACÊMICA 25 MG (0,5 ML DA SOLUÇÃO DE 50 MG/ML) IM, PODE REPETIR METADE DA DOSE, SE PRECISO"
+       "CETAMINA RACÊMICA 5 MG (0,5 ML DA SOLUÇÃO DILUÍDA A 10 MG/ML (PARA CADA 1 ML DE 50 MG/ML, ADICIONAR 4 ML DE SF 0,9%)) IV, PROCEDIMENTO, DOSE INICIAL EM 2 MIN",
+       "CETAMINA RACÊMICA 7,5 MG (0,75 ML DA SOLUÇÃO DILUÍDA A 10 MG/ML (PARA CADA 1 ML DE 50 MG/ML, ADICIONAR 4 ML DE SF 0,9%)) IV, PROCEDIMENTO, DOSE INICIAL EM 2 MIN",
+       "CETAMINA RACÊMICA 20 MG (0,4 ML DA SOLUÇÃO DE 50 MG/ML SEM DILUIR) IM, PROCEDIMENTO, DOSE INICIAL"
       ]
      },
      "15 kg, 48 m": {
-      "cartao": "Dose: 15 – 30 mg | Volume: 0,3 – 0,6 mL | Frequência: pode repetir metade da dose, se preciso",
+      "cartao": "Dose IV: 15 – 22,5 mg | Volume IV: 1,5 – 2,25 mL da solução diluída a 10 mg/mL (para cada 1 mL de 50 mg/mL, adicionar 4 mL de SF 0,9%) | Frequência IV: procedimento, dose inicial em 2 min | Dose IM: 60 mg | Volume IM: 1,2 mL da solução de 50 mg/mL sem diluir | Frequência IM: procedimento, dose inicial",
       "conduta": [
-       "CETAMINA RACÊMICA 15 MG (0,3 ML DA SOLUÇÃO DE 50 MG/ML) IV, PODE REPETIR METADE DA DOSE, SE PRECISO",
-       "CETAMINA RACÊMICA 30 MG (0,6 ML DA SOLUÇÃO DE 50 MG/ML) IV, PODE REPETIR METADE DA DOSE, SE PRECISO",
-       "CETAMINA RACÊMICA 60 MG (1,2 ML DA SOLUÇÃO DE 50 MG/ML) IM, PODE REPETIR METADE DA DOSE, SE PRECISO",
-       "CETAMINA RACÊMICA 75 MG (1,5 ML DA SOLUÇÃO DE 50 MG/ML) IM, PODE REPETIR METADE DA DOSE, SE PRECISO"
+       "CETAMINA RACÊMICA 15 MG (1,5 ML DA SOLUÇÃO DILUÍDA A 10 MG/ML (PARA CADA 1 ML DE 50 MG/ML, ADICIONAR 4 ML DE SF 0,9%)) IV, PROCEDIMENTO, DOSE INICIAL EM 2 MIN",
+       "CETAMINA RACÊMICA 22,5 MG (2,25 ML DA SOLUÇÃO DILUÍDA A 10 MG/ML (PARA CADA 1 ML DE 50 MG/ML, ADICIONAR 4 ML DE SF 0,9%)) IV, PROCEDIMENTO, DOSE INICIAL EM 2 MIN",
+       "CETAMINA RACÊMICA 60 MG (1,2 ML DA SOLUÇÃO DE 50 MG/ML SEM DILUIR) IM, PROCEDIMENTO, DOSE INICIAL"
       ]
      },
      "70 kg, 170 m": {
-      "cartao": "Dose: 70 – 140 mg | Volume: 1,4 – 2,8 mL | Frequência: pode repetir metade da dose, se preciso",
+      "cartao": "Dose IV: 70 – 105 mg | Volume IV: 7 – 10,5 mL da solução diluída a 10 mg/mL (para cada 1 mL de 50 mg/mL, adicionar 4 mL de SF 0,9%) | Frequência IV: procedimento, dose inicial em 2 min | Dose IM: 280 mg | Volume IM: 5,6 mL da solução de 50 mg/mL sem diluir | Frequência IM: procedimento, dose inicial",
       "conduta": [
-       "CETAMINA RACÊMICA 70 MG (1,4 ML DA SOLUÇÃO DE 50 MG/ML) IV, PODE REPETIR METADE DA DOSE, SE PRECISO",
-       "CETAMINA RACÊMICA 140 MG (2,8 ML DA SOLUÇÃO DE 50 MG/ML) IV, PODE REPETIR METADE DA DOSE, SE PRECISO",
-       "CETAMINA RACÊMICA 280 MG (5,6 ML DA SOLUÇÃO DE 50 MG/ML) IM, PODE REPETIR METADE DA DOSE, SE PRECISO",
-       "CETAMINA RACÊMICA 350 MG (7 ML DA SOLUÇÃO DE 50 MG/ML) IM, PODE REPETIR METADE DA DOSE, SE PRECISO"
+       "CETAMINA RACÊMICA 70 MG (7 ML DA SOLUÇÃO DILUÍDA A 10 MG/ML (PARA CADA 1 ML DE 50 MG/ML, ADICIONAR 4 ML DE SF 0,9%)) IV, PROCEDIMENTO, DOSE INICIAL EM 2 MIN",
+       "CETAMINA RACÊMICA 105 MG (10,5 ML DA SOLUÇÃO DILUÍDA A 10 MG/ML (PARA CADA 1 ML DE 50 MG/ML, ADICIONAR 4 ML DE SF 0,9%)) IV, PROCEDIMENTO, DOSE INICIAL EM 2 MIN"
       ]
      },
      "15 kg, sem idade": {
-      "cartao": "Dose: 15 – 30 mg | Volume: 0,3 – 0,6 mL | Frequência: pode repetir metade da dose, se preciso",
+      "cartao": "Dose IV: 15 – 22,5 mg | Volume IV: 1,5 – 2,25 mL da solução diluída a 10 mg/mL (para cada 1 mL de 50 mg/mL, adicionar 4 mL de SF 0,9%) | Frequência IV: procedimento, dose inicial em 2 min | Dose IM: 60 mg | Volume IM: 1,2 mL da solução de 50 mg/mL sem diluir | Frequência IM: procedimento, dose inicial",
       "conduta": []
      }
     }
@@ -730,152 +771,152 @@
    "aps": [
     {
      "8 kg, 5 m": {
-      "cartao": "Dose: 0,4 – 0,8 mg | Volume: 0,4 – 0,8 mL | Frequência: lento, em 2–3 min; titular a cada 2–5 min, sem passar do total da bula (6 mg até 5 anos; 10 mg de 6 a 12 anos)",
+      "cartao": "Apresentação: Fora da faixa deste esquema.",
       "conduta": []
      },
      "8 kg, 6 m": {
-      "cartao": "Dose: 0,4 – 0,8 mg | Volume: 0,4 – 0,8 mL | Frequência: lento, em 2–3 min; titular a cada 2–5 min, sem passar do total da bula (6 mg até 5 anos; 10 mg de 6 a 12 anos)",
+      "cartao": "Dose: 0,4 – 0,8 mg | Volume: 0,4 – 0,8 mL | Frequência: dose inicial em 2–3 min. Aguardar 2–5 min antes de titular. Somar doses anteriores",
       "conduta": [
-       "MIDAZOLAM 0,4 MG (0,4 ML DA SOLUÇÃO DE 1 MG/ML) IV, LENTO, EM 2–3 MIN; TITULAR A CADA 2–5 MIN, SEM PASSAR DO TOTAL DA BULA (6 MG ATÉ 5 ANOS; 10 MG DE 6 A 12 ANOS)",
-       "MIDAZOLAM 0,8 MG (0,8 ML DA SOLUÇÃO DE 1 MG/ML) IV, LENTO, EM 2–3 MIN; TITULAR A CADA 2–5 MIN, SEM PASSAR DO TOTAL DA BULA (6 MG ATÉ 5 ANOS; 10 MG DE 6 A 12 ANOS)"
+       "MIDAZOLAM 0,4 MG (0,4 ML DA SOLUÇÃO DE 1 MG/ML) IV, DOSE INICIAL EM 2–3 MIN. AGUARDAR 2–5 MIN ANTES DE TITULAR. SOMAR DOSES ANTERIORES",
+       "MIDAZOLAM 0,8 MG (0,8 ML DA SOLUÇÃO DE 1 MG/ML) IV, DOSE INICIAL EM 2–3 MIN. AGUARDAR 2–5 MIN ANTES DE TITULAR. SOMAR DOSES ANTERIORES"
       ]
      },
      "20 kg, 71 m": {
-      "cartao": "Dose: 1 – 2 mg | Volume: 1 – 2 mL | Frequência: lento, em 2–3 min; titular a cada 2–5 min, sem passar do total da bula (6 mg até 5 anos; 10 mg de 6 a 12 anos)",
+      "cartao": "Dose: 1 – 2 mg | Volume: 1 – 2 mL | Frequência: dose inicial em 2–3 min. Aguardar 2–5 min antes de titular. Somar doses anteriores",
       "conduta": [
-       "MIDAZOLAM 1 MG (1 ML DA SOLUÇÃO DE 1 MG/ML) IV, LENTO, EM 2–3 MIN; TITULAR A CADA 2–5 MIN, SEM PASSAR DO TOTAL DA BULA (6 MG ATÉ 5 ANOS; 10 MG DE 6 A 12 ANOS)",
-       "MIDAZOLAM 2 MG (2 ML DA SOLUÇÃO DE 1 MG/ML) IV, LENTO, EM 2–3 MIN; TITULAR A CADA 2–5 MIN, SEM PASSAR DO TOTAL DA BULA (6 MG ATÉ 5 ANOS; 10 MG DE 6 A 12 ANOS)"
+       "MIDAZOLAM 1 MG (1 ML DA SOLUÇÃO DE 1 MG/ML) IV, DOSE INICIAL EM 2–3 MIN. AGUARDAR 2–5 MIN ANTES DE TITULAR. SOMAR DOSES ANTERIORES",
+       "MIDAZOLAM 2 MG (2 ML DA SOLUÇÃO DE 1 MG/ML) IV, DOSE INICIAL EM 2–3 MIN. AGUARDAR 2–5 MIN ANTES DE TITULAR. SOMAR DOSES ANTERIORES"
       ]
      },
      "20 kg, 72 m": {
-      "cartao": "Dose: 0,5 – 1 mg | Volume: 0,5 – 1 mL | Frequência: lento, em 2–3 min; titular a cada 2–5 min, sem passar do total da bula (6 mg até 5 anos; 10 mg de 6 a 12 anos)",
+      "cartao": "Dose: 0,5 – 1 mg | Volume: 0,5 – 1 mL | Frequência: dose inicial em 2–3 min. Aguardar 2–5 min antes de titular. Somar doses anteriores",
       "conduta": [
-       "MIDAZOLAM 0,5 MG (0,5 ML DA SOLUÇÃO DE 1 MG/ML) IV, LENTO, EM 2–3 MIN; TITULAR A CADA 2–5 MIN, SEM PASSAR DO TOTAL DA BULA (6 MG ATÉ 5 ANOS; 10 MG DE 6 A 12 ANOS)",
-       "MIDAZOLAM 1 MG (1 ML DA SOLUÇÃO DE 1 MG/ML) IV, LENTO, EM 2–3 MIN; TITULAR A CADA 2–5 MIN, SEM PASSAR DO TOTAL DA BULA (6 MG ATÉ 5 ANOS; 10 MG DE 6 A 12 ANOS)"
+       "MIDAZOLAM 0,5 MG (0,5 ML DA SOLUÇÃO DE 1 MG/ML) IV, DOSE INICIAL EM 2–3 MIN. AGUARDAR 2–5 MIN ANTES DE TITULAR. SOMAR DOSES ANTERIORES",
+       "MIDAZOLAM 1 MG (1 ML DA SOLUÇÃO DE 1 MG/ML) IV, DOSE INICIAL EM 2–3 MIN. AGUARDAR 2–5 MIN ANTES DE TITULAR. SOMAR DOSES ANTERIORES"
       ]
      },
      "60 kg, 60 m": {
-      "cartao": "Dose: 3 – 6 mg | Volume: 3 – 6 mL | Frequência: lento, em 2–3 min; titular a cada 2–5 min, sem passar do total da bula (6 mg até 5 anos; 10 mg de 6 a 12 anos)",
+      "cartao": "Dose: 3 – 6 mg | Volume: 3 – 6 mL | Frequência: dose inicial em 2–3 min. Aguardar 2–5 min antes de titular. Somar doses anteriores",
       "conduta": [
-       "MIDAZOLAM 3 MG (3 ML DA SOLUÇÃO DE 1 MG/ML) IV, LENTO, EM 2–3 MIN; TITULAR A CADA 2–5 MIN, SEM PASSAR DO TOTAL DA BULA (6 MG ATÉ 5 ANOS; 10 MG DE 6 A 12 ANOS)",
-       "MIDAZOLAM 6 MG (6 ML DA SOLUÇÃO DE 1 MG/ML) IV, LENTO, EM 2–3 MIN; TITULAR A CADA 2–5 MIN, SEM PASSAR DO TOTAL DA BULA (6 MG ATÉ 5 ANOS; 10 MG DE 6 A 12 ANOS)"
+       "MIDAZOLAM 3 MG (3 ML DA SOLUÇÃO DE 1 MG/ML) IV, DOSE INICIAL EM 2–3 MIN. AGUARDAR 2–5 MIN ANTES DE TITULAR. SOMAR DOSES ANTERIORES",
+       "MIDAZOLAM 6 MG (6 ML DA SOLUÇÃO DE 1 MG/ML) IV, DOSE INICIAL EM 2–3 MIN. AGUARDAR 2–5 MIN ANTES DE TITULAR. SOMAR DOSES ANTERIORES"
       ]
      },
      "70 kg, 60 m": {
-      "cartao": "Dose: 3,5 – 6 mg | Volume: 3,5 – 6 mL | Frequência: lento, em 2–3 min; titular a cada 2–5 min, sem passar do total da bula (6 mg até 5 anos; 10 mg de 6 a 12 anos)",
+      "cartao": "Dose: 3,5 – 6 mg | Volume: 3,5 – 6 mL | Frequência: dose inicial em 2–3 min. Aguardar 2–5 min antes de titular. Somar doses anteriores",
       "conduta": [
-       "MIDAZOLAM 3,5 MG (3,5 ML DA SOLUÇÃO DE 1 MG/ML) IV, LENTO, EM 2–3 MIN; TITULAR A CADA 2–5 MIN, SEM PASSAR DO TOTAL DA BULA (6 MG ATÉ 5 ANOS; 10 MG DE 6 A 12 ANOS)",
-       "MIDAZOLAM 6 MG (6 ML DA SOLUÇÃO DE 1 MG/ML) IV, LENTO, EM 2–3 MIN; TITULAR A CADA 2–5 MIN, SEM PASSAR DO TOTAL DA BULA (6 MG ATÉ 5 ANOS; 10 MG DE 6 A 12 ANOS)"
+       "MIDAZOLAM 3,5 MG (3,5 ML DA SOLUÇÃO DE 1 MG/ML) IV, DOSE INICIAL EM 2–3 MIN. AGUARDAR 2–5 MIN ANTES DE TITULAR. SOMAR DOSES ANTERIORES",
+       "MIDAZOLAM 6 MG (6 ML DA SOLUÇÃO DE 1 MG/ML) IV, DOSE INICIAL EM 2–3 MIN. AGUARDAR 2–5 MIN ANTES DE TITULAR. SOMAR DOSES ANTERIORES"
       ]
      },
      "50 kg, 155 m": {
-      "cartao": "Dose: 1,3 – 2,5 mg | Volume: 1,3 – 2,5 mL | Frequência: lento, em 2–3 min; titular a cada 2–5 min, sem passar do total da bula (6 mg até 5 anos; 10 mg de 6 a 12 anos)",
+      "cartao": "Dose: 1,25 – 2,5 mg | Volume: 1,25 – 2,5 mL | Frequência: dose inicial em 2–3 min. Aguardar 2–5 min antes de titular. Somar doses anteriores",
       "conduta": [
-       "MIDAZOLAM 1,3 MG (1,3 ML DA SOLUÇÃO DE 1 MG/ML) IV, LENTO, EM 2–3 MIN; TITULAR A CADA 2–5 MIN, SEM PASSAR DO TOTAL DA BULA (6 MG ATÉ 5 ANOS; 10 MG DE 6 A 12 ANOS)",
-       "MIDAZOLAM 2,5 MG (2,5 ML DA SOLUÇÃO DE 1 MG/ML) IV, LENTO, EM 2–3 MIN; TITULAR A CADA 2–5 MIN, SEM PASSAR DO TOTAL DA BULA (6 MG ATÉ 5 ANOS; 10 MG DE 6 A 12 ANOS)"
+       "MIDAZOLAM 1,25 MG (1,25 ML DA SOLUÇÃO DE 1 MG/ML) IV, DOSE INICIAL EM 2–3 MIN. AGUARDAR 2–5 MIN ANTES DE TITULAR. SOMAR DOSES ANTERIORES",
+       "MIDAZOLAM 2,5 MG (2,5 ML DA SOLUÇÃO DE 1 MG/ML) IV, DOSE INICIAL EM 2–3 MIN. AGUARDAR 2–5 MIN ANTES DE TITULAR. SOMAR DOSES ANTERIORES"
       ]
      },
      "50 kg, 156 m": {
-      "cartao": "Dose: 1,3 – 2,5 mg | Volume: 1,3 – 2,5 mL | Frequência: lento, em 2–3 min; titular a cada 2–5 min, sem passar do total da bula (6 mg até 5 anos; 10 mg de 6 a 12 anos)",
+      "cartao": "Dose: 2 – 2,5 mg | Volume: 2 – 2,5 mL | Frequência: dose inicial em 2–3 min. Aguardar 2–5 min antes de titular. Somar doses anteriores",
       "conduta": [
-       "MIDAZOLAM 1,3 MG (1,3 ML DA SOLUÇÃO DE 1 MG/ML) IV, LENTO, EM 2–3 MIN; TITULAR A CADA 2–5 MIN, SEM PASSAR DO TOTAL DA BULA (6 MG ATÉ 5 ANOS; 10 MG DE 6 A 12 ANOS)",
-       "MIDAZOLAM 2,5 MG (2,5 ML DA SOLUÇÃO DE 1 MG/ML) IV, LENTO, EM 2–3 MIN; TITULAR A CADA 2–5 MIN, SEM PASSAR DO TOTAL DA BULA (6 MG ATÉ 5 ANOS; 10 MG DE 6 A 12 ANOS)"
+       "MIDAZOLAM 2 MG (2 ML DA SOLUÇÃO DE 1 MG/ML) IV, DOSE INICIAL EM 2–3 MIN. AGUARDAR 2–5 MIN ANTES DE TITULAR. SOMAR DOSES ANTERIORES",
+       "MIDAZOLAM 2,5 MG (2,5 ML DA SOLUÇÃO DE 1 MG/ML) IV, DOSE INICIAL EM 2–3 MIN. AGUARDAR 2–5 MIN ANTES DE TITULAR. SOMAR DOSES ANTERIORES"
       ]
      },
      "70 kg, 170 m": {
-      "cartao": "Dose: 1,8 – 2,5 mg | Volume: 1,8 – 2,5 mL | Frequência: lento, em 2–3 min; titular a cada 2–5 min, sem passar do total da bula (6 mg até 5 anos; 10 mg de 6 a 12 anos)",
+      "cartao": "Dose: 2 – 2,5 mg | Volume: 2 – 2,5 mL | Frequência: dose inicial em 2–3 min. Aguardar 2–5 min antes de titular. Somar doses anteriores",
       "conduta": [
-       "MIDAZOLAM 1,8 MG (1,8 ML DA SOLUÇÃO DE 1 MG/ML) IV, LENTO, EM 2–3 MIN; TITULAR A CADA 2–5 MIN, SEM PASSAR DO TOTAL DA BULA (6 MG ATÉ 5 ANOS; 10 MG DE 6 A 12 ANOS)",
-       "MIDAZOLAM 2,5 MG (2,5 ML DA SOLUÇÃO DE 1 MG/ML) IV, LENTO, EM 2–3 MIN; TITULAR A CADA 2–5 MIN, SEM PASSAR DO TOTAL DA BULA (6 MG ATÉ 5 ANOS; 10 MG DE 6 A 12 ANOS)"
+       "MIDAZOLAM 2 MG (2 ML DA SOLUÇÃO DE 1 MG/ML) IV, DOSE INICIAL EM 2–3 MIN. AGUARDAR 2–5 MIN ANTES DE TITULAR. SOMAR DOSES ANTERIORES",
+       "MIDAZOLAM 2,5 MG (2,5 ML DA SOLUÇÃO DE 1 MG/ML) IV, DOSE INICIAL EM 2–3 MIN. AGUARDAR 2–5 MIN ANTES DE TITULAR. SOMAR DOSES ANTERIORES"
       ]
      },
      "150 kg, 150 m": {
-      "cartao": "Dose: 3,8 – 7,5 mg | Volume: 3,8 – 7,5 mL | Frequência: lento, em 2–3 min; titular a cada 2–5 min, sem passar do total da bula (6 mg até 5 anos; 10 mg de 6 a 12 anos)",
+      "cartao": "Dose: 3,75 – 7,5 mg | Volume: 3,75 – 7,5 mL | Frequência: dose inicial em 2–3 min. Aguardar 2–5 min antes de titular. Somar doses anteriores",
       "conduta": [
-       "MIDAZOLAM 3,8 MG (3,8 ML DA SOLUÇÃO DE 1 MG/ML) IV, LENTO, EM 2–3 MIN; TITULAR A CADA 2–5 MIN, SEM PASSAR DO TOTAL DA BULA (6 MG ATÉ 5 ANOS; 10 MG DE 6 A 12 ANOS)",
-       "MIDAZOLAM 7,5 MG (7,5 ML DA SOLUÇÃO DE 1 MG/ML) IV, LENTO, EM 2–3 MIN; TITULAR A CADA 2–5 MIN, SEM PASSAR DO TOTAL DA BULA (6 MG ATÉ 5 ANOS; 10 MG DE 6 A 12 ANOS)"
+       "MIDAZOLAM 3,75 MG (3,75 ML DA SOLUÇÃO DE 1 MG/ML) IV, DOSE INICIAL EM 2–3 MIN. AGUARDAR 2–5 MIN ANTES DE TITULAR. SOMAR DOSES ANTERIORES",
+       "MIDAZOLAM 7,5 MG (7,5 ML DA SOLUÇÃO DE 1 MG/ML) IV, DOSE INICIAL EM 2–3 MIN. AGUARDAR 2–5 MIN ANTES DE TITULAR. SOMAR DOSES ANTERIORES"
       ]
      },
      "20 kg, sem idade": {
-      "cartao": "Dose: 0,5 – 2 mg | Volume: 0,5 – 2 mL | Frequência: lento, em 2–3 min; titular a cada 2–5 min, sem passar do total da bula (6 mg até 5 anos; 10 mg de 6 a 12 anos)",
+      "cartao": "Dose: 0,5 – 2 mg | Volume: 0,5 – 2 mL | Frequência: dose inicial em 2–3 min. Aguardar 2–5 min antes de titular. Somar doses anteriores",
       "conduta": []
      },
      "150 kg, sem idade": {
-      "cartao": "Dose: 3,8 – 10 mg | Volume: 3,8 – 10 mL | Frequência: lento, em 2–3 min; titular a cada 2–5 min, sem passar do total da bula (6 mg até 5 anos; 10 mg de 6 a 12 anos)",
+      "cartao": "Dose: 3,75 – 10 mg | Volume: 3,75 – 10 mL | Frequência: dose inicial em 2–3 min. Aguardar 2–5 min antes de titular. Somar doses anteriores",
       "conduta": []
      }
     },
     {
      "8 kg, 5 m": {
-      "cartao": "Dose: 0,4 – 0,8 mg | Volume: 0,08 – 0,16 mL | Frequência: lento, em 2–3 min; titular a cada 2–5 min, sem passar do total da bula (6 mg até 5 anos; 10 mg de 6 a 12 anos)",
+      "cartao": "Apresentação: Fora da faixa deste esquema.",
       "conduta": []
      },
      "8 kg, 6 m": {
-      "cartao": "Dose: 0,4 – 0,8 mg | Volume: 0,08 – 0,16 mL | Frequência: lento, em 2–3 min; titular a cada 2–5 min, sem passar do total da bula (6 mg até 5 anos; 10 mg de 6 a 12 anos)",
+      "cartao": "Apresentação: Fora da faixa deste esquema.",
       "conduta": []
      },
      "20 kg, 71 m": {
-      "cartao": "Dose: 1 – 2 mg | Volume: 0,2 – 0,4 mL | Frequência: lento, em 2–3 min; titular a cada 2–5 min, sem passar do total da bula (6 mg até 5 anos; 10 mg de 6 a 12 anos)",
+      "cartao": "Dose: 1 – 2 mg | Volume: 0,2 – 0,4 mL | Frequência: dose inicial em 2–3 min. Aguardar 2–5 min antes de titular. Somar doses anteriores",
       "conduta": [
-       "MIDAZOLAM 1 MG (0,2 ML DA SOLUÇÃO DE 5 MG/ML) IV, LENTO, EM 2–3 MIN; TITULAR A CADA 2–5 MIN, SEM PASSAR DO TOTAL DA BULA (6 MG ATÉ 5 ANOS; 10 MG DE 6 A 12 ANOS)",
-       "MIDAZOLAM 2 MG (0,4 ML DA SOLUÇÃO DE 5 MG/ML) IV, LENTO, EM 2–3 MIN; TITULAR A CADA 2–5 MIN, SEM PASSAR DO TOTAL DA BULA (6 MG ATÉ 5 ANOS; 10 MG DE 6 A 12 ANOS)"
+       "MIDAZOLAM 1 MG (0,2 ML DA SOLUÇÃO DE 5 MG/ML) IV, DOSE INICIAL EM 2–3 MIN. AGUARDAR 2–5 MIN ANTES DE TITULAR. SOMAR DOSES ANTERIORES",
+       "MIDAZOLAM 2 MG (0,4 ML DA SOLUÇÃO DE 5 MG/ML) IV, DOSE INICIAL EM 2–3 MIN. AGUARDAR 2–5 MIN ANTES DE TITULAR. SOMAR DOSES ANTERIORES"
       ]
      },
      "20 kg, 72 m": {
-      "cartao": "Dose: 0,5 – 1 mg | Volume: 0,1 – 0,2 mL | Frequência: lento, em 2–3 min; titular a cada 2–5 min, sem passar do total da bula (6 mg até 5 anos; 10 mg de 6 a 12 anos)",
+      "cartao": "Dose: 0,5 – 1 mg | Volume: 0,1 – 0,2 mL | Frequência: dose inicial em 2–3 min. Aguardar 2–5 min antes de titular. Somar doses anteriores",
       "conduta": [
-       "MIDAZOLAM 0,5 MG (0,1 ML DA SOLUÇÃO DE 5 MG/ML) IV, LENTO, EM 2–3 MIN; TITULAR A CADA 2–5 MIN, SEM PASSAR DO TOTAL DA BULA (6 MG ATÉ 5 ANOS; 10 MG DE 6 A 12 ANOS)",
-       "MIDAZOLAM 1 MG (0,2 ML DA SOLUÇÃO DE 5 MG/ML) IV, LENTO, EM 2–3 MIN; TITULAR A CADA 2–5 MIN, SEM PASSAR DO TOTAL DA BULA (6 MG ATÉ 5 ANOS; 10 MG DE 6 A 12 ANOS)"
+       "MIDAZOLAM 0,5 MG (0,1 ML DA SOLUÇÃO DE 5 MG/ML) IV, DOSE INICIAL EM 2–3 MIN. AGUARDAR 2–5 MIN ANTES DE TITULAR. SOMAR DOSES ANTERIORES",
+       "MIDAZOLAM 1 MG (0,2 ML DA SOLUÇÃO DE 5 MG/ML) IV, DOSE INICIAL EM 2–3 MIN. AGUARDAR 2–5 MIN ANTES DE TITULAR. SOMAR DOSES ANTERIORES"
       ]
      },
      "60 kg, 60 m": {
-      "cartao": "Dose: 3 – 6 mg | Volume: 0,6 – 1,2 mL | Frequência: lento, em 2–3 min; titular a cada 2–5 min, sem passar do total da bula (6 mg até 5 anos; 10 mg de 6 a 12 anos)",
+      "cartao": "Dose: 3 – 6 mg | Volume: 0,6 – 1,2 mL | Frequência: dose inicial em 2–3 min. Aguardar 2–5 min antes de titular. Somar doses anteriores",
       "conduta": [
-       "MIDAZOLAM 3 MG (0,6 ML DA SOLUÇÃO DE 5 MG/ML) IV, LENTO, EM 2–3 MIN; TITULAR A CADA 2–5 MIN, SEM PASSAR DO TOTAL DA BULA (6 MG ATÉ 5 ANOS; 10 MG DE 6 A 12 ANOS)",
-       "MIDAZOLAM 6 MG (1,2 ML DA SOLUÇÃO DE 5 MG/ML) IV, LENTO, EM 2–3 MIN; TITULAR A CADA 2–5 MIN, SEM PASSAR DO TOTAL DA BULA (6 MG ATÉ 5 ANOS; 10 MG DE 6 A 12 ANOS)"
+       "MIDAZOLAM 3 MG (0,6 ML DA SOLUÇÃO DE 5 MG/ML) IV, DOSE INICIAL EM 2–3 MIN. AGUARDAR 2–5 MIN ANTES DE TITULAR. SOMAR DOSES ANTERIORES",
+       "MIDAZOLAM 6 MG (1,2 ML DA SOLUÇÃO DE 5 MG/ML) IV, DOSE INICIAL EM 2–3 MIN. AGUARDAR 2–5 MIN ANTES DE TITULAR. SOMAR DOSES ANTERIORES"
       ]
      },
      "70 kg, 60 m": {
-      "cartao": "Dose: 3,5 – 6 mg | Volume: 0,7 – 1,2 mL | Frequência: lento, em 2–3 min; titular a cada 2–5 min, sem passar do total da bula (6 mg até 5 anos; 10 mg de 6 a 12 anos)",
+      "cartao": "Dose: 3,5 – 6 mg | Volume: 0,7 – 1,2 mL | Frequência: dose inicial em 2–3 min. Aguardar 2–5 min antes de titular. Somar doses anteriores",
       "conduta": [
-       "MIDAZOLAM 3,5 MG (0,7 ML DA SOLUÇÃO DE 5 MG/ML) IV, LENTO, EM 2–3 MIN; TITULAR A CADA 2–5 MIN, SEM PASSAR DO TOTAL DA BULA (6 MG ATÉ 5 ANOS; 10 MG DE 6 A 12 ANOS)",
-       "MIDAZOLAM 6 MG (1,2 ML DA SOLUÇÃO DE 5 MG/ML) IV, LENTO, EM 2–3 MIN; TITULAR A CADA 2–5 MIN, SEM PASSAR DO TOTAL DA BULA (6 MG ATÉ 5 ANOS; 10 MG DE 6 A 12 ANOS)"
+       "MIDAZOLAM 3,5 MG (0,7 ML DA SOLUÇÃO DE 5 MG/ML) IV, DOSE INICIAL EM 2–3 MIN. AGUARDAR 2–5 MIN ANTES DE TITULAR. SOMAR DOSES ANTERIORES",
+       "MIDAZOLAM 6 MG (1,2 ML DA SOLUÇÃO DE 5 MG/ML) IV, DOSE INICIAL EM 2–3 MIN. AGUARDAR 2–5 MIN ANTES DE TITULAR. SOMAR DOSES ANTERIORES"
       ]
      },
      "50 kg, 155 m": {
-      "cartao": "Dose: 1,3 – 2,5 mg | Volume: 0,25 – 0,5 mL | Frequência: lento, em 2–3 min; titular a cada 2–5 min, sem passar do total da bula (6 mg até 5 anos; 10 mg de 6 a 12 anos)",
+      "cartao": "Dose: 1,25 – 2,5 mg | Volume: 0,25 – 0,5 mL | Frequência: dose inicial em 2–3 min. Aguardar 2–5 min antes de titular. Somar doses anteriores",
       "conduta": [
-       "MIDAZOLAM 1,3 MG (0,25 ML DA SOLUÇÃO DE 5 MG/ML) IV, LENTO, EM 2–3 MIN; TITULAR A CADA 2–5 MIN, SEM PASSAR DO TOTAL DA BULA (6 MG ATÉ 5 ANOS; 10 MG DE 6 A 12 ANOS)",
-       "MIDAZOLAM 2,5 MG (0,5 ML DA SOLUÇÃO DE 5 MG/ML) IV, LENTO, EM 2–3 MIN; TITULAR A CADA 2–5 MIN, SEM PASSAR DO TOTAL DA BULA (6 MG ATÉ 5 ANOS; 10 MG DE 6 A 12 ANOS)"
+       "MIDAZOLAM 1,25 MG (0,25 ML DA SOLUÇÃO DE 5 MG/ML) IV, DOSE INICIAL EM 2–3 MIN. AGUARDAR 2–5 MIN ANTES DE TITULAR. SOMAR DOSES ANTERIORES",
+       "MIDAZOLAM 2,5 MG (0,5 ML DA SOLUÇÃO DE 5 MG/ML) IV, DOSE INICIAL EM 2–3 MIN. AGUARDAR 2–5 MIN ANTES DE TITULAR. SOMAR DOSES ANTERIORES"
       ]
      },
      "50 kg, 156 m": {
-      "cartao": "Dose: 1,3 – 2,5 mg | Volume: 0,25 – 0,5 mL | Frequência: lento, em 2–3 min; titular a cada 2–5 min, sem passar do total da bula (6 mg até 5 anos; 10 mg de 6 a 12 anos)",
+      "cartao": "Dose: 2 – 2,5 mg | Volume: 0,4 – 0,5 mL | Frequência: dose inicial em 2–3 min. Aguardar 2–5 min antes de titular. Somar doses anteriores",
       "conduta": [
-       "MIDAZOLAM 1,3 MG (0,25 ML DA SOLUÇÃO DE 5 MG/ML) IV, LENTO, EM 2–3 MIN; TITULAR A CADA 2–5 MIN, SEM PASSAR DO TOTAL DA BULA (6 MG ATÉ 5 ANOS; 10 MG DE 6 A 12 ANOS)",
-       "MIDAZOLAM 2,5 MG (0,5 ML DA SOLUÇÃO DE 5 MG/ML) IV, LENTO, EM 2–3 MIN; TITULAR A CADA 2–5 MIN, SEM PASSAR DO TOTAL DA BULA (6 MG ATÉ 5 ANOS; 10 MG DE 6 A 12 ANOS)"
+       "MIDAZOLAM 2 MG (0,4 ML DA SOLUÇÃO DE 5 MG/ML) IV, DOSE INICIAL EM 2–3 MIN. AGUARDAR 2–5 MIN ANTES DE TITULAR. SOMAR DOSES ANTERIORES",
+       "MIDAZOLAM 2,5 MG (0,5 ML DA SOLUÇÃO DE 5 MG/ML) IV, DOSE INICIAL EM 2–3 MIN. AGUARDAR 2–5 MIN ANTES DE TITULAR. SOMAR DOSES ANTERIORES"
       ]
      },
      "70 kg, 170 m": {
-      "cartao": "Dose: 1,8 – 2,5 mg | Volume: 0,35 – 0,5 mL | Frequência: lento, em 2–3 min; titular a cada 2–5 min, sem passar do total da bula (6 mg até 5 anos; 10 mg de 6 a 12 anos)",
+      "cartao": "Dose: 2 – 2,5 mg | Volume: 0,4 – 0,5 mL | Frequência: dose inicial em 2–3 min. Aguardar 2–5 min antes de titular. Somar doses anteriores",
       "conduta": [
-       "MIDAZOLAM 1,8 MG (0,35 ML DA SOLUÇÃO DE 5 MG/ML) IV, LENTO, EM 2–3 MIN; TITULAR A CADA 2–5 MIN, SEM PASSAR DO TOTAL DA BULA (6 MG ATÉ 5 ANOS; 10 MG DE 6 A 12 ANOS)",
-       "MIDAZOLAM 2,5 MG (0,5 ML DA SOLUÇÃO DE 5 MG/ML) IV, LENTO, EM 2–3 MIN; TITULAR A CADA 2–5 MIN, SEM PASSAR DO TOTAL DA BULA (6 MG ATÉ 5 ANOS; 10 MG DE 6 A 12 ANOS)"
+       "MIDAZOLAM 2 MG (0,4 ML DA SOLUÇÃO DE 5 MG/ML) IV, DOSE INICIAL EM 2–3 MIN. AGUARDAR 2–5 MIN ANTES DE TITULAR. SOMAR DOSES ANTERIORES",
+       "MIDAZOLAM 2,5 MG (0,5 ML DA SOLUÇÃO DE 5 MG/ML) IV, DOSE INICIAL EM 2–3 MIN. AGUARDAR 2–5 MIN ANTES DE TITULAR. SOMAR DOSES ANTERIORES"
       ]
      },
      "150 kg, 150 m": {
-      "cartao": "Dose: 3,8 – 7,5 mg | Volume: 0,75 – 1,5 mL | Frequência: lento, em 2–3 min; titular a cada 2–5 min, sem passar do total da bula (6 mg até 5 anos; 10 mg de 6 a 12 anos)",
+      "cartao": "Dose: 3,75 – 7,5 mg | Volume: 0,75 – 1,5 mL | Frequência: dose inicial em 2–3 min. Aguardar 2–5 min antes de titular. Somar doses anteriores",
       "conduta": [
-       "MIDAZOLAM 3,8 MG (0,75 ML DA SOLUÇÃO DE 5 MG/ML) IV, LENTO, EM 2–3 MIN; TITULAR A CADA 2–5 MIN, SEM PASSAR DO TOTAL DA BULA (6 MG ATÉ 5 ANOS; 10 MG DE 6 A 12 ANOS)",
-       "MIDAZOLAM 7,5 MG (1,5 ML DA SOLUÇÃO DE 5 MG/ML) IV, LENTO, EM 2–3 MIN; TITULAR A CADA 2–5 MIN, SEM PASSAR DO TOTAL DA BULA (6 MG ATÉ 5 ANOS; 10 MG DE 6 A 12 ANOS)"
+       "MIDAZOLAM 3,75 MG (0,75 ML DA SOLUÇÃO DE 5 MG/ML) IV, DOSE INICIAL EM 2–3 MIN. AGUARDAR 2–5 MIN ANTES DE TITULAR. SOMAR DOSES ANTERIORES",
+       "MIDAZOLAM 7,5 MG (1,5 ML DA SOLUÇÃO DE 5 MG/ML) IV, DOSE INICIAL EM 2–3 MIN. AGUARDAR 2–5 MIN ANTES DE TITULAR. SOMAR DOSES ANTERIORES"
       ]
      },
      "20 kg, sem idade": {
-      "cartao": "Dose: 0,5 – 2 mg | Volume: 0,1 – 0,4 mL | Frequência: lento, em 2–3 min; titular a cada 2–5 min, sem passar do total da bula (6 mg até 5 anos; 10 mg de 6 a 12 anos)",
+      "cartao": "Dose: 0,5 – 2 mg | Volume: 0,1 – 0,4 mL | Frequência: dose inicial em 2–3 min. Aguardar 2–5 min antes de titular. Somar doses anteriores",
       "conduta": []
      },
      "150 kg, sem idade": {
-      "cartao": "Dose: 3,8 – 10 mg | Volume: 0,75 – 2 mL | Frequência: lento, em 2–3 min; titular a cada 2–5 min, sem passar do total da bula (6 mg até 5 anos; 10 mg de 6 a 12 anos)",
+      "cartao": "Dose: 3,75 – 10 mg | Volume: 0,75 – 2 mL | Frequência: dose inicial em 2–3 min. Aguardar 2–5 min antes de titular. Somar doses anteriores",
       "conduta": []
      }
     }
@@ -887,7 +928,7 @@
    "idadeMin": null,
    "tags": [
     "Evitar no choque séptico",
-    "FDA: não recomendado < 10 anos"
+    "Indução sem analgesia · monitorizar"
    ],
    "apres": "Ampola 20 mg/10 mL (2 mg/mL)",
    "aps": [
@@ -899,9 +940,9 @@
       ]
      },
      "15 kg, 48 m": {
-      "cartao": "Dose: 4,5 mg | Volume: 2,3 mL | Frequência: dose única de indução, em 30–60 s",
+      "cartao": "Dose: 4,5 mg | Volume: 2,25 mL | Frequência: dose única de indução, em 30–60 s",
       "conduta": [
-       "ETOMIDATO 4,5 MG (2,3 ML DA SOLUÇÃO DE 2 MG/ML) IV, DOSE ÚNICA DE INDUÇÃO, EM 30–60 S"
+       "ETOMIDATO 4,5 MG (2,25 ML DA SOLUÇÃO DE 2 MG/ML) IV, DOSE ÚNICA DE INDUÇÃO, EM 30–60 S"
       ]
      },
      "70 kg, 170 m": {
@@ -911,9 +952,9 @@
       ]
      },
      "15 kg, sem idade": {
-      "cartao": "Dose: 4,5 mg | Volume: 2,3 mL | Frequência: dose única de indução, em 30–60 s",
+      "cartao": "Dose: 4,5 mg | Volume: 2,25 mL | Frequência: dose única de indução, em 30–60 s",
       "conduta": [
-       "ETOMIDATO 4,5 MG (2,3 ML DA SOLUÇÃO DE 2 MG/ML) IV, DOSE ÚNICA DE INDUÇÃO, EM 30–60 S"
+       "ETOMIDATO 4,5 MG (2,25 ML DA SOLUÇÃO DE 2 MG/ML) IV, DOSE ÚNICA DE INDUÇÃO, EM 30–60 S"
       ]
      }
     }
@@ -930,31 +971,31 @@
    "aps": [
     {
      "4 kg, 2 m": {
-      "cartao": "Dose: 4 – 4,8 mg | Volume: 0,4 – 0,48 mL | Frequência: dose única, em bólus",
+      "cartao": "Dose: 4 – 4,8 mg | Volume: 0,4 – 0,48 mL | Frequência: bólus IV único após indução. Assegurar ventilação, analgesia e sedação durante todo o bloqueio",
       "conduta": [
-       "ROCURÔNIO 4 MG (0,4 ML DA SOLUÇÃO DE 10 MG/ML) IV, DOSE ÚNICA, EM BÓLUS",
-       "ROCURÔNIO 4,8 MG (0,48 ML DA SOLUÇÃO DE 10 MG/ML) IV, DOSE ÚNICA, EM BÓLUS"
+       "ROCURÔNIO 4 MG (0,4 ML DA SOLUÇÃO DE 10 MG/ML) IV, BÓLUS IV ÚNICO APÓS INDUÇÃO. ASSEGURAR VENTILAÇÃO, ANALGESIA E SEDAÇÃO DURANTE TODO O BLOQUEIO",
+       "ROCURÔNIO 4,8 MG (0,48 ML DA SOLUÇÃO DE 10 MG/ML) IV, BÓLUS IV ÚNICO APÓS INDUÇÃO. ASSEGURAR VENTILAÇÃO, ANALGESIA E SEDAÇÃO DURANTE TODO O BLOQUEIO"
       ]
      },
      "15 kg, 48 m": {
-      "cartao": "Dose: 15 – 18 mg | Volume: 1,5 – 1,8 mL | Frequência: dose única, em bólus",
+      "cartao": "Dose: 15 – 18 mg | Volume: 1,5 – 1,8 mL | Frequência: bólus IV único após indução. Assegurar ventilação, analgesia e sedação durante todo o bloqueio",
       "conduta": [
-       "ROCURÔNIO 15 MG (1,5 ML DA SOLUÇÃO DE 10 MG/ML) IV, DOSE ÚNICA, EM BÓLUS",
-       "ROCURÔNIO 18 MG (1,8 ML DA SOLUÇÃO DE 10 MG/ML) IV, DOSE ÚNICA, EM BÓLUS"
+       "ROCURÔNIO 15 MG (1,5 ML DA SOLUÇÃO DE 10 MG/ML) IV, BÓLUS IV ÚNICO APÓS INDUÇÃO. ASSEGURAR VENTILAÇÃO, ANALGESIA E SEDAÇÃO DURANTE TODO O BLOQUEIO",
+       "ROCURÔNIO 18 MG (1,8 ML DA SOLUÇÃO DE 10 MG/ML) IV, BÓLUS IV ÚNICO APÓS INDUÇÃO. ASSEGURAR VENTILAÇÃO, ANALGESIA E SEDAÇÃO DURANTE TODO O BLOQUEIO"
       ]
      },
      "70 kg, 170 m": {
-      "cartao": "Dose: 70 – 84 mg | Volume: 7 – 8,4 mL | Frequência: dose única, em bólus",
+      "cartao": "Dose: 70 – 84 mg | Volume: 7 – 8,4 mL | Frequência: bólus IV único após indução. Assegurar ventilação, analgesia e sedação durante todo o bloqueio",
       "conduta": [
-       "ROCURÔNIO 70 MG (7 ML DA SOLUÇÃO DE 10 MG/ML) IV, DOSE ÚNICA, EM BÓLUS",
-       "ROCURÔNIO 84 MG (8,4 ML DA SOLUÇÃO DE 10 MG/ML) IV, DOSE ÚNICA, EM BÓLUS"
+       "ROCURÔNIO 70 MG (7 ML DA SOLUÇÃO DE 10 MG/ML) IV, BÓLUS IV ÚNICO APÓS INDUÇÃO. ASSEGURAR VENTILAÇÃO, ANALGESIA E SEDAÇÃO DURANTE TODO O BLOQUEIO",
+       "ROCURÔNIO 84 MG (8,4 ML DA SOLUÇÃO DE 10 MG/ML) IV, BÓLUS IV ÚNICO APÓS INDUÇÃO. ASSEGURAR VENTILAÇÃO, ANALGESIA E SEDAÇÃO DURANTE TODO O BLOQUEIO"
       ]
      },
      "15 kg, sem idade": {
-      "cartao": "Dose: 15 – 18 mg | Volume: 1,5 – 1,8 mL | Frequência: dose única, em bólus",
+      "cartao": "Dose: 15 – 18 mg | Volume: 1,5 – 1,8 mL | Frequência: bólus IV único após indução. Assegurar ventilação, analgesia e sedação durante todo o bloqueio",
       "conduta": [
-       "ROCURÔNIO 15 MG (1,5 ML DA SOLUÇÃO DE 10 MG/ML) IV, DOSE ÚNICA, EM BÓLUS",
-       "ROCURÔNIO 18 MG (1,8 ML DA SOLUÇÃO DE 10 MG/ML) IV, DOSE ÚNICA, EM BÓLUS"
+       "ROCURÔNIO 15 MG (1,5 ML DA SOLUÇÃO DE 10 MG/ML) IV, BÓLUS IV ÚNICO APÓS INDUÇÃO. ASSEGURAR VENTILAÇÃO, ANALGESIA E SEDAÇÃO DURANTE TODO O BLOQUEIO",
+       "ROCURÔNIO 18 MG (1,8 ML DA SOLUÇÃO DE 10 MG/ML) IV, BÓLUS IV ÚNICO APÓS INDUÇÃO. ASSEGURAR VENTILAÇÃO, ANALGESIA E SEDAÇÃO DURANTE TODO O BLOQUEIO"
       ]
      }
     }
@@ -967,94 +1008,90 @@
    "tags": [
     "Bradicardia em crianças: ter atropina pronta"
    ],
-   "apres": "Frasco 100 mg em pó + 10 mL de AD = 10 mg/mL | Frasco 500 mg em pó + 10 mL de AD = 50 mg/mL",
+   "apres": "Frasco 100 mg em pó + 10 mL de água para injetáveis = 10 mg/mL | Frasco 500 mg em pó + 10 mL de água para injetáveis = 50 mg/mL",
    "aps": [
     {
      "3.4 kg, 1 m": {
-      "cartao": "Dose: 7 mg (0,7 mL da solução de 10 mg/mL; 2 mg/kg) | Frequência: dose única, em bólus",
+      "cartao": "Dose: 6,8 mg (0,68 mL da solução de 10 mg/mL; 2 mg/kg) | Frequência: dose única em 10–30 s após indução. Confirmar reconstituição com 10 mL e garantir ventilação",
       "conduta": [
-       "SUCCINILCOLINA 7 MG (0,7 ML DA SOLUÇÃO DE 10 MG/ML; 2 MG/KG) IV, DOSE ÚNICA, EM BÓLUS"
+       "SUCCINILCOLINA 6,8 MG (0,68 ML DA SOLUÇÃO DE 10 MG/ML; 2 MG/KG) IV, DOSE ÚNICA EM 10–30 S APÓS INDUÇÃO. CONFIRMAR RECONSTITUIÇÃO COM 10 ML E GARANTIR VENTILAÇÃO"
       ]
      },
      "4 kg, 2 m": {
-      "cartao": "Dose: 8 mg (0,8 mL da solução de 10 mg/mL; 2 mg/kg) | Frequência: dose única, em bólus",
+      "cartao": "Dose: 8 mg (0,8 mL da solução de 10 mg/mL; 2 mg/kg) | Frequência: dose única em 10–30 s após indução. Confirmar reconstituição com 10 mL e garantir ventilação",
       "conduta": [
-       "SUCCINILCOLINA 8 MG (0,8 ML DA SOLUÇÃO DE 10 MG/ML; 2 MG/KG) IV, DOSE ÚNICA, EM BÓLUS"
+       "SUCCINILCOLINA 8 MG (0,8 ML DA SOLUÇÃO DE 10 MG/ML; 2 MG/KG) IV, DOSE ÚNICA EM 10–30 S APÓS INDUÇÃO. CONFIRMAR RECONSTITUIÇÃO COM 10 ML E GARANTIR VENTILAÇÃO"
       ]
      },
      "9.9 kg, 10 m": {
-      "cartao": "Dose: 20 mg (2 mL da solução de 10 mg/mL; 2 mg/kg) | Frequência: dose única, em bólus",
+      "cartao": "Dose: 19,8 mg (1,98 mL da solução de 10 mg/mL; 2 mg/kg) | Frequência: dose única em 10–30 s após indução. Confirmar reconstituição com 10 mL e garantir ventilação",
       "conduta": [
-       "SUCCINILCOLINA 20 MG (2 ML DA SOLUÇÃO DE 10 MG/ML; 2 MG/KG) IV, DOSE ÚNICA, EM BÓLUS"
+       "SUCCINILCOLINA 19,8 MG (1,98 ML DA SOLUÇÃO DE 10 MG/ML; 2 MG/KG) IV, DOSE ÚNICA EM 10–30 S APÓS INDUÇÃO. CONFIRMAR RECONSTITUIÇÃO COM 10 ML E GARANTIR VENTILAÇÃO"
       ]
      },
      "10 kg, 10 m": {
-      "cartao": "Dose: 15 mg (1,5 mL da solução de 10 mg/mL; 1,5 mg/kg) | Frequência: dose única, em bólus",
+      "cartao": "Dose: 20 mg (2 mL da solução de 10 mg/mL; 2 mg/kg) | Frequência: dose única em 10–30 s após indução. Confirmar reconstituição com 10 mL e garantir ventilação",
       "conduta": [
-       "SUCCINILCOLINA 15 MG (1,5 ML DA SOLUÇÃO DE 10 MG/ML; 1,5 MG/KG) IV, DOSE ÚNICA, EM BÓLUS"
+       "SUCCINILCOLINA 20 MG (2 ML DA SOLUÇÃO DE 10 MG/ML; 2 MG/KG) IV, DOSE ÚNICA EM 10–30 S APÓS INDUÇÃO. CONFIRMAR RECONSTITUIÇÃO COM 10 ML E GARANTIR VENTILAÇÃO"
       ]
      },
      "15 kg, 48 m": {
-      "cartao": "Dose: 23 mg (2,3 mL da solução de 10 mg/mL; 1,5 mg/kg) | Frequência: dose única, em bólus",
+      "cartao": "Dose: 15 mg (1,5 mL da solução de 10 mg/mL; 1 mg/kg) | Frequência: dose única em 10–30 s após indução. Confirmar reconstituição com 10 mL e garantir ventilação",
       "conduta": [
-       "SUCCINILCOLINA 23 MG (2,3 ML DA SOLUÇÃO DE 10 MG/ML; 1,5 MG/KG) IV, DOSE ÚNICA, EM BÓLUS"
+       "SUCCINILCOLINA 15 MG (1,5 ML DA SOLUÇÃO DE 10 MG/ML; 1 MG/KG) IV, DOSE ÚNICA EM 10–30 S APÓS INDUÇÃO. CONFIRMAR RECONSTITUIÇÃO COM 10 ML E GARANTIR VENTILAÇÃO"
       ]
      },
      "70 kg, 170 m": {
-      "cartao": "Dose: 105 mg (10,5 mL da solução de 10 mg/mL; 1,5 mg/kg) | Frequência: dose única, em bólus",
+      "cartao": "Dose: 70 mg (7 mL da solução de 10 mg/mL; 1 mg/kg) | Frequência: dose única em 10–30 s após indução. Confirmar reconstituição com 10 mL e garantir ventilação",
       "conduta": [
-       "SUCCINILCOLINA 105 MG (10,5 ML DA SOLUÇÃO DE 10 MG/ML; 1,5 MG/KG) IV, DOSE ÚNICA, EM BÓLUS"
+       "SUCCINILCOLINA 70 MG (7 ML DA SOLUÇÃO DE 10 MG/ML; 1 MG/KG) IV, DOSE ÚNICA EM 10–30 S APÓS INDUÇÃO. CONFIRMAR RECONSTITUIÇÃO COM 10 ML E GARANTIR VENTILAÇÃO"
       ]
      },
      "15 kg, sem idade": {
-      "cartao": "Dose: 23 mg (2,3 mL da solução de 10 mg/mL; 1,5 mg/kg) | Frequência: dose única, em bólus",
-      "conduta": [
-       "SUCCINILCOLINA 23 MG (2,3 ML DA SOLUÇÃO DE 10 MG/ML; 1,5 MG/KG) IV, DOSE ÚNICA, EM BÓLUS"
-      ]
+      "cartao": "Idade: Informe a idade para calcular.",
+      "conduta": []
      }
     },
     {
      "3.4 kg, 1 m": {
-      "cartao": "Dose: 7 mg (0,14 mL da solução de 50 mg/mL; 2 mg/kg) | Frequência: dose única, em bólus",
+      "cartao": "Dose: 6,8 mg (0,136 mL da solução de 50 mg/mL; 2 mg/kg) | Frequência: dose única em 10–30 s após indução. Confirmar reconstituição com 10 mL e garantir ventilação",
       "conduta": [
-       "SUCCINILCOLINA 7 MG (0,14 ML DA SOLUÇÃO DE 50 MG/ML; 2 MG/KG) IV, DOSE ÚNICA, EM BÓLUS"
+       "SUCCINILCOLINA 6,8 MG (0,136 ML DA SOLUÇÃO DE 50 MG/ML; 2 MG/KG) IV, DOSE ÚNICA EM 10–30 S APÓS INDUÇÃO. CONFIRMAR RECONSTITUIÇÃO COM 10 ML E GARANTIR VENTILAÇÃO"
       ]
      },
      "4 kg, 2 m": {
-      "cartao": "Dose: 8 mg (0,16 mL da solução de 50 mg/mL; 2 mg/kg) | Frequência: dose única, em bólus",
+      "cartao": "Dose: 8 mg (0,16 mL da solução de 50 mg/mL; 2 mg/kg) | Frequência: dose única em 10–30 s após indução. Confirmar reconstituição com 10 mL e garantir ventilação",
       "conduta": [
-       "SUCCINILCOLINA 8 MG (0,16 ML DA SOLUÇÃO DE 50 MG/ML; 2 MG/KG) IV, DOSE ÚNICA, EM BÓLUS"
+       "SUCCINILCOLINA 8 MG (0,16 ML DA SOLUÇÃO DE 50 MG/ML; 2 MG/KG) IV, DOSE ÚNICA EM 10–30 S APÓS INDUÇÃO. CONFIRMAR RECONSTITUIÇÃO COM 10 ML E GARANTIR VENTILAÇÃO"
       ]
      },
      "9.9 kg, 10 m": {
-      "cartao": "Dose: 20 mg (0,4 mL da solução de 50 mg/mL; 2 mg/kg) | Frequência: dose única, em bólus",
+      "cartao": "Dose: 19,8 mg (0,396 mL da solução de 50 mg/mL; 2 mg/kg) | Frequência: dose única em 10–30 s após indução. Confirmar reconstituição com 10 mL e garantir ventilação",
       "conduta": [
-       "SUCCINILCOLINA 20 MG (0,4 ML DA SOLUÇÃO DE 50 MG/ML; 2 MG/KG) IV, DOSE ÚNICA, EM BÓLUS"
+       "SUCCINILCOLINA 19,8 MG (0,396 ML DA SOLUÇÃO DE 50 MG/ML; 2 MG/KG) IV, DOSE ÚNICA EM 10–30 S APÓS INDUÇÃO. CONFIRMAR RECONSTITUIÇÃO COM 10 ML E GARANTIR VENTILAÇÃO"
       ]
      },
      "10 kg, 10 m": {
-      "cartao": "Dose: 15 mg (0,3 mL da solução de 50 mg/mL; 1,5 mg/kg) | Frequência: dose única, em bólus",
+      "cartao": "Dose: 20 mg (0,4 mL da solução de 50 mg/mL; 2 mg/kg) | Frequência: dose única em 10–30 s após indução. Confirmar reconstituição com 10 mL e garantir ventilação",
       "conduta": [
-       "SUCCINILCOLINA 15 MG (0,3 ML DA SOLUÇÃO DE 50 MG/ML; 1,5 MG/KG) IV, DOSE ÚNICA, EM BÓLUS"
+       "SUCCINILCOLINA 20 MG (0,4 ML DA SOLUÇÃO DE 50 MG/ML; 2 MG/KG) IV, DOSE ÚNICA EM 10–30 S APÓS INDUÇÃO. CONFIRMAR RECONSTITUIÇÃO COM 10 ML E GARANTIR VENTILAÇÃO"
       ]
      },
      "15 kg, 48 m": {
-      "cartao": "Dose: 23 mg (0,46 mL da solução de 50 mg/mL; 1,5 mg/kg) | Frequência: dose única, em bólus",
+      "cartao": "Dose: 15 mg (0,3 mL da solução de 50 mg/mL; 1 mg/kg) | Frequência: dose única em 10–30 s após indução. Confirmar reconstituição com 10 mL e garantir ventilação",
       "conduta": [
-       "SUCCINILCOLINA 23 MG (0,46 ML DA SOLUÇÃO DE 50 MG/ML; 1,5 MG/KG) IV, DOSE ÚNICA, EM BÓLUS"
+       "SUCCINILCOLINA 15 MG (0,3 ML DA SOLUÇÃO DE 50 MG/ML; 1 MG/KG) IV, DOSE ÚNICA EM 10–30 S APÓS INDUÇÃO. CONFIRMAR RECONSTITUIÇÃO COM 10 ML E GARANTIR VENTILAÇÃO"
       ]
      },
      "70 kg, 170 m": {
-      "cartao": "Dose: 105 mg (2,1 mL da solução de 50 mg/mL; 1,5 mg/kg) | Frequência: dose única, em bólus",
+      "cartao": "Dose: 70 mg (1,4 mL da solução de 50 mg/mL; 1 mg/kg) | Frequência: dose única em 10–30 s após indução. Confirmar reconstituição com 10 mL e garantir ventilação",
       "conduta": [
-       "SUCCINILCOLINA 105 MG (2,1 ML DA SOLUÇÃO DE 50 MG/ML; 1,5 MG/KG) IV, DOSE ÚNICA, EM BÓLUS"
+       "SUCCINILCOLINA 70 MG (1,4 ML DA SOLUÇÃO DE 50 MG/ML; 1 MG/KG) IV, DOSE ÚNICA EM 10–30 S APÓS INDUÇÃO. CONFIRMAR RECONSTITUIÇÃO COM 10 ML E GARANTIR VENTILAÇÃO"
       ]
      },
      "15 kg, sem idade": {
-      "cartao": "Dose: 23 mg (0,46 mL da solução de 50 mg/mL; 1,5 mg/kg) | Frequência: dose única, em bólus",
-      "conduta": [
-       "SUCCINILCOLINA 23 MG (0,46 ML DA SOLUÇÃO DE 50 MG/ML; 1,5 MG/KG) IV, DOSE ÚNICA, EM BÓLUS"
-      ]
+      "cartao": "Idade: Informe a idade para calcular.",
+      "conduta": []
      }
     }
    ]
@@ -1068,89 +1105,89 @@
    "aps": [
     {
      "3 kg, 1 m": {
-      "cartao": "Dose: 0,1 mg | Volume: 0,4 mL | Frequência: pode repetir 1 vez após 5 min",
+      "cartao": "Dose: 0,1 mg | Volume: 0,4 mL | Frequência: em bólus, pode repetir apenas 1 vez após 5 min",
       "conduta": [
-       "ATROPINA 0,1 MG (0,4 ML DA SOLUÇÃO DE 0,25 MG/ML) IV, PODE REPETIR 1 VEZ APÓS 5 MIN",
-       "ATROPINA 0,1 MG (0,4 ML DA SOLUÇÃO DE 0,25 MG/ML) IO, PODE REPETIR 1 VEZ APÓS 5 MIN"
+       "ATROPINA 0,1 MG (0,4 ML DA SOLUÇÃO DE 0,25 MG/ML) IV, EM BÓLUS, PODE REPETIR APENAS 1 VEZ APÓS 5 MIN",
+       "ATROPINA 0,1 MG (0,4 ML DA SOLUÇÃO DE 0,25 MG/ML) IO, EM BÓLUS, PODE REPETIR APENAS 1 VEZ APÓS 5 MIN"
       ]
      },
      "5 kg, 2 m": {
-      "cartao": "Dose: 0,1 mg | Volume: 0,4 mL | Frequência: pode repetir 1 vez após 5 min",
+      "cartao": "Dose: 0,1 mg | Volume: 0,4 mL | Frequência: em bólus, pode repetir apenas 1 vez após 5 min",
       "conduta": [
-       "ATROPINA 0,1 MG (0,4 ML DA SOLUÇÃO DE 0,25 MG/ML) IV, PODE REPETIR 1 VEZ APÓS 5 MIN",
-       "ATROPINA 0,1 MG (0,4 ML DA SOLUÇÃO DE 0,25 MG/ML) IO, PODE REPETIR 1 VEZ APÓS 5 MIN"
+       "ATROPINA 0,1 MG (0,4 ML DA SOLUÇÃO DE 0,25 MG/ML) IV, EM BÓLUS, PODE REPETIR APENAS 1 VEZ APÓS 5 MIN",
+       "ATROPINA 0,1 MG (0,4 ML DA SOLUÇÃO DE 0,25 MG/ML) IO, EM BÓLUS, PODE REPETIR APENAS 1 VEZ APÓS 5 MIN"
       ]
      },
      "15 kg, 48 m": {
-      "cartao": "Dose: 0,3 mg | Volume: 1,2 mL | Frequência: pode repetir 1 vez após 5 min",
+      "cartao": "Dose: 0,3 mg | Volume: 1,2 mL | Frequência: em bólus, pode repetir apenas 1 vez após 5 min",
       "conduta": [
-       "ATROPINA 0,3 MG (1,2 ML DA SOLUÇÃO DE 0,25 MG/ML) IV, PODE REPETIR 1 VEZ APÓS 5 MIN",
-       "ATROPINA 0,3 MG (1,2 ML DA SOLUÇÃO DE 0,25 MG/ML) IO, PODE REPETIR 1 VEZ APÓS 5 MIN"
+       "ATROPINA 0,3 MG (1,2 ML DA SOLUÇÃO DE 0,25 MG/ML) IV, EM BÓLUS, PODE REPETIR APENAS 1 VEZ APÓS 5 MIN",
+       "ATROPINA 0,3 MG (1,2 ML DA SOLUÇÃO DE 0,25 MG/ML) IO, EM BÓLUS, PODE REPETIR APENAS 1 VEZ APÓS 5 MIN"
       ]
      },
      "25 kg, 90 m": {
-      "cartao": "Dose: 0,5 mg | Volume: 2 mL | Frequência: pode repetir 1 vez após 5 min",
+      "cartao": "Dose: 0,5 mg | Volume: 2 mL | Frequência: em bólus, pode repetir apenas 1 vez após 5 min",
       "conduta": [
-       "ATROPINA 0,5 MG (2 ML DA SOLUÇÃO DE 0,25 MG/ML) IV, PODE REPETIR 1 VEZ APÓS 5 MIN",
-       "ATROPINA 0,5 MG (2 ML DA SOLUÇÃO DE 0,25 MG/ML) IO, PODE REPETIR 1 VEZ APÓS 5 MIN"
+       "ATROPINA 0,5 MG (2 ML DA SOLUÇÃO DE 0,25 MG/ML) IV, EM BÓLUS, PODE REPETIR APENAS 1 VEZ APÓS 5 MIN",
+       "ATROPINA 0,5 MG (2 ML DA SOLUÇÃO DE 0,25 MG/ML) IO, EM BÓLUS, PODE REPETIR APENAS 1 VEZ APÓS 5 MIN"
       ]
      },
      "30 kg, 100 m": {
-      "cartao": "Dose: 0,5 mg | Volume: 2 mL | Frequência: pode repetir 1 vez após 5 min",
+      "cartao": "Dose: 0,5 mg | Volume: 2 mL | Frequência: em bólus, pode repetir apenas 1 vez após 5 min",
       "conduta": [
-       "ATROPINA 0,5 MG (2 ML DA SOLUÇÃO DE 0,25 MG/ML) IV, PODE REPETIR 1 VEZ APÓS 5 MIN",
-       "ATROPINA 0,5 MG (2 ML DA SOLUÇÃO DE 0,25 MG/ML) IO, PODE REPETIR 1 VEZ APÓS 5 MIN"
+       "ATROPINA 0,5 MG (2 ML DA SOLUÇÃO DE 0,25 MG/ML) IV, EM BÓLUS, PODE REPETIR APENAS 1 VEZ APÓS 5 MIN",
+       "ATROPINA 0,5 MG (2 ML DA SOLUÇÃO DE 0,25 MG/ML) IO, EM BÓLUS, PODE REPETIR APENAS 1 VEZ APÓS 5 MIN"
       ]
      },
      "15 kg, sem idade": {
-      "cartao": "Dose: 0,3 mg | Volume: 1,2 mL | Frequência: pode repetir 1 vez após 5 min",
+      "cartao": "Dose: 0,3 mg | Volume: 1,2 mL | Frequência: em bólus, pode repetir apenas 1 vez após 5 min",
       "conduta": [
-       "ATROPINA 0,3 MG (1,2 ML DA SOLUÇÃO DE 0,25 MG/ML) IV, PODE REPETIR 1 VEZ APÓS 5 MIN",
-       "ATROPINA 0,3 MG (1,2 ML DA SOLUÇÃO DE 0,25 MG/ML) IO, PODE REPETIR 1 VEZ APÓS 5 MIN"
+       "ATROPINA 0,3 MG (1,2 ML DA SOLUÇÃO DE 0,25 MG/ML) IV, EM BÓLUS, PODE REPETIR APENAS 1 VEZ APÓS 5 MIN",
+       "ATROPINA 0,3 MG (1,2 ML DA SOLUÇÃO DE 0,25 MG/ML) IO, EM BÓLUS, PODE REPETIR APENAS 1 VEZ APÓS 5 MIN"
       ]
      }
     },
     {
      "3 kg, 1 m": {
-      "cartao": "Dose: 0,1 mg | Volume: 0,2 mL | Frequência: pode repetir 1 vez após 5 min",
+      "cartao": "Dose: 0,1 mg | Volume: 0,2 mL | Frequência: em bólus, pode repetir apenas 1 vez após 5 min",
       "conduta": [
-       "ATROPINA 0,1 MG (0,2 ML DA SOLUÇÃO DE 0,5 MG/ML) IV, PODE REPETIR 1 VEZ APÓS 5 MIN",
-       "ATROPINA 0,1 MG (0,2 ML DA SOLUÇÃO DE 0,5 MG/ML) IO, PODE REPETIR 1 VEZ APÓS 5 MIN"
+       "ATROPINA 0,1 MG (0,2 ML DA SOLUÇÃO DE 0,5 MG/ML) IV, EM BÓLUS, PODE REPETIR APENAS 1 VEZ APÓS 5 MIN",
+       "ATROPINA 0,1 MG (0,2 ML DA SOLUÇÃO DE 0,5 MG/ML) IO, EM BÓLUS, PODE REPETIR APENAS 1 VEZ APÓS 5 MIN"
       ]
      },
      "5 kg, 2 m": {
-      "cartao": "Dose: 0,1 mg | Volume: 0,2 mL | Frequência: pode repetir 1 vez após 5 min",
+      "cartao": "Dose: 0,1 mg | Volume: 0,2 mL | Frequência: em bólus, pode repetir apenas 1 vez após 5 min",
       "conduta": [
-       "ATROPINA 0,1 MG (0,2 ML DA SOLUÇÃO DE 0,5 MG/ML) IV, PODE REPETIR 1 VEZ APÓS 5 MIN",
-       "ATROPINA 0,1 MG (0,2 ML DA SOLUÇÃO DE 0,5 MG/ML) IO, PODE REPETIR 1 VEZ APÓS 5 MIN"
+       "ATROPINA 0,1 MG (0,2 ML DA SOLUÇÃO DE 0,5 MG/ML) IV, EM BÓLUS, PODE REPETIR APENAS 1 VEZ APÓS 5 MIN",
+       "ATROPINA 0,1 MG (0,2 ML DA SOLUÇÃO DE 0,5 MG/ML) IO, EM BÓLUS, PODE REPETIR APENAS 1 VEZ APÓS 5 MIN"
       ]
      },
      "15 kg, 48 m": {
-      "cartao": "Dose: 0,3 mg | Volume: 0,6 mL | Frequência: pode repetir 1 vez após 5 min",
+      "cartao": "Dose: 0,3 mg | Volume: 0,6 mL | Frequência: em bólus, pode repetir apenas 1 vez após 5 min",
       "conduta": [
-       "ATROPINA 0,3 MG (0,6 ML DA SOLUÇÃO DE 0,5 MG/ML) IV, PODE REPETIR 1 VEZ APÓS 5 MIN",
-       "ATROPINA 0,3 MG (0,6 ML DA SOLUÇÃO DE 0,5 MG/ML) IO, PODE REPETIR 1 VEZ APÓS 5 MIN"
+       "ATROPINA 0,3 MG (0,6 ML DA SOLUÇÃO DE 0,5 MG/ML) IV, EM BÓLUS, PODE REPETIR APENAS 1 VEZ APÓS 5 MIN",
+       "ATROPINA 0,3 MG (0,6 ML DA SOLUÇÃO DE 0,5 MG/ML) IO, EM BÓLUS, PODE REPETIR APENAS 1 VEZ APÓS 5 MIN"
       ]
      },
      "25 kg, 90 m": {
-      "cartao": "Dose: 0,5 mg | Volume: 1 mL | Frequência: pode repetir 1 vez após 5 min",
+      "cartao": "Dose: 0,5 mg | Volume: 1 mL | Frequência: em bólus, pode repetir apenas 1 vez após 5 min",
       "conduta": [
-       "ATROPINA 0,5 MG (1 ML DA SOLUÇÃO DE 0,5 MG/ML) IV, PODE REPETIR 1 VEZ APÓS 5 MIN",
-       "ATROPINA 0,5 MG (1 ML DA SOLUÇÃO DE 0,5 MG/ML) IO, PODE REPETIR 1 VEZ APÓS 5 MIN"
+       "ATROPINA 0,5 MG (1 ML DA SOLUÇÃO DE 0,5 MG/ML) IV, EM BÓLUS, PODE REPETIR APENAS 1 VEZ APÓS 5 MIN",
+       "ATROPINA 0,5 MG (1 ML DA SOLUÇÃO DE 0,5 MG/ML) IO, EM BÓLUS, PODE REPETIR APENAS 1 VEZ APÓS 5 MIN"
       ]
      },
      "30 kg, 100 m": {
-      "cartao": "Dose: 0,5 mg | Volume: 1 mL | Frequência: pode repetir 1 vez após 5 min",
+      "cartao": "Dose: 0,5 mg | Volume: 1 mL | Frequência: em bólus, pode repetir apenas 1 vez após 5 min",
       "conduta": [
-       "ATROPINA 0,5 MG (1 ML DA SOLUÇÃO DE 0,5 MG/ML) IV, PODE REPETIR 1 VEZ APÓS 5 MIN",
-       "ATROPINA 0,5 MG (1 ML DA SOLUÇÃO DE 0,5 MG/ML) IO, PODE REPETIR 1 VEZ APÓS 5 MIN"
+       "ATROPINA 0,5 MG (1 ML DA SOLUÇÃO DE 0,5 MG/ML) IV, EM BÓLUS, PODE REPETIR APENAS 1 VEZ APÓS 5 MIN",
+       "ATROPINA 0,5 MG (1 ML DA SOLUÇÃO DE 0,5 MG/ML) IO, EM BÓLUS, PODE REPETIR APENAS 1 VEZ APÓS 5 MIN"
       ]
      },
      "15 kg, sem idade": {
-      "cartao": "Dose: 0,3 mg | Volume: 0,6 mL | Frequência: pode repetir 1 vez após 5 min",
+      "cartao": "Dose: 0,3 mg | Volume: 0,6 mL | Frequência: em bólus, pode repetir apenas 1 vez após 5 min",
       "conduta": [
-       "ATROPINA 0,3 MG (0,6 ML DA SOLUÇÃO DE 0,5 MG/ML) IV, PODE REPETIR 1 VEZ APÓS 5 MIN",
-       "ATROPINA 0,3 MG (0,6 ML DA SOLUÇÃO DE 0,5 MG/ML) IO, PODE REPETIR 1 VEZ APÓS 5 MIN"
+       "ATROPINA 0,3 MG (0,6 ML DA SOLUÇÃO DE 0,5 MG/ML) IV, EM BÓLUS, PODE REPETIR APENAS 1 VEZ APÓS 5 MIN",
+       "ATROPINA 0,3 MG (0,6 ML DA SOLUÇÃO DE 0,5 MG/ML) IO, EM BÓLUS, PODE REPETIR APENAS 1 VEZ APÓS 5 MIN"
       ]
      }
     }
@@ -1167,75 +1204,75 @@
    "aps": [
     {
      "4 kg, 2 m": {
-      "cartao": "Dose: 0,4 mg | Volume: 0,13 mL da ampola de 3 mg/mL | Frequência: bólus rápido, seguido de flush de 5–10 mL de SF",
+      "cartao": "Dose: 0,4 mg | Volume: 0,4 mL da solução diluída a 1 mg/mL (1 mL de 3 mg/mL + 2 mL de SF 0,9%) | Frequência: 1ª dose · bólus em 1–2 s, seguido de flush imediato de SF 0,9%",
       "conduta": [
-       "ADENOSINA 0,4 MG (0,13 ML DA SOLUÇÃO DE 3 MG/ML) IV, BÓLUS RÁPIDO, SEGUIDO DE FLUSH DE 5–10 ML DE SF",
-       "ADENOSINA 0,4 MG (0,13 ML DA SOLUÇÃO DE 3 MG/ML) IO, BÓLUS RÁPIDO, SEGUIDO DE FLUSH DE 5–10 ML DE SF"
+       "ADENOSINA 0,4 MG (0,4 ML DA SOLUÇÃO DILUÍDA A 1 MG/ML (1 ML DE 3 MG/ML + 2 ML DE SF 0,9%)) IV, 1ª DOSE EM BÓLUS EM 1–2 S, SEGUIDO DE FLUSH IMEDIATO DE SF 0,9%",
+       "ADENOSINA 0,4 MG (0,4 ML DA SOLUÇÃO DILUÍDA A 1 MG/ML (1 ML DE 3 MG/ML + 2 ML DE SF 0,9%)) IO, 1ª DOSE EM BÓLUS EM 1–2 S, SEGUIDO DE FLUSH IMEDIATO DE SF 0,9%"
       ]
      },
      "15 kg, 48 m": {
-      "cartao": "Dose: 1,5 mg | Volume: 0,5 mL da ampola de 3 mg/mL | Frequência: bólus rápido, seguido de flush de 5–10 mL de SF",
+      "cartao": "Dose: 1,5 mg | Volume: 0,5 mL da ampola de 3 mg/mL, sem diluir | Frequência: 1ª dose · bólus em 1–2 s, seguido de flush imediato de SF 0,9%",
       "conduta": [
-       "ADENOSINA 1,5 MG (0,5 ML DA SOLUÇÃO DE 3 MG/ML) IV, BÓLUS RÁPIDO, SEGUIDO DE FLUSH DE 5–10 ML DE SF",
-       "ADENOSINA 1,5 MG (0,5 ML DA SOLUÇÃO DE 3 MG/ML) IO, BÓLUS RÁPIDO, SEGUIDO DE FLUSH DE 5–10 ML DE SF"
+       "ADENOSINA 1,5 MG (0,5 ML DA AMPOLA DE 3 MG/ML, SEM DILUIR) IV, 1ª DOSE EM BÓLUS EM 1–2 S, SEGUIDO DE FLUSH IMEDIATO DE SF 0,9%",
+       "ADENOSINA 1,5 MG (0,5 ML DA AMPOLA DE 3 MG/ML, SEM DILUIR) IO, 1ª DOSE EM BÓLUS EM 1–2 S, SEGUIDO DE FLUSH IMEDIATO DE SF 0,9%"
       ]
      },
      "60 kg, 150 m": {
-      "cartao": "Dose: 6 mg | Volume: 2 mL da ampola de 3 mg/mL | Frequência: bólus rápido, seguido de flush de 5–10 mL de SF",
+      "cartao": "Dose: 6 mg | Volume: 2 mL da ampola de 3 mg/mL, sem diluir | Frequência: 1ª dose · bólus em 1–2 s, seguido de flush imediato de SF 0,9%",
       "conduta": [
-       "ADENOSINA 6 MG (2 ML DA SOLUÇÃO DE 3 MG/ML) IV, BÓLUS RÁPIDO, SEGUIDO DE FLUSH DE 5–10 ML DE SF",
-       "ADENOSINA 6 MG (2 ML DA SOLUÇÃO DE 3 MG/ML) IO, BÓLUS RÁPIDO, SEGUIDO DE FLUSH DE 5–10 ML DE SF"
+       "ADENOSINA 6 MG (2 ML DA AMPOLA DE 3 MG/ML, SEM DILUIR) IV, 1ª DOSE EM BÓLUS EM 1–2 S, SEGUIDO DE FLUSH IMEDIATO DE SF 0,9%",
+       "ADENOSINA 6 MG (2 ML DA AMPOLA DE 3 MG/ML, SEM DILUIR) IO, 1ª DOSE EM BÓLUS EM 1–2 S, SEGUIDO DE FLUSH IMEDIATO DE SF 0,9%"
       ]
      },
      "70 kg, 170 m": {
-      "cartao": "Dose: 6 mg | Volume: 2 mL da ampola de 3 mg/mL | Frequência: bólus rápido, seguido de flush de 5–10 mL de SF",
+      "cartao": "Dose: 6 mg | Volume: 2 mL da ampola de 3 mg/mL, sem diluir | Frequência: 1ª dose · bólus em 1–2 s, seguido de flush imediato de SF 0,9%",
       "conduta": [
-       "ADENOSINA 6 MG (2 ML DA SOLUÇÃO DE 3 MG/ML) IV, BÓLUS RÁPIDO, SEGUIDO DE FLUSH DE 5–10 ML DE SF",
-       "ADENOSINA 6 MG (2 ML DA SOLUÇÃO DE 3 MG/ML) IO, BÓLUS RÁPIDO, SEGUIDO DE FLUSH DE 5–10 ML DE SF"
+       "ADENOSINA 6 MG (2 ML DA AMPOLA DE 3 MG/ML, SEM DILUIR) IV, 1ª DOSE EM BÓLUS EM 1–2 S, SEGUIDO DE FLUSH IMEDIATO DE SF 0,9%",
+       "ADENOSINA 6 MG (2 ML DA AMPOLA DE 3 MG/ML, SEM DILUIR) IO, 1ª DOSE EM BÓLUS EM 1–2 S, SEGUIDO DE FLUSH IMEDIATO DE SF 0,9%"
       ]
      },
      "15 kg, sem idade": {
-      "cartao": "Dose: 1,5 mg | Volume: 0,5 mL da ampola de 3 mg/mL | Frequência: bólus rápido, seguido de flush de 5–10 mL de SF",
+      "cartao": "Dose: 1,5 mg | Volume: 0,5 mL da ampola de 3 mg/mL, sem diluir | Frequência: 1ª dose · bólus em 1–2 s, seguido de flush imediato de SF 0,9%",
       "conduta": [
-       "ADENOSINA 1,5 MG (0,5 ML DA SOLUÇÃO DE 3 MG/ML) IV, BÓLUS RÁPIDO, SEGUIDO DE FLUSH DE 5–10 ML DE SF",
-       "ADENOSINA 1,5 MG (0,5 ML DA SOLUÇÃO DE 3 MG/ML) IO, BÓLUS RÁPIDO, SEGUIDO DE FLUSH DE 5–10 ML DE SF"
+       "ADENOSINA 1,5 MG (0,5 ML DA AMPOLA DE 3 MG/ML, SEM DILUIR) IV, 1ª DOSE EM BÓLUS EM 1–2 S, SEGUIDO DE FLUSH IMEDIATO DE SF 0,9%",
+       "ADENOSINA 1,5 MG (0,5 ML DA AMPOLA DE 3 MG/ML, SEM DILUIR) IO, 1ª DOSE EM BÓLUS EM 1–2 S, SEGUIDO DE FLUSH IMEDIATO DE SF 0,9%"
       ]
      }
     },
     {
      "4 kg, 2 m": {
-      "cartao": "Dose: 0,8 mg | Volume: 0,27 mL da ampola de 3 mg/mL | Frequência: bólus rápido, seguido de flush de 5–10 mL de SF",
+      "cartao": "Dose: 0,8 mg | Volume: 0,2667 mL da ampola de 3 mg/mL, sem diluir | Frequência: 2ª dose, só se persistir · bólus em 1–2 s, seguido de flush imediato de SF 0,9%",
       "conduta": [
-       "ADENOSINA 0,8 MG (0,27 ML DA SOLUÇÃO DE 3 MG/ML) IV, BÓLUS RÁPIDO, SEGUIDO DE FLUSH DE 5–10 ML DE SF",
-       "ADENOSINA 0,8 MG (0,27 ML DA SOLUÇÃO DE 3 MG/ML) IO, BÓLUS RÁPIDO, SEGUIDO DE FLUSH DE 5–10 ML DE SF"
+       "ADENOSINA 0,8 MG (0,2667 ML DA AMPOLA DE 3 MG/ML, SEM DILUIR) IV, 2ª DOSE, SÓ SE PERSISTIR EM BÓLUS EM 1–2 S, SEGUIDO DE FLUSH IMEDIATO DE SF 0,9%",
+       "ADENOSINA 0,8 MG (0,2667 ML DA AMPOLA DE 3 MG/ML, SEM DILUIR) IO, 2ª DOSE, SÓ SE PERSISTIR EM BÓLUS EM 1–2 S, SEGUIDO DE FLUSH IMEDIATO DE SF 0,9%"
       ]
      },
      "15 kg, 48 m": {
-      "cartao": "Dose: 3 mg | Volume: 1 mL da ampola de 3 mg/mL | Frequência: bólus rápido, seguido de flush de 5–10 mL de SF",
+      "cartao": "Dose: 3 mg | Volume: 1 mL da ampola de 3 mg/mL, sem diluir | Frequência: 2ª dose, só se persistir · bólus em 1–2 s, seguido de flush imediato de SF 0,9%",
       "conduta": [
-       "ADENOSINA 3 MG (1 ML DA SOLUÇÃO DE 3 MG/ML) IV, BÓLUS RÁPIDO, SEGUIDO DE FLUSH DE 5–10 ML DE SF",
-       "ADENOSINA 3 MG (1 ML DA SOLUÇÃO DE 3 MG/ML) IO, BÓLUS RÁPIDO, SEGUIDO DE FLUSH DE 5–10 ML DE SF"
+       "ADENOSINA 3 MG (1 ML DA AMPOLA DE 3 MG/ML, SEM DILUIR) IV, 2ª DOSE, SÓ SE PERSISTIR EM BÓLUS EM 1–2 S, SEGUIDO DE FLUSH IMEDIATO DE SF 0,9%",
+       "ADENOSINA 3 MG (1 ML DA AMPOLA DE 3 MG/ML, SEM DILUIR) IO, 2ª DOSE, SÓ SE PERSISTIR EM BÓLUS EM 1–2 S, SEGUIDO DE FLUSH IMEDIATO DE SF 0,9%"
       ]
      },
      "60 kg, 150 m": {
-      "cartao": "Dose: 12 mg | Volume: 4 mL da ampola de 3 mg/mL | Frequência: bólus rápido, seguido de flush de 5–10 mL de SF",
+      "cartao": "Dose: 12 mg | Volume: 4 mL da ampola de 3 mg/mL, sem diluir | Frequência: 2ª dose, só se persistir · bólus em 1–2 s, seguido de flush imediato de SF 0,9%",
       "conduta": [
-       "ADENOSINA 12 MG (4 ML DA SOLUÇÃO DE 3 MG/ML) IV, BÓLUS RÁPIDO, SEGUIDO DE FLUSH DE 5–10 ML DE SF",
-       "ADENOSINA 12 MG (4 ML DA SOLUÇÃO DE 3 MG/ML) IO, BÓLUS RÁPIDO, SEGUIDO DE FLUSH DE 5–10 ML DE SF"
+       "ADENOSINA 12 MG (4 ML DA AMPOLA DE 3 MG/ML, SEM DILUIR) IV, 2ª DOSE, SÓ SE PERSISTIR EM BÓLUS EM 1–2 S, SEGUIDO DE FLUSH IMEDIATO DE SF 0,9%",
+       "ADENOSINA 12 MG (4 ML DA AMPOLA DE 3 MG/ML, SEM DILUIR) IO, 2ª DOSE, SÓ SE PERSISTIR EM BÓLUS EM 1–2 S, SEGUIDO DE FLUSH IMEDIATO DE SF 0,9%"
       ]
      },
      "70 kg, 170 m": {
-      "cartao": "Dose: 12 mg | Volume: 4 mL da ampola de 3 mg/mL | Frequência: bólus rápido, seguido de flush de 5–10 mL de SF",
+      "cartao": "Dose: 12 mg | Volume: 4 mL da ampola de 3 mg/mL, sem diluir | Frequência: 2ª dose, só se persistir · bólus em 1–2 s, seguido de flush imediato de SF 0,9%",
       "conduta": [
-       "ADENOSINA 12 MG (4 ML DA SOLUÇÃO DE 3 MG/ML) IV, BÓLUS RÁPIDO, SEGUIDO DE FLUSH DE 5–10 ML DE SF",
-       "ADENOSINA 12 MG (4 ML DA SOLUÇÃO DE 3 MG/ML) IO, BÓLUS RÁPIDO, SEGUIDO DE FLUSH DE 5–10 ML DE SF"
+       "ADENOSINA 12 MG (4 ML DA AMPOLA DE 3 MG/ML, SEM DILUIR) IV, 2ª DOSE, SÓ SE PERSISTIR EM BÓLUS EM 1–2 S, SEGUIDO DE FLUSH IMEDIATO DE SF 0,9%",
+       "ADENOSINA 12 MG (4 ML DA AMPOLA DE 3 MG/ML, SEM DILUIR) IO, 2ª DOSE, SÓ SE PERSISTIR EM BÓLUS EM 1–2 S, SEGUIDO DE FLUSH IMEDIATO DE SF 0,9%"
       ]
      },
      "15 kg, sem idade": {
-      "cartao": "Dose: 3 mg | Volume: 1 mL da ampola de 3 mg/mL | Frequência: bólus rápido, seguido de flush de 5–10 mL de SF",
+      "cartao": "Dose: 3 mg | Volume: 1 mL da ampola de 3 mg/mL, sem diluir | Frequência: 2ª dose, só se persistir · bólus em 1–2 s, seguido de flush imediato de SF 0,9%",
       "conduta": [
-       "ADENOSINA 3 MG (1 ML DA SOLUÇÃO DE 3 MG/ML) IV, BÓLUS RÁPIDO, SEGUIDO DE FLUSH DE 5–10 ML DE SF",
-       "ADENOSINA 3 MG (1 ML DA SOLUÇÃO DE 3 MG/ML) IO, BÓLUS RÁPIDO, SEGUIDO DE FLUSH DE 5–10 ML DE SF"
+       "ADENOSINA 3 MG (1 ML DA AMPOLA DE 3 MG/ML, SEM DILUIR) IV, 2ª DOSE, SÓ SE PERSISTIR EM BÓLUS EM 1–2 S, SEGUIDO DE FLUSH IMEDIATO DE SF 0,9%",
+       "ADENOSINA 3 MG (1 ML DA AMPOLA DE 3 MG/ML, SEM DILUIR) IO, 2ª DOSE, SÓ SE PERSISTIR EM BÓLUS EM 1–2 S, SEGUIDO DE FLUSH IMEDIATO DE SF 0,9%"
       ]
      }
     }
@@ -1250,45 +1287,45 @@
    "aps": [
     {
      "4 kg, 2 m": {
-      "cartao": "Dose: 20 mg | Volume: 0,4 mL | Frequência: em bólus; até 3 doses no total, a 2ª e a 3ª com máx. 150 mg cada",
+      "cartao": "Dose: 20 mg · 1ª dose | Volume: 0,4 mL da ampola de 50 mg/mL | 2ª e 3ª doses: 20 mg (0,4 mL da ampola de 50 mg/mL) por repetição se refratária | Frequência: 1ª dose em bólus. Se refratária, até 2 repetições, cada uma com máximo de 150 mg",
       "conduta": [
-       "AMIODARONA 20 MG (0,4 ML DA SOLUÇÃO DE 50 MG/ML) IV, EM BÓLUS; ATÉ 3 DOSES NO TOTAL, A 2ª E A 3ª COM MÁX. 150 MG CADA",
-       "AMIODARONA 20 MG (0,4 ML DA SOLUÇÃO DE 50 MG/ML) IO, EM BÓLUS; ATÉ 3 DOSES NO TOTAL, A 2ª E A 3ª COM MÁX. 150 MG CADA"
+       "AMIODARONA NA PCR, 1ª DOSE 20 MG (0,4 ML DA AMPOLA DE 50 MG/ML) IV EM BÓLUS. REAVALIAR. ATÉ 2 REPETIÇÕES DE 20 MG (0,4 ML DA AMPOLA DE 50 MG/ML) POR REPETIÇÃO SE REFRATÁRIA. CONFERIR PREPARO LOCAL ANTES DO USO",
+       "AMIODARONA NA PCR, 1ª DOSE 20 MG (0,4 ML DA AMPOLA DE 50 MG/ML) IO EM BÓLUS. REAVALIAR. ATÉ 2 REPETIÇÕES DE 20 MG (0,4 ML DA AMPOLA DE 50 MG/ML) POR REPETIÇÃO SE REFRATÁRIA. CONFERIR PREPARO LOCAL ANTES DO USO"
       ]
      },
      "15 kg, 48 m": {
-      "cartao": "Dose: 75 mg | Volume: 1,5 mL | Frequência: em bólus; até 3 doses no total, a 2ª e a 3ª com máx. 150 mg cada",
+      "cartao": "Dose: 75 mg · 1ª dose | Volume: 1,5 mL da ampola de 50 mg/mL | 2ª e 3ª doses: 75 mg (1,5 mL da ampola de 50 mg/mL) por repetição se refratária | Frequência: 1ª dose em bólus. Se refratária, até 2 repetições, cada uma com máximo de 150 mg",
       "conduta": [
-       "AMIODARONA 75 MG (1,5 ML DA SOLUÇÃO DE 50 MG/ML) IV, EM BÓLUS; ATÉ 3 DOSES NO TOTAL, A 2ª E A 3ª COM MÁX. 150 MG CADA",
-       "AMIODARONA 75 MG (1,5 ML DA SOLUÇÃO DE 50 MG/ML) IO, EM BÓLUS; ATÉ 3 DOSES NO TOTAL, A 2ª E A 3ª COM MÁX. 150 MG CADA"
+       "AMIODARONA NA PCR, 1ª DOSE 75 MG (1,5 ML DA AMPOLA DE 50 MG/ML) IV EM BÓLUS. REAVALIAR. ATÉ 2 REPETIÇÕES DE 75 MG (1,5 ML DA AMPOLA DE 50 MG/ML) POR REPETIÇÃO SE REFRATÁRIA. CONFERIR PREPARO LOCAL ANTES DO USO",
+       "AMIODARONA NA PCR, 1ª DOSE 75 MG (1,5 ML DA AMPOLA DE 50 MG/ML) IO EM BÓLUS. REAVALIAR. ATÉ 2 REPETIÇÕES DE 75 MG (1,5 ML DA AMPOLA DE 50 MG/ML) POR REPETIÇÃO SE REFRATÁRIA. CONFERIR PREPARO LOCAL ANTES DO USO"
       ]
      },
      "30 kg, 100 m": {
-      "cartao": "Dose: 150 mg | Volume: 3 mL | Frequência: em bólus; até 3 doses no total, a 2ª e a 3ª com máx. 150 mg cada",
+      "cartao": "Dose: 150 mg · 1ª dose | Volume: 3 mL da ampola de 50 mg/mL | 2ª e 3ª doses: 150 mg (3 mL da ampola de 50 mg/mL) por repetição se refratária | Frequência: 1ª dose em bólus. Se refratária, até 2 repetições, cada uma com máximo de 150 mg",
       "conduta": [
-       "AMIODARONA 150 MG (3 ML DA SOLUÇÃO DE 50 MG/ML) IV, EM BÓLUS; ATÉ 3 DOSES NO TOTAL, A 2ª E A 3ª COM MÁX. 150 MG CADA",
-       "AMIODARONA 150 MG (3 ML DA SOLUÇÃO DE 50 MG/ML) IO, EM BÓLUS; ATÉ 3 DOSES NO TOTAL, A 2ª E A 3ª COM MÁX. 150 MG CADA"
+       "AMIODARONA NA PCR, 1ª DOSE 150 MG (3 ML DA AMPOLA DE 50 MG/ML) IV EM BÓLUS. REAVALIAR. ATÉ 2 REPETIÇÕES DE 150 MG (3 ML DA AMPOLA DE 50 MG/ML) POR REPETIÇÃO SE REFRATÁRIA. CONFERIR PREPARO LOCAL ANTES DO USO",
+       "AMIODARONA NA PCR, 1ª DOSE 150 MG (3 ML DA AMPOLA DE 50 MG/ML) IO EM BÓLUS. REAVALIAR. ATÉ 2 REPETIÇÕES DE 150 MG (3 ML DA AMPOLA DE 50 MG/ML) POR REPETIÇÃO SE REFRATÁRIA. CONFERIR PREPARO LOCAL ANTES DO USO"
       ]
      },
      "60 kg, 150 m": {
-      "cartao": "Dose: 300 mg | Volume: 6 mL | Frequência: em bólus; até 3 doses no total, a 2ª e a 3ª com máx. 150 mg cada",
+      "cartao": "Dose: 300 mg · 1ª dose | Volume: 6 mL da ampola de 50 mg/mL | 2ª e 3ª doses: 150 mg (3 mL da ampola de 50 mg/mL) por repetição se refratária | Frequência: 1ª dose em bólus. Se refratária, até 2 repetições, cada uma com máximo de 150 mg",
       "conduta": [
-       "AMIODARONA 300 MG (6 ML DA SOLUÇÃO DE 50 MG/ML) IV, EM BÓLUS; ATÉ 3 DOSES NO TOTAL, A 2ª E A 3ª COM MÁX. 150 MG CADA",
-       "AMIODARONA 300 MG (6 ML DA SOLUÇÃO DE 50 MG/ML) IO, EM BÓLUS; ATÉ 3 DOSES NO TOTAL, A 2ª E A 3ª COM MÁX. 150 MG CADA"
+       "AMIODARONA NA PCR, 1ª DOSE 300 MG (6 ML DA AMPOLA DE 50 MG/ML) IV EM BÓLUS. REAVALIAR. ATÉ 2 REPETIÇÕES DE 150 MG (3 ML DA AMPOLA DE 50 MG/ML) POR REPETIÇÃO SE REFRATÁRIA. CONFERIR PREPARO LOCAL ANTES DO USO",
+       "AMIODARONA NA PCR, 1ª DOSE 300 MG (6 ML DA AMPOLA DE 50 MG/ML) IO EM BÓLUS. REAVALIAR. ATÉ 2 REPETIÇÕES DE 150 MG (3 ML DA AMPOLA DE 50 MG/ML) POR REPETIÇÃO SE REFRATÁRIA. CONFERIR PREPARO LOCAL ANTES DO USO"
       ]
      },
      "70 kg, 170 m": {
-      "cartao": "Dose: 300 mg | Volume: 6 mL | Frequência: em bólus; até 3 doses no total, a 2ª e a 3ª com máx. 150 mg cada",
+      "cartao": "Dose: 300 mg · 1ª dose | Volume: 6 mL da ampola de 50 mg/mL | 2ª e 3ª doses: 150 mg (3 mL da ampola de 50 mg/mL) por repetição se refratária | Frequência: 1ª dose em bólus. Se refratária, até 2 repetições, cada uma com máximo de 150 mg",
       "conduta": [
-       "AMIODARONA 300 MG (6 ML DA SOLUÇÃO DE 50 MG/ML) IV, EM BÓLUS; ATÉ 3 DOSES NO TOTAL, A 2ª E A 3ª COM MÁX. 150 MG CADA",
-       "AMIODARONA 300 MG (6 ML DA SOLUÇÃO DE 50 MG/ML) IO, EM BÓLUS; ATÉ 3 DOSES NO TOTAL, A 2ª E A 3ª COM MÁX. 150 MG CADA"
+       "AMIODARONA NA PCR, 1ª DOSE 300 MG (6 ML DA AMPOLA DE 50 MG/ML) IV EM BÓLUS. REAVALIAR. ATÉ 2 REPETIÇÕES DE 150 MG (3 ML DA AMPOLA DE 50 MG/ML) POR REPETIÇÃO SE REFRATÁRIA. CONFERIR PREPARO LOCAL ANTES DO USO",
+       "AMIODARONA NA PCR, 1ª DOSE 300 MG (6 ML DA AMPOLA DE 50 MG/ML) IO EM BÓLUS. REAVALIAR. ATÉ 2 REPETIÇÕES DE 150 MG (3 ML DA AMPOLA DE 50 MG/ML) POR REPETIÇÃO SE REFRATÁRIA. CONFERIR PREPARO LOCAL ANTES DO USO"
       ]
      },
      "15 kg, sem idade": {
-      "cartao": "Dose: 75 mg | Volume: 1,5 mL | Frequência: em bólus; até 3 doses no total, a 2ª e a 3ª com máx. 150 mg cada",
+      "cartao": "Dose: 75 mg · 1ª dose | Volume: 1,5 mL da ampola de 50 mg/mL | 2ª e 3ª doses: 75 mg (1,5 mL da ampola de 50 mg/mL) por repetição se refratária | Frequência: 1ª dose em bólus. Se refratária, até 2 repetições, cada uma com máximo de 150 mg",
       "conduta": [
-       "AMIODARONA 75 MG (1,5 ML DA SOLUÇÃO DE 50 MG/ML) IV, EM BÓLUS; ATÉ 3 DOSES NO TOTAL, A 2ª E A 3ª COM MÁX. 150 MG CADA",
-       "AMIODARONA 75 MG (1,5 ML DA SOLUÇÃO DE 50 MG/ML) IO, EM BÓLUS; ATÉ 3 DOSES NO TOTAL, A 2ª E A 3ª COM MÁX. 150 MG CADA"
+       "AMIODARONA NA PCR, 1ª DOSE 75 MG (1,5 ML DA AMPOLA DE 50 MG/ML) IV EM BÓLUS. REAVALIAR. ATÉ 2 REPETIÇÕES DE 75 MG (1,5 ML DA AMPOLA DE 50 MG/ML) POR REPETIÇÃO SE REFRATÁRIA. CONFERIR PREPARO LOCAL ANTES DO USO",
+       "AMIODARONA NA PCR, 1ª DOSE 75 MG (1,5 ML DA AMPOLA DE 50 MG/ML) IO EM BÓLUS. REAVALIAR. ATÉ 2 REPETIÇÕES DE 75 MG (1,5 ML DA AMPOLA DE 50 MG/ML) POR REPETIÇÃO SE REFRATÁRIA. CONFERIR PREPARO LOCAL ANTES DO USO"
       ]
      }
     }
@@ -1296,50 +1333,45 @@
   },
   "Naloxona": {
    "cat": "Emergência",
-   "via": "IV / IM / IO",
+   "via": "IV / IM",
    "idadeMin": null,
    "tags": [],
    "apres": "Ampola 0,4 mg/mL (1 mL)",
    "aps": [
     {
      "4 kg, 2 m": {
-      "cartao": "Dose: 0,4 mg | Volume: 1 mL | Frequência: repetir a cada 2–3 min, se preciso",
+      "cartao": "Dose IV: 0,4 mg | Volume IV: 1 mL | Frequência IV: em 30 s, reavaliar ventilação em 2–3 min | Dose IM: 0,4 mg | Volume IM: 1 mL | Frequência IM: somente se IV não for possível, em doses divididas conforme bula. Volume total, conferir sítios e reavaliar em 2–3 min",
       "conduta": [
-       "NALOXONA 0,4 MG (1 ML DA SOLUÇÃO DE 0,4 MG/ML) IV, REPETIR A CADA 2–3 MIN, SE PRECISO",
-       "NALOXONA 0,4 MG (1 ML DA SOLUÇÃO DE 0,4 MG/ML) IM, REPETIR A CADA 2–3 MIN, SE PRECISO",
-       "NALOXONA 0,4 MG (1 ML DA SOLUÇÃO DE 0,4 MG/ML) IO, REPETIR A CADA 2–3 MIN, SE PRECISO"
+       "NALOXONA 0,4 MG (1 ML DA SOLUÇÃO DE 0,4 MG/ML) IV, EM 30 S, REAVALIAR VENTILAÇÃO EM 2–3 MIN",
+       "NALOXONA 0,4 MG (1 ML DA SOLUÇÃO DE 0,4 MG/ML) IM, SOMENTE SE IV NÃO FOR POSSÍVEL, EM DOSES DIVIDIDAS CONFORME BULA. VOLUME TOTAL, CONFERIR SÍTIOS E REAVALIAR EM 2–3 MIN"
       ]
      },
      "15 kg, 48 m": {
-      "cartao": "Dose: 1,5 mg | Volume: 3,8 mL | Frequência: repetir a cada 2–3 min, se preciso",
+      "cartao": "Dose IV: 1,5 mg | Volume IV: 3,75 mL | Frequência IV: em 30 s, reavaliar ventilação em 2–3 min | Dose IM: 1,5 mg | Volume IM: 3,75 mL | Frequência IM: somente se IV não for possível, em doses divididas conforme bula. Volume total, conferir sítios e reavaliar em 2–3 min",
       "conduta": [
-       "NALOXONA 1,5 MG (3,8 ML DA SOLUÇÃO DE 0,4 MG/ML) IV, REPETIR A CADA 2–3 MIN, SE PRECISO",
-       "NALOXONA 1,5 MG (3,8 ML DA SOLUÇÃO DE 0,4 MG/ML) IM, REPETIR A CADA 2–3 MIN, SE PRECISO",
-       "NALOXONA 1,5 MG (3,8 ML DA SOLUÇÃO DE 0,4 MG/ML) IO, REPETIR A CADA 2–3 MIN, SE PRECISO"
+       "NALOXONA 1,5 MG (3,75 ML DA SOLUÇÃO DE 0,4 MG/ML) IV, EM 30 S, REAVALIAR VENTILAÇÃO EM 2–3 MIN",
+       "NALOXONA 1,5 MG (3,75 ML DA SOLUÇÃO DE 0,4 MG/ML) IM, SOMENTE SE IV NÃO FOR POSSÍVEL, EM DOSES DIVIDIDAS CONFORME BULA. VOLUME TOTAL, CONFERIR SÍTIOS E REAVALIAR EM 2–3 MIN"
       ]
      },
      "20 kg, 60 m": {
-      "cartao": "Dose: 2 mg | Volume: 5 mL | Frequência: repetir a cada 2–3 min, se preciso",
+      "cartao": "Dose IV: 2 mg | Volume IV: 5 mL | Frequência IV: em 30 s, reavaliar ventilação em 2–3 min | Dose IM: 2 mg | Volume IM: 5 mL | Frequência IM: somente se IV não for possível, em doses divididas conforme bula. Volume total, conferir sítios e reavaliar em 2–3 min",
       "conduta": [
-       "NALOXONA 2 MG (5 ML DA SOLUÇÃO DE 0,4 MG/ML) IV, REPETIR A CADA 2–3 MIN, SE PRECISO",
-       "NALOXONA 2 MG (5 ML DA SOLUÇÃO DE 0,4 MG/ML) IM, REPETIR A CADA 2–3 MIN, SE PRECISO",
-       "NALOXONA 2 MG (5 ML DA SOLUÇÃO DE 0,4 MG/ML) IO, REPETIR A CADA 2–3 MIN, SE PRECISO"
+       "NALOXONA 2 MG (5 ML DA SOLUÇÃO DE 0,4 MG/ML) IV, EM 30 S, REAVALIAR VENTILAÇÃO EM 2–3 MIN",
+       "NALOXONA 2 MG (5 ML DA SOLUÇÃO DE 0,4 MG/ML) IM, SOMENTE SE IV NÃO FOR POSSÍVEL, EM DOSES DIVIDIDAS CONFORME BULA. VOLUME TOTAL, CONFERIR SÍTIOS E REAVALIAR EM 2–3 MIN"
       ]
      },
      "70 kg, 170 m": {
-      "cartao": "Dose: 2 mg | Volume: 5 mL | Frequência: repetir a cada 2–3 min, se preciso",
+      "cartao": "Dose IV: 2 mg | Volume IV: 5 mL | Frequência IV: em 30 s, reavaliar ventilação em 2–3 min | Dose IM: 2 mg | Volume IM: 5 mL | Frequência IM: somente se IV não for possível, em doses divididas conforme bula. Volume total, conferir sítios e reavaliar em 2–3 min",
       "conduta": [
-       "NALOXONA 2 MG (5 ML DA SOLUÇÃO DE 0,4 MG/ML) IV, REPETIR A CADA 2–3 MIN, SE PRECISO",
-       "NALOXONA 2 MG (5 ML DA SOLUÇÃO DE 0,4 MG/ML) IM, REPETIR A CADA 2–3 MIN, SE PRECISO",
-       "NALOXONA 2 MG (5 ML DA SOLUÇÃO DE 0,4 MG/ML) IO, REPETIR A CADA 2–3 MIN, SE PRECISO"
+       "NALOXONA 2 MG (5 ML DA SOLUÇÃO DE 0,4 MG/ML) IV, EM 30 S, REAVALIAR VENTILAÇÃO EM 2–3 MIN",
+       "NALOXONA 2 MG (5 ML DA SOLUÇÃO DE 0,4 MG/ML) IM, SOMENTE SE IV NÃO FOR POSSÍVEL, EM DOSES DIVIDIDAS CONFORME BULA. VOLUME TOTAL, CONFERIR SÍTIOS E REAVALIAR EM 2–3 MIN"
       ]
      },
      "15 kg, sem idade": {
-      "cartao": "Dose: 1,5 mg | Volume: 3,8 mL | Frequência: repetir a cada 2–3 min, se preciso",
+      "cartao": "Dose IV: 1,5 mg | Volume IV: 3,75 mL | Frequência IV: em 30 s, reavaliar ventilação em 2–3 min | Dose IM: 1,5 mg | Volume IM: 3,75 mL | Frequência IM: somente se IV não for possível, em doses divididas conforme bula. Volume total, conferir sítios e reavaliar em 2–3 min",
       "conduta": [
-       "NALOXONA 1,5 MG (3,8 ML DA SOLUÇÃO DE 0,4 MG/ML) IV, REPETIR A CADA 2–3 MIN, SE PRECISO",
-       "NALOXONA 1,5 MG (3,8 ML DA SOLUÇÃO DE 0,4 MG/ML) IM, REPETIR A CADA 2–3 MIN, SE PRECISO",
-       "NALOXONA 1,5 MG (3,8 ML DA SOLUÇÃO DE 0,4 MG/ML) IO, REPETIR A CADA 2–3 MIN, SE PRECISO"
+       "NALOXONA 1,5 MG (3,75 ML DA SOLUÇÃO DE 0,4 MG/ML) IV, EM 30 S, REAVALIAR VENTILAÇÃO EM 2–3 MIN",
+       "NALOXONA 1,5 MG (3,75 ML DA SOLUÇÃO DE 0,4 MG/ML) IM, SOMENTE SE IV NÃO FOR POSSÍVEL, EM DOSES DIVIDIDAS CONFORME BULA. VOLUME TOTAL, CONFERIR SÍTIOS E REAVALIAR EM 2–3 MIN"
       ]
      }
     }
@@ -1348,41 +1380,39 @@
   "Flumazenil": {
    "cat": "Emergência",
    "via": "IV",
-   "idadeMin": 12,
+   "idadeMin": 13,
    "tags": [],
    "apres": "Ampola 0,5 mg/5 mL (0,1 mg/mL)",
    "aps": [
     {
      "8 kg, 11 m": {
-      "cartao": "Dose: 0,08 mg | Volume: 0,8 mL | Frequência: em 15 s; repetir a cada 1 min até 0,05 mg/kg ou 1 mg no total",
+      "cartao": "Apresentação: Fora da faixa deste esquema.",
       "conduta": []
      },
      "8 kg, 12 m": {
-      "cartao": "Dose: 0,08 mg | Volume: 0,8 mL | Frequência: em 15 s; repetir a cada 1 min até 0,05 mg/kg ou 1 mg no total",
-      "conduta": [
-       "FLUMAZENIL 0,08 MG (0,8 ML DA SOLUÇÃO DE 0,1 MG/ML) IV, EM 15 S; REPETIR A CADA 1 MIN ATÉ 0,05 MG/KG OU 1 MG NO TOTAL"
-      ]
+      "cartao": "Apresentação: Fora da faixa deste esquema.",
+      "conduta": []
      },
      "15 kg, 48 m": {
-      "cartao": "Dose: 0,15 mg | Volume: 1,5 mL | Frequência: em 15 s; repetir a cada 1 min até 0,05 mg/kg ou 1 mg no total",
+      "cartao": "Dose: 0,15 mg | Volume: 1,5 mL | Frequência: em 15 s, aguardar 45 s. Se necessário repetir em intervalos de 60 s até o menor de 0,05 mg/kg ou 1 mg no total",
       "conduta": [
-       "FLUMAZENIL 0,15 MG (1,5 ML DA SOLUÇÃO DE 0,1 MG/ML) IV, EM 15 S; REPETIR A CADA 1 MIN ATÉ 0,05 MG/KG OU 1 MG NO TOTAL"
+       "FLUMAZENIL 0,15 MG (1,5 ML DA SOLUÇÃO DE 0,1 MG/ML) IV, EM 15 S, AGUARDAR 45 S. SE NECESSÁRIO REPETIR EM INTERVALOS DE 60 S ATÉ O MENOR DE 0,05 MG/KG OU 1 MG NO TOTAL"
       ]
      },
      "20 kg, 60 m": {
-      "cartao": "Dose: 0,2 mg | Volume: 2 mL | Frequência: em 15 s; repetir a cada 1 min até 0,05 mg/kg ou 1 mg no total",
+      "cartao": "Dose: 0,2 mg | Volume: 2 mL | Frequência: em 15 s, aguardar 45 s. Se necessário repetir em intervalos de 60 s até o menor de 0,05 mg/kg ou 1 mg no total",
       "conduta": [
-       "FLUMAZENIL 0,2 MG (2 ML DA SOLUÇÃO DE 0,1 MG/ML) IV, EM 15 S; REPETIR A CADA 1 MIN ATÉ 0,05 MG/KG OU 1 MG NO TOTAL"
+       "FLUMAZENIL 0,2 MG (2 ML DA SOLUÇÃO DE 0,1 MG/ML) IV, EM 15 S, AGUARDAR 45 S. SE NECESSÁRIO REPETIR EM INTERVALOS DE 60 S ATÉ O MENOR DE 0,05 MG/KG OU 1 MG NO TOTAL"
       ]
      },
      "70 kg, 170 m": {
-      "cartao": "Dose: 0,2 mg | Volume: 2 mL | Frequência: em 15 s; repetir a cada 1 min até 0,05 mg/kg ou 1 mg no total",
+      "cartao": "Dose: 0,2 mg | Volume: 2 mL | Frequência: em 15 s, aguardar 45 s. Se necessário repetir em intervalos de 60 s até o menor de 0,05 mg/kg ou 1 mg no total",
       "conduta": [
-       "FLUMAZENIL 0,2 MG (2 ML DA SOLUÇÃO DE 0,1 MG/ML) IV, EM 15 S; REPETIR A CADA 1 MIN ATÉ 0,05 MG/KG OU 1 MG NO TOTAL"
+       "FLUMAZENIL 0,2 MG (2 ML DA SOLUÇÃO DE 0,1 MG/ML) IV, EM 15 S, AGUARDAR 45 S. SE NECESSÁRIO REPETIR EM INTERVALOS DE 60 S ATÉ O MENOR DE 0,05 MG/KG OU 1 MG NO TOTAL"
       ]
      },
      "15 kg, sem idade": {
-      "cartao": "Dose: 0,15 mg | Volume: 1,5 mL | Frequência: em 15 s; repetir a cada 1 min até 0,05 mg/kg ou 1 mg no total",
+      "cartao": "Dose: 0,15 mg | Volume: 1,5 mL | Frequência: em 15 s, aguardar 45 s. Se necessário repetir em intervalos de 60 s até o menor de 0,05 mg/kg ou 1 mg no total",
       "conduta": []
      }
     }
@@ -1393,57 +1423,49 @@
    "via": "IV / IO",
    "idadeMin": null,
    "tags": [],
-   "apres": "Ampola 10 mL (1 g; 100 mg/mL)",
+   "apres": "Gluconato 10% (100 mg/mL do sal). Conferir o teor de cálcio elementar",
    "aps": [
     {
      "4 kg, 2 m": {
-      "cartao": "Dose: 240 – 400 mg | Volume: 2,4 – 4 mL | Frequência: lento, com monitor: 5–10 min na PCR ou na hipercalemia com ECG alterado; 10–60 min, diluído, na hipocalcemia",
+      "cartao": "Dose: 272 mg | Volume: 2,72 mL | Frequência: hipercalemia com ECG alterado. ECG contínuo. Se instável em 2–5 min, se estável em 15–20 min, protocolo RCH",
       "conduta": [
-       "GLUCONATO DE CÁLCIO 10% 240 MG (2,4 ML DA SOLUÇÃO DE 100 MG/ML) IV, LENTO, COM MONITOR: 5–10 MIN NA PCR OU NA HIPERCALEMIA COM ECG ALTERADO; 10–60 MIN, DILUÍDO, NA HIPOCALCEMIA",
-       "GLUCONATO DE CÁLCIO 10% 400 MG (4 ML DA SOLUÇÃO DE 100 MG/ML) IV, LENTO, COM MONITOR: 5–10 MIN NA PCR OU NA HIPERCALEMIA COM ECG ALTERADO; 10–60 MIN, DILUÍDO, NA HIPOCALCEMIA",
-       "GLUCONATO DE CÁLCIO 10% 240 MG (2,4 ML DA SOLUÇÃO DE 100 MG/ML) IO, LENTO, COM MONITOR: 5–10 MIN NA PCR OU NA HIPERCALEMIA COM ECG ALTERADO; 10–60 MIN, DILUÍDO, NA HIPOCALCEMIA",
-       "GLUCONATO DE CÁLCIO 10% 400 MG (4 ML DA SOLUÇÃO DE 100 MG/ML) IO, LENTO, COM MONITOR: 5–10 MIN NA PCR OU NA HIPERCALEMIA COM ECG ALTERADO; 10–60 MIN, DILUÍDO, NA HIPOCALCEMIA"
+       "GLUCONATO DE CÁLCIO 10% 272 MG (2,72 ML DA SOLUÇÃO DE 100 MG/ML) IV, HIPERCALEMIA COM ECG ALTERADO. ECG CONTÍNUO. SE INSTÁVEL EM 2–5 MIN, SE ESTÁVEL EM 15–20 MIN, PROTOCOLO RCH",
+       "GLUCONATO DE CÁLCIO 10% 272 MG (2,72 ML DA SOLUÇÃO DE 100 MG/ML) IO, HIPERCALEMIA COM ECG ALTERADO. ECG CONTÍNUO. SE INSTÁVEL EM 2–5 MIN, SE ESTÁVEL EM 15–20 MIN, PROTOCOLO RCH"
       ]
      },
      "15 kg, 48 m": {
-      "cartao": "Dose: 900 – 1.500 mg | Volume: 9 – 15 mL | Frequência: lento, com monitor: 5–10 min na PCR ou na hipercalemia com ECG alterado; 10–60 min, diluído, na hipocalcemia",
+      "cartao": "Dose: 1.020 mg | Volume: 10,2 mL | Frequência: hipercalemia com ECG alterado. ECG contínuo. Se instável em 2–5 min, se estável em 15–20 min, protocolo RCH",
       "conduta": [
-       "GLUCONATO DE CÁLCIO 10% 900 MG (9 ML DA SOLUÇÃO DE 100 MG/ML) IV, LENTO, COM MONITOR: 5–10 MIN NA PCR OU NA HIPERCALEMIA COM ECG ALTERADO; 10–60 MIN, DILUÍDO, NA HIPOCALCEMIA",
-       "GLUCONATO DE CÁLCIO 10% 1.500 MG (15 ML DA SOLUÇÃO DE 100 MG/ML) IV, LENTO, COM MONITOR: 5–10 MIN NA PCR OU NA HIPERCALEMIA COM ECG ALTERADO; 10–60 MIN, DILUÍDO, NA HIPOCALCEMIA",
-       "GLUCONATO DE CÁLCIO 10% 900 MG (9 ML DA SOLUÇÃO DE 100 MG/ML) IO, LENTO, COM MONITOR: 5–10 MIN NA PCR OU NA HIPERCALEMIA COM ECG ALTERADO; 10–60 MIN, DILUÍDO, NA HIPOCALCEMIA",
-       "GLUCONATO DE CÁLCIO 10% 1.500 MG (15 ML DA SOLUÇÃO DE 100 MG/ML) IO, LENTO, COM MONITOR: 5–10 MIN NA PCR OU NA HIPERCALEMIA COM ECG ALTERADO; 10–60 MIN, DILUÍDO, NA HIPOCALCEMIA"
+       "GLUCONATO DE CÁLCIO 10% 1.020 MG (10,2 ML DA SOLUÇÃO DE 100 MG/ML) IV, HIPERCALEMIA COM ECG ALTERADO. ECG CONTÍNUO. SE INSTÁVEL EM 2–5 MIN, SE ESTÁVEL EM 15–20 MIN, PROTOCOLO RCH",
+       "GLUCONATO DE CÁLCIO 10% 1.020 MG (10,2 ML DA SOLUÇÃO DE 100 MG/ML) IO, HIPERCALEMIA COM ECG ALTERADO. ECG CONTÍNUO. SE INSTÁVEL EM 2–5 MIN, SE ESTÁVEL EM 15–20 MIN, PROTOCOLO RCH"
       ]
      },
      "20 kg, 60 m": {
-      "cartao": "Dose: 1.200 – 2.000 mg | Volume: 12 – 20 mL | Frequência: lento, com monitor: 5–10 min na PCR ou na hipercalemia com ECG alterado; 10–60 min, diluído, na hipocalcemia",
+      "cartao": "Dose: 1.360 mg | Volume: 13,6 mL | Frequência: hipercalemia com ECG alterado. ECG contínuo. Se instável em 2–5 min, se estável em 15–20 min, protocolo RCH",
       "conduta": [
-       "GLUCONATO DE CÁLCIO 10% 1.200 MG (12 ML DA SOLUÇÃO DE 100 MG/ML) IV, LENTO, COM MONITOR: 5–10 MIN NA PCR OU NA HIPERCALEMIA COM ECG ALTERADO; 10–60 MIN, DILUÍDO, NA HIPOCALCEMIA",
-       "GLUCONATO DE CÁLCIO 10% 2.000 MG (20 ML DA SOLUÇÃO DE 100 MG/ML) IV, LENTO, COM MONITOR: 5–10 MIN NA PCR OU NA HIPERCALEMIA COM ECG ALTERADO; 10–60 MIN, DILUÍDO, NA HIPOCALCEMIA",
-       "GLUCONATO DE CÁLCIO 10% 1.200 MG (12 ML DA SOLUÇÃO DE 100 MG/ML) IO, LENTO, COM MONITOR: 5–10 MIN NA PCR OU NA HIPERCALEMIA COM ECG ALTERADO; 10–60 MIN, DILUÍDO, NA HIPOCALCEMIA",
-       "GLUCONATO DE CÁLCIO 10% 2.000 MG (20 ML DA SOLUÇÃO DE 100 MG/ML) IO, LENTO, COM MONITOR: 5–10 MIN NA PCR OU NA HIPERCALEMIA COM ECG ALTERADO; 10–60 MIN, DILUÍDO, NA HIPOCALCEMIA"
+       "GLUCONATO DE CÁLCIO 10% 1.360 MG (13,6 ML DA SOLUÇÃO DE 100 MG/ML) IV, HIPERCALEMIA COM ECG ALTERADO. ECG CONTÍNUO. SE INSTÁVEL EM 2–5 MIN, SE ESTÁVEL EM 15–20 MIN, PROTOCOLO RCH",
+       "GLUCONATO DE CÁLCIO 10% 1.360 MG (13,6 ML DA SOLUÇÃO DE 100 MG/ML) IO, HIPERCALEMIA COM ECG ALTERADO. ECG CONTÍNUO. SE INSTÁVEL EM 2–5 MIN, SE ESTÁVEL EM 15–20 MIN, PROTOCOLO RCH"
       ]
      },
      "34 kg, 100 m": {
-      "cartao": "Dose: 2.000 mg | Volume: 20 mL | Frequência: lento, com monitor: 5–10 min na PCR ou na hipercalemia com ECG alterado; 10–60 min, diluído, na hipocalcemia",
+      "cartao": "Dose: 2.312 mg | Volume: 23,12 mL | Frequência: hipercalemia com ECG alterado. ECG contínuo. Se instável em 2–5 min, se estável em 15–20 min, protocolo RCH",
       "conduta": [
-       "GLUCONATO DE CÁLCIO 10% 2.000 MG (20 ML DA SOLUÇÃO DE 100 MG/ML) IV, LENTO, COM MONITOR: 5–10 MIN NA PCR OU NA HIPERCALEMIA COM ECG ALTERADO; 10–60 MIN, DILUÍDO, NA HIPOCALCEMIA",
-       "GLUCONATO DE CÁLCIO 10% 2.000 MG (20 ML DA SOLUÇÃO DE 100 MG/ML) IO, LENTO, COM MONITOR: 5–10 MIN NA PCR OU NA HIPERCALEMIA COM ECG ALTERADO; 10–60 MIN, DILUÍDO, NA HIPOCALCEMIA"
+       "GLUCONATO DE CÁLCIO 10% 2.312 MG (23,12 ML DA SOLUÇÃO DE 100 MG/ML) IV, HIPERCALEMIA COM ECG ALTERADO. ECG CONTÍNUO. SE INSTÁVEL EM 2–5 MIN, SE ESTÁVEL EM 15–20 MIN, PROTOCOLO RCH",
+       "GLUCONATO DE CÁLCIO 10% 2.312 MG (23,12 ML DA SOLUÇÃO DE 100 MG/ML) IO, HIPERCALEMIA COM ECG ALTERADO. ECG CONTÍNUO. SE INSTÁVEL EM 2–5 MIN, SE ESTÁVEL EM 15–20 MIN, PROTOCOLO RCH"
       ]
      },
      "70 kg, 170 m": {
-      "cartao": "Dose: 2.000 mg | Volume: 20 mL | Frequência: lento, com monitor: 5–10 min na PCR ou na hipercalemia com ECG alterado; 10–60 min, diluído, na hipocalcemia",
+      "cartao": "Dose: 3.000 mg | Volume: 30 mL | Frequência: hipercalemia com ECG alterado. ECG contínuo. Se instável em 2–5 min, se estável em 15–20 min, protocolo RCH",
       "conduta": [
-       "GLUCONATO DE CÁLCIO 10% 2.000 MG (20 ML DA SOLUÇÃO DE 100 MG/ML) IV, LENTO, COM MONITOR: 5–10 MIN NA PCR OU NA HIPERCALEMIA COM ECG ALTERADO; 10–60 MIN, DILUÍDO, NA HIPOCALCEMIA",
-       "GLUCONATO DE CÁLCIO 10% 2.000 MG (20 ML DA SOLUÇÃO DE 100 MG/ML) IO, LENTO, COM MONITOR: 5–10 MIN NA PCR OU NA HIPERCALEMIA COM ECG ALTERADO; 10–60 MIN, DILUÍDO, NA HIPOCALCEMIA"
+       "GLUCONATO DE CÁLCIO 10% 3.000 MG (30 ML DA SOLUÇÃO DE 100 MG/ML) IV, HIPERCALEMIA COM ECG ALTERADO. ECG CONTÍNUO. SE INSTÁVEL EM 2–5 MIN, SE ESTÁVEL EM 15–20 MIN, PROTOCOLO RCH",
+       "GLUCONATO DE CÁLCIO 10% 3.000 MG (30 ML DA SOLUÇÃO DE 100 MG/ML) IO, HIPERCALEMIA COM ECG ALTERADO. ECG CONTÍNUO. SE INSTÁVEL EM 2–5 MIN, SE ESTÁVEL EM 15–20 MIN, PROTOCOLO RCH"
       ]
      },
      "15 kg, sem idade": {
-      "cartao": "Dose: 900 – 1.500 mg | Volume: 9 – 15 mL | Frequência: lento, com monitor: 5–10 min na PCR ou na hipercalemia com ECG alterado; 10–60 min, diluído, na hipocalcemia",
+      "cartao": "Dose: 1.020 mg | Volume: 10,2 mL | Frequência: hipercalemia com ECG alterado. ECG contínuo. Se instável em 2–5 min, se estável em 15–20 min, protocolo RCH",
       "conduta": [
-       "GLUCONATO DE CÁLCIO 10% 900 MG (9 ML DA SOLUÇÃO DE 100 MG/ML) IV, LENTO, COM MONITOR: 5–10 MIN NA PCR OU NA HIPERCALEMIA COM ECG ALTERADO; 10–60 MIN, DILUÍDO, NA HIPOCALCEMIA",
-       "GLUCONATO DE CÁLCIO 10% 1.500 MG (15 ML DA SOLUÇÃO DE 100 MG/ML) IV, LENTO, COM MONITOR: 5–10 MIN NA PCR OU NA HIPERCALEMIA COM ECG ALTERADO; 10–60 MIN, DILUÍDO, NA HIPOCALCEMIA",
-       "GLUCONATO DE CÁLCIO 10% 900 MG (9 ML DA SOLUÇÃO DE 100 MG/ML) IO, LENTO, COM MONITOR: 5–10 MIN NA PCR OU NA HIPERCALEMIA COM ECG ALTERADO; 10–60 MIN, DILUÍDO, NA HIPOCALCEMIA",
-       "GLUCONATO DE CÁLCIO 10% 1.500 MG (15 ML DA SOLUÇÃO DE 100 MG/ML) IO, LENTO, COM MONITOR: 5–10 MIN NA PCR OU NA HIPERCALEMIA COM ECG ALTERADO; 10–60 MIN, DILUÍDO, NA HIPOCALCEMIA"
+       "GLUCONATO DE CÁLCIO 10% 1.020 MG (10,2 ML DA SOLUÇÃO DE 100 MG/ML) IV, HIPERCALEMIA COM ECG ALTERADO. ECG CONTÍNUO. SE INSTÁVEL EM 2–5 MIN, SE ESTÁVEL EM 15–20 MIN, PROTOCOLO RCH",
+       "GLUCONATO DE CÁLCIO 10% 1.020 MG (10,2 ML DA SOLUÇÃO DE 100 MG/ML) IO, HIPERCALEMIA COM ECG ALTERADO. ECG CONTÍNUO. SE INSTÁVEL EM 2–5 MIN, SE ESTÁVEL EM 15–20 MIN, PROTOCOLO RCH"
       ]
      }
     }
@@ -1451,7 +1473,7 @@
   },
   "Bicarbonato de sódio 8,4%": {
    "cat": "Emergência",
-   "via": "IV / IO",
+   "via": "IV",
    "idadeMin": null,
    "tags": [
     "Não é rotina na PCR"
@@ -1460,39 +1482,32 @@
    "aps": [
     {
      "4 kg, 2 m": {
-      "cartao": "Dose: 4 mEq | Volume: 4 mL | Frequência: lento; em < 2 anos, diluir 1:1 em água destilada (4,2%)",
+      "cartao": "Dose: 4 mEq | Aspirar: 4 mL de bicarbonato 8,4% | Administrar: 8 mL a 4,2% após adicionar 4 mL de água para injetáveis | Frequência: bólus IV sob monitorização, somente para cardiotoxicidade grave por tricíclico. Reavaliar ECG e gasometria",
       "conduta": [
-       "BICARBONATO DE SÓDIO 8,4% 4 MEQ (4 ML DA SOLUÇÃO DE 1 MEQ/ML) IV, LENTO; EM < 2 ANOS, DILUIR 1:1 EM ÁGUA DESTILADA (4,2%)",
-       "BICARBONATO DE SÓDIO 8,4% 4 MEQ (4 ML DA SOLUÇÃO DE 1 MEQ/ML) IO, LENTO; EM < 2 ANOS, DILUIR 1:1 EM ÁGUA DESTILADA (4,2%)"
+       "BICARBONATO DE SÓDIO 8,4% 4 MEQ (4 ML DA SOLUÇÃO DE 1 MEQ/ML) IV, BÓLUS IV SOB MONITORIZAÇÃO, SOMENTE PARA CARDIOTOXICIDADE GRAVE POR TRICÍCLICO. REAVALIAR ECG E GASOMETRIA — ADICIONAR 4 ML DE ÁGUA PARA INJETÁVEIS ANTES DE USAR (TOTAL DE 8 ML A 4,2%)"
       ]
      },
      "15 kg, 48 m": {
-      "cartao": "Dose: 15 mEq | Volume: 15 mL | Frequência: lento; em < 2 anos, diluir 1:1 em água destilada (4,2%)",
+      "cartao": "Dose: 15 mEq | Volume: 15 mL | Frequência: bólus IV sob monitorização, somente para cardiotoxicidade grave por tricíclico. Reavaliar ECG e gasometria",
       "conduta": [
-       "BICARBONATO DE SÓDIO 8,4% 15 MEQ (15 ML DA SOLUÇÃO DE 1 MEQ/ML) IV, LENTO; EM < 2 ANOS, DILUIR 1:1 EM ÁGUA DESTILADA (4,2%)",
-       "BICARBONATO DE SÓDIO 8,4% 15 MEQ (15 ML DA SOLUÇÃO DE 1 MEQ/ML) IO, LENTO; EM < 2 ANOS, DILUIR 1:1 EM ÁGUA DESTILADA (4,2%)"
+       "BICARBONATO DE SÓDIO 8,4% 15 MEQ (15 ML DA SOLUÇÃO DE 1 MEQ/ML) IV, BÓLUS IV SOB MONITORIZAÇÃO, SOMENTE PARA CARDIOTOXICIDADE GRAVE POR TRICÍCLICO. REAVALIAR ECG E GASOMETRIA"
       ]
      },
      "50 kg, 150 m": {
-      "cartao": "Dose: 50 mEq | Volume: 50 mL | Frequência: lento; em < 2 anos, diluir 1:1 em água destilada (4,2%)",
+      "cartao": "Dose: 50 mEq | Volume: 50 mL | Frequência: bólus IV sob monitorização, somente para cardiotoxicidade grave por tricíclico. Reavaliar ECG e gasometria",
       "conduta": [
-       "BICARBONATO DE SÓDIO 8,4% 50 MEQ (50 ML DA SOLUÇÃO DE 1 MEQ/ML) IV, LENTO; EM < 2 ANOS, DILUIR 1:1 EM ÁGUA DESTILADA (4,2%)",
-       "BICARBONATO DE SÓDIO 8,4% 50 MEQ (50 ML DA SOLUÇÃO DE 1 MEQ/ML) IO, LENTO; EM < 2 ANOS, DILUIR 1:1 EM ÁGUA DESTILADA (4,2%)"
+       "BICARBONATO DE SÓDIO 8,4% 50 MEQ (50 ML DA SOLUÇÃO DE 1 MEQ/ML) IV, BÓLUS IV SOB MONITORIZAÇÃO, SOMENTE PARA CARDIOTOXICIDADE GRAVE POR TRICÍCLICO. REAVALIAR ECG E GASOMETRIA"
       ]
      },
      "70 kg, 170 m": {
-      "cartao": "Dose: 50 mEq | Volume: 50 mL | Frequência: lento; em < 2 anos, diluir 1:1 em água destilada (4,2%)",
+      "cartao": "Dose: 70 mEq | Volume: 70 mL | Frequência: bólus IV sob monitorização, somente para cardiotoxicidade grave por tricíclico. Reavaliar ECG e gasometria",
       "conduta": [
-       "BICARBONATO DE SÓDIO 8,4% 50 MEQ (50 ML DA SOLUÇÃO DE 1 MEQ/ML) IV, LENTO; EM < 2 ANOS, DILUIR 1:1 EM ÁGUA DESTILADA (4,2%)",
-       "BICARBONATO DE SÓDIO 8,4% 50 MEQ (50 ML DA SOLUÇÃO DE 1 MEQ/ML) IO, LENTO; EM < 2 ANOS, DILUIR 1:1 EM ÁGUA DESTILADA (4,2%)"
+       "BICARBONATO DE SÓDIO 8,4% 70 MEQ (70 ML DA SOLUÇÃO DE 1 MEQ/ML) IV, BÓLUS IV SOB MONITORIZAÇÃO, SOMENTE PARA CARDIOTOXICIDADE GRAVE POR TRICÍCLICO. REAVALIAR ECG E GASOMETRIA"
       ]
      },
      "15 kg, sem idade": {
-      "cartao": "Dose: 15 mEq | Volume: 15 mL | Frequência: lento; em < 2 anos, diluir 1:1 em água destilada (4,2%)",
-      "conduta": [
-       "BICARBONATO DE SÓDIO 8,4% 15 MEQ (15 ML DA SOLUÇÃO DE 1 MEQ/ML) IV, LENTO; EM < 2 ANOS, DILUIR 1:1 EM ÁGUA DESTILADA (4,2%)",
-       "BICARBONATO DE SÓDIO 8,4% 15 MEQ (15 ML DA SOLUÇÃO DE 1 MEQ/ML) IO, LENTO; EM < 2 ANOS, DILUIR 1:1 EM ÁGUA DESTILADA (4,2%)"
-      ]
+      "cartao": "Idade: Informe a idade para calcular.",
+      "conduta": []
      }
     }
    ]
@@ -1506,33 +1521,33 @@
    "aps": [
     {
      "4 kg, 2 m": {
-      "cartao": "Dose: 4 mg | Volume: 0,4 mL | Frequência: em pelo menos 5 min; repetir conforme a resposta (bula: máx. 20 mg/dia abaixo de 15 anos)",
+      "cartao": "Dose: 4 mg | Volume: 0,4 mL | Frequência: em pelo menos 5 min, ou 8 min se creatinina > 5 mg/dL. Conferir total já dado nas últimas 24 h",
       "conduta": [
-       "FUROSEMIDA 4 MG (0,4 ML DA SOLUÇÃO DE 10 MG/ML) IV, EM PELO MENOS 5 MIN; REPETIR CONFORME A RESPOSTA (BULA: MÁX. 20 MG/DIA ABAIXO DE 15 ANOS)"
+       "FUROSEMIDA 4 MG (0,4 ML DA SOLUÇÃO DE 10 MG/ML) IV, EM PELO MENOS 5 MIN, OU 8 MIN SE CREATININA > 5 MG/DL. CONFERIR TOTAL JÁ DADO NAS ÚLTIMAS 24 H — MÁXIMO DE 20 MG NAS 24 H ABAIXO DE 15 ANOS"
       ]
      },
      "15 kg, 48 m": {
-      "cartao": "Dose: 15 mg | Volume: 1,5 mL | Frequência: em pelo menos 5 min; repetir conforme a resposta (bula: máx. 20 mg/dia abaixo de 15 anos)",
+      "cartao": "Dose: 15 mg | Volume: 1,5 mL | Frequência: em pelo menos 5 min, ou 8 min se creatinina > 5 mg/dL. Conferir total já dado nas últimas 24 h",
       "conduta": [
-       "FUROSEMIDA 15 MG (1,5 ML DA SOLUÇÃO DE 10 MG/ML) IV, EM PELO MENOS 5 MIN; REPETIR CONFORME A RESPOSTA (BULA: MÁX. 20 MG/DIA ABAIXO DE 15 ANOS)"
+       "FUROSEMIDA 15 MG (1,5 ML DA SOLUÇÃO DE 10 MG/ML) IV, EM PELO MENOS 5 MIN, OU 8 MIN SE CREATININA > 5 MG/DL. CONFERIR TOTAL JÁ DADO NAS ÚLTIMAS 24 H — MÁXIMO DE 20 MG NAS 24 H ABAIXO DE 15 ANOS"
       ]
      },
      "20 kg, 60 m": {
-      "cartao": "Dose: 20 mg | Volume: 2 mL | Frequência: em pelo menos 5 min; repetir conforme a resposta (bula: máx. 20 mg/dia abaixo de 15 anos)",
+      "cartao": "Dose: 20 mg | Volume: 2 mL | Frequência: em pelo menos 5 min, ou 8 min se creatinina > 5 mg/dL. Conferir total já dado nas últimas 24 h",
       "conduta": [
-       "FUROSEMIDA 20 MG (2 ML DA SOLUÇÃO DE 10 MG/ML) IV, EM PELO MENOS 5 MIN; REPETIR CONFORME A RESPOSTA (BULA: MÁX. 20 MG/DIA ABAIXO DE 15 ANOS)"
+       "FUROSEMIDA 20 MG (2 ML DA SOLUÇÃO DE 10 MG/ML) IV, EM PELO MENOS 5 MIN, OU 8 MIN SE CREATININA > 5 MG/DL. CONFERIR TOTAL JÁ DADO NAS ÚLTIMAS 24 H — MÁXIMO DE 20 MG NAS 24 H ABAIXO DE 15 ANOS"
       ]
      },
      "70 kg, 170 m": {
-      "cartao": "Dose: 20 mg | Volume: 2 mL | Frequência: em pelo menos 5 min; repetir conforme a resposta (bula: máx. 20 mg/dia abaixo de 15 anos)",
+      "cartao": "Dose: 20 mg | Volume: 2 mL | Frequência: em pelo menos 5 min, ou 8 min se creatinina > 5 mg/dL. Conferir total já dado nas últimas 24 h",
       "conduta": [
-       "FUROSEMIDA 20 MG (2 ML DA SOLUÇÃO DE 10 MG/ML) IV, EM PELO MENOS 5 MIN; REPETIR CONFORME A RESPOSTA (BULA: MÁX. 20 MG/DIA ABAIXO DE 15 ANOS)"
+       "FUROSEMIDA 20 MG (2 ML DA SOLUÇÃO DE 10 MG/ML) IV, EM PELO MENOS 5 MIN, OU 8 MIN SE CREATININA > 5 MG/DL. CONFERIR TOTAL JÁ DADO NAS ÚLTIMAS 24 H — MÁXIMO DE 20 MG NAS 24 H ABAIXO DE 15 ANOS"
       ]
      },
      "15 kg, sem idade": {
-      "cartao": "Dose: 15 mg | Volume: 1,5 mL | Frequência: em pelo menos 5 min; repetir conforme a resposta (bula: máx. 20 mg/dia abaixo de 15 anos)",
+      "cartao": "Dose: 15 mg | Volume: 1,5 mL | Frequência: em pelo menos 5 min, ou 8 min se creatinina > 5 mg/dL. Conferir total já dado nas últimas 24 h",
       "conduta": [
-       "FUROSEMIDA 15 MG (1,5 ML DA SOLUÇÃO DE 10 MG/ML) IV, EM PELO MENOS 5 MIN; REPETIR CONFORME A RESPOSTA (BULA: MÁX. 20 MG/DIA ABAIXO DE 15 ANOS)"
+       "FUROSEMIDA 15 MG (1,5 ML DA SOLUÇÃO DE 10 MG/ML) IV, EM PELO MENOS 5 MIN, OU 8 MIN SE CREATININA > 5 MG/DL. CONFERIR TOTAL JÁ DADO NAS ÚLTIMAS 24 H — MÁXIMO DE 20 MG NAS 24 H ABAIXO DE 15 ANOS"
       ]
      }
     }
@@ -1543,42 +1558,42 @@
    "via": "VO / SNG",
    "idadeMin": null,
    "tags": [],
-   "apres": "Pó para suspensão oral (diluir em água: cerca de 8 mL por grama)",
+   "apres": "Pó para suspensão, cerca de 5 mL de água por grama conforme centro de Québec. Conferir a formulação",
    "aps": [
     {
      "4 kg, 2 m": {
-      "cartao": "Dose: 4 g | Frequência: dose única, de preferência até 1 h da ingestão",
+      "cartao": "Dose: 4 g | Frequência: dose única, preferencialmente até 1 h da ingestão, apenas com via aérea protegida",
       "conduta": [
-       "CARVÃO ATIVADO 4 G VO, DOSE ÚNICA, DE PREFERÊNCIA ATÉ 1 H DA INGESTÃO",
-       "CARVÃO ATIVADO 4 G SNG, DOSE ÚNICA, DE PREFERÊNCIA ATÉ 1 H DA INGESTÃO"
+       "CARVÃO ATIVADO 4 G VO, DOSE ÚNICA, PREFERENCIALMENTE ATÉ 1 H DA INGESTÃO, APENAS COM VIA AÉREA PROTEGIDA — PÓ EM ÁGUA, APROXIMADAMENTE 5 ML POR GRAMA, CONFERIR FORMULAÇÃO",
+       "CARVÃO ATIVADO 4 G SNG, DOSE ÚNICA, PREFERENCIALMENTE ATÉ 1 H DA INGESTÃO, APENAS COM VIA AÉREA PROTEGIDA — PÓ EM ÁGUA, APROXIMADAMENTE 5 ML POR GRAMA, CONFERIR FORMULAÇÃO"
       ]
      },
      "15 kg, 48 m": {
-      "cartao": "Dose: 15 g | Frequência: dose única, de preferência até 1 h da ingestão",
+      "cartao": "Dose: 15 g | Frequência: dose única, preferencialmente até 1 h da ingestão, apenas com via aérea protegida",
       "conduta": [
-       "CARVÃO ATIVADO 15 G VO, DOSE ÚNICA, DE PREFERÊNCIA ATÉ 1 H DA INGESTÃO",
-       "CARVÃO ATIVADO 15 G SNG, DOSE ÚNICA, DE PREFERÊNCIA ATÉ 1 H DA INGESTÃO"
+       "CARVÃO ATIVADO 15 G VO, DOSE ÚNICA, PREFERENCIALMENTE ATÉ 1 H DA INGESTÃO, APENAS COM VIA AÉREA PROTEGIDA — PÓ EM ÁGUA, APROXIMADAMENTE 5 ML POR GRAMA, CONFERIR FORMULAÇÃO",
+       "CARVÃO ATIVADO 15 G SNG, DOSE ÚNICA, PREFERENCIALMENTE ATÉ 1 H DA INGESTÃO, APENAS COM VIA AÉREA PROTEGIDA — PÓ EM ÁGUA, APROXIMADAMENTE 5 ML POR GRAMA, CONFERIR FORMULAÇÃO"
       ]
      },
      "50 kg, 150 m": {
-      "cartao": "Dose: 50 g | Frequência: dose única, de preferência até 1 h da ingestão",
+      "cartao": "Dose: 50 g | Frequência: dose única, preferencialmente até 1 h da ingestão, apenas com via aérea protegida",
       "conduta": [
-       "CARVÃO ATIVADO 50 G VO, DOSE ÚNICA, DE PREFERÊNCIA ATÉ 1 H DA INGESTÃO",
-       "CARVÃO ATIVADO 50 G SNG, DOSE ÚNICA, DE PREFERÊNCIA ATÉ 1 H DA INGESTÃO"
+       "CARVÃO ATIVADO 50 G VO, DOSE ÚNICA, PREFERENCIALMENTE ATÉ 1 H DA INGESTÃO, APENAS COM VIA AÉREA PROTEGIDA — PÓ EM ÁGUA, APROXIMADAMENTE 5 ML POR GRAMA, CONFERIR FORMULAÇÃO",
+       "CARVÃO ATIVADO 50 G SNG, DOSE ÚNICA, PREFERENCIALMENTE ATÉ 1 H DA INGESTÃO, APENAS COM VIA AÉREA PROTEGIDA — PÓ EM ÁGUA, APROXIMADAMENTE 5 ML POR GRAMA, CONFERIR FORMULAÇÃO"
       ]
      },
      "70 kg, 170 m": {
-      "cartao": "Dose: 50 g | Frequência: dose única, de preferência até 1 h da ingestão",
+      "cartao": "Dose: 50 g | Frequência: dose única, preferencialmente até 1 h da ingestão, apenas com via aérea protegida",
       "conduta": [
-       "CARVÃO ATIVADO 50 G VO, DOSE ÚNICA, DE PREFERÊNCIA ATÉ 1 H DA INGESTÃO",
-       "CARVÃO ATIVADO 50 G SNG, DOSE ÚNICA, DE PREFERÊNCIA ATÉ 1 H DA INGESTÃO"
+       "CARVÃO ATIVADO 50 G VO, DOSE ÚNICA, PREFERENCIALMENTE ATÉ 1 H DA INGESTÃO, APENAS COM VIA AÉREA PROTEGIDA — PÓ EM ÁGUA, APROXIMADAMENTE 5 ML POR GRAMA, CONFERIR FORMULAÇÃO",
+       "CARVÃO ATIVADO 50 G SNG, DOSE ÚNICA, PREFERENCIALMENTE ATÉ 1 H DA INGESTÃO, APENAS COM VIA AÉREA PROTEGIDA — PÓ EM ÁGUA, APROXIMADAMENTE 5 ML POR GRAMA, CONFERIR FORMULAÇÃO"
       ]
      },
      "15 kg, sem idade": {
-      "cartao": "Dose: 15 g | Frequência: dose única, de preferência até 1 h da ingestão",
+      "cartao": "Dose: 15 g | Frequência: dose única, preferencialmente até 1 h da ingestão, apenas com via aérea protegida",
       "conduta": [
-       "CARVÃO ATIVADO 15 G VO, DOSE ÚNICA, DE PREFERÊNCIA ATÉ 1 H DA INGESTÃO",
-       "CARVÃO ATIVADO 15 G SNG, DOSE ÚNICA, DE PREFERÊNCIA ATÉ 1 H DA INGESTÃO"
+       "CARVÃO ATIVADO 15 G VO, DOSE ÚNICA, PREFERENCIALMENTE ATÉ 1 H DA INGESTÃO, APENAS COM VIA AÉREA PROTEGIDA — PÓ EM ÁGUA, APROXIMADAMENTE 5 ML POR GRAMA, CONFERIR FORMULAÇÃO",
+       "CARVÃO ATIVADO 15 G SNG, DOSE ÚNICA, PREFERENCIALMENTE ATÉ 1 H DA INGESTÃO, APENAS COM VIA AÉREA PROTEGIDA — PÓ EM ÁGUA, APROXIMADAMENTE 5 ML POR GRAMA, CONFERIR FORMULAÇÃO"
       ]
      }
     }
@@ -1643,72 +1658,38 @@
     },
     {
      "4 kg, 2 m": {
-      "cartao": "Dose: 1,2 – 2,4 mg | Volume: 0,3 – 0,6 mL | Frequência: 1 vez ao dia, por 1 ou 2 dias",
+      "cartao": "Dose: 2,4 mg | Volume: 0,6 mL | Frequência: dose única IM, uso fora de bula",
       "conduta": [
-       "DEXAMETASONA 1,2 MG (0,3 ML DA SOLUÇÃO DE 4 MG/ML) VO, 1 VEZ AO DIA, POR 1 OU 2 DIAS",
-       "DEXAMETASONA 2,4 MG (0,6 ML DA SOLUÇÃO DE 4 MG/ML) VO, 1 VEZ AO DIA, POR 1 OU 2 DIAS",
-       "DEXAMETASONA 1,2 MG (0,3 ML DA SOLUÇÃO DE 4 MG/ML) IM, 1 VEZ AO DIA, POR 1 OU 2 DIAS",
-       "DEXAMETASONA 2,4 MG (0,6 ML DA SOLUÇÃO DE 4 MG/ML) IM, 1 VEZ AO DIA, POR 1 OU 2 DIAS"
+       "DEXAMETASONA 2,4 MG (0,6 ML DA SOLUÇÃO DE 4 MG/ML) IM, DOSE ÚNICA IM, USO FORA DE BULA"
       ]
      },
      "10 kg, 12 m": {
-      "cartao": "Dose: 3 – 6 mg | Volume: 0,75 – 1,5 mL | Frequência: 1 vez ao dia, por 1 ou 2 dias",
-      "conduta": [
-       "DEXAMETASONA 3 MG (0,75 ML DA SOLUÇÃO DE 4 MG/ML) VO, 1 VEZ AO DIA, POR 1 OU 2 DIAS",
-       "DEXAMETASONA 6 MG (1,5 ML DA SOLUÇÃO DE 4 MG/ML) VO, 1 VEZ AO DIA, POR 1 OU 2 DIAS",
-       "DEXAMETASONA 3 MG (0,75 ML DA SOLUÇÃO DE 4 MG/ML) IM, 1 VEZ AO DIA, POR 1 OU 2 DIAS",
-       "DEXAMETASONA 6 MG (1,5 ML DA SOLUÇÃO DE 4 MG/ML) IM, 1 VEZ AO DIA, POR 1 OU 2 DIAS"
-      ]
+      "cartao": "Dose: 6 mg | Volume: 1,5 mL | Frequência: dose única IM, uso fora de bula",
+      "conduta": []
      },
      "15 kg, 48 m": {
-      "cartao": "Dose: 4,5 – 9 mg | Volume: 1,1 – 2,3 mL | Frequência: 1 vez ao dia, por 1 ou 2 dias",
-      "conduta": [
-       "DEXAMETASONA 4,5 MG (1,1 ML DA SOLUÇÃO DE 4 MG/ML) VO, 1 VEZ AO DIA, POR 1 OU 2 DIAS",
-       "DEXAMETASONA 9 MG (2,3 ML DA SOLUÇÃO DE 4 MG/ML) VO, 1 VEZ AO DIA, POR 1 OU 2 DIAS",
-       "DEXAMETASONA 4,5 MG (1,1 ML DA SOLUÇÃO DE 4 MG/ML) IM, 1 VEZ AO DIA, POR 1 OU 2 DIAS",
-       "DEXAMETASONA 9 MG (2,3 ML DA SOLUÇÃO DE 4 MG/ML) IM, 1 VEZ AO DIA, POR 1 OU 2 DIAS"
-      ]
+      "cartao": "Dose: 9 mg | Volume: 2,25 mL | Frequência: dose única IM, uso fora de bula",
+      "conduta": []
      },
      "20 kg, 60 m": {
-      "cartao": "Dose: 6 – 12 mg | Volume: 1,5 – 3 mL | Frequência: 1 vez ao dia, por 1 ou 2 dias",
-      "conduta": [
-       "DEXAMETASONA 6 MG (1,5 ML DA SOLUÇÃO DE 4 MG/ML) VO, 1 VEZ AO DIA, POR 1 OU 2 DIAS",
-       "DEXAMETASONA 12 MG (3 ML DA SOLUÇÃO DE 4 MG/ML) VO, 1 VEZ AO DIA, POR 1 OU 2 DIAS",
-       "DEXAMETASONA 6 MG (1,5 ML DA SOLUÇÃO DE 4 MG/ML) IM, 1 VEZ AO DIA, POR 1 OU 2 DIAS",
-       "DEXAMETASONA 12 MG (3 ML DA SOLUÇÃO DE 4 MG/ML) IM, 1 VEZ AO DIA, POR 1 OU 2 DIAS"
-      ]
+      "cartao": "Dose: 12 mg | Volume: 3 mL | Frequência: dose única IM, uso fora de bula",
+      "conduta": []
      },
      "26.7 kg, 90 m": {
-      "cartao": "Dose: 8 – 12 mg | Volume: 2 – 3 mL | Frequência: 1 vez ao dia, por 1 ou 2 dias",
-      "conduta": [
-       "DEXAMETASONA 8 MG (2 ML DA SOLUÇÃO DE 4 MG/ML) VO, 1 VEZ AO DIA, POR 1 OU 2 DIAS",
-       "DEXAMETASONA 12 MG (3 ML DA SOLUÇÃO DE 4 MG/ML) VO, 1 VEZ AO DIA, POR 1 OU 2 DIAS",
-       "DEXAMETASONA 8 MG (2 ML DA SOLUÇÃO DE 4 MG/ML) IM, 1 VEZ AO DIA, POR 1 OU 2 DIAS",
-       "DEXAMETASONA 12 MG (3 ML DA SOLUÇÃO DE 4 MG/ML) IM, 1 VEZ AO DIA, POR 1 OU 2 DIAS"
-      ]
+      "cartao": "Dose: 12 mg | Volume: 3 mL | Frequência: dose única IM, uso fora de bula",
+      "conduta": []
      },
      "40 kg, 120 m": {
-      "cartao": "Dose: 12 mg | Volume: 3 mL | Frequência: 1 vez ao dia, por 1 ou 2 dias",
-      "conduta": [
-       "DEXAMETASONA 12 MG (3 ML DA SOLUÇÃO DE 4 MG/ML) VO, 1 VEZ AO DIA, POR 1 OU 2 DIAS",
-       "DEXAMETASONA 12 MG (3 ML DA SOLUÇÃO DE 4 MG/ML) IM, 1 VEZ AO DIA, POR 1 OU 2 DIAS"
-      ]
+      "cartao": "Dose: 12 mg | Volume: 3 mL | Frequência: dose única IM, uso fora de bula",
+      "conduta": []
      },
      "70 kg, 170 m": {
-      "cartao": "Dose: 12 mg | Volume: 3 mL | Frequência: 1 vez ao dia, por 1 ou 2 dias",
-      "conduta": [
-       "DEXAMETASONA 12 MG (3 ML DA SOLUÇÃO DE 4 MG/ML) VO, 1 VEZ AO DIA, POR 1 OU 2 DIAS",
-       "DEXAMETASONA 12 MG (3 ML DA SOLUÇÃO DE 4 MG/ML) IM, 1 VEZ AO DIA, POR 1 OU 2 DIAS"
-      ]
+      "cartao": "Dose: 12 mg | Volume: 3 mL | Frequência: dose única IM, uso fora de bula",
+      "conduta": []
      },
      "15 kg, sem idade": {
-      "cartao": "Dose: 4,5 – 9 mg | Volume: 1,1 – 2,3 mL | Frequência: 1 vez ao dia, por 1 ou 2 dias",
-      "conduta": [
-       "DEXAMETASONA 4,5 MG (1,1 ML DA SOLUÇÃO DE 4 MG/ML) VO, 1 VEZ AO DIA, POR 1 OU 2 DIAS",
-       "DEXAMETASONA 9 MG (2,3 ML DA SOLUÇÃO DE 4 MG/ML) VO, 1 VEZ AO DIA, POR 1 OU 2 DIAS",
-       "DEXAMETASONA 4,5 MG (1,1 ML DA SOLUÇÃO DE 4 MG/ML) IM, 1 VEZ AO DIA, POR 1 OU 2 DIAS",
-       "DEXAMETASONA 9 MG (2,3 ML DA SOLUÇÃO DE 4 MG/ML) IM, 1 VEZ AO DIA, POR 1 OU 2 DIAS"
-      ]
+      "cartao": "Dose: 9 mg | Volume: 2,25 mL | Frequência: dose única IM, uso fora de bula",
+      "conduta": []
      }
     }
    ]
@@ -1722,86 +1703,74 @@
    "aps": [
     {
      "4 kg, 2 m": {
-      "cartao": "Dose: 4 – 8 mg | Volume: 0,06 – 0,13 mL | Frequência: ataque; depois 1–2 mg/kg/dia, divididos de 6/6 h",
+      "cartao": "Dose: 4 mg | Preparo: Reconstituir o succinato com o diluente próprio a 62,5 mg/mL. Retirar 2 mL (125 mg) e completar com SF 0,9% até 12,5 mL finais (10 mg/mL). Medir só o volume da dose. | Volume: 0,4 mL da solução diluída a 10 mg/mL | Frequência: a cada 6 h no primeiro dia se necessário, em pelo menos 5 min",
       "conduta": [
-       "METILPREDNISOLONA 4 MG (0,06 ML DA SOLUÇÃO DE 62,5 MG/ML) IV, ATAQUE; DEPOIS 1–2 MG/KG/DIA, DIVIDIDOS DE 6/6 H",
-       "METILPREDNISOLONA 8 MG (0,13 ML DA SOLUÇÃO DE 62,5 MG/ML) IV, ATAQUE; DEPOIS 1–2 MG/KG/DIA, DIVIDIDOS DE 6/6 H"
+       "METILPREDNISOLONA (SUCCINATO) APÓS DILUIÇÃO 4 MG (0,4 ML DA SOLUÇÃO DILUÍDA A 10 MG/ML) IV, A CADA 6 H NO PRIMEIRO DIA SE NECESSÁRIO, EM PELO MENOS 5 MIN — RECONSTITUIR COM DILUENTE PRÓPRIO A 62,5 MG/ML. RETIRAR 2 ML (125 MG) E COMPLETAR COM SF 0,9% ATÉ 12,5 ML. ADMINISTRAR APENAS A DOSE PRESCRITA"
       ]
      },
      "15 kg, 48 m": {
-      "cartao": "Dose: 15 – 30 mg | Volume: 0,24 – 0,48 mL | Frequência: ataque; depois 1–2 mg/kg/dia, divididos de 6/6 h",
+      "cartao": "Dose: 15 mg | Preparo: Reconstituir o succinato com o diluente próprio a 62,5 mg/mL. Retirar 2 mL (125 mg) e completar com SF 0,9% até 12,5 mL finais (10 mg/mL). Medir só o volume da dose. | Volume: 1,5 mL da solução diluída a 10 mg/mL | Frequência: a cada 6 h no primeiro dia se necessário, em pelo menos 5 min",
       "conduta": [
-       "METILPREDNISOLONA 15 MG (0,24 ML DA SOLUÇÃO DE 62,5 MG/ML) IV, ATAQUE; DEPOIS 1–2 MG/KG/DIA, DIVIDIDOS DE 6/6 H",
-       "METILPREDNISOLONA 30 MG (0,48 ML DA SOLUÇÃO DE 62,5 MG/ML) IV, ATAQUE; DEPOIS 1–2 MG/KG/DIA, DIVIDIDOS DE 6/6 H"
+       "METILPREDNISOLONA (SUCCINATO) APÓS DILUIÇÃO 15 MG (1,5 ML DA SOLUÇÃO DILUÍDA A 10 MG/ML) IV, A CADA 6 H NO PRIMEIRO DIA SE NECESSÁRIO, EM PELO MENOS 5 MIN — RECONSTITUIR COM DILUENTE PRÓPRIO A 62,5 MG/ML. RETIRAR 2 ML (125 MG) E COMPLETAR COM SF 0,9% ATÉ 12,5 ML. ADMINISTRAR APENAS A DOSE PRESCRITA"
       ]
      },
      "30 kg, 100 m": {
-      "cartao": "Dose: 30 – 60 mg | Volume: 0,48 – 0,96 mL | Frequência: ataque; depois 1–2 mg/kg/dia, divididos de 6/6 h",
+      "cartao": "Dose: 30 mg | Preparo: Reconstituir o succinato com o diluente próprio a 62,5 mg/mL. Retirar 2 mL (125 mg) e completar com SF 0,9% até 12,5 mL finais (10 mg/mL). Medir só o volume da dose. | Volume: 3 mL da solução diluída a 10 mg/mL | Frequência: a cada 6 h no primeiro dia se necessário, em pelo menos 5 min",
       "conduta": [
-       "METILPREDNISOLONA 30 MG (0,48 ML DA SOLUÇÃO DE 62,5 MG/ML) IV, ATAQUE; DEPOIS 1–2 MG/KG/DIA, DIVIDIDOS DE 6/6 H",
-       "METILPREDNISOLONA 60 MG (0,96 ML DA SOLUÇÃO DE 62,5 MG/ML) IV, ATAQUE; DEPOIS 1–2 MG/KG/DIA, DIVIDIDOS DE 6/6 H"
+       "METILPREDNISOLONA (SUCCINATO) APÓS DILUIÇÃO 30 MG (3 ML DA SOLUÇÃO DILUÍDA A 10 MG/ML) IV, A CADA 6 H NO PRIMEIRO DIA SE NECESSÁRIO, EM PELO MENOS 5 MIN — RECONSTITUIR COM DILUENTE PRÓPRIO A 62,5 MG/ML. RETIRAR 2 ML (125 MG) E COMPLETAR COM SF 0,9% ATÉ 12,5 ML. ADMINISTRAR APENAS A DOSE PRESCRITA"
       ]
      },
      "60 kg, 150 m": {
-      "cartao": "Dose: 60 mg | Volume: 0,96 mL | Frequência: ataque; depois 1–2 mg/kg/dia, divididos de 6/6 h",
+      "cartao": "Dose: 60 mg | Preparo: Reconstituir o succinato com o diluente próprio a 62,5 mg/mL. Retirar 2 mL (125 mg) e completar com SF 0,9% até 12,5 mL finais (10 mg/mL). Medir só o volume da dose. | Volume: 6 mL da solução diluída a 10 mg/mL | Frequência: a cada 6 h no primeiro dia se necessário, em pelo menos 5 min",
       "conduta": [
-       "METILPREDNISOLONA 60 MG (0,96 ML DA SOLUÇÃO DE 62,5 MG/ML) IV, ATAQUE; DEPOIS 1–2 MG/KG/DIA, DIVIDIDOS DE 6/6 H"
+       "METILPREDNISOLONA (SUCCINATO) APÓS DILUIÇÃO 60 MG (6 ML DA SOLUÇÃO DILUÍDA A 10 MG/ML) IV, A CADA 6 H NO PRIMEIRO DIA SE NECESSÁRIO, EM PELO MENOS 5 MIN — RECONSTITUIR COM DILUENTE PRÓPRIO A 62,5 MG/ML. RETIRAR 2 ML (125 MG) E COMPLETAR COM SF 0,9% ATÉ 12,5 ML. ADMINISTRAR APENAS A DOSE PRESCRITA"
       ]
      },
      "70 kg, 170 m": {
-      "cartao": "Dose: 60 mg | Volume: 0,96 mL | Frequência: ataque; depois 1–2 mg/kg/dia, divididos de 6/6 h",
+      "cartao": "Dose: 60 mg | Preparo: Reconstituir o succinato com o diluente próprio a 62,5 mg/mL. Retirar 2 mL (125 mg) e completar com SF 0,9% até 12,5 mL finais (10 mg/mL). Medir só o volume da dose. | Volume: 6 mL da solução diluída a 10 mg/mL | Frequência: a cada 6 h no primeiro dia se necessário, em pelo menos 5 min",
       "conduta": [
-       "METILPREDNISOLONA 60 MG (0,96 ML DA SOLUÇÃO DE 62,5 MG/ML) IV, ATAQUE; DEPOIS 1–2 MG/KG/DIA, DIVIDIDOS DE 6/6 H"
+       "METILPREDNISOLONA (SUCCINATO) APÓS DILUIÇÃO 60 MG (6 ML DA SOLUÇÃO DILUÍDA A 10 MG/ML) IV, A CADA 6 H NO PRIMEIRO DIA SE NECESSÁRIO, EM PELO MENOS 5 MIN — RECONSTITUIR COM DILUENTE PRÓPRIO A 62,5 MG/ML. RETIRAR 2 ML (125 MG) E COMPLETAR COM SF 0,9% ATÉ 12,5 ML. ADMINISTRAR APENAS A DOSE PRESCRITA"
       ]
      },
      "15 kg, sem idade": {
-      "cartao": "Dose: 15 – 30 mg | Volume: 0,24 – 0,48 mL | Frequência: ataque; depois 1–2 mg/kg/dia, divididos de 6/6 h",
-      "conduta": [
-       "METILPREDNISOLONA 15 MG (0,24 ML DA SOLUÇÃO DE 62,5 MG/ML) IV, ATAQUE; DEPOIS 1–2 MG/KG/DIA, DIVIDIDOS DE 6/6 H",
-       "METILPREDNISOLONA 30 MG (0,48 ML DA SOLUÇÃO DE 62,5 MG/ML) IV, ATAQUE; DEPOIS 1–2 MG/KG/DIA, DIVIDIDOS DE 6/6 H"
-      ]
+      "cartao": "Idade: Informe a idade para calcular.",
+      "conduta": []
      }
     },
     {
      "4 kg, 2 m": {
-      "cartao": "Dose: 4 – 8 mg | Volume: 0,06 – 0,13 mL | Frequência: ataque; depois 1–2 mg/kg/dia, divididos de 6/6 h",
+      "cartao": "Dose: 4 mg | Preparo: Reconstituir o succinato com o diluente próprio a 62,5 mg/mL. Retirar 2 mL (125 mg) e completar com SF 0,9% até 12,5 mL finais (10 mg/mL). Medir só o volume da dose. | Volume: 0,4 mL da solução diluída a 10 mg/mL | Frequência: a cada 6 h no primeiro dia se necessário, em pelo menos 5 min",
       "conduta": [
-       "METILPREDNISOLONA 4 MG (0,06 ML DA SOLUÇÃO DE 62,5 MG/ML) IV, ATAQUE; DEPOIS 1–2 MG/KG/DIA, DIVIDIDOS DE 6/6 H",
-       "METILPREDNISOLONA 8 MG (0,13 ML DA SOLUÇÃO DE 62,5 MG/ML) IV, ATAQUE; DEPOIS 1–2 MG/KG/DIA, DIVIDIDOS DE 6/6 H"
+       "METILPREDNISOLONA (SUCCINATO) APÓS DILUIÇÃO 4 MG (0,4 ML DA SOLUÇÃO DILUÍDA A 10 MG/ML) IV, A CADA 6 H NO PRIMEIRO DIA SE NECESSÁRIO, EM PELO MENOS 5 MIN — RECONSTITUIR COM DILUENTE PRÓPRIO A 62,5 MG/ML. RETIRAR 2 ML (125 MG) E COMPLETAR COM SF 0,9% ATÉ 12,5 ML. ADMINISTRAR APENAS A DOSE PRESCRITA"
       ]
      },
      "15 kg, 48 m": {
-      "cartao": "Dose: 15 – 30 mg | Volume: 0,24 – 0,48 mL | Frequência: ataque; depois 1–2 mg/kg/dia, divididos de 6/6 h",
+      "cartao": "Dose: 15 mg | Preparo: Reconstituir o succinato com o diluente próprio a 62,5 mg/mL. Retirar 2 mL (125 mg) e completar com SF 0,9% até 12,5 mL finais (10 mg/mL). Medir só o volume da dose. | Volume: 1,5 mL da solução diluída a 10 mg/mL | Frequência: a cada 6 h no primeiro dia se necessário, em pelo menos 5 min",
       "conduta": [
-       "METILPREDNISOLONA 15 MG (0,24 ML DA SOLUÇÃO DE 62,5 MG/ML) IV, ATAQUE; DEPOIS 1–2 MG/KG/DIA, DIVIDIDOS DE 6/6 H",
-       "METILPREDNISOLONA 30 MG (0,48 ML DA SOLUÇÃO DE 62,5 MG/ML) IV, ATAQUE; DEPOIS 1–2 MG/KG/DIA, DIVIDIDOS DE 6/6 H"
+       "METILPREDNISOLONA (SUCCINATO) APÓS DILUIÇÃO 15 MG (1,5 ML DA SOLUÇÃO DILUÍDA A 10 MG/ML) IV, A CADA 6 H NO PRIMEIRO DIA SE NECESSÁRIO, EM PELO MENOS 5 MIN — RECONSTITUIR COM DILUENTE PRÓPRIO A 62,5 MG/ML. RETIRAR 2 ML (125 MG) E COMPLETAR COM SF 0,9% ATÉ 12,5 ML. ADMINISTRAR APENAS A DOSE PRESCRITA"
       ]
      },
      "30 kg, 100 m": {
-      "cartao": "Dose: 30 – 60 mg | Volume: 0,48 – 0,96 mL | Frequência: ataque; depois 1–2 mg/kg/dia, divididos de 6/6 h",
+      "cartao": "Dose: 30 mg | Preparo: Reconstituir o succinato com o diluente próprio a 62,5 mg/mL. Retirar 2 mL (125 mg) e completar com SF 0,9% até 12,5 mL finais (10 mg/mL). Medir só o volume da dose. | Volume: 3 mL da solução diluída a 10 mg/mL | Frequência: a cada 6 h no primeiro dia se necessário, em pelo menos 5 min",
       "conduta": [
-       "METILPREDNISOLONA 30 MG (0,48 ML DA SOLUÇÃO DE 62,5 MG/ML) IV, ATAQUE; DEPOIS 1–2 MG/KG/DIA, DIVIDIDOS DE 6/6 H",
-       "METILPREDNISOLONA 60 MG (0,96 ML DA SOLUÇÃO DE 62,5 MG/ML) IV, ATAQUE; DEPOIS 1–2 MG/KG/DIA, DIVIDIDOS DE 6/6 H"
+       "METILPREDNISOLONA (SUCCINATO) APÓS DILUIÇÃO 30 MG (3 ML DA SOLUÇÃO DILUÍDA A 10 MG/ML) IV, A CADA 6 H NO PRIMEIRO DIA SE NECESSÁRIO, EM PELO MENOS 5 MIN — RECONSTITUIR COM DILUENTE PRÓPRIO A 62,5 MG/ML. RETIRAR 2 ML (125 MG) E COMPLETAR COM SF 0,9% ATÉ 12,5 ML. ADMINISTRAR APENAS A DOSE PRESCRITA"
       ]
      },
      "60 kg, 150 m": {
-      "cartao": "Dose: 60 mg | Volume: 0,96 mL | Frequência: ataque; depois 1–2 mg/kg/dia, divididos de 6/6 h",
+      "cartao": "Dose: 60 mg | Preparo: Reconstituir o succinato com o diluente próprio a 62,5 mg/mL. Retirar 2 mL (125 mg) e completar com SF 0,9% até 12,5 mL finais (10 mg/mL). Medir só o volume da dose. | Volume: 6 mL da solução diluída a 10 mg/mL | Frequência: a cada 6 h no primeiro dia se necessário, em pelo menos 5 min",
       "conduta": [
-       "METILPREDNISOLONA 60 MG (0,96 ML DA SOLUÇÃO DE 62,5 MG/ML) IV, ATAQUE; DEPOIS 1–2 MG/KG/DIA, DIVIDIDOS DE 6/6 H"
+       "METILPREDNISOLONA (SUCCINATO) APÓS DILUIÇÃO 60 MG (6 ML DA SOLUÇÃO DILUÍDA A 10 MG/ML) IV, A CADA 6 H NO PRIMEIRO DIA SE NECESSÁRIO, EM PELO MENOS 5 MIN — RECONSTITUIR COM DILUENTE PRÓPRIO A 62,5 MG/ML. RETIRAR 2 ML (125 MG) E COMPLETAR COM SF 0,9% ATÉ 12,5 ML. ADMINISTRAR APENAS A DOSE PRESCRITA"
       ]
      },
      "70 kg, 170 m": {
-      "cartao": "Dose: 60 mg | Volume: 0,96 mL | Frequência: ataque; depois 1–2 mg/kg/dia, divididos de 6/6 h",
+      "cartao": "Dose: 60 mg | Preparo: Reconstituir o succinato com o diluente próprio a 62,5 mg/mL. Retirar 2 mL (125 mg) e completar com SF 0,9% até 12,5 mL finais (10 mg/mL). Medir só o volume da dose. | Volume: 6 mL da solução diluída a 10 mg/mL | Frequência: a cada 6 h no primeiro dia se necessário, em pelo menos 5 min",
       "conduta": [
-       "METILPREDNISOLONA 60 MG (0,96 ML DA SOLUÇÃO DE 62,5 MG/ML) IV, ATAQUE; DEPOIS 1–2 MG/KG/DIA, DIVIDIDOS DE 6/6 H"
+       "METILPREDNISOLONA (SUCCINATO) APÓS DILUIÇÃO 60 MG (6 ML DA SOLUÇÃO DILUÍDA A 10 MG/ML) IV, A CADA 6 H NO PRIMEIRO DIA SE NECESSÁRIO, EM PELO MENOS 5 MIN — RECONSTITUIR COM DILUENTE PRÓPRIO A 62,5 MG/ML. RETIRAR 2 ML (125 MG) E COMPLETAR COM SF 0,9% ATÉ 12,5 ML. ADMINISTRAR APENAS A DOSE PRESCRITA"
       ]
      },
      "15 kg, sem idade": {
-      "cartao": "Dose: 15 – 30 mg | Volume: 0,24 – 0,48 mL | Frequência: ataque; depois 1–2 mg/kg/dia, divididos de 6/6 h",
-      "conduta": [
-       "METILPREDNISOLONA 15 MG (0,24 ML DA SOLUÇÃO DE 62,5 MG/ML) IV, ATAQUE; DEPOIS 1–2 MG/KG/DIA, DIVIDIDOS DE 6/6 H",
-       "METILPREDNISOLONA 30 MG (0,48 ML DA SOLUÇÃO DE 62,5 MG/ML) IV, ATAQUE; DEPOIS 1–2 MG/KG/DIA, DIVIDIDOS DE 6/6 H"
-      ]
+      "cartao": "Idade: Informe a idade para calcular.",
+      "conduta": []
      }
     }
    ]

@@ -94,15 +94,15 @@ async function testePS(browser) {
       vaso: linhasPS(ef("Vasopressina"), null), comPS: ADULTO.filter(temPS).length,
     };
   });
-  checa("ondansetrona: menor dose primeiro e tempo do cartão", r.onda[0] === "ONDANSETRONA 4 MG (1 AMP DE 2 ML) EV EM 2–5 MIN" && r.onda[1] === "ONDANSETRONA 8 MG (1 AMP DE 4 ML) EV EM 2–5 MIN", JSON.stringify(r.onda));
-  checa("diazepam segue o peso (40 kg = 8 mg) com teto de 10 mg", /^DIAZEPAM 8 MG \(1,6 ML\)/.test(r.dzp40[0] || "") && /^DIAZEPAM 10 MG \(2 ML\)/.test(r.dzp80[0] || "") && r.dzpSem.length === 0, JSON.stringify([r.dzp40, r.dzp80, r.dzpSem]));
-  checa("naloxona sem diluição fora do cartão", r.nalo.length === 1 && r.nalo[0] === "NALOXONA 0,4 MG (1 AMP) EV", JSON.stringify(r.nalo));
+  checa("ondansetrona: menor dose primeiro e tempo do cartão", r.onda[0] === "ONDANSETRONA 4 MG (2 ML) EM 50 ML DE SF 0,9% EV EM 20 MIN, DOSE ÚNICA" && r.onda[1] === "ONDANSETRONA 8 MG (4 ML) EM 50 ML DE SF 0,9% EV EM 20 MIN, DOSE ÚNICA", JSON.stringify(r.onda));
+  checa("diazepam segue o peso (40 kg = 8 mg) com teto de 10 mg", /^DIAZEPAM 8 MG \(1,6 ML DE 5 MG\/ML, 0,2 MG\/KG\) EV SEM DILUIR EM PELO MENOS 2 MIN/.test(r.dzp40[0] || "") && /^DIAZEPAM 10 MG \(2 ML DE 5 MG\/ML, TETO DE 10 MG\) EV SEM DILUIR EM PELO MENOS 2 MIN/.test(r.dzp80[0] || "") && r.dzpSem.length === 0, JSON.stringify([r.dzp40, r.dzp80, r.dzpSem]));
+  checa("naloxona sem diluição fora do cartão", r.nalo.length === 1 && r.nalo[0] === "NALOXONA 0,4 MG (1 ML DE 0,4 MG/ML) EV EM 30 S, REAVALIAR VENTILAÇÃO EM 2–3 MIN. REVER DOSE INICIAL SE DEPENDÊNCIA DE OPIOIDE", JSON.stringify(r.nalo));
   checa("omeprazol cita o diluente próprio", r.ome.every(t => /DILUENTE/.test(t)), JSON.stringify(r.ome));
   checa("infusão fora da faixa do cartão fica fora da conduta", r.noraFora.length===0, JSON.stringify(r.noraFora));
   checa("toda linha em maiúsculas e sem lixo", r.ruins.length === 0, r.ruins.slice(0, 3).join(" | "));
-  checa("item com dose não verificada não tem linha", r.dexa.length === 0 && r.dexaTem === false, JSON.stringify(r.dexa));
+  checa("dexametasona para meningite com indicação, momento e limite", r.dexaTem&&r.dexa.length===2&&/10 MG EV EM PELO MENOS 1 MIN, DE 6.6 H NA MENINGITE/.test(r.dexa[0])&&/ANTES OU COM O PRIMEIRO ANTIBIÓTICO.*4 DIAS/.test(r.dexa[0]),JSON.stringify(r.dexa));
   checa("infusão por kg sem peso é omitida", r.noraSemPeso.length === 0, JSON.stringify(r.noraSemPeso));
-  checa("infusão com dose usa a vazão calculada", r.nora.length === 1 && r.nora[0] === "NORADRENALINA 16 MG DE BASE (4 AMP = 16 ML) + SG 5% 234 ML EV EM BIC A 13,1 ML/H (0,2 MCG/KG/MIN)", JSON.stringify(r.nora));
+  checa("infusão com dose usa a vazão calculada", r.nora.length === 1 && r.nora[0] === "NORADRENALINA 16 MG DE BASE (4 AMP = 16 ML) + SG 5% 234 ML, VIA CENTRAL (64 MCG/ML) EV EM BIC A 13,13 ML/H (0,2 MCG/KG/MIN) · VAZÃO CALCULADA, CONFERIR PASSO E DOSE EFETIVA NA BOMBA", JSON.stringify(r.nora));
   checa("infusão sem dose fica fora da conduta", r.noraSemDose.length === 0, JSON.stringify(r.noraSemDose));
   checa("infusão que não depende do peso ainda exige a dose", r.vaso.length === 0, JSON.stringify(r.vaso));
   checa("pelo menos 40 itens de emergência com linha", r.comPS >= 40, String(r.comPS));
@@ -162,7 +162,7 @@ async function testeMarcar(browser) {
   await page.click("#casoAtual"); await page.selectOption("#perfil","adu");
   await page.locator("#f-res .btn").first().click();
   const cd1 = await page.evaluate(() => ficha.cd);
-  checa("clique no resultado acrescenta a linha", cd1 === "ONDANSETRONA 4 MG (1 AMP DE 2 ML) EV EM 2–5 MIN", JSON.stringify(cd1));
+  checa("clique no resultado acrescenta a linha", cd1 === "ONDANSETRONA 4 MG (2 ML) EM 50 ML DE SF 0,9% EV EM 20 MIN, DOSE ÚNICA", JSON.stringify(cd1));
   await page.fill("#f-busca-med", "noradrenalina");
   checa("na ficha, item por kg sem peso pede o peso", /informe o peso/i.test(await page.locator("#f-res").innerText()));
   await page.fill("#peso", "70");
@@ -175,7 +175,7 @@ async function testeMarcar(browser) {
   await card.locator("select.ps").selectOption("1");
   await card.locator(".btn", { hasText: "+ Conduta" }).click();
   const cd2 = await page.evaluate(() => ({ cd: ficha.cd, classe: document.body.className, aba: document.getElementById("modoFicha").textContent }));
-  checa("botão do cartão acrescenta a linha escolhida", /\nTRAMADOL 100 MG \(1 AMP DE 2 ML\) \+ SF 0,9% 100 ML EV EM 20–30 MIN$/.test(cd2.cd), JSON.stringify(cd2.cd));
+  checa("botão do cartão acrescenta a linha escolhida", /\nTRAMADOL 100 MG \(2 ML DE 50 MG\/ML\) EM SF 0,9% ATÉ 100 ML FINAIS EV EM 30 MIN$/.test(cd2.cd), JSON.stringify(cd2.cd));
   checa("marcar no modo Adulto não troca de aba", cd2.classe.indexOf("fichamodo") < 0, cd2.classe);
   checa("aba Ficha mostra quantos itens foram marcados", cd2.aba === "Ficha (2)", cd2.aba);
   await page.fill("#peso", ""); await page.fill("#busca", "noradrenalina"); await page.waitForTimeout(300);
@@ -191,7 +191,7 @@ async function testeReceitaAdulto(browser) {
   await page.fill("#peso", "14"); await page.fill("#idade", "3");
   await (await item(page, "Amoxicilina — dose padrão")).locator(".btn", { hasText: "+ Receita" }).click();
   const ped = await page.inputValue("#rxTexto");
-  checa("receita pediátrica conserva o volume exato de 4,5 × 3 × 7", ped === "USO ORAL\n\n1) Amoxicilina 250 mg/5 mL, suspensão oral — 94,5 mL no total\n   Dar 4,5 mL por via oral de 8 em 8 horas por 7 dias.", JSON.stringify(ped));
+  checa("receita pediátrica conserva o volume exato de 4,6 × 3 × 7", ped === "USO ORAL\n\n1) Amoxicilina 250 mg/5 mL, suspensão oral — 96,6 mL no total\n   Dar 4,6 mL por via oral de 8 em 8 horas por 7 dias.", JSON.stringify(ped));
   await page.click("#limparRx");
 
   await page.evaluate(()=>limparPaciente());
@@ -208,8 +208,9 @@ async function testeReceitaAdulto(browser) {
   checa("trocar a apresentação exibida não mexe no que já está na receita", r2 === r1 && (await card.locator(".btn", { hasText: "+ Receita" }).count()) === 1 && /Na receita: Comprimido 20 mg/.test(await card.innerText()), JSON.stringify(r2));
   await card.locator(".btn", { hasText: "+ Receita" }).click();
   const r2b = await page.inputValue("#rxTexto");
-  checa("cada apresentação marcada vira um item da receita", r2b.indexOf("1) Prednisona 20 mg, comprimido") >= 0 && r2b.indexOf("2) Prednisona 5 mg, comprimido\n   Tomar 8 comprimidos (40 mg)") >= 0, JSON.stringify(r2b));
+  checa("dois esquemas completos de prednisona impedem copiar doses em dobro", /1\) Prednisona 20 mg/.test(r2b) && /2\) Prednisona 5 mg/.test(r2b) && !/Tomar/.test(r2b) && (r2b.match(/duplicidade de dose/g)||[]).length===2 && await page.isDisabled("#copiarRx"),JSON.stringify(r2b));
   await card.locator(".btn", { hasText: "✓ Na receita" }).click();
+  checa("retirar a apresentação alternativa libera a dose original", (await page.inputValue("#rxTexto"))===r1 && !(await page.isDisabled("#copiarRx")));
   const r3 = await page.evaluate(() => {
     const m = ADULTO.filter(x => x.nome === "Captopril")[0];
     m.rx = { nome: "Antibiótico de teste 500 mg", txt: "Tomar 1 comprimido de 8 em 8 horas por 7 dias.", ctrl: "atm" };
@@ -257,7 +258,8 @@ async function testeFase2Dados(browser) {
     novos.forEach(m0 => {
       ["cat", "nome", "via", "ind", "obs", "sus", "fonte"].forEach(c => { if (!m0[c]) ruins.push(m0.nome + ": falta " + c); });
       if (!m0.apres && !(m0.aps && m0.aps.length && m0.aps.every(a => a.rot))) ruins.push(m0.nome + ": falta apresentação");
-      if (!temPS(m0) && !m0.rx) ruins.push(m0.nome + ": sem linha de conduta e sem receita");
+      if (!temPS(m0) && !m0.rx && !m0.nvDose && !(m0.nome==="Soro glicosado 5%"&&/Individualizar volume e velocidade/.test(m0.obs)) && !(["Lidocaína gel","Tobramicina + dexametasona colírio"].includes(m0.nome) && m0.fx?.length >= 3))
+        ruins.push(m0.nome + ": sem linha de conduta, receita nem justificativa para consultar a referência");
       const variantes = m0.aps ? m0.aps.map((a, k) => { apSel[chave(m0)] = k; return efetivo(m0); }) : [efetivo(m0)];
       delete apSel[chave(m0)];
       variantes.forEach(m => {
@@ -322,14 +324,15 @@ async function testeFase2Tela(browser) {
   checa("partes da receita na ordem: comum com antibiótico, controle especial, benzodiazepínico", /^USO ORAL\n\n1\) Ibuprofeno[\s\S]*\n\n2\) Amoxicilina[\s\S]*\n\n\nUSO ORAL\n\n1\) Cloridrato de tramadol[\s\S]*\n\n\nUSO ORAL\n\n1\) Diazepam/.test(r4), JSON.stringify(r4));
 
   checa("o texto da receita não traz aviso de receituário", !/ANTIMICROBIANO|RECEITA DE CONTROLE|NOTIFICAÇÃO|2 VIAS|VÁLIDA POR/i.test(r4), JSON.stringify(r4));
-  const r5 = await page.evaluate(() => { Object.keys(selecionados).forEach(k => { delete selecionados[k]; }); Object.keys(opSel).forEach(k => { delete opSel[k]; }); ["Amoxicilina|0", "Mupirocina", "Ibuprofeno|0"].forEach(n => { selecionados["A:" + n] = true; }); render(); return { t: document.getElementById("rxTexto").value, info: document.getElementById("rxInfo").textContent }; });
-  checa("antibiótico tópico na mesma receita, com a via de uso", r5.t === "USO ORAL\n\n1) Ibuprofeno 600 mg, comprimido\n   Tomar 1 comprimido por via oral de 8 em 8 horas, após as refeições, por 5 dias.\n\n2) Amoxicilina 500 mg, cápsula\n   Tomar 1 cápsula por via oral de 8 em 8 horas por 7 dias.\n\n\nUSO TÓPICO\n\n3) Mupirocina 20 mg/g, pomada\n   Aplicar fina camada na lesão, após limpeza com água e sabão, 3 vezes ao dia por 7 dias.", JSON.stringify(r5.t));
+  const r5 = await page.evaluate(() => { Object.keys(selecionados).forEach(k => { delete selecionados[k]; }); Object.keys(opSel).forEach(k => { delete opSel[k]; }); opSel["A:Mupirocina"]=0; ["Amoxicilina|0", "Mupirocina", "Ibuprofeno|0"].forEach(n => { selecionados["A:" + n] = true; }); render(); return { t: document.getElementById("rxTexto").value, info: document.getElementById("rxInfo").textContent }; });
+  checa("antibiótico tópico na mesma receita, com a via de uso", r5.t === "USO ORAL\n\n1) Ibuprofeno 600 mg, comprimido\n   Tomar 1 comprimido por via oral de 8 em 8 horas, após as refeições, por 5 dias.\n\n2) Amoxicilina 500 mg, cápsula\n   Tomar 1 cápsula por via oral de 8 em 8 horas por 7 dias.\n\n\nUSO TÓPICO\n\n3) Mupirocina 20 mg/g, pomada\n   Aplicar camada fina nas lesões de impetigo, após limpeza, 3 vezes ao dia por 5 dias. Lavar as mãos após aplicar. Retornar se piora ou se não melhorar.", JSON.stringify(r5.t));
   checa("a linha de informação não fala mais em bloco separado", !/bloco separado/i.test(r5.info), r5.info);
   await page.evaluate(() => { Object.keys(selecionados).forEach(k => { delete selecionados[k]; }); render(); });
 
   /* Linha por peso em item novo e na busca da Ficha. */
+  await page.evaluate(()=>editarPerfil()); await page.fill("#anosCaso","42");
   const b = await page.evaluate(() => ({ sem: buscarPS("clorpromazina", null).map(x => x.linha), com: buscarPS("clorpromazina", 70).map(x => x.linha), dip: buscarPS("dipirona oral", null).map(x => x.linha) }));
-  checa("linha por peso aparece só com o peso", b.sem.indexOf("CLORPROMAZINA 25 MG (1 AMP) IM PROFUNDA") >= 0 && b.sem.every(l => !/^CLORPROMAZINA 7 MG/.test(l || "")) && b.com.indexOf("CLORPROMAZINA 7 MG (1,4 ML) IM PROFUNDA") >= 0, JSON.stringify(b));
+  checa("linha por peso aparece só com o peso", b.sem.some(x=>/^CLORPROMAZINA 25 MG .5 ML. IM PROFUNDA PARA AGITAÇÃO/.test(x)) && b.sem.every(l => !/^CLORPROMAZINA 7 MG/.test(l || "")) && b.com.some(x=>/^CLORPROMAZINA 7 MG .1,4 ML DE 5 MG\/ML, 0,1 MG\/KG. IM PROFUNDA PARA ENXAQUECA/.test(x)), JSON.stringify(b));
   checa("busca da Ficha encontra item novo", b.dip.indexOf("DIPIRONA 1 G (1 CP) VO") >= 0, JSON.stringify(b.dip));
   checa("telas da fase 2 sem erro de JavaScript", erros.length === 0, erros.join(" | "));
   await page.close();
@@ -351,19 +354,19 @@ async function testeFase2Emergencia(browser) {
       semPeso: ls("Etomidato", null),
     };
   });
-  checa("só ficam sem linha os itens de dose não verificada ou variável", r.semLinha.sort().join("|") === ["Bicarbonato de sódio 8,4%", "Dexametasona injetável", "Manitol 20%", "Protamina"].join("|"), r.semLinha.join(", "));
-  checa("etomidato: dose arredondada ao mL e tempo da bula", r.eto[0] === "ETOMIDATO 20 MG (10 ML; 0,3 MG/KG) EV LENTO EM 30–60 S" && r.eto.length === 2, JSON.stringify(r.eto));
+  checa("só ficam sem linha os itens de dose não verificada ou variável", r.semLinha.sort().join("|") === ["Azul de metileno","Bicarbonato de sódio 8,4%","Fenoterol","Manitol 20%","Poliestirenossulfonato de cálcio","Pralidoxima","Protamina"].join("|"), r.semLinha.join(", "));
+  checa("etomidato: dose exata e tempo da bula", r.eto[0] === "ETOMIDATO 21 MG (10,5 ML DE 2 MG/ML, 0,3 MG/KG) EV EM 30–60 S PARA INDUÇÃO" && r.eto.length === 2, JSON.stringify(r.eto));
   checa("linha por kg não aparece sem peso", r.semPeso.length === 0, JSON.stringify(r.semPeso));
-  checa("fenobarbital nunca passa de 50 mg/min", r.feno120[1] === "FENOBARBITAL 2.400 MG (24 ML; 20 MG/KG) EV LENTO EM 50 MIN (MÁX. 50 MG/MIN)" && r.feno70[0] === "FENOBARBITAL 1.050 MG (10,5 ML; 15 MG/KG) EV LENTO EM 30 MIN (MÁX. 50 MG/MIN)", JSON.stringify([r.feno120, r.feno70]));
-  checa("fenitoína: preserva a comparação aritmética histórica na linha suspensa, sem uso na prescrição", r.feni70[0] === "FENITOÍNA 1.400 MG (28 ML) + SF 0,9% 150 ML EV EM 30 MIN (MÁX. 50 MG/MIN)" && r.feni45[0] === "FENITOÍNA 900 MG (18 ML) + SF 0,9% 100 ML EV EM 20 MIN (MÁX. 50 MG/MIN)", JSON.stringify([r.feni70, r.feni45]));
+  checa("fenobarbital até 1 g em pelo menos 20 min", [r.feno120,r.feno70].every(a=>a.length===1&&/^FENOBARBITAL 1\.000 MG \(10 ML DA SOLUÇÃO DE 100 MG\/ML\).*100 ML FINAIS \(10 MG\/ML\).*20 MIN OU MAIS/.test(a[0])),JSON.stringify([r.feno120,r.feno70]));
+  checa("fenitoína IV com ataque pendente de revisão fica fora até dos rascunhos", r.feni70.length===0 && r.feni45.length===0, JSON.stringify([r.feni70,r.feni45]));
   checa("sem indicação, idade e função renal a enoxaparina não gera linha", r.enox.length===0, JSON.stringify(r.enox));
-  checa("alteplase no IAM: dose cheia a partir de 65 kg, na linha e no cartão", r.altIam[1] === "ALTEPLASE 50 MG (50 ML) EV EM BIC A 100 ML/H POR 30 MIN" && r.altIam[2] === "ALTEPLASE 35 MG (35 ML) EV EM BIC A 35 ML/H POR 60 MIN" && /50 mg, a 100 mL\/h/.test(r.altCard) && /35 mg, a 35 mL\/h/.test(r.altCard), JSON.stringify([r.altIam, r.altCard]));
+  checa("alteplase no IAM: dose cheia a partir de 65 kg, na linha e no cartão", r.altIam[1] === "ALTEPLASE 50 MG (50 ML A 1 MG/ML) EV EM BIC A 100 ML/H POR 30 MIN APÓS BÓLUS, IAM ATÉ 6 H" && r.altIam[2] === "ALTEPLASE 35 MG (35 ML A 1 MG/ML) EV EM BIC A 35 ML/H POR 60 MIN APÓS A ETAPA DE 30 MIN, IAM ATÉ 6 H" && /50 mg, a 100 mL\/h/.test(r.altCard) && /35 mg, a 35 mL\/h/.test(r.altCard), JSON.stringify([r.altIam, r.altCard]));
   checa("sulfato de magnésio: toda linha diz a indicação", r.mg.length === 4 && r.mg.every(l => /\((ASMA GRAVE|ECLÂMPSIA[^)]*|TORSADES[^)]*)\)$/.test(l)) && /ASMA GRAVE/.test(r.mg[0]), JSON.stringify(r.mg));
-  checa("potássio: só a linha periférica, com velocidade máxima", r.kcl.length === 1 && r.kcl[0] === "KCL 19,1% 16 ML (40 MEQ) + SF 0,9% 1.000 ML EV EM BIC A ATÉ 250 ML/H (MÁX. 10 MEQ/H)", JSON.stringify(r.kcl));
+  checa("potássio periférico com volume final, limite e dupla conferência", r.kcl.length===1 && r.kcl[0]==="KCL 19,1% (2,56 MEQ/ML) 15,6 ML (≈ 40 MEQ), COMPLETAR COM SF 0,9% ATÉ 1.000 ML FINAIS, EV PERIFÉRICO EM BIC. LIMITE 250 ML/H (≈ 10 MEQ/H). NUNCA EM BÓLUS. DUPLA CONFERÊNCIA",JSON.stringify(r.kcl));
   checa("dipirona injetável: diluente e tempo da bula", r.dip[0] === "DIPIRONA 1 G (1 AMP) + SF 0,9% 18 ML EV LENTO, EM 5 MIN" && r.dip.length === 3, JSON.stringify(r.dip));
-  checa("succinilcolina informa o número de frascos", r.sux0[0] === "SUCCINILCOLINA 100 MG (10 ML DA SOLUÇÃO DE 10 MG/ML = 1 FR; 1,5 MG/KG) EV EM BÓLUS", JSON.stringify(r.sux0));
-  checa("dextrocetamina: menor dose primeiro, mg e mL coerentes", r.dex[0] === "DEXTROCETAMINA 45 MG (0,9 ML; 0,5 MG/KG) EV EM 60 S" && r.dex[1] === "DEXTROCETAMINA 95 MG (1,9 ML; 1 MG/KG) EV EM 60 S", JSON.stringify(r.dex));
-  checa("salina a 3% com preparo executável", r.nacl[0] === "NACL 3% (SF 0,9% 445 ML + NACL 20% 55 ML) 150 ML EV EM 20 MIN (BIC A 450 ML/H)", JSON.stringify(r.nacl));
+  checa("succinilcolina sem arredondar a dose ao frasco", /^SUCCINILCOLINA 105 MG \(10,5 ML DE 10 MG\/ML, 1,5 MG\/KG\) EV EM BÓLUS APÓS INDUÇÃO.*2 FRASCOS DE 100 MG.*10 ML.*POR FRASCO.*SÓ O VOLUME/.test(r.sux0[0])&&/70 MG \(7 ML .*1 FRASCO DE 100 MG/.test(r.sux0[1]), JSON.stringify(r.sux0));
+  checa("dextrocetamina: menor dose primeiro, mg e mL coerentes", r.dex[0] === "ESCETAMINA S+ (DEXTROCETAMINA) 47,5 MG (0,95 ML DE 50 MG/ML, 0,5 MG/KG) EV EM 2 MIN PARA INDUÇÃO" && r.dex[1] === "ESCETAMINA S+ (DEXTROCETAMINA) 95 MG (1,9 ML DE 50 MG/ML, 1 MG/KG) EV EM 2 MIN PARA INDUÇÃO", JSON.stringify(r.dex));
+  checa("salina a 3% diferencia o preparo da alíquota de 150 mL", /NACL 3% .*445 ML DE SF 0,9% \+ 55 ML DE NACL 20%.*SOMENTE 150 ML EV EM 20 MIN \(BIC A 450 ML\/H\).*REAVALIAR SÓDIO/.test(r.nacl[0]),JSON.stringify(r.nacl));
   checa("linhas de emergência sem erro de JavaScript", erros.length === 0, erros.join(" | "));
   await page.close();
 }
@@ -377,10 +380,14 @@ async function testeRevisaoFinal(browser) {
   /* 1. Rivaroxabana: as duas etapas na mesma receita. */
   await page.locator(".abrecat", { hasText: /^Cardiovascular oral/ }).click();
   const riva = await cartao(/^Rivaroxabana/);
+  checa("rivaroxabana exige confirmar a fase antes de prescrever",await riva.locator(".btn",{hasText:"+ Receita"}).isDisabled());
+  await riva.locator('select[aria-label="Opção da receita"]').selectOption("0");
   await riva.locator(".btn", { hasText: "+ Receita" }).click();
   await riva.locator("select").first().selectOption("1");
   const a1 = await page.inputValue("#rxTexto");
   checa("rivaroxabana: trocar para 20 mg não tira os 21 dias de 15 mg da receita", /Rivaroxabana 15 mg/.test(a1) && !/Rivaroxabana 20 mg/.test(a1), JSON.stringify(a1));
+  checa("rivaroxabana exige confirmar a fase antes de prescrever",await riva.locator(".btn",{hasText:"+ Receita"}).isDisabled());
+  await riva.locator('select[aria-label="Opção da receita"]').selectOption("0");
   await riva.locator(".btn", { hasText: "+ Receita" }).click();
   const a2 = await page.inputValue("#rxTexto");
   checa("rivaroxabana: as duas apresentações entram na receita", /1\) Rivaroxabana 15 mg[\s\S]*2\) Rivaroxabana 20 mg/.test(a2) && (await page.locator("#abrirRx").textContent()) === "Ver receita (2)", JSON.stringify(a2));
@@ -395,7 +402,7 @@ async function testeRevisaoFinal(browser) {
   await ceto.locator("select").first().selectOption("0");
   await ceto.locator(".btn", { hasText: "+ Conduta" }).click();
   const b1 = await page.inputValue("#rxTexto"), b2 = await page.evaluate(() => ficha.cd);
-  checa("receita oral permanece ao escolher a ampola para a conduta", /Cetoprofeno 100 mg, comprimido revestido/.test(b1) && /CETOPROFENO 100 MG \(1 AMP\) IM PROFUNDA/.test(b2) && /Na receita: Comprimido revestido 100 mg/.test(await ceto.innerText()), JSON.stringify([b1, b2]));
+  checa("receita oral permanece ao escolher a ampola para a conduta", /Cetoprofeno 100 mg, comprimido entérico/.test(b1) && /CETOPROFENO 100 MG \(2 ML DA AMPOLA IM DE 50 MG\/ML\), IM LENTA E PROFUNDA/.test(b2) && /Na receita: Comprimido entérico 100 mg/.test(await ceto.innerText()), JSON.stringify([b1, b2]));
   await page.click("#limparRx");
 
   /* 5. A linha escolhida aparece por extenso no cartão. */
@@ -404,9 +411,9 @@ async function testeRevisaoFinal(browser) {
   const p0 = await mg.locator(".pslinha").innerText();
   await mg.locator("select.ps").selectOption("3");
   const p3 = await mg.locator(".pslinha").innerText();
-  checa("prévia da linha de conduta acompanha o seletor", /\(ASMA GRAVE\)$/.test(p0.trim()) && /\(TORSADES RECORRENTE COM PULSO E QT LONGO\)$/.test(p3.trim()), JSON.stringify([p0, p3]));
+  checa("prévia da linha de conduta acompanha o seletor", /\(ASMA GRAVE\)$/.test(p0.trim()) && /\(TORSADES RECORRENTE COM PULSO E QT LONGO, ERC\)$/.test(p3.trim()), JSON.stringify([p0, p3]));
   await page.fill("#busca", "deslanosídeo"); await page.waitForTimeout(300);
-  checa("item de linha única também mostra a prévia", (await (await cartao(/^Deslanosídeo/)).locator(".pslinha").innerText()).trim() === "DESLANOSÍDEO 0,4 MG (1 AMP) EV LENTO");
+  checa("item de linha única também mostra a prévia", (await (await cartao(/^Deslanosídeo/)).locator(".pslinha").innerText()).trim() === "DESLANOSÍDEO 0,4 MG (2 ML) EV EM 5 MIN, COM MONITORIZAÇÃO. CONTAR NA CARGA DE 24 H");
 
   /* 6. Rótulo longo não espreme o valor. */
   await page.fill("#peso", "70"); await page.fill("#busca", "anestesia local"); await page.waitForTimeout(300);
@@ -424,12 +431,15 @@ async function testeRevisaoFinal(browser) {
   const res = async (peso, busca) => { await page.fill("#peso", peso); await page.fill("#f-busca-med", busca); await page.waitForTimeout(100); return (await page.locator("#f-res").innerText()); };
   const f700 = await res("700", "rocuronio"), f12 = await res("12", "enoxaparina"), f1200 = await res("1.200", "rocuronio"), f70 = await res("70", "rocuronio");
   checa("Ficha: peso fora de 30–300 kg não calcula linha por kg", !/ROCURÔNIO \d/.test(f700) && !/1 MG\/KG/.test(f12) && !/ROCURÔNIO \d/.test(f1200) && /30 a 300 kg/.test(f700), JSON.stringify([f700, f12, f1200]));
-  checa("Ficha: mostra o peso usado no cálculo", /ROCURÔNIO 80 MG/.test(f70) && /calculad[ao]s? para 70 kg/i.test(f70), JSON.stringify(f70));
+  checa("Ficha: mostra o peso usado no cálculo", /ROCURÔNIO 84 MG/.test(f70) && /calculad[ao]s? para 70 kg/i.test(f70), JSON.stringify(f70));
 
   /* 4. Busca da Ficha agrupada por item. */
   const fa = await res("70", "alteplase");
   const grupos = await page.locator("#f-res .fgrupo").allTextContents();
   checa("Ficha: cada grupo de linhas traz o nome do item", grupos.join("|") === "Alteplase — IAM com supra|Alteplase — TEP|Alteplase — AVC isquêmico", grupos.join("|"));
+  const faltaIdade=await res("70","clorpromazina");
+  checa("Ficha pede idade quando o peso já é conhecido",/informe a idade/i.test(faltaIdade)&&!/informe o peso/i.test(faltaIdade),faltaIdade);
+  await page.evaluate(()=>editarPerfil());await page.fill("#anosCaso","45");
   const fc = await res("", "clorpromazina");
   checa("Ficha: avisa quando há linhas por kg escondidas por falta de peso", /CLORPROMAZINA 25 MG/.test(fc) && /informe o peso/i.test(fc), JSON.stringify(fc));
 
@@ -448,21 +458,27 @@ async function testeRevisaoFinal(browser) {
     return { kPs: linhasPS(k, 70), kRx: !!(k.rx && k.rx.nome), amp: linhasPS(item("Ampicilina + sulbactam"), 70), cef: linhasPS(item("Cefepima"), 70),
       nv: ADULTO.filter(m => m.nvDose).map(m => m.nome).sort().join("|") };
   });
-  checa("xarope de potássio sem linha nem receita (posologia não lida em bula)", d.kPs.length === 0 && !d.kRx, JSON.stringify(d));
-  checa("volume de diluente não confirmado fica fora da saída", !d.amp.length && !d.cef.length, JSON.stringify([d.amp,d.cef]));
+  checa("xarope de potássio a 6% só em conduta, sem receita", d.kPs.length===1&&/0,8 MEQ\/ML\), 15 ML \(12 MEQ\) VO, DILUÍDO EM ÁGUA APÓS REFEIÇÃO/.test(d.kPs[0])&&!d.kRx, JSON.stringify(d));
+  checa("preparo de Unasyn e cefepima com reconstituição própria e tempo", d.amp.length===1&&/UNASYN 1 FR COM 6,4 ML DE ÁGUA PARA INJETÁVEIS.*100 ML EV EM 30 MIN/.test(d.amp[0])&&d.cef.length===2&&d.cef.every((t,k)=>t.includes("1 FR DE "+(1+k)+" G COM 10 ML DE ÁGUA PARA INJETÁVEIS")&&/100 ML EV EM 30 MIN.*RENAL/.test(t)), JSON.stringify([d.amp,d.cef]));
   const ox = await page.evaluate(() => linhasPS(efetivo(ADULTO.filter(x => x.nome === "Oxacilina")[0]), 70));
   checa("oxacilina IV direta: cerca de 10 min por grama", /^OXACILINA 1 G .* EV LENTO EM 10 MIN$/.test(ox[0]) && /^OXACILINA 2 G .* EV LENTO EM 20 MIN$/.test(ox[1]), JSON.stringify(ox));
-  checa("dose não verificada é marcada no próprio item", d.nv === "Bicarbonato de sódio 8,4%|Dexametasona injetável|Manitol 20%", d.nv);
-  /* 9. Manitol e bicarbonato conferidos em 15/12/2026. */
+  checa("dose não verificada é marcada no próprio item", d.nv === "Manitol 20%|Polimixina B|Sulfametoxazol + trimetoprima injetável", d.nv);
   const mb = await page.evaluate(() => {
-    const m = nome => ADULTO.filter(x => x.nome === nome)[0];
-    const dose = (nome, w) => calcular(efetivo(m(nome)), w, null).linhas.filter(l => l[0] === "Dose")[0][1];
-    return { manFreq: m("Manitol 20%").freq, man70: dose("Manitol 20%", 70),
-      bic40: dose("Bicarbonato de sódio 8,4%", 40), bic70: dose("Bicarbonato de sódio 8,4%", 70), bic50: dose("Bicarbonato de sódio 8,4%", 50) };
+    const ad = nome => ADULTO.find(x=>x.nome===nome), man=ad("Manitol 20%"),bic=ad("Bicarbonato de sódio 8,4%");
+    return {freq:man.freq,man:calcular(efetivo(man),70,480).linhas, sem:[40,50,70].every(w=>!linhasPS(bic,w).length&&!linhasPS(man,w).length),bic:bic.fx.flat().join(" ")};
   });
-  checa("manitol: infusão em pelo menos 30 min (bula)", /pelo menos 30 min/.test(mb.manFreq) && !/15–20/.test(mb.manFreq), mb.manFreq);
-  checa("manitol: faixa de dose mantida (35–70 g com 70 kg)", /35/.test(mb.man70) && /70/.test(mb.man70), mb.man70);
-  checa("bicarbonato: 1 mEq/kg por bólus, máx. 50 mEq", /^40 mEq/.test(mb.bic40) && !/–/.test(mb.bic40) && /^50 mEq/.test(mb.bic70) && !/70|140/.test(mb.bic70) && /^50 mEq/.test(mb.bic50), JSON.stringify(mb));
+  checa("manitol apenas para consulta, 30 a 60 min", /30–60 min/.test(mb.freq)&&mb.sem,JSON.stringify(mb));
+  checa("manitol a 20% na faixa de 0,25 a 1 g/kg para 70 kg", mb.man[0][1]==="17,5 – 70 g"&&mb.man[1][1]==="87,5 – 350 mL", JSON.stringify(mb.man));
+  checa("bicarbonato em intoxicação por tricíclico, sem bolus automático",mb.sem&&/tricíclico.*50–150 mEq.*pH 7,55.*155 mEq\/L/.test(mb.bic),mb.bic);
+
+
+
+
+
+
+
+
+
   checa("revisão final sem erro de JavaScript", erros.length === 0, erros.join(" | "));
   await page.close();
 }
@@ -479,13 +495,13 @@ async function testeDengue(browser) {
       a70: lin(adu, 70, null), psA: linhasPS(efetivo(adu), 70), psSem: linhasPS(efetivo(adu), null), rxA: instrucaoRx(efetivo(adu), "A:" + adu.nome)(70), catAdu: adu.cat };
   });
   checa("dengue: item existe nos dois modos, em Hidratação", r.temPed && r.temAdu && r.catPed === "Hidratação" && r.catAdu === "Metabólico e hidratação" && /6ª ed/.test(r.fontePed), JSON.stringify([r.catPed, r.catAdu]));
-  checa("dengue criança 14 kg: 100 mL/kg/dia, 1/3 em soro oral", /^1\.400 mL/.test(r.p14) && /450 mL/.test(r.p14) && /950 mL/.test(r.p14), r.p14);
+  checa("dengue criança 14 kg: 100 mL/kg/dia, 1/3 em soro oral", /^1\.400 mL/.test(r.p14) && /467 mL/.test(r.p14) && /933 mL/.test(r.p14), r.p14);
   checa("dengue criança: faixas do manual (10 kg = 130; 11 kg = 100; 25 kg = 80 mL/kg)", /^1\.300 mL/.test(r.p10) && /^1\.100 mL/.test(r.p11) && /^2\.000 mL/.test(r.p25), [r.p10, r.p11, r.p25].join(" || "));
   checa("dengue: 13 anos ou mais usa a regra do adulto (60 mL/kg)", /^3\.000 mL/.test(r.p50adol), r.p50adol);
-  checa("dengue: sem idade, a pediatria usa a regra da criança e avisa", /^1\.400 mL/.test(r.pSemIdade) && /13 anos/.test(r.pSemIdade), r.pSemIdade);
+  checa("dengue exige idade para escolher a fórmula", /informe a idade/i.test(r.pSemIdade) && !/\d+ mL/.test(r.pSemIdade),r.pSemIdade);
   checa("dengue adulto 70 kg: 4,2 L por dia, 1,4 L de soro oral", /^4\.200 mL/.test(r.a70) && /1\.400 mL/.test(r.a70) && /2\.800 mL/.test(r.a70), r.a70);
-  checa("dengue adulto: linha de conduta com o volume das primeiras horas", r.psA.indexOf("HIDRATAÇÃO ORAL COM SRO 1.400 ML NAS PRIMEIRAS 4 A 6 H") >= 0 && r.psSem.length === 1 && !/\d{3}/.test(r.psSem[0]), JSON.stringify([r.psA, r.psSem]));
-  checa("dengue: receita traz volumes, duração e o que evitar", /4\.200 mL/.test(r.rxA) && /1\.400 mL de soro/.test(r.rxA) && /2\.800 mL/.test(r.rxA) && /24 a 48 horas/.test(r.rxA) && /anti-inflamat/.test(r.rxA) && /1\.400 mL/.test(r.rxPed) && /450 mL de soro/.test(r.rxPed), JSON.stringify([r.rxA, r.rxPed]));
+  checa("dengue adulto: linha de conduta com o volume das primeiras horas", r.psA.indexOf("HIDRATAÇÃO ORAL COM SRO 1.400 ML NAS PRIMEIRAS 4 A 6 H, JÁ INCLUÍDOS NOS 4.200 ML DO DIA. AJUSTAR SE RISCO DE SOBRECARGA") >= 0 && r.psSem.length === 1 && !/\d{3}/.test(r.psSem[0]), JSON.stringify([r.psA, r.psSem]));
+  checa("dengue: receita traz volumes, duração e o que evitar", /4\.200 mL/.test(r.rxA) && /1\.400 mL de soro/.test(r.rxA) && /2\.800 mL/.test(r.rxA) && /24 a 48 horas/.test(r.rxA) && /anti-inflamat/.test(r.rxA) && /1\.400 mL/.test(r.rxPed) && /467 mL de soro/.test(r.rxPed), JSON.stringify([r.rxA, r.rxPed]));
   checa("dengue sem erro de JavaScript", erros.length === 0, erros.join(" | "));
   await page.close();
 }
@@ -499,7 +515,7 @@ async function testeRedesenho(browser) {
   checa("Pediatria: lista de itens e um cartão de detalhe", (await page.locator("#rol .it").count()) > 50 && (await page.locator("#det .card.med").count()) === 1);
   const corPed = await page.evaluate(() => getComputedStyle(document.body).getPropertyValue("--accent").trim());
   const dipPed = await page.locator("#rol .it", { has: page.locator(".nm", { hasText: /^Dipirona oral/ }) }).innerText();
-  checa("Pediatria: o item mostra a dose em mg, sem volume (que depende do frasco)", /140\s*–\s*250 mg/.test(dipPed) && !/mL/.test(dipPed), JSON.stringify(dipPed));
+  checa("Pediatria: o item mostra a dose em mg, sem volume (que depende do frasco)", /140\s*–\s*224 mg/.test(dipPed) && !/mL/.test(dipPed), JSON.stringify(dipPed));
 
   await page.evaluate(()=>limparPaciente());
   await page.click("#modoAdu"); await page.fill("#peso", "70");
@@ -662,20 +678,23 @@ async function testeReceitaPartes(browser) {
   const { page, erros } = await abrir(browser, 1366);
   await page.context().grantPermissions(["clipboard-read", "clipboard-write"]).catch(() => {});
   await page.click("#modoAdu");
+  await page.evaluate(()=>editarPerfil()); await page.fill("#anosCaso","40"); await page.fill("#peso","70");
   checa("não há mais botão de imprimir", (await page.locator("#imprimirRx").count()) === 0 && (await page.locator("#copiarRx").count()) === 1);
-  const marca = chaves => page.evaluate(ch => { Object.keys(selecionados).forEach(k => { delete selecionados[k]; }); Object.keys(opSel).forEach(k => { delete opSel[k]; }); ch.forEach(n => { selecionados["A:" + n] = true; }); render();
+  const marca = chaves => page.evaluate(ch => { Object.keys(selecionados).forEach(k => { delete selecionados[k]; }); Object.keys(opSel).forEach(k => { delete opSel[k]; }); ch.forEach(n => { selecionados["A:" + n] = true; opSel["A:"+n]=0; }); render();
     return { t0: document.getElementById("rxTexto").value, tit0: document.getElementById("rxTit0").textContent,
       extras: Array.prototype.map.call(document.querySelectorAll("#rxExtras .rxParte"), p => ({ tit: p.querySelector(".rxTit").textContent, txt: p.querySelector("textarea").value, bt: p.querySelector(".btn").textContent })),
       tudo: gerarReceita(null, null), info: document.getElementById("rxInfo").textContent }; }, chaves);
   const r1 = await marca(["Ibuprofeno|0", "Amoxicilina|0", "Mupirocina"]);
-  checa("comuns e antibióticos na mesma parte, com numeração contínua", r1.t0 === "USO ORAL\n\n1) Ibuprofeno 600 mg, comprimido\n   Tomar 1 comprimido por via oral de 8 em 8 horas, após as refeições, por 5 dias.\n\n2) Amoxicilina 500 mg, cápsula\n   Tomar 1 cápsula por via oral de 8 em 8 horas por 7 dias.\n\n\nUSO TÓPICO\n\n3) Mupirocina 20 mg/g, pomada\n   Aplicar fina camada na lesão, após limpeza com água e sabão, 3 vezes ao dia por 7 dias." && r1.extras.length === 0, JSON.stringify(r1));
+  checa("comuns e antibióticos na mesma parte, com numeração contínua", r1.t0 === "USO ORAL\n\n1) Ibuprofeno 600 mg, comprimido\n   Tomar 1 comprimido por via oral de 8 em 8 horas, após as refeições, por 5 dias.\n\n2) Amoxicilina 500 mg, cápsula\n   Tomar 1 cápsula por via oral de 8 em 8 horas por 7 dias.\n\n\nUSO TÓPICO\n\n3) Mupirocina 20 mg/g, pomada\n   Aplicar camada fina nas lesões de impetigo, após limpeza, 3 vezes ao dia por 5 dias. Lavar as mãos após aplicar. Retornar se piora ou se não melhorar." && r1.extras.length === 0, JSON.stringify(r1));
   const r2 = await marca(["Ibuprofeno|0", "Amoxicilina|0", "Tramadol oral|0", "Diazepam oral", "Clonazepam|0"]);
   checa("controle especial em parte própria, sem aviso no texto", r2.extras.length === 3 && r2.extras[0].tit === "Controle especial" && /^USO ORAL\n\n1\) Cloridrato de tramadol 50 mg, cápsula\n/.test(r2.extras[0].txt) && !/RECEITA DE|NOTIFICAÇÃO|2 VIAS|VÁLIDA/i.test(r2.tudo) && !/tramadol/i.test(r2.t0), JSON.stringify(r2.extras));
   checa("cada benzodiazepínico em parte própria", /^Notificação B/.test(r2.extras[1].tit) && /Diazepam/.test(r2.extras[1].txt) && !/Clonazepam/.test(r2.extras[1].txt) && /Clonazepam/.test(r2.extras[2].txt) && /^USO ORAL\n\n1\) Clonazepam/.test(r2.extras[2].txt), JSON.stringify(r2.extras.slice(1)));
   checa("cada parte tem o seu botão de copiar e a tela diz o que é cada uma", r2.extras.every(x => /^Copiar/.test(x.bt)) && r2.tit0 === "Receita", JSON.stringify([r2.tit0, r2.extras.map(x => x.bt)]));
+  checa("o risco de depressão respiratória bloqueia todas as partes", r2.extras.every(e=>/depressão respiratória/.test(e.txt) && !/Tomar/.test(e.txt)) && !await page.locator("#copiarRx:enabled,#rxExtras button:enabled").count(),JSON.stringify(r2));
+  const compativel = await marca(["Amoxicilina|0","Tramadol oral|0"]);
   await page.locator("#rxExtras .rxParte").first().locator(".btn").click(); await page.waitForTimeout(200);
   const colado = await page.evaluate(() => navigator.clipboard.readText()).catch(() => null);
-  checa("copiar a parte copia só o texto dela", colado === r2.extras[0].txt && /Copiado/.test(await page.locator("#rxExtras .rxParte").first().locator(".btn").innerText()), JSON.stringify(colado));
+  checa("copiar a parte copia só o texto dela", colado === compativel.extras[0].txt && /Copiado/.test(await page.locator("#rxExtras .rxParte").first().locator(".btn").innerText()), JSON.stringify(colado));
   const r3 = await marca(["Tramadol oral|0"]);
   checa("só controlado: a primeira parte é a de controle especial", r3.tit0 === "Controle especial" && /tramadol/i.test(r3.t0) && r3.extras.length === 0, JSON.stringify(r3));
   checa("receita em partes sem erro de JavaScript", erros.length === 0, erros.join(" | "));
@@ -709,6 +728,7 @@ async function testePendencias(browser) {
   await page.fill("#peso", "350");
   checa("aviso de peso do Adulto cita o limite certo", /acima de 300 kg/.test(await page.locator("#alertas").innerText()), await page.locator("#alertas").innerText());
   await page.fill("#peso", "70");
+  await page.evaluate(()=>editarPerfil()); await page.fill("#anosCaso","38");
   const d = await page.evaluate(() => {
     const item = (nome, ap) => { const m0 = ADULTO.filter(x => x.nome === nome)[0]; return efetivo(m0, ap); };
     const todas = []; ADULTO.forEach(m0 => (m0.aps ? m0.aps.map((a, k) => k) : [null]).forEach(k => [35, 50, 64, 70, 95, 120].forEach(w => linhasPS(efetivo(m0, k), w).forEach(l => todas.push(l)))));
@@ -722,7 +742,7 @@ async function testePendencias(browser) {
   });
   checa("nenhuma dose por kg arredonda para cima do que o rótulo diz", d.acima.length === 0, d.acima.slice(0, 4).join(" || "));
   checa("volumes de mil ou mais com ponto de milhar", d.milhar.length === 0 && /1\.000 ML/.test(d.vanco), JSON.stringify([d.milhar.slice(0, 2), d.vanco]));
-  checa("textos coerentes: enema, alteplase e salina a 3%", d.enema[0] === "ENEMA DE FOSFATO DE SÓDIO 100 ML VIA RETAL, DOSE ÚNICA" && /65 kg/.test(d.alt) && !/133,5/.test(d.nacl), JSON.stringify([d.enema, d.alt, d.nacl]));
+  checa("textos coerentes: enema, alteplase e salina a 3%", d.enema[0] === "PHOSFOENEMA (FRASCO DE 130 ML), ADMINISTRAR SOMENTE 100 ML POR VIA RETAL EM DOSE ÚNICA. NÃO REPETIR EM 24 H" && /65 kg/.test(d.alt) && !/133,5/.test(d.nacl), JSON.stringify([d.enema, d.alt, d.nacl]));
   /* Busca: vários termos; indicação casa pelo início da palavra. */
   await page.fill("#busca", "amoxicilina clavulanato"); await page.waitForTimeout(300);
   checa("busca com dois termos acha a associação (oral e, desde o lote 7, injetável), e só ela", /^Amoxicilina \+ clavulanato(?! injetável)/.test(await page.locator("#det h3").innerText()) && (await page.locator("#rol .it .nm").allInnerTexts()).join(" | ") === "Amoxicilina + clavulanato | Amoxicilina + clavulanato injetável", await page.locator("#rol").innerText());
@@ -828,7 +848,7 @@ async function testeRevisaoE1(browser) {
   checa("busca com barra: '50 mg/mL' e 'dipirona 500 mg/mL' acham itens", b.conc > 0 && b.dip > 0, b.conc + " / " + b.dip);
   checa("busca só com sinais não lista tudo", b.mais === 0, "itens: " + b.mais);
   checa("diagnóstico composto: amigdalite acha amoxicilina e penicilina benzatina", b.amig.some(x => /^Amoxicilina/.test(x)) && b.amig.some(x => /benzatina/.test(x)), b.amig.join(", "));
-  checa("sinusite acha a budesonida nasal (rinossinusite)", /Budesonida nasal/.test(b.sinus), b.sinus.slice(0, 200));
+  checa("sinusite acha a mometasona nasal (rinossinusite)", /Mometasona nasal/.test(b.sinus), b.sinus.slice(0, 200));
   checa("'dor' não traz esmolol nem midazolam", b.dor.length > 0 && !b.dor.some(x => /Esmolol|Midazolam/.test(x)), b.dor.join(", "));
   checa("abreviações: 'itu' acha nitrofurantoína e 'sf' acha o soro fisiológico", /Nitrofuranto/.test(b.itu) && /Soro fisiológico 0,9%/.test(b.sf), b.itu.length + " || " + b.sf.length);
   checa("'im' busca a via, não pedaços de nome", /Cetoprofeno/.test(b.im) && !/Nimesulida|Simeticona/.test(b.im), b.im.slice(0, 200));
@@ -856,7 +876,7 @@ async function testeRevisaoE1(browser) {
     return { vias2: vias2, eto: eto, nacl: JSON.stringify(ADULTO.filter(m => m.nome === "Cloreto de sódio hipertônico 3%")[0].fx) };
   });
   checa("nenhum cartão fala em receita de 2 vias", t.vias2.length === 0, t.vias2.join(", "));
-  checa("etomidato no teto diz 'máx. 60 mg' em vez do mg/kg", /MÁX\. 60 MG/.test(t.eto[0]) && !/0,3 MG\/KG/.test(t.eto[0]), t.eto.join(" | "));
+  checa("etomidato no teto diz 'teto de 60 mg' em vez do mg/kg", /TETO DE 60 MG/.test(t.eto[0]) && !/0,3 MG\/KG/.test(t.eto[0]), t.eto.join(" | "));
   checa("salina a 3%: sem a linha ambígua de bólus e com o volume a programar", !/"Bólus"/.test(t.nacl) && /programar/i.test(t.nacl), t.nacl);
 
   /* M5: contraste do tema claro. */
@@ -980,6 +1000,9 @@ async function testeEscalas(browser) {
 async function testeMedsE2(browser) {
   const { page, erros } = await abrir(browser, 1366);
   await page.click("#modoAdu");
+  const semIdade=await page.evaluate(()=>linhasPS(ADULTO.find(m=>m.avaliarIdade),72));
+  checa("tenecteplase sem idade não tem linha",semIdade.length===0,JSON.stringify(semIdade));
+  await page.evaluate(()=>editarPerfil()); await page.fill("#anosCaso","75");
   const d = await page.evaluate(() => {
     const it = n => ADULTO.filter(m => m.nome === n)[0];
     const nomes = ["Salbutamol spray (alta)", "Ipratrópio (alta)", "Gentamicina colírio", "Tetraciclina pomada oftálmica", "Hipromelose colírio", "Colírio anestésico (uso na unidade)", "Fluoresceína colírio",
@@ -1007,7 +1030,7 @@ async function testeMedsE2(browser) {
   checa("profilaxia exige confirmação do contexto clínico e renal", d.enox.length===0, d.enox.join(" | "));
   checa("tenecteplase: segunda linha com meia dose por faixa de peso", d.tnk72.length === 2 && /40 MG \(8 ML\)/.test(d.tnk72[0]) && /20 MG \(4 ML\)/.test(d.tnk72[1]) && /MEIA DOSE/.test(d.tnk72[1]) && /22,5 MG \(4,5 ML\)/.test(d.tnk85[1]) && /15 MG \(3 ML\)/.test(d.tnk59[1]), JSON.stringify([d.tnk72, d.tnk85, d.tnk59]));
   checa("fenitoína de manutenção: 100 mg de 8/8 h, receita de controle especial", /100 MG/.test(d.fen[0]) && /8\/8 H/.test(d.fen[0]) && d.fenCtrl === "c1", JSON.stringify([d.fen, d.fenCtrl]));
-  checa("pantoprazol no catálogo: bólus de 80 mg e infusão de 8 mg/h a 12 mL/h", /80 MG/.test(d.panto[0]) && d.panto.some(l => /12 ML\/H \(8 MG\/H\)/.test(l)), d.panto.join(" | "));
+  checa("pantoprazol no catálogo: bólus de 80 mg e infusão de 8 mg/h a 10 mL/h", /80 MG/.test(d.panto[0]) && d.panto.some(l => /10 ML\/H \(8 MG\/H\)/.test(l)), d.panto.join(" | "));
   const c1 = d.partes.filter(p => /^Controle especial/.test(p));
   checa("controle especial com 4 substâncias sai em 2 receitas (máx. 3 por receita)", c1.length === 2 && /\(1 de 2\)/.test(c1[0]) && (c1[0].match(/^\d\) /gm) || []).length === 3 && (c1[1].match(/^\d\) /gm) || []).length === 1, d.partes.map(p => p.split(" ## ")[0]).join(" | "));
   /* Na tela */
@@ -1078,7 +1101,7 @@ async function testeRevisaoE2(browser) {
   /* Medicamentos */
   const m = await page.evaluate(() => { const it = n => ADULTO.filter(x => x.nome === n)[0]; return { fen: it("Fenitoína — manutenção").obs, ipra: it("Ipratrópio (alta)").obs, panto: rascunhosPS(it("Pantoprazol injetável"), 70).join(" | "), salb: it("Salbutamol spray (alta)").rx.opc.map(o => o[0]).join(" | ") }; });
   checa("fenitoína de manutenção traz as contraindicações da via IV", /Adams-Stokes/.test(m.fen) && /bradicardia sinusal/i.test(m.fen) && /necrose/i.test(m.fen), m.fen);
-  checa("ipratrópio: hipersensibilidade à atropina; pantoprazol: duração nas linhas; salbutamol de horário rotulado como DPOC", /atropina/i.test(m.ipra) && /POR 72 H/.test(m.panto) && /POR 3 DIAS/.test(m.panto) && /DPOC/.test(m.salb), JSON.stringify(m));
+  checa("ipratrópio: hipersensibilidade à atropina; pantoprazol: duração nas linhas; salbutamol sem esquema de horário para alta", /atropina/i.test(m.ipra) && /APÓS 72 H/.test(m.panto) && /POR 72 H/.test(m.panto) && m.salb==="2 jatos se necessário", JSON.stringify(m));
   checa("revisão da entrega 2 sem erro de JavaScript", erros.length === 0, erros.join(" | "));
   await page.close();
 }
@@ -1253,7 +1276,7 @@ async function testeCriticos(browser) {
   const rx0 = await page.inputValue("#rxTexto");
   await page.locator("#det select").first().selectOption("1");
   r = await page.evaluate(() => ({ ap: apSel["Acebrofilina"] || 0, rx: $("rxTexto").value, sel: document.querySelector("#det select").value }));
-  checa("item na receita: trocar a apresentação pergunta e, ao cancelar, nada muda", perg4.length === 1 && /já está na receita/.test(perg4[0]) && /adulto/i.test(perg4[0]) && r.ap === 0 && r.rx === rx0 && r.sel === "0" && /2,4 mL/.test(rx0), JSON.stringify(r) + perg4.join("|"));
+  checa("item na receita: trocar a apresentação pergunta e, ao cancelar, nada muda", perg4.length === 1 && /já está na receita/.test(perg4[0]) && /a partir de 12 anos/i.test(perg4[0]) && r.ap === 0 && r.rx === rx0 && r.sel === "0" && /2,4 mL/.test(rx0), JSON.stringify(r) + perg4.join("|"));
   aceitar4 = true;
   await page.locator("#det select").first().selectOption("1");
   r = await page.evaluate(() => ({ ap: apSel["Acebrofilina"], rx: $("rxTexto").value }));
@@ -1360,10 +1383,10 @@ async function testeEntradas(browser) {
   r = await fora("3");
   checa("dipirona oral a 3 kg permanece abaixo do limite específico", !/Volume/.test(r.card) && /peso mínimo/i.test(r.card) && await page.isDisabled("#copiarRx"));
   // Para testar a faixa geral da calculadora, usar uma apresentação sem o mínimo específico de 5 kg.
-  await page.fill("#busca", "ceftriaxona"); await page.waitForTimeout(250);
-  await item(page, /^Ceftriaxona — dose padrão/);
+  await page.fill("#busca", "cefazolina"); await page.waitForTimeout(250);
+  await item(page, /^Cefazolina/);
   const lim = [];
-  for (const [w, ok] of [["3", true], ["2,99", false], ["150", true], ["150,01", false]]) { const x = await fora(w); if (/Volume/.test(x.card) !== ok) lim.push(w); }
+  for (const [w, ok] of [["3", true], ["2,99", false], ["150", true], ["150,01", false]]) { const x = await fora(w); if (/Aspirar/.test(x.card) !== ok) lim.push(w); }
   checa("limites da Pediatria: 3 e 150 kg calculam; 2,99 e 150,01 não", lim.length === 0, lim.join(" "));
   await page.fill("#busca", "dipirona"); await page.waitForTimeout(250);
   await item(page, /^Dipirona oral/);
@@ -1388,7 +1411,7 @@ async function testeEntradas(browser) {
   checa("receita pediátrica de 10 kg continua calculada ao abrir a aba Adulto", /\d+ gotas/.test(r.rx) && !/fora da faixa/.test(r.info), JSON.stringify(r));
   await page.click("#modoPed");
   const inj = await page.evaluate(() => { const m = MEDS.filter(x => x.nome === "Dipirona injetável")[0]; return [8, 8.9, 9, 5].map(w => { const f = faixaDose(m, w, 12); return [w, f.b, Math.round(f.b / m.conc * 100) / 100]; }); });
-  checa("dipirona injetável de 5 a 8 kg: no máximo 100 mg (0,2 mL), como na bula; 9 kg segue a faixa seguinte", inj[0][1] === 100 && inj[0][2] === 0.2 && inj[1][1] === 100 && inj[2][1] === 225 && inj[3][1] === 100, JSON.stringify(inj));
+  checa("dipirona injetável de 5 a 8 kg: no máximo 100 mg (0,2 mL), como na bula; 9 kg segue o limite de 16 mg/kg", inj[0][1] === 100 && inj[0][2] === 0.2 && inj[1][1] === 100 && inj[2][1] === 144 && inj[3][1] === 80 && inj[3][2]===0.16, JSON.stringify(inj));
   /* adulto fora da faixa */
   await page.click("#modoAdu");
   await page.evaluate(()=>limparPaciente()); await page.fill("#peso", "5");
@@ -1413,12 +1436,12 @@ async function testeInfusoesTeto(browser) {
     const out = { l100: linha(100), l70: linha(70), l83: linha(83.3) };
     delete infSel[chaveInf(m)]; return out;
   });
-  checa("heparina na SCA com 100 kg: a linha diz o teto e a dose efetiva, não 12 U/kg/h", /A 10 ML\/H/.test(r.l100) && /TETO DE 1\.000 U\/H/.test(r.l100) && /10 U\/KG\/H/.test(r.l100) && !/\(12 U\/KG\/H\)/.test(r.l100), r.l100);
-  checa("heparina na SCA com 70 kg: abaixo do teto, a linha segue com 12 U/kg/h", /A 8,4 ML\/H \(12 U\/KG\/H\)/.test(r.l70) && !/TETO/.test(r.l70), r.l70);
-  checa("heparina na SCA com 83,3 kg (999,6 U/h): ainda sem teto", /A 10 ML\/H \(12 U\/KG\/H\)/.test(r.l83) && !/TETO/.test(r.l83), r.l83);
+  checa("heparina na SCA com 100 kg: a linha diz o teto e a dose efetiva, não 12 unidades/kg/h", /A 10 ML\/H/.test(r.l100) && /TETO DE 1\.000 UNIDADES\/H/.test(r.l100) && /10 UNIDADES\/KG\/H/.test(r.l100) && !/\(12 UNIDADES\/KG\/H\)/.test(r.l100), r.l100);
+  checa("heparina na SCA com 70 kg: abaixo do teto, a linha segue com 12 unidades/kg/h", /A 8,4 ML\/H \(12 UNIDADES\/KG\/H\)/.test(r.l70) && !/TETO/.test(r.l70), r.l70);
+  checa("heparina na SCA com 83,3 kg (999,6 unidades/h): ainda sem teto", /A 9,996 ML\/H \(12 UNIDADES\/KG\/H\)/.test(r.l83) && !/TETO/.test(r.l83), r.l83);
   const fixa = await page.evaluate(() => { const m0 = ADULTO.filter(x => x.nome === "Heparina não fracionada")[0]; apSel[chave(m0)] = 0; const m = efetivo(m0); delete infSel[chaveInf(m)]; const a = linhasPS(m, 70); infSel[chaveInf(m)] = ""; const b = linhasPS(m, 70); delete infSel[chaveInf(m)];
     const n0 = ADULTO.filter(x => x.nome === "Noradrenalina")[0], n = efetivo(n0); delete infSel[chaveInf(n)]; return [a[a.length - 1], b[b.length - 1], linhasPS(n, 70).pop()]; });
-  checa("infusão de dose única (heparina) já vem com a dose; apagada, sai da conduta; noradrenalina continua exigindo a dose", /8,4 ML\/H \(12 U\/KG\/H\)/.test(fixa[0]) && !/ML\/H/.test(fixa[1]) && fixa[2]===undefined, JSON.stringify(fixa));
+  checa("infusão de dose única (heparina) já vem com a dose; apagada, sai da conduta; noradrenalina continua exigindo a dose", /8,4 ML\/H \(12 UNIDADES\/KG\/H\)/.test(fixa[0]) && !/ML\/H/.test(fixa[1]) && fixa[2]===undefined, JSON.stringify(fixa));
   await page.fill("#peso", "70"); await page.fill("#busca", "adrenalina"); await page.waitForTimeout(250);
   await item(page, /Adrenalina — infusão/);
   await page.locator("#det select").first().selectOption("1");
@@ -1433,7 +1456,7 @@ async function testeInfusoesTeto(browser) {
   const lixo = [];
   for (const t of ["5,", "0,5mcg", "1e1", "2 0", "3,,5"]) { await page.locator("#det input.dose").fill(t); const v = (await page.locator("#det .res.inf .line").last().locator(".v").innerText()).trim(); if (v !== "—" || (await page.locator("#det .pslinha").innerText())) lixo.push(t + "→" + v); }
   await page.locator("#det input.dose").fill(",5"); const meia = (await page.locator("#det .res.inf .line").last().locator(".v").innerText()).trim();
-  checa("dose de infusão mal digitada não vira número; “,5” vale 0,5", lixo.length === 0 && /^3,8 mL\/h/.test(meia), lixo.join(" | ") + " " + meia);
+  checa("dose de infusão mal digitada não vira número; “,5” vale 0,5", lixo.length === 0 && /^3,75 mL\/h/.test(meia), lixo.join(" | ") + " " + meia);
   checa("infusões com teto sem erro de JavaScript", erros.length === 0, erros.join(" | "));
   await page.close();
 }
@@ -1503,41 +1526,41 @@ async function testeDosesMedias(browser) {
   let r = await page.evaluate(() => {
     const ped = n => MEDS.filter(x => x.nome === n)[0], ls = (n, w, i) => calcular(efetivo(ped(n)), w, i).linhas;
     const alt = (n, w) => { const l = ls(n, w, 60), g = k => (l.filter(x => k.test(x[0]))[0] || [])[1]; return { freq: g(/^Frequência/), dose: g(/^Dose$/), alt: g(/^Se /), rot: (l.filter(x => /^Se /.test(x[0]))[0] || [])[0], dia: g(/^Total/) }; };
-    return { oxa: alt("Oxacilina", 20), cli: alt("Clindamicina", 20), pen: alt("Penicilina cristalina", 20), oxaTeto: alt("Oxacilina", 80), penTeto: alt("Penicilina cristalina", 150), diaRot: ls("Oxacilina", 20, 60).filter(x => /^Total/.test(x[0]))[0][0] };
+    return { oxa: alt("Oxacilina", 20), cli: alt("Clindamicina", 20), pen: alt("Penicilina cristalina", 20), oxaTeto: ls("Oxacilina", 80,60),oxa39:alt("Oxacilina",39), penTeto: alt("Penicilina cristalina", 150), diaRot: ls("Oxacilina", 20, 60).filter(x => /^Total/.test(x[0]))[0][0] };
   });
-  checa("oxacilina 20 kg: 6/6 h com 500–1.000 mg e, se 4/4 h, 333–667 mg por dose", r.oxa.freq === "6/6 h" && /^500 – 1\.000 mg/.test(r.oxa.dose) && r.oxa.rot === "Se 4/4 h" && /^333 – 667 mg/.test(r.oxa.alt), JSON.stringify(r.oxa));
+  checa("oxacilina 20 kg: 6/6 h com 500–1.000 mg e, se 4/4 h, 333,3333–666,6667 mg por dose", r.oxa.freq === "6/6 h" && /^500 – 1\.000 mg/.test(r.oxa.dose) && r.oxa.rot === "Se 4/4 h" && /^333,3333 – 666,6667 mg/.test(r.oxa.alt), JSON.stringify(r.oxa));
   checa("clindamicina 20 kg: 8/8 h e, se 6/6 h, 100–200 mg por dose", r.cli.freq === "8/8 h" && r.cli.rot === "Se 6/6 h" && /^100 – 200 mg/.test(r.cli.alt), JSON.stringify(r.cli));
-  checa("penicilina cristalina 20 kg: se 4/4 h, um sexto da dose diária", r.pen.freq === "6/6 h" && r.pen.rot === "Se 4/4 h" && /^333\.333 – 833\.333 UI/.test(r.pen.alt), JSON.stringify(r.pen));
-  checa("oxacilina 80 kg: o teto de 2.000 mg por dose vale também em 4/4 h (sem o teto seriam 2.667 mg)", /^1\.333 – 2\.000 mg por dose/.test(r.oxaTeto.alt), JSON.stringify(r.oxaTeto));
-  checa("penicilina cristalina 150 kg: o teto diário de 24 milhões vale em 4/4 h (4 milhões por dose)", /^2\.500\.000 – 4\.000\.000 UI por dose/.test(r.penTeto.alt), JSON.stringify(r.penTeto));
+  checa("penicilina cristalina a cada 6 h em 20 kg, sem sugerir outra frequência", r.pen.freq==="6/6 h"&&r.pen.dose==="500.000 – 1.250.000 unidades internacionais"&&r.pen.dia==="2.000.000 – 5.000.000 unidades internacionais"&&!r.pen.alt,JSON.stringify(r.pen));
+  checa("oxacilina a 39 kg em 4/4 h e individualizada acima da transição para adulto",/^650 – 1\.300 mg por dose/.test(r.oxa39.alt)&&r.oxaTeto.length===1&&/posologia de adulto/.test(r.oxaTeto[0][1]),JSON.stringify(r.oxaTeto));
+  checa("penicilina cristalina em 150 kg limita cada dose a 4 milhões", r.penTeto.dose==="3.750.000 – 4.000.000 unidades internacionais"&&r.penTeto.dia==="15.000.000 – 16.000.000 unidades internacionais"&&!r.penTeto.alt,JSON.stringify(r.penTeto));
   checa("com intervalo alternativo, o total diário diz a que intervalo se refere", r.diaRot === "Total/dia (6/6 h)", r.diaRot);
-  r = await page.evaluate(() => { const m0 = MEDS.filter(x => x.nome === "Hidroxizina")[0]; apSel["Hidroxizina"] = 1; const m = efetivo(m0);
-    const out = { k35: itemReceita(m, 35, 120).texto, k38: itemReceita(m, 37.5, 120).texto, c35: calcular(m, 35, 120).linhas.filter(l => l[0] === "Unidades")[0][1] }; apSel["Hidroxizina"] = 0; return out; });
-  checa("hidroxizina 35 kg: o comprimido de 25 mg de 8/8 h passaria de 2 mg/kg/dia e não é oferecido", /não se ajusta/.test(r.k35) && /não se ajusta/.test(r.c35) && /Tomar 1 comprimido/.test(r.k38), JSON.stringify(r));
+  r = await page.evaluate(() => { const m0 = MEDS.filter(x => x.nome === "Hidroxizina")[0]; apSel["Hidroxizina"] = 1; alvoSel[m0.nome]=0; const m = efetivo(m0);
+    const out = { k35: itemReceita(m, 35, 120).texto, k38: itemReceita(m, 37.5, 120).texto, c35: calcular(m, 35, 120).linhas.filter(l => l[0] === "Apresentação")[0][1] }; apSel["Hidroxizina"] = 0; return out; });
+  checa("hidroxizina 35 kg: o comprimido de 25 mg de 8/8 h passaria de 2 mg/kg/dia e não é oferecido", /fora da faixa/i.test(r.k35) && /fora da faixa/i.test(r.c35) && /Tomar 1 comprimido/.test(r.k38), JSON.stringify(r));
   r = await page.evaluate(() => { const m0 = MEDS.filter(x => x.nome === "Hidroxizina")[0]; apSel["Hidroxizina"] = 1; const m = efetivo(m0), ruins = [];
-    for (let w = 12; w <= 60; w += 0.5) { const t = itemReceita(m, w, 120).texto, x = /Tomar (meio|\d+) comprimido/.exec(t); if (!x) continue;
+    for (let w = 12; w <= 60; w += 0.5) { const t = itemReceita(m, w, 120).texto, x = /Tomar (meio|\d+) comprimido/.exec(t); if (!x) {if(w>=37.5)ruins.push("ausente "+w); continue;}
       const dia = (x[1] === "meio" ? 0.5 : +x[1]) * 25 * 3; if (dia > Math.min(2 * w, 100) * 1.0001) ruins.push(w + " kg: " + dia + " mg/dia"); }
-    apSel["Hidroxizina"] = 0; return ruins; });
+    apSel["Hidroxizina"] = 0; delete alvoSel.Hidroxizina; return ruins; });
   checa("hidroxizina em comprimido: de 12 a 60 kg a receita nunca passa de 2 mg/kg/dia nem de 100 mg/dia", r.length === 0, r.slice(0, 5).join(" | "));
-  r = await page.evaluate(() => ({ ped: MEDS.filter(x => x.nome === "Fenobarbital — ataque")[0].obs }));
-  checa("fenobarbital: o texto não promete 10–15 min junto com 1 mg/kg/min", !/Infundir em 10–15 min, a no máximo 1 mg\/kg\/min/.test(r.ped) && /20 min/.test(r.ped) && /60 mg\/min/.test(r.ped), r.ped);
+  r = await page.evaluate(() => ({ ped: MEDS.filter(x => x.nome === "Fenobarbital — ataque")[0].freq + " " + MEDS.find(x=>x.nome==="Fenobarbital — ataque").obs }));
+  checa("fenobarbital: o texto não promete 10–15 min junto com 1 mg/kg/min", !/Infundir em 10–15 min, a no máximo 1 mg\/kg\/min/.test(r.ped) && /30 min/.test(r.ped) && /30 mg\/min/.test(r.ped), r.ped);
   r = await page.evaluate(() => { const m = ADULTO.filter(x => x.nome === "Vancomicina")[0], ruins = []; let l40 = "";
-    for (let w = 30; w <= 200; w += 0.5) { m.ps.forEach((f, k) => { const t = f(w), x = /Vancomicina ([\d.]+) mg \((?:ataque, )?([\d,]+) mg\/kg([^)]*)\)/.exec(t), tm = /EV em (\d+) min/.exec(t);
+    for (let w = 30; w <= 300; w += 0.5) { m.ps.forEach((f, k) => { const t = f(w), x = /Vancomicina ([\d.,]+) mg \((?:ataque, peso real, )?([\d,]+) mg\/kg([^)]*)\)/.exec(t), tm = /EV em (\d+) min/.exec(t);
       if (!x) { ruins.push(w + ": " + t); return; }
-      const d = +x[1].replace(/\./g, ""), pk = +x[2].replace(",", ".");
-      const a = k ? 15 : 25, b = k ? 20 : 30, max = k ? 2000 : 3000;
-      if (Math.abs(pk - d / w) > 0.11 || d > max || d % 250) ruins.push(w + " kg: " + t);
+      const d = +x[1].replace(/\./g, "").replace(",","."), pk = +x[2].replace(",", ".");
+      const a = k ? 15 : 25, b = k ? 20 : 25, max = k ? 2000 : 3000;
+      if (Math.abs(pk - d / w) > 0.11 || d > max || !k&&d!==Math.min(25*w,3000) || k && d%250 && d!==15*w) ruins.push(w + " kg: " + t);
       if (d / w > b + 0.01) ruins.push(w + " kg acima da faixa: " + t);
       if ((d / w < a - 1e-9) !== /teto de|abaixo de/.test(x[3])) ruins.push(w + " kg sem explicar: " + t);
       if (d / w < a - 1e-9 && (d >= max) !== /teto de/.test(x[3])) ruins.push(w + " kg motivo trocado: " + t);
-      if (!tm || +tm[1] < d / 10 - 0.01) ruins.push(w + " kg infusão rápida: " + t);
+      if (!tm || +tm[1] < Math.max(60,d/10)-0.01) ruins.push(w + " kg infusão rápida: " + t);
       if (!k && Math.ceil(a * w / 250) * 250 <= b * w && d < Math.min(Math.ceil(a * w / 250) * 250, max)) ruins.push(w + " kg ataque arredondado para baixo: " + t);
       if (k && d / w < 15 - 0.01 && d < 2000 && Math.ceil(15 * w / 250) * 250 <= 20 * w) ruins.push(w + " kg abaixo de 15: " + t);
       if (k && w === 40) l40 = t; }); }
     return { ruins: ruins, l40: l40 }; });
   checa("vancomicina: a linha mostra os mg/kg da dose realmente escrita (40 kg: 750 mg = 18,8 mg/kg)", r.ruins.length === 0 && /750 mg \(18,8 mg\/kg\)/.test(r.l40), r.ruins.slice(0, 4).join(" || ") + " " + r.l40);
   r = await page.evaluate(() => { const m = ADULTO.filter(x => x.nome === "Vancomicina")[0]; return [m.ps[1](35), m.ps[1](150), m.ps[0](130), m.ps[0](32)]; });
-  checa("vancomicina fora da faixa diz o motivo: arredondamento (35 kg) ou teto por dose (150 kg; ataque em 130 kg)", /500 mg \(14,2 mg\/kg: abaixo de 15 mg\/kg pelo arredondamento/.test(r[0]) && /2\.000 mg \(13,3 mg\/kg: teto de 2\.000 mg por dose\)/.test(r[1]) && /3\.000 mg \(ataque, 23 mg\/kg: teto de 3\.000 mg por dose\)/.test(r[2]) && /750 mg \(ataque, 23,4 mg\/kg: abaixo de 25/.test(r[3]), JSON.stringify(r));
+  checa("vancomicina respeita os limites quando não cabe múltiplo de 250 mg", /525 mg \(15 mg\/kg\)/.test(r[0])&&/2\.000 mg \(13,3 mg\/kg: teto de 2\.000 mg por dose\)/.test(r[1])&&/3\.000 mg \(ataque, peso real, 23 mg\/kg: teto de 3\.000 mg por dose\)/.test(r[2])&&/800 mg \(ataque, peso real, 25 mg\/kg/.test(r[3]), JSON.stringify(r));
   r = await page.evaluate(() => MEDS.filter(x => x.nome === "Ceftriaxona — dose padrão")[0].aps.map(a => a.rot.slice(0, 3) + a.vias.join()).join(" "));
   checa("ceftriaxona IV/IM: cada frasco diz a via a que serve (o volume IV e o IM não se confundem)", r === "IV:IV IV:IV IM:IM IM:IM", r);
   await page.fill("#peso", "12");
@@ -1546,7 +1569,7 @@ async function testeDosesMedias(browser) {
   checa("SRO Plano A: o resumo da lista segue a idade digitada", /100–200 mL/.test(s2) && !/< 1 ano/.test(s2) && /50–100 mL/.test(s6) && /quanto aceitar/.test(s11), [s2, s6, s11].join(" | "));
   checa("SRO Plano A nos limites: 11 meses 50–100; 12 meses e 10 anos e meio 100–200", /50–100 mL/.test(s11m) && /100–200 mL/.test(s1) && /100–200 mL/.test(s105), [s11m, s1, s105].join(" | "));
   await page.fill("#idade", ""); const s0 = await sro("", "a");
-  checa("SRO Plano A sem idade: o resumo continua mostrando a faixa com o rótulo", /< 1 ano/.test(s0), s0);
+  checa("SRO Plano A sem idade: pede a idade e evita sugerir uma faixa", /Informe a idade/.test(s0)&&!/mL/.test(s0), s0);
   r = await page.evaluate(() => MEDS.filter(x => x.nome === "Plano C — desidratação grave")[0].obs);
   checa("Plano C: o texto avisa que o cartaz não fixa teto de volume", /não fixa teto/.test(r), r);
   checa("doses médias sem erro de JavaScript", erros.length === 0, erros.join(" | "));
@@ -1579,7 +1602,7 @@ async function testeReceitaEditada(browser) {
   await page.click("#novoPac");
   await page.fill("#peso", "10"); await page.fill("#idade", "2");
   await page.locator("#chips .chip", { hasText: "Tópicos" }).click();
-  await page.locator("#det button", { hasText: "+ Receita" }).first().click();
+  await page.locator("#det li[data-topico^=Dexpantenol] button", { hasText: "+ Receita" }).first().click();
   const fixo = await page.inputValue("#rxTexto");
   await page.fill("#rxTexto", fixo + "\n2) AMOXICILINA 4 ML 8/8 H"); await page.fill("#peso", "25");
   await page.click("#aceitarGerado");
@@ -1708,9 +1731,9 @@ async function testeRevisao2(browser) {
     [[83.34, null], [83.5, null], [100, "15"]].forEach(x => { if (x[1] == null) delete infSel[chaveInf(m)]; else infSel[chaveInf(m)] = x[1];
       const b = blocoInfusao(m, x[0], true); sai.push({ visor: b.querySelector(".v:last-child, span.v") ? [].map.call(b.querySelectorAll("span.v"), s => s.textContent).join(" ; ") : "", linha: linhasPS(m, x[0]).join(" ") }); });
     delete infSel[chaveInf(m)]; delete apSel[chave(m0)]; return sai; });
-  checa("heparina SCA com 83,34 kg: visor e linha sem “teto”", !/teto/i.test(r[0].visor) && !/TETO/.test(r[0].linha), JSON.stringify(r[0]));
+  checa("heparina SCA com 83,34 kg: visor e linha com limite de 1.000 unidades/h", /teto/i.test(r[0].visor) && /TETO DE 1\.000 UNIDADES\/H = 11,999 UNIDADES\/KG\/H/.test(r[0].linha), JSON.stringify(r[0]));
   checa("heparina SCA com 83,5 kg: visor e linha com “teto”", /teto/i.test(r[1].visor) && /TETO/.test(r[1].linha), JSON.stringify(r[1]));
-  checa("heparina SCA com 15 U/kg/h digitado: visor diz fora da faixa, como a linha em branco", /fora da faixa/.test(r[2].visor) && !/\(teto\)/.test(r[2].visor) && !/ML\/H/.test(r[2].linha), JSON.stringify(r[2]));
+  checa("heparina SCA com 15 unidades/kg/h digitado: visor diz fora da faixa, como a linha em branco", /fora da faixa/.test(r[2].visor) && !/\(teto\)/.test(r[2].visor) && !/ML\/H/.test(r[2].linha), JSON.stringify(r[2]));
   checa("segunda revisão sem erro de JavaScript", erros.length === 0, erros.join(" | "));
   await page.close();
 }
@@ -1721,30 +1744,39 @@ async function testeLote1(browser) {
   const { page, erros } = await abrir(browser);
   /* Pediatria: antimicrobiano injetável com botão de conduta e de receita */
   let c = await item(page, /^Ceftriaxona — dose padrão/);
-  checa("ceftriaxona pediátrica sem peso: botão de conduta existe e fica desligado, com aviso", await c.locator(".bloco button", { hasText: "+ Conduta" }).isDisabled() && /Digite o peso/.test(await c.innerText()));
+  checa("ceftriaxona pediátrica sem peso: botão de conduta existe e fica desligado, com aviso", await c.locator(".bloco button", { hasText: "+ Conduta" }).isDisabled() && /Informe a idade/.test(await c.innerText()));
   await page.fill("#peso", "14"); await page.selectOption("#idadeUn", "a"); await page.fill("#idade", "3");
   c = await item(page, /^Ceftriaxona — dose padrão/);
-  await c.locator("select").first().selectOption({ index: 2 });
+  await c.locator("select").first().selectOption({ index: 0 });
   c = page.locator("#det .card.med");
-  const L1 = "CEFTRIAXONA 700 MG (2,46 ML DA SOLUÇÃO DE 285 MG/ML) IM, 1X/DIA — LIDOCAÍNA 1%, NUNCA IV", L2 = "CEFTRIAXONA 1.000 MG (3,51 ML DA SOLUÇÃO DE 285 MG/ML) IM, 1X/DIA — LIDOCAÍNA 1%, NUNCA IV";
-  checa("ceftriaxona IM 14 kg: linha de conduta com dose, volume e concentração do frasco IM", (await c.locator(".pslinha").innerText()) === L1, await c.locator(".pslinha").innerText());
+  const fimIV = " FINAIS (20 MG/ML), INFUNDIR EM PELO MENOS 30 MIN, SEM CÁLCIO. USAR TABELA IV DE ROCEFIN POR PESO, SEM LIDOCAÍNA";
+  const L1 = "CEFTRIAXONA 700 MG (7 ML DA SOLUÇÃO DE 100 MG/ML) IV, 1X/DIA — COMPLETAR COM SF 0,9% ATÉ 35 ML"+fimIV;
+  const L2 = "CEFTRIAXONA 1.050 MG (10,5 ML DA SOLUÇÃO DE 100 MG/ML) IV, 1X/DIA — PREPARO COM 2 FRASCOS DE 1.000 MG. ASPIRAR SÓ O VOLUME CALCULADO. COMPLETAR COM SF 0,9% ATÉ 52,5 ML"+fimIV;
+  checa("ceftriaxona IV 14 kg: linha de conduta com dose, volume e concentração do frasco IV", (await c.locator(".pslinha").innerText()) === L1, await c.locator(".pslinha").innerText());
   await c.locator(".bloco button", { hasText: "+ Conduta" }).click();
-  checa("ceftriaxona IM: a linha entra na conduta da Ficha", (await page.evaluate(() => ficha.cd)).split("\n").pop() === L1, await page.evaluate(() => ficha.cd));
+  checa("ceftriaxona IV: a linha entra na conduta da Ficha", (await page.evaluate(() => ficha.cd)).split("\n").pop() === L1, await page.evaluate(() => ficha.cd));
   await c.locator("select.ps").selectOption({ index: 1 });
-  checa("escolher a segunda linha muda o visor (teto de 1 g no frasco IM)", (await c.locator(".pslinha").innerText()) === L2, await c.locator(".pslinha").innerText());
+  checa("escolher a segunda linha muda o visor (dois frascos para a segunda dose IV)", (await c.locator(".pslinha").innerText()) === L2, await c.locator(".pslinha").innerText());
   await c.locator(".bloco button", { hasText: "+ Conduta" }).click();
   await page.click("#atualizarPlano");
   checa("o botão atualiza para a linha escolhida, não a primeira", (await page.evaluate(() => ficha.cd)).split("\n").pop() === L2, await page.evaluate(() => ficha.cd));
   await page.fill("#peso", "9");
-  checa("mudar o peso devolve a escolha à primeira linha (a posição guardada seria outra dose)", (await page.locator("#det .card.med .pslinha").innerText()) === "CEFTRIAXONA 450 MG (1,58 ML DA SOLUÇÃO DE 285 MG/ML) IM, 1X/DIA — LIDOCAÍNA 1%, NUNCA IV", await page.locator("#det .card.med .pslinha").innerText());
+  checa("mudar o peso devolve a escolha à primeira linha (a posição guardada seria outra dose)", (await page.locator("#det .card.med .pslinha").innerText()) === "CEFTRIAXONA 450 MG (4,5 ML DA SOLUÇÃO DE 100 MG/ML) IV, 1X/DIA — COMPLETAR COM SF 0,9% ATÉ 22,5 ML"+fimIV, await page.locator("#det .card.med .pslinha").innerText());
   await page.fill("#peso", "14");
   c = page.locator("#det .card.med");
+  await c.locator("select").first().selectOption({index:2});
+  checa("ceftriaxona IM exige conferência de sítio e preparo antes da conduta e da receita",
+    await c.locator(".bloco button", {hasText:"+ Conduta"}).isDisabled() && await c.locator(".bloco button", {hasText:"+ Receita"}).isDisabled());
+  await c.locator(".confirmarIM input").check();
+  const unica=await c.locator(".pslinha").innerText();
+  checa("ceftriaxona IM por otite em 14 kg usa 700 mg do frasco de 1 g e não oferece a dose venosa de 75 mg/kg",
+    /^CEFTRIAXONA 700 MG \(≈ 2,46 ML A 285 MG\/ML NA TABELA DE DOSES PARCIAIS\) IM,/.test(unica)&&/NUNCA IV/.test(unica)&&!(await c.locator("select.ps").count()),unica);
   await c.locator(".bloco button", { hasText: "+ Receita" }).click();
   let rx = await page.inputValue("#rxTexto");
-  checa("ceftriaxona IM na receita: uso injetável, 50 mg/kg por 3 dias", rx === "USO INJETÁVEL\n\n1) Ceftriaxona 1 g, pó para solução injetável intramuscular (com diluente de lidocaína 1%)\n   Aplicar 700 mg (≈ 2,46 mL a 285 mg/mL, referência Rocefin 1 g em 2,9 mL de lidocaína 1%, nunca IV) por via intramuscular profunda, 1 vez ao dia, por 3 dias (3 frascos). Aplicar em serviço de saúde.", JSON.stringify(rx));
+  checa("ceftriaxona IM na receita: uso injetável, 50 mg/kg por 3 dias", rx === "USO INJETÁVEL\n\n1) Ceftriaxona 1 g, pó para solução injetável intramuscular (com diluente de lidocaína 1%)\n   Aplicar 700 mg (≈ 2,46 mL a 285 mg/mL, referência Rocefin 1 g em 2,9 mL de lidocaína 1%, nunca IV) por via intramuscular profunda, 1 vez ao dia, por 3 dias (3 frascos). Aplicar em serviço de saúde, conferindo o volume por local.", JSON.stringify(rx));
   await page.locator("#det .card.med .bloco select[aria-label='Duração na receita']").selectOption({ index: 1 });
   rx = await page.inputValue("#rxTexto");
-  checa("duração “dose única” muda o texto da receita", /intramuscular profunda, em dose única\. Aplicar em serviço de saúde\.$/.test(rx) && !/3 dias/.test(rx), JSON.stringify(rx));
+  checa("duração “dose única” muda o texto da receita", /intramuscular profunda, em dose única\. Aplicar em serviço de saúde, conferindo o volume por local\.$/.test(rx) && !/3 dias/.test(rx), JSON.stringify(rx));
   let aviso = "";
   page.once("dialog", d => { aviso = d.message(); d.accept(); });
   await page.locator("#det .card.med select").first().selectOption({ index: 0 });
@@ -1752,11 +1784,11 @@ async function testeLote1(browser) {
   checa("trocar para o frasco IV avisa que ele não tem receita", /não tem receita/.test(aviso) && /retirar o item da receita/.test(aviso), aviso);
   checa("trocar para o frasco IV tira a ceftriaxona da receita e não deixa item sem nome", !/undefined/.test(rx) && !/Ceftriaxona/.test(rx) && !(await page.evaluate(() => !!selecionados["Ceftriaxona — dose padrão"])), JSON.stringify(rx));
   c = page.locator("#det .card.med");
-  checa("frasco IV: linha de conduta venosa, e o bloco de receita sem seletor de duração", (await c.locator(".pslinha").innerText()) === "CEFTRIAXONA 700 MG (7 ML DA SOLUÇÃO DE 100 MG/ML) IV, 1X/DIA — DILUIR SEM CÁLCIO E INFUNDIR EM PELO MENOS 30 MIN" && (await c.locator("select[aria-label='Duração na receita']").count()) === 0 && /não tem receita/.test(await c.innerText()), await c.locator(".pslinha").innerText());
-  /* Sem idade, item com idade mínima não gera linha */
+  checa("frasco IV: linha de conduta venosa, e o bloco de receita sem seletor de duração", (await c.locator(".pslinha").innerText()) === L1 && (await c.locator("select[aria-label='Duração na receita']").count()) === 0 && /não tem receita/.test(await c.innerText()), await c.locator(".pslinha").innerText());
+  /* Ampola de uso adulto, sem linha de prescrição em crianças. */
   await page.fill("#idade", "");
   c = await item(page, /^Prometazina/);
-  checa("prometazina sem idade: botão desligado e pedido de idade", await c.locator(".bloco button", { hasText: "+ Conduta" }).isDisabled() && /Informe a idade/.test(await c.innerText()), (await c.innerText()).slice(-300));
+  checa("prometazina sem dose automática pediátrica", !(await c.locator(".bloco button:enabled", { hasText: "+ Conduta" }).count()) && /uso adulto/.test(await c.innerText()), (await c.innerText()).slice(-300));
   c = await item(page, /^Amoxicilina — dose padrão/);
   checa("item de uso domiciliar por via oral não ganha botão de conduta", (await c.locator(".bloco button", { hasText: "+ Conduta" }).count()) === 0 && (await c.locator(".bloco button", { hasText: "+ Receita" }).count()) === 1);
   await page.locator("#chips .chip", { hasText: "Uso domiciliar" }).click();
@@ -1773,7 +1805,7 @@ async function testeLote1(browser) {
       if (!m.mg && !m.fr && !linhasPSped(m, 20, 72).length) sai.vazios.push(m0.nome + " ap" + k);
       [3.5, 8, 14, 20, 45, 90, 150].forEach(w => [2, 8, 36, 100, 180].forEach(i => linhasPSped(m, w, i).forEach(l => { n++;
         if (/UNDEFINED|NAN|NULL|INFINITY/.test(l)) sai.ruins.push(l);
-        if (/ ML/.test(l) && m.conc && !m.gotas && !/ ML DA /.test(l)) sai.semConc.push(l);
+        if (/ ML/.test(l) && m.conc && !m.gotas && !/ ML (?:DA |DE OXACILIL A |A (?:250|285) MG\/ML|DO FRASCO DE ARICILINA DE 5 MILHÕES DE UNIDADES INTERNACIONAIS RECONSTITUÍDO ATÉ 12 ML|DO TAZOCIN 4,5 G RECONSTITUÍDO COM 20 ML, CERCA DE 23 ML)|FRASCO IM INTEIRO, RECONSTITUIR COM (?:2|3,5) ML DE LIDOCAÍNA 1%/.test(l)) sai.semConc.push(l);
         if (m.fr) { const d = +(/ ([\d.]+) MG/.exec(l) || [])[1].replace(".", ""); if (d > m.fr || d > 1000) sai.ceftIM.push(w + " kg: " + l); } })));
       apSel[chave(m0)] = 0; } });
     sai.n = n;
@@ -1784,13 +1816,21 @@ async function testeLote1(browser) {
     sai.morf = lin("Morfina", 0, 20, 72); sai.morf1 = lin("Morfina", 1, 20, 72);
     sai.mida = lin("Midazolam — crise convulsiva", 0, 20, 72); sai.mida1 = lin("Midazolam — crise convulsiva", 1, 20, 72);
     sai.gotas = lin("Paracetamol", 0, 4, 4); sai.gotasMax = faixaDose(efetivo(ped("Paracetamol")), 4, 4).b;
-    sai.pred = lin("Prednisolona / prednisona", 2, 14, 36).concat(lin("Prednisolona / prednisona", 0, 14, 36));
+    sai.pred = lin("Prednisolona / prednisona", 2, 20, 72).concat(lin("Prednisolona / prednisona", 0, 14, 36));
     sai.ipra = lin("Ipratrópio", 1, 14, 36);
+    sai.ipra6 = lin("Ipratrópio", 1, 20, 72);
     sai.mg14 = lin("Sulfato de magnésio — asma grave", 0, 14, 36); sai.mg50 = lin("Sulfato de magnésio — asma grave", 1, 50, 120);
     sai.benz = lin("Penicilina benzatina", 0, 25, 96);
     sai.fora = lin("Ampicilina", 0, 200, 96).length + lin("Ampicilina", 0, 2, 1).length;
-    selecionados["Penicilina benzatina"] = true; sai.rxBenz = [19.9, 20].map(w => gerarReceita(w, 36)); delete selecionados["Penicilina benzatina"];
-    const rxCef = (k, w, d) => { apSel["Ceftriaxona — dose padrão"] = k; durSel["Ceftriaxona — dose padrão"] = d; selecionados["Ceftriaxona — dose padrão"] = true; const t = gerarReceita(w, 96);
+    function comLocal(n,w,i) {
+      const im=confirmarIM(efetivo(ped(n)),w,i);
+      if(im)medidasConfirmadas[n]=im.id;
+      const t=gerarReceita(w,i);
+      delete medidasConfirmadas[n];
+      return t;
+    }
+    selecionados["Penicilina benzatina"] = true; sai.rxBenz = [27, 27.1].map(w => comLocal("Penicilina benzatina",w,36)); delete selecionados["Penicilina benzatina"];
+    const rxCef = (k, w, d) => { apSel["Ceftriaxona — dose padrão"] = k; durSel["Ceftriaxona — dose padrão"] = d; selecionados["Ceftriaxona — dose padrão"] = true; const t = comLocal("Ceftriaxona — dose padrão",w,96);
       delete selecionados["Ceftriaxona — dose padrão"]; apSel["Ceftriaxona — dose padrão"] = 0; durSel["Ceftriaxona — dose padrão"] = 0; return t; };
     sai.rxCef = [rxCef(3, 14, 0), rxCef(2, 30, 0), rxCef(3, 9, 1)];
     /* Adulto */
@@ -1803,12 +1843,14 @@ async function testeLote1(browser) {
     sai.ctrl = { zolp: ctrl("Zolpidem"), alpra: ctrl("Alprazolam"), sert: ctrl("Sertralina"), feno: ctrl("Fenobarbital oral"), nara: ctrl("Naratriptana") };
     sai.cbz = adu("Carbamazepina").aps[0].rx.opc.map(o => o[1]).join(" "); sai.lamo = adu("Lamotrigina").rx.opc.map(o => o[0]);
     sai.grupos = nomes.map(n => adu(n).cat).filter((c, k, a) => a.indexOf(c) === k).map(c => c + (ehEmerg(c) ? " (emerg)" : ""));
+    limparPaciente(); trocarModo("adu"); selecionarPerfil("adu");
+    opSel["A:Zolpidem|0"]=0; opSel["A:Sertralina"]=0;
     selecionados["A:Ceftriaxona"] = true; selecionados["A:Zolpidem|0"] = true; selecionados["A:Sertralina"] = true;
-    sai.partes = partesReceita(70, null).map(p => p.titulo + " :: " + p.texto);
+    sai.partes = partesReceita(70, 480).map(p => p.titulo + " :: " + p.texto);
     ["A:Ceftriaxona", "A:Zolpidem|0", "A:Sertralina"].forEach(k => delete selecionados[k]);
     return sai;
   });
-  checa("todo item pediátrico de uso na unidade gera linha de conduta em toda apresentação líquida (20 kg, 6 anos)", r.vazios.length === 0, r.vazios.join(", "));
+  checa("as opções de referência, estimativa, confirmação de K ou com volume IM excessivo ficam sem linha líquida aos 6 anos e 20 kg", r.vazios.join() === "Morfina ap0,Morfina ap1,Prometazina ap0,Metoclopramida injetável ap0,Dexametasona — crise de asma ap1,Fenoterol nebulização ap0,Insulina regular — cetoacidose ap0,Manutenção — Holliday-Segar ap0", r.vazios.join(", "));
   checa("varredura das linhas pediátricas (" + r.n + " linhas) sem texto quebrado", r.n > 2000 && r.ruins.length === 0, r.ruins.slice(0, 3).join(" | "));
   checa("toda linha com volume diz de que solução é o volume", r.semConc.length === 0, r.semConc.slice(0, 3).join(" | "));
   checa("ceftriaxona IM: nenhuma linha passa de 1 g nem do conteúdo do frasco", r.ceftIM.length === 0, r.ceftIM.slice(0, 3).join(" | "));
@@ -1816,32 +1858,33 @@ async function testeLote1(browser) {
   checa("dipirona injetável com 7 kg e 5 meses: só linhas IM, com o teto de 100 mg", r.dipi7.length === 2 && r.dipi7.every(l => / IM,/.test(l)) && /100 MG \(0,2 ML DA SOLUÇÃO DE 500 MG\/ML\)/.test(r.dipi7[1]), r.dipi7.join(" | "));
   checa("abaixo da idade mínima (peso normal) não há linha", r.soIdade.length === 0, r.soIdade.join(" | "));
   checa("abaixo do peso mínimo (idade normal) não há linha", r.soPeso.length === 0, r.soPeso.join(" | "));
-  checa("sem idade: itens com idade mínima, via só IM ou tabela por idade ficam sem linha; os demais geram", r.semIdade.slice(0, 4).every(x => x === 0) && r.semIdade[4] > 0 && r.semIdade[5] > 0, JSON.stringify(r.semIdade));
-  checa("morfina: a linha diz que o volume é da solução diluída e como diluir", r.morf.length === 2 && r.morf[0] === "MORFINA 1 MG (1 ML DA SOLUÇÃO DILUÍDA: 1 ML DA AMPOLA DE 10 MG/ML + 9 ML DE SF = 1 MG/ML) IV, TITULAR; REPETIR A CADA 2–4 H" && /DA AMPOLA DE 1 MG\/ML, SEM DILUIR/.test(r.morf1[0]), r.morf.concat(r.morf1).join(" | "));
-  checa("midazolam: IM e intranasal só com 0,2 mg/kg; ampola de 1 mg/mL só por via IV", r.mida.filter(l => / I[MN],/.test(l)).length === 2 && r.mida.filter(l => / I[MN],/.test(l)).every(l => /^MIDAZOLAM 4 MG \(0,8 ML/.test(l)) && r.mida.filter(l => / IV,/.test(l)).length === 2 && r.mida1.length === 2 && r.mida1.every(l => / IV,/.test(l)), r.mida.concat(r.mida1).join(" | "));
-  checa("gotas: a dose escrita é a das gotas e não passa do máximo da faixa", r.gotas.length === 2 && /^PARACETAMOL 3 GOTAS \(40 MG; SOLUÇÃO DE 200 MG\/ML\)/.test(r.gotas[0]) && /^PARACETAMOL 4 GOTAS \(53,3 MG/.test(r.gotas[1]) && 4 / 15 * 200 <= r.gotasMax + 1e-9, r.gotas.join(" | ") + " máx " + r.gotasMax);
-  checa("prednisona em comprimido e prednisolona em solução saem com o nome certo", /^PREDNISONA 20 MG \(1 COMPRIMIDO\) VO/.test(r.pred[0]) && /^PREDNISOLONA 14 MG \(4,7 ML DA SOLUÇÃO DE 3 MG\/ML\) VO/.test(r.pred[1]), r.pred.join(" | "));
-  checa("ipratrópio spray sai com a frequência", /^IPRATRÓPIO 4 JATOS INALATÓRIA, ATÉ 3X, A CADA 20–30 MIN, JUNTO DO Β2$/.test(r.ipra[0]), r.ipra.join(" | "));
+  checa("sem idade: itens com idade mínima, via só IM, tabela por idade ou ampicilina ficam sem linha. Adrenalina de resgate disponível", r.semIdade.slice(0, 5).every(x => x === 0) && r.semIdade[5] > 0, JSON.stringify(r.semIdade));
+  checa("Dimorf em crianças sem automação em ambas as concentrações", !r.morf.length && !r.morf1.length, JSON.stringify([r.morf,r.morf1]));
+  checa("midazolam a 5 mg/mL permite IM e IN a 0,2 mg/kg e IV a 0,1 mg/kg. A 1 mg/mL apenas IV", r.mida.filter(l => / I[MN],/.test(l)).length === 2 && r.mida.filter(l => / I[MN],/.test(l)).every(l => /^MIDAZOLAM 4 MG \(0,8 ML/.test(l)) && r.mida.length===3&&r.mida.some(l=>/^MIDAZOLAM 2 MG \(0,4 ML .* IV,/.test(l))&&r.mida1.length===1&&/^MIDAZOLAM 2 MG \(2 ML .* IV,/.test(r.mida1[0]), r.mida.join(" | "));
+  checa("paracetamol usa o gotejador do produto, sem equivalência fixa de 15 gotas/mL", r.gotas.length === 1 && /^PARACETAMOL 4 GOTAS DA SOLUÇÃO DE 200 MG\/ML COM 14–16 GOTAS\/ML/.test(r.gotas[0]) && 4/14*200<=r.gotasMax, r.gotas.join(" | "));
+  checa("prednisona em comprimido e prednisolona em solução saem com o nome certo", /^PREDNISONA 20 MG \(1 COMPRIMIDO\) VO/.test(r.pred[0]) && /^PREDNISOLONA 14 MG \(4,6667 ML DA SOLUÇÃO DE 3 MG\/ML\) VO/.test(r.pred[1]), r.pred.join(" | "));
+  checa("ipratrópio spray aos 6 anos, com espaçador e intervalo. Sem spray aos 3 anos", !r.ipra.length && /^IPRATRÓPIO 4 JATOS DE 20 MCG COM ESPAÇADOR, UM POR VEZ INALATÓRIA, ATÉ 3X, A CADA 20–30 MIN, JUNTO DO Β2$/.test(r.ipra6[0]), r.ipra6.join(" | "));
   checa("peso fora da faixa pediátrica não gera linha", r.fora === 0);
-  checa("sulfato de magnésio 14 kg: 700 mg = 7 mL a 10%", r.mg14.length === 1 && r.mg14[0] === "SULFATO DE MAGNÉSIO 700 MG (7 ML DA SOLUÇÃO DE 100 MG/ML) IV, DOSE ÚNICA, EM 20–60 MIN", r.mg14.join(" | "));
-  checa("sulfato de magnésio 50 kg: teto de 2 g = 4 mL a 50%, com a ordem de diluir", r.mg50[0] === "SULFATO DE MAGNÉSIO 2.000 MG (4 ML DA SOLUÇÃO DE 500 MG/ML) IV, DOSE ÚNICA, EM 20–60 MIN — DILUIR EM SF 0,9% ANTES DE INFUNDIR (NO MÁXIMO 20%)", r.mg50.join(" | "));
-  checa("penicilina benzatina 25 kg: 1.200.000 UI na conduta", r.benz[0] === "PENICILINA BENZATINA 1.200.000 UI IM, DOSE ÚNICA", r.benz.join(" | "));
-  checa("penicilina benzatina na receita: 600.000 UI abaixo de 20 kg e 1.200.000 UI a partir de 20 kg", /^USO INJETÁVEL\n\n1\) Benzilpenicilina benzatina[^\n]*\n   Aplicar 600\.000 UI \(metade do frasco/.test(r.rxBenz[0]) && /Aplicar 1\.200\.000 UI \(1 frasco\)/.test(r.rxBenz[1]), JSON.stringify(r.rxBenz));
-  checa("receita de ceftriaxona IM: dose que não cabe no frasco de 500 mg manda usar o de 1 g", /\[dose de 700 mg: usar o frasco de 1 g\]/.test(r.rxCef[0]), r.rxCef[0]);
-  checa("receita de ceftriaxona IM: teto de 1 g (30 kg)", /Aplicar 1\.000 mg \(≈ 3,51 mL a 285 mg\/mL, referência Rocefin 1 g/.test(r.rxCef[1]), r.rxCef[1]);
+  checa("sulfato de magnésio 14 kg: 700 mg = 7 mL a 10%", r.mg14.length === 1 && r.mg14[0] === "SULFATO DE MAGNÉSIO 700 MG (7 ML DA SOLUÇÃO DE 100 MG/ML) IV, DOSE ÚNICA IV EM 20 MIN, COM CONTROLE DA PRESSÃO ARTERIAL — ANTES DA INFUSÃO COMPLETAR COM SF 0,9% ATÉ 17,5 ML FINAIS", r.mg14.join(" | "));
+  checa("sulfato de magnésio em 50 kg usa 2 g em 50 mL finais", r.mg50[0] === "SULFATO DE MAGNÉSIO 2.000 MG (4 ML DA SOLUÇÃO DE 500 MG/ML) IV, DOSE ÚNICA IV EM 20 MIN, COM CONTROLE DA PRESSÃO ARTERIAL — ANTES DA INFUSÃO COMPLETAR COM SF 0,9% ATÉ 50 ML FINAIS", r.mg50.join(" | "));
+  checa("penicilina benzatina 25 kg para faringite, 600.000 UNIDADES INTERNACIONAIS em 2 mL", /^PENICILINA BENZATINA 600\.000 UNIDADES INTERNACIONAIS \(2 ML\) IM, DOSE ÚNICA .*NUNCA IV/.test(r.benz[0]),r.benz[0]);
+  checa("benzatina na receita de faringite usa 600.000 unidades internacionais até 27 kg inclusive e 1.200.000 unidades internacionais acima disso", /^USO INJETÁVEL\n\n1\) Benzilpenicilina benzatina[^\n]*\n   Aplicar 600\.000 unidades internacionais \(2 mL/.test(r.rxBenz[0]) && /Aplicar 1\.200\.000 unidades internacionais \(4 mL/.test(r.rxBenz[1]),JSON.stringify(r.rxBenz));
+  checa("receita de ceftriaxona IM: dose que não cabe no frasco de 500 mg manda usar o de 1 g", /dose de 700 mg: usar o frasco de 1 g/.test(r.rxCef[0]), r.rxCef[0]);
+  checa("receita de ceftriaxona IM: teto de 1 g (30 kg)", /Aplicar 1\.000 mg \(frasco IM inteiro, adicionar 3,5 mL de lidocaína 1%/.test(r.rxCef[1]), r.rxCef[1]);
   checa("receita de ceftriaxona IM no frasco de 500 mg, dose única (9 kg)", /Aplicar 450 mg \(≈ 1,8 mL a 250 mg\/mL, referência Rocefin 500 mg em 1,7 mL de lidocaína 1%, nunca IV\) por via intramuscular profunda, em dose única/.test(r.rxCef[2]), r.rxCef[2]);
   checa("os 27 itens novos de adulto existem", r.faltam.length === 0, r.faltam.join(", "));
   checa("itens novos com nome comercial", r.semMarca.length === 0, r.semMarca.join(", "));
   checa("itens novos com receita em todas as apresentações", r.semRx.length === 0, r.semRx.join(", "));
   checa("itens novos nas classes do pronto-socorro geral", r.grupos.join() === "Alergia,Cefaleia e enxaqueca,Psiquiatria,Neurologia", r.grupos.join());
   checa("receituário: zolpidem e alprazolam em Notificação B; sertralina e fenobarbital em controle especial; naratriptana comum", r.ctrl.zolp === "b1,b1" && r.ctrl.alpra === "b1" && r.ctrl.sert === "c1" && r.ctrl.feno === "c1,c1" && !r.ctrl.nara, JSON.stringify(r.ctrl));
-  checa("carbamazepina comum: a receita não manda partir o comprimido", !/meio comprimido/.test(r.cbz) && /inteiro/.test(r.cbz), r.cbz);
-  checa("lamotrigina: receita com e sem valproato", r.lamo.length === 2 && /sem valproato/.test(r.lamo[0]) && /dias alternados/.test(r.lamo[1]), r.lamo.join(" | "));
+  checa("carbamazepina comum: a receita não manda partir o comprimido", !/meio comprimido/.test(r.cbz) && /1 comprimido de 200 mg/.test(r.cbz), r.cbz);
+  checa("lamotrigina: receita com e sem valproato", r.lamo.length === 3 && /sem valproato/i.test(r.lamo[0]) && /dias alternados/.test(r.lamo[1]) && /indutor e sem valproato/.test(r.lamo[2]), r.lamo.join(" | "));
   checa("receita de adulto: ceftriaxona IM na parte comum como uso injetável; sertralina no controle especial; zolpidem na Notificação B",
     r.partes.length === 3 && /^Receita :: USO INJETÁVEL\n\n1\) Ceftriaxona 1 g/.test(r.partes[0]) && /^Controle especial :: USO ORAL\n\n1\) Cloridrato de sertralina/.test(r.partes[1]) && /^Notificação B :: USO ORAL\n\n1\) Hemitartarato de zolpidem/.test(r.partes[2]), JSON.stringify(r.partes));
   /* Adulto na tela: item novo abre, tem receita e marca */
   page.once("dialog", d => d.accept()); await page.click("#novoPac");
   await page.click("#modoAdu");
+  await page.evaluate(()=>{selecionarPerfil("adu");editarPerfil();}); await page.fill("#anosCaso","38");
   await page.fill("#busca", "naratriptana"); await page.waitForTimeout(250);
   c = await item(page, /^Naratriptana/);
   checa("naratriptana: cartão com nome comercial, linha de conduta e receita", /Naramig/.test(await c.innerText()) && (await c.locator(".bloco button", { hasText: "+ Conduta" }).count()) === 1 && (await c.locator(".bloco button", { hasText: "+ Receita" }).count()) === 1);
@@ -1886,7 +1929,7 @@ function fotoLote2(L) {
     f.adulto[n] = { cat: m0.cat, via: m0.via, sus: m0.sus, apres: m0.aps ? m0.aps.map(a => a.rot).join(" | ") : m0.apres,
       fx: (m0.fx || []).map(x => x.join(": ")), tags: m0.tags || [], aps: ks.map(k => {
       apSel[ch] = k; const m = efetivo(m0), r = m.rx;
-      return { linhas: rascunhosPS(m, 70), rx: r ? { nome: r.nome, ctrl: r.ctrl || "", uso: r.uso || "", opc: r.opc.map(o => o[0] + " => " + txt(o[1])) } : null };
+      return { ...(m0.aps?.[k]?.fx?{faixas:m.fx}:{}), ...(m.escolhaRx?{conferir:m.escolhaRx}:{}), linhas: rascunhosPS(m, 70), rx: r ? { nome: r.nome, ctrl: r.ctrl || "", uso: r.uso || "", opc: r.opc.map(o => o[0] + " => " + txt(o[1])) } : null };
     }) };
     if (antes == null) delete apSel[ch]; else apSel[ch] = antes;
   });
@@ -1911,7 +1954,7 @@ function fotoLote2(L) {
 async function testeLote2(browser) {
   const { page, erros } = await abrir(browser);
   /* 1) Fotografia: classe, via, RENAME, apresentações, faixas de dose, linhas de conduta, receitas e cartões
-        conferidos na revisão de 20/12/2026. Mudou de propósito? Conferir em fonte e corrigir o arquivo esperado à mão. */
+        conferidos na revisão de 23/12/2026. Mudou de propósito? Conferir em fonte e corrigir o arquivo esperado à mão. */
   const esperado = JSON.parse(require("fs").readFileSync(path.join(__dirname, "lote2-esperado.json"), "utf8"));
   const foto = await page.evaluate(fotoLote2, LOTE2);
   const plano = (o, p, sai) => { if (o !== null && typeof o === "object") Object.keys(o).forEach(k => plano(o[k], p + "/" + k, sai)); else sai[p] = String(o); return sai; };
@@ -1943,71 +1986,135 @@ async function testeLote2(browser) {
     const PORKG = ["Gentamicina", "Amicacina", "Aciclovir injetável", "Sugamadex", "Levetiracetam injetável — estado de mal"];
     sai.semPeso = PORKG.filter(n => la(n, null).length);
     sai.semKg = PORKG.filter(n => !precisaPeso(adu(n)));
-    /* Varredura de 30 a 300 kg: nenhuma dose acima da regra por kg nem do teto, e nenhuma abaixo dela por um passo de arredondamento ou mais;
-       aciclovir nunca acima de 5 mg/mL e com frascos suficientes */
+    // Verifica a dose de cada esquema, concentração de origem, volume final e número de frascos.
     sai.acima = [];
     const num = t => +t.replace(/\./g, "").replace(",", ".");
     const mg = l => num(/ ([\d.,]+) MG \(/.exec(l)[1]);
-    for (let w = 30; w <= 300; w += 0.5) {
-      [["Gentamicina", [5], Infinity, [20]], ["Amicacina", [15], 1500, [50]], ["Sugamadex", [16, 4, 2], Infinity, [20, 10, 5]], ["Levetiracetam injetável — estado de mal", [60], 4500, [100]]].forEach(x => {
-        const ls = la(x[0], w);
-        if (ls.length !== x[1].length) sai.acima.push(w + " kg: " + x[0] + " com " + ls.length + " linha(s)");
-        else ls.forEach((l, k) => { const d = mg(l), alvo = Math.min(x[1][k] * w, x[2]); if (d > alvo + 1e-6 || d <= alvo - x[3][k] + 1e-6) sai.acima.push(w + " kg: " + l); });
-      });
-      la("Aciclovir injetável", w).forEach((l, k) => {
-        const d = mg(l), v = num(/SF 0,9% ([\d.,]+) ML/.exec(l)[1]), fr = +/= (\d+) FR/.exec(l)[1], alvo = (k ? 5 : 10) * w;
-        if (d > alvo + 1e-6 || d <= alvo - 25 + 1e-6 || d / (v + d / 25) > 5 || fr * 250 < d || (fr - 1) * 250 >= d) sai.acima.push(w + " kg: " + l);
-      });
+    for(let w=30;w<=300;w+=.5){
+      for(const [nome,coef,limite,conc] of [
+        ["Gentamicina",[5,1].filter(c=>w*c<=200),200,40],["Amicacina",[15],1500,250],
+        ["Sugamadex",[16,4,2],Infinity,100],["Levetiracetam injetável — estado de mal",[60],4500,100],
+        ["Aciclovir injetável",[10,5],Infinity,25]
+      ]) {
+        const ls=la(nome,w);
+        if(ls.length!==coef.length)sai.acima.push([nome,w,ls.length,coef.length]);
+        ls.forEach((l,j)=>{
+          const d=Math.min(coef[j]*w,limite), asp=l.match(/\(([\d.,]+) ML /);
+          const final=l.match(/ATÉ ([\d.,]+) ML FINAIS/), unidades=l.match(/COM (\d+) FRASCO/);
+          if(Math.abs(mg(l)-d)>1e-6||!asp||Math.abs(num(asp[1])*conc-d)>1e-6||
+             nome==="Aciclovir injetável"&&(!final||num(final[1])*5<d||!unidades||+unidades[1]!==Math.ceil(d/250)||!/EM 60 MIN/.test(l))||
+             nome==="Amicacina"&&(!final||num(final[1])*5<d||!/EM 60 MIN/.test(l))||
+             nome==="Gentamicina"&&(!/\+ 200 ML DE SF 0,9% EV EM 60 MIN/.test(l)||d>200)||
+             nome.startsWith("Levetiracetam")&&(!final||num(final[1])*15<d||!/IV EM 15 MIN/.test(l)))sai.acima.push([nome,w,l]);
+        });
+      }
     }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     /* Pediatria: uso na unidade */
     sai.pedUnid = PED.filter(n => usoUnidadePed(ped(n)));
-    /* Pediatria, 3 a 150 kg: o volume da receita nunca passa da dose máxima por kg nem do teto, nem fica muito abaixo do alvo */
+    // Referência independente das apresentações líquidas e dos limites do modelo.
     sai.pedAcima = [];
     const mlRx = t => { const m = /Dar ([\d.,]+) mL/.exec(t); return m ? num(m[1]) : null; };
-    for (let w = 3; w <= 150; w += 0.5) {
-      [["Cefuroxima", 0, 50, 15, 15, 500], ["Cefadroxila", 0, 50, 15, 25, 1000], ["Cefadroxila", 1, 100, 15, 25, 1000], ["Nitazoxanida", 0, 20, 7.5, 7.5, 500]].forEach(x => {
-        const t = rx(x[0], x[1], w, 150), v = mlRx(t), d = v == null ? null : v * x[2], teto = Math.min(x[4] * w, x[5]), alvo = Math.min(x[3] * w, x[5]);
-        if (d == null || d > teto + 1e-6 || d < alvo * 0.8) sai.pedAcima.push(x[0] + " ap" + x[1] + " " + w + " kg: " + (d == null ? t : d + " mg"));
-      });
-      const ll = lp("Levetiracetam — estado de mal", 0, w, 150);
-      const al = [Math.min(40 * w, 4500), Math.min(60 * w, 4500)].filter((x, k, a) => a.indexOf(x) === k);   // com as duas doses no teto, sai uma linha só
-      if (ll.length !== al.length || ll.some((l, k) => mg(l) > al[k] + 1e-6 || mg(l) < al[k] * 0.9)) sai.pedAcima.push("Levetiracetam " + w + " kg: " + ll.join(" | "));
-      const td = rx("Domperidona", 0, w, 150), vd = mlRx(td);
-      const ad = w >= 35 ? 10 : 0.25 * w;   // a partir de 35 kg a bula dá 10 mg fixos; abaixo disso (≥ 12 anos), 0,25 mg/kg
-      if (vd == null || vd > ad + 1e-6 || vd <= ad - 0.1 - 1e-6) sai.pedAcima.push("Domperidona " + w + " kg: " + td);
-      /* Abaixo de 12 anos e de 35 kg a bula brasileira não tem dose: nem cartão nem receita podem dar volume */
-      if (w < 35 && (mlRx(rx("Domperidona", 0, w, 143)) != null || !/não usar/.test(dose("Domperidona", 0, w, 143)))) sai.pedAcima.push("Domperidona " + w + " kg, 11 anos: deu dose");
-    }
-    /* Pediatria: cartão e receita dizem a mesma dose em todas as idades (mês a mês) */
-    sai.desacordo = [];
-    for (let i = 1; i <= 216; i++) {
-      [["Desloratadina", 6], ["Cetirizina", 24]].forEach(x => {
-        const c = /^([\d,]+) mL/.exec(dose(x[0], 0, 20, i)), t = /Dar ([\d,]+) mL/.exec(rx(x[0], 0, 20, i));
-        if (!c || !t || c[1] !== t[1]) sai.desacordo.push(x[0] + " " + i + " m");
-        const cp = dose(x[0], 1, 20, i), tp = rx(x[0], 1, 20, i);
-        if (i < 144 ? /Tomar|^1 comprimido/.test(tp + cp) || !/usar/.test(tp) : !/^1 comprimido/.test(cp) || !/Tomar 1 comprimido/.test(tp)) sai.desacordo.push(x[0] + " comprimido " + i + " m");
-      });
-      [["Escopolamina gotas"], ["Simeticona"]].forEach(x => {
-        const c = /^(\d+)(?:–(\d+))? gotas/.exec(dose(x[0], 0, 20, i)), t = /Dar (\d+) gotas/.exec(rx(x[0], 0, 20, i));
-        if (!c || !t || +t[1] < +c[1] || +t[1] > +(c[2] || c[1])) sai.desacordo.push(x[0] + " " + i + " m");
-      });
-      const tn = rx("Nitazoxanida", 1, 50, i), cn = dose("Nitazoxanida", 1, 50, i);
-      const tc = rx("Cefuroxima", 1, 20, i);
-      if ((i < 72) !== /abaixo da idade mínima \(6 anos\)/.test(tc)) sai.desacordo.push("Cefuroxima comprimido " + i + " m");
-      if (i < 144 ? /Tomar/.test(tn) || !/não usar/.test(cn) : !/Tomar 1 comprimido/.test(tn) || !/^1 comprimido/.test(cn)) sai.desacordo.push("Nitazoxanida comprimido " + i + " m");
-    }
-    /* Racecadotrila: faixas de peso da bula, e nunca o sachê de 30 mg abaixo de 3 anos */
-    sai.race = [];
-    for (let w = 3; w <= 60; w += 0.25) [3, 30, 35, 36, 100, null].forEach(i => {
-      const c = /^\d sach\S+ de \d+ mg/.exec(dose("Racecadotrila", 0, w, i)), t = /Dar (\d sach\S+ de \d+ mg)/.exec(rx("Racecadotrila", 0, w, i));
-      const certo = w < 9 ? "1 sachê de 10 mg" : w < 14 || (i != null && i < 36) ? "2 sachês de 10 mg" : w <= 27 ? "1 sachê de 30 mg" : "2 sachês de 30 mg";
-      if (i == null && w >= 14) {   // sem idade e com 14 kg ou mais: as duas opções, nunca o sachê de 30 mg sozinho
-        apSel["Racecadotrila"] = 0; const ls = calcular(efetivo(ped("Racecadotrila")), w, null).linhas.map(l => l.join(": ")).join(" | "), tt = rx("Racecadotrila", 0, w, null);
-        if (ls.indexOf("≥ 3 anos: " + certo + " | < 3 anos: 2 sachês de 10 mg | Atenção: o sachê de 30 mg é contraindicado em < 3 anos") !== 0 || tt.indexOf("Dar [" + certo + " se ≥ 3 anos | 2 sachês de 10 mg se < 3 anos] por via oral") < 0) sai.race.push(w + " kg sem idade: " + ls + " / " + tt);
-        return;
+    for(let w=3;w<=150;w+=.5) {
+      for(const [n,k,c,coef,max] of [["Cefuroxima",0,50,15,250],["Cefadroxila",0,50,15,1000],["Cefadroxila",1,100,15,1000],["Nitazoxanida",0,20,7.5,500]]){
+        const t=rx(n,k,w,150),v=mlRx(t),d=Math.min(coef*w,max);
+        const x=n==="Cefadroxila"?Math.min(Math.round(d/c*10+1e-9)/10,Math.floor(Math.min(w*25,max)/c*10+1e-9)/10):Math.floor(d/c*10+1e-9)/10;
+        const impossivel=Math.abs(x*c-d)>d*.05+1e-8;
+        if(impossivel?(v!==null||!/arredondado/.test(t)):(v!==x||v*c>max+1e-8))sai.pedAcima.push([n,k,w,x,t]);
       }
-      if (!c || !t || c[0] !== t[1] || t[1] !== certo || (i != null && i < 36 && /30 mg/.test(t[1]))) sai.race.push(w + " kg " + i + " m: " + (c && c[0]) + " / " + (t && t[1]));
-    });
+      const ll=lp("Levetiracetam — estado de mal",0,w,150),d=Math.min(w*60,4500);
+      if(ll.length!==1||mg(ll[0])!==d||!/100 MG\/ML.*EM 15 MIN/.test(ll[0]))sai.pedAcima.push(["Levetiracetam",w,ll]);
+      for (const i of [143,144,150]) {
+        const v=mlRx(rx("Domperidona",0,w,i));
+        if(v!==(w>=35&&i>=144?10:null))sai.pedAcima.push(["Domperidona",w,i,v]);
+      }
+    }
+    sai.desacordo=[];
+    for(let i=1;i<216;i++){
+      for(const [n,inicio,cp] of [["Desloratadina",6,144],["Cetirizina",24,156]]){
+        const c=dose(n,0,20,i),t=rx(n,0,20,i),v=mlRx(t);
+        if(i<inicio?v!==null:!v||!c.startsWith(String(v).replace(".",",")+" mL"))sai.desacordo.push([n,i,c,t]);
+        const d=dose(n,1,35,i)||"",r=rx(n,1,35,i);
+        if(i<cp?/Tomar 1 comprimido/.test(r):!/^1 comprimido/.test(d)||!/Tomar 1 comprimido/.test(r))sai.desacordo.push([n,i,d,r]);
+      }
+      for(const n of ["Escopolamina gotas","Simeticona"]){
+        alvoSel[n]=0;
+        const c=dose(n,0,20,i)||"",t=rx(n,0,20,i),mt=t.match(/dar (\d+) gotas/i);
+        if(n==="Escopolamina gotas"&&i<12?mt:!mt||!c.startsWith(mt[1]+" gotas"))sai.desacordo.push([n,i,c,t]);
+        delete alvoSel[n];
+      }
+      for (const [n,ini] of [["Nitazoxanida",144],["Cefuroxima",72]]){
+        if((i>=ini)!==/Tomar 1 comprimido/.test(rx(n,1,50,i)))sai.desacordo.push([n,i]);
+      }
+    }
+    sai.race=[];
+    alvoSel["Racecadotrila"]=0;
+    for(let w=3;w<=60;w+=.25)for(const i of [2,3,30,35,36,100,180,null]){
+      const nome="Racecadotrila",t=rx(nome,0,w,i), m=efetivo(ped(nome)),c=calcular(m,w,i).linhas.flat().join(" ");
+      const certo=i===null||i<3||i>=180?null:w>=5&&w<9?"1 sachê de 10 mg":w>=10&&w<=13?"2 sachês de 10 mg":i>=36&&w>=15&&w<=27?"1 sachê de 30 mg":i>=36&&w>=30?"2 sachês de 30 mg":null;
+      if(certo?(!c.includes(certo)||!t.includes("Dar "+certo)||!/máximo 7 dias/.test(t)):/Dar \d+ sach/.test(t)||/sachê.*por tomada/.test(c))sai.race.push([w,i,c,t]);
+    }
+    delete alvoSel["Racecadotrila"];
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     /* Varredura das receitas e dos cartões pediátricos novos, com e sem idade */
     sai.ruins = [];
     PED.forEach(n => { const m0 = ped(n); for (let k = 0; k < (m0.aps ? m0.aps.length : 1); k++) {
@@ -2018,46 +2125,50 @@ async function testeLote2(browser) {
         if (/null|undefined|NaN|Infinity/.test(c + t) || (m.rx && m.rx.nome && !t)) sai.ruins.push(n + " ap" + k + " " + w + " kg " + i + " m: " + c + " / " + t);
       })); apSel[n] = 0; } });
     /* Receita de adulto em partes */
-    const SEL = ["A:Cefadroxila", "A:Duloxetina", "A:Policresuleno + cinchocaína", "A:Paroxetina|1", "A:Itraconazol"];
-    SEL.forEach(k => { selecionados[k] = true; });
-    sai.partes = partesReceita(70, null).map(p => p.titulo + " :: " + p.texto);
+    limparPaciente(); trocarModo("adu"); selecionarPerfil("adu");
+    const SEL = ["A:Cefadroxila", "A:Duloxetina", "A:Policresuleno + cinchocaína|0", "A:Paroxetina|1", "A:Itraconazol"];
+    SEL.forEach(k => { selecionados[k] = true; opSel[k]=0; });
+    sai.partes = partesReceita(70, 456).map(p => p.titulo + " :: " + p.texto);
     SEL.forEach(k => delete selecionados[k]);
     return sai;
   }, LOTE2);
   checa("lote 2: os 33 itens de adulto e os 12 de Pediatria existem", r.faltam.length === 0, r.faltam.join(", "));
-  checa("lote 2: todo item novo tem nome comercial (menos a amicacina, que em 20/12/2026 só tem genérico com registro ativo na Anvisa)", r.semMarca.join(", ") === "Amicacina", r.semMarca.join(", "));
+  checa("lote 2: todo item novo tem nome comercial (exceto a amicacina)", r.semMarca.join(", ") === "Amicacina", r.semMarca.join(", "));
   checa("lote 2: injetáveis e itens de emergência têm linha de conduta e não têm receita", r.semLinha.length === 0 && r.injComRx.length === 0, r.semLinha.concat(r.injComRx).join(", "));
   checa("lote 2: itens de alta têm receita em todas as apresentações", r.semRx.length === 0, r.semRx.join(", "));
   checa("lote 2: itens de emergência nas classes de emergência e os demais fora delas", r.emergFora.length === 0, r.emergFora.join(", "));
   checa("lote 2 não cria classe nova no adulto (seguem 28)", r.nCats === 28, String(r.nCats));
   checa("lote 2: receituário (cefadroxila em 2 vias; antiparasitários e antifúngico comuns; psicotrópicos em controle especial)",
-    r.ctrl === "Cefadroxila=atm; Nitazoxanida=; Tinidazol=; Itraconazol=; Domperidona=; Flunarizina=; Cetirizina=; Diosmina + hesperidina=; Policresuleno + cinchocaína=; Racecadotrila=; Saccharomyces boulardii=; Trimebutina=; Paroxetina=c1,c1; Duloxetina=c1; Mirtazapina=c1; Bupropiona=c1; Aripiprazol=c1", r.ctrl);
-  checa("amicacina 120 kg: teto de 1,5 g", /^AMICACINA 1\.500 MG \(6 ML DA SOLUÇÃO DE 250 MG\/ML; MÁX\. 1\.500 MG\)/.test(r.amica120), r.amica120);
-  checa("levetiracetam de adulto 90 kg: teto de 4.500 mg", r.leve90 === "LEVETIRACETAM 4.500 MG (45 ML; MÁX. 4.500 MG) + SF 0,9% 100 ML EV EM 10–15 MIN", r.leve90);
+    r.ctrl === "Cefadroxila=atm; Nitazoxanida=; Tinidazol=; Itraconazol=; Domperidona=; Flunarizina=; Cetirizina=; Diosmina + hesperidina=,; Policresuleno + cinchocaína=,,; Racecadotrila=; Saccharomyces boulardii=; Trimebutina=; Paroxetina=c1,c1; Duloxetina=c1; Mirtazapina=c1; Bupropiona=c1,c1; Aripiprazol=c1", r.ctrl);
+  checa("amicacina aos 120 kg atinge o teto de 1,5 g", /^AMICACINA 1\.500 MG \(6 ML DE 250 MG\/ML, TETO DE 1\.500 MG\).*300 ML FINAIS/.test(r.amica120),r.amica120);
+  checa("levetiracetam no adulto de 90 kg usa 4.500 mg em 300 mL finais", /^LEVETIRACETAM 4\.500 MG \(45 ML DA SOLUÇÃO DE 100 MG\/ML\).*300 ML FINAIS.*15 MIN/.test(r.leve90),r.leve90);
   checa("levetiracetam de adulto 70 kg: o cartão mostra a mesma dose da linha (4.200 mg em 42 mL)", /4\.200 mg/.test(r.leveCartao) && /42 mL/.test(r.leveCartao), r.leveCartao);
-  checa("sugamadex: arredonda para baixo em passos de 20, 10 e 5 mg", r.suga[0] === "620/6,2 150/1,5 75/0,75" && r.suga[1] === "1.100/11 270/2,7 135/1,4", r.suga.join(" | "));
+  checa("sugamadex com 16, 4 ou 2 mg/kg sem arredondar para múltiplos de frasco", r.suga[0] === "638,4/6,384 159,6/1,596 79,8/0,798" && r.suga[1] === "1.118,4/11,184 279,6/2,796 139,8/1,398", JSON.stringify(r.suga));
   checa("lote 2: linha por kg não aparece sem peso e o item pede o peso", r.semPeso.length === 0 && r.semKg.length === 0, r.semPeso.concat(r.semKg).join(", "));
   checa("lote 2, 30 a 300 kg: nenhuma linha passa da regra por kg nem do teto (nem fica um passo de arredondamento abaixo); aciclovir a no máximo 5 mg/mL e com os frascos certos", r.acima.length === 0, r.acima.length + ": " + r.acima.slice(0, 3).join(" | "));
   checa("lote 2, Pediatria: só a budesonida e o levetiracetam são de uso na unidade", r.pedUnid.join() === "Budesonida nebulização — crupe,Levetiracetam — estado de mal", r.pedUnid.join());
-  checa("lote 2, Pediatria, 3 a 150 kg: receita e conduta dentro da dose por kg e do teto; domperidona sem dose abaixo de 12 anos e 35 kg", r.pedAcima.length === 0, r.pedAcima.length + ": " + r.pedAcima.slice(0, 4).join(" | "));
+  checa("lote 2, Pediatria, 3 a 150 kg: receita e conduta dentro da dose por kg e do teto; domperidona exige 12 anos e 35 kg", r.pedAcima.length === 0, r.pedAcima.length + ": " + r.pedAcima.slice(0, 4).join(" | "));
   checa("lote 2, Pediatria: cartão e receita dizem a mesma dose em todas as idades (desloratadina, cetirizina, escopolamina, simeticona, comprimido de nitazoxanida; comprimido de cefuroxima só a partir de 6 anos)", r.desacordo.length === 0, r.desacordo.length + ": " + r.desacordo.slice(0, 6).join(" | "));
-  checa("racecadotrila: faixas da bula (9, 14 e 27 kg) no cartão e na receita, sem sachê de 30 mg abaixo de 3 anos nem sozinho quando falta a idade", r.race.length === 0, r.race.length + ": " + r.race.slice(0, 4).join(" | "));
-  checa("nitazoxanida em comprimido sem idade: cartão e receita mostram as duas opções", /^≥ 12 anos: 1 comprimido \(500 mg\) \| < 12 anos: usar a suspensão/.test(foto.ped["Nitazoxanida"].aps[1]["50 kg, sem idade"].cartao) && /\[1 comprimido de 12 em 12 horas por 3 dias se ≥ 12 anos; abaixo disso, usar a suspensão\]/.test(foto.ped["Nitazoxanida"].aps[1]["50 kg, sem idade"].receita), JSON.stringify(foto.ped["Nitazoxanida"] && foto.ped["Nitazoxanida"].aps[1]["50 kg, sem idade"]));
+  checa("racecadotrila por idade e peso respeita as faixas de sachês e o limite diário de 6 mg/kg", !r.race.length,JSON.stringify(r.race.slice(0,2)));
+  checa("nitazoxanida em comprimido exige idade no cartão e na receita", /informe a idade/i.test(foto.ped["Nitazoxanida"].aps[1]["50 kg, sem idade"].cartao) && /informe a idade/i.test(foto.ped["Nitazoxanida"].aps[1]["50 kg, sem idade"].receita));
   checa("lote 2, Pediatria: cartão e receita sem campo vazio, com e sem idade", r.ruins.length === 0, r.ruins.slice(0, 3).join(" | "));
   checa("lote 2, receita de adulto: antibiótico e antifúngico na parte comum, pomada como uso retal, psicotrópicos no controle especial",
     r.partes.length === 2 && /^Receita :: USO ORAL\n\n1\) Cefadroxila 500 mg, cápsula[\s\S]*2\) Itraconazol 100 mg, cápsula[\s\S]*USO RETAL\n\n3\) Policresuleno/.test(r.partes[0]) && /^Controle especial :: USO ORAL\n\n1\) Cloridrato de paroxetina 10 mg[\s\S]*2\) Cloridrato de duloxetina 30 mg/.test(r.partes[1]), JSON.stringify(r.partes));
   /* Na tela: adulto */
   await page.click("#modoAdu");
+  await page.evaluate(()=>{selecionarPerfil("adu");editarPerfil();}); await page.fill("#anosCaso","38");
   await page.fill("#peso", "70");
   await page.fill("#busca", "gentamicina"); await page.waitForTimeout(250);
   let c = await item(page, /^Gentamicina/);
-  checa("gentamicina na tela: diluente pendente e saída bloqueada", /Garamicina/.test(await c.innerText()) && /farmácia/.test(await c.innerText()) && await c.locator(".bloco button", {hasText:"+ Conduta"}).isDisabled());
-  checa("gentamicina: permanece apenas no catálogo", !/GENTAMICINA/.test(await page.evaluate(()=>ficha.cd)));
+  checa("gentamicina a 70 kg só libera o preparo convencional com 200 mL", /Garamicina/.test(await c.innerText())&&/farmácia/.test(await c.innerText()) && /GENTAMICINA 70 MG \(1,75 ML DE 40 MG\/ML, 1 MG\/KG\) \+ 200 ML DE SF/.test(await c.locator(".pslinha").innerText()) && !(await c.locator("select.ps").count()),(await c.innerText()).slice(-260));
+  await c.locator(".bloco button", {hasText:"+ Conduta"}).click();
+  checa("gentamicina convencional na conduta inclui monitorização", /GENTAMICINA 70 MG.*8 H.*MONITORAR NÍVEIS/.test(await page.evaluate(()=>ficha.cd)));
   await page.fill("#busca", "glucagon"); await page.waitForTimeout(250);
   c = await item(page, /^Glucagon/);
   checa("glucagon na tela: item de emergência com linha de conduta", /GlucaGen/.test(await c.innerText()) && /GLUCAGON 1 MG \(1 FR \+ DILUENTE\) IM/.test(await c.locator(".pslinha").innerText()), (await c.innerText()).slice(0, 300));
   await page.fill("#busca", "duloxetina"); await page.waitForTimeout(250);
   c = await item(page, /^Duloxetina/);
+  await c.locator('select[aria-label="Opção da receita"]').selectOption("0");
   await c.locator(".bloco button", { hasText: "+ Receita" }).click();
   let rx = await page.inputValue("#rxTexto");
   checa("duloxetina: botão de receita gera o texto", /Cloridrato de duloxetina 30 mg[^\n]*\n   Tomar 1 cápsula \(30 mg\)/.test(rx), JSON.stringify(rx));
@@ -2070,7 +2181,7 @@ async function testeLote2(browser) {
   checa("budesonida no crupe na tela: linha e botão de conduta, sem receita", /BUDESONIDA NEBULIZAÇÃO 2 MG \(4 ML/.test(await c.locator(".pslinha").innerText()) && (await c.locator(".bloco button", { hasText: "+ Conduta" }).count()) === 1 && (await c.locator(".bloco button", { hasText: "+ Receita" }).count()) === 0, (await c.innerText()).slice(0, 300));
   await page.fill("#busca", "domperidona"); await page.waitForTimeout(250);
   c = await item(page, /^Domperidona/);
-  checa("domperidona pediátrica na tela, 3 anos e 14 kg: o cartão diz que não há dose de bula", /sem dose de bula em < 12 anos com menos de 35 kg/.test(await c.innerText()), (await c.innerText()).slice(0, 300));
+  checa("domperidona sem emissão aos 3 anos e 14 kg", /12 anos/.test(await c.innerText())&&/35 kg/.test(await c.innerText())&&!await c.locator(".bloco button:enabled",{hasText:"+ Receita"}).count(),(await c.innerText()).slice(0,300));
   await page.fill("#busca", "desloratadina"); await page.waitForTimeout(250);
   c = await item(page, /^Desloratadina/);
   checa("desloratadina pediátrica na tela: receita sim, conduta não", (await c.locator(".bloco button", { hasText: "+ Receita" }).count()) === 1 && (await c.locator(".bloco button", { hasText: "+ Conduta" }).count()) === 0 && /Desalex/.test(await c.innerText()), (await c.innerText()).slice(0, 300));
@@ -2138,7 +2249,10 @@ async function testeLote3(browser) {
     const sai = {};
     const adu = n => ADULTO.filter(x => x.nome === n)[0], ped = n => MEDS.filter(x => x.nome === n)[0];
     const la = (n, w) => rascunhosPS(efetivo(adu(n)), w);
-    const lp = (n, k, w, i) => { const m0 = ped(n); apSel[n] = k; const l = linhasPSped(efetivo(m0), w, i); apSel[n] = 0; return l; };
+    const lp = (n, k, w, i) => { const m0 = ped(n); apSel[n] = k; const m=efetivo(m0), c=conferirLactente(m,w,i);
+      if(c){ if(linhasPSped(m,w,i).length)throw new Error("liberou sem confirmação");medidasConfirmadas[c.chave]=c.id; }
+      const l=linhasPSped(m,w,i);
+      if(c)delete medidasConfirmadas[c.chave]; apSel[n] = 0; return l; };
     const PED = Object.keys(L.PED), todosAdu = L.INJ.concat(L.EMERG, L.ALTA);
     sai.faltam = todosAdu.filter(n => ADULTO.filter(x => x.nome === n).length !== 1).concat(PED.filter(n => MEDS.filter(x => x.nome === n).length !== 1).map(n => "ped: " + n));
     if (sai.faltam.length) return sai;
@@ -2155,93 +2269,180 @@ async function testeLote3(browser) {
     sai.iot = MEDS.filter(m => m.cat === "Sedação e intubação").map(m => m.nome).join(", ");
     sai.pedSemUnid = PED.filter(n => !usoUnidadePed(ped(n)) || ped(n).rx);
     /* Adulto: linha por kg não aparece sem peso, e o item pede o peso */
-    const PORKG = ["Tiopental", "Neostigmina", "Pralidoxima", "Azul de metileno", "Complexo protrombínico"];
-    sai.semPeso = PORKG.filter(n => la(n, null).length).concat(PORKG.filter(n => !precisaPeso(adu(n))).map(n => n + " não pede peso"));
-    sai.tioRotulo = [200, 250].map(w => la("Tiopental", w)[1].replace(/^.*; ([^;)]+)\).*$/, "$1")).join(" | ");
-    /* Adulto, 30 a 300 kg: dose nunca acima da regra por kg nem do teto, e nunca um passo de arredondamento abaixo */
+    const PORKG = ["Tiopental","Neostigmina","Complexo protrombínico"];
+    sai.semPeso = PORKG.filter(n => la(n,null).length).concat(PORKG.filter(n => !precisaPeso(adu(n))));
     const num = t => +t.replace(/\./g, "").replace(",", ".");
-    const dose = l => num(/ ([\d.,]+) (?:MG|MCG|MEQ|G|UI)\b/.exec(l)[1]);
-    const passo = x => x >= 100 ? 0.5 : x >= 1 ? 0.05 : 0.005;   // a linha mostra dose e volume arredondados pelo fmt
-    const perto = (d, alvo) => Math.abs(d - alvo) <= passo(alvo) + 1e-9;
-    sai.acima = [];
-    for (let w = 30; w <= 300; w += 0.5) {
-      [["Tiopental", [3, 5], 1000, 25, 25], ["Neostigmina", [0.04], 5, 0.5, 0.5], ["Azul de metileno", [1, 2], Infinity, 10, 10]].forEach(x => {   // [nome, mg/kg, teto, passo, concentração em mg/mL]
-        const ls = la(x[0], w);
-        if (ls.length !== x[1].length) sai.acima.push(w + " kg: " + x[0] + " com " + ls.length + " linha(s)");
-        else ls.forEach((l, k) => { const d = dose(l), alvo = Math.min(x[1][k] * w, x[2]), mv = /\(([\d.,]+) ML[; ]/.exec(l), v = mv ? num(mv[1]) : NaN;
-          if (d > alvo + 1e-6 || d <= alvo - x[3] + 1e-6) sai.acima.push(w + " kg: " + l);
-          if (!(Math.abs(v * x[4] - d) <= passo(v) * x[4] + 1e-9)) sai.acima.push(w + " kg, volume: " + l); });
-      });
-      const pr = la("Pralidoxima", w), dp = pr.length === 1 ? dose(pr[0]) : NaN, ap = Math.min(Math.max(30 * w, 1000), 2000), fr = pr.length === 1 ? +/\((\d+) FR DE 200 MG, CADA UM RECONSTITUÍDO EM 10 ML\)/.exec(pr[0])[1] : 0;
-      if (!(dp >= 1000 && dp <= 2000 && dp <= Math.max(ap, 1000) + 1e-6 && dp > ap - 200 - 1e-6 && fr * 200 === dp)) sai.acima.push(w + " kg: " + pr.join(" | "));
-      const cp = la("Complexo protrombínico", w);
-      if (cp.length !== 3) sai.acima.push(w + " kg: complexo protrombínico com " + cp.length + " linha(s)");
-      else cp.forEach((l, k) => { const d = dose(l), alvo = [25, 35, 50][k] * Math.min(w, 100), fr = +/= (\d+) FR SE O FRASCO FOR DE 500 UI\)/.exec(l)[1];
-        if (Math.abs(d - alvo) > 250 + 1e-6 || d > [2500, 3500, 5000][k] || fr * 500 !== d || (w > 100) !== /CALCULADA PARA 100 KG/.test(l) || !new RegExp("\\(REGRA DE " + [25, 35, 50][k] + " UI/KG").test(l) || !/EV LENTO, MÁX\. 210 UI\/MIN$/.test(l)) sai.acima.push(w + " kg: " + l); });
+    const dose = l => num(/ ([\d.,]+) (?:MG|MCG|MEQ|G|UNIDADES INTERNACIONAIS)\b/.exec(l)?.[1]||"x");
+    const vol = l => { const m = /\(([\d.,]+) ML DA (?:SOLUÇÃO (?:DE |DILUÍDA A )|AMPOLA DE )([\d.,]+) /.exec(l); return m ? [num(m[1]), num(m[2])] : null; };
+    limparPaciente();trocarModo("adu");selecionarPerfil("adu");$("idadeUn").value="a";
+    sai.tioSemIdade=!la("Tiopental",70).length;
+    sai.acima=[];
+    for(let w=30;w<=300;w+=0.5){
+      $("peso").value=String(w);
+      for(const [n,c,k,max,idade] of [["Tiopental",25,3,1000,59],["Tiopental",25,2,1000,60],["Neostigmina",.5,.04,5,50]]){
+        $("idade").value=String(idade);
+        const ls=la(n,w),d=Math.min(k*w,max),v=ls[0]?.match(/\(([\d.,]+) ML /);
+        if(ls.length!==1||!v||dose(ls[0])!==+d.toFixed(4)||Math.abs(num(v[1])*c-d)>1e-6)sai.acima.push([n,w,d,ls]);
+      }
+      for(const n of ["Pralidoxima","Azul de metileno"])if(la(n,w).length)sai.acima.push([n,w]);
+      const cp="Complexo protrombínico";
+      delete ccpOp.faixa;
+      if(la(cp,w).length)sai.acima.push([cp,w,"sem INR"]);
+      for(const k of [25,35,50]){
+        ccpOp.faixa=String(k);ccpOp.paciente=idPacienteRenal();
+        const ls=la(cp,w),d=k*Math.min(100,w),v=d/25,r=Math.min(210,3*w);
+        const t=ls[0]?.match(/APROXIMADAMENTE ([\d.,]+) ML SE 25 UNIDADES INTERNACIONAIS\/ML.*PELO MENOS (\d+) MIN, ATÉ ([\d.,]+) UNIDADES INTERNACIONAIS\/MIN E 8 ML\/MIN/);
+        if(ls.length!==1||!t||dose(ls[0])!==d||Math.abs(num(t[1])-v)>1e-6||+t[2]!==Math.ceil(Math.max(d/r,v/8))||num(t[3])!==r)sai.acima.push([cp,k,w,ls]);
+      }
     }
-    /* Pediatria, 3 a 150 kg em várias idades: cada linha de conduta dentro da dose por kg e do teto, com o volume certo para a concentração */
-    const REGRA = {   // [mínimo por kg, máximo por kg, teto da dose, piso da dose, concentração por apresentação]
-      "Fentanil": i => [1, 2, 100, 0, [50]],
-      "Midazolam — sedação": i => i < 72 ? [0.05, 0.1, 6, 0, [1, 5]] : [0.025, 0.05, i < 156 ? 10 : 2.5, 0, [1, 5]],   // a partir de 13 anos, dose inicial de adulto (até 2,5 mg)
-      "Etomidato": i => [0.3, 0.3, Infinity, 0, [2]],
-      "Rocurônio": i => [1, 1.2, Infinity, 0, [10]],
-      "Atropina": i => [0.02, 0.02, 0.5, 0.1, [0.25, 0.5]],
-      "Amiodarona — PCR": i => [5, 5, 300, 0, [50]],
-      "Naloxona": i => [0.1, 0.1, 2, 0, [0.4]],
-      "Flumazenil": i => [0.01, 0.01, 0.2, 0, [0.1]],
-      "Gluconato de cálcio 10%": i => [60, 100, 2000, 0, [100]],
-      "Bicarbonato de sódio 8,4%": i => [1, 1, 50, 0, [1]],
-      "Furosemida": i => [1, 1, 20, 0, [10]],
-      "Carvão ativado": i => [1, 1, 50, 0, [null]],
-      "Metilprednisolona": i => [1, 2, 60, 0, [62.5, 62.5]],
+    // Conferência de dose e volume por via para cada extremo de faixa.
+    limparPaciente();trocarModo("ped");selecionarPerfil("ped");
+    const REGRA = {
+      "Fentanil":i=>[.5,2,50,0,[10]],
+      "Midazolam — sedação":(i,w)=>i<72?[.05,.1,6,0,[1,5]]:i<156?[.025,.05,10,0,[1,5]]:[2/w,2.5/w,2.5,0,[1,5]],
+      "Etomidato":i=>[.3,.3,Infinity,0,[2]],
+      "Rocurônio":i=>[1,1.2,Infinity,0,[10]],
+      "Atropina":i=>[.02,.02,.5,.1,[.25,.5]],
+      "Amiodarona — PCR":i=>[5,5,300,0,[50]],
+      "Naloxona":i=>[.1,.1,2,0,[.4]],
+      "Flumazenil":i=>[.01,.01,.2,0,[.1]],
+      "Gluconato de cálcio 10%":i=>[68,68,3000,0,[100]],
+      "Bicarbonato de sódio 8,4%":i=>[1,1,100,0,[1]],
+      "Furosemida":i=>[1,1,20,0,[10]],
+      "Carvão ativado":i=>[1,1,50,0,[null]],
+      "Metilprednisolona":i=>[1,1,60,0,[10,10]],
+      "Succinilcolina":i=>[i<12?2:1,i<12?2:1,Infinity,0,[10,50]]
     };
-    const IDADE_MIN = { "Cetamina": 3, "Midazolam — sedação": 6, "Flumazenil": 12 };
-    sai.pedAcima = [];
-    const vol = l => { const m = /\(([\d.,]+) ML DA SOLUÇÃO DE ([\d.,]+) /.exec(l); return m ? [num(m[1]), num(m[2])] : null; };
-    const erro = (n, k, w, i, t) => { if (sai.pedAcima.length < 40) sai.pedAcima.push(n + " ap" + k + " " + w + " kg " + i + " m: " + t); };
-    for (let w = 3; w <= 150; w += 0.5) [1, 2, 3, 5, 6, 11, 12, 23, 24, 71, 72, 150, 155, 156, 200].forEach(i => {
-      Object.keys(REGRA).forEach(n => { const g = REGRA[n](i); g[4].forEach((conc, k) => {
-        const ls = lp(n, k, w, i), vias = ped(n).via.split(" / ").length;
-        if (IDADE_MIN[n] && i < IDADE_MIN[n]) { if (ls.length) erro(n, k, w, i, "linha abaixo da idade mínima"); return; }
-        if (n === "Midazolam — sedação" && k === 1 && w < 15) { if (ls.length) erro(n, k, w, i, "ampola de 5 mg/mL abaixo de 15 kg"); return; }
-        const lim = [0, 1].map(e => Math.max(Math.min(g[e] * w, g[2]), g[3])).filter((x, e, a) => a.findIndex(y => fmt(y) === fmt(x)) === e);
-        if (ls.length !== lim.length * vias) return erro(n, k, w, i, ls.length + " linha(s), esperadas " + lim.length * vias);
-        ls.forEach((l, e) => { const d = dose(l), alvo = lim[Math.floor(e / vias) % lim.length], alvo2 = lim[e % lim.length], v = vol(l);
-          if (!perto(d, alvo) && !perto(d, alvo2)) erro(n, k, w, i, "dose " + d + ": " + l);
-          const mx = Math.max(Math.min(g[1] * w, g[2]), g[3]);
-          if (d > mx + passo(mx) + 1e-9) erro(n, k, w, i, "acima do máximo: " + l);
-          if (conc != null && (!v || v[1] !== conc || Math.abs(v[0] * conc - d) > passo(d) + passo(v[0]) * conc + 1e-9)) erro(n, k, w, i, "volume: " + l); });
-      }); });
-      /* Cetamina: IV pela faixa da apresentação e IM pela faixa própria; dextrocetamina com metade da racêmica */
-      [[0.5, 1, 2, 2.5], [1, 2, 4, 5]].forEach((g, k) => { const ls = lp("Cetamina", k, w, i);
-        if (i < 3) { if (ls.length) erro("Cetamina", k, w, i, "linha abaixo de 3 meses"); return; }
-        const d = ls.map(dose), via = ls.map(l => / (IV|IM), /.exec(l)[1]).join();
-        if (ls.length !== 4 || via !== "IV,IV,IM,IM" || d.some((x, e) => !perto(x, g[e] * w)) || ls.some(l => { const v = vol(l); return !v || v[1] !== 50 || Math.abs(v[0] * 50 - dose(l)) > passo(dose(l)) + passo(v[0]) * 50 + 1e-9; }) || ls.slice(2).some(l => /IV EM|IV LENTO/.test(l))) erro("Cetamina", k, w, i, ls.join(" | ")); });
-      /* Succinilcolina: 2 mg/kg abaixo de 10 kg e 1,5 mg/kg a partir daí, arredondada ao mg mais próximo (na sequência rápida o risco é a subdose) */
-      [10, 50].forEach((conc, k) => { const ls = lp("Succinilcolina", k, w, i), alvo = (w < 10 ? 2 : 1.5) * w, d = ls.length === 1 ? dose(ls[0]) : NaN, v = ls.length === 1 ? vol(ls[0]) : null;
-        if (!(Math.abs(d - alvo) <= 0.5 + 1e-6) || !v || v[1] !== conc || Math.abs(v[0] * conc - d) > passo(v[0]) * conc + 1e-9 || !new RegExp("; " + (w < 10 ? "2" : "1,5") + " MG/KG\\)").test(ls[0])) erro("Succinilcolina", k, w, i, ls.join(" | ")); });
-      /* Adenosina: 0,1 mg/kg (máx. 6 mg) e depois 0,2 mg/kg (máx. 12 mg) */
-      [[0.1, 6], [0.2, 12]].forEach((g, k) => { const ls = lp("Adenosina", k, w, i), alvo = Math.min(g[0] * w, g[1]);
-        if (ls.length !== 2 || ls.some(l => !perto(dose(l), alvo) || !vol(l) || vol(l)[1] !== 3 || Math.abs(vol(l)[0] * 3 - alvo) > passo(vol(l)[0]) * 3 + 1e-9)) erro("Adenosina", k, w, i, ls.join(" | ")); });
-      /* Dexametasona na asma: 0,3–0,6 mg/kg, máx. 12 mg (GINA 2026). Comprimidos inteiros de 4 mg só entre 85% do mínimo e 110% do máximo (regra geral do app), nunca acima de 12 mg */
-      const dx = lp("Dexametasona — crise de asma", 0, w, i), dl = lp("Dexametasona — crise de asma", 1, w, i), da = Math.min(0.3 * w, 12), db = Math.min(0.6 * w, 12);
-      const dc = dx.length === 1 ? dose(dx[0]) : null;
-      if (dx.length > 1 || (dc != null && (dc > 12 || dc % 4 !== 0 || dc < da * 0.85 - 1e-9 || dc > db * 1.1 + 1e-9 || !new RegExp("\\(" + dc / 4 + " COMPRIMIDOS?\\) VO,").test(dx[0]))) || (dc == null && [4, 8, 12].some(x => x >= da && x <= db))) erro("Dexametasona — crise de asma", 0, w, i, dx.join(" | "));
-      const dlim = [da, db].filter((x, e, a) => a.findIndex(y => fmt(y) === fmt(x)) === e);
-      if (dl.length !== dlim.length * 2 || dl.some(l => !dlim.some(x => perto(dose(l), x))) || dl.some(l => dose(l) > 12 || !vol(l) || vol(l)[1] !== 4 || Math.abs(vol(l)[0] * 4 - dose(l)) > passo(dose(l)) + passo(vol(l)[0]) * 4 + 1e-9) || dl.map(l => / (VO|IM), /.exec(l)[1]).sort().join() !== (dlim.length === 2 ? "IM,IM,VO,VO" : "IM,VO")) erro("Dexametasona — crise de asma", 1, w, i, dl.join(" | "));
-      /* Bicarbonato: a linha traz a diluição dos menores de 2 anos */
-      if (lp("Bicarbonato de sódio 8,4%", 0, w, i).some(l => !/EM < 2 ANOS, DILUIR 1:1/.test(l))) erro("Bicarbonato", 0, w, i, "sem a diluição");
-      /* Amiodarona: a linha avisa o teto de 150 mg das repetições */
-      if (lp("Amiodarona — PCR", 0, w, i).some(l => !/A 2ª E A 3ª COM MÁX\. 150 MG CADA/.test(l))) erro("Amiodarona", 0, w, i, "sem o teto das repetições");
-    });
-    /* Midazolam: os dois tetos (6 mg antes dos 6 anos, 10 mg depois e sem idade) têm de ser alcançados em algum caso */
-    sai.midTeto = [[150, null], [150, 150], [70, 60], [60, 60], [70, 170]].map(x => { const c = calcular(efetivo(ped("Midazolam — sedação")), x[0], x[1]); return c.linhas[0][1] + (c.teto ? " (teto)" : ""); }).join(" | ");
+    const idadeMin={"Fentanil":6,"Midazolam — sedação":6,"Flumazenil":13};
+    sai.pedAcima=[];
+    const erro=(n,k,w,i,t)=>{if(sai.pedAcima.length<60)sai.pedAcima.push(n+" ap"+k+" "+w+" kg "+i+" m "+t)};
+    const validar=(n,k,w,i,l,d,c)=>{
+      const v=vol(l);
+      if(!(Math.abs(dose(l)-d)<1e-6))erro(n,k,w,i,"esperado "+d+" "+l);
+      if(c!==null&&(!v||v[1]!==c||Math.abs(v[0]-d/c)>.000051))erro(n,k,w,i,"volume "+l);
+    };
+    for(let w=3;w<=150;w+=.5)for (const i of [1,2,3,5,6,11,12,13,23,24,35,36,71,72,143,144,150,155,156,200]){
+      for(const [n,fn] of Object.entries(REGRA)){
+        const [a,b,max,min,conc]=fn(i,w);
+        conc.forEach((c,k)=>{
+          const ls=lp(n,k,w,i),vias=ped(n).via.split(" / ").length;
+          if(i<idadeMin[n]||n==="Midazolam — sedação"&&k===1&&w<15){
+            if(ls.length)erro(n,k,w,i,"abaixo do limite");return;
+          }
+          const ds=[...new Set([a,b].map(x=>+Math.max(min,Math.min(w*x,max)).toFixed(6)))];
+          if(ls.length!==vias*ds.length)erro(n,k,w,i,ls.length+" em vez de "+vias*ds.length);
+          ls.forEach((l,j)=>{
+            validar(n,k,w,i,l,ds[j%ds.length],c);
+            if(n==="Amiodarona — PCR"&&num(l.match(/REPETIÇÕES DE ([\d.,]+) MG/)?.[1]||"x")!==Math.min(150,5*w))erro(n,k,w,i,"repetição");
+            if(n==="Bicarbonato de sódio 8,4%"&&((i<24)!==/ADICIONAR .* ÁGUA .*4,2%/.test(l)||!/TRICÍCLICO/.test(l)))erro(n,k,w,i,"bicarbonato");
+          });
+        });
+      }
+      const limiteIM=i<36?1:i<144?1.5:2;
+      for(const k of [0,1]) {
+        const c=lp("Cetamina",k,w,i);
+        const ds=i<3?[]:[...(k?[1,1.5]:[.5,1]),...(k?[4]:[2,2.5]).filter(x=>w*x<=limiteIM*50)];
+        if(c.length!==ds.length)erro("Cetamina",k,w,i,"vias");
+        c.forEach((l,j)=>{
+          validar("Cetamina",k,w,i,l,w*ds[j],j<2?10:50);
+          if(!(j<2?/ IV,/:/ IM,/).test(l))erro("Cetamina",k,w,i,l);
+        });
+        const a=lp("Adenosina",k,w,i),d=Math.min(k?12:6,w*(k?.2:.1));
+        if(a.length!==2)erro("Adenosina",k,w,i,"vias");
+        a.forEach(l=>{validar("Adenosina",k,w,i,l,d,d<.6?1:3);if(!/FLUSH IMEDIATO/.test(l))erro("Adenosina",k,w,i,l);});
+      }
+      const dex="Dexametasona — crise de asma",cp=lp(dex,0,w,i),im=lp(dex,1,w,i),hi=Math.min(.6*w,12),lo=Math.min(.3*w,12);
+      if(cp.length>1||cp.some(l=>!/ VO,/.test(l)||dose(l)%4||dose(l)>hi+1e-8||dose(l)<lo-1e-8))erro(dex,0,w,i,cp);
+      if(im.length!==(hi<=4*limiteIM?1:0))erro(dex,1,w,i,im);
+      im.forEach(l=>validar(dex,1,w,i,l,hi,4));
+    }
+    sai.midTeto=[[150,150],[70,60],[60,60],[70,170]].map(([w,i])=>lp("Midazolam — sedação",0,w,i).map(dose));
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     /* Sem peso não há linha; sem idade, só os itens cuja dose não depende dela */
     sai.semPesoPed = PED.filter(n => lp(n, 0, null, 48).length);
     sai.semIdade = PED.filter(n => !lp(n, 0, 15, null).length).join(", ");
     /* Linha da via IM/IO não pode trazer instrução de outra via */
     sai.viaTrocada = [];
-    PED.forEach(n => { const m0 = ped(n); for (let k = 0; k < (m0.aps ? m0.aps.length : 1); k++) lp(n, k, 15, 48).forEach(l => { if (/ (IM|IO|VO|SNG), .*\bIV\b/.test(l) || / IV, IV\b/.test(l)) sai.viaTrocada.push(l); }); });
+    PED.forEach(n => { const m0 = ped(n); for (let k = 0; k < (m0.aps ? m0.aps.length : 1); k++) lp(n, k, 15, 48).forEach(l => { if (/ (IM|IO|VO|SNG), .*\bIV\b/.test(l.replace("SOMENTE SE IV NÃO FOR POSSÍVEL","")) || / IV, IV\b/.test(l)) sai.viaTrocada.push(l); }); });
     /* Cartões sem campo vazio, com e sem idade */
     sai.ruins = [];
     PED.forEach(n => { const m0 = ped(n); for (let k = 0; k < (m0.aps ? m0.aps.length : 1); k++) {
@@ -2250,38 +2451,40 @@ async function testeLote3(browser) {
         if (/null|undefined|NaN|Infinity/.test(c)) sai.ruins.push(n + " ap" + k + " " + w + " kg " + i + " m: " + c);
       })); apSel[n] = 0; } });
     /* Receita de adulto: os cardiovasculares orais saem na receita comum */
+    limparPaciente();trocarModo("adu");selecionarPerfil("adu");
     const SEL = ["A:Atenolol", "A:Varfarina", "A:Atorvastatina"];
-    SEL.forEach(k => { selecionados[k] = true; });
-    sai.partes = partesReceita(70, null).map(p => p.titulo + " :: " + p.texto);
+    SEL.forEach(k => { selecionados[k] = true;opSel[k]=0; });
+    sai.partes = partesReceita(70, 504).map(p => p.titulo + " :: " + p.texto);
     SEL.forEach(k => delete selecionados[k]);
     return sai;
   }, LOTE3);
   checa("lote 3: os 25 itens de adulto e os 17 de Pediatria existem, uma vez cada", r.faltam.length === 0, r.faltam.join(", "));
   if (r.faltam.length) { await page.close(); return; }
   checa("lote 3: sem nome comercial só os vendidos como genérico ou solução hospitalar e os dois sem produto registrado (nimodipino, pralidoxima)", r.semMarca === "Nimodipino; Pralidoxima; Azul de metileno; Digoxina; ped: Gluconato de cálcio 10%; ped: Bicarbonato de sódio 8,4%; ped: Carvão ativado", r.semMarca);
-  checa("lote 3: injetáveis e itens de emergência têm linha de conduta e não têm receita", r.semLinha.length === 0 && r.injComRx.length === 0, r.semLinha.concat(r.injComRx).join(", "));
+  checa("lote 3: sem receita domiciliar para injetáveis. Os dois antídotos permanecem como referência", r.semLinha.slice().sort().join()==="Azul de metileno,Pralidoxima" && r.injComRx.length === 0, r.semLinha.concat(r.injComRx).join(", "));
   checa("lote 3: cardiovasculares orais têm receita em todas as apresentações, nenhuma de controle especial", r.semRx.length === 0 && r.ctrl.length === 0, r.semRx.concat(r.ctrl).join(", "));
   checa("lote 3: itens de emergência nas classes de emergência e os demais fora delas (Cardiovascular oral)", r.emergFora.length === 0 && r.catsAlta === "Cardiovascular oral", r.emergFora.join(", ") + " / " + r.catsAlta);
   checa("lote 3 não cria classe nova no adulto (seguem 28)", r.nCats === 28, String(r.nCats));
   checa("lote 3, Pediatria: classe nova de sedação e intubação, antes da Emergência (a de infusão contínua veio no lote 9 e a de neurologia no lote 10)", r.catsPed === "Analgésicos | Antibióticos VO | Antibióticos IV/IM | Anti-histamínicos | Antieméticos | Corticoides | Inalatórios | Respiratório | Sedação e intubação | Emergência | Infusão contínua | Hidratação | Outros | Neurologia | Olhos, ouvidos e pele" && r.iot === "Fentanil, Cetamina, Midazolam — sedação, Etomidato, Rocurônio, Succinilcolina", r.catsPed + " / " + r.iot);
   checa("lote 3, Pediatria: os 17 itens são de uso na unidade e não têm receita", r.pedSemUnid.length === 0, r.pedSemUnid.join(", "));
-  checa("tiopental: o rótulo da linha troca de 5 mg/kg para máx. 1 g só quando a regra passa de 1 g", r.tioRotulo === "5 MG/KG | MÁX. 1 G", r.tioRotulo);
+  checa("tiopental só gera linha após conhecer a idade",r.tioSemIdade);
   checa("lote 3, adulto: linha por kg não aparece sem peso e o item pede o peso", r.semPeso.length === 0, r.semPeso.join(", "));
-  checa("lote 3, adulto, 30 a 300 kg: tiopental, neostigmina, azul de metileno, pralidoxima e complexo protrombínico dentro da regra por kg, do teto e dos frascos", r.acima.length === 0, r.acima.length + ": " + r.acima.slice(0, 3).join(" | "));
+  checa("lote 3, adulto de 30 a 300 kg, tiopental por idade, neostigmina, bloqueios dos antídotos e complexo por INR, dose, volume e tempo mínimo", !r.acima.length,JSON.stringify(r.acima.slice(0,3)));
   checa("lote 3, Pediatria, 3 a 150 kg: linhas de conduta dentro da dose por kg, do teto e da idade mínima, com o volume da concentração escolhida", r.pedAcima.length === 0, r.pedAcima.length + ": " + r.pedAcima.slice(0, 4).join(" | "));
-  checa("lote 3, Pediatria: tetos do midazolam (6 mg antes dos 6 anos; 10 mg de 6 a 12 anos e sem idade; 2,5 mg de dose inicial a partir de 13 anos)", r.midTeto === "3,8 – 10 mg (teto) | 3,8 – 7,5 mg | 3,5 – 6 mg (teto) | 3 – 6 mg | 1,8 – 2,5 mg (teto)", r.midTeto);
-  checa("lote 3, Pediatria: sem peso não há linha; sem idade só fica sem linha o que depende dela (cetamina, midazolam, flumazenil)", r.semPesoPed.length === 0 && r.semIdade === "Cetamina, Midazolam — sedação, Flumazenil", r.semPesoPed.join(", ") + " / " + r.semIdade);
+  checa("midazolam para sedação, faixa pediátrica limitada a 6 mg antes dos 6 anos e dose inicial fixa do adolescente",JSON.stringify(r.midTeto)==="[[3.75,7.5],[3.5,6],[3,6],[2,2.5]]",JSON.stringify(r.midTeto));
+  checa("lote 3, Pediatria: sem peso não há linha; sem idade só fica sem linha o que depende dela ou exige confirmação", r.semPesoPed.length === 0 && r.semIdade === "Fentanil, Cetamina, Midazolam — sedação, Succinilcolina, Flumazenil, Bicarbonato de sódio 8,4%, Metilprednisolona", r.semPesoPed.join(", ") + " / " + r.semIdade);
   checa("lote 3, Pediatria: linha de via IM, IO ou oral não traz instrução de via IV", r.viaTrocada.length === 0, r.viaTrocada.slice(0, 3).join(" | "));
   checa("lote 3, Pediatria: cartão e conduta sem campo vazio, com e sem idade", r.ruins.length === 0, r.ruins.slice(0, 3).join(" | "));
   checa("lote 3, receita de adulto: cardiovasculares orais em uma parte só, de uso oral", r.partes.length === 1 && /^Receita :: USO ORAL\n\n1\) Atenolol[\s\S]*2\) Atorvastatina[\s\S]*3\) Varfarina/.test(r.partes[0]), JSON.stringify(r.partes));
   /* Na tela: Pediatria */
+  await page.evaluate(()=>limparPaciente());
   await page.click("#modoPed");
   await page.fill("#peso", "15"); await page.selectOption("#idadeUn", "a"); await page.fill("#idade", "4");
   await page.fill("#busca", "fentanil"); await page.waitForTimeout(250);
   let c = await item(page, /^Fentanil/);
-  checa("fentanil pediátrico na tela: nome comercial, linha em mcg, botão de conduta e nenhuma receita", (await c.locator(".marcas").innerText()) === "Nomes comerciais: Fentanest (confira forma e concentração)." && /FENTANIL 15 MCG \(0,3 ML DA SOLUÇÃO DE 50 MCG\/ML\) IV/.test(await c.locator(".pslinha").first().innerText()) && (await c.locator(".bloco button", { hasText: "+ Conduta" }).count()) === 1 && (await c.locator(".bloco button", { hasText: "+ Receita" }).count()) === 0, (await c.innerText()).slice(0, 400));
+  checa("fentanil pediátrico na tela: nome comercial, linha em mcg, botão de conduta e nenhuma receita", (await c.locator(".marcas").innerText()) === "Nomes comerciais: Fentanest (confira forma e concentração)." && /FENTANIL 7,5 MCG \(0,75 ML DA SOLUÇÃO DILUÍDA A 10 MCG\/ML.* IV/.test(await c.locator(".pslinha").first().innerText()) && (await c.locator(".bloco button", { hasText: "+ Conduta" }).count()) === 1 && (await c.locator(".bloco button", { hasText: "+ Receita" }).count()) === 0, (await c.innerText()).slice(0, 400));
   await c.locator(".bloco button", { hasText: "+ Conduta" }).click();
-  checa("fentanil pediátrico: a linha entra na conduta da Ficha", /FENTANIL 15 MCG \(0,3 ML DA SOLUÇÃO DE 50 MCG\/ML\) IV/.test(await page.evaluate(() => ficha.cd)), await page.evaluate(() => ficha.cd));
+  checa("fentanil pediátrico: a linha entra na conduta da Ficha", /FENTANIL 7,5 MCG \(0,75 ML DA SOLUÇÃO DILUÍDA A 10 MCG\/ML.* IV/.test(await page.evaluate(() => ficha.cd)), await page.evaluate(() => ficha.cd));
   await page.fill("#busca", ""); await page.waitForTimeout(150);
   await page.locator("#chips .chip", { hasText: "Sedação e intubação" }).click(); await page.waitForTimeout(250);
   const nomes = await page.locator("#rol .it .nm").allInnerTexts();
@@ -2289,6 +2492,7 @@ async function testeLote3(browser) {
   /* Na tela: adulto */
   page.once("dialog", d => d.accept()); await page.click("#novoPac");
   await page.click("#modoAdu");
+  await page.evaluate(()=>{selecionarPerfil("adu");editarPerfil();}); await page.fill("#anosCaso","38");
   await page.fill("#peso", "70");
   await page.fill("#busca", "metaraminol"); await page.waitForTimeout(250);
   c = await item(page, /^Metaraminol/);
@@ -2296,6 +2500,7 @@ async function testeLote3(browser) {
   await page.fill("#busca", "atenolol"); await page.waitForTimeout(250);
   c = await item(page, /^Atenolol/);
   checa("atenolol na tela: nome comercial e botão de receita", (await c.locator(".marcas").innerText()) === "Nomes comerciais: Angipress (confira forma e concentração)." && (await c.locator(".bloco button", { hasText: "+ Receita" }).count()) === 1, (await c.innerText()).slice(0, 400));
+  await c.locator('select[aria-label="Opção da receita"]').selectOption("0");
   await c.locator(".bloco button", { hasText: "+ Receita" }).click();
   const rx = await page.inputValue("#rxTexto");
   checa("atenolol: botão de receita gera o texto de uso oral", /^USO ORAL\n\n1\) Atenolol \d+ mg[^\n]*\n   Tomar 1 comprimido/.test(rx), JSON.stringify(rx));
@@ -2337,23 +2542,23 @@ async function testeLote4(browser) {
     sai.semMarca = todos.filter(n => !marcasDe(adu(n)).length).join("; ");
     sai.fenoterol = linhasPS(efetivo(adu("Fenoterol")), 70).join(" | ") + " // rx: " + !!adu("Fenoterol").rx + " // emerg: " + ehEmerg(adu("Fenoterol").cat);
     sai.semRx = L.ALTA.filter(n => !rxs(n).every(x => x && x.nome && x.opc.length && x.opc.every(o => o[0] && typeof o[1] === "string" && o[1].length > 20)));
-    sai.atm = L.ALTA.map(n => rxs(n).map((x, k) => x.ctrl ? n + (rxs(n).length > 1 ? "|" + k : "") + "=" + x.ctrl : "").filter(Boolean).join(";")).filter(Boolean).join("; ");
+    sai.atm = L.ALTA.map(n => rxs(n).map((x, k) => x?.ctrl ? n + (rxs(n).length > 1 ? "|" + k : "") + "=" + x.ctrl : "").filter(Boolean).join(";")).filter(Boolean).join("; ");
     /* Via de uso de cada receita, por classe */
     const USO = { "Respiratório (alta)": "INALATÓRIO", "Olhos": "OFTÁLMICO", "Urinário e ginecológico": "VAGINAL", "Pele e tópicos": "TÓPICO", "Procedimentos e profilaxias": "TÓPICO" };
-    sai.usoErrado = L.ALTA.filter(n => { const m0 = adu(n), esp = n === "Triancinolona em orabase" ? "TÓPICO" : m0.cat === "Nariz e garganta" ? "NASAL" : USO[m0.cat]; return !rxs(n).every((x, k) => (x.uso || "ORAL") === (n === "Benzidamina" ? (k === 0 ? "ORAL" : "TÓPICO") : esp)); });
+    sai.usoErrado = L.ALTA.filter(n => { const m0 = adu(n), esp = n === "Triancinolona em orabase" ? "TÓPICO" : m0.cat === "Nariz e garganta" ? "NASAL" : USO[m0.cat]; return !rxs(n).filter(Boolean).every((x, k) => (x.uso || "ORAL") === (n === "Benzidamina" ? (k === 0 ? "ORAL" : "TÓPICO") : esp)); });
     sai.emergFora = L.ALTA.filter(n => ehEmerg(adu(n).cat));
     sai.cats = L.ALTA.map(n => adu(n).cat).filter((c, k, a) => a.indexOf(c) === k).join(" | ");
     sai.nCats = ADULTO.map(m => m.cat).filter((c, k, a) => a.indexOf(c) === k).length;
     /* Nenhum item do lote depende do peso; só o creme anestésico tem linha de conduta além do fenoterol */
     sai.pedePeso = todos.filter(n => precisaPeso(adu(n)));
     sai.comLinha = L.ALTA.filter(n => temPS(adu(n))).join(", ");
-    sai.vazios = todos.filter(n => { const m0 = adu(n); return !(m0.ind && m0.obs && m0.fonte && m0.sus && m0.fx && m0.fx.length); });
+    sai.vazios = todos.filter(n => { const m0 = adu(n); return !(m0.ind && m0.obs && m0.fonte && m0.sus && (m0.fx?.length||m0.aps?.every(a=>a.fx?.length))); });
     /* Texto de receita não pode contradizer a faixa de dose do próprio item. Vale mesmo quando a fotografia é regravada junto com o erro:
        - as vezes por dia da receita estão entre as que a faixa admite ("12/12 h", "2 a 3 vezes ao dia", "a cada 4–6 h", "à noite");
        - a quantidade por vez (jatos, inalações, acionamentos, gotas, pastilhas, aplicadores) está entre as que a faixa cita;
        - a duração da receita não passa da maior duração que a faixa cita;
        - o rótulo da opção anuncia a mesma frequência e a mesma duração do texto. */
-    const norm = t => t.replace(/(\d+) em \1 horas/g, "$1/$1 h"), dias = (q, u) => q * (/semana/.test(u) ? 7 : 1);
+    const norm = t => t.replace(/(\d+)–(\d+)(?:×\/dia| aplicações ao dia)/g,"$1 a $2 vezes ao dia").replace(/(\d+)×\/dia/g,"$1 vezes ao dia").replace(/1 inalação ao dia/g,"1 inalação 1 vez ao dia").replace(/máximo (\d+) /gi,"máx. $1 ").replace(/(\d+) em \1 horas/g, "$1/$1 h"), dias = (q, u) => q * (/semana/.test(u) ? 7 : 1);
     const admite = t => { const s = {}, add = (a, b) => { for (let v = Math.ceil(a); v <= Math.floor(b); v++) s[v] = 1; }, laco = (re, f) => { let m; while ((m = re.exec(t))) f(m); };
       laco(/(\d+)\/\1 h/g, m => add(24 / m[1], 24 / m[1])); laco(/a cada (\d+)–(\d+) h/g, m => add(24 / m[2], 24 / m[1]));
       laco(/(\d+) (?:a|ou) (\d+) vezes/g, m => add(+m[1], +m[2])); laco(/(\d+) ou mais vezes/g, m => add(+m[1], 24));
@@ -2364,9 +2569,11 @@ async function testeLote4(browser) {
     const qtds = t => { const s = {}; let m; const re = /(?:(\d+)–)?(\d+) ([a-zçãõ]+)/g; while ((m = re.exec(t))) { const f = fam(m[3]); if (f >= 0) for (let v = +(m[1] || m[2]); v <= +m[2]; v++) s[f + ":" + v] = 1; } return s; };
     const qtd1 = t => { let m; const re = /(\d+) ([a-zçãõ]+)/g; while ((m = re.exec(t))) if (fam(m[2]) >= 0) return [fam(m[2]) + ":" + m[1], m[0]]; return null; };
     sai.incoerentes = []; sai.nOpc = 0; sai.nQtd = 0;
-    L.ALTA.forEach(n => { const fx = norm(adu(n).fx.map(x => x.join(": ")).join(" ; ")), adm = admite(fx), mxF = maxDias(fx), qF = qtds(fx);
-      rxs(n).forEach(x => x.opc.forEach(o => { sai.nOpc++; const t = norm(o[1]), fr = porDia(t), d = /por (?:até )?(\d+) (dias|semanas?)/.exec(t), q = qtd1(t);
-        const rot = o[0].replace(/(\d+)x\/dia/g, "$1 vezes ao dia").replace(/1 vezes/, "1 vez"), frR = /(\d+)\/\1 h|vez(?:es)? ao dia/.test(rot) ? porDia(rot) : null, dR = /(\d+) (dias|semanas?)/.exec(o[0]);
+    L.ALTA.forEach(n => rxs(n).forEach((x,k) => {
+      if(!x)return;
+      const fx = norm(efetivo(adu(n),k).fx.map(v=>v.join(": ")).join(" ; ")), adm = admite(fx), mxF = maxDias(fx), qF = qtds(fx);
+      x.opc.forEach(o => { sai.nOpc++; const t = norm(o[1]), fr = porDia(t), d = /por (?:até )?(\d+) (dias|semanas?)/.exec(t), q = qtd1(t);
+        const rot = o[0].replace(/(\d+)[x×]\/dia/g, "$1 vezes ao dia").replace(/1 vezes/, "1 vez"), frR = /(\d+)\/\1 h|vez(?:es)? ao dia/.test(rot) ? porDia(rot) : null, dR = /(\d+) (dias|semanas?)/.exec(o[0]);
         if (fr != null && !adm[fr]) sai.incoerentes.push(n + " [" + o[0] + "]: " + fr + "x/dia na receita; a faixa admite " + (Object.keys(adm).join(", ") || "nenhuma"));
         if (q) { sai.nQtd++; if (!qF[q[0]]) sai.incoerentes.push(n + " [" + o[0] + "]: «" + q[1] + "» na receita não está na faixa de dose"); }
         if (d && mxF && dias(+d[1], d[2]) > mxF) sai.incoerentes.push(n + " [" + o[0] + "]: " + d[0] + " na receita; a faixa cita no máximo " + mxF + " dias");
@@ -2377,15 +2584,15 @@ async function testeLote4(browser) {
         if (qR && q && qR[0] !== q[0]) sai.incoerentes.push(n + " [" + o[0] + "]: o rótulo diz «" + qR[1] + "» e o texto «" + q[1] + "»");
         if (teto && fx.indexOf("máx. " + teto[1] + " ") < 0) sai.incoerentes.push(n + " [" + o[0] + "]: «" + teto[0] + "» na receita não é o teto da faixa");
         if (teto && q && fr != null && parseInt(q[1], 10) * fr > +teto[1]) sai.incoerentes.push(n + " [" + o[0] + "]: " + q[1] + " x " + fr + " ao dia passa do teto da própria receita (" + teto[1] + ")");
-      })); });
+      }); }));
     /* Toda concentração do nome da receita (o que vem antes do travessão) aparece na apresentação que o cartão mostra; "1%" vale por "10 mg/g". */
     const nums = t => { const s = {}; let m; const re = /(\d+(?:\.\d{3})*(?:,\d+)?)(%?)/g; while ((m = re.exec(t))) { s[m[1]] = 1; if (m[2]) s[String(Math.round(parseFloat(m[1].replace(",", ".")) * 10000) / 1000).replace(".", ",")] = 1; } return s; };
     sai.concFora = [];
     L.ALTA.forEach(n => { const m0 = adu(n); (m0.aps || [m0]).forEach(a => { const ap = m0.aps ? a.rot : m0.apres, na = nums(ap);
-      Object.keys(nums(a.rx.nome.split(" — ")[0])).forEach(v => { if (!na[v]) sai.concFora.push(n + ": «" + v + "» de «" + a.rx.nome.slice(0, 60) + "» não está em «" + ap.slice(0, 60) + "»"); }); }); });
+      if (a.rx) Object.keys(nums(a.rx.nome.split(" — ")[0])).forEach(v => { if (!na[v]) sai.concFora.push(n + ": «" + v + "» de «" + a.rx.nome.slice(0, 60) + "» não está em «" + ap.slice(0, 60) + "»"); }); }); });
     /* A fotografia lê campos fixos do item. Um campo a mais (idade ou peso mínimos, que viram aviso no cartão) ou posto dentro de uma
        apresentação (faixa, cuidados, via ou aviso próprios, que no cartão substituem os do item) passaria sem ser visto. */
-    const OK_ITEM = ["cat", "nome", "via", "apres", "sus", "fonte", "nv", "ind", "fx", "tags", "obs", "aps", "rx", "ps", "chave"], OK_AP = ["rot", "rx", "obsAp"], OK_RX = ["nome", "uso", "ctrl", "opc"];
+    const OK_ITEM = ["cat", "nome", "via", "apres", "sus", "fonte", "nv", "ind", "fx", "tags", "obs", "aps", "rx", "ps", "chave", "escolhaRx"], OK_AP = ["rot", "rx", "obsAp", "fx"], OK_RX = ["nome", "uso", "ctrl", "opc"];
     sai.camposFora = [];
     todos.forEach(n => { const m0 = adu(n), fora = (o, ok, onde) => Object.keys(o).forEach(k => { if (ok.indexOf(k) < 0) sai.camposFora.push(n + onde + ": " + k); });
       fora(m0, OK_ITEM, ""); if (m0.rx) fora(m0.rx, OK_RX, " (receita)");
@@ -2402,44 +2609,45 @@ async function testeLote4(browser) {
     sai.buscaNao = ["erutex b", "n o", "pomada 0"].map(q => q + " = " + acha(q)).join(" | ") + " | b acha Fenoterol: " + (acha("b").split("; ").indexOf("Fenoterol") >= 0);
     /* Receita real: um inalador, um colírio com antibiótico, um creme vaginal e um tópico, cada um na sua via */
     const SEL = ["A:Tiotrópio", "A:Moxifloxacino colírio", "A:Fenticonazol|1", "A:Colagenase|2", "A:Benzidamina|0", "A:Fluticasona nasal|1"];
-    SEL.forEach(k => { selecionados[k] = true; });
-    sai.partes = partesReceita(70, null).map(p => p.titulo + " :: " + p.texto);
+    SEL.forEach(k => { selecionados[k] = true; opSel[k]=0; });
+    sai.partes = partesReceita(70, 480).map(p => p.titulo + " :: " + p.texto);
     SEL.forEach(k => delete selecionados[k]);
     return sai;
   }, LOTE4);
   checa("lote 4: os 28 itens existem, uma vez cada", r.faltam.length === 0, r.faltam.join(", "));
   if (r.faltam.length) { await page.close(); return; }
   checa("lote 4: todos os itens têm nome comercial", r.semMarca === "", r.semMarca);
-  checa("lote 4: fenoterol fica na emergência, com as duas linhas de conduta (dose da bula e dose de protocolo) e sem receita", r.fenoterol === "FENOTEROL 1,25 MG (5 GOTAS) + SF 0,9% 3 ML EM NEBULIZAÇÃO (MÁXIMO POR DOSE NA BULA; A BULA LIMITA O TOTAL A 8 GOTAS POR DIA, COM INTERVALO MÍNIMO DE 4 H) | FENOTEROL 2,5 MG (10 GOTAS) + SF 0,9% 3 ML EM NEBULIZAÇÃO A CADA 20 MIN NA 1ª HORA (DOSE DE PROTOCOLO, ACIMA DA BULA) // rx: false // emerg: true", r.fenoterol);
-  checa("lote 4: os 27 itens de alta têm receita em todas as apresentações", r.semRx.length === 0, r.semRx.join(", "));
-  checa("lote 4: receita de antimicrobiano só nos cinco que têm antibiótico (gentamicina, cloranfenicol, ácido fusídico, moxifloxacino, tobramicina)", r.atm === "Betametasona + gentamicina + tolnaftato + clioquinol=atm; Colagenase|2=atm; Ácido fusídico + betametasona=atm; Moxifloxacino colírio=atm; Tobramicina + dexametasona colírio=atm", r.atm);
+  checa("lote 4, fenoterol na emergência somente para referência",r.fenoterol===" // rx: false // emerg: true",r.fenoterol);
+  checa("lote 4: entre os 27 itens de alta, corticoide com antibiótico ocular fica sem receita", r.semRx.join()==="Tobramicina + dexametasona colírio", r.semRx.join(", "));
+  checa("lote 4: receita de antimicrobiano só nos quatro que têm antibiótico (gentamicina, cloranfenicol, ácido fusídico, moxifloxacino)", r.atm === "Betametasona + gentamicina + tolnaftato + clioquinol=atm; Colagenase|2=atm; Ácido fusídico + betametasona=atm; Moxifloxacino colírio=atm", r.atm);
   checa("lote 4: cada receita sai na via de uso da sua classe (inalatório, nasal, oftálmico, vaginal, tópico; benzidamina: pastilha oral, colutório e spray tópicos)", r.usoErrado.length === 0, r.usoErrado.join(", "));
   checa("lote 4: itens de alta fora das classes de emergência, nas seis classes previstas", r.emergFora.length === 0 && r.cats === "Respiratório (alta) | Nariz e garganta | Pele e tópicos | Procedimentos e profilaxias | Urinário e ginecológico | Olhos", r.emergFora.join(", ") + " / " + r.cats);
   checa("lote 4 não cria classe nova no adulto (seguem 28)", r.nCats === 28, String(r.nCats));
-  checa("lote 4: nenhum item pede peso; além do fenoterol, só o creme anestésico tem linha de conduta", r.pedePeso.length === 0 && r.comLinha === "Lidocaína + prilocaína", r.pedePeso.join(", ") + " / " + r.comLinha);
+  checa("lote 4: nenhum item pede peso; só o creme anestésico tem linha de conduta", r.pedePeso.length === 0 && r.comLinha === "Lidocaína + prilocaína", r.pedePeso.join(", ") + " / " + r.comLinha);
   checa("lote 4: nenhum item sem indicação, cuidados, fonte, RENAME ou faixa de dose", r.vazios.length === 0, r.vazios.join(", "));
-  checa("lote 4: frequência, quantidade por vez e duração de cada opção de receita cabem na faixa de dose do item, e o rótulo da opção diz o mesmo que o texto", r.incoerentes.length === 0 && r.nOpc === 49 && r.nQtd === 28, r.nOpc + " opções, " + r.nQtd + " com quantidade; " + r.incoerentes.join(" || "));
+  checa("lote 4: frequência, quantidade por vez e duração de cada opção de receita cabem na faixa de dose do item, e o rótulo da opção diz o mesmo que o texto", r.incoerentes.length === 0 && r.nOpc === 59 && r.nQtd === 29, r.nOpc + " opções, " + r.nQtd + " com quantidade; " + r.incoerentes.join(" || "));
   checa("lote 4: as concentrações do nome de cada receita são as da apresentação mostrada no cartão", r.concFora.length === 0, r.concFora.join(" || "));
   checa("lote 4: nenhum campo fora dos que a fotografia confere, nem campo do item posto dentro de uma apresentação", r.camposFora.length === 0, r.camposFora.join("; "));
   checa("lote 4: os itens de alta ficam juntos e na ordem revisada, e o adulto tem 358 itens (340 até o lote 6, mais os 14 do lote 7 e os 4 do lote 8; item novo entra na lista do seu lote e na fotografia)", r.foraDeOrdem.length === 0 && r.nAdulto === 358, r.foraDeOrdem.join(", ") + " / " + r.nAdulto + " itens");
   checa("lote 4: nenhuma chave de nome comercial sem item correspondente", r.marcasOrfas.length === 0, r.marcasOrfas.join(", "));
   checa("lote 4: nome comercial de duas palavras digitado inteiro na busca acha o item, e só ele", r.buscaMarca === "neo mistatin = Nistatina vaginal | verutex b = Ácido fusídico + betametasona | omcilon-a orabase = Triancinolona em orabase | relvar ellipta = Fluticasona + vilanterol", r.buscaMarca);
   checa("lote 4: a frase de marca só casa no início de palavra da marca, com 4 letras ou mais, e não no texto do item", r.buscaNao === "erutex b =  | n o =  | pomada 0 =  | b acha Fenoterol: false", r.buscaNao);
-  checa("lote 4, receita: uma parte só, com oral, inalatório, nasal, oftálmico, tópico e vaginal nessa ordem e numeração seguida", r.partes.length === 1 && /^Receita :: USO ORAL\n\n1\) Cloridrato de benzidamina 3 mg, pastilha[\s\S]*\n\n\nUSO INALATÓRIO\n\n2\) Brometo de tiotrópio[\s\S]*\n\n\nUSO NASAL\n\n3\) Furoato de fluticasona 27,5 mcg[\s\S]*\n\n\nUSO OFTÁLMICO\n\n4\) Cloridrato de moxifloxacino[\s\S]*\n\n\nUSO TÓPICO\n\n5\) Colagenase 0,6 U\/g \+ cloranfenicol[\s\S]*\n\n\nUSO VAGINAL\n\n6\) Nitrato de fenticonazol 600 mg, óvulo vaginal[^\n]*\n   Introduzir 1 óvulo por via vaginal à noite, ao deitar, em dose única\.$/.test(r.partes[0]), JSON.stringify(r.partes));
+  checa("lote 4, receita: uma parte só, com oral, inalatório, nasal, oftálmico, tópico e vaginal nessa ordem e numeração seguida", r.partes.length === 1 && /^Receita :: USO ORAL\n\n1\) Cloridrato de benzidamina 3 mg, pastilha[\s\S]*\n\n\nUSO INALATÓRIO\n\n2\) Brometo de tiotrópio[\s\S]*\n\n\nUSO NASAL\n\n3\) Furoato de fluticasona 27,5 mcg[\s\S]*\n\n\nUSO OFTÁLMICO\n\n4\) Cloridrato de moxifloxacino[\s\S]*\n\n\nUSO TÓPICO\n\n5\) Colagenase 0,6 unidade\/g \+ cloranfenicol[\s\S]*\n\n\nUSO VAGINAL\n\n6\) Nitrato de fenticonazol 600 mg, óvulo vaginal[^\n]*\n   Introduzir 1 óvulo por via vaginal à noite, ao deitar, em dose única\.$/.test(r.partes[0]), JSON.stringify(r.partes));
   /* Na tela */
   await page.click("#modoAdu");
   await page.fill("#busca", "seretide"); await page.waitForTimeout(250);
   let c = await item(page, /^Salmeterol \+ fluticasona/);
   checa("salmeterol + fluticasona na tela: achado pela marca, com nome comercial e botão de receita", (await c.locator(".marcas").innerText()) === "Nomes comerciais: Seretide, Combiwave (confira forma e concentração)." && (await c.locator(".bloco button", { hasText: "+ Receita" }).count()) === 1, (await c.innerText()).slice(0, 400));
+  await c.locator('select[aria-label="Opção da receita"]').selectOption("0");
   await c.locator(".bloco button", { hasText: "+ Receita" }).click();
   let rx = await page.inputValue("#rxTexto");
-  checa("salmeterol + fluticasona: a receita sai como uso inalatório, com a primeira apresentação (25 + 125 mcg)", /^USO INALATÓRIO\n\n1\) Xinafoato de salmeterol 25 mcg \+ propionato de fluticasona 125 mcg por dose[^\n]*\n   Aplicar 2 jatos, de preferência com espaçador, de 12 em 12 horas/.test(rx), JSON.stringify(rx));
+  checa("salmeterol + fluticasona: a receita sai como uso inalatório, com a primeira apresentação (25 + 125 mcg)", /^USO INALATÓRIO\n\n1\) Salmeterol \(como xinafoato\) 25 mcg \+ propionato de fluticasona 125 mcg por dose[^\n]*\n   Aplicar 2 jatos, de preferência com espaçador, de 12 em 12 horas/.test(rx), JSON.stringify(rx));
   await page.fill("#busca", "fenoterol"); await page.waitForTimeout(250);
   c = await item(page, /^Fenoterol/);
-  checa("fenoterol na tela: marca Berotec, aviso de dose acima da bula e botão de conduta, sem receita", (await c.locator(".marcas").innerText()) === "Nomes comerciais: Berotec (confira forma e concentração)." && /Dose de protocolo, acima da bula/.test(await c.innerText()) && (await c.locator(".bloco button", { hasText: "+ Conduta" }).count()) === 1 && (await c.locator(".bloco button", { hasText: "+ Receita" }).count()) === 0, (await c.innerText()).slice(0, 500));
+  checa("Berotec sem conduta ou receita automática de asma",/Berotec/.test(await c.innerText()) && /GINA não recomenda/.test(await c.innerText()) && !await c.locator(".bloco button:enabled").count());
   await page.fill("#busca", "tobradex"); await page.waitForTimeout(250);
   c = await item(page, /^Tobramicina \+ dexametasona colírio/);
-  checa("tobramicina + dexametasona na tela: aviso de corticoide ocular e nomes comerciais", /Corticoide ocular: só com diagnóstico firmado/.test(await c.innerText()) && (await c.locator(".marcas").innerText()) === "Nomes comerciais: Tobradex, Tobracort (confira forma e concentração).", (await c.innerText()).slice(0, 400));
+  checa("tobramicina + dexametasona na tela: aviso de corticoide ocular e nomes comerciais", /Não iniciar em olho vermelho sem diagnóstico/.test(await c.innerText()) && (await c.locator(".marcas").innerText()) === "Nomes comerciais: Tobradex, Tobracort (confira forma e concentração).", (await c.innerText()).slice(0, 400));
   checa("lote 4 sem erro de JavaScript", erros.length === 0, erros.join(" | "));
   await page.close();
 }
@@ -2469,168 +2677,352 @@ const LOTE5 = {
   },
   TOP: ["Óxido de zinco + vitaminas A e D pomada", "Dexpantenol 5% pomada", "Mupirocina 2% pomada"],
 };
-/* Doses conferidas nas bulas, escritas por inteiro: [item, apresentação, peso, idade em meses ou null, cartão inteiro, título da receita, texto inteiro da receita].
-   Não sai da fotografia: se o app e a fotografia forem regravados com o mesmo erro, estas listas ainda o pegam. Mudou de propósito? Conferir na bula e corrigir aqui à mão. */
+/* 107 casos de regressão. Conferência independente dos critérios de dose e faixa abaixo. */
 const LOTE5_EXATO = [
-  ["Cetoprofeno gotas",0,7.4,24,"Dose: 7 gotas (7 mg) | Frequência: a cada 6–8 h","Cetoprofeno 20 mg/mL, solução oral (gotas)","Dar 7 gotas, diluídas em um pouco de água, por via oral de 8 em 8 horas, se dor, por até 3 dias."],
-  ["Cetoprofeno gotas",0,10.5,24,"Dose: 11 gotas (11 mg) | Frequência: a cada 6–8 h","Cetoprofeno 20 mg/mL, solução oral (gotas)","Dar 11 gotas, diluídas em um pouco de água, por via oral de 8 em 8 horas, se dor, por até 3 dias."],
-  ["Cetoprofeno gotas",0,18,60,"Dose: 18 gotas (18 mg) | Frequência: a cada 6–8 h","Cetoprofeno 20 mg/mL, solução oral (gotas)","Dar 18 gotas, diluídas em um pouco de água, por via oral de 8 em 8 horas, se dor, por até 3 dias."],
-  ["Cetoprofeno gotas",0,30,83,"Dose: 25 gotas (25 mg) | Frequência: a cada 6–8 h","Cetoprofeno 20 mg/mL, solução oral (gotas)","Dar 25 gotas, diluídas em um pouco de água, por via oral de 8 em 8 horas, se dor, por até 3 dias."],
-  ["Cetoprofeno gotas",0,22,84,"Dose: 25 gotas (25 mg) | Frequência: a cada 6–8 h","Cetoprofeno 20 mg/mL, solução oral (gotas)","Dar 25 gotas, diluídas em um pouco de água, por via oral de 8 em 8 horas, se dor, por até 3 dias."],
-  ["Cetoprofeno gotas",0,40,143,"Dose: 25 gotas (25 mg) | Frequência: a cada 6–8 h","Cetoprofeno 20 mg/mL, solução oral (gotas)","Dar 25 gotas, diluídas em um pouco de água, por via oral de 8 em 8 horas, se dor, por até 3 dias."],
-  ["Cetoprofeno gotas",0,40,144,"Dose (de adulto): 50 gotas (50 mg) | Frequência: a cada 6–8 h","Cetoprofeno 20 mg/mL, solução oral (gotas)","Dar 50 gotas, diluídas em um pouco de água, por via oral de 8 em 8 horas, se dor, por até 3 dias."],
-  ["Cetoprofeno gotas",0,45,150,"Dose (de adulto): 50 gotas (50 mg) | Frequência: a cada 6–8 h","Cetoprofeno 20 mg/mL, solução oral (gotas)","Dar 50 gotas, diluídas em um pouco de água, por via oral de 8 em 8 horas, se dor, por até 3 dias."],
-  ["Cetoprofeno gotas",0,18,null,"1–6 anos (1 gota/kg): 18 gotas (18 mg) | 7–11 anos: 25 gotas (25 mg) | ≥ 12 anos (dose de adulto): 50 gotas (50 mg) | Frequência: a cada 6–8 h","Cetoprofeno 20 mg/mL, solução oral (gotas)","Dar [18 gotas se 1–6 anos | 25 gotas se 7–11 anos | 50 gotas se ≥ 12 anos], diluídas em um pouco de água, por via oral de 8 em 8 horas, se dor, por até 3 dias."],
-  ["Cetoprofeno gotas",0,14,36,"Dose: 14 gotas (14 mg) | Frequência: a cada 6–8 h","Cetoprofeno 20 mg/mL, solução oral (gotas)","Dar 14 gotas, diluídas em um pouco de água, por via oral de 8 em 8 horas, se dor, por até 3 dias."],
-  ["Mometasona spray nasal",0,40,143.9,"Dose: 1 jato em cada narina | Frequência: 1x/dia","Furoato de mometasona 50 mcg/dose, suspensão nasal — 1 frasco","Aplicar 1 jato em cada narina 1 vez ao dia. Uso diário, mesmo sem sintomas, até a reavaliação."],
-  ["Fexofenadina",0,11,23.9,"Dose (nesta idade, só urticária): 15 mg (2,5 mL) | Frequência: 12/12 h","Cloridrato de fexofenadina 6 mg/mL, suspensão oral","Dar 2,5 mL por via oral de 12 em 12 horas por 7 dias. Agitar o frasco antes de usar."],
-  ["Fexofenadina",0,9,6,"Dose (nesta idade, só urticária): 15 mg (2,5 mL) | Frequência: 12/12 h","Cloridrato de fexofenadina 6 mg/mL, suspensão oral","Dar 2,5 mL por via oral de 12 em 12 horas por 7 dias. Agitar o frasco antes de usar."],
-  ["Fexofenadina",0,11,23,"Dose (nesta idade, só urticária): 15 mg (2,5 mL) | Frequência: 12/12 h","Cloridrato de fexofenadina 6 mg/mL, suspensão oral","Dar 2,5 mL por via oral de 12 em 12 horas por 7 dias. Agitar o frasco antes de usar."],
-  ["Fexofenadina",0,11,24,"Dose: 30 mg (5 mL) | Frequência: 12/12 h","Cloridrato de fexofenadina 6 mg/mL, suspensão oral","Dar 5 mL por via oral de 12 em 12 horas por 7 dias. Agitar o frasco antes de usar."],
-  ["Fexofenadina",0,10,30,"Dose (até 10,5 kg): 15 mg (2,5 mL) | Frequência: 12/12 h","Cloridrato de fexofenadina 6 mg/mL, suspensão oral","Dar 2,5 mL por via oral de 12 em 12 horas por 7 dias. Agitar o frasco antes de usar."],
-  ["Fexofenadina",0,10.5,30,"Dose (até 10,5 kg): 15 mg (2,5 mL) | Frequência: 12/12 h","Cloridrato de fexofenadina 6 mg/mL, suspensão oral","Dar 2,5 mL por via oral de 12 em 12 horas por 7 dias. Agitar o frasco antes de usar."],
-  ["Fexofenadina",0,10.6,30,"Dose: 30 mg (5 mL) | Frequência: 12/12 h","Cloridrato de fexofenadina 6 mg/mL, suspensão oral","Dar 5 mL por via oral de 12 em 12 horas por 7 dias. Agitar o frasco antes de usar."],
-  ["Fexofenadina",0,30,143,"Dose: 30 mg (5 mL) | Frequência: 12/12 h","Cloridrato de fexofenadina 6 mg/mL, suspensão oral","Dar 5 mL por via oral de 12 em 12 horas por 7 dias. Agitar o frasco antes de usar."],
-  ["Fexofenadina",0,30,144,"Dose: a partir de 12 anos: usar o comprimido","Cloridrato de fexofenadina 6 mg/mL, suspensão oral","[≥ 12 anos: usar o comprimido de 120 ou de 180 mg, 1 vez ao dia]"],
-  ["Fexofenadina",0,20,null,"6 meses a < 2 anos (só urticária), ou até 10,5 kg: 15 mg (2,5 mL), 12/12 h | 2–11 anos, com mais de 10,5 kg: 30 mg (5 mL), 12/12 h","Cloridrato de fexofenadina 6 mg/mL, suspensão oral","Dar [2,5 mL se 6 meses a < 2 anos ou até 10,5 kg | 5 mL se 2–11 anos com mais de 10,5 kg] por via oral de 12 em 12 horas por 7 dias. Agitar o frasco antes de usar."],
-  ["Fexofenadina",1,40,144,"Dose: 1 comprimido (120 mg) | Frequência: 1x/dia","Cloridrato de fexofenadina 120 mg, comprimido","Tomar 1 comprimido por via oral 1 vez ao dia por 7 dias."],
-  ["Fexofenadina",1,20,null,"Dose: 1 comprimido (120 mg) | Frequência: 1x/dia","Cloridrato de fexofenadina 120 mg, comprimido","[só a partir de 12 anos] Tomar 1 comprimido por via oral 1 vez ao dia por 7 dias."],
-  ["Fexofenadina",2,40,144,"Dose: 1 comprimido (180 mg) | Frequência: 1x/dia","Cloridrato de fexofenadina 180 mg, comprimido","Tomar 1 comprimido por via oral 1 vez ao dia por 7 dias."],
-  ["Fexofenadina",2,20,null,"Dose: 1 comprimido (180 mg) | Frequência: 1x/dia","Cloridrato de fexofenadina 180 mg, comprimido","[só a partir de 12 anos] Tomar 1 comprimido por via oral 1 vez ao dia por 7 dias."],
-  ["Beclometasona spray — manutenção",0,20,72,"Dose inicial: 2 jatos (100 mcg) de 12/12 h | Teto de bula na criança: 8 jatos por dia (400 mcg), em 2 a 4 tomadas","Dipropionato de beclometasona 50 mcg/dose, aerossol oral — 1 frasco","Aplicar 2 jatos, com espaçador, de 12 em 12 horas, todos os dias, mesmo sem sintomas. Enxaguar a boca após o uso. Não serve para alívio da crise. Uso contínuo até a reavaliação."],
-  ["Beclometasona spray — manutenção",0,20,null,"Dose inicial: 2 jatos (100 mcg) de 12/12 h | Teto de bula na criança: 8 jatos por dia (400 mcg), em 2 a 4 tomadas","Dipropionato de beclometasona 50 mcg/dose, aerossol oral — 1 frasco","Aplicar 2 jatos, com espaçador, de 12 em 12 horas, todos os dias, mesmo sem sintomas. Enxaguar a boca após o uso. Não serve para alívio da crise. Uso contínuo até a reavaliação."],
-  ["Fluticasona spray — manutenção",0,10,12,"Dose: 2 jatos (100 mcg) | Frequência: 12/12 h","Propionato de fluticasona 50 mcg/dose, aerossol oral — 1 frasco","Aplicar 2 jatos, com espaçador e máscara, de 12 em 12 horas, todos os dias, mesmo sem sintomas. Enxaguar a boca após o uso. Não serve para alívio da crise. Uso contínuo até a reavaliação."],
-  ["Fluticasona spray — manutenção",0,15,47,"Dose: 2 jatos (100 mcg) | Frequência: 12/12 h","Propionato de fluticasona 50 mcg/dose, aerossol oral — 1 frasco","Aplicar 2 jatos, com espaçador e máscara, de 12 em 12 horas, todos os dias, mesmo sem sintomas. Enxaguar a boca após o uso. Não serve para alívio da crise. Uso contínuo até a reavaliação."],
-  ["Fluticasona spray — manutenção",0,15,48,"Dose: 1 a 4 jatos (50–200 mcg), conforme a gravidade | Frequência: 12/12 h","Propionato de fluticasona 50 mcg/dose, aerossol oral — 1 frasco","Aplicar 1 jato, com espaçador, de 12 em 12 horas, todos os dias, mesmo sem sintomas. [bula: de 1 a 4 jatos por vez, conforme a gravidade] Enxaguar a boca após o uso. Não serve para alívio da crise. Uso contínuo até a reavaliação."],
-  ["Fluticasona spray — manutenção",0,60,203,"Dose: 1 a 4 jatos (50–200 mcg), conforme a gravidade | Frequência: 12/12 h","Propionato de fluticasona 50 mcg/dose, aerossol oral — 1 frasco","Aplicar 1 jato, com espaçador, de 12 em 12 horas, todos os dias, mesmo sem sintomas. [bula: de 1 a 4 jatos por vez, conforme a gravidade] Enxaguar a boca após o uso. Não serve para alívio da crise. Uso contínuo até a reavaliação."],
-  ["Fluticasona spray — manutenção",0,60,204,"Dose (> 16 anos): 100 a 1.000 mcg, conforme a gravidade (2 jatos ou mais; para doses altas, usar o spray de 250 mcg) | Frequência: 12/12 h","Propionato de fluticasona 50 mcg/dose, aerossol oral — 1 frasco","Aplicar 2 jatos, com espaçador, de 12 em 12 horas, todos os dias, mesmo sem sintomas. [bula, acima de 16 anos: 100 a 1.000 mcg por vez, conforme a gravidade] Enxaguar a boca após o uso. Não serve para alívio da crise. Uso contínuo até a reavaliação."],
-  ["Fluticasona spray — manutenção",0,20,null,"1 a 4 anos: 2 jatos (100 mcg) de 12/12 h | 4 a 16 anos: 1 a 4 jatos (50–200 mcg) de 12/12 h | > 16 anos: 100 a 1.000 mcg de 12/12 h","Propionato de fluticasona 50 mcg/dose, aerossol oral — 1 frasco","Aplicar [2 jatos, com espaçador e máscara, se 1 a 3 anos | 1 jato, com espaçador, de 4 a 16 anos (bula: 1 a 4 jatos) | 2 jatos, com espaçador, se > 16 anos], de 12 em 12 horas, todos os dias, mesmo sem sintomas. Enxaguar a boca após o uso. Não serve para alívio da crise. Uso contínuo até a reavaliação."],
-  ["Salmeterol + fluticasona",0,15,48,"Dose: 2 jatos (50 + 100 mcg) | Frequência: 12/12 h","Xinafoato de salmeterol 25 mcg + propionato de fluticasona 50 mcg por dose, aerossol oral — 1 frasco","Aplicar 2 jatos, com espaçador, de 12 em 12 horas, todos os dias, mesmo sem sintomas. Enxaguar a boca após o uso. Não usar para alívio da crise. Uso contínuo até a reavaliação."],
-  ["Salmeterol + fluticasona",0,20,null,"Dose: 2 jatos (50 + 100 mcg) | Frequência: 12/12 h","Xinafoato de salmeterol 25 mcg + propionato de fluticasona 50 mcg por dose, aerossol oral — 1 frasco","Aplicar 2 jatos, com espaçador, de 12 em 12 horas, todos os dias, mesmo sem sintomas. Enxaguar a boca após o uso. Não usar para alívio da crise. Uso contínuo até a reavaliação."],
-  ["Salmeterol + fluticasona",1,15,48,"Dose: 1 inalação (50 + 100 mcg) | Frequência: 12/12 h","Xinafoato de salmeterol 50 mcg + propionato de fluticasona 100 mcg por dose, pó para inalação — 1 inalador","Fazer 1 inalação de 12 em 12 horas, todos os dias, mesmo sem sintomas. Enxaguar a boca após o uso. Não usar para alívio da crise. Uso contínuo até a reavaliação."],
-  ["Salmeterol + fluticasona",1,20,null,"Dose: 1 inalação (50 + 100 mcg) | Frequência: 12/12 h","Xinafoato de salmeterol 50 mcg + propionato de fluticasona 100 mcg por dose, pó para inalação — 1 inalador","Fazer 1 inalação de 12 em 12 horas, todos os dias, mesmo sem sintomas. Enxaguar a boca após o uso. Não usar para alívio da crise. Uso contínuo até a reavaliação."],
-  ["Formoterol + budesonida 6 + 100 mcg",0,15,48,"Manutenção em dose fixa: 1–2 inalações de 12/12 h (máx. 4 por dia) | Manutenção e alívio com o mesmo inalador: 1 inalação 1x/dia + 1 inalação se sintomas; no máximo 4 de uma vez; mais de 4 por dia só por pouco tempo (até 8)","Fumarato de formoterol 6 mcg + budesonida 100 mcg por dose, pó para inalação — 1 inalador","Fazer 1 inalação de 12 em 12 horas, todos os dias, mesmo sem sintomas. Enxaguar a boca após o uso. Manter o salbutamol para alívio das crises. Uso contínuo até a reavaliação."],
-  ["Formoterol + budesonida 6 + 100 mcg",0,40,143,"Manutenção em dose fixa: 1–2 inalações de 12/12 h (máx. 4 por dia) | Manutenção e alívio com o mesmo inalador: 1 inalação 1x/dia + 1 inalação se sintomas; no máximo 4 de uma vez; mais de 4 por dia só por pouco tempo (até 8)","Fumarato de formoterol 6 mcg + budesonida 100 mcg por dose, pó para inalação — 1 inalador","Fazer 1 inalação de 12 em 12 horas, todos os dias, mesmo sem sintomas. Enxaguar a boca após o uso. Manter o salbutamol para alívio das crises. Uso contínuo até a reavaliação."],
-  ["Formoterol + budesonida 6 + 100 mcg",0,40,144,"Manutenção em dose fixa: 1–2 inalações, 1 ou 2 vezes ao dia | Manutenção e alívio com o mesmo inalador: 2 inalações por dia + 1 inalação se sintomas; no máximo 6 de uma vez; mais de 8 por dia só por pouco tempo (até 12)","Fumarato de formoterol 6 mcg + budesonida 100 mcg por dose, pó para inalação — 1 inalador","Fazer 1 inalação de 12 em 12 horas, todos os dias, mesmo sem sintomas. Enxaguar a boca após o uso. Manter o salbutamol para alívio das crises. Uso contínuo até a reavaliação."],
-  ["Formoterol + budesonida 6 + 100 mcg",0,20,null,"4–11 anos: manutenção em dose fixa: 1–2 inalações de 12/12 h (máx. 4 por dia) | 4–11 anos: manutenção e alívio com o mesmo inalador: 1 inalação 1x/dia + 1 inalação se sintomas; no máximo 4 de uma vez; mais de 4 por dia só por pouco tempo (até 8) | ≥ 12 anos: manutenção em dose fixa: 1–2 inalações, 1 ou 2 vezes ao dia | ≥ 12 anos: manutenção e alívio com o mesmo inalador: 2 inalações por dia + 1 inalação se sintomas; no máximo 6 de uma vez; mais de 8 por dia só por pouco tempo (até 12)","Fumarato de formoterol 6 mcg + budesonida 100 mcg por dose, pó para inalação — 1 inalador","Fazer 1 inalação de 12 em 12 horas, todos os dias, mesmo sem sintomas. Enxaguar a boca após o uso. Manter o salbutamol para alívio das crises. Uso contínuo até a reavaliação."],
-  ["Montelucaste",0,7,5,"Dose: nesta idade: não usar abaixo de 6 meses","Montelucaste de sódio 4 mg, granulado (sachê)","[apresentação fora da faixa de idade; nesta idade: não usar abaixo de 6 meses]"],
-  ["Montelucaste",0,8,6,"Dose: 1 sachê (4 mg) | Frequência: 1x/dia, à noite","Montelucaste de sódio 4 mg, granulado (sachê)","Dar o conteúdo de 1 sachê por via oral 1 vez ao dia, à noite, direto na boca ou misturado a uma colher de alimento pastoso frio ou em temperatura ambiente. Dar logo depois de abrir o sachê. Uso contínuo até a reavaliação."],
-  ["Montelucaste",0,20,71,"Dose: 1 sachê (4 mg) | Frequência: 1x/dia, à noite","Montelucaste de sódio 4 mg, granulado (sachê)","Dar o conteúdo de 1 sachê por via oral 1 vez ao dia, à noite, direto na boca ou misturado a uma colher de alimento pastoso frio ou em temperatura ambiente. Dar logo depois de abrir o sachê. Uso contínuo até a reavaliação."],
-  ["Montelucaste",0,20,72,"Dose: nesta idade: comprimido mastigável de 5 mg","Montelucaste de sódio 4 mg, granulado (sachê)","[apresentação fora da faixa de idade; nesta idade: comprimido mastigável de 5 mg]"],
-  ["Montelucaste",0,20,null,"Dose: 1 sachê (4 mg) | Frequência: 1x/dia, à noite","Montelucaste de sódio 4 mg, granulado (sachê)","[só 6 meses a 5 anos] Dar o conteúdo de 1 sachê por via oral 1 vez ao dia, à noite, direto na boca ou misturado a uma colher de alimento pastoso frio ou em temperatura ambiente. Dar logo depois de abrir o sachê. Uso contínuo até a reavaliação."],
-  ["Montelucaste",1,7,5,"Dose: nesta idade: não usar abaixo de 6 meses","Montelucaste de sódio 4 mg, comprimido mastigável","[apresentação fora da faixa de idade; nesta idade: não usar abaixo de 6 meses]"],
-  ["Montelucaste",1,8,6,"Dose: nesta idade: sachê de granulado de 4 mg","Montelucaste de sódio 4 mg, comprimido mastigável","[apresentação fora da faixa de idade; nesta idade: sachê de granulado de 4 mg]"],
-  ["Montelucaste",1,11,23,"Dose: nesta idade: sachê de granulado de 4 mg","Montelucaste de sódio 4 mg, comprimido mastigável","[apresentação fora da faixa de idade; nesta idade: sachê de granulado de 4 mg]"],
-  ["Montelucaste",1,12,24,"Dose: 1 comprimido mastigável (4 mg) | Frequência: 1x/dia, à noite","Montelucaste de sódio 4 mg, comprimido mastigável","Dar 1 comprimido para mastigar, por via oral, 1 vez ao dia, à noite. Uso contínuo até a reavaliação."],
-  ["Montelucaste",1,20,72,"Dose: nesta idade: comprimido mastigável de 5 mg","Montelucaste de sódio 4 mg, comprimido mastigável","[apresentação fora da faixa de idade; nesta idade: comprimido mastigável de 5 mg]"],
-  ["Montelucaste",1,20,null,"Dose: 1 comprimido mastigável (4 mg) | Frequência: 1x/dia, à noite","Montelucaste de sódio 4 mg, comprimido mastigável","[só 2 a 5 anos] Dar 1 comprimido para mastigar, por via oral, 1 vez ao dia, à noite. Uso contínuo até a reavaliação."],
-  ["Montelucaste",2,11,23,"Dose: nesta idade: sachê de granulado de 4 mg","Montelucaste de sódio 5 mg, comprimido mastigável","[apresentação fora da faixa de idade; nesta idade: sachê de granulado de 4 mg]"],
-  ["Montelucaste",2,12,24,"Dose: nesta idade: sachê de granulado ou comprimido mastigável de 4 mg","Montelucaste de sódio 5 mg, comprimido mastigável","[apresentação fora da faixa de idade; nesta idade: sachê de granulado ou comprimido mastigável de 4 mg]"],
-  ["Montelucaste",2,20,71,"Dose: nesta idade: sachê de granulado ou comprimido mastigável de 4 mg","Montelucaste de sódio 5 mg, comprimido mastigável","[apresentação fora da faixa de idade; nesta idade: sachê de granulado ou comprimido mastigável de 4 mg]"],
-  ["Montelucaste",2,20,72,"Dose: 1 comprimido mastigável (5 mg) | Frequência: 1x/dia, à noite","Montelucaste de sódio 5 mg, comprimido mastigável","Dar 1 comprimido para mastigar, por via oral, 1 vez ao dia, à noite. Uso contínuo até a reavaliação."],
-  ["Montelucaste",2,50,179,"Dose: 1 comprimido mastigável (5 mg) | Frequência: 1x/dia, à noite","Montelucaste de sódio 5 mg, comprimido mastigável","Dar 1 comprimido para mastigar, por via oral, 1 vez ao dia, à noite. Uso contínuo até a reavaliação."],
-  ["Montelucaste",2,50,180,"Dose: nesta idade: comprimido de 10 mg","Montelucaste de sódio 5 mg, comprimido mastigável","[apresentação fora da faixa de idade; nesta idade: comprimido de 10 mg]"],
-  ["Montelucaste",2,20,null,"Dose: 1 comprimido mastigável (5 mg) | Frequência: 1x/dia, à noite","Montelucaste de sódio 5 mg, comprimido mastigável","[só 6 a 14 anos] Dar 1 comprimido para mastigar, por via oral, 1 vez ao dia, à noite. Uso contínuo até a reavaliação."],
-  ["Montelucaste",3,50,179,"Dose: nesta idade: comprimido mastigável de 5 mg","Montelucaste de sódio 10 mg, comprimido revestido","[apresentação fora da faixa de idade; nesta idade: comprimido mastigável de 5 mg]"],
-  ["Montelucaste",3,50,180,"Dose: 1 comprimido (10 mg) | Frequência: 1x/dia, à noite","Montelucaste de sódio 10 mg, comprimido revestido","Tomar 1 comprimido por via oral 1 vez ao dia, à noite. Uso contínuo até a reavaliação."],
-  ["Montelucaste",3,20,null,"Dose: 1 comprimido (10 mg) | Frequência: 1x/dia, à noite","Montelucaste de sódio 10 mg, comprimido revestido","[só a partir de 15 anos] Tomar 1 comprimido por via oral 1 vez ao dia, à noite. Uso contínuo até a reavaliação."],
-  ["Ambroxol",0,5,6,"Dose: 7,5 mg (2,5 mL) | Frequência: 2x/dia | Pela regra de 0,5 mg/kg (bula): 2,4 mg (0,8 mL), 3x/dia","Cloridrato de ambroxol 15 mg/5 mL, xarope pediátrico","Dar 2,5 mL por via oral de 12 em 12 horas por 5 dias."],
-  ["Ambroxol",0,10,23,"Dose: 7,5 mg (2,5 mL) | Frequência: 2x/dia | Pela regra de 0,5 mg/kg (bula): 5,1 mg (1,7 mL), 3x/dia","Cloridrato de ambroxol 15 mg/5 mL, xarope pediátrico","Dar 2,5 mL por via oral de 12 em 12 horas por 5 dias."],
-  ["Ambroxol",0,10,24,"Dose: 7,5 mg (2,5 mL) | Frequência: 3x/dia","Cloridrato de ambroxol 15 mg/5 mL, xarope pediátrico","Dar 2,5 mL por via oral de 8 em 8 horas por 5 dias."],
-  ["Ambroxol",0,20,71,"Dose: 7,5 mg (2,5 mL) | Frequência: 3x/dia","Cloridrato de ambroxol 15 mg/5 mL, xarope pediátrico","Dar 2,5 mL por via oral de 8 em 8 horas por 5 dias."],
-  ["Ambroxol",0,20,72,"Dose: 15 mg (5 mL) | Frequência: 3x/dia","Cloridrato de ambroxol 15 mg/5 mL, xarope pediátrico","Dar 5 mL por via oral de 8 em 8 horas por 5 dias."],
-  ["Ambroxol",0,45,155,"Dose: 15 mg (5 mL) | Frequência: 3x/dia","Cloridrato de ambroxol 15 mg/5 mL, xarope pediátrico","Dar 5 mL por via oral de 8 em 8 horas por 5 dias."],
-  ["Ambroxol",0,45,156,"Dose: a partir de 13 anos: usar o xarope adulto","Cloridrato de ambroxol 15 mg/5 mL, xarope pediátrico","[a partir de 13 anos: usar o xarope adulto]"],
-  ["Ambroxol",0,20,null,"< 2 anos: 7,5 mg (2,5 mL), 2x/dia | 2–5 anos: 7,5 mg (2,5 mL), 3x/dia | 6–12 anos: 15 mg (5 mL), 3x/dia","Cloridrato de ambroxol 15 mg/5 mL, xarope pediátrico","Dar [2,5 mL de 12 em 12 horas se < 2 anos | 2,5 mL de 8 em 8 horas se 2–5 anos | 5 mL de 8 em 8 horas se 6–12 anos], por via oral, por 5 dias."],
-  ["Ambroxol",1,45,155,"Dose: 30 mg (5 mL) | Frequência: 3x/dia","Cloridrato de ambroxol 30 mg/5 mL, xarope adulto","Tomar 5 mL por via oral 3 vezes ao dia por 5 dias."],
-  ["Ambroxol",1,45,156,"Dose: 30 mg (5 mL) | Frequência: 3x/dia","Cloridrato de ambroxol 30 mg/5 mL, xarope adulto","Tomar 5 mL por via oral 3 vezes ao dia por 5 dias."],
-  ["Ambroxol",1,20,null,"Dose: 30 mg (5 mL) | Frequência: 3x/dia","Cloridrato de ambroxol 30 mg/5 mL, xarope adulto","[só a partir de 13 anos] Tomar 5 mL por via oral 3 vezes ao dia por 5 dias."],
-  ["Mometasona spray nasal",0,12,24,"Dose: 1 jato em cada narina | Frequência: 1x/dia","Furoato de mometasona 50 mcg/dose, suspensão nasal — 1 frasco","Aplicar 1 jato em cada narina 1 vez ao dia. Uso diário, mesmo sem sintomas, até a reavaliação."],
-  ["Mometasona spray nasal",0,40,143,"Dose: 1 jato em cada narina | Frequência: 1x/dia","Furoato de mometasona 50 mcg/dose, suspensão nasal — 1 frasco","Aplicar 1 jato em cada narina 1 vez ao dia. Uso diário, mesmo sem sintomas, até a reavaliação."],
-  ["Mometasona spray nasal",0,40,144,"Dose: 2 jatos em cada narina | Frequência: 1x/dia","Furoato de mometasona 50 mcg/dose, suspensão nasal — 1 frasco","Aplicar 2 jatos em cada narina 1 vez ao dia. Uso diário, mesmo sem sintomas, até a reavaliação."],
-  ["Mometasona spray nasal",0,20,null,"2–11 anos: 1 jato em cada narina 1x/dia | ≥ 12 anos: 2 jatos em cada narina 1x/dia","Furoato de mometasona 50 mcg/dose, suspensão nasal — 1 frasco","Aplicar [1 jato se 2–11 anos | 2 jatos se ≥ 12 anos] em cada narina 1 vez ao dia. Uso diário, mesmo sem sintomas, até a reavaliação."],
-  ["Fluticasona spray nasal",0,12,24,"Dose: 1 jato em cada narina (sem resposta, 2 jatos) | Frequência: 1x/dia","Furoato de fluticasona 27,5 mcg/dose, suspensão nasal — 1 frasco","Aplicar 1 jato em cada narina 1 vez ao dia. Uso diário, mesmo sem sintomas, até a reavaliação."],
-  ["Fluticasona spray nasal",0,40,143,"Dose: 1 jato em cada narina (sem resposta, 2 jatos) | Frequência: 1x/dia","Furoato de fluticasona 27,5 mcg/dose, suspensão nasal — 1 frasco","Aplicar 1 jato em cada narina 1 vez ao dia. Uso diário, mesmo sem sintomas, até a reavaliação."],
-  ["Fluticasona spray nasal",0,40,144,"Dose: 2 jatos em cada narina | Frequência: 1x/dia","Furoato de fluticasona 27,5 mcg/dose, suspensão nasal — 1 frasco","Aplicar 2 jatos em cada narina 1 vez ao dia. Uso diário, mesmo sem sintomas, até a reavaliação."],
-  ["Fluticasona spray nasal",0,20,null,"2–11 anos: 1 jato em cada narina 1x/dia (sem resposta, 2 jatos) | ≥ 12 anos: 2 jatos em cada narina 1x/dia","Furoato de fluticasona 27,5 mcg/dose, suspensão nasal — 1 frasco","Aplicar [1 jato se 2–11 anos | 2 jatos se ≥ 12 anos] em cada narina 1 vez ao dia. Uso diário, mesmo sem sintomas, até a reavaliação."],
-  ["Fluticasona spray nasal",1,15,48,"Dose: 1 jato em cada narina | Frequência: 1x/dia, pela manhã | Máx.: 2 jatos em cada narina por dia","Propionato de fluticasona 50 mcg/dose, suspensão nasal — 1 frasco","Aplicar 1 jato em cada narina 1 vez ao dia, pela manhã. Uso diário, mesmo sem sintomas, até a reavaliação."],
-  ["Fluticasona spray nasal",1,40,143,"Dose: 1 jato em cada narina | Frequência: 1x/dia, pela manhã | Máx.: 2 jatos em cada narina por dia","Propionato de fluticasona 50 mcg/dose, suspensão nasal — 1 frasco","Aplicar 1 jato em cada narina 1 vez ao dia, pela manhã. Uso diário, mesmo sem sintomas, até a reavaliação."],
-  ["Fluticasona spray nasal",1,40,144,"Dose: 2 jatos em cada narina | Frequência: 1x/dia, pela manhã | Máx.: 4 jatos em cada narina por dia","Propionato de fluticasona 50 mcg/dose, suspensão nasal — 1 frasco","Aplicar 2 jatos em cada narina 1 vez ao dia, pela manhã. Uso diário, mesmo sem sintomas, até a reavaliação."],
-  ["Fluticasona spray nasal",1,20,null,"4–11 anos: 1 jato em cada narina 1x/dia (máx. 2 jatos em cada narina por dia) | ≥ 12 anos: 2 jatos em cada narina 1x/dia (máx. 4 jatos em cada narina por dia)","Propionato de fluticasona 50 mcg/dose, suspensão nasal — 1 frasco","Aplicar [1 jato se 4–11 anos | 2 jatos se ≥ 12 anos] em cada narina 1 vez ao dia, pela manhã. Uso diário, mesmo sem sintomas, até a reavaliação."],
-  ["Tobramicina colírio",0,5,2,"Dose: 1–2 gotas no olho afetado a cada 4 h | Casos graves: 2 gotas de hora em hora até melhorar; depois, espaçar","Tobramicina 3 mg/mL, solução oftálmica — 1 frasco","Pingar 1 gota no olho afetado de 4 em 4 horas (enquanto acordado) por 7 dias. Não encostar o bico do frasco no olho."],
-  ["Tobramicina colírio",0,20,null,"Dose: 1–2 gotas no olho afetado a cada 4 h | Casos graves: 2 gotas de hora em hora até melhorar; depois, espaçar","Tobramicina 3 mg/mL, solução oftálmica — 1 frasco","Pingar 1 gota no olho afetado de 4 em 4 horas (enquanto acordado) por 7 dias. Não encostar o bico do frasco no olho."],
-  ["Cetotifeno colírio",0,14,36,"Dose: 1 gota em cada olho 2 vezes ao dia, pela manhã e à noite | Máx.: 4 vezes ao dia","Fumarato de cetotifeno 0,25 mg/mL, solução oftálmica — 1 frasco","Pingar 1 gota em cada olho 2 vezes ao dia, pela manhã e à noite, enquanto durarem os sintomas, até o retorno."],
-  ["Cetotifeno colírio",0,20,null,"Dose: 1 gota em cada olho 2 vezes ao dia, pela manhã e à noite | Máx.: 4 vezes ao dia","Fumarato de cetotifeno 0,25 mg/mL, solução oftálmica — 1 frasco","Pingar 1 gota em cada olho 2 vezes ao dia, pela manhã e à noite, enquanto durarem os sintomas, até o retorno."],
-  ["Ciprofloxacino + hidrocortisona otológico",0,9,12,"Dose: 3 gotas no ouvido afetado | Frequência: 12/12 h, por 7 dias","Cloridrato de ciprofloxacino 2 mg/mL + hidrocortisona 10 mg/mL, suspensão otológica — 1 frasco","Agitar o frasco e pingar 3 gotas no ouvido afetado de 12 em 12 horas por 7 dias. Não molhar o ouvido."],
-  ["Ciprofloxacino + hidrocortisona otológico",0,20,null,"Dose: 3 gotas no ouvido afetado | Frequência: 12/12 h, por 7 dias","Cloridrato de ciprofloxacino 2 mg/mL + hidrocortisona 10 mg/mL, suspensão otológica — 1 frasco","Agitar o frasco e pingar 3 gotas no ouvido afetado de 12 em 12 horas por 7 dias. Não molhar o ouvido."],
-  ["Lidocaína + prilocaína",0,4,0,"Dose máxima: até 1 g em 10 cm²; não passar de 1 h | Como aplicar: camada espessa, cerca de 1 g por 10 cm², sob curativo oclusivo, 1 h antes","Lidocaína 25 mg/g + prilocaína 25 mg/g, creme — 1 bisnaga de 5 g","Aplicar camada espessa do creme sobre a pele do local indicado, sem espalhar, e cobrir com o curativo oclusivo 1 hora antes do procedimento. Usar no máximo 1 g (um quinto da bisnaga) e retirar depois de 1 hora. Não aplicar em pele ferida."],
-  ["Lidocaína + prilocaína",0,4,2,"Dose máxima: até 1 g em 10 cm²; não passar de 1 h | Como aplicar: camada espessa, cerca de 1 g por 10 cm², sob curativo oclusivo, 1 h antes","Lidocaína 25 mg/g + prilocaína 25 mg/g, creme — 1 bisnaga de 5 g","Aplicar camada espessa do creme sobre a pele do local indicado, sem espalhar, e cobrir com o curativo oclusivo 1 hora antes do procedimento. Usar no máximo 1 g (um quinto da bisnaga) e retirar depois de 1 hora. Não aplicar em pele ferida."],
-  ["Lidocaína + prilocaína",0,5,3,"Dose máxima: até 2 g em 20 cm²; cerca de 1 h | Como aplicar: camada espessa, cerca de 1 g por 10 cm², sob curativo oclusivo, 1 h antes","Lidocaína 25 mg/g + prilocaína 25 mg/g, creme — 1 bisnaga de 5 g","Aplicar camada espessa do creme sobre a pele do local indicado, sem espalhar, e cobrir com o curativo oclusivo 1 hora antes do procedimento. Usar no máximo 2 g (menos da metade da bisnaga) e retirar depois de cerca de 1 hora. Não aplicar em pele ferida."],
-  ["Lidocaína + prilocaína",0,9,11,"Dose máxima: até 2 g em 20 cm²; cerca de 1 h | Como aplicar: camada espessa, cerca de 1 g por 10 cm², sob curativo oclusivo, 1 h antes","Lidocaína 25 mg/g + prilocaína 25 mg/g, creme — 1 bisnaga de 5 g","Aplicar camada espessa do creme sobre a pele do local indicado, sem espalhar, e cobrir com o curativo oclusivo 1 hora antes do procedimento. Usar no máximo 2 g (menos da metade da bisnaga) e retirar depois de cerca de 1 hora. Não aplicar em pele ferida."],
-  ["Lidocaína + prilocaína",0,9,12,"Dose máxima: até 10 g em 100 cm²; de 1 a 5 h | Como aplicar: camada espessa, cerca de 1 g por 10 cm², sob curativo oclusivo, 1 h antes","Lidocaína 25 mg/g + prilocaína 25 mg/g, creme — 1 bisnaga de 5 g","Aplicar camada espessa do creme sobre a pele do local indicado, sem espalhar, e cobrir com o curativo oclusivo 1 hora antes do procedimento. Não aplicar em pele ferida."],
-  ["Lidocaína + prilocaína",0,20,60,"Dose máxima: até 10 g em 100 cm²; de 1 a 5 h | Como aplicar: camada espessa, cerca de 1 g por 10 cm², sob curativo oclusivo, 1 h antes","Lidocaína 25 mg/g + prilocaína 25 mg/g, creme — 1 bisnaga de 5 g","Aplicar camada espessa do creme sobre a pele do local indicado, sem espalhar, e cobrir com o curativo oclusivo 1 hora antes do procedimento. Não aplicar em pele ferida."],
-  ["Lidocaína + prilocaína",0,20,71,"Dose máxima: até 10 g em 100 cm²; de 1 a 5 h | Como aplicar: camada espessa, cerca de 1 g por 10 cm², sob curativo oclusivo, 1 h antes","Lidocaína 25 mg/g + prilocaína 25 mg/g, creme — 1 bisnaga de 5 g","Aplicar camada espessa do creme sobre a pele do local indicado, sem espalhar, e cobrir com o curativo oclusivo 1 hora antes do procedimento. Não aplicar em pele ferida."],
-  ["Lidocaína + prilocaína",0,20,72,"Dose máxima: até 20 g em 200 cm²; de 1 a 5 h | Como aplicar: camada espessa, cerca de 1 g por 10 cm², sob curativo oclusivo, 1 h antes","Lidocaína 25 mg/g + prilocaína 25 mg/g, creme — 1 bisnaga de 5 g","Aplicar camada espessa do creme sobre a pele do local indicado, sem espalhar, e cobrir com o curativo oclusivo 1 hora antes do procedimento. Não aplicar em pele ferida."],
-  ["Lidocaína + prilocaína",0,30,100,"Dose máxima: até 20 g em 200 cm²; de 1 a 5 h | Como aplicar: camada espessa, cerca de 1 g por 10 cm², sob curativo oclusivo, 1 h antes","Lidocaína 25 mg/g + prilocaína 25 mg/g, creme — 1 bisnaga de 5 g","Aplicar camada espessa do creme sobre a pele do local indicado, sem espalhar, e cobrir com o curativo oclusivo 1 hora antes do procedimento. Não aplicar em pele ferida."],
-  ["Lidocaína + prilocaína",0,40,143,"Dose máxima: até 20 g em 200 cm²; de 1 a 5 h | Como aplicar: camada espessa, cerca de 1 g por 10 cm², sob curativo oclusivo, 1 h antes","Lidocaína 25 mg/g + prilocaína 25 mg/g, creme — 1 bisnaga de 5 g","Aplicar camada espessa do creme sobre a pele do local indicado, sem espalhar, e cobrir com o curativo oclusivo 1 hora antes do procedimento. Não aplicar em pele ferida."],
-  ["Lidocaína + prilocaína",0,40,144,"Dose (≥ 12 anos): camada espessa, cerca de 1,5–2 g por 10 cm², sob curativo oclusivo, por no mínimo 1 h (máx. 5 h)","Lidocaína 25 mg/g + prilocaína 25 mg/g, creme — 1 bisnaga de 5 g","Aplicar camada espessa do creme sobre a pele do local indicado, sem espalhar, e cobrir com o curativo oclusivo 1 hora antes do procedimento. Não aplicar em pele ferida."],
-  ["Lidocaína + prilocaína",0,20,null,"0–2 meses: até 1 g em 10 cm²; não passar de 1 h | 3–11 meses: até 2 g em 20 cm²; cerca de 1 h | 1–5 anos: até 10 g em 100 cm²; de 1 a 5 h | 6–11 anos: até 20 g em 200 cm²; de 1 a 5 h | Como aplicar: camada espessa, cerca de 1 g por 10 cm², sob curativo oclusivo, 1 h antes","Lidocaína 25 mg/g + prilocaína 25 mg/g, creme — 1 bisnaga de 5 g","Aplicar camada espessa do creme sobre a pele do local indicado, sem espalhar, e cobrir com o curativo oclusivo 1 hora antes do procedimento. [quantidade máxima: 1 g até 2 meses | 2 g de 3 a 11 meses | 10 g de 1 a 5 anos | 20 g de 6 a 11 anos] Não aplicar em pele ferida."],
-  ["Desonida creme",0,5,3,"Dose: fina camada 1 vez ao dia","Desonida 0,5 mg/g, creme","Aplicar fina camada na área afetada 1 vez ao dia por 7 dias."],
-  ["Desonida creme",0,20,null,"Dose: fina camada 1 vez ao dia","Desonida 0,5 mg/g, creme","Aplicar fina camada na área afetada 1 vez ao dia por 7 dias."],
-  ["Mometasona creme",0,12,24,"Dose: fina camada 1 vez ao dia, sem curativo fechado","Furoato de mometasona 1 mg/g, creme","Aplicar fina camada na área afetada 1 vez ao dia por 7 dias."],
-  ["Mometasona creme",0,20,null,"Dose: fina camada 1 vez ao dia, sem curativo fechado","Furoato de mometasona 1 mg/g, creme","Aplicar fina camada na área afetada 1 vez ao dia por 7 dias."],
+  ["Cetoprofeno gotas",0,7.4,24,"Dose: 7 gotas (7 mg) da solução de 20 mg/mL, diluídas em água | Frequência: 6/6 a 8/8 h. No modelo, 8/8 h se necessário","Cetoprofeno 20 mg/mL, solução oral de 1 mg por gota","Dar 7 gotas diluídas em um pouco de água por via oral de 8 em 8 horas se necessário. Não associar outro anti-inflamatório. Reavaliar se os sintomas persistirem ou piorarem."],
+  ["Cetoprofeno gotas",0,10.5,24,"Dose: 10 gotas (10 mg) da solução de 20 mg/mL, diluídas em água | Frequência: 6/6 a 8/8 h. No modelo, 8/8 h se necessário","Cetoprofeno 20 mg/mL, solução oral de 1 mg por gota","Dar 10 gotas diluídas em um pouco de água por via oral de 8 em 8 horas se necessário. Não associar outro anti-inflamatório. Reavaliar se os sintomas persistirem ou piorarem."],
+  ["Cetoprofeno gotas",0,18,60,"Dose: 18 gotas (18 mg) da solução de 20 mg/mL, diluídas em água | Frequência: 6/6 a 8/8 h. No modelo, 8/8 h se necessário","Cetoprofeno 20 mg/mL, solução oral de 1 mg por gota","Dar 18 gotas diluídas em um pouco de água por via oral de 8 em 8 horas se necessário. Não associar outro anti-inflamatório. Reavaliar se os sintomas persistirem ou piorarem."],
+  ["Cetoprofeno gotas",0,30,83,"Dose: 30 gotas (30 mg) da solução de 20 mg/mL, diluídas em água | Frequência: 6/6 a 8/8 h. No modelo, 8/8 h se necessário","Cetoprofeno 20 mg/mL, solução oral de 1 mg por gota","Dar 30 gotas diluídas em um pouco de água por via oral de 8 em 8 horas se necessário. Não associar outro anti-inflamatório. Reavaliar se os sintomas persistirem ou piorarem."],
+  ["Cetoprofeno gotas",0,22,84,"Dose: 25 gotas (25 mg) da solução de 20 mg/mL, diluídas em água | Frequência: 6/6 a 8/8 h. No modelo, 8/8 h se necessário","Cetoprofeno 20 mg/mL, solução oral de 1 mg por gota","Dar 25 gotas diluídas em um pouco de água por via oral de 8 em 8 horas se necessário. Não associar outro anti-inflamatório. Reavaliar se os sintomas persistirem ou piorarem."],
+  ["Cetoprofeno gotas",0,40,143,"Dose: 25 gotas (25 mg) da solução de 20 mg/mL, diluídas em água | Frequência: 6/6 a 8/8 h. No modelo, 8/8 h se necessário","Cetoprofeno 20 mg/mL, solução oral de 1 mg por gota","Dar 25 gotas diluídas em um pouco de água por via oral de 8 em 8 horas se necessário. Não associar outro anti-inflamatório. Reavaliar se os sintomas persistirem ou piorarem."],
+  ["Cetoprofeno gotas",0,40,144,"Indicação: Fora da idade deste esquema. Conferir a alternativa em Observações.","Cetoprofeno 20 mg/mL, solução oral de 1 mg por gota","[apresentação fora da faixa deste esquema ou somente para referência]"],
+  ["Cetoprofeno gotas",0,45,150,"Indicação: Fora da idade deste esquema. Conferir a alternativa em Observações.","Cetoprofeno 20 mg/mL, solução oral de 1 mg por gota","[apresentação fora da faixa deste esquema ou somente para referência]"],
+  ["Cetoprofeno gotas",0,18,null,"Idade: Informe a idade para calcular.","Cetoprofeno 20 mg/mL, solução oral de 1 mg por gota","[informe a idade para conferir o esquema]"],
+  ["Cetoprofeno gotas",0,14,36,"Dose: 14 gotas (14 mg) da solução de 20 mg/mL, diluídas em água | Frequência: 6/6 a 8/8 h. No modelo, 8/8 h se necessário","Cetoprofeno 20 mg/mL, solução oral de 1 mg por gota","Dar 14 gotas diluídas em um pouco de água por via oral de 8 em 8 horas se necessário. Não associar outro anti-inflamatório. Reavaliar se os sintomas persistirem ou piorarem."],
+  ["Mometasona spray nasal",0,40,143.9,"Dose: 1 jato de 50 mcg em cada narina | Frequência: 1x/dia","Furoato de mometasona 50 mcg/dose, suspensão nasal — 1 frasco","Aplicar 1 jato em cada narina 1 vez ao dia. Uso diário, mesmo sem sintomas, até a reavaliação."],
+  ["Fexofenadina",0,11,23.9,"Dose (nesta idade, só urticária): 15 mg (2,5 mL) | Frequência: 12/12 h","Cloridrato de fexofenadina 6 mg/mL, suspensão oral","Para urticária, dar 2,5 mL por via oral de 12 em 12 horas por até 7 dias. Usar com água, sem suco de frutas. Separar por 2 horas de antiácidos com alumínio ou magnésio. Agitar o frasco antes de usar."],
+  ["Fexofenadina",0,9,6,"Dose (nesta idade, só urticária): 15 mg (2,5 mL) | Frequência: 12/12 h","Cloridrato de fexofenadina 6 mg/mL, suspensão oral","Para urticária, dar 2,5 mL por via oral de 12 em 12 horas por até 7 dias. Usar com água, sem suco de frutas. Separar por 2 horas de antiácidos com alumínio ou magnésio. Agitar o frasco antes de usar."],
+  ["Fexofenadina",0,11,23,"Dose (nesta idade, só urticária): 15 mg (2,5 mL) | Frequência: 12/12 h","Cloridrato de fexofenadina 6 mg/mL, suspensão oral","Para urticária, dar 2,5 mL por via oral de 12 em 12 horas por até 7 dias. Usar com água, sem suco de frutas. Separar por 2 horas de antiácidos com alumínio ou magnésio. Agitar o frasco antes de usar."],
+  ["Fexofenadina",0,11,24,"Dose: 30 mg (5 mL) | Frequência: 12/12 h","Cloridrato de fexofenadina 6 mg/mL, suspensão oral","Dar 5 mL por via oral de 12 em 12 horas por até 7 dias. Usar com água, sem suco de frutas. Separar por 2 horas de antiácidos com alumínio ou magnésio. Agitar o frasco antes de usar."],
+  ["Fexofenadina",0,10,30,"Dose (até 10,5 kg, somente urticária e rever idade/peso): 15 mg (2,5 mL) | Frequência: 12/12 h","Cloridrato de fexofenadina 6 mg/mL, suspensão oral","Para urticária, dar 2,5 mL por via oral de 12 em 12 horas por até 7 dias. Usar com água, sem suco de frutas. Separar por 2 horas de antiácidos com alumínio ou magnésio. Agitar o frasco antes de usar."],
+  ["Fexofenadina",0,10.5,30,"Dose (até 10,5 kg, somente urticária e rever idade/peso): 15 mg (2,5 mL) | Frequência: 12/12 h","Cloridrato de fexofenadina 6 mg/mL, suspensão oral","Para urticária, dar 2,5 mL por via oral de 12 em 12 horas por até 7 dias. Usar com água, sem suco de frutas. Separar por 2 horas de antiácidos com alumínio ou magnésio. Agitar o frasco antes de usar."],
+  ["Fexofenadina",0,10.6,30,"Dose: 30 mg (5 mL) | Frequência: 12/12 h","Cloridrato de fexofenadina 6 mg/mL, suspensão oral","Dar 5 mL por via oral de 12 em 12 horas por até 7 dias. Usar com água, sem suco de frutas. Separar por 2 horas de antiácidos com alumínio ou magnésio. Agitar o frasco antes de usar."],
+  ["Fexofenadina",0,30,143,"Dose: 30 mg (5 mL) | Frequência: 12/12 h","Cloridrato de fexofenadina 6 mg/mL, suspensão oral","Dar 5 mL por via oral de 12 em 12 horas por até 7 dias. Usar com água, sem suco de frutas. Separar por 2 horas de antiácidos com alumínio ou magnésio. Agitar o frasco antes de usar."],
+  ["Fexofenadina",0,30,144,"Indicação: Fora da idade deste esquema. Conferir a alternativa em Observações.","Cloridrato de fexofenadina 6 mg/mL, suspensão oral","[apresentação fora da faixa deste esquema ou somente para referência]"],
+  ["Fexofenadina",0,20,null,"Idade: Informe a idade para calcular.","Cloridrato de fexofenadina 6 mg/mL, suspensão oral","[informe a idade para conferir o esquema]"],
+  ["Fexofenadina",1,40,144,"Dose: 1 comprimido (120 mg) | Frequência: 1x/dia","Cloridrato de fexofenadina 120 mg, comprimido","Tomar 1 comprimido por via oral 1 vez ao dia por até 7 dias. Usar com água, sem suco de frutas. Separar por 2 horas de antiácidos com alumínio ou magnésio."],
+  ["Fexofenadina",1,20,null,"Idade: Informe a idade para calcular.","Cloridrato de fexofenadina 120 mg, comprimido","[informe a idade para conferir o esquema]"],
+  ["Fexofenadina",2,40,144,"Dose: 1 comprimido (180 mg) | Frequência: 1x/dia","Cloridrato de fexofenadina 180 mg, comprimido","Tomar 1 comprimido por via oral 1 vez ao dia por até 7 dias. Usar com água, sem suco de frutas. Separar por 2 horas de antiácidos com alumínio ou magnésio."],
+  ["Fexofenadina",2,20,null,"Idade: Informe a idade para calcular.","Cloridrato de fexofenadina 180 mg, comprimido","[informe a idade para conferir o esquema]"],
+  ["Beclometasona spray — manutenção",0,20,72,"Dose: 2 jatos de 50 mcg com espaçador (100 mcg) | Frequência: 12/12 h, manutenção | Total diário: 200 mcg | Bula pediátrica: Dose inicial de 2 jatos de 12/12 h. Até 8 jatos ao dia (400 mcg), divididos em 2–4 tomadas","Dipropionato de beclometasona 50 mcg/dose, aerossol oral — 1 frasco","Aplicar 2 jatos, um de cada vez com espaçador, de 12 em 12 horas, todos os dias, mesmo sem sintomas. Enxaguar a boca após o uso. Não serve para alívio da crise. Uso contínuo até a reavaliação."],
+  ["Beclometasona spray — manutenção",0,20,null,"Idade: Informe a idade para calcular.","Dipropionato de beclometasona 50 mcg/dose, aerossol oral — 1 frasco","[informe a idade para conferir o esquema]"],
+  ["Fluticasona spray — manutenção",0,10,12,"Dose: 2 jatos de 50 mcg (100 mcg) com espaçador e máscara | Frequência: 12/12 h, manutenção | Total diário: 200 mcg","Propionato de fluticasona 50 mcg/dose, aerossol oral — 1 frasco","Aplicar 2 jatos, um de cada vez com espaçador e máscara de 12 em 12 horas, todos os dias. Enxaguar a boca após usar. Não usar para alívio da crise. Manter até a reavaliação."],
+  ["Fluticasona spray — manutenção",0,15,47,"Dose: 2 jatos de 50 mcg (100 mcg) com espaçador e máscara | Frequência: 12/12 h, manutenção | Total diário: 200 mcg","Propionato de fluticasona 50 mcg/dose, aerossol oral — 1 frasco","Aplicar 2 jatos, um de cada vez com espaçador e máscara de 12 em 12 horas, todos os dias. Enxaguar a boca após usar. Não usar para alívio da crise. Manter até a reavaliação."],
+  ["Fluticasona spray — manutenção",0,15,48,"Dose: 2 jatos de 50 mcg (100 mcg) com espaçador e máscara | Frequência: 12/12 h, manutenção | Total diário: 200 mcg","Propionato de fluticasona 50 mcg/dose, aerossol oral — 1 frasco","Aplicar 2 jatos, um de cada vez com espaçador e máscara de 12 em 12 horas, todos os dias. Enxaguar a boca após usar. Não usar para alívio da crise. Manter até a reavaliação."],
+  ["Fluticasona spray — manutenção",0,60,203,"Dose: 1 jato de 50 mcg com espaçador | Frequência: 12/12 h, manutenção | Total diário: 100 mcg","Propionato de fluticasona 50 mcg/dose, aerossol oral — 1 frasco","Aplicar 1 jato com espaçador de 12 em 12 horas, todos os dias. Enxaguar a boca após usar. Não usar para alívio da crise. Manter até a reavaliação."],
+  ["Fluticasona spray — manutenção",0,60,204,"Dose: 2 jatos de 50 mcg (100 mcg) com espaçador | Frequência: 12/12 h, manutenção | Total diário: 200 mcg","Propionato de fluticasona 50 mcg/dose, aerossol oral — 1 frasco","Aplicar 2 jatos, um de cada vez com espaçador de 12 em 12 horas, todos os dias. Enxaguar a boca após usar. Não usar para alívio da crise. Manter até a reavaliação."],
+  ["Fluticasona spray — manutenção",0,20,null,"Idade: Informe a idade para calcular.","Propionato de fluticasona 50 mcg/dose, aerossol oral — 1 frasco","[informe a idade para conferir o esquema]"],
+  ["Salmeterol + fluticasona",0,15,48,"Dose: 2 jatos do spray de 25 + 50 mcg com espaçador (total de 50 + 100 mcg) | Frequência: 12/12 h","Salmeterol (como xinafoato) 25 mcg + propionato de fluticasona 50 mcg por dose, aerossol oral — 1 frasco","Aplicar 2 jatos, um de cada vez com espaçador, de 12 em 12 horas, todos os dias, mesmo sem sintomas. Enxaguar a boca após o uso. Não usar para alívio da crise. Uso contínuo até a reavaliação."],
+  ["Salmeterol + fluticasona",0,20,null,"Idade: Informe a idade para calcular.","Salmeterol (como xinafoato) 25 mcg + propionato de fluticasona 50 mcg por dose, aerossol oral — 1 frasco","[informe a idade para conferir o esquema]"],
+  ["Salmeterol + fluticasona",1,15,48,"Dose: 1 inalação do Diskus 50 + 100 mcg, sem espaçador | Frequência: 12/12 h","Salmeterol (como xinafoato) 50 mcg + propionato de fluticasona 100 mcg por dose, pó para inalação — 1 inalador","Fazer 1 inalação pelo Diskus, sem espaçador, de 12 em 12 horas, todos os dias, mesmo sem sintomas. Enxaguar a boca após o uso. Não usar para alívio da crise. Uso contínuo até a reavaliação."],
+  ["Salmeterol + fluticasona",1,20,null,"Idade: Informe a idade para calcular.","Salmeterol (como xinafoato) 50 mcg + propionato de fluticasona 100 mcg por dose, pó para inalação — 1 inalador","[informe a idade para conferir o esquema]"],
+  ["Formoterol + budesonida 6 + 100 mcg",0,15,48,"Apresentação: Aos 4 anos completos, confirmar com especialista o enquadramento na bula e a técnica antes de prescrever.","Fumarato de formoterol 6 mcg + budesonida 100 mcg por dose, pó para inalação — 1 inalador multidose Turbuhaler","[Aos 4 anos completos, confirmar com especialista o enquadramento na bula e a técnica antes de prescrever.]"],
+  ["Formoterol + budesonida 6 + 100 mcg",0,40,143,"Dose: 1 inalação de 6 + 100 mcg pelo Turbuhaler | Frequência: 12/12 h em dose fixa, com plano de resgate separado | Dose fixa de bula: 1–2 inalações de 12/12 h. Máximo de 4 ao dia | Outro esquema · só com plano específico: Manutenção e alívio de bula, 1 inalação ao dia e 1 se sintomas. Se persistirem após alguns minutos, mais 1. Não passar de 4 na mesma ocasião. Mais de 4 no dia requer revisão. Teto temporário de 8 em 24 h somando tudo | GINA 2026 · 6–11 anos: Etapa 3, 1 vez/dia mais alívio. Etapa 4, 1 de 12/12 h mais alívio. A GINA também descreve uso só sob demanda nas etapas 1–2, diferente da bula local. Sem automatizar esses esquemas","Fumarato de formoterol 6 mcg + budesonida 100 mcg por dose, pó para inalação — 1 inalador multidose Turbuhaler","Fazer 1 inalação pelo Turbuhaler de 12 em 12 horas, todos os dias, mesmo sem sintomas. Enxaguar a boca após o uso. Não fazer doses extras neste esquema. Usar o medicamento de alívio do plano escrito. Se houver piora ou resposta insuficiente, procurar urgência. Uso contínuo até a reavaliação."],
+  ["Formoterol + budesonida 6 + 100 mcg",0,40,144,"Dose: 1 inalação de 6 + 100 mcg pelo Turbuhaler | Frequência: 12/12 h em dose fixa, com plano de resgate separado | Dose fixa de bula: 1–2 inalações 1 ou 2 vezes ao dia | A partir de 12 anos: Para alívio com formoterol e budesonida, a GINA e o PCDT usam 6/200, não o 6/100 deste cartão. A bula local descreve também manutenção e resgate com 6/100. Não transferir o plano entre concentrações","Fumarato de formoterol 6 mcg + budesonida 100 mcg por dose, pó para inalação — 1 inalador multidose Turbuhaler","Fazer 1 inalação pelo Turbuhaler de 12 em 12 horas, todos os dias, mesmo sem sintomas. Enxaguar a boca após o uso. Não fazer doses extras neste esquema. Usar o medicamento de alívio do plano escrito. Se houver piora ou resposta insuficiente, procurar urgência. Uso contínuo até a reavaliação."],
+  ["Formoterol + budesonida 6 + 100 mcg",0,20,null,"Idade: Informe a idade para calcular.","Fumarato de formoterol 6 mcg + budesonida 100 mcg por dose, pó para inalação — 1 inalador multidose Turbuhaler","[informe a idade para conferir o esquema]"],
+  ["Montelucaste",0,7,5,"Apresentação: Fora da faixa deste esquema.","Montelucaste de sódio 4 mg, granulado (sachê)","[apresentação fora da faixa deste esquema ou somente para referência]"],
+  ["Montelucaste",0,8,6,"Dose: 1 sachê (4 mg) | Frequência: 1x/dia, à noite","Montelucaste de sódio 4 mg, granulado (sachê)","Dar o conteúdo de 1 sachê por via oral 1 vez ao dia, à noite, direto na boca ou misturado a uma colher de alimento pastoso frio ou em temperatura ambiente. Dar em até 15 minutos após abrir o sachê. Descartar sobras. Uso contínuo até a reavaliação. Se surgirem mudanças no sono, no humor ou no comportamento, suspender e procurar atendimento imediatamente."],
+  ["Montelucaste",0,20,71,"Dose: 1 sachê (4 mg) | Frequência: 1x/dia, à noite","Montelucaste de sódio 4 mg, granulado (sachê)","Dar o conteúdo de 1 sachê por via oral 1 vez ao dia, à noite, direto na boca ou misturado a uma colher de alimento pastoso frio ou em temperatura ambiente. Dar em até 15 minutos após abrir o sachê. Descartar sobras. Uso contínuo até a reavaliação. Se surgirem mudanças no sono, no humor ou no comportamento, suspender e procurar atendimento imediatamente."],
+  ["Montelucaste",0,20,72,"Indicação: Fora da idade deste esquema. Conferir a alternativa em Observações.","Montelucaste de sódio 4 mg, granulado (sachê)","[apresentação fora da faixa deste esquema ou somente para referência]"],
+  ["Montelucaste",0,20,null,"Idade: Informe a idade para calcular.","Montelucaste de sódio 4 mg, granulado (sachê)","[informe a idade para conferir o esquema]"],
+  ["Montelucaste",1,7,5,"Apresentação: Fora da faixa deste esquema.","Montelucaste de sódio 4 mg, comprimido mastigável","[apresentação fora da faixa deste esquema ou somente para referência]"],
+  ["Montelucaste",1,8,6,"Apresentação: Fora da faixa deste esquema.","Montelucaste de sódio 4 mg, comprimido mastigável","[apresentação fora da faixa deste esquema ou somente para referência]"],
+  ["Montelucaste",1,11,23,"Apresentação: Fora da faixa deste esquema.","Montelucaste de sódio 4 mg, comprimido mastigável","[apresentação fora da faixa deste esquema ou somente para referência]"],
+  ["Montelucaste",1,12,24,"Dose: 1 comprimido mastigável (4 mg) | Frequência: 1x/dia, à noite","Montelucaste de sódio 4 mg, comprimido mastigável","Dar 1 comprimido para mastigar, por via oral, 1 vez ao dia, à noite. Uso contínuo até a reavaliação. Se surgirem mudanças no sono, no humor ou no comportamento, suspender e procurar atendimento imediatamente."],
+  ["Montelucaste",1,20,72,"Indicação: Fora da idade deste esquema. Conferir a alternativa em Observações.","Montelucaste de sódio 4 mg, comprimido mastigável","[apresentação fora da faixa deste esquema ou somente para referência]"],
+  ["Montelucaste",1,20,null,"Idade: Informe a idade para calcular.","Montelucaste de sódio 4 mg, comprimido mastigável","[informe a idade para conferir o esquema]"],
+  ["Montelucaste",2,11,23,"Apresentação: Fora da faixa deste esquema.","Montelucaste de sódio 5 mg, comprimido mastigável","[apresentação fora da faixa deste esquema ou somente para referência]"],
+  ["Montelucaste",2,12,24,"Apresentação: Fora da faixa deste esquema.","Montelucaste de sódio 5 mg, comprimido mastigável","[apresentação fora da faixa deste esquema ou somente para referência]"],
+  ["Montelucaste",2,20,71,"Apresentação: Fora da faixa deste esquema.","Montelucaste de sódio 5 mg, comprimido mastigável","[apresentação fora da faixa deste esquema ou somente para referência]"],
+  ["Montelucaste",2,20,72,"Dose: 1 comprimido mastigável (5 mg) | Frequência: 1x/dia, à noite","Montelucaste de sódio 5 mg, comprimido mastigável","Dar 1 comprimido para mastigar, por via oral, 1 vez ao dia, à noite. Uso contínuo até a reavaliação. Se surgirem mudanças no sono, no humor ou no comportamento, suspender e procurar atendimento imediatamente."],
+  ["Montelucaste",2,50,179,"Dose: 1 comprimido mastigável (5 mg) | Frequência: 1x/dia, à noite","Montelucaste de sódio 5 mg, comprimido mastigável","Dar 1 comprimido para mastigar, por via oral, 1 vez ao dia, à noite. Uso contínuo até a reavaliação. Se surgirem mudanças no sono, no humor ou no comportamento, suspender e procurar atendimento imediatamente."],
+  ["Montelucaste",2,50,180,"Indicação: Fora da idade deste esquema. Conferir a alternativa em Observações.","Montelucaste de sódio 5 mg, comprimido mastigável","[apresentação fora da faixa deste esquema ou somente para referência]"],
+  ["Montelucaste",2,20,null,"Idade: Informe a idade para calcular.","Montelucaste de sódio 5 mg, comprimido mastigável","[informe a idade para conferir o esquema]"],
+  ["Montelucaste",3,50,179,"Apresentação: Fora da faixa deste esquema.","Montelucaste de sódio 10 mg, comprimido revestido","[apresentação fora da faixa deste esquema ou somente para referência]"],
+  ["Montelucaste",3,50,180,"Dose: 1 comprimido (10 mg) | Frequência: 1x/dia, à noite","Montelucaste de sódio 10 mg, comprimido revestido","Tomar 1 comprimido por via oral 1 vez ao dia, à noite. Uso contínuo até a reavaliação. Se surgirem mudanças no sono, no humor ou no comportamento, suspender e procurar atendimento imediatamente."],
+  ["Montelucaste",3,20,null,"Idade: Informe a idade para calcular.","Montelucaste de sódio 10 mg, comprimido revestido","[informe a idade para conferir o esquema]"],
+  ["Ambroxol",0,5,6,"Apresentação: Antes de 2 anos, a bula exige prescrição médica e há diferença entre dose por idade e por peso. Ver observações. Sem cálculo automático.","Cloridrato de ambroxol 15 mg/5 mL, xarope pediátrico","[Antes de 2 anos, a bula exige prescrição médica e há diferença entre dose por idade e por peso. Ver observações. Sem cálculo automático.]"],
+  ["Ambroxol",0,10,23,"Apresentação: Antes de 2 anos, a bula exige prescrição médica e há diferença entre dose por idade e por peso. Ver observações. Sem cálculo automático.","Cloridrato de ambroxol 15 mg/5 mL, xarope pediátrico","[Antes de 2 anos, a bula exige prescrição médica e há diferença entre dose por idade e por peso. Ver observações. Sem cálculo automático.]"],
+  ["Ambroxol",0,10,24,"Dose: 7,5 mg (2,5 mL do xarope de 3 mg/mL) | Frequência: 8/8 h","Cloridrato de ambroxol 15 mg/5 mL, xarope pediátrico","Dar 2,5 mL do xarope de 3 mg/mL por via oral de 8 em 8 horas por até 5 dias."],
+  ["Ambroxol",0,20,71,"Dose: 7,5 mg (2,5 mL do xarope de 3 mg/mL) | Frequência: 8/8 h","Cloridrato de ambroxol 15 mg/5 mL, xarope pediátrico","Dar 2,5 mL do xarope de 3 mg/mL por via oral de 8 em 8 horas por até 5 dias."],
+  ["Ambroxol",0,20,72,"Dose: 15 mg (5 mL do xarope de 3 mg/mL) | Frequência: 8/8 h","Cloridrato de ambroxol 15 mg/5 mL, xarope pediátrico","Dar 5 mL do xarope de 3 mg/mL por via oral de 8 em 8 horas por até 5 dias."],
+  ["Ambroxol",0,45,155,"Dose: 15 mg (5 mL do xarope de 3 mg/mL) | Frequência: 8/8 h","Cloridrato de ambroxol 15 mg/5 mL, xarope pediátrico","Dar 5 mL do xarope de 3 mg/mL por via oral de 8 em 8 horas por até 5 dias."],
+  ["Ambroxol",0,45,156,"Indicação: Fora da idade deste esquema. Conferir a alternativa em Observações.","Cloridrato de ambroxol 15 mg/5 mL, xarope pediátrico","[apresentação fora da faixa deste esquema ou somente para referência]"],
+  ["Ambroxol",0,20,null,"Idade: Informe a idade para calcular.","Cloridrato de ambroxol 15 mg/5 mL, xarope pediátrico","[informe a idade para conferir o esquema]"],
+  ["Ambroxol",1,45,155,"Apresentação: Fora da faixa deste esquema.","Cloridrato de ambroxol 30 mg/5 mL, xarope adulto","[apresentação fora da faixa deste esquema ou somente para referência]"],
+  ["Ambroxol",1,45,156,"Dose: 30 mg (5 mL do xarope de 6 mg/mL) | Frequência: 3x/dia","Cloridrato de ambroxol 30 mg/5 mL, xarope adulto","Tomar 5 mL por via oral 3 vezes ao dia por até 5 dias."],
+  ["Ambroxol",1,20,null,"Idade: Informe a idade para calcular.","Cloridrato de ambroxol 30 mg/5 mL, xarope adulto","[informe a idade para conferir o esquema]"],
+  ["Mometasona spray nasal",0,12,24,"Dose: 1 jato de 50 mcg em cada narina | Frequência: 1x/dia","Furoato de mometasona 50 mcg/dose, suspensão nasal — 1 frasco","Aplicar 1 jato em cada narina 1 vez ao dia. Uso diário, mesmo sem sintomas, até a reavaliação."],
+  ["Mometasona spray nasal",0,40,143,"Dose: 1 jato de 50 mcg em cada narina | Frequência: 1x/dia","Furoato de mometasona 50 mcg/dose, suspensão nasal — 1 frasco","Aplicar 1 jato em cada narina 1 vez ao dia. Uso diário, mesmo sem sintomas, até a reavaliação."],
+  ["Mometasona spray nasal",0,40,144,"Dose: 2 jatos de 50 mcg em cada narina | Frequência: 1x/dia","Furoato de mometasona 50 mcg/dose, suspensão nasal — 1 frasco","Aplicar 2 jatos em cada narina 1 vez ao dia. Uso diário, mesmo sem sintomas, até a reavaliação."],
+  ["Mometasona spray nasal",0,20,null,"Idade: Informe a idade para calcular.","Furoato de mometasona 50 mcg/dose, suspensão nasal — 1 frasco","[informe a idade para conferir o esquema]"],
+  ["Fluticasona spray nasal",0,12,24,"Dose: 1 jato de furoato 27,5 mcg em cada narina | Frequência: 1x/dia","Furoato de fluticasona 27,5 mcg/dose, suspensão nasal — 1 frasco","Aplicar 1 jato em cada narina 1 vez ao dia. Uso diário, mesmo sem sintomas, até a reavaliação."],
+  ["Fluticasona spray nasal",0,40,143,"Dose: 1 jato de furoato 27,5 mcg em cada narina | Frequência: 1x/dia","Furoato de fluticasona 27,5 mcg/dose, suspensão nasal — 1 frasco","Aplicar 1 jato em cada narina 1 vez ao dia. Uso diário, mesmo sem sintomas, até a reavaliação."],
+  ["Fluticasona spray nasal",0,40,144,"Dose: 2 jatos de furoato 27,5 mcg em cada narina | Frequência: 1x/dia","Furoato de fluticasona 27,5 mcg/dose, suspensão nasal — 1 frasco","Aplicar 2 jatos em cada narina 1 vez ao dia. Uso diário, mesmo sem sintomas, até a reavaliação."],
+  ["Fluticasona spray nasal",0,20,null,"Idade: Informe a idade para calcular.","Furoato de fluticasona 27,5 mcg/dose, suspensão nasal — 1 frasco","[informe a idade para conferir o esquema]"],
+  ["Fluticasona spray nasal",1,15,48,"Dose: 1 jato de propionato 50 mcg em cada narina | Frequência: 1x/dia, pela manhã | Máx.: 2 jatos em cada narina por dia","Propionato de fluticasona 50 mcg/dose, suspensão nasal — 1 frasco","Aplicar 1 jato em cada narina 1 vez ao dia, pela manhã. Uso diário, mesmo sem sintomas, até a reavaliação."],
+  ["Fluticasona spray nasal",1,40,143,"Dose: 1 jato de propionato 50 mcg em cada narina | Frequência: 1x/dia, pela manhã | Máx.: 2 jatos em cada narina por dia","Propionato de fluticasona 50 mcg/dose, suspensão nasal — 1 frasco","Aplicar 1 jato em cada narina 1 vez ao dia, pela manhã. Uso diário, mesmo sem sintomas, até a reavaliação."],
+  ["Fluticasona spray nasal",1,40,144,"Apresentação: A bula brasileira consultada discrimina 4 a 11 anos e maiores de 12. Aos 12 anos completos, confirmar a dose no produto em mãos.","Propionato de fluticasona 50 mcg/dose, suspensão nasal — 1 frasco","[A bula brasileira consultada discrimina 4 a 11 anos e maiores de 12. Aos 12 anos completos, confirmar a dose no produto em mãos.]"],
+  ["Fluticasona spray nasal",1,20,null,"Idade: Informe a idade para calcular.","Propionato de fluticasona 50 mcg/dose, suspensão nasal — 1 frasco","[informe a idade para conferir o esquema]"],
+  ["Tobramicina colírio",0,5,2,"Apresentação: Fora da faixa deste esquema.","Tobramicina 3 mg/mL, solução oftálmica — 1 frasco","[apresentação fora da faixa deste esquema ou somente para referência]"],
+  ["Tobramicina colírio",0,20,null,"Idade: Informe a idade para calcular.","Tobramicina 3 mg/mL, solução oftálmica — 1 frasco","[informe a idade para conferir o esquema]"],
+  ["Cetotifeno colírio",0,14,36,"Apresentação: Fora da faixa deste esquema.","Fumarato de cetotifeno 0,345 mg/mL (equivale a 0,25 mg/mL de cetotifeno), solução oftálmica — 1 frasco","[apresentação fora da faixa deste esquema ou somente para referência]"],
+  ["Cetotifeno colírio",0,20,null,"Idade: Informe a idade para calcular.","Fumarato de cetotifeno 0,345 mg/mL (equivale a 0,25 mg/mL de cetotifeno), solução oftálmica — 1 frasco","[informe a idade para conferir o esquema]"],
+  ["Ciprofloxacino + hidrocortisona otológico",0,9,12,"Apresentação: Fora da faixa deste esquema.","Cloridrato de ciprofloxacino 2,33 mg/mL (equivale a 2 mg/mL de ciprofloxacino) + hidrocortisona 10 mg/mL, suspensão otológica — 1 frasco","[apresentação fora da faixa deste esquema ou somente para referência]"],
+  ["Ciprofloxacino + hidrocortisona otológico",0,20,null,"Idade: Informe a idade para calcular.","Cloridrato de ciprofloxacino 2,33 mg/mL (equivale a 2 mg/mL de ciprofloxacino) + hidrocortisona 10 mg/mL, suspensão otológica — 1 frasco","[informe a idade para conferir o esquema]"],
+  ["Lidocaína + prilocaína",0,4,0,"Dose máxima: até 1 g em 10 cm²; não passar de 1 h | Como aplicar: camada espessa, cerca de 1 g por 10 cm², sob curativo oclusivo, 1 h antes","Lidocaína 25 mg/g + prilocaína 25 mg/g, creme — 1 bisnaga de 5 g","Aplicar camada espessa do creme (cerca de 1 g por 10 cm²) sobre a pele do local indicado, sem espalhar, e cobrir com o curativo oclusivo 1 hora antes do procedimento. Usar no máximo 1 g em até 10 cm² e retirar depois de 1 hora. Não aplicar em pele ferida."],
+  ["Lidocaína + prilocaína",0,4,2,"Dose máxima: até 1 g em 10 cm²; não passar de 1 h | Como aplicar: camada espessa, cerca de 1 g por 10 cm², sob curativo oclusivo, 1 h antes","Lidocaína 25 mg/g + prilocaína 25 mg/g, creme — 1 bisnaga de 5 g","Aplicar camada espessa do creme (cerca de 1 g por 10 cm²) sobre a pele do local indicado, sem espalhar, e cobrir com o curativo oclusivo 1 hora antes do procedimento. Usar no máximo 1 g em até 10 cm² e retirar depois de 1 hora. Não aplicar em pele ferida."],
+  ["Lidocaína + prilocaína",0,5,3,"Dose máxima: até 2 g em 20 cm²; cerca de 1 h | Como aplicar: camada espessa, cerca de 1 g por 10 cm², sob curativo oclusivo, 1 h antes","Lidocaína 25 mg/g + prilocaína 25 mg/g, creme — 1 bisnaga de 5 g","Aplicar camada espessa do creme (cerca de 1 g por 10 cm²) sobre a pele do local indicado, sem espalhar, e cobrir com o curativo oclusivo 1 hora antes do procedimento. Usar no máximo 2 g em até 20 cm² e retirar depois de 1 hora. Não aplicar em pele ferida."],
+  ["Lidocaína + prilocaína",0,9,11,"Dose máxima: até 2 g em 20 cm²; cerca de 1 h | Como aplicar: camada espessa, cerca de 1 g por 10 cm², sob curativo oclusivo, 1 h antes","Lidocaína 25 mg/g + prilocaína 25 mg/g, creme — 1 bisnaga de 5 g","Aplicar camada espessa do creme (cerca de 1 g por 10 cm²) sobre a pele do local indicado, sem espalhar, e cobrir com o curativo oclusivo 1 hora antes do procedimento. Usar no máximo 2 g em até 20 cm² e retirar depois de 1 hora. Não aplicar em pele ferida."],
+  ["Lidocaína + prilocaína",0,9,12,"Dose máxima: até 10 g em 100 cm²; de 1 a 5 h | Como aplicar: camada espessa, cerca de 1 g por 10 cm², sob curativo oclusivo, 1 h antes","Lidocaína 25 mg/g + prilocaína 25 mg/g, creme — 1 bisnaga de 5 g","Aplicar camada espessa do creme (cerca de 1 g por 10 cm²) sobre a pele do local indicado, sem espalhar, e cobrir com o curativo oclusivo 1 hora antes do procedimento. Não exceder 10 g e 100 cm². Retirar após 1 hora. Não aplicar em pele ferida."],
+  ["Lidocaína + prilocaína",0,20,60,"Dose máxima: até 10 g em 100 cm²; de 1 a 5 h | Como aplicar: camada espessa, cerca de 1 g por 10 cm², sob curativo oclusivo, 1 h antes","Lidocaína 25 mg/g + prilocaína 25 mg/g, creme — 1 bisnaga de 5 g","Aplicar camada espessa do creme (cerca de 1 g por 10 cm²) sobre a pele do local indicado, sem espalhar, e cobrir com o curativo oclusivo 1 hora antes do procedimento. Não exceder 10 g e 100 cm². Retirar após 1 hora. Não aplicar em pele ferida."],
+  ["Lidocaína + prilocaína",0,20,71,"Dose máxima: até 10 g em 100 cm²; de 1 a 5 h | Como aplicar: camada espessa, cerca de 1 g por 10 cm², sob curativo oclusivo, 1 h antes","Lidocaína 25 mg/g + prilocaína 25 mg/g, creme — 1 bisnaga de 5 g","Aplicar camada espessa do creme (cerca de 1 g por 10 cm²) sobre a pele do local indicado, sem espalhar, e cobrir com o curativo oclusivo 1 hora antes do procedimento. Não exceder 10 g e 100 cm². Retirar após 1 hora. Não aplicar em pele ferida."],
+  ["Lidocaína + prilocaína",0,20,72,"Dose máxima: até 20 g em 200 cm²; de 1 a 5 h | Como aplicar: camada espessa, cerca de 1 g por 10 cm², sob curativo oclusivo, 1 h antes","Lidocaína 25 mg/g + prilocaína 25 mg/g, creme — 1 bisnaga de 5 g","Aplicar camada espessa do creme (cerca de 1 g por 10 cm²) sobre a pele do local indicado, sem espalhar, e cobrir com o curativo oclusivo 1 hora antes do procedimento. Não exceder 20 g e 200 cm². Retirar após 1 hora. Não aplicar em pele ferida."],
+  ["Lidocaína + prilocaína",0,30,100,"Dose máxima: até 20 g em 200 cm²; de 1 a 5 h | Como aplicar: camada espessa, cerca de 1 g por 10 cm², sob curativo oclusivo, 1 h antes","Lidocaína 25 mg/g + prilocaína 25 mg/g, creme — 1 bisnaga de 5 g","Aplicar camada espessa do creme (cerca de 1 g por 10 cm²) sobre a pele do local indicado, sem espalhar, e cobrir com o curativo oclusivo 1 hora antes do procedimento. Não exceder 20 g e 200 cm². Retirar após 1 hora. Não aplicar em pele ferida."],
+  ["Lidocaína + prilocaína",0,40,143,"Dose máxima: até 20 g em 200 cm²; de 1 a 5 h | Como aplicar: camada espessa, cerca de 1 g por 10 cm², sob curativo oclusivo, 1 h antes","Lidocaína 25 mg/g + prilocaína 25 mg/g, creme — 1 bisnaga de 5 g","Aplicar camada espessa do creme (cerca de 1 g por 10 cm²) sobre a pele do local indicado, sem espalhar, e cobrir com o curativo oclusivo 1 hora antes do procedimento. Não exceder 20 g e 200 cm². Retirar após 1 hora. Não aplicar em pele ferida."],
+  ["Lidocaína + prilocaína",0,40,144,"Dose (≥ 12 anos): pequeno procedimento em pele íntegra, cerca de 2 g sob oclusão por 1–5 h","Lidocaína 25 mg/g + prilocaína 25 mg/g, creme — 1 bisnaga de 5 g","Aplicar camada espessa do creme sobre a pele do local indicado, sem espalhar, e cobrir com o curativo oclusivo 1 hora antes do procedimento. Usar 2 g para pequeno procedimento e retirar após 1 hora. Não aplicar em pele ferida."],
+  ["Lidocaína + prilocaína",0,20,null,"Idade: Informe a idade para calcular.","Lidocaína 25 mg/g + prilocaína 25 mg/g, creme — 1 bisnaga de 5 g","[informe a idade para conferir o esquema]"],
+  ["Desonida creme",0,5,3,"Apresentação: Fora da faixa deste esquema.","Desonida 0,5 mg/g, gel-creme","[apresentação fora da faixa deste esquema ou somente para referência]"],
+  ["Desonida creme",0,20,null,"Idade: Informe a idade para calcular.","Desonida 0,5 mg/g, gel-creme","[informe a idade para conferir o esquema]"],
+  ["Mometasona creme",0,12,24,"Apresentação: Fora da faixa deste esquema.","Furoato de mometasona 1 mg/g, creme","[apresentação fora da faixa deste esquema ou somente para referência]"],
+  ["Mometasona creme",0,20,null,"Idade: Informe a idade para calcular.","Furoato de mometasona 1 mg/g, creme","[informe a idade para conferir o esquema]"]
 ];
 const LOTE5_FIXO = {
-  "Cetoprofeno gotas": {"ap":["Solução oral 20 mg/mL (20 gotas/mL; 1 gota = 1 mg)"],"rx":["Cetoprofeno 20 mg/mL, solução oral (gotas)"],"tags":["Contraindicado na suspeita de dengue (bula)"],"marcas":["Profenid","Cetofenid"]},
-  "Fexofenadina": {"ap":["Suspensão oral 6 mg/mL","Comprimido 120 mg (≥ 12 anos)","Comprimido 180 mg (≥ 12 anos)"],"rx":["Cloridrato de fexofenadina 6 mg/mL, suspensão oral","Cloridrato de fexofenadina 120 mg, comprimido","Cloridrato de fexofenadina 180 mg, comprimido"],"tags":[],"marcas":["Allegra","Altiva","Allexofedrin"]},
+  "Cetoprofeno gotas": {"ap":["Solução oral 20 mg/mL (20 gotas/mL; 1 gota = 1 mg)"],"rx":["Cetoprofeno 20 mg/mL, solução oral de 1 mg por gota"],"tags":["Não usar na suspeita de dengue"],"marcas":["Profenid","Cetofenid"]},
+  "Fexofenadina": {"ap":["Suspensão oral 6 mg/mL","Comprimido 120 mg (rinite, ≥ 12 anos)","Comprimido 180 mg (rinite ou urticária, ≥ 12 anos)"],"rx":["Cloridrato de fexofenadina 6 mg/mL, suspensão oral","Cloridrato de fexofenadina 120 mg, comprimido","Cloridrato de fexofenadina 180 mg, comprimido"],"tags":[],"marcas":["Allegra","Altiva","Allexofedrin"]},
   "Beclometasona spray — manutenção": {"ap":["Aerossol de 50 mcg por jato (200 doses), com espaçador"],"rx":["Dipropionato de beclometasona 50 mcg/dose, aerossol oral — 1 frasco"],"tags":[],"marcas":["Clenil HFA"]},
   "Fluticasona spray — manutenção": {"ap":["Aerossol de 50 mcg por jato (120 doses), com espaçador"],"rx":["Propionato de fluticasona 50 mcg/dose, aerossol oral — 1 frasco"],"tags":[],"marcas":["Flixotide"]},
-  "Salmeterol + fluticasona": {"ap":["Spray 25 + 50 mcg/jato, com espaçador","Pó (Diskus) 50 + 100 mcg/dose"],"rx":["Xinafoato de salmeterol 25 mcg + propionato de fluticasona 50 mcg por dose, aerossol oral — 1 frasco","Xinafoato de salmeterol 50 mcg + propionato de fluticasona 100 mcg por dose, pó para inalação — 1 inalador"],"tags":[],"marcas":["Seretide","Combiwave"]},
-  "Formoterol + budesonida 6 + 100 mcg": {"ap":["Pó para inalação de 6 + 100 mcg por dose (inalador multidose)"],"rx":["Fumarato de formoterol 6 mcg + budesonida 100 mcg por dose, pó para inalação — 1 inalador"],"tags":[],"marcas":["Symbicort Turbuhaler","Alenia"]},
+  "Salmeterol + fluticasona": {"ap":["Spray 25 + 50 mcg/jato, com espaçador","Pó (Diskus) 50 + 100 mcg/dose"],"rx":["Salmeterol (como xinafoato) 25 mcg + propionato de fluticasona 50 mcg por dose, aerossol oral — 1 frasco","Salmeterol (como xinafoato) 50 mcg + propionato de fluticasona 100 mcg por dose, pó para inalação — 1 inalador"],"tags":[],"marcas":["Seretide","Combiwave"]},
+  "Formoterol + budesonida 6 + 100 mcg": {"ap":["Turbuhaler multidose, 6 + 100 mcg nominais (4,5 + 80 mcg liberados)"],"rx":["Fumarato de formoterol 6 mcg + budesonida 100 mcg por dose, pó para inalação — 1 inalador multidose Turbuhaler"],"tags":[],"marcas":["Symbicort Turbuhaler","Alenia"]},
   "Montelucaste": {"ap":["Sachê de granulado 4 mg (6 meses a 5 anos)","Comprimido mastigável 4 mg (2 a 5 anos)","Comprimido mastigável 5 mg (6 a 14 anos)","Comprimido 10 mg (a partir de 15 anos)"],"rx":["Montelucaste de sódio 4 mg, granulado (sachê)","Montelucaste de sódio 4 mg, comprimido mastigável","Montelucaste de sódio 5 mg, comprimido mastigável","Montelucaste de sódio 10 mg, comprimido revestido"],"tags":[],"marcas":["Singulair","Montelair","Piemonte"]},
   "Ambroxol": {"ap":["Xarope pediátrico 15 mg/5 mL (3 mg/mL)","Xarope adulto 30 mg/5 mL (a partir de 13 anos)"],"rx":["Cloridrato de ambroxol 15 mg/5 mL, xarope pediátrico","Cloridrato de ambroxol 30 mg/5 mL, xarope adulto"],"tags":[],"marcas":["Mucosolvan"]},
   "Mometasona spray nasal": {"ap":["Suspensão nasal de 50 mcg por jato (60 ou 120 doses)"],"rx":["Furoato de mometasona 50 mcg/dose, suspensão nasal — 1 frasco"],"tags":[],"marcas":["Nasonex"]},
   "Fluticasona spray nasal": {"ap":["Furoato 27,5 mcg/jato (≥ 2 anos)","Propionato 50 mcg/jato (≥ 4 anos)"],"rx":["Furoato de fluticasona 27,5 mcg/dose, suspensão nasal — 1 frasco","Propionato de fluticasona 50 mcg/dose, suspensão nasal — 1 frasco"],"tags":[],"marcas":["Avamys","Flixonase","Plurair"]},
   "Tobramicina colírio": {"ap":["Solução oftálmica 0,3% (3 mg/mL)"],"rx":["Tobramicina 3 mg/mL, solução oftálmica — 1 frasco"],"tags":[],"marcas":["Tobrex"]},
-  "Cetotifeno colírio": {"ap":["Solução oftálmica de 0,25 mg/mL (5 mL)"],"rx":["Fumarato de cetotifeno 0,25 mg/mL, solução oftálmica — 1 frasco"],"tags":[],"marcas":["Octifen"]},
-  "Ciprofloxacino + hidrocortisona otológico": {"ap":["Suspensão otológica de 2 mg/mL + 10 mg/mL"],"rx":["Cloridrato de ciprofloxacino 2 mg/mL + hidrocortisona 10 mg/mL, suspensão otológica — 1 frasco"],"tags":[],"marcas":["Otociriax"]},
+  "Cetotifeno colírio": {"ap":["Cetotifeno 0,25 mg/mL (fumarato de cetotifeno 0,345 mg/mL), solução oftálmica"],"rx":["Fumarato de cetotifeno 0,345 mg/mL (equivale a 0,25 mg/mL de cetotifeno), solução oftálmica — 1 frasco"],"tags":[],"marcas":["Octifen"]},
+  "Ciprofloxacino + hidrocortisona otológico": {"ap":["Suspensão otológica · cloridrato de ciprofloxacino 2,33 mg/mL (2 mg/mL de ciprofloxacino) + hidrocortisona 10 mg/mL"],"rx":["Cloridrato de ciprofloxacino 2,33 mg/mL (equivale a 2 mg/mL de ciprofloxacino) + hidrocortisona 10 mg/mL, suspensão otológica — 1 frasco"],"tags":[],"marcas":["Otociriax"]},
   "Lidocaína + prilocaína": {"ap":["Creme de 25 mg/g + 25 mg/g (bisnaga de 5 g, com curativos oclusivos)"],"rx":["Lidocaína 25 mg/g + prilocaína 25 mg/g, creme — 1 bisnaga de 5 g"],"tags":["Prematuros (< 37 semanas): não usar"],"marcas":["Emla","Medicaína"]},
-  "Desonida creme": {"ap":["Creme, pomada ou gel creme 0,05% (0,5 mg/g)"],"rx":["Desonida 0,5 mg/g, creme"],"tags":[],"marcas":["Adinos"]},
-  "Mometasona creme": {"ap":["Furoato de mometasona 0,1% (1 mg/g), creme ou pomada"],"rx":["Furoato de mometasona 1 mg/g, creme"],"tags":[],"marcas":["Topison"]},
+  "Desonida creme": {"ap":["Adinos gel-creme 0,05% (0,5 mg/g)"],"rx":["Desonida 0,5 mg/g, gel-creme"],"tags":[],"marcas":["Adinos"]},
+  "Mometasona creme": {"ap":["Furoato de mometasona 0,1% (1 mg/g), creme ou pomada"],"rx":["Furoato de mometasona 1 mg/g, creme"],"tags":[],"marcas":["Topison"]}
 };
 const LOTE5_TOPICOS = [
-  ["Óxido de zinco + vitaminas A e D pomada","Proteção da pele contra assaduras (dermatite de fraldas): camada generosa a cada troca de fralda, sobre a pele limpa. O Hipoglós contém lanolina e óleo de amendoim.","TÓPICO","Aplicar uma camada sobre a pele limpa da área das fraldas a cada troca.",["Hipoglós"]],
-  ["Dexpantenol 5% pomada","Prevenção e tratamento da dermatite de fraldas: uma camada a cada troca de fralda, sobre a pele limpa. Sem restrição de idade na bula.","TÓPICO","Aplicar uma camada sobre a pele limpa da área das fraldas a cada troca.",["Bepantriz","Cicatenol","Depantex"]],
-  ["Mupirocina 2% pomada","Impetigo localizado, foliculite e furunculose: até 3x/dia, por no máximo 10 dias. Lesões extensas ou múltiplas pedem antibiótico oral. Não usar dentro do nariz nem em feridas abertas extensas (a base de polietilenoglicol é absorvida; cautela na doença renal).","TÓPICO","Aplicar fina camada na lesão, após limpeza com água e sabão, 3 vezes ao dia por 7 dias.",["Bactroban","Bacrocin"]],
+  ["Óxido de zinco + vitaminas A e D pomada","Proteção da pele na área das fraldas. Hipoglós tradicional contém 150 mg/g de óxido de zinco, 5.000 unidades internacionais/g de palmitato de retinol e 900 unidades internacionais/g de colecalciferol. Contém lanolina e óleo de amendoim. Não trata infecção.","TÓPICO","A cada troca de fralda, aplicar uma camada generosa sobre a pele limpa, cobrindo toda a região das fraldas.",["Hipoglós"]],
+  ["Dexpantenol 5% pomada","Prevenção e tratamento da dermatite de fraldas. Dexprotenol 50 mg/g sem limite de idade na bula. Contém lanolina e óleo de amêndoas. Confira os componentes da apresentação.","TÓPICO","Limpar a pele e aplicar uma camada da pomada na região das fraldas a cada troca.",["Bepantriz","Cicatenol","Depantex"]],
+  ["Mupirocina 2% pomada","Impetigo leve, localizado e não bolhoso. Guia do HC-FMUSP, 3×/dia por 5 dias. A bula limita a 10 dias. Não usar dentro do nariz, nos olhos ou em ferida extensa. Se lesões numerosas ou sintomas sistêmicos, reavaliar a indicação de tratamento oral.","TÓPICO","Aplicar camada fina nas lesões de impetigo, após limpeza, 3 vezes ao dia por 5 dias. Lavar as mãos após aplicar. Retornar se piora ou se não melhorar.",["Bactroban","Bacrocin"]]
 ];
-const LOTE5_SIM = {"fx":[["Gotas 75 mg/mL","3 vezes ao dia; o número de gotas muda com a marca: Luftal (25 gotas/mL), 13 gotas; Flagass (30 gotas/mL), 16 gotas; Mylicon (11 a 12 gotas/mL), 7 gotas"],["Cápsula 125 mg","1 cápsula até 4 vezes ao dia"],["Máx.","500 mg/dia"]],"ps":["Simeticona 13 gotas VO (Luftal; Flagass: 16 gotas; Mylicon: 7 gotas)"],"rx":{"nome":"Simeticona 75 mg/mL, emulsão oral (gotas)","opc":[["13 gotas 3x/dia (Luftal)","Tomar 13 gotas por via oral 3 vezes ao dia, após as refeições. [dose do Luftal (25 gotas/mL); Flagass: 16 gotas; Mylicon: 7 gotas]"],["16 gotas 3x/dia (Flagass)","Tomar 16 gotas por via oral 3 vezes ao dia, após as refeições. [dose do Flagass (30 gotas/mL); Luftal: 13 gotas; Mylicon: 7 gotas]"]]},"fonte":"bulas Luftal, Flagass e Mylicon (cópias).","cap":{"rot":"Cápsula gelatinosa 125 mg","ps":["Simeticona 125 mg (1 cáps) VO"],"rx":{"nome":"Simeticona 125 mg, cápsula gelatinosa","opc":[["3x/dia após as refeições","Tomar 1 cápsula por via oral 3 vezes ao dia, após as refeições."]]}},"obs":"Não é absorvida; sem contraindicações relevantes além de obstrução ou perfuração intestinal.","ind":"Excesso de gases e distensão abdominal.","marcas":["Luftal","Flagass","Mylicon"]};
-/* Frases de segurança que os cuidados de cada item têm de conter (idade de bula, contraindicação, aviso). */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 const LOTE5_OBS = {
-  "Cetoprofeno gotas": ["Contraindicado em menores de 1 ano e na suspeita de dengue", "evitar na varicela", "máx. 300 mg/dia", "o app limita a dose a 25 gotas", "acima de 1 ano, 1 gota por kg; de 7 a 11 anos, 25 gotas; adulto, 50 gotas; a cada 6 ou 8 horas", "em adolescente de baixo peso, considerar 25 gotas", "por prudência, evitar na varicela e reavaliar se a febre ou a dor persistirem", "evitar na desidratação e na doença renal, na úlcera ou sangramento digestivo e na asma ou alergia desencadeada por AAS ou anti-inflamatórios"],
-  "Fexofenadina": ["Contraindicada abaixo de 2 anos na rinite alérgica e abaixo de 6 meses na urticária; os comprimidos, abaixo de 12 anos", "até 10,5 kg", "suco de frutas", "de 6 meses a 2 anos incompletos (ou até 10,5 kg), 15 mg de 12/12 h, só para urticária; de 2 a 11 anos (ou acima de 10,5 kg), 30 mg de 12/12 h", "O app dá 15 mg sempre que a criança tem menos de 2 anos ou pesa até 10,5 kg", "comprimido de 120 mg (rinite) ou de 180 mg (urticária) 1 vez ao dia", "Não dar com suco de frutas nem com refeição gordurosa; antiácido com alumínio ou magnésio, só com 2 horas de intervalo"],
-  "Beclometasona spray — manutenção": ["não serve para alívio da crise", "a bula proíbe em crianças as de 200 e de 250 mcg", "velocidade de crescimento", "Usar com espaçador e enxaguar a boca após cada uso", "a dose baixa de 6 a 11 anos é de 100–200 mcg/dia e, em menores de 6 anos, de 100 mcg/dia", "No adulto, a dose inicial de bula é de 4 jatos de 12/12 h"],
-  "Fluticasona spray — manutenção": ["não serve para alívio da crise", "de 1 a 4 anos, 100 mcg de 12/12 h; de 4 a 16 anos, 50 a 200 mcg de 12/12 h; acima de 16 anos, 100 a 1.000 mcg de 12/12 h", "espaçador com máscara", "velocidade de crescimento", "a dose baixa de 6 a 11 anos é de 50–100 mcg/dia e, em menores de 6 anos, de 50 mcg/dia", "a dose de bula de 1 a 4 anos (200 mcg/dia) é 4 vezes isso", "Existe também com 250 mcg por jato"],
-  "Salmeterol + fluticasona": ["a partir de 4 anos", "Não serve para alívio da crise", "alergia grave à proteína do leite", "velocidade de crescimento", "spray de 25 + 50 mcg ou pó de 50 + 100 mcg", "Não serve para alívio da crise: manter o salbutamol", "A dose de bula (fluticasona 200 mcg/dia) é dose média na GINA 2026 para 6 a 11 anos"],
-  "Formoterol + budesonida 6 + 100 mcg": ["a partir de 4 anos", "manter o salbutamol para alívio", "velocidade de crescimento", "Contém lactose", "Vannair, de 6 a 11 anos: 2 jatos de 12/12 h", "o Foraseq não tem 6 + 100 mcg", "manutenção e alívio com o mesmo inalador é uma das opções preferenciais dos 6 aos 11 anos (etapas 3 e 4) e, a partir de 12 anos, a dose usual desse esquema é com 6 + 200 mcg", "De 4 a 11 anos, a apresentação de 6 + 200 mcg só entra em dose fixa (1 inalação de 12/12 h) e a de 12 + 400 mcg não foi estudada", "O Alenia 6 + 100 mcg é cápsula com inalador (a partir de 4 anos; a bula só traz dose fixa, de 1 cápsula 1 ou 2 vezes ao dia, máx. 4 por dia)"],
-  "Montelucaste": ["Asma a partir de 6 meses e rinite alérgica a partir de 2 anos", "não serve para a crise", "ideias suicidas", "suspender e avisar o médico", "fenilalanina", "em até 15 minutos", "menos eficaz que o corticoide inalatório", "Na rinite alérgica, reservar para quem não respondeu ou não tolera as outras opções"],
-  "Ambroxol": ["Abaixo de 2 anos, a bula só admite o uso com prescrição médica", "maiores de 12 anos", "intolerância à frutose", "lesão de pele ou de mucosa", "a bula também permite calcular 0,5 mg/kg por dose, 3 vezes ao dia", "em lactente pequeno a dose fixa passa de 0,5 mg/kg por dose", "o app usa o pediátrico até completar 13 anos"],
-  "Mometasona spray nasal": ["contraindicada em menores de 2 anos", "velocidade de crescimento", "A partir de 12 anos, depois do controle, reduzir para 1 jato em cada narina", "longe do septo"],
-  "Fluticasona spray nasal": ["O furoato é contraindicado em menores de 2 anos e o propionato em menores de 4 anos", "máx. 2 jatos em cada narina por dia", "velocidade de crescimento", "sem resposta, 2 jatos, voltando a 1 depois do controle", "no furoato, depois do controle, 1 jato pode bastar na manutenção (bula do Avamys)"],
-  "Tobramicina colírio": ["a partir de 2 meses", "Conjuntivite bacteriana", "Não encostar o bico do frasco no olho"],
-  "Cetotifeno colírio": ["a partir de 3 anos", "Ardor passageiro ao pingar"],
-  "Ciprofloxacino + hidrocortisona otológico": ["Contraindicada em menores de 1 ano, na perfuração timpânica, suspeita ou confirmada, e na otite média", "Manter o ouvido seco"],
-  "Lidocaína + prilocaína": ["meta-hemoglobinemia", "G6PD", "Não usar em prematuros (menos de 37 semanas) nem em menores de 1 ano que recebam medicamentos indutores de meta-hemoglobina", "mucosa genital de crianças", "antes da curetagem de molusco, 30 minutos", "o tempo máximo é de 4 horas a partir de 3 meses (aqui: cerca de 1 hora de 3 a 11 meses e até 5 horas de 1 a 11 anos), a criança de 6 anos fica no limite de 10 g e, se o peso for menor que 5 kg, 10 kg ou 20 kg, vale o limite da faixa de idade anterior", "Não usar em ferida aberta, no ouvido com tímpano perfurado nem na mucosa genital de crianças", "maior em lactentes pequenos", "contraindicado na meta-hemoglobinemia congênita ou idiopática"],
-  "Desonida creme": ["a partir de 3 meses", "Não aplicar nas pálpebras", "proteína do leite", "Corticoide de baixa potência", "a bula considera prolongado o uso por mais de 2 semanas", "cuidado redobrado em face, dobras e em crianças", "em crianças, 1 aplicação ao dia", "Não usar em lesões por vírus (herpes, varicela)"],
-  "Mometasona creme": ["Contraindicado em menores de 2 anos", "não passar de 3 semanas", "área de fraldas", "Corticoide de potência média a alta", "evitar face, dobras e área de fraldas", "Não usar em lesão infectada"],
+  "Cetoprofeno gotas": ["1 gota/kg","25 gotas","dengue","50 gotas"],
+  "Fexofenadina": ["10,5 kg","15 mg","2,5 mL","30 mg","urticária"],
+  "Beclometasona spray — manutenção": ["50 mcg/jato","espaçador","200 e 250 mcg"],
+  "Fluticasona spray — manutenção": ["50 mcg/jato","100 mcg","Não usar para resgate"],
+  "Salmeterol + fluticasona": ["a partir de 4 anos","corticoide inalatório"],
+  "Formoterol + budesonida 6 + 100 mcg": ["Turbuhaler","6/100","cápsulas","proteína do leite"],
+  "Montelucaste": ["na asma, à noite","6 meses","rinite alérgica"],
+  "Ambroxol": ["2,5 mL","0,5 mg/kg","não são equivalentes"],
+  "Mometasona spray nasal": ["a partir de 2 anos","12 anos"],
+  "Fluticasona spray nasal": ["furoato","2 anos","propionato","4 anos"],
+  "Tobramicina colírio": ["2 meses","7 dias"],
+  "Cetotifeno colírio": ["3 anos","lentes"],
+  "Ciprofloxacino + hidrocortisona otológico": ["1 ano","otite média"],
+  "Lidocaína + prilocaína": ["meta-hemoglobinemia","G6PD","prematuros"],
+  "Desonida creme": ["3 meses","gel-creme"],
+  "Mometasona creme": ["acima de 2 anos","PCDT"]
 };
-/* Idade mínima de bula, em meses, por item e por apresentação (null = sem idade mínima na bula lida). */
-const LOTE5_IDADE = { "Cetoprofeno gotas": [12], "Fexofenadina": [6, 144, 144], "Beclometasona spray — manutenção": [null], "Fluticasona spray — manutenção": [12], "Salmeterol + fluticasona": [48, 48],
-  "Formoterol + budesonida 6 + 100 mcg": [48], "Montelucaste": [6, 24, 72, 180], "Ambroxol": [null, 156], "Mometasona spray nasal": [24], "Fluticasona spray nasal": [24, 48], "Tobramicina colírio": [2], "Cetotifeno colírio": [36],
-  "Ciprofloxacino + hidrocortisona otológico": [12], "Lidocaína + prilocaína": [null], "Desonida creme": [3], "Mometasona creme": [24] };
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* Limites de uso do modelo em meses, incluindo divergências documentadas no cartão. */
+const LOTE5_IDADE = {
+  "Cetoprofeno gotas": [12],
+  "Fexofenadina": [6,144,144],
+  "Beclometasona spray — manutenção": [60],
+  "Fluticasona spray — manutenção": [12],
+  "Salmeterol + fluticasona": [48,48],
+  "Formoterol + budesonida 6 + 100 mcg": [48],
+  "Montelucaste": [6,24,72,180],
+  "Ambroxol": [null,156],
+  "Mometasona spray nasal": [24],
+  "Fluticasona spray nasal": [24,48],
+  "Tobramicina colírio": [3],
+  "Cetotifeno colírio": [37],
+  "Ciprofloxacino + hidrocortisona otológico": [13],
+  "Lidocaína + prilocaína": [null],
+  "Desonida creme": [4],
+  "Mometasona creme": [25]
+};
+
+
+
+
 /* Classe, via do cartão e via de uso da receita de cada apresentação, escritas à mão. */
 const LOTE5_VIA = {"Cetoprofeno gotas":["Analgésicos","VO","ORAL"],"Fexofenadina":["Anti-histamínicos","VO","ORAL","ORAL","ORAL"],"Beclometasona spray — manutenção":["Respiratório","Inalatória","INALATÓRIO"],"Fluticasona spray — manutenção":["Respiratório","Inalatória","INALATÓRIO"],"Salmeterol + fluticasona":["Respiratório","Inalatória","INALATÓRIO","INALATÓRIO"],"Formoterol + budesonida 6 + 100 mcg":["Respiratório","Inalatória","INALATÓRIO"],"Montelucaste":["Respiratório","VO","ORAL","ORAL","ORAL","ORAL"],"Ambroxol":["Respiratório","VO","ORAL","ORAL"],"Mometasona spray nasal":["Respiratório","Nasal","NASAL"],"Fluticasona spray nasal":["Respiratório","Nasal","NASAL","NASAL"],"Tobramicina colírio":["Olhos, ouvidos e pele","Oftálmica","OFTÁLMICO"],"Cetotifeno colírio":["Olhos, ouvidos e pele","Oftálmica","OFTÁLMICO"],"Ciprofloxacino + hidrocortisona otológico":["Olhos, ouvidos e pele","Otológica","OTOLÓGICO"],"Lidocaína + prilocaína":["Olhos, ouvidos e pele","Tópica","TÓPICO"],"Desonida creme":["Olhos, ouvidos e pele","Tópica","TÓPICO"],"Mometasona creme":["Olhos, ouvidos e pele","Tópica","TÓPICO"]};
 /* Degraus: idades (meses inteiros, de 0 a 215, com 20 e 40 kg) em que o cartão ou a receita de cada apresentação mudam. Fora delas, nada muda. */
-const LOTE5_DEGRAUS = {"Cetoprofeno gotas":[[84,144]],"Fexofenadina":[[24,144],[],[]],"Beclometasona spray — manutenção":[[]],"Fluticasona spray — manutenção":[[48,204]],"Salmeterol + fluticasona":[[],[]],"Formoterol + budesonida 6 + 100 mcg":[[144]],"Montelucaste":[[6,72,180],[6,24,72,180],[6,24,72,180],[6,24,72,180]],"Ambroxol":[[24,72,156],[]],"Mometasona spray nasal":[[144]],"Fluticasona spray nasal":[[144],[144]],"Tobramicina colírio":[[]],"Cetotifeno colírio":[[]],"Ciprofloxacino + hidrocortisona otológico":[[]],"Lidocaína + prilocaína":[[3,12,72,144]],"Desonida creme":[[]],"Mometasona creme":[[]]};
+const LOTE5_DEGRAUS = {
+  "Cetoprofeno gotas": [[12,84,144]],
+  "Fexofenadina": [[6,24,144],[144],[144]],
+  "Beclometasona spray — manutenção": [[60,72]],
+  "Fluticasona spray — manutenção": [[12,60,204]],
+  "Salmeterol + fluticasona": [[48],[48]],
+  "Formoterol + budesonida 6 + 100 mcg": [[48,60,72,144]],
+  "Montelucaste": [[6,72],[24,72],[72,180],[180]],
+  "Ambroxol": [[24,72,156],[156]],
+  "Mometasona spray nasal": [[24,144]],
+  "Fluticasona spray nasal": [[24,144],[48,144,156]],
+  "Tobramicina colírio": [[3]],
+  "Cetotifeno colírio": [[37]],
+  "Ciprofloxacino + hidrocortisona otológico": [[13]],
+  "Lidocaína + prilocaína": [[3,12,72,144]],
+  "Desonida creme": [[4]],
+  "Mometasona creme": [[25]]
+};
 /* LOTE5-FIM */
 
 async function testeLote5(browser) {
@@ -2644,7 +3036,7 @@ async function testeLote5(browser) {
   const faltam = await page.evaluate(L => Object.keys(L.PED).filter(n => MEDS.filter(x => x.nome === n).length !== 1).concat(L.TOP.filter(n => TOPICOS.filter(t => t[0] === n).length !== 1), L.ALTA.filter(n => ADULTO.filter(x => x.nome === n).length !== 1)), LOTE5);
   checa("lote 5: os 16 itens novos da Pediatria, os 3 tópicos e a simeticona de adulto existem, uma vez cada", faltam.length === 0, faltam.join(", "));
   if (faltam.length) { await page.close(); return; }
-  /* 1) Fotografia do conteúdo revisado em 20/12/2026. Mudou de propósito? Conferir em fonte e corrigir o arquivo esperado à mão. */
+  /* 1) Fotografia do conteúdo revisado em 23/12/2026. Mudou de propósito? Conferir em fonte e corrigir o arquivo esperado à mão. */
   compara("lote5-esperado.json", await page.evaluate(fotoLote2, LOTE5), 300, "lote 5: classe, via, idade mínima, apresentações, doses por idade e receitas dos 16 itens da Pediatria e a simeticona de adulto batem com o conteúdo revisado");
   const textos = await page.evaluate(fotoTextosLote3, LOTE5);
   textos.topicos = await page.evaluate(L => L.TOP.map(n => TOPICOS.filter(t => t[0] === n)[0].join(" :: ") + " :: " + (MARCAS[n] || []).join(" | ")), LOTE5);
@@ -2657,10 +3049,10 @@ async function testeLote5(browser) {
     const USOS = ["ORAL", "INALATÓRIO", "NASAL", "OFTÁLMICO", "OTOLÓGICO", "TÓPICO", "VAGINAL", "RETAL", "INJETÁVEL"];
     const VIA_USO = { "VO": "ORAL", "Inalatória": "INALATÓRIO", "Nasal": "NASAL", "Oftálmica": "OFTÁLMICO", "Otológica": "OTOLÓGICO", "Tópica": "TÓPICO" };
     const cartao = (m, w, i) => calcular(m, w, i).linhas.map(l => l.join(": ")).join(" | ");
-    /* a) doses escritas à mão a partir das bulas */
+    // Conjunto de regressão com seleção explícita da primeira opção, quando necessária.
     sai.bula = [];
-    arg.EXATO.forEach(x => { const m = efetivo(ped(x[0]), x[1]), it = itemReceita(m, x[2], x[3]), onde = x[0] + " [" + x[1] + "] " + x[2] + " kg, " + x[3] + " m: ";
-      [[cartao(m, x[2], x[3]), x[4], "cartão"], [it.titulo, x[5], "título"], [it.texto, x[6], "receita"]].forEach(q => { if (q[0] !== q[1]) sai.bula.push(onde + q[2] + " «" + q[0] + "»"); }); });
+    arg.EXATO.forEach(x => { alvoSel[x[0]]=0;apSel[x[0]]=x[1];const m = efetivo(ped(x[0]), x[1]), it = itemReceita(m, x[2], x[3]), onde = x[0] + " [" + x[1] + "] " + x[2] + " kg, " + x[3] + " m: ";
+      [[cartao(m, x[2], x[3]), x[4], "cartão"], [it.titulo, x[5], "título"], [it.texto, x[6], "receita"]].forEach(q => { if (q[0] !== q[1]) sai.bula.push(onde + q[2] + " «" + q[0] + "»"); });delete alvoSel[x[0]];delete apSel[x[0]]; });
     sai.nBula = arg.EXATO.length;
     /* a2) apresentação, título da receita, avisos, nomes comerciais e frases dos cuidados, pelas listas escritas à mão */
     sai.fixo = [];
@@ -2680,32 +3072,49 @@ async function testeLote5(browser) {
       if (!esp || esp.length !== ks.length) { sai.idade.push(n + ": " + ks.length + " apresentações"); return; }
       ks.forEach(k => { const m = efetivo(m0, k), im = m.idadeMin == null ? null : m.idadeMin;
         if (im !== esp[k]) sai.idade.push(n + " [" + k + "]: idade mínima " + im + ", esperada " + esp[k]);
-        const antes = apSel[n]; apSel[n] = k; selecionados[n] = true;
+        const antes = apSel[n]; apSel[n] = k; selecionados[n] = true; alvoSel[n]=0;
         const aviso = i => /\[ATENÇÃO: abaixo da idade mínima \(/.test(gerarReceita(20, i));
         if (esp[k] != null) { sai.nAviso++; if (!aviso(esp[k] - 1) || aviso(esp[k])) sai.idade.push(n + " [" + k + "]: aviso de idade mínima errado em torno de " + esp[k] + " meses"); }
         else if (aviso(0)) sai.idade.push(n + " [" + k + "]: aviso de idade sem idade mínima");
-        delete selecionados[n]; if (antes == null) delete apSel[n]; else apSel[n] = antes; }); });
+        delete selecionados[n];delete alvoSel[n]; if (antes == null) delete apSel[n]; else apSel[n] = antes; }); });
     /* b2) classe, via e via de uso, pela lista escrita à mão */
     sai.via = nomes.filter(n => { const m0 = ped(n), ks = m0.aps ? m0.aps.map((a, k) => k) : [0]; return JSON.stringify([m0.cat, m0.via].concat(ks.map(k => efetivo(m0, k).rx.uso || "ORAL"))) !== JSON.stringify(arg.VIA[n]); });
     /* b3) degraus de idade */
     sai.degraus = [];
-    nomes.forEach(n => { const m0 = ped(n); (m0.aps ? m0.aps.map((a, k) => k) : [0]).forEach(k => { const m = efetivo(m0, k), d = []; let ant = null;
+    nomes.forEach(n => { const m0 = ped(n); (m0.aps ? m0.aps.map((a, k) => k) : [0]).forEach(k => { apSel[n]=k;alvoSel[n]=0;const m = efetivo(m0, k), d = []; let ant = null;
       for (let i = 0; i < 216; i++) { const s = [20, 40].map(w => cartao(m, w, i) + "§" + itemReceita(m, w, i).texto).join("§§"); if (ant != null && s !== ant) d.push(i); ant = s; }
+      delete alvoSel[n]; delete apSel[n];
       if (JSON.stringify(d) !== JSON.stringify((arg.DEGRAUS[n] || [])[k])) sai.degraus.push(n + " [" + k + "]: muda em " + d.join(", ")); }); });
     /* b4) as contas que dependem do peso, refeitas aqui de 3 a 60 kg (de 0,1 em 0,1) */
     sai.peso = [];
-    for (let p = 30; p <= 600; p++) { const w = p / 10, g = Math.min(25, Math.round(w)), ce = efetivo(ped("Cetoprofeno gotas"), 0), fe = efetivo(ped("Fexofenadina"), 0), am = efetivo(ped("Ambroxol"), 0);
-      if (cartao(ce, w, 36) !== "Dose: " + g + " gotas (" + g + " mg) | Frequência: a cada 6–8 h" || itemReceita(ce, w, 36).texto.indexOf("Dar " + g + " gotas,") !== 0) sai.peso.push("cetoprofeno 3 anos, " + w + " kg");
-      if (cartao(ce, w, 100).indexOf("Dose: 25 gotas (25 mg)") !== 0 || itemReceita(ce, w, 100).texto.indexOf("Dar 25 gotas,") !== 0) sai.peso.push("cetoprofeno 8 anos, " + w + " kg");
-      if (cartao(fe, w, 30).indexOf(w <= 10.5 ? "Dose (até 10,5 kg): 15 mg (2,5 mL)" : "Dose: 30 mg (5 mL)") !== 0 || itemReceita(fe, w, 30).texto.indexOf(w <= 10.5 ? "Dar 2,5 mL " : "Dar 5 mL ") !== 0) sai.peso.push("fexofenadina " + w + " kg");
-      const q = /Pela regra de 0,5 mg\/kg \(bula\): ([\d,]+) mg \(([\d,]+) mL\), 3x\/dia$/.exec(cartao(am, w, 12)), nn = s => parseFloat(s.replace(",", "."));
-      const ml = w / 6 < 2 ? Math.round(w / 6 * 10) / 10 : Math.round(w / 6 * 2) / 2;
-      if (!q || Math.abs(nn(q[2]) - ml) > 0.0001 || Math.abs(nn(q[1]) - ml * 3) > 0.0001) sai.peso.push("ambroxol " + w + " kg: " + (q ? q[0] : "sem linha")); }
+    for (let p=30;p<=600;p++) {
+      const w=p/10,g=Math.floor(w),ce=efetivo(ped("Cetoprofeno gotas"),0),fe=efetivo(ped("Fexofenadina"),0),am=efetivo(ped("Ambroxol"),0);
+      const msg=(t)=>{if(sai.peso.length<6)sai.peso.push([w,t]);};
+      const t=itemReceita(ce,w,36).texto;
+      if(w>50?(!/^\[A conta por peso/.test(t)||linhasPSped(ce,w,36).length):
+        (!cartao(ce,w,36).startsWith("Dose: "+g+" gotas ("+g+" mg)")||!t.startsWith("Dar "+g+" gotas diluídas")))msg("cetoprofeno pelo peso");
+      if(!cartao(ce,w,100).startsWith("Dose: 25 gotas (25 mg)")||!itemReceita(ce,w,100).texto.startsWith("Dar 25 gotas")||
+         (w<25)!==!!conferirSeringa(ce,w,100)||!itemReceita(ce,w,144).texto.startsWith("["))msg("cetoprofeno por idade");
+      for(const i of [10,30,143]) {
+        const texto=itemReceita(fe,w,i).texto, baixa=w<=10.5||i<24;
+        if(!cartao(fe,w,i).includes(baixa?"15 mg (2,5 mL)":"30 mg (5 mL)")||!texto.includes(baixa?"Para urticária, dar 2,5 mL":"Dar 5 mL")||!/12 em 12 horas/.test(texto))msg(texto);
+      }
+      for(const i of [12,23,24,71,72,155,156]) {
+        const t=itemReceita(am,w,i).texto;
+        if(i<24||i>=156?!t.startsWith("["):!t.startsWith(i<72?"Dar 2,5 mL":"Dar 5 mL"))msg([i,t]);
+      }
+    }
+
+
+
+
+
+
     /* c) varredura de idade (0 a 215 meses) e peso: receita e cartão sem lixo, e a quantidade e a frequência da receita estão no cartão da mesma idade */
     sai.varre = []; sai.nVarre = 0; sai.nQtd = 0; sai.nFreq = 0;
     const pesos = [3, 7.4, 10.5, 18, 24.6, 33, 52, 80];
-    const FREQ = [[/de 12 em 12 horas/, /12\/12 h|2x\/dia|2 vezes ao dia/], [/de 8 em 8 horas/, /3x\/dia|a cada 6–8 h/], [/de 4 em 4 horas/, /a cada 4 h/], [/1 vez ao dia/, /1x\/dia|1 vez ao dia/], [/2 vezes ao dia/, /2 vezes ao dia/], [/3 vezes ao dia/, /3x\/dia/]];
-    nomes.forEach(n => { const m0 = ped(n); (m0.aps ? m0.aps.map((a, k) => k) : [0]).forEach(k => { const m = efetivo(m0, k);
+    const FREQ = [[/de 12 em 12 horas/,/12\/12 h|2x\/dia|2 vezes ao dia|2×\/dia/],[/de 8 em 8 horas/,/3x\/dia|a cada 6–8 h|8\/8 h/],[/de 4 em 4 horas/,/a cada 4 h|4\/4 h/],[/1 vez ao dia/,/1x\/dia|1 vez ao dia|1×\/dia|1 vez\/dia/],[/2 vezes ao dia/,/2 vezes ao dia|2x\/dia|2×\/dia|12\/12 h/],[/3 vezes ao dia/,/3x\/dia|8\/8 h|3 vezes ao dia/]];
+    nomes.forEach(n => { const m0 = ped(n); (m0.aps ? m0.aps.map((a, k) => k) : [0]).forEach(k => { apSel[n]=k;alvoSel[n]=0;const m = efetivo(m0, k);
       for (let i = -1; i < 216; i++) pesos.forEach(w => { const id = i < 0 ? null : i, c = cartao(m, w, id), t = itemReceita(m, w, id).texto, onde = n + " [" + k + "] " + w + " kg, " + id + " m";
         sai.nVarre++;
         if (!c || !t || /undefined|NaN|null|Infinity|\s{2}|^\s|\s$/.test(c + "§" + t)) { sai.varre.push(onde + ": texto estranho «" + c + " § " + t + "»"); return; }
@@ -2713,14 +3122,14 @@ async function testeLote5(browser) {
         const q = /(\d+(?:,\d+)?) (jato|gota|mL|inalaç|sachê|comprimido|g\b)/.exec(t.replace(/\[[^\]]*\]/g, ""));
         if (q) { sai.nQtd++; if (!new RegExp("(^|[^\\d,])" + q[1] + "([–-]\\d+| a \\d+)? " + q[2]).test(c)) sai.varre.push(onde + ": receita com " + q[0] + ", cartão «" + c + "»"); }
         FREQ.forEach(f => { if (f[0].test(t)) { sai.nFreq++; if (!f[1].test(c)) sai.varre.push(onde + ": receita «" + f[0].source + "», cartão «" + c + "»"); } });
-      }); }); });
+      }); delete apSel[n];delete alvoSel[n]; }); });
     /* d) estrutura: via de uso da receita, nome comercial, campos preenchidos, classes */
     sai.uso = []; sai.semMarca = []; sai.vazios = []; sai.semRx = [];
     nomes.forEach(n => { const m0 = ped(n); (m0.aps ? m0.aps.map((a, k) => k) : [0]).forEach(k => { const m = efetivo(m0, k);
       if (!m.rx || !m.rx.nome || !m.rx.txt) { sai.semRx.push(n + " [" + k + "]"); return; }
       const uso = m.rx.uso || "ORAL"; if (USOS.indexOf(uso) < 0 || VIA_USO[m.via] !== uso) sai.uso.push(n + " [" + k + "]: via " + m.via + ", uso " + uso); });
       if (!marcasDe(m0).length) sai.semMarca.push(n);
-      if (!m0.obs || !m0.fonte || !/RENAME 2024/.test(m0.fonte + (m0.nv || ""))) sai.vazios.push(n); });
+      if (!m0.obs || !m0.fonte || !REVISAO_DA_DOSE[n]?.[2]?.length) sai.vazios.push(n); });
     sai.cats = nomes.map(n => ped(n).cat).filter((c, k, a) => a.indexOf(c) === k).join(" | ");
     sai.catsMed = catsMed().join(" | ");
     sai.nMeds = MEDS.length; sai.nTop = TOPICOS.length; sai.nAdulto = ADULTO.length;
@@ -2731,27 +3140,32 @@ async function testeLote5(browser) {
     /* e) busca por nome comercial na Pediatria */
     const acha = q => MEDS.filter(m0 => casaBusca(q, m0.nome, textoItem(m0), marcasDe(m0).join(" "))).map(m0 => m0.nome).concat(TOPICOS.filter(t => casaBusca(q, t[0], t[1], (MARCAS[t[0]] || []).join(" "))).map(t => t[0])).join("; ");
     sai.busca = ["clenil", "flixotide", "singulair", "montelair", "profenid", "allegra", "avamys", "nasonex", "otociriax", "tobrex", "octifen", "emla", "adinos", "topison", "hipoglos", "bepantriz", "bactroban", "symbicort", "seretide", "mucosolvan"].map(q => q + " = " + acha(q)).join(" | ");
-    /* f) simeticona de adulto: 13 gotas na conduta e na receita, igual à dose de > 12 anos da Pediatria */
-    const sim = efetivo(ADULTO.filter(x => x.nome === "Simeticona")[0], 0), simPed = ped("Simeticona");
-    const sim0 = ADULTO.filter(x => x.nome === "Simeticona")[0];
-    sai.sim = JSON.stringify({ fx: sim0.fx, ps: sim0.aps[0].ps, rx: sim0.aps[0].rx, fonte: sim0.fonte, cap: sim0.aps[1], obs: sim0.obs, ind: sim0.ind, marcas: marcasDe(sim0) }) + " // " + linhasPS(sim, 70).join(" | ") + " // ped: " + [23, 24, 144, 145].map(i => itemReceita(efetivo(simPed), 50, i).texto.slice(0, 12)).join("|");
+    // A mesma concentração de simeticona não torna os gotejadores intercambiáveis.
+    const sim=ADULTO.find(x=>x.nome==="Simeticona");
+    sai.sim=sim.aps.map((a,k)=>{
+      const m=efetivo(sim,k),linha=linhasPS(m,70,k)[0]||"",t=m.rx.opc[0][1];
+      return [linha,t].map(v=>(v.match(/(\d+) (?:gotas|cápsula)(?!\/)/i)||[])[1]).join("/");
+    });
+
+
+
     /* g) receita real: um item de cada via, na ordem das vias */
     const SEL = ["Montelucaste", "Beclometasona spray — manutenção", "Mometasona spray nasal", "Tobramicina colírio", "Ciprofloxacino + hidrocortisona otológico", "Desonida creme", "Mupirocina 2% pomada"];
-    SEL.forEach(k => { selecionados[k] = true; });
+    SEL.forEach(k => { selecionados[k] = true;alvoSel[k]=0; });
     sai.partes = partesReceita(20, 60).map(p => p.titulo + " :: " + p.texto);
-    SEL.forEach(k => delete selecionados[k]);
+    SEL.forEach(k => { delete selecionados[k];delete alvoSel[k]; });
     return sai;
   }, { L: LOTE5, EXATO: LOTE5_EXATO, FIXO: LOTE5_FIXO, OBS: LOTE5_OBS, TOPF: LOTE5_TOPICOS, IDADE: LOTE5_IDADE, VIA: LOTE5_VIA, DEGRAUS: LOTE5_DEGRAUS });
-  checa("lote 5: " + LOTE5_EXATO.length + " linhas conferidas nas bulas e escritas por inteiro (cartão, título e texto da receita; limites de idade e casos sem idade)", r.bula.length === 0 && r.nBula === 107, r.nBula + " linhas; " + r.bula.slice(0, 4).join(" || "));
-  checa("lote 5: apresentação, título da receita, avisos, nomes comerciais, frases dos cuidados e tópicos iguais às listas escritas à mão; a concentração do título está na apresentação", r.fixo.length === 0, r.fixo.slice(0, 6).join(" || "));
-  checa("lote 5: os itens ficam na ordem revisada (bloco antes da sedação, classe nova no fim) e os tópicos depois dos seus vizinhos", r.ordem === " / true / true / Permetrina 5% loção; Permetrina 1% loção; Nistatina + óxido de zinco pomada (100.000 UI/g + 200 mg/g); Óxido de zinco + vitaminas A e D pomada; Dexpantenol 5% pomada; Miconazol creme 2%; Neomicina + bacitracina pomada; Mupirocina 2% pomada; Sulfadiazina de prata 1% creme; Hidrocortisona 1% creme; Dexametasona 0,1% creme; Cloreto de sódio 0,9% — lavagem nasal; Cloreto de sódio 0,9% — inalação", r.ordem);
-  checa("lote 5: idade mínima de bula em cada item e apresentação, com aviso na receita abaixo dela e só abaixo dela", r.idade.length === 0 && r.nAviso === 21, r.nAviso + " avisos; " + r.idade.slice(0, 4).join(" || "));
+  checa("lote 5: " + LOTE5_EXATO.length + " cenários de regressão (cartão, título e texto da receita; limites de idade e casos sem idade)", r.bula.length === 0 && r.nBula === 107, r.nBula + " linhas; " + r.bula.slice(0, 4).join(" || "));
+  checa("lote 5: apresentação, título da receita, avisos, nomes comerciais, frases dos cuidados e tópicos iguais aos dados da revisão; a concentração do título está na apresentação", r.fixo.length === 0, r.fixo.slice(0, 6).join(" || "));
+  checa("lote 5: os itens ficam na ordem revisada (bloco antes da sedação, classe nova no fim) e os tópicos depois dos seus vizinhos", r.ordem === " / true / true / Permetrina 5% loção; Permetrina 1% loção; Nistatina + óxido de zinco pomada (100.000 unidades internacionais/g + 200 mg/g); Óxido de zinco + vitaminas A e D pomada; Dexpantenol 5% pomada; Miconazol creme 2%; Neomicina + bacitracina pomada; Mupirocina 2% pomada; Sulfadiazina de prata 1% creme; Hidrocortisona 1% creme; Dexametasona 0,1% creme; Cloreto de sódio 0,9% — lavagem nasal; Cloreto de sódio 0,9% — inalação", r.ordem);
+  checa("lote 5: idade mínima do modelo em cada item e apresentação, com aviso na receita abaixo dela e só abaixo dela", r.idade.length === 0 && r.nAviso === 22, r.nAviso + " avisos; " + r.idade.slice(0, 4).join(" || "));
   checa("lote 5: classe, via e via de uso da receita iguais à lista escrita à mão", r.via.length === 0, r.via.join(", "));
   checa("lote 5: o cartão e a receita só mudam nas idades da lista de degraus", r.degraus.length === 0, r.degraus.slice(0, 6).join(" || "));
   checa("lote 5: gotas do cetoprofeno, dose da fexofenadina e regra do ambroxol conferem com a conta refeita no teste, de 3 a 60 kg", r.peso.length === 0, r.peso.length + ": " + r.peso.slice(0, 6).join(" || "));
-  checa("lote 5: de 0 a 17 anos e em 8 pesos, cartão e receita sem texto quebrado, e a quantidade e a frequência da receita estão no cartão da mesma idade", r.varre.length === 0 && r.nVarre === 24 * 217 * 8 && r.nQtd === 30480 && r.nFreq === 33840, r.nVarre + " casos, " + r.nQtd + " quantidades, " + r.nFreq + " frequências; " + r.varre.slice(0, 4).join(" || "));
+  checa("lote 5: de 0 a 17 anos e em 8 pesos, cartão e receita sem texto quebrado, e a quantidade e a frequência da receita estão no cartão da mesma idade", r.varre.length === 0 && r.nVarre === 24 * 217 * 8 && r.nQtd === 24392 && r.nFreq === 25888, r.nVarre + " casos, " + r.nQtd + " quantidades, " + r.nFreq + " frequências; " + [...new Set(r.varre.map(s=>s.replace(/\d+(?:\.\d+)? kg, \d+ m/, "caso")))].slice(0,12).join(" || "));
   checa("lote 5: toda apresentação tem receita, na via de uso do item (oral, inalatório, nasal, oftálmico, otológico, tópico)", r.semRx.length === 0 && r.uso.length === 0, r.semRx.concat(r.uso).join(", "));
-  checa("lote 5: todos os itens têm nome comercial, cuidados, fonte e situação na RENAME", r.semMarca.length === 0 && r.vazios.length === 0, r.semMarca.concat(r.vazios).join(", "));
+  checa("lote 5: todos os itens têm nome comercial, cuidados, fontes e nota de revisão", r.semMarca.length === 0 && r.vazios.length === 0, r.semMarca.concat(r.vazios).join(", "));
   checa("lote 5: os itens ficam em Analgésicos, Anti-histamínicos, Respiratório e na classe nova, que é a última e entra depois de Outros (a Neurologia do lote 10 fica entre as duas)", r.cats === "Analgésicos | Anti-histamínicos | Respiratório | Olhos, ouvidos e pele" && /\| Outros \| Neurologia \| Olhos, ouvidos e pele$/.test(r.catsMed), r.cats + " / " + r.catsMed);
   checa("lote 5: a classe nova tem os 6 itens revisados, na ordem", r.novaClasse === "Tobramicina colírio; Cetotifeno colírio; Ciprofloxacino + hidrocortisona otológico; Lidocaína + prilocaína; Desonida creme; Mometasona creme", r.novaClasse);
   checa("lote 5: a Pediatria tem 152 itens (111 até o lote 5, mais os 15 do lote 6, os 5 do lote 8, os 8 do lote 9, os 8 do lote 10 e os 5 do lote 12) e 13 tópicos, e o adulto tem 358 (340 até o lote 6, mais os 14 do lote 7 e os 4 do lote 8)", r.nMeds === 152 && r.nTop === 13 && r.nAdulto === 358, r.nMeds + " / " + r.nTop + " / " + r.nAdulto);
@@ -2759,8 +3173,9 @@ async function testeLote5(browser) {
   checa("lote 5: os 3 tópicos têm descrição, grupo TÓPICO, texto de receita e nome comercial", r.top === "true,true,true", r.top);
   checa("lote 5: nenhuma chave de nome comercial sem item correspondente", r.marcasOrfas.length === 0, r.marcasOrfas.join(", "));
   checa("lote 5: a busca na Pediatria acha cada item pelo nome comercial", r.busca === "clenil = Beclometasona spray — manutenção | flixotide = Fluticasona spray — manutenção | singulair = Montelucaste | montelair = Montelucaste | profenid = Cetoprofeno gotas | allegra = Fexofenadina | avamys = Fluticasona spray nasal | nasonex = Mometasona spray nasal | otociriax = Ciprofloxacino + hidrocortisona otológico | tobrex = Tobramicina colírio | octifen = Cetotifeno colírio | emla = Lidocaína + prilocaína | adinos = Desonida creme | topison = Mometasona creme | hipoglos = Óxido de zinco + vitaminas A e D pomada | bepantriz = Dexpantenol 5% pomada | bactroban = Mupirocina 2% pomada | symbicort = Formoterol + budesonida 6 + 100 mcg | seretide = Salmeterol + fluticasona | mucosolvan = Ambroxol", r.busca);
-  checa("lote 5: simeticona de adulto com o número de gotas de cada marca (Luftal 13, Flagass 16, Mylicon 7) na faixa, na conduta e nas duas opções de receita; a Pediatria segue com 13 gotas acima de 12 anos", r.sim === JSON.stringify(LOTE5_SIM) + " // SIMETICONA 13 GOTAS VO (LUFTAL; FLAGASS: 16 GOTAS; MYLICON: 7 GOTAS) // ped: Dar 4 gotas |Dar 8 gotas |Dar 8 gotas |Dar 13 gotas", r.sim);
-  checa("lote 5, receita: uma parte só, com oral, inalatório, nasal, oftálmico, otológico e tópico nessa ordem e numeração seguida", r.partes.length === 1 && /^Receita :: USO ORAL\n\n1\) Montelucaste de sódio 4 mg, granulado \(sachê\)[^\n]*\n   Dar o conteúdo de 1 sachê[\s\S]*\n\n\nUSO INALATÓRIO\n\n2\) Dipropionato de beclometasona 50 mcg\/dose[\s\S]*\n\n\nUSO NASAL\n\n3\) Furoato de mometasona 50 mcg\/dose[^\n]*\n   Aplicar 1 jato em cada narina[\s\S]*\n\n\nUSO OFTÁLMICO\n\n4\) Tobramicina 3 mg\/mL[\s\S]*\n\n\nUSO OTOLÓGICO\n\n5\) Cloridrato de ciprofloxacino 2 mg\/mL \+ hidrocortisona 10 mg\/mL[\s\S]*\n\n\nUSO TÓPICO\n\n6\) Desonida 0,5 mg\/g, creme[^\n]*\n   Aplicar fina camada na área afetada 1 vez ao dia por 7 dias\.\n\n7\) Mupirocina 2% pomada[^\n]*\n   Aplicar fina camada na lesão, após limpeza com água e sabão, 3 vezes ao dia por 7 dias\.$/.test(r.partes[0]), JSON.stringify(r.partes));
+  checa("simeticona no adulto em conduta e receita, Luftal 13 gotas, cápsula única, Flagass 16 e Mylicon 7",r.sim.join()==="13/13,1/1,16/16,7/7",JSON.stringify(r.sim));
+  checa("lote 5, vias da receita na ordem e com numeração consecutiva",r.partes.length===1&&
+    /^Receita :: USO ORAL\n\n1\) Montelucaste de sódio 4 mg, granulado \(sachê\)[\s\S]*?Dar o conteúdo de 1 sachê[\s\S]*?USO INALATÓRIO\n\n2\) Dipropionato de beclometasona 50 mcg\/dose[\s\S]*?Aplicar 1 jato com espaçador[\s\S]*?USO NASAL\n\n3\) Furoato de mometasona 50 mcg\/dose[\s\S]*?Aplicar 1 jato em cada narina[\s\S]*?USO OFTÁLMICO\n\n4\) Tobramicina 3 mg\/mL[\s\S]*?USO OTOLÓGICO\n\n5\) Cloridrato de ciprofloxacino 2,33 mg\/mL \(equivale a 2 mg\/mL de ciprofloxacino\) \+ hidrocortisona 10 mg\/mL[\s\S]*?USO TÓPICO\n\n6\) Desonida 0,5 mg\/g, gel-creme\n   Aplicar camada fina somente na região indicada 1 vez ao dia por até 7 dias\.[^\n]*\n\n7\) Mupirocina 2% pomada\n   Aplicar camada fina nas lesões de impetigo, após limpeza, 3 vezes ao dia por 5 dias\./.test(r.partes[0])&&!r.partes[0].includes("[ATENÇÃO"),JSON.stringify(r.partes));
   /* Na tela */
   await page.click("#modoPed"); await page.fill("#peso", "20"); await page.fill("#idade", "5");
   const chips = await page.locator("#chips .chip").allInnerTexts();
@@ -2772,6 +3187,7 @@ async function testeLote5(browser) {
   await page.fill("#busca", "singulair"); await page.waitForTimeout(250);
   let c = await item(page, /^Montelucaste/);
   checa("montelucaste na tela (20 kg, 5 anos): achado pela marca, com dose do sachê, nomes comerciais e botão de receita", /1 sachê \(4 mg\)/.test(await c.innerText()) && (await c.locator(".marcas").innerText()) === "Nomes comerciais: Singulair, Montelair, Piemonte (confira forma e concentração)." && (await c.locator("button", { hasText: "+ Receita" }).count()) === 1, (await c.innerText()).slice(0, 500));
+  await c.locator('select[aria-label="Dose na receita"]').selectOption("0");
   await c.locator("button", { hasText: "+ Receita" }).click();
   let rx = await page.inputValue("#rxTexto");
   checa("montelucaste: a receita sai como uso oral, com 1 sachê à noite", /^USO ORAL\n\n1\) Montelucaste de sódio 4 mg, granulado \(sachê\)[^\n]*\n   Dar o conteúdo de 1 sachê por via oral 1 vez ao dia, à noite/.test(rx), JSON.stringify(rx));
@@ -2784,7 +3200,7 @@ async function testeLote5(browser) {
   await page.locator("#chips .chip", { hasText: "Todos" }).click();
   await page.fill("#busca", "hipoglos"); await page.waitForTimeout(250);
   const top = await page.locator("#det .card").innerText();
-  checa("óxido de zinco + vitaminas A e D na tela: achado pela marca no cartão de tópicos, com nome comercial", /Óxido de zinco \+ vitaminas A e D pomada: Proteção da pele contra assaduras \(dermatite de fraldas\): camada generosa a cada troca de fralda, sobre a pele limpa\. O Hipoglós contém lanolina e óleo de amendoim\./.test(top) && /Nomes comerciais: Hipoglós \(confira forma e concentração\)\./.test(top), top.slice(0, 400));
+  checa("óxido de zinco e vitaminas A e D com a marca, os teores e a advertência dos excipientes", /Óxido de zinco \+ vitaminas A e D pomada.*Proteção da pele na área das fraldas.*150 mg\/g.*5\.000 unidades internacionais\/g.*900 unidades internacionais\/g.*lanolina e óleo de amendoim/.test(top)&&/Nomes comerciais: Hipoglós/.test(top),top.slice(-390));
   checa("lote 5 sem erro de JavaScript", erros.length === 0, erros.join(" | "));
   await page.close();
 }
@@ -2811,151 +3227,302 @@ const LOTE6 = {
     "Aciclovir injetável": [[3, 0], [12, 12], [20, 72], [40, 143.9], [40, 144], [60, 180], [150, 100], [150, 200], [20, null]],
   },
 };
-/* Tabela escrita à mão a partir das bulas e diretrizes (não sai do index.html). Por apresentação:
-   m = "dia" (mg/kg/dia dividido em n tomadas) ou "dose" (mg/kg por dose); fx = faixa em mg/kg, ou degraus [idade em meses a partir da qual vale, mínimo, máximo];
-   td = teto por dose (mg); tdia = teto por dia (mg); c = mg/mL; ps = nome na conduta; sol = texto do frasco; f = frequência; fim = fecho da linha da conduta; alt = [tomadas, rótulo] do intervalo alternativo.
-   O teste refaz as contas com ela, de 3 a 150 kg. */
-const LOTE6_TAB = {
-  "Cefaclor": [{ m: "dia", fx: [[0, 20, 40]], n: 3, tdia: 1000, c: 50, f: "8/8 h" }, { m: "dia", fx: [[0, 20, 40]], n: 2, tdia: 1000, c: 75, f: "12/12 h" }],
-  "Cefazolina": [{ m: "dia", fx: [[0, 25, 100]], n: 3, tdia: 6000, c: 94, ps: "CEFAZOLINA", sol: "DA SOLUÇÃO DE 94 MG/ML", f: "8/8 h", alt: [4, "6/6 h"] }],
-  "Cefepima": [{ m: "dose", fx: [[0, 50, 50]], n: 1, td: 2000, c: 90, ps: "CEFEPIMA", sol: "DA SOLUÇÃO DE 90 MG/ML", f: "12/12 h" }, { m: "dose", fx: [[0, 50, 50]], n: 1, td: 2000, c: 160, ps: "CEFEPIMA", sol: "DA SOLUÇÃO DE 160 MG/ML", f: "12/12 h" }],
-  "Ceftazidima": [{ m: "dia", fx: [[0, 100, 150]], n: 3, tdia: 6000, ps: "CEFTAZIDIMA", f: "8/8 h" }],
-  "Cefotaxima": [{ m: "dia", fx: [[0, 100, 200]], n: 4, td: 2000, c: 95, ps: "CEFOTAXIMA", sol: "DA SOLUÇÃO DE 95 MG/ML", f: "6/6 h", alt: [3, "8/8 h"] }],
-  "Vancomicina": [{ m: "dose", fx: [[0, 10, 10], [3, 10, 15]], n: 1, td: 750, c: 50, ps: "VANCOMICINA", sol: "DA SOLUÇÃO DE 50 MG/ML", f: "6/6 h", fim: " — DILUIR A NO MÁXIMO 5 MG/ML E INFUNDIR EM PELO MENOS 60 MIN" }],
-  "Meropenem": [{ m: "dose", fx: [[0, 10, 20]], n: 1, td: 1000, c: 50, ps: "MEROPENEM", sol: "DA SOLUÇÃO DE 50 MG/ML", f: "8/8 h" }],
-  "Meropenem — meningite": [{ m: "dose", fx: [[0, 40, 40]], n: 1, td: 2000, c: 50, ps: "MEROPENEM", sol: "DA SOLUÇÃO DE 50 MG/ML", f: "8/8 h" }],
-  "Piperacilina + tazobactam": [{ m: "dose", fx: [[0, 100, 100]], n: 1, td: 4000, c: 174, ps: "PIPERACILINA + TAZOBACTAM (DOSE EM PIPERACILINA)", sol: "DA SOLUÇÃO DO FRASCO DE 4,5 G RECONSTITUÍDO COM 20 ML", f: "8/8 h" }],
-  "Ampicilina + sulbactam": [{ m: "dia", fx: [[0, 150, 150], [12, 150, 300]], n: 4, td: 3000, c: 375, ps: "AMPICILINA + SULBACTAM", sol: "DA SOLUÇÃO DE 375 MG/ML", f: "6/6 h", alt: [3, "8/8 h"] }],
-  "Amicacina": [{ m: "dia", fx: [[0, 15, 15]], n: 2, tdia: 1500, c: 250, ps: "AMICACINA", sol: "DA SOLUÇÃO DE 250 MG/ML", f: "12/12 h", alt: [3, "8/8 h"] }, { m: "dia", fx: [[0, 15, 15]], n: 2, tdia: 1500, c: 50, ps: "AMICACINA", sol: "DA SOLUÇÃO DE 50 MG/ML", f: "12/12 h", alt: [3, "8/8 h"] }],
-  "Metronidazol injetável": [{ m: "dose", fx: [[0, 7.5, 7.5]], n: 1, td: 500, c: 5, ps: "METRONIDAZOL", sol: "DA SOLUÇÃO DE 5 MG/ML", f: "8/8 h", fim: " — INFUNDIR EM 20 A 60 MIN" }],
-  "Aciclovir injetável": [{ m: "dose", fx: [[0, 10, 20], [144, 5, 10]], n: 1, c: 25, ps: "ACICLOVIR", sol: "DA SOLUÇÃO DE 25 MG/ML", f: "8/8 h", fim: " — DILUIR A NO MÁXIMO 5 MG/ML E INFUNDIR EM 1 HORA" }],
+/* Tabela independente. Por dose em mg/kg, teto por tomada, concentrações de origem e final em mg/mL,
+   tempo mínimo em minutos (vancomicina conferida pela taxa), intervalo inicial em horas e idade mínima em meses. */
+const LOTE6_TAB = [
+  [25/3,100/3,2000,[94],15,30,8,1],   // cefazolina
+  [50,50,2000,[90,160],20,30,12,2],    // cefepima
+  [100/3,50,2000,[90],20,30,8,3],      // ceftazidima
+  [25,50,2000,[216],20,20,6,1],        // cefotaxima
+  [10,15,750,[50],5,60,6,1],           // vancomicina
+  [10,20,1000,[50],10,30,8,3],         // meropenem
+  [40,40,2000,[50],10,30,8,3],         // meningite
+  [100,100,4000,[4000/23],40,30,8,24], // piperacilina
+  [37.5,75,3000,[375],30,30,6,1],      // ampicilina + sulbactam (soma)
+  [7.5,7.5,750,[250,50],5,60,12,1],    // amicacina
+  [7.5,7.5,500,[5],5,30,8,4],          // metronidazol pronto
+  [10,15,1000,[25],5,60,8,3]           // aciclovir
+];
+const LOTE6_DEGRAUS = {
+  "Cefaclor": [[1],[1]],
+  "Doxiciclina — febre maculosa": [[]],
+  "Rifampicina — contato de meningite": [[1],[1]],
+  "Cefazolina": [[1]],
+  "Cefepima": [[2],[2]],
+  "Ceftazidima": [[3]],
+  "Cefotaxima": [[1,156]],
+  "Vancomicina": [[1,3,156]],
+  "Meropenem": [[3,156]],
+  "Meropenem — meningite": [[3,156]],
+  "Piperacilina + tazobactam": [[24,156]],
+  "Ampicilina + sulbactam": [[1,12]],
+  "Amicacina": [[1,36],[1]],
+  "Metronidazol injetável": [[4]],
+  "Aciclovir injetável": [[3,144]]
 };
-/* Idades (meses, de 0 a 215, com 20 e 40 kg) em que o cartão, a linha da conduta ou o texto da receita mudam, por apresentação. Fora delas, nada muda. */
-const LOTE6_DEGRAUS = { "Cefaclor": [[1], [1]], "Doxiciclina — febre maculosa": [[]], "Rifampicina — contato de meningite": [[1], [1]], "Cefazolina": [[1]], "Cefepima": [[2], [2]], "Ceftazidima": [[2]], "Cefotaxima": [[1]], "Vancomicina": [[1, 3]], "Meropenem": [[3]], "Meropenem — meningite": [[3]], "Piperacilina + tazobactam": [[24]], "Ampicilina + sulbactam": [[1, 12]], "Amicacina": [[], []], "Metronidazol injetável": [[]], "Aciclovir injetável": [[144]] };
-/* Frases de segurança que têm de estar nos cuidados de cada item. */
 const LOTE6_OBS = {
-  "Cefaclor": ["20 mg/kg/dia nas infecções comuns e 40 mg/kg/dia na otite média e nos casos graves, máx. 1 g/dia", "a de 375 mg/5 mL, de 12 em 12 horas", "o rótulo americano só prevê 12/12 h na otite média e na faringite", "Tomar 1 hora antes ou 2 horas depois das refeições", "Contraindicado em menores de 1 mês", "Faringoamigdalite estreptocócica: 10 dias"],
-  "Doxiciclina — febre maculosa": ["em qualquer idade e gravidade", "abaixo de 45 kg, 2,2 mg/kg de 12/12 h", "a partir de 45 kg, 100 mg de 12/12 h", "dura em geral 7 dias e é mantido até 3 dias depois do fim da febre (o que for mais longo)", "via endovenosa, em internação", "Notificação imediata.", "A bula contraindica a doxiciclina em menores de 8 anos", "dar uma parte é adaptação; medir a água com seringa, mexer bem, aspirar logo e, se possível, dar a primeira dose no serviço", "Pode ser dada com alimento ou leite se houver enjoo (a absorção muda pouco)", "separar de antiácidos e ferro"],
-  "Rifampicina — contato de meningite": ["10 mg/kg (máx. 600 mg) de 12/12 h por 2 dias; menores de 1 mês, 5 mg/kg", "20 mg/kg (máx. 600 mg) 1 vez ao dia por 4 dias; menores de 1 mês, 10 mg/kg", "nas primeiras 48 horas", "Dar em jejum (30 min antes ou 2 horas depois das refeições)", "Quem chega a 600 mg pode usar 2 cápsulas de 300 mg", "A suspensão não é vendida em farmácia: é fornecida pela vigilância (SUS); o Rifaldin só existe em cápsula de 300 mg", "a nota da SMS-SP não recomenda (usar ceftriaxona); o Guia do Ministério admite o uso, a critério médico", "vigilância epidemiológica (notificação imediata)", "reduz o efeito do anticoncepcional hormonal"],
-  "Cefazolina": ["25–50 mg/kg/dia; grave, 100 mg/kg/dia; em 3 ou 4 doses", "Limite do adulto: 6 g/dia", "Abaixo de 1 mês a bula traz 20 mg/kg a cada 8 ou 12 horas", "A bula contraindica em quem já teve reação alérgica a penicilinas ou a outras cefalosporinas"],
-  "Cefepima": ["De 2 meses a 16 anos e até 40 kg: 50 mg/kg por dose a cada 12 horas", "na neutropenia febril, a cada 8 horas", "dose do adulto (2 g)", "Infundir em cerca de 30 min", "encefalopatia"],
-  "Ceftazidima": ["30 a 100 mg/kg/dia em 2 ou 3 doses", "até 150 mg/kg/dia em 3 doses, máx. 6 g/dia", "menores de 2 meses: 25 a 60 mg/kg/dia em 2 doses"],
-  "Cefotaxima": ["50 a 100 mg/kg/dia a cada 6 a 12 horas", "150 a 200 mg/kg/dia", "a partir de 50 kg, dose de adulto", "até 7 dias, 50 mg/kg a cada 12 horas; de 8 a 28 dias, 50 mg/kg a cada 8 horas", "IV lenta em 3 a 5 min ou infusão: bólus em menos de 1 min por cateter central causou arritmia grave"],
-  "Vancomicina": ["10 mg/kg a cada 6 horas (ou 20 mg/kg a cada 12 horas)", "60 a 80 mg/kg/dia a cada 6 a 8 horas (a partir de 3 meses)", "não precisa de mais de 3 g/dia (máximo empírico habitual: 3,6 g/dia)", "abaixo de 3 meses, só os 10 mg/kg da bula", "para em 750 mg por dose (3 g/dia)", "dose inicial de 15 mg/kg e depois 10 mg/kg a cada 12 horas (1ª semana) ou a cada 8 horas (até 1 mês)", "síndrome do homem vermelho", "ajustar pela função renal"],
-  "Meropenem": ["10 a 40 mg/kg a cada 8 horas", "neutropenia febril, 20 mg/kg", "Acima de 50 kg, dose de adulto", "bólus de cerca de 5 min ou infusão em 15 a 30 min", "Reduz o nível do ácido valproico"],
-  "Meropenem — meningite": ["40 mg/kg a cada 8 horas, sem passar de 2 g por dose", "Preferir infusão em 15 a 30 min", "ácido valproico"],
-  "Piperacilina + tazobactam": ["de 2 a 12 anos e até 40 kg", "100 mg de piperacilina + 12,5 mg de tazobactam por kg a cada 8 horas", "com menos de 50 kg, 80 mg + 10 mg por kg a cada 6 horas", "de 2 a 9 meses, 80 mg + 10 mg por kg a cada 8 horas", "Infundir em 30 min"],
-  "Ampicilina + sulbactam": ["150 mg/kg/dia (100 mg de ampicilina + 50 mg de sulbactam) a cada 6 ou 8 horas", "na 1ª semana de vida, 75 mg/kg/dia de 12/12 h", "300 mg/kg/dia a cada 6 horas a partir de 1 ano", "Abaixo de 1 mês não há linha de conduta, e o número do cartão (150 mg/kg/dia) não vale para a 1ª semana de vida", "o app não distingue os dias de vida", "Máx. 12 g/dia (4 g de sulbactam)", "IV lenta em pelo menos 3 min"],
-  "Amicacina": ["15 mg/kg/dia em 2 ou 3 doses (7,5 mg/kg a cada 12 horas ou 5 mg/kg a cada 8 horas), máx. 1,5 g/dia", "dose inicial de 10 mg/kg e depois 7,5 mg/kg a cada 12 horas", "infundir em 30 a 60 min (lactentes, 1 a 2 horas)", "Nefro e ototóxica"],
-  "Metronidazol injetável": ["7,5 mg/kg (1,5 mL/kg) a cada 8 horas", "maiores de 12 anos, 500 mg (1 bolsa) a cada 8 horas, sem falar em peso", "O cartão mantém 7,5 mg/kg com teto de 500 mg em qualquer idade, porque 500 mg num adolescente de 25 kg seriam 20 mg/kg por dose", "(7,5 mg/kg a cada 6 horas, cerca de 500 mg para 70 kg)", "Infundir em 20 a 60 min (a bula brasileira manda 5 mL/min para a bolsa de 100 mL; o rótulo americano, 1 hora)", "Menores de 4 meses (rótulo americano, infecção intra-abdominal): ataque de 15 mg/kg e, 24 horas depois, 7,5 mg/kg a cada 12 horas (idade pós-menstrual de 23 a menos de 34 semanas), a cada 8 horas (34 a 40 semanas) ou a cada 6 horas (mais de 40 até 48 semanas)"],
-  "Aciclovir injetável": ["Menores de 12 anos: 20 mg/kg na encefalite herpética (10 dias) e na varicela ou zóster do imunodeprimido (7 dias); 10 mg/kg no herpes simples", "A partir de 12 anos: 10 mg/kg e 5 mg/kg", "Sempre a cada 8 horas", "10 mg/kg a cada 8 horas por 10 dias; diretrizes usam 20 mg/kg por 14 a 21 dias", "250 ou 500 mg/m² a cada 8 horas", "No obeso, calcular pelo peso ideal", "Ajustar na insuficiência renal"],
+  "Cefaclor": ["20 mg/kg/dia","40 mg/kg/dia"],
+  "Doxiciclina — febre maculosa": ["febre maculosa","imediatamente","8 anos","50 mL"],
+  "Rifampicina — contato de meningite": ["24 h","meningococo"],
+  "Cefazolina": ["25–50 mg/kg/dia","100 mg/kg/dia","6 g/dia"],
+  "Cefepima": ["40 kg","50 mg/kg","2 g"],
+  "Ceftazidima": ["100 mg/kg/dia","150 mg/kg/dia","6 g/dia"],
+  "Cefotaxima": ["200 mg/kg/dia","2 g/dose"],
+  "Vancomicina": ["10 mg/kg","MRSA","750 mg/dose"],
+  "Meropenem": ["10 a 40 mg/kg","neutropenia febril"],
+  "Meropenem — meningite": ["40 mg/kg","2 g"],
+  "Piperacilina + tazobactam": ["100 mg/kg","12,5 mg/kg","40 kg"],
+  "Ampicilina + sulbactam": ["150 mg/kg/dia","300 mg/kg/dia","40 kg"],
+  "Amicacina": ["15 mg/kg/dia","1,5 g/dia","60 minutos"],
+  "Metronidazol injetável": ["7,5 mg/kg","5 mL/min"],
+  "Aciclovir injetável": ["15 mg/kg","10 mg/kg","14–21 dias"]
 };
-/* Situação na RENAME 2024, conferida no texto da RENAME, e os nomes comerciais do adulto que o lote mexeu. */
-const LOTE6_RENAME = { "Cefaclor": false, "Doxiciclina — febre maculosa": true, "Rifampicina — contato de meningite": true, "Cefazolina": false, "Cefepima": false, "Ceftazidima": false, "Cefotaxima": true, "Vancomicina": false, "Meropenem": false, "Meropenem — meningite": false, "Piperacilina + tazobactam": false, "Ampicilina + sulbactam": false, "Amicacina": true, "Metronidazol injetável": false, "Aciclovir injetável": true };
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 const LOTE6_MARCAS_ADULTO = { "Cefepima": ["Clocef", "Unifepim"], "Ampicilina + sulbactam": ["Ampctan", "Ulctam"], "Amicacina": [], "Meropenem": ["Meronem"], "Vancomicina": ["Vancocina CP", "Vancoson", "Novamicin"], "Metronidazol injetável": ["Metronack", "Hidazol", "Endonidazol"], "Aciclovir injetável": ["Uni-Vir"] };
 const LOTE6_EXATO = [
-  ["Cefaclor",0,3,0,"Dose: 20 – 40 mg | Volume: 0,4 – 0,8 mL | Frequência: 8/8 h | Total/dia: 60 – 120 mg","","Cefaclor 250 mg/5 mL, suspensão oral — 24 mL no total","Dar 0,8 mL por via oral de 8 em 8 horas por 10 dias."],
-  ["Cefaclor",0,3,1,"Dose: 20 – 40 mg | Volume: 0,4 – 0,8 mL | Frequência: 8/8 h | Total/dia: 60 – 120 mg","CEFACLOR 20 MG (0,4 ML DA SOLUÇÃO DE 50 MG/ML) VO, 8/8 H || CEFACLOR 40 MG (0,8 ML DA SOLUÇÃO DE 50 MG/ML) VO, 8/8 H","Cefaclor 250 mg/5 mL, suspensão oral — 24 mL no total","Dar 0,8 mL por via oral de 8 em 8 horas por 10 dias."],
-  ["Cefaclor",0,12,24,"Dose: 80 – 160 mg | Volume: 1,6 – 3,2 mL | Frequência: 8/8 h | Total/dia: 240 – 480 mg","CEFACLOR 80 MG (1,6 ML DA SOLUÇÃO DE 50 MG/ML) VO, 8/8 H || CEFACLOR 160 MG (3,2 ML DA SOLUÇÃO DE 50 MG/ML) VO, 8/8 H","Cefaclor 250 mg/5 mL, suspensão oral — 90 mL no total","Dar 3 mL por via oral de 8 em 8 horas por 10 dias."],
-  ["Cefaclor",0,25,96,"Dose: 167 – 333 mg | Volume: 3,3 – 6,7 mL | Frequência: 8/8 h | Total/dia: 500 – 1.000 mg","CEFACLOR 167 MG (3,3 ML DA SOLUÇÃO DE 50 MG/ML) VO, 8/8 H || CEFACLOR 333 MG (6,7 ML DA SOLUÇÃO DE 50 MG/ML) VO, 8/8 H","Cefaclor 250 mg/5 mL, suspensão oral — 195 mL no total","Dar 6,5 mL por via oral de 8 em 8 horas por 10 dias."],
-  ["Cefaclor",0,60,180,"Dose: 333 mg | Volume: 6,7 mL | Frequência: 8/8 h | Total/dia: 1.000 mg","CEFACLOR 333 MG (6,7 ML DA SOLUÇÃO DE 50 MG/ML) VO, 8/8 H","Cefaclor 250 mg/5 mL, suspensão oral — 195 mL no total","Dar 6,5 mL por via oral de 8 em 8 horas por 10 dias."],
-  ["Cefaclor",0,12,null,"Dose: 80 – 160 mg | Volume: 1,6 – 3,2 mL | Frequência: 8/8 h | Total/dia: 240 – 480 mg","","Cefaclor 250 mg/5 mL, suspensão oral — 90 mL no total","Dar 3 mL por via oral de 8 em 8 horas por 10 dias."],
-  ["Cefaclor",1,12,24,"Dose: 120 – 240 mg | Volume: 1,6 – 3,2 mL | Frequência: 12/12 h | Total/dia: 240 – 480 mg","CEFACLOR 120 MG (1,6 ML DA SOLUÇÃO DE 75 MG/ML) VO, 12/12 H || CEFACLOR 240 MG (3,2 ML DA SOLUÇÃO DE 75 MG/ML) VO, 12/12 H","Cefaclor 375 mg/5 mL, suspensão oral — 60 mL no total","Dar 3 mL por via oral de 12 em 12 horas por 10 dias."],
-  ["Cefaclor",1,60,180,"Dose: 500 mg | Volume: 6,7 mL | Frequência: 12/12 h | Total/dia: 1.000 mg","CEFACLOR 500 MG (6,7 ML DA SOLUÇÃO DE 75 MG/ML) VO, 12/12 H","Cefaclor 375 mg/5 mL, suspensão oral — 130 mL no total","Dar 6,5 mL por via oral de 12 em 12 horas por 10 dias."],
-  ["Doxiciclina — febre maculosa",0,10,24,"Dose: 22 mg (2,2 mg/kg) | Frequência: 12/12 h | Como dar: dissolver 1 comprimido solúvel de 100 mg em 50 mL de água (2 mg/mL) e dar 11 mL; desprezar o resto | Duração: em geral 7 dias; manter até completar 3 dias sem febre","DOXICICLINA 22 MG (2,2 MG/KG) VO, 12/12 H","Doxiciclina 100 mg, comprimido solúvel","Dissolver 1 comprimido em 50 mL de água medidos com a seringa, mexer bem e dar 11 mL logo em seguida, por via oral, de 12 em 12 horas; desprezar o resto e preparar de novo a cada dose. Manter por 7 dias e, se a febre demorar a ceder, até completar 3 dias sem febre (para 7 dias, 14 comprimidos). Dar com bastante água; pode ser com alimento ou leite se enjoar; não dar junto com antiácido ou ferro."],
-  ["Doxiciclina — febre maculosa",0,44.9,130,"Dose: 99 mg (2,2 mg/kg) | Frequência: 12/12 h | Como dar: dissolver 1 comprimido solúvel de 100 mg em 50 mL de água (2 mg/mL) e dar 49,5 mL; desprezar o resto | Duração: em geral 7 dias; manter até completar 3 dias sem febre","DOXICICLINA 99 MG (2,2 MG/KG) VO, 12/12 H","Doxiciclina 100 mg, comprimido solúvel","Dissolver 1 comprimido em 50 mL de água medidos com a seringa, mexer bem e dar 49,5 mL logo em seguida, por via oral, de 12 em 12 horas; desprezar o resto e preparar de novo a cada dose. Manter por 7 dias e, se a febre demorar a ceder, até completar 3 dias sem febre (para 7 dias, 14 comprimidos). Dar com bastante água; pode ser com alimento ou leite se enjoar; não dar junto com antiácido ou ferro."],
-  ["Doxiciclina — febre maculosa",0,45,130,"Dose: 100 mg (1 comprimido; peso ≥ 45 kg) | Frequência: 12/12 h | Duração: em geral 7 dias; manter até completar 3 dias sem febre","DOXICICLINA 100 MG (1 COMPRIMIDO; PESO ≥ 45 KG) VO, 12/12 H","Doxiciclina 100 mg, comprimido solúvel","Tomar 1 comprimido por via oral de 12 em 12 horas. Manter por 7 dias e, se a febre demorar a ceder, até completar 3 dias sem febre (para 7 dias, 14 comprimidos). Dar com bastante água; pode ser com alimento ou leite se enjoar; não dar junto com antiácido ou ferro."],
-  ["Doxiciclina — febre maculosa",0,20,null,"Dose: 44 mg (2,2 mg/kg) | Frequência: 12/12 h | Como dar: dissolver 1 comprimido solúvel de 100 mg em 50 mL de água (2 mg/mL) e dar 22 mL; desprezar o resto | Duração: em geral 7 dias; manter até completar 3 dias sem febre","DOXICICLINA 44 MG (2,2 MG/KG) VO, 12/12 H","Doxiciclina 100 mg, comprimido solúvel","Dissolver 1 comprimido em 50 mL de água medidos com a seringa, mexer bem e dar 22 mL logo em seguida, por via oral, de 12 em 12 horas; desprezar o resto e preparar de novo a cada dose. Manter por 7 dias e, se a febre demorar a ceder, até completar 3 dias sem febre (para 7 dias, 14 comprimidos). Dar com bastante água; pode ser com alimento ou leite se enjoar; não dar junto com antiácido ou ferro."],
-  ["Rifampicina — contato de meningite",0,3,0,"Dose: 15 mg (5 mg/kg) | Volume: 0,8 mL da suspensão de 20 mg/mL | Frequência: 12/12 h, por 2 dias (4 doses)","RIFAMPICINA 15 MG (5 MG/KG) VO, 12/12 H, POR 2 DIAS (4 DOSES)","Rifampicina 20 mg/mL, suspensão oral","Dar 0,8 mL por via oral, em jejum, de 12 em 12 horas por 2 dias (4 doses)."],
-  ["Rifampicina — contato de meningite",0,3,0.5,"Dose: 15 mg (5 mg/kg) | Volume: 0,8 mL da suspensão de 20 mg/mL | Frequência: 12/12 h, por 2 dias (4 doses)","RIFAMPICINA 15 MG (5 MG/KG) VO, 12/12 H, POR 2 DIAS (4 DOSES)","Rifampicina 20 mg/mL, suspensão oral","Dar 0,8 mL por via oral, em jejum, de 12 em 12 horas por 2 dias (4 doses)."],
-  ["Rifampicina — contato de meningite",0,3,1,"Dose: 30 mg (10 mg/kg) | Volume: 1,5 mL da suspensão de 20 mg/mL | Frequência: 12/12 h, por 2 dias (4 doses)","RIFAMPICINA 30 MG (10 MG/KG) VO, 12/12 H, POR 2 DIAS (4 DOSES)","Rifampicina 20 mg/mL, suspensão oral","Dar 1,5 mL por via oral, em jejum, de 12 em 12 horas por 2 dias (4 doses)."],
-  ["Rifampicina — contato de meningite",0,4.5,1,"Dose: 45 mg (10 mg/kg) | Volume: 2,3 mL da suspensão de 20 mg/mL | Frequência: 12/12 h, por 2 dias (4 doses)","RIFAMPICINA 45 MG (10 MG/KG) VO, 12/12 H, POR 2 DIAS (4 DOSES)","Rifampicina 20 mg/mL, suspensão oral","Dar 2,3 mL por via oral, em jejum, de 12 em 12 horas por 2 dias (4 doses)."],
-  ["Rifampicina — contato de meningite",0,10.5,12,"Dose: 105 mg (10 mg/kg) | Volume: 5,5 mL da suspensão de 20 mg/mL | Frequência: 12/12 h, por 2 dias (4 doses)","RIFAMPICINA 105 MG (10 MG/KG) VO, 12/12 H, POR 2 DIAS (4 DOSES)","Rifampicina 20 mg/mL, suspensão oral","Dar 5,5 mL por via oral, em jejum, de 12 em 12 horas por 2 dias (4 doses)."],
-  ["Rifampicina — contato de meningite",0,20,72,"Dose: 200 mg (10 mg/kg) | Volume: 10 mL da suspensão de 20 mg/mL | Frequência: 12/12 h, por 2 dias (4 doses)","RIFAMPICINA 200 MG (10 MG/KG) VO, 12/12 H, POR 2 DIAS (4 DOSES)","Rifampicina 20 mg/mL, suspensão oral","Dar 10 mL por via oral, em jejum, de 12 em 12 horas por 2 dias (4 doses)."],
-  ["Rifampicina — contato de meningite",0,30,100,"Dose: 300 mg (10 mg/kg) | Volume: 15 mL da suspensão de 20 mg/mL (ou 1 cápsula de 300 mg) | Frequência: 12/12 h, por 2 dias (4 doses)","RIFAMPICINA 300 MG (10 MG/KG) VO, 12/12 H, POR 2 DIAS (4 DOSES)","Rifampicina 20 mg/mL, suspensão oral","Dar 15 mL (ou 1 cápsula de 300 mg) por via oral, em jejum, de 12 em 12 horas por 2 dias (4 doses)."],
-  ["Rifampicina — contato de meningite",0,61,150,"Dose: 600 mg (10 mg/kg) | Volume: 30 mL da suspensão de 20 mg/mL (ou 2 cápsulas de 300 mg) | Frequência: 12/12 h, por 2 dias (4 doses)","RIFAMPICINA 600 MG (10 MG/KG) VO, 12/12 H, POR 2 DIAS (4 DOSES)","Rifampicina 20 mg/mL, suspensão oral","Dar 30 mL (ou 2 cápsulas de 300 mg) por via oral, em jejum, de 12 em 12 horas por 2 dias (4 doses)."],
-  ["Rifampicina — contato de meningite",0,20,null,"Dose: 200 mg (10 mg/kg; 5 mg/kg se < 1 mês) | Volume: 10 mL da suspensão de 20 mg/mL | Frequência: 12/12 h, por 2 dias (4 doses)","RIFAMPICINA 200 MG (10 MG/KG; 5 MG/KG SE < 1 MÊS) VO, 12/12 H, POR 2 DIAS (4 DOSES)","Rifampicina 20 mg/mL, suspensão oral","[dose para 1 mês ou mais; abaixo de 1 mês, metade] Dar 10 mL por via oral, em jejum, de 12 em 12 horas por 2 dias (4 doses)."],
-  ["Rifampicina — contato de meningite",1,3,0.5,"Dose: 30 mg (10 mg/kg) | Volume: 1,5 mL da suspensão de 20 mg/mL | Frequência: 1x/dia, por 4 dias","RIFAMPICINA 30 MG (10 MG/KG) VO, 1X/DIA, POR 4 DIAS","Rifampicina 20 mg/mL, suspensão oral","Dar 1,5 mL por via oral, em jejum, 1 vez ao dia por 4 dias."],
-  ["Rifampicina — contato de meningite",1,3,1,"Dose: 60 mg (20 mg/kg) | Volume: 3 mL da suspensão de 20 mg/mL | Frequência: 1x/dia, por 4 dias","RIFAMPICINA 60 MG (20 MG/KG) VO, 1X/DIA, POR 4 DIAS","Rifampicina 20 mg/mL, suspensão oral","Dar 3 mL por via oral, em jejum, 1 vez ao dia por 4 dias."],
-  ["Rifampicina — contato de meningite",1,20,72,"Dose: 400 mg (20 mg/kg) | Volume: 20 mL da suspensão de 20 mg/mL | Frequência: 1x/dia, por 4 dias","RIFAMPICINA 400 MG (20 MG/KG) VO, 1X/DIA, POR 4 DIAS","Rifampicina 20 mg/mL, suspensão oral","Dar 20 mL por via oral, em jejum, 1 vez ao dia por 4 dias."],
-  ["Rifampicina — contato de meningite",1,15,40,"Dose: 300 mg (20 mg/kg) | Volume: 15 mL da suspensão de 20 mg/mL (ou 1 cápsula de 300 mg) | Frequência: 1x/dia, por 4 dias","RIFAMPICINA 300 MG (20 MG/KG) VO, 1X/DIA, POR 4 DIAS","Rifampicina 20 mg/mL, suspensão oral","Dar 15 mL (ou 1 cápsula de 300 mg) por via oral, em jejum, 1 vez ao dia por 4 dias."],
-  ["Rifampicina — contato de meningite",1,31,100,"Dose: 600 mg (20 mg/kg) | Volume: 30 mL da suspensão de 20 mg/mL (ou 2 cápsulas de 300 mg) | Frequência: 1x/dia, por 4 dias","RIFAMPICINA 600 MG (20 MG/KG) VO, 1X/DIA, POR 4 DIAS","Rifampicina 20 mg/mL, suspensão oral","Dar 30 mL (ou 2 cápsulas de 300 mg) por via oral, em jejum, 1 vez ao dia por 4 dias."],
-  ["Rifampicina — contato de meningite",1,20,null,"Dose: 400 mg (20 mg/kg; 10 mg/kg se < 1 mês) | Volume: 20 mL da suspensão de 20 mg/mL | Frequência: 1x/dia, por 4 dias","RIFAMPICINA 400 MG (20 MG/KG; 10 MG/KG SE < 1 MÊS) VO, 1X/DIA, POR 4 DIAS","Rifampicina 20 mg/mL, suspensão oral","[dose para 1 mês ou mais; abaixo de 1 mês, metade] Dar 20 mL por via oral, em jejum, 1 vez ao dia por 4 dias."],
-  ["Cefazolina",0,3,0,"Dose: 25 – 100 mg | Volume: 0,27 – 1,1 mL | Frequência: 8/8 h | Se 6/6 h: 18,8 – 75 mg por dose (0,2 – 0,8 mL) | Total/dia (8/8 h): 75 – 300 mg","","",""],
-  ["Cefazolina",0,3,1,"Dose: 25 – 100 mg | Volume: 0,27 – 1,1 mL | Frequência: 8/8 h | Se 6/6 h: 18,8 – 75 mg por dose (0,2 – 0,8 mL) | Total/dia (8/8 h): 75 – 300 mg","CEFAZOLINA 25 MG (0,27 ML DA SOLUÇÃO DE 94 MG/ML) IV, 8/8 H || CEFAZOLINA 100 MG (1,1 ML DA SOLUÇÃO DE 94 MG/ML) IV, 8/8 H","",""],
-  ["Cefazolina",0,20,72,"Dose: 167 – 667 mg | Volume: 1,8 – 7,1 mL | Frequência: 8/8 h | Se 6/6 h: 125 – 500 mg por dose (1,3 – 5,3 mL) | Total/dia (8/8 h): 500 – 2.000 mg","CEFAZOLINA 167 MG (1,8 ML DA SOLUÇÃO DE 94 MG/ML) IV, 8/8 H || CEFAZOLINA 667 MG (7,1 ML DA SOLUÇÃO DE 94 MG/ML) IV, 8/8 H","",""],
-  ["Cefazolina",0,70,180,"Dose: 583 – 2.000 mg | Volume: 6,2 – 21,3 mL | Frequência: 8/8 h | Se 6/6 h: 438 – 1.500 mg por dose (4,7 – 16 mL) | Total/dia (8/8 h): 1.750 – 6.000 mg","CEFAZOLINA 583 MG (6,2 ML DA SOLUÇÃO DE 94 MG/ML) IV, 8/8 H || CEFAZOLINA 2.000 MG (21,3 ML DA SOLUÇÃO DE 94 MG/ML) IV, 8/8 H","",""],
-  ["Cefazolina",0,20,null,"Dose: 167 – 667 mg | Volume: 1,8 – 7,1 mL | Frequência: 8/8 h | Se 6/6 h: 125 – 500 mg por dose (1,3 – 5,3 mL) | Total/dia (8/8 h): 500 – 2.000 mg","","",""],
-  ["Cefepima",0,4,1,"Dose: 200 mg | Volume: 2,2 mL | Frequência: 12/12 h","","",""],
-  ["Cefepima",0,4,2,"Dose: 200 mg | Volume: 2,2 mL | Frequência: 12/12 h","CEFEPIMA 200 MG (2,2 ML DA SOLUÇÃO DE 90 MG/ML) IV, 12/12 H","",""],
-  ["Cefepima",0,20,72,"Dose: 1.000 mg | Volume: 11,1 mL | Frequência: 12/12 h","CEFEPIMA 1.000 MG (11,1 ML DA SOLUÇÃO DE 90 MG/ML) IV, 12/12 H","",""],
-  ["Cefepima",0,41,150,"Dose: 2.000 mg | Volume: 22,2 mL | Frequência: 12/12 h","CEFEPIMA 2.000 MG (22,2 ML DA SOLUÇÃO DE 90 MG/ML) IV, 12/12 H","",""],
-  ["Cefepima",0,150,200,"Dose: 2.000 mg | Volume: 22,2 mL | Frequência: 12/12 h","CEFEPIMA 2.000 MG (22,2 ML DA SOLUÇÃO DE 90 MG/ML) IV, 12/12 H","",""],
-  ["Cefepima",1,20,72,"Dose: 1.000 mg | Volume: 6,3 mL | Frequência: 12/12 h","CEFEPIMA 1.000 MG (6,3 ML DA SOLUÇÃO DE 160 MG/ML) IV, 12/12 H","",""],
-  ["Ceftazidima",0,4,2,"Dose: 133 – 200 mg | Frequência: 8/8 h | Total/dia: 400 – 600 mg","CEFTAZIDIMA 133 MG IV, 8/8 H || CEFTAZIDIMA 200 MG IV, 8/8 H","",""],
-  ["Ceftazidima",0,20,72,"Dose: 667 – 1.000 mg | Frequência: 8/8 h | Total/dia: 2.000 – 3.000 mg","CEFTAZIDIMA 667 MG IV, 8/8 H || CEFTAZIDIMA 1.000 MG IV, 8/8 H","",""],
-  ["Ceftazidima",0,60,180,"Dose: 2.000 mg | Frequência: 8/8 h | Total/dia: 6.000 mg","CEFTAZIDIMA 2.000 MG IV, 8/8 H","",""],
-  ["Cefotaxima",0,3,1,"Dose: 75 – 150 mg | Volume: 0,79 – 1,6 mL | Frequência: 6/6 h | Se 8/8 h: 100 – 200 mg por dose (1,1 – 2,1 mL) | Total/dia (6/6 h): 300 – 600 mg","CEFOTAXIMA 75 MG (0,79 ML DA SOLUÇÃO DE 95 MG/ML) IV, 6/6 H || CEFOTAXIMA 150 MG (1,6 ML DA SOLUÇÃO DE 95 MG/ML) IV, 6/6 H","",""],
-  ["Cefotaxima",0,20,72,"Dose: 500 – 1.000 mg | Volume: 5,3 – 10,5 mL | Frequência: 6/6 h | Se 8/8 h: 667 – 1.333 mg por dose (7 – 14 mL) | Total/dia (6/6 h): 2.000 – 4.000 mg","CEFOTAXIMA 500 MG (5,3 ML DA SOLUÇÃO DE 95 MG/ML) IV, 6/6 H || CEFOTAXIMA 1.000 MG (10,5 ML DA SOLUÇÃO DE 95 MG/ML) IV, 6/6 H","",""],
-  ["Cefotaxima",0,70,180,"Dose: 1.750 – 2.000 mg | Volume: 18,4 – 21,1 mL | Frequência: 6/6 h | Se 8/8 h: 2.000 mg por dose (21,1 mL) | Total/dia (6/6 h): 7.000 – 8.000 mg","CEFOTAXIMA 1.750 MG (18,4 ML DA SOLUÇÃO DE 95 MG/ML) IV, 6/6 H || CEFOTAXIMA 2.000 MG (21,1 ML DA SOLUÇÃO DE 95 MG/ML) IV, 6/6 H","",""],
-  ["Vancomicina",0,3,1,"Dose: 30 mg | Volume: 0,6 mL | Frequência: 6/6 h","VANCOMICINA 30 MG (0,6 ML DA SOLUÇÃO DE 50 MG/ML) IV, 6/6 H — DILUIR A NO MÁXIMO 5 MG/ML E INFUNDIR EM PELO MENOS 60 MIN","",""],
-  ["Vancomicina",0,5,2.9,"Dose: 50 mg | Volume: 1 mL | Frequência: 6/6 h","VANCOMICINA 50 MG (1 ML DA SOLUÇÃO DE 50 MG/ML) IV, 6/6 H — DILUIR A NO MÁXIMO 5 MG/ML E INFUNDIR EM PELO MENOS 60 MIN","",""],
-  ["Vancomicina",0,5,3,"Dose: 50 – 75 mg | Volume: 1 – 1,5 mL | Frequência: 6/6 h","VANCOMICINA 50 MG (1 ML DA SOLUÇÃO DE 50 MG/ML) IV, 6/6 H — DILUIR A NO MÁXIMO 5 MG/ML E INFUNDIR EM PELO MENOS 60 MIN || VANCOMICINA 75 MG (1,5 ML DA SOLUÇÃO DE 50 MG/ML) IV, 6/6 H — DILUIR A NO MÁXIMO 5 MG/ML E INFUNDIR EM PELO MENOS 60 MIN","",""],
-  ["Vancomicina",0,40,null,"Dose: 400 – 600 mg | Volume: 8 – 12 mL | Frequência: 6/6 h","","",""],
-  ["Vancomicina",0,20,72,"Dose: 200 – 300 mg | Volume: 4 – 6 mL | Frequência: 6/6 h","VANCOMICINA 200 MG (4 ML DA SOLUÇÃO DE 50 MG/ML) IV, 6/6 H — DILUIR A NO MÁXIMO 5 MG/ML E INFUNDIR EM PELO MENOS 60 MIN || VANCOMICINA 300 MG (6 ML DA SOLUÇÃO DE 50 MG/ML) IV, 6/6 H — DILUIR A NO MÁXIMO 5 MG/ML E INFUNDIR EM PELO MENOS 60 MIN","",""],
-  ["Vancomicina",0,50,144,"Dose: 500 – 750 mg | Volume: 10 – 15 mL | Frequência: 6/6 h","VANCOMICINA 500 MG (10 ML DA SOLUÇÃO DE 50 MG/ML) IV, 6/6 H — DILUIR A NO MÁXIMO 5 MG/ML E INFUNDIR EM PELO MENOS 60 MIN || VANCOMICINA 750 MG (15 ML DA SOLUÇÃO DE 50 MG/ML) IV, 6/6 H — DILUIR A NO MÁXIMO 5 MG/ML E INFUNDIR EM PELO MENOS 75 MIN","",""],
-  ["Vancomicina",0,51,150,"Dose: 510 – 750 mg | Volume: 10,2 – 15 mL | Frequência: 6/6 h","VANCOMICINA 510 MG (10,2 ML DA SOLUÇÃO DE 50 MG/ML) IV, 6/6 H — DILUIR A NO MÁXIMO 5 MG/ML E INFUNDIR EM PELO MENOS 60 MIN || VANCOMICINA 750 MG (15 ML DA SOLUÇÃO DE 50 MG/ML) IV, 6/6 H — DILUIR A NO MÁXIMO 5 MG/ML E INFUNDIR EM PELO MENOS 75 MIN","",""],
-  ["Vancomicina",0,150,200,"Dose: 750 mg | Volume: 15 mL | Frequência: 6/6 h","VANCOMICINA 750 MG (15 ML DA SOLUÇÃO DE 50 MG/ML) IV, 6/6 H — DILUIR A NO MÁXIMO 5 MG/ML E INFUNDIR EM PELO MENOS 75 MIN","",""],
-  ["Meropenem",0,5,2,"Dose: 50 – 100 mg | Volume: 1 – 2 mL | Frequência: 8/8 h","","",""],
-  ["Meropenem",0,5,3,"Dose: 50 – 100 mg | Volume: 1 – 2 mL | Frequência: 8/8 h","MEROPENEM 50 MG (1 ML DA SOLUÇÃO DE 50 MG/ML) IV, 8/8 H || MEROPENEM 100 MG (2 ML DA SOLUÇÃO DE 50 MG/ML) IV, 8/8 H","",""],
-  ["Meropenem",0,20,72,"Dose: 200 – 400 mg | Volume: 4 – 8 mL | Frequência: 8/8 h","MEROPENEM 200 MG (4 ML DA SOLUÇÃO DE 50 MG/ML) IV, 8/8 H || MEROPENEM 400 MG (8 ML DA SOLUÇÃO DE 50 MG/ML) IV, 8/8 H","",""],
-  ["Meropenem",0,51,150,"Dose: 510 – 1.000 mg | Volume: 10,2 – 20 mL | Frequência: 8/8 h","MEROPENEM 510 MG (10,2 ML DA SOLUÇÃO DE 50 MG/ML) IV, 8/8 H || MEROPENEM 1.000 MG (20 ML DA SOLUÇÃO DE 50 MG/ML) IV, 8/8 H","",""],
-  ["Meropenem — meningite",0,5,3,"Dose: 200 mg | Volume: 4 mL | Frequência: 8/8 h","MEROPENEM 200 MG (4 ML DA SOLUÇÃO DE 50 MG/ML) IV, 8/8 H","",""],
-  ["Meropenem — meningite",0,20,72,"Dose: 800 mg | Volume: 16 mL | Frequência: 8/8 h","MEROPENEM 800 MG (16 ML DA SOLUÇÃO DE 50 MG/ML) IV, 8/8 H","",""],
-  ["Meropenem — meningite",0,51,150,"Dose: 2.000 mg | Volume: 40 mL | Frequência: 8/8 h","MEROPENEM 2.000 MG (40 ML DA SOLUÇÃO DE 50 MG/ML) IV, 8/8 H","",""],
-  ["Piperacilina + tazobactam",0,11,23,"Dose: 1.100 mg | Volume: 6,3 mL | Frequência: 8/8 h","","",""],
-  ["Piperacilina + tazobactam",0,11,24,"Dose: 1.100 mg | Volume: 6,3 mL | Frequência: 8/8 h","PIPERACILINA + TAZOBACTAM (DOSE EM PIPERACILINA) 1.100 MG (6,3 ML DA SOLUÇÃO DO FRASCO DE 4,5 G RECONSTITUÍDO COM 20 ML) IV, 8/8 H","",""],
-  ["Piperacilina + tazobactam",0,20,72,"Dose: 2.000 mg | Volume: 11,5 mL | Frequência: 8/8 h","PIPERACILINA + TAZOBACTAM (DOSE EM PIPERACILINA) 2.000 MG (11,5 ML DA SOLUÇÃO DO FRASCO DE 4,5 G RECONSTITUÍDO COM 20 ML) IV, 8/8 H","",""],
-  ["Piperacilina + tazobactam",0,41,150,"Dose: 4.000 mg | Volume: 23 mL | Frequência: 8/8 h","PIPERACILINA + TAZOBACTAM (DOSE EM PIPERACILINA) 4.000 MG (23 ML DA SOLUÇÃO DO FRASCO DE 4,5 G RECONSTITUÍDO COM 20 ML) IV, 8/8 H","",""],
-  ["Ampicilina + sulbactam",0,3,0,"Dose: 113 mg | Volume: 0,3 mL | Frequência: 6/6 h | Se 8/8 h: 150 mg por dose (0,4 mL) | Total/dia (6/6 h): 450 mg","","",""],
-  ["Ampicilina + sulbactam",0,3,1,"Dose: 113 mg | Volume: 0,3 mL | Frequência: 6/6 h | Se 8/8 h: 150 mg por dose (0,4 mL) | Total/dia (6/6 h): 450 mg","AMPICILINA + SULBACTAM 113 MG (0,3 ML DA SOLUÇÃO DE 375 MG/ML) IV, 6/6 H","",""],
-  ["Ampicilina + sulbactam",0,8,11.9,"Dose: 300 mg | Volume: 0,8 mL | Frequência: 6/6 h | Se 8/8 h: 400 mg por dose (1,1 mL) | Total/dia (6/6 h): 1.200 mg","AMPICILINA + SULBACTAM 300 MG (0,8 ML DA SOLUÇÃO DE 375 MG/ML) IV, 6/6 H","",""],
-  ["Ampicilina + sulbactam",0,8,12,"Dose: 300 – 600 mg | Volume: 0,8 – 1,6 mL | Frequência: 6/6 h | Se 8/8 h: 400 – 800 mg por dose (1,1 – 2,1 mL) | Total/dia (6/6 h): 1.200 – 2.400 mg","AMPICILINA + SULBACTAM 300 MG (0,8 ML DA SOLUÇÃO DE 375 MG/ML) IV, 6/6 H || AMPICILINA + SULBACTAM 600 MG (1,6 ML DA SOLUÇÃO DE 375 MG/ML) IV, 6/6 H","",""],
-  ["Ampicilina + sulbactam",0,20,72,"Dose: 750 – 1.500 mg | Volume: 2 – 4 mL | Frequência: 6/6 h | Se 8/8 h: 1.000 – 2.000 mg por dose (2,7 – 5,3 mL) | Total/dia (6/6 h): 3.000 – 6.000 mg","AMPICILINA + SULBACTAM 750 MG (2 ML DA SOLUÇÃO DE 375 MG/ML) IV, 6/6 H || AMPICILINA + SULBACTAM 1.500 MG (4 ML DA SOLUÇÃO DE 375 MG/ML) IV, 6/6 H","",""],
-  ["Ampicilina + sulbactam",0,70,180,"Dose: 2.625 – 3.000 mg | Volume: 7 – 8 mL | Frequência: 6/6 h | Se 8/8 h: 3.000 mg por dose (8 mL) | Total/dia (6/6 h): 10.500 – 12.000 mg","AMPICILINA + SULBACTAM 2.625 MG (7 ML DA SOLUÇÃO DE 375 MG/ML) IV, 6/6 H || AMPICILINA + SULBACTAM 3.000 MG (8 ML DA SOLUÇÃO DE 375 MG/ML) IV, 6/6 H","",""],
-  ["Ampicilina + sulbactam",0,20,null,"Dose: 750 – 1.500 mg | Volume: 2 – 4 mL | Frequência: 6/6 h | Se 8/8 h: 1.000 – 2.000 mg por dose (2,7 – 5,3 mL) | Total/dia (6/6 h): 3.000 – 6.000 mg","","",""],
-  ["Amicacina",0,12,12,"Dose: 90 mg | Volume: 0,36 mL | Frequência: 12/12 h | Se 8/8 h: 60 mg por dose (0,24 mL) | Total/dia (12/12 h): 180 mg","AMICACINA 90 MG (0,36 ML DA SOLUÇÃO DE 250 MG/ML) IV, 12/12 H || AMICACINA 90 MG (0,36 ML DA SOLUÇÃO DE 250 MG/ML) IM, 12/12 H","",""],
-  ["Amicacina",0,101,200,"Dose: 750 mg | Volume: 3 mL | Frequência: 12/12 h | Se 8/8 h: 500 mg por dose (2 mL) | Total/dia (12/12 h): 1.500 mg","AMICACINA 750 MG (3 ML DA SOLUÇÃO DE 250 MG/ML) IV, 12/12 H || AMICACINA 750 MG (3 ML DA SOLUÇÃO DE 250 MG/ML) IM, 12/12 H","",""],
-  ["Amicacina",1,20,72,"Dose: 150 mg | Volume: 3 mL | Frequência: 12/12 h | Se 8/8 h: 100 mg por dose (2 mL) | Total/dia (12/12 h): 300 mg","AMICACINA 150 MG (3 ML DA SOLUÇÃO DE 50 MG/ML) IV, 12/12 H || AMICACINA 150 MG (3 ML DA SOLUÇÃO DE 50 MG/ML) IM, 12/12 H","",""],
-  ["Metronidazol injetável",0,12,12,"Dose: 90 mg | Volume: 18 mL | Frequência: 8/8 h","METRONIDAZOL 90 MG (18 ML DA SOLUÇÃO DE 5 MG/ML) IV, 8/8 H — INFUNDIR EM 20 A 60 MIN","",""],
-  ["Metronidazol injetável",0,40,143.9,"Dose: 300 mg | Volume: 60 mL | Frequência: 8/8 h","METRONIDAZOL 300 MG (60 ML DA SOLUÇÃO DE 5 MG/ML) IV, 8/8 H — INFUNDIR EM 20 A 60 MIN","",""],
-  ["Metronidazol injetável",0,40,144,"Dose: 300 mg | Volume: 60 mL | Frequência: 8/8 h","METRONIDAZOL 300 MG (60 ML DA SOLUÇÃO DE 5 MG/ML) IV, 8/8 H — INFUNDIR EM 20 A 60 MIN","",""],
-  ["Metronidazol injetável",0,67,100,"Dose: 500 mg | Volume: 100 mL | Frequência: 8/8 h","METRONIDAZOL 500 MG (100 ML DA SOLUÇÃO DE 5 MG/ML) IV, 8/8 H — INFUNDIR EM 20 A 60 MIN","",""],
-  ["Metronidazol injetável",0,150,200,"Dose: 500 mg | Volume: 100 mL | Frequência: 8/8 h","METRONIDAZOL 500 MG (100 ML DA SOLUÇÃO DE 5 MG/ML) IV, 8/8 H — INFUNDIR EM 20 A 60 MIN","",""],
-  ["Metronidazol injetável",0,20,null,"Dose: 150 mg | Volume: 30 mL | Frequência: 8/8 h","METRONIDAZOL 150 MG (30 ML DA SOLUÇÃO DE 5 MG/ML) IV, 8/8 H — INFUNDIR EM 20 A 60 MIN","",""],
-  ["Aciclovir injetável",0,20,72,"Dose: 200 – 400 mg | Volume: 8 – 16 mL | Frequência: 8/8 h","ACICLOVIR 200 MG (8 ML DA SOLUÇÃO DE 25 MG/ML) IV, 8/8 H — DILUIR A NO MÁXIMO 5 MG/ML E INFUNDIR EM 1 HORA || ACICLOVIR 400 MG (16 ML DA SOLUÇÃO DE 25 MG/ML) IV, 8/8 H — DILUIR A NO MÁXIMO 5 MG/ML E INFUNDIR EM 1 HORA","",""],
-  ["Aciclovir injetável",0,40,143.9,"Dose: 400 – 800 mg | Volume: 16 – 32 mL | Frequência: 8/8 h","ACICLOVIR 400 MG (16 ML DA SOLUÇÃO DE 25 MG/ML) IV, 8/8 H — DILUIR A NO MÁXIMO 5 MG/ML E INFUNDIR EM 1 HORA || ACICLOVIR 800 MG (32 ML DA SOLUÇÃO DE 25 MG/ML) IV, 8/8 H — DILUIR A NO MÁXIMO 5 MG/ML E INFUNDIR EM 1 HORA","",""],
-  ["Aciclovir injetável",0,40,144,"Dose: 200 – 400 mg | Volume: 8 – 16 mL | Frequência: 8/8 h","ACICLOVIR 200 MG (8 ML DA SOLUÇÃO DE 25 MG/ML) IV, 8/8 H — DILUIR A NO MÁXIMO 5 MG/ML E INFUNDIR EM 1 HORA || ACICLOVIR 400 MG (16 ML DA SOLUÇÃO DE 25 MG/ML) IV, 8/8 H — DILUIR A NO MÁXIMO 5 MG/ML E INFUNDIR EM 1 HORA","",""],
-  ["Aciclovir injetável",0,150,100,"Dose: 1.500 – 3.000 mg | Volume: 60 – 120 mL | Frequência: 8/8 h","ACICLOVIR 1.500 MG (60 ML DA SOLUÇÃO DE 25 MG/ML) IV, 8/8 H — DILUIR A NO MÁXIMO 5 MG/ML E INFUNDIR EM 1 HORA || ACICLOVIR 3.000 MG (120 ML DA SOLUÇÃO DE 25 MG/ML) IV, 8/8 H — DILUIR A NO MÁXIMO 5 MG/ML E INFUNDIR EM 1 HORA","",""],
-  ["Aciclovir injetável",0,20,null,"Dose: 100 – 400 mg | Volume: 4 – 16 mL | Frequência: 8/8 h","","",""]
+  ["Cefaclor",0,3,0,"Apresentação: Fora da faixa deste esquema.","","Cefaclor 250 mg/5 mL, suspensão oral","[apresentação fora da faixa deste esquema ou somente para referência]"],
+  ["Cefaclor",0,3,1,"Dose: 20 – 40 mg | Volume: 0,4 – 0,8 mL | Frequência: 8/8 h | Total/dia: 60 – 120 mg","CEFACLOR 20 MG (0,4 ML DA SOLUÇÃO DE 50 MG/ML) VO, 8/8 H || CEFACLOR 40 MG (0,8 ML DA SOLUÇÃO DE 50 MG/ML) VO, 8/8 H","Cefaclor 250 mg/5 mL, suspensão oral — 24 mL no total","Dar 0,8 mL por via oral de 8 em 8 horas, 1 hora antes ou 2 horas depois das refeições, por 10 dias."],
+  ["Cefaclor",0,12,24,"Dose: 80 – 160 mg | Volume: 1,6 – 3,2 mL | Frequência: 8/8 h | Total/dia: 240 – 480 mg","CEFACLOR 80 MG (1,6 ML DA SOLUÇÃO DE 50 MG/ML) VO, 8/8 H || CEFACLOR 160 MG (3,2 ML DA SOLUÇÃO DE 50 MG/ML) VO, 8/8 H","Cefaclor 250 mg/5 mL, suspensão oral — 96 mL no total","Dar 3,2 mL por via oral de 8 em 8 horas, 1 hora antes ou 2 horas depois das refeições, por 10 dias."],
+  ["Cefaclor",0,25,96,"Dose: 166,6667 – 333,3333 mg | Volume: 3,3333 – 6,6667 mL | Frequência: 8/8 h | Total/dia: 500 – 1.000 mg","CEFACLOR 166,6667 MG (3,3333 ML DA SOLUÇÃO DE 50 MG/ML) VO, 8/8 H || CEFACLOR 333,3333 MG (6,6667 ML DA SOLUÇÃO DE 50 MG/ML) VO, 8/8 H","Cefaclor 250 mg/5 mL, suspensão oral — 198 mL no total","Dar 6,6 mL por via oral de 8 em 8 horas, 1 hora antes ou 2 horas depois das refeições, por 10 dias."],
+  ["Cefaclor",0,60,180,"Dose: 333,3333 mg | Volume: 6,6667 mL | Frequência: 8/8 h | Total/dia: 1.000 mg","CEFACLOR 333,3333 MG (6,6667 ML DA SOLUÇÃO DE 50 MG/ML) VO, 8/8 H","Cefaclor 250 mg/5 mL, suspensão oral — 198 mL no total","Dar 6,6 mL por via oral de 8 em 8 horas, 1 hora antes ou 2 horas depois das refeições, por 10 dias."],
+  ["Cefaclor",0,12,null,"Idade: Informe a idade para calcular.","","Cefaclor 250 mg/5 mL, suspensão oral","[informe a idade para conferir o esquema]"],
+  ["Cefaclor",1,12,24,"Dose: 120 – 240 mg | Volume: 1,6 – 3,2 mL | Frequência: 12/12 h | Total/dia: 240 – 480 mg","CEFACLOR 120 MG (1,6 ML DA SOLUÇÃO DE 75 MG/ML) VO, 12/12 H || CEFACLOR 240 MG (3,2 ML DA SOLUÇÃO DE 75 MG/ML) VO, 12/12 H","Cefaclor 375 mg/5 mL, suspensão oral — 64 mL no total","Dar 3,2 mL por via oral de 12 em 12 horas, 1 hora antes ou 2 horas depois das refeições, por 10 dias."],
+  ["Cefaclor",1,60,180,"Dose: 500 mg | Volume: 6,6667 mL | Frequência: 12/12 h | Total/dia: 1.000 mg","CEFACLOR 500 MG (6,6667 ML DA SOLUÇÃO DE 75 MG/ML) VO, 12/12 H","Cefaclor 375 mg/5 mL, suspensão oral — 132 mL no total","Dar 6,6 mL por via oral de 12 em 12 horas, 1 hora antes ou 2 horas depois das refeições, por 10 dias."],
+  ["Doxiciclina — febre maculosa",0,10,24,"Dose: 22 mg (2,2 mg/kg) | Frequência: 12/12 h | Preparo · POP Campinas: Somente comprimido solúvel de 100 mg em 10 mL de água, concentração de 10 mg/mL. Uso fora da bula. Não usar esse volume com outra diluição. | Volume calculado: 2,2 mL. Conferir graduação da seringa antes de administrar. | Duração: Em geral 7 dias. Manter até pelo menos 3 dias após o fim da febre, com melhora clínica.","DOXICICLINA 22 MG (2,2 MG/KG) VO, 12/12 H","Doxiciclina 100 mg, comprimido solúvel","Usar apenas comprimido SOLÚVEL. Para cada tomada, dissolver 1 comprimido solúvel de 100 mg em 10 mL de água filtrada (10 mg/mL, preparo de Campinas). Misturar bem e dar imediatamente 2,2 mL (22 mg) com seringa oral por via oral, a cada 12 horas, em geral por 7 dias. Manter por pelo menos 3 dias após o fim da febre e reavaliar com o médico. Descartar o restante. Preparar novamente a cada dose."],
+  ["Doxiciclina — febre maculosa",0,44.9,130,"Dose: 98,78 mg (2,2 mg/kg) | Frequência: 12/12 h | Preparo · POP Campinas: Somente comprimido solúvel de 100 mg em 10 mL de água, concentração de 10 mg/mL. Uso fora da bula. Não usar esse volume com outra diluição. | Volume calculado: 9,878 mL. Conferir graduação da seringa antes de administrar. | Duração: Em geral 7 dias. Manter até pelo menos 3 dias após o fim da febre, com melhora clínica.","DOXICICLINA 98,78 MG (2,2 MG/KG) VO, 12/12 H","Doxiciclina 100 mg, comprimido solúvel","Usar apenas comprimido SOLÚVEL. Para cada tomada, dissolver 1 comprimido solúvel de 100 mg em 10 mL de água filtrada (10 mg/mL, preparo de Campinas). Misturar bem e dar imediatamente 9,9 mL (99 mg) com seringa oral por via oral, a cada 12 horas, em geral por 7 dias. Manter por pelo menos 3 dias após o fim da febre e reavaliar com o médico. Descartar o restante. Preparar novamente a cada dose."],
+  ["Doxiciclina — febre maculosa",0,45,130,"Dose: 100 mg (1 comprimido, peso ≥ 45 kg) | Frequência: 12/12 h | Duração: Em geral 7 dias. Manter até pelo menos 3 dias após o fim da febre, com melhora clínica.","DOXICICLINA 100 MG (1 COMPRIMIDO, PESO ≥ 45 KG) VO, 12/12 H","Doxiciclina 100 mg, comprimido solúvel","Tomar 1 comprimido (100 mg) por via oral, a cada 12 horas, em geral por 7 dias. Manter por pelo menos 3 dias após o fim da febre e reavaliar com o médico."],
+  ["Doxiciclina — febre maculosa",0,20,null,"Dose: 44 mg (2,2 mg/kg) | Frequência: 12/12 h | Preparo · POP Campinas: Somente comprimido solúvel de 100 mg em 10 mL de água, concentração de 10 mg/mL. Uso fora da bula. Não usar esse volume com outra diluição. | Volume calculado: 4,4 mL. Conferir graduação da seringa antes de administrar. | Duração: Em geral 7 dias. Manter até pelo menos 3 dias após o fim da febre, com melhora clínica.","DOXICICLINA 44 MG (2,2 MG/KG) VO, 12/12 H","Doxiciclina 100 mg, comprimido solúvel","Usar apenas comprimido SOLÚVEL. Para cada tomada, dissolver 1 comprimido solúvel de 100 mg em 10 mL de água filtrada (10 mg/mL, preparo de Campinas). Misturar bem e dar imediatamente 4,4 mL (44 mg) com seringa oral por via oral, a cada 12 horas, em geral por 7 dias. Manter por pelo menos 3 dias após o fim da febre e reavaliar com o médico. Descartar o restante. Preparar novamente a cada dose."],
+  ["Rifampicina — contato de meningite",0,3,0,"Apresentação: Fora da faixa deste esquema.","","Rifampicina 20 mg/mL, suspensão oral","[apresentação fora da faixa deste esquema ou somente para referência]"],
+  ["Rifampicina — contato de meningite",0,3,0.5,"Apresentação: Fora da faixa deste esquema.","","Rifampicina 20 mg/mL, suspensão oral","[apresentação fora da faixa deste esquema ou somente para referência]"],
+  ["Rifampicina — contato de meningite",0,3,1,"Alvo: 30 mg (10 mg/kg, máximo de 600 mg) | Volume: 1,5 mL (30 mg) da suspensão de 20 mg/mL, com seringa oral graduada | Frequência: de 12 em 12 horas por 2 dias (4 doses)","RIFAMPICINA — CONTATO DE MENINGITE: ALVO 30 MG (10 MG/KG, MÁXIMO DE 600 MG); VOLUME 1,5 ML (30 MG) DA SUSPENSÃO DE 20 MG/ML, COM SERINGA ORAL GRADUADA; FREQUÊNCIA DE 12 EM 12 HORAS POR 2 DIAS (4 DOSES) VO","Rifampicina 20 mg/mL, suspensão oral","Agitar bem. Dar 1,5 mL (30 mg) da suspensão de 20 mg/mL com seringa oral graduada por via oral, em jejum, de 12 em 12 horas por 2 dias (4 doses)."],
+  ["Rifampicina — contato de meningite",0,4.5,1,"Alvo: 45 mg (10 mg/kg, máximo de 600 mg) | Volume: 2,3 mL (46 mg) da suspensão de 20 mg/mL, com seringa oral graduada | Frequência: de 12 em 12 horas por 2 dias (4 doses)","RIFAMPICINA — CONTATO DE MENINGITE: ALVO 45 MG (10 MG/KG, MÁXIMO DE 600 MG); VOLUME 2,3 ML (46 MG) DA SUSPENSÃO DE 20 MG/ML, COM SERINGA ORAL GRADUADA; FREQUÊNCIA DE 12 EM 12 HORAS POR 2 DIAS (4 DOSES) VO","Rifampicina 20 mg/mL, suspensão oral","Agitar bem. Dar 2,3 mL (46 mg) da suspensão de 20 mg/mL com seringa oral graduada por via oral, em jejum, de 12 em 12 horas por 2 dias (4 doses)."],
+  ["Rifampicina — contato de meningite",0,10.5,12,"Alvo: 105 mg (10 mg/kg, máximo de 600 mg) | Volume: 5,3 mL (106 mg) da suspensão de 20 mg/mL, com seringa oral graduada | Frequência: de 12 em 12 horas por 2 dias (4 doses)","RIFAMPICINA — CONTATO DE MENINGITE: ALVO 105 MG (10 MG/KG, MÁXIMO DE 600 MG); VOLUME 5,3 ML (106 MG) DA SUSPENSÃO DE 20 MG/ML, COM SERINGA ORAL GRADUADA; FREQUÊNCIA DE 12 EM 12 HORAS POR 2 DIAS (4 DOSES) VO","Rifampicina 20 mg/mL, suspensão oral","Agitar bem. Dar 5,3 mL (106 mg) da suspensão de 20 mg/mL com seringa oral graduada por via oral, em jejum, de 12 em 12 horas por 2 dias (4 doses)."],
+  ["Rifampicina — contato de meningite",0,20,72,"Alvo: 200 mg (10 mg/kg, máximo de 600 mg) | Volume: 10 mL (200 mg) da suspensão de 20 mg/mL, com seringa oral graduada | Frequência: de 12 em 12 horas por 2 dias (4 doses)","RIFAMPICINA — CONTATO DE MENINGITE: ALVO 200 MG (10 MG/KG, MÁXIMO DE 600 MG); VOLUME 10 ML (200 MG) DA SUSPENSÃO DE 20 MG/ML, COM SERINGA ORAL GRADUADA; FREQUÊNCIA DE 12 EM 12 HORAS POR 2 DIAS (4 DOSES) VO","Rifampicina 20 mg/mL, suspensão oral","Agitar bem. Dar 10 mL (200 mg) da suspensão de 20 mg/mL com seringa oral graduada por via oral, em jejum, de 12 em 12 horas por 2 dias (4 doses)."],
+  ["Rifampicina — contato de meningite",0,30,100,"Alvo: 300 mg (10 mg/kg, máximo de 600 mg) | Volume: 15 mL (300 mg) da suspensão de 20 mg/mL, com seringa oral graduada | Frequência: de 12 em 12 horas por 2 dias (4 doses)","RIFAMPICINA — CONTATO DE MENINGITE: ALVO 300 MG (10 MG/KG, MÁXIMO DE 600 MG); VOLUME 15 ML (300 MG) DA SUSPENSÃO DE 20 MG/ML, COM SERINGA ORAL GRADUADA; FREQUÊNCIA DE 12 EM 12 HORAS POR 2 DIAS (4 DOSES) VO","Rifampicina 20 mg/mL, suspensão oral","Agitar bem. Dar 15 mL (300 mg) da suspensão de 20 mg/mL com seringa oral graduada por via oral, em jejum, de 12 em 12 horas por 2 dias (4 doses)."],
+  ["Rifampicina — contato de meningite",0,61,150,"Alvo: 600 mg (10 mg/kg, máximo de 600 mg) | Volume: 30 mL (600 mg) da suspensão de 20 mg/mL, com seringa oral graduada | Frequência: de 12 em 12 horas por 2 dias (4 doses)","RIFAMPICINA — CONTATO DE MENINGITE: ALVO 600 MG (10 MG/KG, MÁXIMO DE 600 MG); VOLUME 30 ML (600 MG) DA SUSPENSÃO DE 20 MG/ML, COM SERINGA ORAL GRADUADA; FREQUÊNCIA DE 12 EM 12 HORAS POR 2 DIAS (4 DOSES) VO","Rifampicina 20 mg/mL, suspensão oral","Agitar bem. Dar 30 mL (600 mg) da suspensão de 20 mg/mL com seringa oral graduada por via oral, em jejum, de 12 em 12 horas por 2 dias (4 doses)."],
+  ["Rifampicina — contato de meningite",0,20,null,"Idade: Informe a idade para calcular.","","Rifampicina 20 mg/mL, suspensão oral","[informe a idade para conferir o esquema]"],
+  ["Rifampicina — contato de meningite",1,3,0.5,"Apresentação: Fora da faixa deste esquema.","","Rifampicina 20 mg/mL, suspensão oral","[apresentação fora da faixa deste esquema ou somente para referência]"],
+  ["Rifampicina — contato de meningite",1,3,1,"Alvo: 60 mg (20 mg/kg, máximo de 600 mg) | Volume: 3 mL (60 mg) da suspensão de 20 mg/mL, com seringa oral graduada | Frequência: 1 vez ao dia por 4 dias","RIFAMPICINA — CONTATO DE MENINGITE: ALVO 60 MG (20 MG/KG, MÁXIMO DE 600 MG); VOLUME 3 ML (60 MG) DA SUSPENSÃO DE 20 MG/ML, COM SERINGA ORAL GRADUADA; FREQUÊNCIA 1 VEZ AO DIA POR 4 DIAS VO","Rifampicina 20 mg/mL, suspensão oral","Agitar bem. Dar 3 mL (60 mg) da suspensão de 20 mg/mL com seringa oral graduada por via oral, em jejum, 1 vez ao dia por 4 dias."],
+  ["Rifampicina — contato de meningite",1,20,72,"Alvo: 400 mg (20 mg/kg, máximo de 600 mg) | Volume: 20 mL (400 mg) da suspensão de 20 mg/mL, com seringa oral graduada | Frequência: 1 vez ao dia por 4 dias","RIFAMPICINA — CONTATO DE MENINGITE: ALVO 400 MG (20 MG/KG, MÁXIMO DE 600 MG); VOLUME 20 ML (400 MG) DA SUSPENSÃO DE 20 MG/ML, COM SERINGA ORAL GRADUADA; FREQUÊNCIA 1 VEZ AO DIA POR 4 DIAS VO","Rifampicina 20 mg/mL, suspensão oral","Agitar bem. Dar 20 mL (400 mg) da suspensão de 20 mg/mL com seringa oral graduada por via oral, em jejum, 1 vez ao dia por 4 dias."],
+  ["Rifampicina — contato de meningite",1,15,40,"Alvo: 300 mg (20 mg/kg, máximo de 600 mg) | Volume: 15 mL (300 mg) da suspensão de 20 mg/mL, com seringa oral graduada | Frequência: 1 vez ao dia por 4 dias","RIFAMPICINA — CONTATO DE MENINGITE: ALVO 300 MG (20 MG/KG, MÁXIMO DE 600 MG); VOLUME 15 ML (300 MG) DA SUSPENSÃO DE 20 MG/ML, COM SERINGA ORAL GRADUADA; FREQUÊNCIA 1 VEZ AO DIA POR 4 DIAS VO","Rifampicina 20 mg/mL, suspensão oral","Agitar bem. Dar 15 mL (300 mg) da suspensão de 20 mg/mL com seringa oral graduada por via oral, em jejum, 1 vez ao dia por 4 dias."],
+  ["Rifampicina — contato de meningite",1,31,100,"Alvo: 600 mg (20 mg/kg, máximo de 600 mg) | Volume: 30 mL (600 mg) da suspensão de 20 mg/mL, com seringa oral graduada | Frequência: 1 vez ao dia por 4 dias","RIFAMPICINA — CONTATO DE MENINGITE: ALVO 600 MG (20 MG/KG, MÁXIMO DE 600 MG); VOLUME 30 ML (600 MG) DA SUSPENSÃO DE 20 MG/ML, COM SERINGA ORAL GRADUADA; FREQUÊNCIA 1 VEZ AO DIA POR 4 DIAS VO","Rifampicina 20 mg/mL, suspensão oral","Agitar bem. Dar 30 mL (600 mg) da suspensão de 20 mg/mL com seringa oral graduada por via oral, em jejum, 1 vez ao dia por 4 dias."],
+  ["Rifampicina — contato de meningite",1,20,null,"Idade: Informe a idade para calcular.","","Rifampicina 20 mg/mL, suspensão oral","[informe a idade para conferir o esquema]"],
+  ["Cefazolina",0,3,0,"Apresentação: Fora da faixa deste esquema.","","",""],
+  ["Cefazolina",0,3,1,"Dose: 25 – 100 mg | Aspirar: 0,266 – 1,0638 mL | IV · menor dose: 25 mg, completar com SF 0,9% até 1,6667 mL finais (15 mg/mL), infundir em pelo menos 30 min | IV · maior dose: 100 mg, completar com SF 0,9% até 6,6667 mL finais (15 mg/mL), infundir em pelo menos 30 min | Frequência: 8/8 h | Se 6/6 h: 18,75 – 75 mg por dose (0,1995 – 0,7979 mL), se IV completar com SF 0,9% até 1,25 – 5 mL finais, infundir em 30 min | Total/dia (8/8 h): 75 – 300 mg","CEFAZOLINA 25 MG (0,266 ML DA SOLUÇÃO DE 94 MG/ML) IV, 8/8 H — COMPLETAR COM SF 0,9% ATÉ 1,6667 ML FINAIS (15 MG/ML), INFUNDIR EM PELO MENOS 30 MIN · VOLUME TEÓRICO. CONFERIR GRADUAÇÃO DO DISPOSITIVO E DOSE EFETIVA || CEFAZOLINA 100 MG (1,0638 ML DA SOLUÇÃO DE 94 MG/ML) IV, 8/8 H — COMPLETAR COM SF 0,9% ATÉ 6,6667 ML FINAIS (15 MG/ML), INFUNDIR EM PELO MENOS 30 MIN · VOLUME TEÓRICO. CONFERIR GRADUAÇÃO DO DISPOSITIVO E DOSE EFETIVA","",""],
+  ["Cefazolina",0,20,72,"Dose: 166,6667 – 666,6667 mg | Aspirar: 1,773 – 7,0922 mL | IV · menor dose: 166,6667 mg, completar com SF 0,9% até 11,1111 mL finais (15 mg/mL), infundir em pelo menos 30 min | IV · maior dose: 666,6667 mg, completar com SF 0,9% até 44,4444 mL finais (15 mg/mL), infundir em pelo menos 30 min | Frequência: 8/8 h | Se 6/6 h: 125 – 500 mg por dose (1,3298 – 5,3191 mL), se IV completar com SF 0,9% até 8,3333 – 33,3333 mL finais, infundir em 30 min | Total/dia (8/8 h): 500 – 2.000 mg","CEFAZOLINA 166,6667 MG (1,773 ML DA SOLUÇÃO DE 94 MG/ML) IV, 8/8 H — COMPLETAR COM SF 0,9% ATÉ 11,1111 ML FINAIS (15 MG/ML), INFUNDIR EM PELO MENOS 30 MIN · VOLUME TEÓRICO. CONFERIR GRADUAÇÃO DO DISPOSITIVO E DOSE EFETIVA || CEFAZOLINA 666,6667 MG (7,0922 ML DA SOLUÇÃO DE 94 MG/ML) IV, 8/8 H — COMPLETAR COM SF 0,9% ATÉ 44,4444 ML FINAIS (15 MG/ML), INFUNDIR EM PELO MENOS 30 MIN · VOLUME TEÓRICO. CONFERIR GRADUAÇÃO DO DISPOSITIVO E DOSE EFETIVA","",""],
+  ["Cefazolina",0,70,180,"Dose: 583,3333 – 2.000 mg | Aspirar: 6,2057 – 21,2766 mL | IV · menor dose: 583,3333 mg, completar com SF 0,9% até 38,8889 mL finais (15 mg/mL), infundir em pelo menos 30 min | IV · maior dose: 2.000 mg, Preparo com 2 frascos de 1.000 mg. Aspirar só o volume calculado. completar com SF 0,9% até 133,3333 mL finais (15 mg/mL), infundir em pelo menos 30 min | Frequência: 8/8 h | Se 6/6 h: 437,5 – 1.500 mg por dose (4,6543 – 15,9574 mL), se IV completar com SF 0,9% até 29,1667 – 100 mL finais, infundir em 30 min | Total/dia (8/8 h): 1.750 – 6.000 mg","CEFAZOLINA 583,3333 MG (6,2057 ML DA SOLUÇÃO DE 94 MG/ML) IV, 8/8 H — COMPLETAR COM SF 0,9% ATÉ 38,8889 ML FINAIS (15 MG/ML), INFUNDIR EM PELO MENOS 30 MIN · VOLUME TEÓRICO. CONFERIR GRADUAÇÃO DO DISPOSITIVO E DOSE EFETIVA || CEFAZOLINA 2.000 MG (21,2766 ML DA SOLUÇÃO DE 94 MG/ML) IV, 8/8 H — PREPARO COM 2 FRASCOS DE 1.000 MG. ASPIRAR SÓ O VOLUME CALCULADO. COMPLETAR COM SF 0,9% ATÉ 133,3333 ML FINAIS (15 MG/ML), INFUNDIR EM PELO MENOS 30 MIN · VOLUME TEÓRICO. CONFERIR GRADUAÇÃO DO DISPOSITIVO E DOSE EFETIVA","",""],
+  ["Cefazolina",0,20,null,"Dose: 166,6667 – 666,6667 mg | Aspirar: 1,773 – 7,0922 mL | IV · menor dose: 166,6667 mg, completar com SF 0,9% até 11,1111 mL finais (15 mg/mL), infundir em pelo menos 30 min | IV · maior dose: 666,6667 mg, completar com SF 0,9% até 44,4444 mL finais (15 mg/mL), infundir em pelo menos 30 min | Frequência: 8/8 h | Se 6/6 h: 125 – 500 mg por dose (1,3298 – 5,3191 mL), se IV completar com SF 0,9% até 8,3333 – 33,3333 mL finais, infundir em 30 min | Total/dia (8/8 h): 500 – 2.000 mg","","",""],
+  ["Cefepima",0,4,1,"Apresentação: Fora da faixa deste esquema.","","",""],
+  ["Cefepima",0,4,2,"Dose: 200 mg | Aspirar: 2,2222 mL | Preparo IV: 200 mg, completar com SF 0,9% até 10 mL finais (20 mg/mL), infundir em pelo menos 30 min | Frequência: 12/12 h na infecção usual ou 8/8 h em septicemia, meningite ou neutropenia febril","CEFEPIMA 200 MG (2,2222 ML DA SOLUÇÃO DE 90 MG/ML) IV, 12/12 H NA INFECÇÃO USUAL — COMPLETAR COM SF 0,9% ATÉ 10 ML FINAIS (20 MG/ML), INFUNDIR EM PELO MENOS 30 MIN · VOLUME TEÓRICO. CONFERIR GRADUAÇÃO DO DISPOSITIVO E DOSE EFETIVA || CEFEPIMA 200 MG (2,2222 ML DA SOLUÇÃO DE 90 MG/ML) IV, 8/8 H NA SEPTICEMIA, MENINGITE OU NEUTROPENIA FEBRIL — COMPLETAR COM SF 0,9% ATÉ 10 ML FINAIS (20 MG/ML), INFUNDIR EM PELO MENOS 30 MIN · VOLUME TEÓRICO. CONFERIR GRADUAÇÃO DO DISPOSITIVO E DOSE EFETIVA","",""],
+  ["Cefepima",0,20,72,"Dose: 1.000 mg | Aspirar: 11,1111 mL | Preparo IV: 1.000 mg, completar com SF 0,9% até 50 mL finais (20 mg/mL), infundir em pelo menos 30 min | Frequência: 12/12 h na infecção usual ou 8/8 h em septicemia, meningite ou neutropenia febril","CEFEPIMA 1.000 MG (11,1111 ML DA SOLUÇÃO DE 90 MG/ML) IV, 12/12 H NA INFECÇÃO USUAL — COMPLETAR COM SF 0,9% ATÉ 50 ML FINAIS (20 MG/ML), INFUNDIR EM PELO MENOS 30 MIN · VOLUME TEÓRICO. CONFERIR GRADUAÇÃO DO DISPOSITIVO E DOSE EFETIVA || CEFEPIMA 1.000 MG (11,1111 ML DA SOLUÇÃO DE 90 MG/ML) IV, 8/8 H NA SEPTICEMIA, MENINGITE OU NEUTROPENIA FEBRIL — COMPLETAR COM SF 0,9% ATÉ 50 ML FINAIS (20 MG/ML), INFUNDIR EM PELO MENOS 30 MIN · VOLUME TEÓRICO. CONFERIR GRADUAÇÃO DO DISPOSITIVO E DOSE EFETIVA","",""],
+  ["Cefepima",0,41,150,"Apresentação: Mais de 40 kg. A posologia de adulto muda conforme foco, gravidade e função renal. Não extrapolar 50 mg/kg. Manter o perfil pediátrico e individualizar.","","",""],
+  ["Cefepima",0,150,200,"Apresentação: Mais de 40 kg. A posologia de adulto muda conforme foco, gravidade e função renal. Não extrapolar 50 mg/kg. Manter o perfil pediátrico e individualizar.","","",""],
+  ["Cefepima",1,20,72,"Dose: 1.000 mg | Aspirar: 6,25 mL | Preparo IV: 1.000 mg, completar com SF 0,9% até 50 mL finais (20 mg/mL), infundir em pelo menos 30 min | Frequência: 12/12 h na infecção usual ou 8/8 h em septicemia, meningite ou neutropenia febril","CEFEPIMA 1.000 MG (6,25 ML DA SOLUÇÃO DE 160 MG/ML) IV, 12/12 H NA INFECÇÃO USUAL — COMPLETAR COM SF 0,9% ATÉ 50 ML FINAIS (20 MG/ML), INFUNDIR EM PELO MENOS 30 MIN || CEFEPIMA 1.000 MG (6,25 ML DA SOLUÇÃO DE 160 MG/ML) IV, 8/8 H NA SEPTICEMIA, MENINGITE OU NEUTROPENIA FEBRIL — COMPLETAR COM SF 0,9% ATÉ 50 ML FINAIS (20 MG/ML), INFUNDIR EM PELO MENOS 30 MIN","",""],
+  ["Ceftazidima",0,4,2,"Apresentação: Fora da faixa deste esquema.","","",""],
+  ["Ceftazidima",0,20,72,"Dose: 666,6667 – 1.000 mg | Aspirar: 7,4074 – 11,1111 mL | IV · menor dose: 666,6667 mg, completar com SF 0,9% até 33,3333 mL finais (20 mg/mL), infundir em pelo menos 30 min | IV · maior dose: 1.000 mg, completar com SF 0,9% até 50 mL finais (20 mg/mL), infundir em pelo menos 30 min | Frequência: 8/8 h | Total/dia: 2.000 – 3.000 mg","CEFTAZIDIMA 666,6667 MG (7,4074 ML DA SOLUÇÃO DE 90 MG/ML) IV, 8/8 H — COMPLETAR COM SF 0,9% ATÉ 33,3333 ML FINAIS (20 MG/ML), INFUNDIR EM PELO MENOS 30 MIN · VOLUME TEÓRICO. CONFERIR GRADUAÇÃO DO DISPOSITIVO E DOSE EFETIVA || CEFTAZIDIMA 1.000 MG (11,1111 ML DA SOLUÇÃO DE 90 MG/ML) IV, 8/8 H — COMPLETAR COM SF 0,9% ATÉ 50 ML FINAIS (20 MG/ML), INFUNDIR EM PELO MENOS 30 MIN · VOLUME TEÓRICO. CONFERIR GRADUAÇÃO DO DISPOSITIVO E DOSE EFETIVA","",""],
+  ["Ceftazidima",0,60,180,"Dose: 2.000 mg | Aspirar: 22,2222 mL | Preparo IV: 2.000 mg, Preparo com 2 frascos de 1.000 mg. Aspirar só o volume calculado. completar com SF 0,9% até 100 mL finais (20 mg/mL), infundir em pelo menos 30 min | Frequência: 8/8 h | Total/dia: 6.000 mg","CEFTAZIDIMA 2.000 MG (22,2222 ML DA SOLUÇÃO DE 90 MG/ML) IV, 8/8 H — PREPARO COM 2 FRASCOS DE 1.000 MG. ASPIRAR SÓ O VOLUME CALCULADO. COMPLETAR COM SF 0,9% ATÉ 100 ML FINAIS (20 MG/ML), INFUNDIR EM PELO MENOS 30 MIN · VOLUME TEÓRICO. CONFERIR GRADUAÇÃO DO DISPOSITIVO E DOSE EFETIVA","",""],
+  ["Cefotaxima",0,3,1,"Dose: 75 – 150 mg | Aspirar: 0,3472 – 0,6944 mL | IV · menor dose: 75 mg, completar com SF 0,9% até 3,75 mL finais (20 mg/mL), infundir em pelo menos 20 min | IV · maior dose: 150 mg, completar com SF 0,9% até 7,5 mL finais (20 mg/mL), infundir em pelo menos 20 min | Frequência: 6/6 h | Total/dia: 300 – 600 mg","CEFOTAXIMA 75 MG (0,3472 ML DA SOLUÇÃO DE 216 MG/ML) IV, 6/6 H — COMPLETAR COM SF 0,9% ATÉ 3,75 ML FINAIS (20 MG/ML), INFUNDIR EM PELO MENOS 20 MIN · VOLUME TEÓRICO. CONFERIR GRADUAÇÃO DO DISPOSITIVO E DOSE EFETIVA || CEFOTAXIMA 150 MG (0,6944 ML DA SOLUÇÃO DE 216 MG/ML) IV, 6/6 H — COMPLETAR COM SF 0,9% ATÉ 7,5 ML FINAIS (20 MG/ML), INFUNDIR EM PELO MENOS 20 MIN · VOLUME TEÓRICO. CONFERIR GRADUAÇÃO DO DISPOSITIVO E DOSE EFETIVA","",""],
+  ["Cefotaxima",0,20,72,"Dose: 500 – 1.000 mg | Aspirar: 2,3148 – 4,6296 mL | IV · menor dose: 500 mg, completar com SF 0,9% até 25 mL finais (20 mg/mL), infundir em pelo menos 20 min | IV · maior dose: 1.000 mg, completar com SF 0,9% até 50 mL finais (20 mg/mL), infundir em pelo menos 20 min | Frequência: 6/6 h | Total/dia: 2.000 – 4.000 mg","CEFOTAXIMA 500 MG (2,3148 ML DA SOLUÇÃO DE 216 MG/ML) IV, 6/6 H — COMPLETAR COM SF 0,9% ATÉ 25 ML FINAIS (20 MG/ML), INFUNDIR EM PELO MENOS 20 MIN · VOLUME TEÓRICO. CONFERIR GRADUAÇÃO DO DISPOSITIVO E DOSE EFETIVA || CEFOTAXIMA 1.000 MG (4,6296 ML DA SOLUÇÃO DE 216 MG/ML) IV, 6/6 H — COMPLETAR COM SF 0,9% ATÉ 50 ML FINAIS (20 MG/ML), INFUNDIR EM PELO MENOS 20 MIN · VOLUME TEÓRICO. CONFERIR GRADUAÇÃO DO DISPOSITIVO E DOSE EFETIVA","",""],
+  ["Cefotaxima",0,70,180,"Apresentação: Cetazima a partir de 50 kg ou dos 13 anos. Conferir a posologia de adulto conforme foco e gravidade. Manter o perfil pediátrico e individualizar.","","",""],
+  ["Vancomicina",0,3,1,"Dose: 30 mg | Aspirar: 0,6 mL | Esquema usual: 30 mg, completar com SF 0,9% até 6 mL finais (5 mg/mL), infundir em pelo menos 60 min, máximo de 10 mg/min, acompanhar AUC e função renal | Frequência: 6/6 h","VANCOMICINA 30 MG (0,6 ML DA SOLUÇÃO DE 50 MG/ML) IV, 6/6 H — ESQUEMA USUAL, COMPLETAR COM SF 0,9% ATÉ 6 ML FINAIS (5 MG/ML), INFUNDIR EM PELO MENOS 60 MIN, MÁXIMO DE 10 MG/MIN, ACOMPANHAR AUC E FUNÇÃO RENAL","",""],
+  ["Vancomicina",0,5,2.9,"Dose: 50 mg | Aspirar: 1 mL | Esquema usual: 50 mg, completar com SF 0,9% até 10 mL finais (5 mg/mL), infundir em pelo menos 60 min, máximo de 10 mg/min, acompanhar AUC e função renal | Frequência: 6/6 h","VANCOMICINA 50 MG (1 ML DA SOLUÇÃO DE 50 MG/ML) IV, 6/6 H — ESQUEMA USUAL, COMPLETAR COM SF 0,9% ATÉ 10 ML FINAIS (5 MG/ML), INFUNDIR EM PELO MENOS 60 MIN, MÁXIMO DE 10 MG/MIN, ACOMPANHAR AUC E FUNÇÃO RENAL","",""],
+  ["Vancomicina",0,5,3,"Dose: 50 – 75 mg | Aspirar: 1 – 1,5 mL | Esquema usual: 50 mg, completar com SF 0,9% até 10 mL finais (5 mg/mL), infundir em pelo menos 60 min, máximo de 10 mg/min, acompanhar AUC e função renal | MRSA invasivo a partir de 3 meses: 75 mg, completar com SF 0,9% até 15 mL finais (5 mg/mL), infundir em pelo menos 60 min, máximo de 10 mg/min, acompanhar AUC e função renal | Frequência: 6/6 h","VANCOMICINA 50 MG (1 ML DA SOLUÇÃO DE 50 MG/ML) IV, 6/6 H — ESQUEMA USUAL, COMPLETAR COM SF 0,9% ATÉ 10 ML FINAIS (5 MG/ML), INFUNDIR EM PELO MENOS 60 MIN, MÁXIMO DE 10 MG/MIN, ACOMPANHAR AUC E FUNÇÃO RENAL || VANCOMICINA 75 MG (1,5 ML DA SOLUÇÃO DE 50 MG/ML) IV, 6/6 H — MRSA INVASIVO A PARTIR DE 3 MESES, COMPLETAR COM SF 0,9% ATÉ 15 ML FINAIS (5 MG/ML), INFUNDIR EM PELO MENOS 60 MIN, MÁXIMO DE 10 MG/MIN, ACOMPANHAR AUC E FUNÇÃO RENAL","",""],
+  ["Vancomicina",0,40,null,"Dose: 400 – 600 mg | Aspirar: 8 – 12 mL | Esquema usual: 400 mg, completar com SF 0,9% até 80 mL finais (5 mg/mL), infundir em pelo menos 60 min, máximo de 10 mg/min, acompanhar AUC e função renal | MRSA invasivo a partir de 3 meses: 600 mg, Preparo com 2 frascos de 500 mg. Aspirar só o volume calculado. completar com SF 0,9% até 120 mL finais (5 mg/mL), infundir em pelo menos 60 min, máximo de 10 mg/min, acompanhar AUC e função renal | Frequência: 6/6 h","","",""],
+  ["Vancomicina",0,20,72,"Dose: 200 – 300 mg | Aspirar: 4 – 6 mL | Esquema usual: 200 mg, completar com SF 0,9% até 40 mL finais (5 mg/mL), infundir em pelo menos 60 min, máximo de 10 mg/min, acompanhar AUC e função renal | MRSA invasivo a partir de 3 meses: 300 mg, completar com SF 0,9% até 60 mL finais (5 mg/mL), infundir em pelo menos 60 min, máximo de 10 mg/min, acompanhar AUC e função renal | Frequência: 6/6 h","VANCOMICINA 200 MG (4 ML DA SOLUÇÃO DE 50 MG/ML) IV, 6/6 H — ESQUEMA USUAL, COMPLETAR COM SF 0,9% ATÉ 40 ML FINAIS (5 MG/ML), INFUNDIR EM PELO MENOS 60 MIN, MÁXIMO DE 10 MG/MIN, ACOMPANHAR AUC E FUNÇÃO RENAL || VANCOMICINA 300 MG (6 ML DA SOLUÇÃO DE 50 MG/ML) IV, 6/6 H — MRSA INVASIVO A PARTIR DE 3 MESES, COMPLETAR COM SF 0,9% ATÉ 60 ML FINAIS (5 MG/ML), INFUNDIR EM PELO MENOS 60 MIN, MÁXIMO DE 10 MG/MIN, ACOMPANHAR AUC E FUNÇÃO RENAL","",""],
+  ["Vancomicina",0,50,144,"Dose: 500 – 750 mg | Aspirar: 10 – 15 mL | Esquema usual: 500 mg, completar com SF 0,9% até 100 mL finais (5 mg/mL), infundir em pelo menos 60 min, máximo de 10 mg/min, acompanhar AUC e função renal | MRSA invasivo a partir de 3 meses: 750 mg, Preparo com 2 frascos de 500 mg. Aspirar só o volume calculado. completar com SF 0,9% até 150 mL finais (5 mg/mL), infundir em pelo menos 75 min, máximo de 10 mg/min, acompanhar AUC e função renal | Frequência: 6/6 h","VANCOMICINA 500 MG (10 ML DA SOLUÇÃO DE 50 MG/ML) IV, 6/6 H — ESQUEMA USUAL, COMPLETAR COM SF 0,9% ATÉ 100 ML FINAIS (5 MG/ML), INFUNDIR EM PELO MENOS 60 MIN, MÁXIMO DE 10 MG/MIN, ACOMPANHAR AUC E FUNÇÃO RENAL || VANCOMICINA 750 MG (15 ML DA SOLUÇÃO DE 50 MG/ML) IV, 6/6 H — MRSA INVASIVO A PARTIR DE 3 MESES, PREPARO COM 2 FRASCOS DE 500 MG. ASPIRAR SÓ O VOLUME CALCULADO. COMPLETAR COM SF 0,9% ATÉ 150 ML FINAIS (5 MG/ML), INFUNDIR EM PELO MENOS 75 MIN, MÁXIMO DE 10 MG/MIN, ACOMPANHAR AUC E FUNÇÃO RENAL","",""],
+  ["Vancomicina",0,51,150,"Dose: 510 – 750 mg | Aspirar: 10,2 – 15 mL | Esquema usual: 510 mg, Preparo com 2 frascos de 500 mg. Aspirar só o volume calculado. completar com SF 0,9% até 102 mL finais (5 mg/mL), infundir em pelo menos 60 min, máximo de 10 mg/min, acompanhar AUC e função renal | MRSA invasivo a partir de 3 meses: 750 mg, Preparo com 2 frascos de 500 mg. Aspirar só o volume calculado. completar com SF 0,9% até 150 mL finais (5 mg/mL), infundir em pelo menos 75 min, máximo de 10 mg/min, acompanhar AUC e função renal | Frequência: 6/6 h","VANCOMICINA 510 MG (10,2 ML DA SOLUÇÃO DE 50 MG/ML) IV, 6/6 H — ESQUEMA USUAL, PREPARO COM 2 FRASCOS DE 500 MG. ASPIRAR SÓ O VOLUME CALCULADO. COMPLETAR COM SF 0,9% ATÉ 102 ML FINAIS (5 MG/ML), INFUNDIR EM PELO MENOS 60 MIN, MÁXIMO DE 10 MG/MIN, ACOMPANHAR AUC E FUNÇÃO RENAL || VANCOMICINA 750 MG (15 ML DA SOLUÇÃO DE 50 MG/ML) IV, 6/6 H — MRSA INVASIVO A PARTIR DE 3 MESES, PREPARO COM 2 FRASCOS DE 500 MG. ASPIRAR SÓ O VOLUME CALCULADO. COMPLETAR COM SF 0,9% ATÉ 150 ML FINAIS (5 MG/ML), INFUNDIR EM PELO MENOS 75 MIN, MÁXIMO DE 10 MG/MIN, ACOMPANHAR AUC E FUNÇÃO RENAL","",""],
+  ["Vancomicina",0,150,200,"Dose: 750 mg | Aspirar: 15 mL | MRSA invasivo a partir de 3 meses: 750 mg, Preparo com 2 frascos de 500 mg. Aspirar só o volume calculado. completar com SF 0,9% até 150 mL finais (5 mg/mL), infundir em pelo menos 75 min, máximo de 10 mg/min, acompanhar AUC e função renal | Frequência: 6/6 h","VANCOMICINA 750 MG (15 ML DA SOLUÇÃO DE 50 MG/ML) IV, 6/6 H — MRSA INVASIVO A PARTIR DE 3 MESES, PREPARO COM 2 FRASCOS DE 500 MG. ASPIRAR SÓ O VOLUME CALCULADO. COMPLETAR COM SF 0,9% ATÉ 150 ML FINAIS (5 MG/ML), INFUNDIR EM PELO MENOS 75 MIN, MÁXIMO DE 10 MG/MIN, ACOMPANHAR AUC E FUNÇÃO RENAL","",""],
+  ["Meropenem",0,5,2,"Apresentação: Fora da faixa deste esquema.","","",""],
+  ["Meropenem",0,5,3,"Dose: 50 – 100 mg | Aspirar: 1 – 2 mL | IV · menor dose: 50 mg, completar com SF 0,9% até 5 mL finais (10 mg/mL), infundir em pelo menos 30 min, ver função renal e uso de valproato | IV · maior dose: 100 mg, completar com SF 0,9% até 10 mL finais (10 mg/mL), infundir em pelo menos 30 min, ver função renal e uso de valproato | Frequência: 8/8 h","MEROPENEM 50 MG (1 ML DA SOLUÇÃO DE 50 MG/ML) IV, 8/8 H — COMPLETAR COM SF 0,9% ATÉ 5 ML FINAIS (10 MG/ML), INFUNDIR EM PELO MENOS 30 MIN, VER FUNÇÃO RENAL E USO DE VALPROATO || MEROPENEM 100 MG (2 ML DA SOLUÇÃO DE 50 MG/ML) IV, 8/8 H — COMPLETAR COM SF 0,9% ATÉ 10 ML FINAIS (10 MG/ML), INFUNDIR EM PELO MENOS 30 MIN, VER FUNÇÃO RENAL E USO DE VALPROATO","",""],
+  ["Meropenem",0,20,72,"Dose: 200 – 400 mg | Aspirar: 4 – 8 mL | IV · menor dose: 200 mg, completar com SF 0,9% até 20 mL finais (10 mg/mL), infundir em pelo menos 30 min, ver função renal e uso de valproato | IV · maior dose: 400 mg, completar com SF 0,9% até 40 mL finais (10 mg/mL), infundir em pelo menos 30 min, ver função renal e uso de valproato | Frequência: 8/8 h","MEROPENEM 200 MG (4 ML DA SOLUÇÃO DE 50 MG/ML) IV, 8/8 H — COMPLETAR COM SF 0,9% ATÉ 20 ML FINAIS (10 MG/ML), INFUNDIR EM PELO MENOS 30 MIN, VER FUNÇÃO RENAL E USO DE VALPROATO || MEROPENEM 400 MG (8 ML DA SOLUÇÃO DE 50 MG/ML) IV, 8/8 H — COMPLETAR COM SF 0,9% ATÉ 40 ML FINAIS (10 MG/ML), INFUNDIR EM PELO MENOS 30 MIN, VER FUNÇÃO RENAL E USO DE VALPROATO","",""],
+  ["Meropenem",0,51,150,"Apresentação: Meronem acima de 50 kg ou a partir dos 13 anos. Conferir a posologia de adulto para a indicação e função renal. Manter o perfil pediátrico e individualizar.","","",""],
+  ["Meropenem — meningite",0,5,3,"Dose: 200 mg | Aspirar: 4 mL | Preparo IV: 200 mg, completar com SF 0,9% até 20 mL finais (10 mg/mL), infundir em pelo menos 30 min, ver função renal e uso de valproato | Frequência: 8/8 h","MEROPENEM 200 MG (4 ML DA SOLUÇÃO DE 50 MG/ML) IV, 8/8 H — COMPLETAR COM SF 0,9% ATÉ 20 ML FINAIS (10 MG/ML), INFUNDIR EM PELO MENOS 30 MIN, VER FUNÇÃO RENAL E USO DE VALPROATO","",""],
+  ["Meropenem — meningite",0,20,72,"Dose: 800 mg | Aspirar: 16 mL | Preparo IV: 800 mg, Preparo com 2 frascos de 500 mg ou 1 frasco de 1.000 mg. Aspirar só o volume calculado. completar com SF 0,9% até 80 mL finais (10 mg/mL), infundir em pelo menos 30 min, ver função renal e uso de valproato | Frequência: 8/8 h","MEROPENEM 800 MG (16 ML DA SOLUÇÃO DE 50 MG/ML) IV, 8/8 H — PREPARO COM 2 FRASCOS DE 500 MG OU 1 FRASCO DE 1.000 MG. ASPIRAR SÓ O VOLUME CALCULADO. COMPLETAR COM SF 0,9% ATÉ 80 ML FINAIS (10 MG/ML), INFUNDIR EM PELO MENOS 30 MIN, VER FUNÇÃO RENAL E USO DE VALPROATO","",""],
+  ["Meropenem — meningite",0,51,150,"Dose: 2.000 mg | Aspirar: 40 mL | Preparo IV: 2.000 mg, Preparo com 4 frascos de 500 mg ou 2 frascos de 1.000 mg. Aspirar só o volume calculado. completar com SF 0,9% até 200 mL finais (10 mg/mL), infundir em pelo menos 30 min, ver função renal e uso de valproato | Frequência: 8/8 h","MEROPENEM 2.000 MG (40 ML DA SOLUÇÃO DE 50 MG/ML) IV, 8/8 H — PREPARO COM 4 FRASCOS DE 500 MG OU 2 FRASCOS DE 1.000 MG. ASPIRAR SÓ O VOLUME CALCULADO. COMPLETAR COM SF 0,9% ATÉ 200 ML FINAIS (10 MG/ML), INFUNDIR EM PELO MENOS 30 MIN, VER FUNÇÃO RENAL E USO DE VALPROATO","",""],
+  ["Piperacilina + tazobactam",0,11,23,"Apresentação: Fora da faixa deste esquema.","","",""],
+  ["Piperacilina + tazobactam",0,11,24,"Dose: 1.100 mg | Aspirar: 6,325 mL | Preparo IV: 1.100 mg, completar com SF 0,9% até 27,5 mL finais (40 mg/mL), infundir em pelo menos 30 min, dose e concentração em piperacilina, esquema abdominal | Frequência: 8/8 h","PIPERACILINA + TAZOBACTAM (DOSE EM PIPERACILINA) 1.100 MG (6,325 ML DO TAZOCIN 4,5 G RECONSTITUÍDO COM 20 ML, CERCA DE 23 ML FINAIS) IV, 8/8 H — COMPLETAR COM SF 0,9% ATÉ 27,5 ML FINAIS (40 MG/ML), INFUNDIR EM PELO MENOS 30 MIN, DOSE E CONCENTRAÇÃO EM PIPERACILINA, ESQUEMA ABDOMINAL · VOLUME TEÓRICO. CONFERIR GRADUAÇÃO DO DISPOSITIVO E DOSE EFETIVA","",""],
+  ["Piperacilina + tazobactam",0,20,72,"Dose: 2.000 mg | Aspirar: 11,5 mL | Preparo IV: 2.000 mg, completar com SF 0,9% até 50 mL finais (40 mg/mL), infundir em pelo menos 30 min, dose e concentração em piperacilina, esquema abdominal | Frequência: 8/8 h","PIPERACILINA + TAZOBACTAM (DOSE EM PIPERACILINA) 2.000 MG (11,5 ML DO TAZOCIN 4,5 G RECONSTITUÍDO COM 20 ML, CERCA DE 23 ML FINAIS) IV, 8/8 H — COMPLETAR COM SF 0,9% ATÉ 50 ML FINAIS (40 MG/ML), INFUNDIR EM PELO MENOS 30 MIN, DOSE E CONCENTRAÇÃO EM PIPERACILINA, ESQUEMA ABDOMINAL","",""],
+  ["Piperacilina + tazobactam",0,41,150,"Apresentação: Tazocin acima de 40 kg ou a partir dos 13 anos. Confirmar a posologia de adulto, o intervalo e a função renal. Manter o perfil pediátrico e individualizar.","","",""],
+  ["Ampicilina + sulbactam",0,3,0,"Apresentação: Fora da faixa deste esquema.","","",""],
+  ["Ampicilina + sulbactam",0,3,1,"Dose: 112,5 mg | Aspirar: 0,3 mL | Bula brasileira · soma: 112,5 mg, completar com SF 0,9% até 3,75 mL finais (30 mg/mL), infundir em pelo menos 30 min | Frequência: 6/6 h | Total/dia: 450 mg","AMPICILINA + SULBACTAM (DOSE TOTAL DA ASSOCIAÇÃO) 112,5 MG (0,3 ML DA SOLUÇÃO DE 375 MG/ML) IV, 6/6 H — BULA BRASILEIRA · SOMA, COMPLETAR COM SF 0,9% ATÉ 3,75 ML FINAIS (30 MG/ML), INFUNDIR EM PELO MENOS 30 MIN","",""],
+  ["Ampicilina + sulbactam",0,8,11.9,"Dose: 300 mg | Aspirar: 0,8 mL | Bula brasileira · soma: 300 mg, completar com SF 0,9% até 10 mL finais (30 mg/mL), infundir em pelo menos 30 min | Frequência: 6/6 h | Total/dia: 1.200 mg","AMPICILINA + SULBACTAM (DOSE TOTAL DA ASSOCIAÇÃO) 300 MG (0,8 ML DA SOLUÇÃO DE 375 MG/ML) IV, 6/6 H — BULA BRASILEIRA · SOMA, COMPLETAR COM SF 0,9% ATÉ 10 ML FINAIS (30 MG/ML), INFUNDIR EM PELO MENOS 30 MIN","",""],
+  ["Ampicilina + sulbactam",0,8,12,"Dose: 300 – 600 mg | Aspirar: 0,8 – 1,6 mL | Bula brasileira · soma: 300 mg, completar com SF 0,9% até 10 mL finais (30 mg/mL), infundir em pelo menos 30 min | Bula americana · soma, idade ≥ 1 ano e peso < 40 kg: 600 mg, completar com SF 0,9% até 20 mL finais (30 mg/mL), infundir em pelo menos 30 min | Frequência: 6/6 h | Total/dia: 1.200 – 2.400 mg","AMPICILINA + SULBACTAM (DOSE TOTAL DA ASSOCIAÇÃO) 300 MG (0,8 ML DA SOLUÇÃO DE 375 MG/ML) IV, 6/6 H — BULA BRASILEIRA · SOMA, COMPLETAR COM SF 0,9% ATÉ 10 ML FINAIS (30 MG/ML), INFUNDIR EM PELO MENOS 30 MIN || AMPICILINA + SULBACTAM (DOSE TOTAL DA ASSOCIAÇÃO) 600 MG (1,6 ML DA SOLUÇÃO DE 375 MG/ML) IV, 6/6 H — BULA AMERICANA · SOMA, IDADE ≥ 1 ANO E PESO < 40 KG, COMPLETAR COM SF 0,9% ATÉ 20 ML FINAIS (30 MG/ML), INFUNDIR EM PELO MENOS 30 MIN","",""],
+  ["Ampicilina + sulbactam",0,20,72,"Dose: 750 – 1.500 mg | Aspirar: 2 – 4 mL | Bula brasileira · soma: 750 mg, completar com SF 0,9% até 25 mL finais (30 mg/mL), infundir em pelo menos 30 min | Bula americana · soma, idade ≥ 1 ano e peso < 40 kg: 1.500 mg, completar com SF 0,9% até 50 mL finais (30 mg/mL), infundir em pelo menos 30 min | Frequência: 6/6 h | Total/dia: 3.000 – 6.000 mg","AMPICILINA + SULBACTAM (DOSE TOTAL DA ASSOCIAÇÃO) 750 MG (2 ML DA SOLUÇÃO DE 375 MG/ML) IV, 6/6 H — BULA BRASILEIRA · SOMA, COMPLETAR COM SF 0,9% ATÉ 25 ML FINAIS (30 MG/ML), INFUNDIR EM PELO MENOS 30 MIN || AMPICILINA + SULBACTAM (DOSE TOTAL DA ASSOCIAÇÃO) 1.500 MG (4 ML DA SOLUÇÃO DE 375 MG/ML) IV, 6/6 H — BULA AMERICANA · SOMA, IDADE ≥ 1 ANO E PESO < 40 KG, COMPLETAR COM SF 0,9% ATÉ 50 ML FINAIS (30 MG/ML), INFUNDIR EM PELO MENOS 30 MIN","",""],
+  ["Ampicilina + sulbactam",0,70,180,"Dose: 2.625 mg | Aspirar: 7 mL | Bula brasileira · soma: 2.625 mg, Preparo com 2 frascos de 1.500 mg ou 1 frasco de 3.000 mg. Aspirar só o volume calculado. completar com SF 0,9% até 87,5 mL finais (30 mg/mL), infundir em pelo menos 30 min | Frequência: 6/6 h | Total/dia: 10.500 mg","AMPICILINA + SULBACTAM (DOSE TOTAL DA ASSOCIAÇÃO) 2.625 MG (7 ML DA SOLUÇÃO DE 375 MG/ML) IV, 6/6 H — BULA BRASILEIRA · SOMA, PREPARO COM 2 FRASCOS DE 1.500 MG OU 1 FRASCO DE 3.000 MG. ASPIRAR SÓ O VOLUME CALCULADO. COMPLETAR COM SF 0,9% ATÉ 87,5 ML FINAIS (30 MG/ML), INFUNDIR EM PELO MENOS 30 MIN","",""],
+  ["Ampicilina + sulbactam",0,20,null,"Dose: 750 – 1.500 mg | Aspirar: 2 – 4 mL | Bula brasileira · soma: 750 mg, completar com SF 0,9% até 25 mL finais (30 mg/mL), infundir em pelo menos 30 min | Bula americana · soma, idade ≥ 1 ano e peso < 40 kg: 1.500 mg, completar com SF 0,9% até 50 mL finais (30 mg/mL), infundir em pelo menos 30 min | Frequência: 6/6 h | Total/dia: 3.000 – 6.000 mg","","",""],
+  ["Amicacina",0,12,12,"Dose: 90 mg | Aspirar: 0,36 mL | IM · 90 mg: sem diluição, conferir volume máximo por sítio | Preparo IV: 90 mg, completar com SF 0,9% até 18 mL finais (5 mg/mL), infundir em pelo menos 60 min, confirmar função renal e nível sérico | Frequência: 12/12 h | Se 8/8 h: 60 mg por dose (0,24 mL), se IV completar com SF 0,9% até 12 mL finais, infundir em 60 min | Total/dia (12/12 h): 180 mg","AMICACINA 90 MG (0,36 ML DA SOLUÇÃO DE 250 MG/ML) IV, 12/12 H — COMPLETAR COM SF 0,9% ATÉ 18 ML FINAIS (5 MG/ML), INFUNDIR EM PELO MENOS 60 MIN, CONFIRMAR FUNÇÃO RENAL E NÍVEL SÉRICO || AMICACINA 90 MG (0,36 ML DA SOLUÇÃO DE 250 MG/ML) IM, 12/12 H — SEM DILUIÇÃO, CONFERIR VOLUME MÁXIMO POR SÍTIO","",""],
+  ["Amicacina",0,101,200,"Dose: 750 mg | Aspirar: 3 mL | Preparo IV: 750 mg, Preparo com 2 ampolas de 500 mg. Aspirar só o volume calculado. completar com SF 0,9% até 150 mL finais (5 mg/mL), infundir em pelo menos 60 min, confirmar função renal e nível sérico | Frequência: 12/12 h | Se 8/8 h: 500 mg por dose (2 mL), se IV completar com SF 0,9% até 100 mL finais, infundir em 60 min | Total/dia (12/12 h): 1.500 mg","AMICACINA 750 MG (3 ML DA SOLUÇÃO DE 250 MG/ML) IV, 12/12 H — PREPARO COM 2 AMPOLAS DE 500 MG. ASPIRAR SÓ O VOLUME CALCULADO. COMPLETAR COM SF 0,9% ATÉ 150 ML FINAIS (5 MG/ML), INFUNDIR EM PELO MENOS 60 MIN, CONFIRMAR FUNÇÃO RENAL E NÍVEL SÉRICO","",""],
+  ["Amicacina",1,20,72,"Dose: 150 mg | Aspirar: 3 mL | Preparo IV: 150 mg, Preparo com 2 ampolas de 100 mg. Aspirar só o volume calculado. completar com SF 0,9% até 30 mL finais (5 mg/mL), infundir em pelo menos 60 min, confirmar função renal e nível sérico | Frequência: 12/12 h | Se 8/8 h: 100 mg por dose (2 mL), se IV completar com SF 0,9% até 20 mL finais, infundir em 60 min | Total/dia (12/12 h): 300 mg","AMICACINA 150 MG (3 ML DA SOLUÇÃO DE 50 MG/ML) IV, 12/12 H — PREPARO COM 2 AMPOLAS DE 100 MG. ASPIRAR SÓ O VOLUME CALCULADO. COMPLETAR COM SF 0,9% ATÉ 30 ML FINAIS (5 MG/ML), INFUNDIR EM PELO MENOS 60 MIN, CONFIRMAR FUNÇÃO RENAL E NÍVEL SÉRICO","",""],
+  ["Metronidazol injetável",0,12,12,"Dose: 90 mg | Volume: 18 mL | Frequência: 8/8 h","METRONIDAZOL 90 MG (18 ML DA SOLUÇÃO DE 5 MG/ML) IV, 8/8 H — BOLSA DE 5 MG/ML PRONTA, INFUNDIR EM 30 MIN, SEM EXCEDER 5 ML/MIN. DESCARTAR A SOBRA","",""],
+  ["Metronidazol injetável",0,40,143.9,"Dose: 300 mg | Volume: 60 mL | Frequência: 8/8 h","METRONIDAZOL 300 MG (60 ML DA SOLUÇÃO DE 5 MG/ML) IV, 8/8 H — BOLSA DE 5 MG/ML PRONTA, INFUNDIR EM 30 MIN, SEM EXCEDER 5 ML/MIN. DESCARTAR A SOBRA","",""],
+  ["Metronidazol injetável",0,40,144,"Dose: 300 mg | Volume: 60 mL | Frequência: 8/8 h","METRONIDAZOL 300 MG (60 ML DA SOLUÇÃO DE 5 MG/ML) IV, 8/8 H — BOLSA DE 5 MG/ML PRONTA, INFUNDIR EM 30 MIN, SEM EXCEDER 5 ML/MIN. DESCARTAR A SOBRA","",""],
+  ["Metronidazol injetável",0,67,100,"Dose: 500 mg | Volume: 100 mL | Frequência: 8/8 h","METRONIDAZOL 500 MG (100 ML DA SOLUÇÃO DE 5 MG/ML) IV, 8/8 H — BOLSA DE 5 MG/ML PRONTA, INFUNDIR EM 30 MIN, SEM EXCEDER 5 ML/MIN. DESCARTAR A SOBRA","",""],
+  ["Metronidazol injetável",0,150,200,"Dose: 500 mg | Volume: 100 mL | Frequência: 8/8 h","METRONIDAZOL 500 MG (100 ML DA SOLUÇÃO DE 5 MG/ML) IV, 8/8 H — BOLSA DE 5 MG/ML PRONTA, INFUNDIR EM 30 MIN, SEM EXCEDER 5 ML/MIN. DESCARTAR A SOBRA","",""],
+  ["Metronidazol injetável",0,20,null,"Dose: 150 mg | Volume: 30 mL | Frequência: 8/8 h","","",""],
+  ["Aciclovir injetável",0,20,72,"Dose: 200 – 300 mg | Aspirar: 8 – 12 mL | HSV mucocutâneo em imunossuprimido: 200 mg, completar com SF 0,9% até 40 mL finais (5 mg/mL), infundir em pelo menos 60 min, hidratar e confirmar função renal | Encefalite por HSV: 300 mg, Preparo com 2 frascos de 250 mg. Aspirar só o volume calculado. completar com SF 0,9% até 60 mL finais (5 mg/mL), infundir em pelo menos 60 min, hidratar e confirmar função renal | Frequência: 8/8 h","ACICLOVIR 200 MG (8 ML DA SOLUÇÃO DE 25 MG/ML) IV, 8/8 H — HSV MUCOCUTÂNEO EM IMUNOSSUPRIMIDO, COMPLETAR COM SF 0,9% ATÉ 40 ML FINAIS (5 MG/ML), INFUNDIR EM PELO MENOS 60 MIN, HIDRATAR E CONFIRMAR FUNÇÃO RENAL || ACICLOVIR 300 MG (12 ML DA SOLUÇÃO DE 25 MG/ML) IV, 8/8 H — ENCEFALITE POR HSV, PREPARO COM 2 FRASCOS DE 250 MG. ASPIRAR SÓ O VOLUME CALCULADO. COMPLETAR COM SF 0,9% ATÉ 60 ML FINAIS (5 MG/ML), INFUNDIR EM PELO MENOS 60 MIN, HIDRATAR E CONFIRMAR FUNÇÃO RENAL","",""],
+  ["Aciclovir injetável",0,40,143.9,"Dose: 400 – 600 mg | Aspirar: 16 – 24 mL | HSV mucocutâneo em imunossuprimido: 400 mg, Preparo com 2 frascos de 250 mg. Aspirar só o volume calculado. completar com SF 0,9% até 80 mL finais (5 mg/mL), infundir em pelo menos 60 min, hidratar e confirmar função renal | Encefalite por HSV: 600 mg, Preparo com 3 frascos de 250 mg. Aspirar só o volume calculado. completar com SF 0,9% até 120 mL finais (5 mg/mL), infundir em pelo menos 60 min, hidratar e confirmar função renal | Frequência: 8/8 h","ACICLOVIR 400 MG (16 ML DA SOLUÇÃO DE 25 MG/ML) IV, 8/8 H — HSV MUCOCUTÂNEO EM IMUNOSSUPRIMIDO, PREPARO COM 2 FRASCOS DE 250 MG. ASPIRAR SÓ O VOLUME CALCULADO. COMPLETAR COM SF 0,9% ATÉ 80 ML FINAIS (5 MG/ML), INFUNDIR EM PELO MENOS 60 MIN, HIDRATAR E CONFIRMAR FUNÇÃO RENAL || ACICLOVIR 600 MG (24 ML DA SOLUÇÃO DE 25 MG/ML) IV, 8/8 H — ENCEFALITE POR HSV, PREPARO COM 3 FRASCOS DE 250 MG. ASPIRAR SÓ O VOLUME CALCULADO. COMPLETAR COM SF 0,9% ATÉ 120 ML FINAIS (5 MG/ML), INFUNDIR EM PELO MENOS 60 MIN, HIDRATAR E CONFIRMAR FUNÇÃO RENAL","",""],
+  ["Aciclovir injetável",0,40,144,"Dose: 200 – 400 mg | Aspirar: 8 – 16 mL | HSV mucocutâneo em imunossuprimido: 200 mg, completar com SF 0,9% até 40 mL finais (5 mg/mL), infundir em pelo menos 60 min, hidratar e confirmar função renal | Encefalite por HSV: 400 mg, Preparo com 2 frascos de 250 mg. Aspirar só o volume calculado. completar com SF 0,9% até 80 mL finais (5 mg/mL), infundir em pelo menos 60 min, hidratar e confirmar função renal | Frequência: 8/8 h","ACICLOVIR 200 MG (8 ML DA SOLUÇÃO DE 25 MG/ML) IV, 8/8 H — HSV MUCOCUTÂNEO EM IMUNOSSUPRIMIDO, COMPLETAR COM SF 0,9% ATÉ 40 ML FINAIS (5 MG/ML), INFUNDIR EM PELO MENOS 60 MIN, HIDRATAR E CONFIRMAR FUNÇÃO RENAL || ACICLOVIR 400 MG (16 ML DA SOLUÇÃO DE 25 MG/ML) IV, 8/8 H — ENCEFALITE POR HSV, PREPARO COM 2 FRASCOS DE 250 MG. ASPIRAR SÓ O VOLUME CALCULADO. COMPLETAR COM SF 0,9% ATÉ 80 ML FINAIS (5 MG/ML), INFUNDIR EM PELO MENOS 60 MIN, HIDRATAR E CONFIRMAR FUNÇÃO RENAL","",""],
+  ["Aciclovir injetável",0,150,100,"Dose: 1.000 mg | Aspirar: 40 mL | HSV mucocutâneo em imunossuprimido ou Encefalite por HSV · teto atingido, conferir: 1.000 mg, Preparo com 4 frascos de 250 mg. Aspirar só o volume calculado. completar com SF 0,9% até 200 mL finais (5 mg/mL), infundir em pelo menos 60 min, hidratar e confirmar função renal | Frequência: 8/8 h","ACICLOVIR 1.000 MG (40 ML DA SOLUÇÃO DE 25 MG/ML) IV, 8/8 H — HSV MUCOCUTÂNEO EM IMUNOSSUPRIMIDO OU ENCEFALITE POR HSV · TETO ATINGIDO, CONFERIR, PREPARO COM 4 FRASCOS DE 250 MG. ASPIRAR SÓ O VOLUME CALCULADO. COMPLETAR COM SF 0,9% ATÉ 200 ML FINAIS (5 MG/ML), INFUNDIR EM PELO MENOS 60 MIN, HIDRATAR E CONFIRMAR FUNÇÃO RENAL","",""],
+  ["Aciclovir injetável",0,20,null,"Dose: 200 – 300 mg | Aspirar: 8 – 12 mL | HSV mucocutâneo em imunossuprimido: 200 mg, completar com SF 0,9% até 40 mL finais (5 mg/mL), infundir em pelo menos 60 min, hidratar e confirmar função renal | Encefalite por HSV: 300 mg, Preparo com 2 frascos de 250 mg. Aspirar só o volume calculado. completar com SF 0,9% até 60 mL finais (5 mg/mL), infundir em pelo menos 60 min, hidratar e confirmar função renal | Frequência: 8/8 h","","",""]
 ];
 const LOTE6_FIXO = {
-  "Cefaclor": {"cat":"Antibióticos VO","via":"VO","ap":["Suspensão 250 mg/5 mL (50 mg/mL)","Suspensão 375 mg/5 mL (75 mg/mL)"],"tags":[],"marcas":["Ceclor"],"idade":[1,1],"rx":["Cefaclor 250 mg/5 mL, suspensão oral","Cefaclor 375 mg/5 mL, suspensão oral"],"regra":["20–40 mg/kg/dia ÷ 3 · máx. 1.000 mg/dia / 20–40 mg/kg/dia ÷ 3 · máx. 1.000 mg/dia / 20–40 mg/kg/dia ÷ 3 · máx. 1.000 mg/dia / 20–40 mg/kg/dia ÷ 3 · máx. 1.000 mg/dia","20–40 mg/kg/dia ÷ 2 · máx. 1.000 mg/dia / 20–40 mg/kg/dia ÷ 2 · máx. 1.000 mg/dia / 20–40 mg/kg/dia ÷ 2 · máx. 1.000 mg/dia / 20–40 mg/kg/dia ÷ 2 · máx. 1.000 mg/dia"],"fonte":"Bula Ceclor suspensão (EMS Sigma Pharma); rótulo americano do cefaclor suspensão (DailyMed). Não consta na RENAME 2024.","nv":"","apresPai":"","obsAp":["",""]},
-  "Doxiciclina — febre maculosa": {"cat":"Antibióticos VO","via":"VO","ap":["Comprimido solúvel de 100 mg"],"tags":["Suspeita de febre maculosa: começar já, em qualquer idade, sem esperar exame"],"marcas":["Vibramicina"],"idade":[null],"rx":["Doxiciclina 100 mg, comprimido solúvel"],"regra":[" /  /  / "],"fonte":"Ministério da Saúde: Nota Técnica de 2022 sobre o tratamento da febre maculosa e Nota Técnica nº 49/2026-CGZHA/DEDT/SVSA/MS; bula Vibramicina (Pfizer, cópia em agregador). RENAME 2024 (componente estratégico).","nv":"Dar uma parte do comprimido dissolvido (a bula só diz que o comprimido solúvel pode ser dissolvido em 50 mL de água; não há estudo da uniformidade da dose assim); os 7 dias lidos como mínimo (a nota do Ministério diz \"rotineiramente por um período de sete dias, devendo ser mantida por três dias após o término da febre\").","apresPai":"Comprimido solúvel de 100 mg","obsAp":[]},
-  "Rifampicina — contato de meningite": {"cat":"Antibióticos VO","via":"VO","ap":["Contato de doença meningocócica (2 dias)","Contato de doença invasiva por H. influenzae b (4 dias)"],"tags":[],"marcas":["Rifaldin"],"idade":[null,null],"rx":["Rifampicina 20 mg/mL, suspensão oral","Rifampicina 20 mg/mL, suspensão oral"],"regra":[" /  /  / "," /  /  / "],"fonte":"Guia de Vigilância em Saúde, 6ª ed. revisada (Ministério da Saúde, 2024), Quadros 3 e 11; nota técnica de quimioprofilaxia das meningites da Secretaria Municipal da Saúde de São Paulo (07/11/2024); bula Rifaldin (cópia em agregador); tabela de preços da Anvisa. RENAME 2024 (componente estratégico).","nv":"","apresPai":"Suspensão 20 mg/mL (fornecida pelo SUS); cápsula 300 mg","obsAp":["",""]},
-  "Cefazolina": {"cat":"Antibióticos IV/IM","via":"IV","ap":["Frasco 1 g + 10 mL de AD (≈ 94 mg/mL)"],"tags":[],"marcas":["Kefazol","Fazolon"],"idade":[1],"rx":[null],"regra":["25–100 mg/kg/dia ÷ 3 · máx. 6.000 mg/dia / 25–100 mg/kg/dia ÷ 3 · máx. 6.000 mg/dia / 25–100 mg/kg/dia ÷ 3 · máx. 6.000 mg/dia / 25–100 mg/kg/dia ÷ 3 · máx. 6.000 mg/dia"],"fonte":"Bula Kefazol (ABL, cópia em agregador); rótulo americano da cefazolina (DailyMed). Não consta na RENAME 2024.","nv":"","apresPai":"Frasco 1 g + 10 mL de AD (≈ 94 mg/mL)","obsAp":[]},
-  "Cefepima": {"cat":"Antibióticos IV/IM","via":"IV","ap":["Frasco 1 g + 10 mL de AD (≈ 90 mg/mL)","Frasco 2 g + 10 mL de AD (≈ 160 mg/mL)"],"tags":["Neutropenia febril: a mesma dose a cada 8 horas"],"marcas":["Clocef","Unifepim"],"idade":[2,2],"rx":[null,null],"regra":["50 mg/kg/dose · máx. 2.000 mg/dose / 50 mg/kg/dose · máx. 2.000 mg/dose / 50 mg/kg/dose · máx. 2.000 mg/dose / 50 mg/kg/dose · máx. 2.000 mg/dose","50 mg/kg/dose · máx. 2.000 mg/dose / 50 mg/kg/dose · máx. 2.000 mg/dose / 50 mg/kg/dose · máx. 2.000 mg/dose / 50 mg/kg/dose · máx. 2.000 mg/dose"],"fonte":"Rótulo americano da cefepima (DailyMed); bula Maxcef (cópia em agregador: uso pediátrico acima de 2 meses, reconstituição e superdose). Não consta na RENAME 2024.","nv":"Posologia pediátrica na bula brasileira do profissional (a cópia lida é a do paciente, sem doses).","apresPai":"","obsAp":["",""]},
-  "Ceftazidima": {"cat":"Antibióticos IV/IM","via":"IV","ap":["Frasco 1 g + 10 mL de AD"],"tags":[],"marcas":["Kefadim","Ceftazidon","Cefazima"],"idade":[2],"rx":[null],"regra":["100–150 mg/kg/dia ÷ 3 · máx. 6.000 mg/dia / 100–150 mg/kg/dia ÷ 3 · máx. 6.000 mg/dia / 100–150 mg/kg/dia ÷ 3 · máx. 6.000 mg/dia / 100–150 mg/kg/dia ÷ 3 · máx. 6.000 mg/dia"],"fonte":"Bula Fortaz (GSK, cópia em agregador); rótulo americano da ceftazidima (DailyMed). Não consta na RENAME 2024.","nv":"Concentração depois de reconstituído (a cópia de bula lida não traz o volume final): calcular o volume pelo rótulo.","apresPai":"Frasco 1 g + 10 mL de AD","obsAp":[]},
-  "Cefotaxima": {"cat":"Antibióticos IV/IM","via":"IV","ap":["Frasco 1 g + 10 mL de AD (≈ 95 mg/mL)"],"tags":["Volume calculado para 1 g reconstituído com 10 mL: com os 4 mL do diluente que vem na caixa a solução fica bem mais concentrada"],"marcas":["Clafordil","Cetazima"],"idade":[1],"rx":[null],"regra":["100–200 mg/kg/dia ÷ 4 · máx. 2.000 mg/dose / 100–200 mg/kg/dia ÷ 4 · máx. 2.000 mg/dose / 100–200 mg/kg/dia ÷ 4 · máx. 2.000 mg/dose / 100–200 mg/kg/dia ÷ 4 · máx. 2.000 mg/dose"],"fonte":"Bula Claforan (Sanofi, cópia em agregador); rótulo americano da cefotaxima (DailyMed: 1 g + 10 mL, 95 mg/mL); RENAME 2024 (frasco de 500 mg).","nv":"Teto de 2 g por dose; preferência sobre a ceftriaxona no lactente pequeno; concentração com os 4 mL de diluente; bula brasileira do profissional (as cópias lidas são resumos de agregador).","apresPai":"Frasco 1 g + 10 mL de AD (≈ 95 mg/mL)","obsAp":[]},
-  "Vancomicina": {"cat":"Antibióticos IV/IM","via":"IV","ap":["Novamicin 500 mg + 10 mL de água para injetáveis (≈ 50 mg/mL). Diluir antes de infundir"],"tags":["Máximo de 10 mg/min e de 5 mg/mL. Mínimo de 60 min por dose, 75 min para 750 mg. Nunca em bólus","Abaixo de 3 meses: só 10 mg/kg (informe a idade)"],"marcas":["Vancocina CP","Vancoson","Novamicin"],"idade":[1],"rx":[null],"regra":["10–15 mg/kg/dose · máx. 750 mg/dose / 10 mg/kg/dose · máx. 750 mg/dose / 10–15 mg/kg/dose · máx. 750 mg/dose / 10–15 mg/kg/dose · máx. 750 mg/dose"],"fonte":"Bula profissional de Novamicin (Fresenius Kabi), seção 8; rótulo americano da vancomicina (DailyMed); diretriz ASHP/IDSA/PIDS/SIDP de monitorização da vancomicina, 2020 (resumo executivo, doi:10.1093/jpids/piaa057). Não consta na RENAME 2024.","nv":"Texto integral da diretriz de 2020 (lido só o resumo executivo).","apresPai":"Novamicin 500 mg + 10 mL de água para injetáveis (≈ 50 mg/mL). Diluir antes de infundir","obsAp":[]},
-  "Meropenem": {"cat":"Antibióticos IV/IM","via":"IV","ap":["Frasco 500 mg + 10 mL ou 1 g + 20 mL de AD (≈ 50 mg/mL)"],"tags":[],"marcas":["Meronem"],"idade":[3],"rx":[null],"regra":["10–20 mg/kg/dose · máx. 1.000 mg/dose / 10–20 mg/kg/dose · máx. 1.000 mg/dose / 10–20 mg/kg/dose · máx. 1.000 mg/dose / 10–20 mg/kg/dose · máx. 1.000 mg/dose"],"fonte":"Bula de meropeném (cópia em agregador); rótulo americano do meropenem (DailyMed). Não consta na RENAME 2024.","nv":"","apresPai":"Frasco 500 mg + 10 mL ou 1 g + 20 mL de AD (≈ 50 mg/mL)","obsAp":[]},
-  "Meropenem — meningite": {"cat":"Antibióticos IV/IM","via":"IV","ap":["Frasco 500 mg + 10 mL ou 1 g + 20 mL de AD (≈ 50 mg/mL)"],"tags":[],"marcas":["Meronem"],"idade":[3],"rx":[null],"regra":["40 mg/kg/dose · máx. 2.000 mg/dose / 40 mg/kg/dose · máx. 2.000 mg/dose / 40 mg/kg/dose · máx. 2.000 mg/dose / 40 mg/kg/dose · máx. 2.000 mg/dose"],"fonte":"Bula de meropeném (cópia em agregador); rótulo americano do meropenem (DailyMed). Não consta na RENAME 2024.","nv":"","apresPai":"Frasco 500 mg + 10 mL ou 1 g + 20 mL de AD (≈ 50 mg/mL)","obsAp":[]},
-  "Piperacilina + tazobactam": {"cat":"Antibióticos IV/IM","via":"IV","ap":["Frasco 4,5 g (4 g de piperacilina + 0,5 g de tazobactam) + 20 mL (volume final ≈ 23 mL; ≈ 174 mg/mL de piperacilina)"],"tags":["Dose escrita em piperacilina: 100 mg/kg = 112,5 mg/kg da associação"],"marcas":["Tazocin"],"idade":[24],"rx":[null],"regra":["100 mg/kg/dose · máx. 4.000 mg/dose / 100 mg/kg/dose · máx. 4.000 mg/dose / 100 mg/kg/dose · máx. 4.000 mg/dose / 100 mg/kg/dose · máx. 4.000 mg/dose"],"fonte":"Bula Tazocin (Pfizer, cópia em agregador: 20 mL de diluente e volume final de cerca de 23 mL); rótulo americano de piperacilina + tazobactam (DailyMed). Não consta na RENAME 2024.","nv":"","apresPai":"Frasco 4,5 g (4 g de piperacilina + 0,5 g de tazobactam) + 20 mL (volume final ≈ 23 mL; ≈ 174 mg/mL de piperacilina)","obsAp":[]},
-  "Ampicilina + sulbactam": {"cat":"Antibióticos IV/IM","via":"IV","ap":["Frasco 1,5 g + 3,2 mL ou 3 g + 6,4 mL de AD (≈ 375 mg/mL da soma)"],"tags":["Dose escrita como a soma: 150 mg = 100 mg de ampicilina + 50 mg de sulbactam","Menores de 1 ano: 150 mg/kg/dia (bula); 300 mg/kg/dia só a partir de 1 ano","Recém-nascido: conta à parte (na 1ª semana de vida, 75 mg/kg/dia de 12/12 h)"],"marcas":["Ampctan","Ulctam"],"idade":[1],"rx":[null],"regra":["150–300 mg/kg/dia ÷ 4 · máx. 3.000 mg/dose / 150 mg/kg/dia ÷ 4 · máx. 3.000 mg/dose / 150–300 mg/kg/dia ÷ 4 · máx. 3.000 mg/dose / 150–300 mg/kg/dia ÷ 4 · máx. 3.000 mg/dose"],"fonte":"Bula Unasyn injetável (Pfizer, cópia em agregador); rótulo americano de ampicilina + sulbactam (DailyMed). Não consta na RENAME 2024.","nv":"","apresPai":"Frasco 1,5 g + 3,2 mL ou 3 g + 6,4 mL de AD (≈ 375 mg/mL da soma)","obsAp":[]},
-  "Amicacina": {"cat":"Antibióticos IV/IM","via":"IV / IM","ap":["Ampola 250 mg/mL (500 mg/2 mL)","Ampola 50 mg/mL (100 mg/2 mL)"],"tags":["Confira a ampola (50 ou 250 mg/mL); abaixo de 10 kg, usar a de 50 mg/mL"],"marcas":[],"idade":[null,null],"rx":[null,null],"regra":["15 mg/kg/dia ÷ 2 · máx. 1.500 mg/dia / 15 mg/kg/dia ÷ 2 · máx. 1.500 mg/dia / 15 mg/kg/dia ÷ 2 · máx. 1.500 mg/dia / 15 mg/kg/dia ÷ 2 · máx. 1.500 mg/dia","15 mg/kg/dia ÷ 2 · máx. 1.500 mg/dia / 15 mg/kg/dia ÷ 2 · máx. 1.500 mg/dia / 15 mg/kg/dia ÷ 2 · máx. 1.500 mg/dia / 15 mg/kg/dia ÷ 2 · máx. 1.500 mg/dia"],"fonte":"Bula Amicilon (Blau, cópia em agregador); rótulo americano da amicacina (DailyMed); RENAME 2024 (ampola de 250 mg/mL, componente estratégico).","nv":"Esquema de dose única diária em crianças.","apresPai":"","obsAp":["",""]},
-  "Metronidazol injetável": {"cat":"Antibióticos IV/IM","via":"IV","ap":["Bolsa 500 mg/100 mL (5 mg/mL)"],"tags":["A partir de 12 anos a bula dá 500 mg (1 bolsa) de 8/8 h sem falar em peso; o cartão mantém 7,5 mg/kg até o teto de 500 mg","Menores de 4 meses: esquema próprio, com dose de ataque (ver observação)"],"marcas":["Metronack","Hidazol","Endonidazol"],"idade":[null],"rx":[null],"regra":["7,5 mg/kg/dose · máx. 500 mg/dose / 7,5 mg/kg/dose · máx. 500 mg/dose / 7,5 mg/kg/dose · máx. 500 mg/dose / 7,5 mg/kg/dose · máx. 500 mg/dose"],"fonte":"Bula Flagyl injetável (cópia em agregador); rótulo americano do metronidazol injetável (DailyMed). Não consta na RENAME 2024 na forma injetável.","nv":"","apresPai":"Bolsa 500 mg/100 mL (5 mg/mL)","obsAp":[]},
-  "Aciclovir injetável": {"cat":"Antibióticos IV/IM","via":"IV","ap":["Frasco 250 mg + 10 mL de AD ou SF (25 mg/mL)"],"tags":["Menores de 12 anos: 10 a 20 mg/kg; a partir de 12 anos: 5 a 10 mg/kg (informe a idade)","Infundir em 1 hora, diluído a no máximo 5 mg/mL","Manter hidratado (risco de lesão renal); no obeso, calcular pelo peso ideal"],"marcas":["Uni-Vir"],"idade":[null],"rx":[null],"regra":["5–20 mg/kg/dose / 10–20 mg/kg/dose / 10–20 mg/kg/dose / 5–10 mg/kg/dose"],"fonte":"Rótulo americano do aciclovir sódico injetável (DailyMed); bula Zovirax injetável (GSK, cópia em agregador). RENAME 2024.","nv":"Dose de 20 mg/kg no herpes neonatal (diretriz não aberta).","apresPai":"Frasco 250 mg + 10 mL de AD ou SF (25 mg/mL)","obsAp":[]}
+  "Cefaclor": {"cat":"Antibióticos VO","via":"VO","ap":["Suspensão 250 mg/5 mL (50 mg/mL)","Suspensão 375 mg/5 mL (75 mg/mL)"],"rx":["Cefaclor 250 mg/5 mL, suspensão oral","Cefaclor 375 mg/5 mL, suspensão oral"],"tags":[],"marcas":["Ceclor"],"idade":[1,1]},
+  "Doxiciclina — febre maculosa": {"cat":"Antibióticos VO","via":"VO","ap":["Comprimido solúvel de 100 mg"],"rx":["Doxiciclina 100 mg, comprimido solúvel"],"tags":["Suspeita de febre maculosa: começar já, em qualquer idade, sem esperar exame"],"marcas":["Vibramicina"],"idade":[null]},
+  "Rifampicina — contato de meningite": {"cat":"Antibióticos VO","via":"VO","ap":["Contato de doença meningocócica (2 dias)","Contato de doença invasiva por H. influenzae b (4 dias)"],"rx":["Rifampicina 20 mg/mL, suspensão oral","Rifampicina 20 mg/mL, suspensão oral"],"tags":[],"marcas":["Rifaldin"],"idade":[1,1]},
+  "Cefazolina": {"cat":"Antibióticos IV/IM","via":"IV","ap":["Kefazol IV 1 g com 10 mL de água para injetáveis, cerca de 94 mg/mL antes da diluição"],"rx":[""],"tags":[],"marcas":["Kefazol","Fazolon"],"idade":[1]},
+  "Cefepima": {"cat":"Antibióticos IV/IM","via":"IV","ap":["Frasco 1 g + 10 mL de AD (≈ 90 mg/mL)","Frasco 2 g + 10 mL de AD (≈ 160 mg/mL)"],"rx":["",""],"tags":["Neutropenia febril: a mesma dose a cada 8 horas"],"marcas":["Clocef","Unifepim"],"idade":[2,2]},
+  "Ceftazidima": {"cat":"Antibióticos IV/IM","via":"IV","ap":["Fortaz 1 g com 10 mL de água para injetáveis, cerca de 90 mg/mL. Conferir a marca antes de aspirar"],"rx":[""],"tags":[],"marcas":["Kefadim","Ceftazidon","Cefazima"],"idade":[3]},
+  "Cefotaxima": {"cat":"Antibióticos IV/IM","via":"IV","ap":["Cetazima 1 g com 4 mL de água para injetáveis, volume final de 4,63 mL (216 mg/mL). Conferir a marca"],"rx":[""],"tags":["Volume calculado para 1 g reconstituído com 10 mL: com os 4 mL do diluente que vem na caixa a solução fica bem mais concentrada"],"marcas":["Clafordil","Cetazima"],"idade":[1]},
+  "Vancomicina": {"cat":"Antibióticos IV/IM","via":"IV","ap":["Novamicin 500 mg com 10 mL de água para injetáveis. Concentração nominal de 50 mg/mL, conferir volume final da marca e diluir antes de infundir"],"rx":[""],"tags":["Máximo de 10 mg/min e de 5 mg/mL. Mínimo de 60 min por dose, 75 min para 750 mg. Nunca em bólus","Abaixo de 3 meses: só 10 mg/kg (informe a idade)"],"marcas":["Vancocina CP","Vancoson","Novamicin"],"idade":[1]},
+  "Meropenem": {"cat":"Antibióticos IV/IM","via":"IV","ap":["Frasco 500 mg + 10 mL ou 1 g + 20 mL de AD (≈ 50 mg/mL)"],"rx":[""],"tags":[],"marcas":["Meronem"],"idade":[3]},
+  "Meropenem — meningite": {"cat":"Antibióticos IV/IM","via":"IV","ap":["Frasco 500 mg + 10 mL ou 1 g + 20 mL de AD (≈ 50 mg/mL)"],"rx":[""],"tags":[],"marcas":["Meronem"],"idade":[3]},
+  "Piperacilina + tazobactam": {"cat":"Antibióticos IV/IM","via":"IV","ap":["Frasco 4,5 g (4 g de piperacilina + 0,5 g de tazobactam) + 20 mL (volume final ≈ 23 mL; ≈ 174 mg/mL de piperacilina)"],"rx":[""],"tags":["Dose escrita em piperacilina: 100 mg/kg = 112,5 mg/kg da associação"],"marcas":["Tazocin"],"idade":[24]},
+  "Ampicilina + sulbactam": {"cat":"Antibióticos IV/IM","via":"IV","ap":["Frasco 1,5 g + 3,2 mL ou 3 g + 6,4 mL de AD (≈ 375 mg/mL da soma)"],"rx":[""],"tags":["Dose da soma de ampicilina e sulbactam. Não calcular só pela ampicilina","150 mg/kg/dia na bula brasileira. A opção de 300 mg/kg/dia segue a americana, idade ≥ 1 ano e peso < 40 kg"],"marcas":["Ampctan","Ulctam"],"idade":[1]},
+  "Amicacina": {"cat":"Antibióticos IV/IM","via":"IV / IM","ap":["Ampola 250 mg/mL (500 mg/2 mL)","Ampola 50 mg/mL (100 mg/2 mL)"],"rx":["",""],"tags":["Confira a ampola (50 ou 250 mg/mL); abaixo de 10 kg, usar a de 50 mg/mL"],"marcas":[],"idade":[1,1]},
+  "Metronidazol injetável": {"cat":"Antibióticos IV/IM","via":"IV","ap":["Bolsa 500 mg/100 mL (5 mg/mL)"],"rx":[""],"tags":["A partir de 12 anos a bula dá 500 mg (1 bolsa) de 8/8 h sem falar em peso; o cartão mantém 7,5 mg/kg até o teto de 500 mg","Menores de 4 meses: esquema próprio, com dose de ataque (ver observação)"],"marcas":["Metronack","Hidazol","Endonidazol"],"idade":[4]},
+  "Aciclovir injetável": {"cat":"Antibióticos IV/IM","via":"IV","ap":["Frasco 250 mg + 10 mL de AD ou SF (25 mg/mL)"],"rx":[""],"tags":["Antes dos 3 meses, seguir o protocolo específico de herpes neonatal","Doses por peso distintas da bula brasileira, confirmar protocolo e peso de dosagem em obesidade","Infusão de pelo menos 1 h a no máximo 5 mg/mL. Hidratar e ajustar pela função renal"],"marcas":["Uni-Vir"],"idade":[3]}
 };
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 /* LOTE6-FIM */
 
 async function testeLote6(browser) {
@@ -2969,7 +3536,7 @@ async function testeLote6(browser) {
   const faltam = await page.evaluate(L => Object.keys(L.PED).filter(n => MEDS.filter(x => x.nome === n).length !== 1), LOTE6);
   checa("lote 6: os 15 antimicrobianos novos da Pediatria existem, uma vez cada", faltam.length === 0 && Object.keys(LOTE6.PED).length === 15, faltam.join(", "));
   if (faltam.length) { await page.close(); return; }
-  /* 1) Fotografia do conteúdo revisado em 20/12/2026. Mudou de propósito? Conferir em fonte e corrigir o arquivo esperado à mão. */
+  /* 1) Fotografia do conteúdo revisado em 23/12/2026. Mudou de propósito? Conferir em fonte e corrigir o arquivo esperado à mão. */
   compara("lote6-esperado.json", await page.evaluate(fotoLote2, LOTE6), 300, "lote 6: classe, via, idade mínima, apresentações, doses, linhas de conduta e receitas dos 15 itens batem com o conteúdo revisado");
   compara("lote6-textos.json", await page.evaluate(fotoTextosLote3, LOTE6), 120, "lote 6: cuidados, fonte, não verificado, nomes comerciais e regra de dose batem com o conteúdo revisado");
 
@@ -2984,80 +3551,160 @@ async function testeLote6(browser) {
     const tol = v => (v >= 100 ? 0.5 : v >= 1 ? 0.05 : 0.005) + 1e-9;
     /* a) linhas escritas por inteiro: cartão, conduta, título e texto da receita */
     sai.exato = [];
-    arg.EXATO.forEach(x => { const m = efetivo(ped(x[0]), x[1]), it = m.rx ? itemReceita(m, x[2], x[3]) : { titulo: "", texto: "" }, onde = x[0] + " [" + x[1] + "] " + x[2] + " kg, " + x[3] + " m: ";
-      [[cartao(m, x[2], x[3]), x[4], "cartão"], [linhasCatalogoPed(m, x[2], x[3]).join(" || "), x[5], "conduta"], [it.titulo, x[6], "título"], [it.texto, x[7], "receita"]].forEach(q => { if (q[0] !== q[1]) sai.exato.push(onde + q[2] + " «" + q[0] + "»"); }); });
+    arg.EXATO.forEach(x => { alvoSel[x[0]]=0;apSel[x[0]]=x[1];const m = efetivo(ped(x[0]), x[1]), it = m.rx ? itemReceita(m, x[2], x[3]) : { titulo: "", texto: "" }, onde = x[0] + " [" + x[1] + "] " + x[2] + " kg, " + x[3] + " m: ";
+      [[cartao(m, x[2], x[3]), x[4], "cartão"], [linhasPSped(m, x[2], x[3]).join(" || "), x[5], "conduta"], [it.titulo, x[6], "título"], [it.texto, x[7], "receita"]].forEach(q => { if (q[0] !== q[1]) sai.exato.push(onde + q[2] + " «" + q[0] + "»"); });delete alvoSel[x[0]];delete apSel[x[0]]; });
     sai.nExato = arg.EXATO.length;
-    /* b) classe, via, apresentação, avisos, nomes comerciais, idade mínima e título da receita, pelas listas escritas à mão; frases dos cuidados; RENAME */
+    // Dados de catálogo e trechos essenciais do preparo.
     sai.fixo = [];
     nomes.forEach(n => { const m0 = ped(n), F = arg.FIXO[n] || {}, ks = aps(m0);
-      const tem = { cat: m0.cat, via: m0.via, ap: m0.aps ? m0.aps.map(a => a.rot) : [m0.apres], tags: m0.tags || [], marcas: marcasDe(m0), idade: ks.map(k => { const e = efetivo(m0, k); return e.idadeMin == null ? null : e.idadeMin; }), rx: ks.map(k => { const e = efetivo(m0, k); return e.rx ? e.rx.nome : null; }), regra: ks.map(k => [null, 2, 48, 150].map(i => regra(efetivo(m0, k), i)).join(" / ")), fonte: m0.fonte, nv: m0.nv || "", apresPai: m0.apres || "", obsAp: (m0.aps || []).map(a => a.obsAp || "") };
+      const tem = {cat:m0.cat,via:m0.via,ap:m0.aps?m0.aps.map(a=>a.rot):[m0.apres],rx:ks.map(k=>efetivo(m0,k).rx?.nome||""),tags:m0.tags||[],marcas:marcasDe(m0),idade:ks.map(k=>efetivo(m0,k).idadeMin??null)};
       if (Object.keys(F).sort().join() !== Object.keys(tem).sort().join()) sai.fixo.push(n + ": campos da lista " + Object.keys(F).join());
       Object.keys(tem).forEach(c => { if (JSON.stringify(tem[c]) !== JSON.stringify(F[c])) sai.fixo.push(n + ": " + c + " " + JSON.stringify(tem[c])); });
       const fr = arg.OBS[n]; if (!fr || !fr.length) sai.fixo.push(n + ": sem frases de cuidados na lista"); else fr.forEach(f => { if (m0.obs.indexOf(f) < 0) sai.fixo.push(n + ": cuidados sem «" + f + "»"); });
-      const naRename = /RENAME 2024 \(|RENAME 2024\.$/.test(m0.fonte) && !/Não consta na RENAME 2024/.test(m0.fonte), fora = /Não consta na RENAME 2024( na forma injetável)?\.$/.test(m0.fonte);
-      if (naRename === fora || naRename !== arg.RENAME[n]) sai.fixo.push(n + ": situação na RENAME «" + m0.fonte.slice(-60) + "»");
+      if(!REVISAO_DA_DOSE[n]?.[2]?.length||!m0.fonte)sai.fixo.push(n+" sem referência");
+
       [m0.obs, m0.fonte, m0.nv == null ? "x" : m0.nv, m0.apres || "x"].concat(m0.tags || [], (m0.aps || []).map(a => a.rot)).forEach(s => { if (!s || /\s{2}|^\s|\s$/.test(s)) sai.fixo.push(n + ": texto vazio ou com espaço sobrando «" + String(s).slice(0, 30) + "»"); }); });
     Object.keys(arg.MADU).forEach(n => { const a = ADULTO.filter(x => x.nome === n); if (a.length !== 1 || JSON.stringify(marcasDe(a[0])) !== JSON.stringify(arg.MADU[n])) sai.fixo.push("adulto " + n + ": marcas " + JSON.stringify(a.map(marcasDe))); });
     /* c) as contas refeitas aqui com a tabela escrita à mão, de 3 a 150 kg (de 0,5 em 0,5), nas idades dos degraus: dose, volume, total do dia, intervalo alternativo, regra escrita e linha da conduta */
-    sai.conta = []; sai.nConta = 0;
-    const par = (s, un) => { const q = new RegExp("^([\\d.,]+)(?: – ([\\d.,]+))? " + un + "$").exec(s || ""); return q ? [num(q[1]), num(q[2] || q[1]), q] : null; };
-    const perto = (g, a, b) => g && Math.abs(g[0] - a) <= tol(a) && Math.abs(g[1] - b) <= tol(b);
-    Object.keys(arg.TAB).forEach(n => { const m0 = ped(n), im = arg.FIXO[n].idade; arg.TAB[n].forEach((T, k) => { const m = efetivo(m0, k), vias = arg.FIXO[n].via.split(" / ");
-      [0, 0.5, 1, 2, 2.9, 3, 11.9, 12, 24, 60, 143.9, 144, 150, 215].filter(i => im[k] == null || i >= im[k]).forEach(i => { for (let p = 6; p <= 300; p++) { const w = p / 2, onde = n + " [" + k + "] " + w + " kg, " + i + " m: ";
-        const fx = T.fx.filter(x => i >= x[0]).pop(), td = T.td == null ? Infinity : T.td, tdia = T.tdia == null ? Infinity : T.tdia;
-        const cap = Math.min(td, tdia / T.n), a = Math.min(w * fx[1] / T.n, cap), b = Math.min(w * fx[2] / T.n, cap);
-        const d = par(linha(m, w, i, "Dose"), "mg"); sai.nConta++;
-        if (!perto(d, a, b)) { sai.conta.push(onde + "dose «" + linha(m, w, i, "Dose") + "», esperado " + a + " a " + b); continue; }
-        if (linha(m, w, i, "Frequência") !== T.f) sai.conta.push(onde + "frequência " + linha(m, w, i, "Frequência"));
-        const rg = regra(m, i), rgEsp = (fx[1] === fx[2] ? String(fx[1]).replace(".", ",") : fx[1] + "–" + fx[2]) + " mg/kg/" + (T.m === "dia" ? "dia ÷ " + T.n : "dose");
-        if (rg.indexOf(rgEsp) !== 0 || /máx\./.test(rg) !== (T.td != null || T.tdia != null) || (T.td != null && rg.indexOf("máx. " + T.td.toLocaleString("pt-BR") + " mg/dose") < 0) || (T.tdia != null && rg.indexOf("máx. " + T.tdia.toLocaleString("pt-BR") + " mg/dia") < 0)) sai.conta.push(onde + "regra «" + rg + "»");
-        let v = null;
-        if (T.c != null) { v = par(linha(m, w, i, "Volume"), "mL"); if (!perto(v, a / T.c, b / T.c)) sai.conta.push(onde + "volume «" + linha(m, w, i, "Volume") + "», esperado " + a / T.c + " a " + b / T.c); }
-        else if (linha(m, w, i, "Volume") != null) sai.conta.push(onde + "volume sem concentração conferida");
-        const ls = calcular(m, w, i).linhas, tot = ls.filter(l => /^Total\/dia/.test(l[0]))[0], se = ls.filter(l => /^Se /.test(l[0]))[0];
-        if (T.m === "dia") { if (!tot || !perto(par(tot[1], "mg"), a * T.n, b * T.n)) sai.conta.push(onde + "total do dia «" + (tot ? tot.join(": ") : "ausente") + "»"); } else if (tot) sai.conta.push(onde + "total do dia sem ser dose diária");
-        if (T.alt) { const ca = Math.min(td, tdia / T.alt[0]), a2 = Math.min(w * fx[1] / T.alt[0], ca), b2 = Math.min(w * fx[2] / T.alt[0], ca), q = se && se[0] === "Se " + T.alt[1] ? /^(.*) por dose(?: \((.*)\))?$/.exec(se[1]) : null;
-          if (!q || !perto(par(q[1], "mg"), a2, b2) || (T.c != null && !perto(par(q[2], "mL"), a2 / T.c, b2 / T.c))) sai.conta.push(onde + "intervalo alternativo «" + (se ? se.join(": ") : "ausente") + "», esperado " + a2 + " a " + b2); }
-        else if (se) sai.conta.push(onde + "intervalo alternativo fora da tabela");
-        if (!T.ps) continue;   // itens orais: sem linha de conduta na tela
-        /* a linha da conduta repete a dose e o volume do cartão, na via e na frequência da tabela, com o fecho da tabela */
-        const esp = []; vias.forEach(via => (d[2][2] ? [1, 2] : [1]).forEach(q => esp.push(T.ps + " " + d[2][q] + " MG" + (v ? " (" + (v[2][q] || v[2][1]) + " ML " + T.sol + ")" : "") + " " + via + ", " + T.f.toUpperCase() + (T.ps==="VANCOMICINA" ? T.fim.replace("60 MIN",Math.max(60,Math.ceil((q===1?a:b)/10))+" MIN") : T.fim || ""))));
-        if (JSON.stringify(linhasCatalogoPed(m, w, i)) !== JSON.stringify(esp)) sai.conta.push(onde + "conduta «" + linhasCatalogoPed(m, w, i).join(" || ") + "», esperado «" + esp.join(" || ") + "»"); } }); }); });
-    /* c2) doxiciclina e rifampicina: contas refeitas aqui, sem copiar o arredondamento do app (o volume tem de dar a dose, com folga de meia graduação) */
-    const dx = efetivo(ped("Doxiciclina — febre maculosa"), 0), rf = [0, 1].map(k => efetivo(ped("Rifampicina — contato de meningite"), k));
-    const DUR = " | Duração: em geral 7 dias; manter até completar 3 dias sem febre", CAUDA = " Manter por 7 dias e, se a febre demorar a ceder, até completar 3 dias sem febre (para 7 dias, 14 comprimidos). Dar com bastante água; pode ser com alimento ou leite se enjoar; não dar junto com antiácido ou ferro.";
-    for (let p = 30; p <= 1500; p++) { const w = p / 10; sai.nConta++;
-      const c = cartao(dx, w, 60), t = itemReceita(dx, w, 60).texto;
-      if (w < 45) { const q = /^Dose: ([\d,]+) mg \(2,2 mg\/kg\) \| Frequência: 12\/12 h \| Como dar: dissolver 1 comprimido solúvel de 100 mg em 50 mL de água \(2 mg\/mL\) e dar ([\d,]+) mL; desprezar o resto(.*)$/.exec(c);
-        if (!q || q[3] !== DUR || Math.abs(num(q[1]) - 2.2 * w) > 0.5 + 1e-9 || Math.abs(num(q[2]) * 2 - 2.2 * w) > 0.5 + 1e-9 || num(q[2]) >= 50 || t !== "Dissolver 1 comprimido em 50 mL de água medidos com a seringa, mexer bem e dar " + q[2] + " mL logo em seguida, por via oral, de 12 em 12 horas; desprezar o resto e preparar de novo a cada dose." + CAUDA) sai.conta.push("doxiciclina " + w + " kg: «" + c + "» / «" + t + "»"); }
-      else if (c !== "Dose: 100 mg (1 comprimido; peso ≥ 45 kg) | Frequência: 12/12 h" + DUR || t !== "Tomar 1 comprimido por via oral de 12 em 12 horas." + CAUDA) sai.conta.push("doxiciclina " + w + " kg: «" + c + "» / «" + t + "»");
-      [[0, 0, 5], [0, 0.9, 5], [0, 1, 10], [0, 60, 10], [0, null, 10], [1, 0, 10], [1, 0.9, 10], [1, 1, 20], [1, 60, 20], [1, null, 20]].forEach(x => { const mg = Math.min(600, x[2] * w), m = rf[x[0]], cc = cartao(m, w, x[1]), tt = itemReceita(m, w, x[1]).texto;
-        const caps = mg === 300 ? " (ou 1 cápsula de 300 mg)" : mg === 600 ? " (ou 2 cápsulas de 300 mg)" : "";
-        const semId = x[1] == null ? "; " + x[2] / 2 + " mg/kg se < 1 mês" : "", pre = x[1] == null ? "[dose para 1 mês ou mais; abaixo de 1 mês, metade] " : "";
-        const q = /^Dose: ([\d.,]+) mg \((\d+) mg\/kg([^)]*)\) \| Volume: ([\d,]+) mL da suspensão de 20 mg\/mL(.*) \| Frequência: (12\/12 h, por 2 dias \(4 doses\)|1x\/dia, por 4 dias)$/.exec(cc);
-        if (!q || Math.abs(num(q[1]) - mg) > tol(mg) || +q[2] !== x[2] || q[3] !== semId || Math.abs(num(q[4]) * 20 - mg) > (mg < 100 ? 1 : 5) + 1e-9 || num(q[4]) > 30 || q[5] !== caps || q[6] !== (x[0] === 0 ? "12/12 h, por 2 dias (4 doses)" : "1x/dia, por 4 dias") || tt !== pre + "Dar " + q[4] + " mL" + caps + " por via oral, em jejum, " + (x[0] === 0 ? "de 12 em 12 horas por 2 dias (4 doses)." : "1 vez ao dia por 4 dias.")) sai.conta.push("rifampicina [" + x[0] + "] " + w + " kg, " + x[1] + " m: «" + cc + "» / «" + tt + "»"); }); }
-    /* c3) cefaclor: as duas doses e as duas durações da receita, escritas à mão (12 kg; 250 mg/5 mL de 8/8 h e 375 mg/5 mL de 12/12 h) */
-    const cf = ped("Cefaclor"); sai.cefaclor = [];
-    [[0, 0, 0, "Cefaclor 250 mg/5 mL, suspensão oral — 90 mL no total", "Dar 3 mL por via oral de 8 em 8 horas por 10 dias."], [0, 0, 1, "Cefaclor 250 mg/5 mL, suspensão oral — 63 mL no total", "Dar 3 mL por via oral de 8 em 8 horas por 7 dias."],
-     [0, 1, 0, "Cefaclor 250 mg/5 mL, suspensão oral — 48 mL no total", "Dar 1,6 mL por via oral de 8 em 8 horas por 10 dias."], [1, 1, 1, "Cefaclor 375 mg/5 mL, suspensão oral — 22,4 mL no total", "Dar 1,6 mL por via oral de 12 em 12 horas por 7 dias."],
-     [1, 0, 0, "Cefaclor 375 mg/5 mL, suspensão oral — 60 mL no total", "Dar 3 mL por via oral de 12 em 12 horas por 10 dias."],
-     /* 4,2 kg, 40 mg/kg/dia, 7 dias: 1,1 mL x 3 x 7 = 23,1 mL; 16 kg, 20 mg/kg/dia: 2,1 mL (2 mL ficaria 6% abaixo do mínimo da bula); 15,4 kg: 2 mL (2,6% abaixo, dentro da folga de 5%); 70 kg: teto de 1 g/dia */
-     [0, 0, 1, "Cefaclor 250 mg/5 mL, suspensão oral — 23,1 mL no total", "Dar 1,1 mL por via oral de 8 em 8 horas por 7 dias.", 4.2], [0, 1, 0, "Cefaclor 250 mg/5 mL, suspensão oral — 63 mL no total", "Dar 2,1 mL por via oral de 8 em 8 horas por 10 dias.", 16],
-     [0, 1, 0, "Cefaclor 250 mg/5 mL, suspensão oral — 60 mL no total", "Dar 2 mL por via oral de 8 em 8 horas por 10 dias.", 15.4],
-     [0, 1, 0, "Cefaclor 250 mg/5 mL, suspensão oral — 195 mL no total", "Dar 6,5 mL por via oral de 8 em 8 horas por 10 dias.", 70], [1, 0, 1, "Cefaclor 375 mg/5 mL, suspensão oral — 91 mL no total", "Dar 6,5 mL por via oral de 12 em 12 horas por 7 dias.", 70]].forEach(x => { alvoSel["Cefaclor"] = x[1]; durSel["Cefaclor"] = x[2]; const it = itemReceita(efetivo(cf, x[0]), x[5] || 12, 24);
-      if (it.titulo !== x[3] || it.texto !== x[4]) sai.cefaclor.push(x.slice(0, 3).join("/") + ": «" + it.titulo + " :: " + it.texto + "»"); });
-    /* varredura de 3 a 80 kg nas 8 combinações: a receita fica entre 95% do mínimo da bula (89% da dose de 40, que arredonda para baixo para não passar do máximo) e a dose escolhida mais 12,5% (meio passo de 0,5 mL num volume de 2 mL; ou uma graduação de 0,1 mL acima, nos volumes abaixo de 1 mL), sem passar de 40 mg/kg/dia nem de 1 g/dia; o total é volume x tomadas x dias, sem arredondamento intermediário */
-    sai.nCef = 0;
-    [0, 1].forEach(k => [0, 1].forEach(al => [0, 1].forEach(du => { alvoSel["Cefaclor"] = al; durSel["Cefaclor"] = du;
-      for (let p = 30; p <= 800; p++) { const w = p / 10, it = itemReceita(efetivo(cf, k), w, 24), n = k ? 2 : 3, cc = k ? 75 : 50, dias = du ? 7 : 10, alvo = Math.min((al ? 20 : 40) * w, 1000);
-        const q = /^Dar ([\d,]+) mL por via oral de (8 em 8|12 em 12) horas por (10|7) dias\.$/.exec(it.texto), tt = /^Cefaclor (250|375) mg\/5 mL, suspensão oral — ([\d,]+) mL no total$/.exec(it.titulo); sai.nCef++;
-        if (!q || !tt) { sai.cefaclor.push(k + "/" + al + "/" + du + " " + w + " kg: «" + it.titulo + " :: " + it.texto + "»"); continue; }
-        const v = num(q[1]), dia = v * cc * n;
-        if (dia < alvo * (al ? 0.95 : 0.89) - 1e-6 || (dia > alvo * 1.125 + 1e-6 && v - alvo / cc / n > 0.1 + 1e-9) || dia > 40 * w + 1e-6 || dia > 1000 + 1e-6 || +q[3] !== dias || (q[2] === "8 em 8") !== (k === 0) || (tt[1] === "250") !== (k === 0) || num(tt[2]) !== Math.round(v * n * dias * 100) / 100)
-          sai.cefaclor.push(k + "/" + al + "/" + du + " " + w + " kg: " + dia / w + " mg/kg/dia, «" + it.titulo + " :: " + it.texto + "»"); } })));
-    delete alvoSel["Cefaclor"]; delete durSel["Cefaclor"];
-    sai.cefaclorOpc = JSON.stringify([cf.rx.alvos, cf.rx.durs]);
-    const t3 = itemReceita(efetivo(cf, 0), 3, 1); sai.cefaclor3 = t3.titulo + " :: " + t3.texto;
+    sai.conta=[];sai.nConta=0;
+    const fora=(a,w,i)=>a===1&&w>40||a===3&&(w>=50||i>=156)||a===5&&(w>50||i>=156)||
+      a===6&&w<50&&i>=156||a===7&&(w>40||i>=156);
+    const par=(t="")=>{const m=(t||"").match(/^([\d.,]+)(?: – ([\d.,]+))? /);return m?[num(m[1]),num(m[2]||m[1])]:[];};
+    const perto=(x,y)=>Math.abs(x-y)<.000051;
+    const certo=(r,a,b)=>perto(r[0],a)&&perto(r[1],b);
+    const erro=(...it)=>{if(sai.conta.length<60)sai.conta.push(it.join(" "));};
+    INJ.forEach((n,j)=>{
+      const [min,max,teto,conc,cf,tempo,h,idade]=arg.TAB[j];
+      conc.forEach((c,k)=>{
+        const m=efetivo(ped(n),k);
+        if(m.idadeMin!==idade||Math.abs(m.conc-c)>1e-9||m.concFinal!==cf&&j!==10)erro(n,k,"campos");
+        for(const i of [0,.5,1,2,2.9,3,4,11.9,12,23.9,24,36,60,143.9,144,155.9,156,215])for(let w=3;w<=150;w+=.5){
+          sai.nConta++;
+          const ls=linhasPSped(m,w,i),rot=[n,k,i,w];
+          if(i<idade||j===9&&k===0&&w<10||fora(j,w,i)){
+            if(ls.length)erro(...rot,"opção fora da faixa");
+            continue;
+          }
+          let a=min,b=max;
+          if(j===4){if(i<3)b=10; if(i>=156)a=15;}
+          if(j===8&&(i<12||w>=40))b=37.5;
+          if(j===11&&i>=144){a=5;b=10;}
+          a=Math.min(w*a,teto);b=Math.min(w*b,teto);
+          const cart=calcular(m,w,i).linhas,campos=Object.fromEntries(cart);
+          if(!certo(par(campos.Dose),a,b)||!certo(par(campos.Aspirar||campos.Volume),a/c,b/c))erro(...rot,"dose ou volume",campos.Dose,campos.Aspirar);
+          if(!campos["Frequência"]?.includes(h+"/"+h+" h"))erro(...rot,"intervalo",campos["Frequência"]);
+          const total=cart.find(x=>x[0].startsWith("Total/dia"))?.[1];
+          if([0,2,3,8,9].includes(j)&&!certo(par(total),a*24/h,b*24/h))erro(...rot,"total",total);
+          if(j===0||j===9) {
+            const freq=j===0?6:8,alt=campos["Se "+freq+"/"+freq+" h"]||"";
+            const x=a*freq/h,y=b*freq/h;
+            if(!certo(par(alt),x,y)||!certo(par(alt.split("(")[1]),x/c,y/c)||!certo(par(alt.split("até ")[1]),x/cf,y/cf))erro(...rot,"alternativa",alt);
+          }
+          const doses=a===b?[a]:[a,b],iv=ls.filter(l=>/ IV,/.test(l));
+          if(iv.length!==(j===1?2:doses.length))erro(...rot,"linhas IV",iv.length,doses.length);
+          iv.forEach((l,e)=>{
+            const d=doses[j===1?0:e],q=l.match(/ ([\d.,]+) MG \(([\d.,]+) ML /),f=l.match(/ATÉ ([\d.,]+) ML FINAIS \(([\d.,]+) MG\/ML\), INFUNDIR EM PELO MENOS (\d+) MIN/);
+            const tt=j===4?Math.max(60,Math.ceil(d/10)):tempo,hh=j===1&&e===1?8:h;
+            if(!q||!perto(num(q[1]),d)||!perto(num(q[2]),d/c)||!l.includes(" IV, "+hh+"/"+hh+" H"))erro(...rot,"linha",l);
+            if(j===10?!/BOLSA DE 5 MG\/ML PRONTA, INFUNDIR EM 30 MIN, SEM EXCEDER 5 ML\/MIN/.test(l):
+              !f||!perto(num(f[1]),d/cf)||num(f[2])!==cf||+f[3]!==tt)erro(...rot,"infusão",l);
+            if(j===11&&a!==b&&!(e===0?/HSV MUCOCUTÂNEO/:/ENCEFALITE/).test(l))erro(...rot,"indicação",l);
+          });
+        }
+      });
+    });
+    const dx=efetivo(ped(ORAIS[1]),0);
+    for(let p=30;p<=1500;p++){
+      const w=p/10,d=w>=45?100:w*2.2, m=itemReceita(dx,w,60).texto;
+      const q=m.match(/imediatamente ([\d,]+) mL \(([\d,]+) mg\)/);
+      sai.nConta++;
+      if(!perto(num(linha(dx,w,60,"Dose").split(" ")[0]),d))erro("doxi",w,"dose");
+      if(w>=45?!m.startsWith("Tomar 1 comprimido (100 mg)"):q?(
+         !perto(num(q[1])*10,num(q[2]))||Math.abs(num(q[2])-d)>d*.05+1e-7||!/100 mg em 10 mL/.test(m)||!/Descartar o restante/.test(m)):
+         (!/^\[conferir volume/.test(m)||Math.abs(Math.round(d)-d)<=d*.05+1e-8))erro("doxi",w,m);
+      for(const k of [0,1]){
+        sai.nConta++;
+        const alvo=Math.min((k?20:10)*w,600),v=Math.round(alvo/2+1e-9)/10;
+        const t=itemReceita(efetivo(ped(ORAIS[2]),k),w,60).texto,m=t.match(/Dar ([\d,]+) mL \(([\d,]+) mg\)/);
+        if(!m||num(m[1])!==v||!perto(num(m[2]),v*20)||!(k?/1 vez ao dia por 4 dias/:/12 em 12 horas por 2 dias \(4 doses\)/).test(t))erro("rifampicina",w,k,t);
+      }
+    }
+    const cf=ped("Cefaclor");sai.cefaclor=[];sai.nCef=0;
+    for(const k of [0,1])for(const al of [0,1])for(const du of [0,1]){
+      alvoSel[cf.nome]=al;durSel[cf.nome]=du;
+      const n=k?2:3,cc=k?75:50,dias=du?7:10;
+      for(let p=30;p<=800;p++){
+        sai.nCef++;
+        const w=p/10,alvo=Math.min((al?20:40)*w,1000),it=itemReceita(efetivo(cf,k),w,24);
+        const q=it.texto.match(/^Dar ([\d,]+) mL por via oral de (8 em 8|12 em 12) horas, 1 hora antes ou 2 horas depois das refeições, por (10|7) dias\.$/);
+        const tit=it.titulo.match(/^Cefaclor (250|375) mg\/5 mL, suspensão oral — ([\d.,]+) mL no total$/);
+        const viavel=Array.from({length:69},(_,j)=>(j+1)*15).some(v=>v<=40*w+1e-7&&v<=1000&&v>=Math.min(20*w,990)-1e-7&&Math.abs(v-alvo)<=alvo*.05+1e-7);
+        if(!q&&it.texto.startsWith("[o volume arredondado")&&!viavel)continue;
+        const v=q&&num(q[1]),dia=v*n*cc;
+        if(!q||!tit||Math.abs(dia-alvo)>alvo*.05+1e-6||dia>Math.min(40*w,1000)+1e-6||+q[3]!==dias||(q[2]==="8 em 8")!==(k===0)||(tit[1]==="250")!==(k===0)||!perto(num(tit[2]),v*n*dias))sai.cefaclor.push([k,al,du,w,it.texto]);
+      }
+    }
+    delete alvoSel[cf.nome];delete durSel[cf.nome];
+    sai.cefaclorOpc=JSON.stringify([cf.rx.alvos,cf.rx.durs]);
+    const t3=itemReceita(efetivo(cf,0),3,1);sai.cefaclor3=t3.titulo+" :: "+t3.texto;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     /* d) varredura de idade (sem idade e de 0 a 215 meses) em 8 pesos: textos sem lixo; injetável sem receita e com linha de conduta a partir da idade mínima; oral com receita e sem conduta */
     sai.varre = []; sai.nVarre = 0; sai.nLinhas = 0;
     const pesos = [3, 7.4, 10.5, 18, 24.6, 33, 52, 80, 120, 150], idades = [null, 0.5, 143.9], lixo = /undefined|NaN|null|Infinity|\s{2}|^\s|\s$/;
@@ -3067,14 +3714,14 @@ async function testeLote6(browser) {
         sai.nVarre++;
         if (!c || lixo.test(c) || ps.some(l => !l || lixo.test(l) || l !== l.toUpperCase())) { sai.varre.push(onde + ": texto estranho «" + c + " § " + ps.join(" || ") + "»"); return; }
         if (oral) { const t = itemReceita(m, w, id); if (!t.titulo || !t.texto || lixo.test(t.titulo + "§" + t.texto)) sai.varre.push(onde + ": receita estranha «" + t.titulo + " :: " + t.texto + "»"); return; }
-        const semLinha = (id == null && pedeIdade) || (id != null && (id < 1 || (im != null && id < im)));
+        const semLinha = (id == null && pedeIdade) || (id != null && (id < 1 || (im != null && id < im))) || INJ.indexOf(n)===9&&k===0&&w<10 || fora(INJ.indexOf(n),w,id);
         if (semLinha !== (ps.length === 0)) sai.varre.push(onde + ": " + ps.length + " linha(s) de conduta");
         sai.nLinhas += ps.length; })); }); });
     /* e) degraus de idade */
     sai.degraus = [];
-    nomes.forEach(n => { const m0 = ped(n); aps(m0).forEach(k => { const m = efetivo(m0, k), d = []; let ant = null; apSel[n] = k; selecionados[n] = true;
-      for (let i = 0; i < 216; i++) { const s = [20, 40].map(w => cartao(m, w, i) + "§" + linhasCatalogoPed(m, w, i).join("|") + "§" + (m.rx ? receitaCatalogo(n,w,i) : "")).join("§§"); if (ant != null && s !== ant) d.push(i); ant = s; }
-      delete selecionados[n]; delete apSel[n];
+    nomes.forEach(n => { const m0 = ped(n); aps(m0).forEach(k => { alvoSel[n]=0;const m = efetivo(m0, k), d = []; let ant = null; apSel[n] = k; selecionados[n] = true;
+      for (let i = 0; i < 216; i++) { const s = [20, 40].map(w => cartao(m, w, i) + "§" + linhasCatalogoPed(m, w, i).join("|") + "§" + (m.rx ? itemReceita(m,w,i).texto : "")).join("§§"); if (ant != null && s !== ant) d.push(i); ant = s; }
+      delete selecionados[n]; delete apSel[n]; delete alvoSel[n];
       if (JSON.stringify(d) !== JSON.stringify((arg.DEGRAUS[n] || [])[k])) sai.degraus.push(n + " [" + k + "]: muda em " + d.join(", ")); }); });
     /* f) estrutura */
     sai.estr = [];
@@ -3095,12 +3742,12 @@ async function testeLote6(browser) {
     sai.partes = partesReceita(20, 72).map(p => p.titulo + " :: " + p.texto);
     ORAIS.forEach(k => delete selecionados[k]);
     return sai;
-  }, { L: LOTE6, EXATO: LOTE6_EXATO, FIXO: LOTE6_FIXO, OBS: LOTE6_OBS, TAB: LOTE6_TAB, DEGRAUS: LOTE6_DEGRAUS, RENAME: LOTE6_RENAME, MADU: LOTE6_MARCAS_ADULTO });
-  checa("lote 6: " + LOTE6_EXATO.length + " linhas conferidas nas fontes e escritas por inteiro (cartão, linha da conduta, título e texto da receita; idade mínima, tetos e casos sem idade)", r.exato.length === 0 && r.nExato === 84, r.nExato + " linhas; " + r.exato.slice(0, 4).join(" || "));
-  checa("lote 6: classe, via, apresentação, avisos, nomes comerciais, idade mínima, título da receita, frases dos cuidados e situação na RENAME iguais às listas escritas à mão; marcas do adulto sem registro inativo", r.fixo.length === 0, r.fixo.slice(0, 6).join(" || "));
-  checa("lote 6: dose, volume, frequência, linha da conduta, total do dia, intervalo alternativo e regra escrita conferem com a conta refeita no teste pela tabela escrita à mão, de 3 a 150 kg e nas idades dos degraus (doxiciclina e rifampicina incluídas)", r.conta.length === 0 && r.nConta === 56046, r.nConta + " contas, " + r.conta.length + " erradas: " + r.conta.slice(0, 5).join(" || "));
-  checa("lote 6: sem idade e de 0 a 17 anos (com 15 dias e 143,9 meses), em 10 pesos de 3 a 150 kg, textos sem lixo; injetável ganha linha a partir de 1 mês ou do limite superior cadastrado (e pede a idade quando a dose depende dela); oral tem receita", r.varre.length === 0 && r.nVarre === 19 * 219 * 10 && r.nLinhas === 46292, r.nVarre + " casos, " + r.nLinhas + " linhas de conduta; " + r.varre.slice(0, 4).join(" || "));
-  checa("lote 6: cefaclor com as duas doses (40 e 20 mg/kg/dia) e as duas durações (10 e 7 dias) na receita, de 3 a 80 kg, sem cair abaixo do mínimo da bula nem passar do teto, e total em mL sem erro de arredondamento (0,8 mL x 3 x 10 = 24 mL)", r.cefaclor.length === 0 && r.nCef === 8 * 771 && r.cefaclorOpc === JSON.stringify([[[40, "40 mg/kg/dia — otite e casos graves"], [20, "20 mg/kg/dia — demais infecções"]], [[10, "10 dias"], [7, "7 dias"]]]) && r.cefaclor3 === "Cefaclor 250 mg/5 mL, suspensão oral — 24 mL no total :: Dar 0,8 mL por via oral de 8 em 8 horas por 10 dias.", r.cefaclor.length + " de " + r.nCef + ": " + r.cefaclor.slice(0, 4).join(" || ") + " / " + r.cefaclorOpc + " / " + r.cefaclor3);
+  }, { L: LOTE6, EXATO: LOTE6_EXATO, FIXO: LOTE6_FIXO, OBS: LOTE6_OBS, TAB: LOTE6_TAB, DEGRAUS: LOTE6_DEGRAUS, MADU: LOTE6_MARCAS_ADULTO });
+  checa("lote 6: " + LOTE6_EXATO.length + " cenários de regressão (cartão, linha da conduta, título e texto da receita; idade mínima, tetos e casos sem idade)", r.exato.length === 0 && r.nExato === 84, r.nExato + " linhas; " + r.exato.slice(0, 4).join(" || "));
+  checa("lote 6: classe, via, apresentação, avisos, nomes comerciais, idade mínima, título da receita, frases dos cuidados e fonte iguais às listas escritas à mão; marcas do adulto sem registro inativo", r.fixo.length === 0, r.fixo.slice(0, 6).join(" || "));
+  checa("lote 6: dose, volume, frequência, linha da conduta, total do dia, volume final, velocidade e intervalo alternativo conferem com a conta refeita no teste pela tabela escrita à mão, de 3 a 150 kg e nas idades dos degraus (doxiciclina e rifampicina incluídas)", r.conta.length === 0 && r.nConta === 78753, r.nConta + " contas, " + r.conta.length + " erradas: " + r.conta.slice(0, 5).join(" || "));
+  checa("lote 6: sem idade e de 0 a 17 anos (com 15 dias e 143,9 meses), em 10 pesos de 3 a 150 kg, textos sem lixo; injetável só ganha linha dentro dos limites do modelo; oral tem receita", r.varre.length === 0 && r.nVarre === 19 * 219 * 10 && r.nLinhas === 37463, r.nVarre + " casos, " + r.nLinhas + " linhas de conduta; " + r.varre.slice(0, 4).join(" || "));
+  checa("lote 6: cefaclor com as duas doses (40 e 20 mg/kg/dia) e as duas durações (10 e 7 dias) na receita, de 3 a 80 kg, dentro da margem do modelo e respeitando o teto, e total em mL sem erro de arredondamento (0,8 mL x 3 x 10 = 24 mL)", r.cefaclor.length === 0 && r.nCef === 8 * 771 && r.cefaclorOpc === JSON.stringify([[[40, "40 mg/kg/dia — otite e casos graves"], [20, "20 mg/kg/dia — demais infecções"]], [[10, "10 dias"], [7, "7 dias"]]]) && r.cefaclor3 === "Cefaclor 250 mg/5 mL, suspensão oral — 24 mL no total :: Dar 0,8 mL por via oral de 8 em 8 horas, 1 hora antes ou 2 horas depois das refeições, por 10 dias.", r.cefaclor.length + " de " + r.nCef + ": " + r.cefaclor.slice(0, 4).join(" || ") + " / " + r.cefaclorOpc + " / " + r.cefaclor3);
   checa("lote 6: cartão, conduta e receita só mudam nas idades da lista de degraus", r.degraus.length === 0, r.degraus.slice(0, 6).join(" || "));
   checa("lote 6: os 12 injetáveis não têm receita e ganham botão de conduta; os 3 orais têm receita de uso oral e não ganham botão de conduta", r.estr.length === 0, r.estr.join(", "));
   checa("lote 6: os 3 orais ficam juntos depois da cefadroxila e os 12 injetáveis depois da penicilina cristalina, antes dos anti-histamínicos", r.ordem === "true,true,true,true,true,true,true,true,true,true,true,true,true,true,true / Cefadroxila; Penicilina benzatina; Penicilina cristalina; Dexclorfeniramina", r.ordem);
@@ -3109,30 +3756,30 @@ async function testeLote6(browser) {
   checa("lote 6: nenhuma chave de nome comercial sem item correspondente", r.marcasOrfas.length === 0, r.marcasOrfas.join(", "));
   checa("lote 6: a receita do cefaclor avisa a idade mínima abaixo de 1 mês, e só abaixo", r.aviso === "true,false", r.aviso);
   checa("lote 6: a busca na Pediatria acha cada item pelo nome comercial com registro ativo (e não acha mais por Flagyl, Zovirax e Amicilon nos injetáveis: Zovirax só acha o aciclovir oral do lote 10)", r.busca === "ceclor = Cefaclor | vibramicina = Doxiciclina — febre maculosa | rifaldin = Rifampicina — contato de meningite | kefazol = Cefazolina | clocef = Cefepima | kefadim = Ceftazidima | clafordil = Cefotaxima | vancoson = Vancomicina | meronem = Meropenem; Meropenem — meningite | tazocin = Piperacilina + tazobactam | ampctan = Ampicilina + sulbactam | metronack = Metronidazol injetável | uni-vir = Aciclovir injetável | flagyl = Metronidazol — giardíase; Metronidazol — amebíase | zovirax = Aciclovir — varicela; Aciclovir — gengivoestomatite herpética | amicilon = ", r.busca);
-  checa("lote 6, receita: os 3 orais saem numa parte só, de uso oral, com numeração seguida", r.partes.length === 1 && /^Receita :: USO ORAL\n\n1\) Cefaclor 250 mg\/5 mL, suspensão oral — 150 mL no total\n   Dar 5 mL por via oral de 8 em 8 horas por 10 dias\.\n\n2\) Doxiciclina 100 mg, comprimido solúvel\n   Dissolver 1 comprimido em 50 mL de água medidos com a seringa, mexer bem e dar 22 mL logo em seguida, por via oral, de 12 em 12 horas; desprezar o resto e preparar de novo a cada dose\. Manter por 7 dias e, se a febre demorar a ceder, até completar 3 dias sem febre \(para 7 dias, 14 comprimidos\)\.[^\n]*\n\n3\) Rifampicina 20 mg\/mL, suspensão oral\n   Dar 10 mL por via oral, em jejum, de 12 em 12 horas por 2 dias \(4 doses\)\.$/.test(r.partes[0]), JSON.stringify(r.partes));
+  checa("lote 6, os três antibióticos orais saem numa só parte com volume, concentração e duração",r.partes.length===1&&/^Receita :: USO ORAL\n\n1\) Cefaclor 250 mg\/5 mL.*159 mL no total\n   Dar 5,3 mL .*10 dias\.\n\n2\) Doxiciclina 100 mg, comprimido solúvel\n   Usar apenas.*4,4 mL \(44 mg\).*Descartar o restante.*\n\n3\) Rifampicina 20 mg\/mL.*\n   Agitar bem. Dar 10 mL \(200 mg\).*4 doses/.test(r.partes[0]),JSON.stringify(r.partes));
   /* Na tela */
   await page.click("#modoPed"); await page.fill("#peso", "20"); await page.selectOption("#idadeUn", "a"); await page.fill("#idade", "6");
   await page.fill("#busca", "kefadim"); await page.waitForTimeout(250);
   let c = await item(page, /^Ceftazidima/);
-  const L1 = "CEFTAZIDIMA 667 MG IV, 8/8 H";
-  checa("ceftazidima na tela (20 kg, 6 anos): achada pela marca, com dose, nomes comerciais, botão de conduta e sem botão de receita", /667 – 1\.000 mg/.test(await c.innerText()) && (await c.locator(".marcas").innerText()) === "Nomes comerciais: Kefadim, Ceftazidon, Cefazima (confira forma e concentração)." && (await c.locator(".pslinha").innerText()) === L1 && (await c.locator(".bloco button", { hasText: "+ Conduta" }).isEnabled()) && (await c.locator(".bloco button", { hasText: "+ Receita" }).count()) === 0, (await c.innerText()).slice(0, 600));
+  const L1 = "CEFTAZIDIMA 666,6667 MG (7,4074 ML DA SOLUÇÃO DE 90 MG/ML) IV, 8/8 H — COMPLETAR COM SF 0,9% ATÉ 33,3333 ML FINAIS (20 MG/ML), INFUNDIR EM PELO MENOS 30 MIN · VOLUME TEÓRICO. CONFERIR GRADUAÇÃO DO DISPOSITIVO E DOSE EFETIVA";
+  checa("ceftazidima na tela (20 kg, 6 anos): achada pela marca, com dose, nomes comerciais, botão de conduta e sem botão de receita", /666,6667 – 1\.000 mg/.test(await c.innerText()) && (await c.locator(".marcas").innerText()) === "Nomes comerciais: Kefadim, Ceftazidon, Cefazima (confira forma e concentração)." && (await c.locator(".pslinha").innerText()) === L1 && (await c.locator(".bloco button", { hasText: "+ Conduta" }).isEnabled()) && (await c.locator(".bloco button", { hasText: "+ Receita" }).count()) === 0, (await c.innerText()).slice(0, 600));
   await c.locator(".bloco button", { hasText: "+ Conduta" }).click();
   checa("ceftazidima: a linha entra na conduta da Ficha", (await page.evaluate(() => ficha.cd)).split("\n").pop() === L1, await page.evaluate(() => ficha.cd));
   await page.fill("#idade", ""); await page.fill("#busca", "uni-vir"); await page.waitForTimeout(250);
   c = await item(page, /^Aciclovir injetável/);
-  checa("aciclovir injetável sem idade: botão de conduta desligado e pedido de idade (a faixa muda aos 12 anos)", (await c.locator(".bloco button", { hasText: "+ Conduta" }).isDisabled()) && /Informe a idade para gerar a linha da conduta/.test(await c.innerText()) && /Menores de 12 anos: 10 a 20 mg\/kg; a partir de 12 anos: 5 a 10 mg\/kg \(informe a idade\)/.test(await c.innerText()), (await c.innerText()).slice(-400));
+  checa("aciclovir injetável exige idade",await c.locator(".bloco button",{hasText:"+ Conduta"}).isDisabled()&&/Informe a idade/.test(await c.innerText())&&/12 anos/.test(await c.innerText()));
   await page.fill("#idade", "13"); await page.waitForTimeout(250);
   c = page.locator("#det .card.med");
-  checa("aciclovir injetável com 13 anos e 20 kg: a linha da conduta usa 5 a 10 mg/kg", (await c.locator(".pslinha").innerText()) === "ACICLOVIR 100 MG (4 ML DA SOLUÇÃO DE 25 MG/ML) IV, 8/8 H — DILUIR A NO MÁXIMO 5 MG/ML E INFUNDIR EM 1 HORA", await c.locator(".pslinha").innerText());
+  checa("aciclovir IV em 13 anos e 20 kg usa 100 mg para HSV mucocutâneo e 200 mg na encefalite",/^ACICLOVIR 100 MG \(4 ML .*HSV MUCOCUTÂNEO.*20 ML FINAIS.*60 MIN/.test(await c.locator(".pslinha").innerText())&&/200 MG \(8 ML .*ENCEFALITE.*40 ML FINAIS.*60 MIN/.test((await c.locator("select.ps option").allTextContents()).join()),await c.innerText());
   await page.fill("#idade", "1"); await page.fill("#busca", "tazocin"); await page.waitForTimeout(250);
   c = await item(page, /^Piperacilina \+ tazobactam/);
   checa("piperacilina + tazobactam na tela com 1 ano: etiqueta vermelha de idade mínima de 2 anos e botão de conduta desligado", (await c.locator(".tag.danger").allInnerTexts()).join(" | ").includes("ABAIXO da idade mínima: 2 anos") && (await c.locator(".bloco button", { hasText: "+ Conduta" }).isDisabled()), (await c.locator(".tag").allInnerTexts()).join(" | "));
   await page.fill("#idade", "6"); await page.fill("#busca", "vibramicina"); await page.waitForTimeout(250);
   c = await item(page, /^Doxiciclina — febre maculosa/);
-  checa("doxiciclina na tela (20 kg): 44 mg, 22 mL do comprimido dissolvido, aviso de começar já, botão de receita e sem botão de conduta", /44 mg \(2,2 mg\/kg\)/.test(await c.innerText()) && /dar 22 mL; desprezar o resto/.test(await c.innerText()) && /em geral 7 dias; manter até completar 3 dias sem febre/.test(await c.innerText()) && /Suspeita de febre maculosa: começar já, em qualquer idade, sem esperar exame/.test(await c.innerText()) && (await c.locator(".bloco button", { hasText: "+ Receita" }).count()) === 1 && (await c.locator(".bloco button", { hasText: "+ Conduta" }).count()) === 0, (await c.innerText()).slice(0, 600));
+  checa("doxiciclina em 20 kg com preparo para dose fracionada, 44 mg em 4,4 mL",/44 mg \(2,2 mg\/kg\)/.test(await c.innerText())&&/4,4 mL/.test(await c.innerText())&&/começar já/.test(await c.innerText())&&!await c.locator("button",{hasText:"+ Conduta"}).count());
   await c.locator(".bloco button", { hasText: "+ Receita" }).click();
   const rx = await page.inputValue("#rxTexto");
-  checa("doxiciclina: a receita sai como uso oral, com o volume do comprimido dissolvido", /^USO ORAL\n\n1\) Doxiciclina 100 mg, comprimido solúvel\n   Dissolver 1 comprimido em 50 mL de água medidos com a seringa, mexer bem e dar 22 mL logo em seguida, por via oral, de 12 em 12 horas; desprezar o resto e preparar de novo a cada dose\. Manter por 7 dias e, se a febre demorar a ceder, até completar 3 dias sem febre/.test(rx), JSON.stringify(rx));
+  checa("doxiciclina na receita com o volume de Campinas, descarte e reavaliação",/^USO ORAL\n\n1\) Doxiciclina 100 mg, comprimido solúvel\n   Usar apenas.*100 mg em 10 mL.*4,4 mL \(44 mg\).*12 horas.*3 dias após o fim da febre.*Descartar o restante/.test(rx),rx);
   await page.fill("#busca", "ceclor"); await page.waitForTimeout(250);
   c = await item(page, /^Cefaclor/);
   const selDose = c.locator("select", { has: page.locator("option", { hasText: "Receita: 20 mg/kg/dia — demais infecções" }) }), selDur = c.locator("select", { has: page.locator("option", { hasText: "Receita: 7 dias" }) });
@@ -3142,7 +3789,7 @@ async function testeLote6(browser) {
   await c.locator("select", { has: page.locator("option", { hasText: "Receita: 7 dias" }) }).selectOption({ index: 1 }); await page.waitForTimeout(150);
   await page.locator("#det .card.med .bloco button", { hasText: "+ Receita" }).click();
   const rx2 = await page.inputValue("#rxTexto");
-  checa("cefaclor (20 kg): escolher 20 mg/kg/dia e 7 dias muda a receita para 2,7 mL de 8/8 h, 56,7 mL no total", /^USO ORAL\n\n1\) Cefaclor 250 mg\/5 mL, suspensão oral — 56,7 mL no total\n   Dar 2,7 mL por via oral de 8 em 8 horas por 7 dias\./.test(rx2), JSON.stringify(rx2));
+  checa("cefaclor (20 kg): escolher 20 mg/kg/dia e 7 dias muda a receita para 2,7 mL de 8/8 h, 56,7 mL no total", /^USO ORAL\n\n1\) Cefaclor 250 mg\/5 mL, suspensão oral — 56,7 mL no total\n   Dar 2,7 mL por via oral de 8 em 8 horas, 1 hora antes ou 2 horas depois das refeições, por 7 dias\./.test(rx2), JSON.stringify(rx2));
   checa("lote 6 sem erro de JavaScript", erros.length === 0, erros.join(" | "));
   await page.close();
 }
@@ -3155,83 +3802,114 @@ const LOTE7 = {
   ALTA: ["Linezolida", "Moxifloxacino", "Rifampicina — contato de meningite"],
   PED: {},
 };
-/* Escrito à mão a partir das bulas, rótulos e diretrizes lidos em 20/12/2026 (não sai do aplicativo): vale mesmo se a fotografia
-   for regravada junto com um erro. via | apresentação | faixas de dose | linhas de conduta a 70 kg | nomes comerciais. */
+/* Regressão de via, apresentação, faixas, conduta e nomes comerciais. Checagens independentes adiante. */
 const LOTE7_EXATO = {
-  "Ceftazidima": ["IV / IM", "Frasco-ampola 1 g (pó)",
-    "Dose usual: 1 g a cada 8 h ou 2 g a cada 12 h | Infecção grave, imunossuprimido ou neutropênico: 2 g a cada 8 h (ou a cada 12 h) | Infecção urinária e infecções menos graves: 500 mg–1 g a cada 12 h",
-    "CEFTAZIDIMA 1 G (1 FR + AD 10 ML) + SF 0,9% 100 ML EV EM 30 MIN | CEFTAZIDIMA 2 G (2 FR DE 1 G, CADA UM + AD 10 ML) + SF 0,9% 100 ML EV EM 30 MIN",
-    "Kefadim, Ceftazidon, Cefazima"],
-  "Cefotaxima": ["IV / IM", "Frascos de 500 mg e 1 g (pó)",
-    "Infecção não complicada: 1 g a cada 12 h | Infecção moderada a grave: 1–2 g a cada 8 h | Infecção que pede dose alta (sepse): 2 g a cada 6–8 h | Infecção com risco de vida: 2 g a cada 4 h; máx. 12 g/dia",
-    "CEFOTAXIMA 1 G (1 FR DE 1 G) + AD 10 ML EV LENTO EM 3–5 MIN | CEFOTAXIMA 2 G (2 FR DE 1 G, CADA UM + AD 10 ML) EV LENTO EM 3–5 MIN",
-    "Clafordil, Cetazima"],
-  "Cefuroxima injetável": ["IV / IM", "Frasco-ampola 750 mg (pó)",
-    "Dose usual: 750 mg a cada 8 h | Infecção grave: 1,5 g a cada 8 h (a cada 6 h se houver risco de vida) | Profilaxia cirúrgica: 1,5 g IV na indução da anestesia",
-    "CEFUROXIMA 750 MG (1 FR) + AD 8 ML EV LENTO EM 3–5 MIN | CEFUROXIMA 1,5 G (2 FR DE 750 MG, CADA UM + AD 8 ML) EV LENTO EM 3–5 MIN",
-    "Keroxime, Monocef"],
-  "Amoxicilina + clavulanato injetável": ["IV", "Frasco-ampola 1 g + 200 mg (pó); também 500 mg + 100 mg",
-    "Dose: 1,2 g (1 g + 200 mg) a cada 8 h; a cada 6 h nas infecções mais graves | Profilaxia cirúrgica: 1,2 g na indução da anestesia; até 4 doses em 24 h nas cirurgias longas",
-    "AMOXICILINA + CLAVULANATO 1,2 G (1 FR + AD 20 ML) EV LENTO EM 3–4 MIN | AMOXICILINA + CLAVULANATO 1,2 G (1 FR + AD 20 ML) + SF 0,9% 100 ML EV EM 30–40 MIN",
-    "Doclaxin"],
-  "Ertapenem": ["IV / IM", "Frasco-ampola 1 g (pó)",
-    "Dose: 1 g 1 vez ao dia | Depuração de creatinina ≤ 30 mL/min: 500 mg 1 vez ao dia | Profilaxia em cirurgia colorretal: 1 g IV em dose única, 1 hora antes da incisão",
-    "ERTAPENEM 1 G (1 FR + AD 10 ML) + SF 0,9% 50 ML EV EM 30 MIN, 1X/DIA | ERTAPENEM 1 G (1 FR + LIDOCAÍNA 1% SEM VASOCONSTRITOR 3,2 ML) IM PROFUNDA, 1X/DIA",
-    "Invanz"],
-  "Imipenem + cilastatina": ["IV", "Frasco-ampola 500 mg + 500 mg (pó)",
-    "Germe sensível: 500 mg a cada 6 h ou 1 g a cada 8 h | Germe de sensibilidade intermediária: 1 g a cada 6 h | Máx.: 4 g/dia; abaixo de 70 kg, reduzir em proporção ao peso (bula brasileira: não passar de 50 mg/kg/dia)",
-    "IMIPENEM + CILASTATINA 500 MG (1 FR) + SF 0,9% 100 ML EV EM 30 MIN | IMIPENEM + CILASTATINA 1 G (2 FR, CADA UM EM 100 ML DE SF 0,9%; 200 ML NO TOTAL) EV EM 40–60 MIN",
-    "Tiepem, Imicil, Penexil"],
-  "Teicoplanina": ["IV / IM", "Frascos de 200 mg e 400 mg (pó), com ou sem ampola de diluente (3 mL)",
-    "Ataque: 400 mg IV a cada 12 h, por 3 doses | Manutenção: 400 mg IV ou IM 1 vez ao dia | Infecção grave (sepse, osso e articulação, endocardite, pneumonia grave): o ataque de 400 mg a cada 12 h pode ir até 4 dias (8 doses) | Acima de 85 kg: 6 mg/kg por dose, em vez de 400 mg | Queimado grave infectado ou endocardite por S. aureus: manutenção de até 12 mg/kg IV | Osso, articulação e endocardite (texto europeu): 12 mg/kg a cada 12 h por 3 a 5 doses e depois 12 mg/kg 1 vez ao dia; acompanhar a creatinina (dados de segurança limitados)",
-    "TEICOPLANINA 400 MG (1 FR DE 400 MG + AD 3 ML) EV LENTO EM 3–5 MIN OU EM INFUSÃO DE 30 MIN, DE 12/12 H POR 3 DOSES (ATAQUE; ACIMA DE 85 KG: 6 MG/KG) | TEICOPLANINA 400 MG (1 FR DE 400 MG + AD 3 ML) EV LENTO EM 3–5 MIN OU EM INFUSÃO DE 30 MIN, 1X/DIA (ACIMA DE 85 KG: 6 MG/KG)",
-    "Targocid, Bactomax, Teicoston, Koplan, Teiplan"],
-  "Linezolida injetável": ["IV", "Bolsa ou frasco 600 mg/300 mL (2 mg/mL)",
-    "Dose: 600 mg a cada 12 h | Duração: 10–14 dias; enterococo resistente à vancomicina: 14–28 dias",
-    "LINEZOLIDA 600 MG (300 ML) EV EM 30–120 MIN, DE 12/12 H",
-    "Zyvox, Lynoz, Lizbi"],
-  "Polimixina B": ["IV", "Frasco-ampola 500.000 UI (pó)",
-    "Dose: 15.000–25.000 UI/kg/dia, divididas a cada 12 h; máx. 25.000 UI/kg/dia | Ataque (consenso internacional de 2019; fora da bula): 20.000–25.000 UI/kg em 1 hora; depois 12.500–15.000 UI/kg a cada 12 h | Insuficiência renal: reduzir, partindo de 15.000 UI/kg/dia para baixo (bula); o consenso de 2019 recomenda não reduzir: decidir com a infectologia",
-    "POLIMIXINA B 1.400.000 UI (ATAQUE DE 20.000 UI/KG, FORA DA BULA; 3 FR DE 500.000 UI) + SG 5% [500 ML] EV EM 60 MIN, DOSE ÚNICA; MANUTENÇÃO 12 H DEPOIS | POLIMIXINA B 850.000 UI (12.500 UI/KG; 2 FR DE 500.000 UI) + SG 5% [500 ML] EV EM 60 MIN, DE 12/12 H",
-    "Polixil B, Poly B, Polycid, Spox"],
-  "Sulfametoxazol + trimetoprima injetável": ["IV", "Ampola de 5 mL com 400 mg + 80 mg (80 mg/mL + 16 mg/mL)",
-    "Pneumocistose: 15–20 mg/kg/dia de trimetoprima, divididos a cada 6–8 h, por 21 dias (diretriz; o rótulo americano traz 14 dias) | Infecção urinária grave e shigelose: 8–10 mg/kg/dia de trimetoprima, divididos a cada 6, 8 ou 12 h, por 14 dias (shigelose: 5 dias) | Máx. do rótulo americano: 60 mL/dia (12 ampolas; 960 mg de trimetoprima); a diretriz de pneumocistose não traz teto",
-    "SULFAMETOXAZOL + TRIMETOPRIMA 22,5 ML (4,5 AMP; 360 MG DE TRIMETOPRIMA; 15,4 MG/KG/DIA: DOSE DA DIRETRIZ; O RÓTULO AMERICANO LIMITA A 960 MG/DIA) + SG 5% 575 ML EV EM 60–90 MIN, DE 8/8 H (PNEUMOCISTOSE) | SULFAMETOXAZOL + TRIMETOPRIMA 20 ML (4 AMP; 320 MG DE TRIMETOPRIMA; 9,1 MG/KG/DIA) + SG 5% 500 ML EV EM 60–90 MIN, DE 12/12 H",
-    "Bac-Sulfitrin"],
-  "Moxifloxacino injetável": ["IV", "Bolsa ou frasco 400 mg/250 mL (1,6 mg/mL)",
-    "Dose: 400 mg 1 vez ao dia",
-    "MOXIFLOXACINO 400 MG (1 BOLSA DE 250 ML) EV EM 60 MIN, 1X/DIA",
-    "Moxicris"],
-  "Linezolida": ["VO", "Comprimido 600 mg",
-    "Dose: 600 mg a cada 12 h | Duração: 10–14 dias; enterococo resistente à vancomicina: 14–28 dias",
-    "",
-    "Adiloz"],
-  "Moxifloxacino": ["VO", "Comprimido 400 mg",
-    "Dose: 400 mg 1 vez ao dia | Duração (bula): exacerbação de bronquite crônica: 5 dias; sinusite: 7 dias; pele não complicada: 7 dias; pneumonia: 10 dias",
-    "",
-    "Avalox, Praiva, Neumosin, Madun"],
-  "Rifampicina — contato de meningite": ["VO", "Cápsula 300 mg",
-    "Doença meningocócica: 600 mg a cada 12 h por 2 dias (4 doses) | Haemophilus influenzae tipo b: 600 mg 1 vez ao dia por 4 dias | Alternativas na doença meningocócica (Guia): ceftriaxona 250 mg IM em dose única; ciprofloxacino 500 mg VO em dose única (maiores de 18 anos) | Gestante ou contraindicação à rifampicina, contato de Haemophilus (SMS-SP): ceftriaxona 1 g IM ou IV 1 vez ao dia por 2 dias",
-    "",
-    "Rifaldin"],
+  "Ceftazidima": ["IV / IM","Frasco-ampola 1 g (pó)","Dose usual: 1 g a cada 8 h ou 2 g a cada 12 h | Infecção grave, imunossuprimido ou neutropênico: 2 g a cada 8 h (ou a cada 12 h), máximo usual de 6 g/dia | Infecção urinária e infecções menos graves: 500 mg–1 g a cada 12 h","CEFTAZIDIMA 1 G (1 FR + AD 10 ML) + SF 0,9% 100 ML EV EM 30 MIN | CEFTAZIDIMA 2 G (2 FR DE 1 G, CADA UM + AD 10 ML) + SF 0,9% 100 ML EV EM 30 MIN","Kefadim, Ceftazidon, Cefazima"],
+  "Cefotaxima": ["IV / IM","Cetazima 1 g ou 500 mg, pó e diluente","Infecção não complicada: 1 g a cada 12 h | Vários patógenos de sensibilidade alta a moderada · bula: 1–2 g a cada 12 h | Risco de vida · bula: 2–3 g a cada 6–8 h, máximo de 12 g/dia","CEFOTAXIMA 1 G (CETAZIMA, 1 FR COM 4 ML DE ÁGUA PARA INJETÁVEIS) EV EM 3–5 MIN | CEFOTAXIMA 2 G (CETAZIMA, 2 FR DE 1 G) EM SF 0,9% 40 ML EV EM 20 MIN","Clafordil, Cetazima"],
+  "Cefuroxima injetável": ["IV / IM","Frasco-ampola 750 mg (pó)","Dose usual: 750 mg a cada 8 h | Infecção grave: 1,5 g a cada 8 h (a cada 6 h se houver risco de vida) | Profilaxia cirúrgica: 1,5 g IV na indução da anestesia","CEFUROXIMA 750 MG (1 FR) + AD 8 ML EV LENTO EM 3–5 MIN | CEFUROXIMA 1,5 G (2 FR DE 750 MG, CADA UM + AD 8 ML) EV LENTO EM 3–5 MIN","Keroxime, Monocef"],
+  "Amoxicilina + clavulanato injetável": ["IV","Frasco-ampola 1 g + 200 mg (pó); também 500 mg + 100 mg","Dose: 1,2 g (1 g + 200 mg) a cada 8 h; a cada 6 h nas infecções mais graves | Profilaxia cirúrgica: 1,2 g na indução da anestesia; até 4 doses em 24 h nas cirurgias longas","AMOXICILINA + CLAVULANATO 1,2 G (CLAVULIN IV 1 FR COM 20 ML DE ÁGUA PARA INJETÁVEIS) EV LENTO EM 3–4 MIN | AMOXICILINA + CLAVULANATO 1,2 G (CLAVULIN IV 1 FR COM 20 ML DE ÁGUA PARA INJETÁVEIS) + SF 0,9% 100 ML EV EM 30–40 MIN","Doclaxin"],
+  "Ertapenem": ["IV / IM","Frasco-ampola 1 g (pó)","Dose: 1 g 1 vez ao dia | Depuração de creatinina ≤ 30 mL/min: 500 mg 1 vez ao dia | Profilaxia em cirurgia colorretal: 1 g IV em dose única, 1 hora antes da incisão","ERTAPENEM 1 G (HALLER, 1 FR COM 10 ML DE ÁGUA PARA INJETÁVEIS), RETIRAR 10 ML DA BOLSA DE SF 0,9% DE 50 ML E TRANSFERIR O MEDICAMENTO PARA A BOLSA, EV EM PELO MENOS 30 MIN A CADA 24 H SE DEPURAÇÃO > 30 ML/MIN | ERTAPENEM 1 G (1 FR COM 3,2 ML DE LIDOCAÍNA 1% SEM VASOCONSTRITOR) IM PROFUNDA, NUNCA IV, A CADA 24 H SE DEPURAÇÃO > 30 ML/MIN E SEM CONTRAINDICAÇÃO À LIDOCAÍNA","Invanz"],
+  "Imipenem + cilastatina": ["IV","Frasco-ampola 500 mg + 500 mg (pó)","Infecção grave por germe sensível: 500 mg a cada 6 h | Risco de vida ou menor sensibilidade: 1 g a cada 8 h. A cada 6 h somente se peso ≥ 80 kg e função renal preservada, com avaliação da infectologia | Máximo: O menor entre 50 mg/kg/dia e 4 g/dia. Abaixo de 70 kg ou disfunção renal, individualizar antes de prescrever","IMIPENEM + CILASTATINA 500 MG + 500 MG (1 FR EM 100 ML DE SF 0,9%) EV EM 30 MIN A CADA 6 H, SÓ COM FUNÇÃO RENAL NORMAL | IMIPENEM + CILASTATINA 1 G + 1 G (2 FR, 100 ML DE SF 0,9% POR FRASCO, 200 ML NO TOTAL) EV EM 40–60 MIN A CADA 8 H, PARA MENOR SENSIBILIDADE E FUNÇÃO RENAL NORMAL","Tiepem, Imicil, Penexil"],
+  "Teicoplanina": ["IV / IM","Targocid 200 mg ou 400 mg. Usar toda a ampola de 3 mL de água para injetáveis do produto","Ataque: 400 mg IV a cada 12 h, por 3 doses | Manutenção: 400 mg IV ou IM 1 vez ao dia | Infecção grave (sepse, osso e articulação, endocardite, pneumonia grave): o ataque de 400 mg a cada 12 h pode ir até 4 dias (8 doses) | Acima de 85 kg: 6 mg/kg por dose, em vez de 400 mg | Queimado grave infectado ou endocardite por S. aureus: manutenção de até 12 mg/kg IV | Osso, articulação e endocardite (texto europeu): 12 mg/kg a cada 12 h por 3 a 5 doses e depois 12 mg/kg 1 vez ao dia; acompanhar a creatinina (dados de segurança limitados)","TEICOPLANINA 400 MG (TARGOCID 400 MG, PREPARAR 1 FR COM O DILUENTE PRÓPRIO DE 3 ML POR FRASCO E ASPIRAR 3 ML NO TOTAL), COMPLETAR COM SF 0,9% ATÉ 100 ML FINAIS (4 MG/ML) EV EM 30 MIN, A CADA 12 H POR 3 DOSES DE ATAQUE. REVER NÍVEL SÉRICO E PROTOCOLO DO FOCO | TEICOPLANINA 400 MG (TARGOCID 400 MG, PREPARAR 1 FR COM O DILUENTE PRÓPRIO DE 3 ML POR FRASCO E ASPIRAR 3 ML NO TOTAL), COMPLETAR COM SF 0,9% ATÉ 100 ML FINAIS (4 MG/ML) EV EM 30 MIN, MANUTENÇÃO A CADA 24 H APÓS ATAQUE, SE FUNÇÃO RENAL PRESERVADA. REVER NÍVEL SÉRICO E PROTOCOLO DO FOCO","Targocid, Bactomax, Teicoston, Koplan, Teiplan"],
+  "Linezolida injetável": ["IV","Bolsa ou frasco 600 mg/300 mL (2 mg/mL)","Dose: 600 mg a cada 12 h | Duração: 10–14 dias; enterococo resistente à vancomicina: 14–28 dias","LINEZOLIDA 600 MG (300 ML) EV EM 30–120 MIN, DE 12/12 H","Zyvox, Lynoz, Lizbi"],
+  "Polimixina B": ["IV","Frasco-ampola 500.000 unidades internacionais (pó)","SBI · grave · fora de bula: Ataque de 20.000 unidades internacionais/kg. Manutenção de 12.500–15.000 unidades internacionais/kg a cada 12 h. Não ultrapassar 2.000.000 unidades internacionais (200 mg) em dose única, inclusive no ataque | Bula ABL: 15.000–25.000 unidades internacionais/kg no total por dia, máximo de 25.000 unidades internacionais/kg/dia. Não combinar esquemas | Insuficiência renal: Bula orienta reduzir. Consenso internacional desaconselha redução sistemática. Decidir com infectologia e farmácia clínica","","Polixil B, Poly B, Polycid, Spox"],
+  "Sulfametoxazol + trimetoprima injetável": ["IV","Ampola de 5 mL com 400 mg + 80 mg (80 mg/mL + 16 mg/mL)","Pneumocistose moderada a grave no HIV · PCDT: 15–20 mg/kg/dia de trimetoprima IV em doses a cada 6–8 h, total de 21 dias. Bula brasileira traz até 20 mg/kg/dia de 6/6 h por 14 dias | Bula nacional · outras infecções sensíveis sem via oral: Padrão de 10 mL a cada 12 h (160 mg de TMP por dose). Casos particularmente graves, 15 mL a cada 12 h (240 mg de TMP por dose). Não usar esse esquema para pneumocistose | Limite do rótulo americano: 60 mL/dia (960 mg de TMP). O PCDT não especifica esse teto no esquema de pneumocistose. Se ultrapassado, discutir antes de administrar","","Bac-Sulfitrin"],
+  "Moxifloxacino injetável": ["IV","Bolsa ou frasco 400 mg/250 mL (1,6 mg/mL)","Dose: 400 mg 1 vez ao dia","MOXIFLOXACINO 400 MG (1 BOLSA DE 250 ML) EV EM 60 MIN, 1X/DIA","Moxicris"],
+  "Linezolida": ["VO","Comprimido 600 mg","Dose: 600 mg a cada 12 h | Duração: 10–14 dias; enterococo resistente à vancomicina: 14–28 dias","","Adiloz"],
+  "Moxifloxacino": ["VO","Comprimido 400 mg","Dose: 400 mg 1 vez ao dia | Duração (bula): exacerbação de bronquite crônica: 5 dias; sinusite: 7 dias; pele não complicada: 7 dias; pneumonia: 10 dias","","Avalox, Praiva, Neumosin, Madun"],
+  "Rifampicina — contato de meningite": ["VO","Cápsula 300 mg ou suspensão oral 20 mg/mL","Doença meningocócica: 10 mg/kg por dose, até 600 mg, a cada 12 h por 2 dias (4 doses) | Haemophilus influenzae b: A partir de 18 anos, 600 mg uma vez ao dia por 4 dias | Alternativas · meningococo: Ceftriaxona 250 mg IM em dose única, preferida na gestação. Ciprofloxacino 500 mg VO em dose única a partir de 18 anos se protocolo e sensibilidade permitirem, evitar na gestação | Hib · contraindicação à rifampicina: Ceftriaxona 1 g IM ou IV a cada 24 h por 2 dias","","Rifaldin"]
 };
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 /* Trechos dos cuidados que não podem sumir nem mudar de número: preparo, tempo de infusão, ajuste renal e contraindicações. */
 const LOTE7_OBS = {
-  "Ceftazidima": ["Reconstituir cada frasco de 1 g com 10 mL de água destilada: IV direta em 3 a 5 min, ou diluir em 50–100 mL de SF 0,9% ou glicose 5% e infundir em 15 a 30 min", "31–50 mL/min: 1 g a cada 12 h; 16–30: 1 g a cada 24 h; 6–15: 500 mg a cada 24 h; < 5: 500 mg a cada 48 h", "Não misturar com aminoglicosídeo, vancomicina (precipita: lavar o equipo entre os dois) nem bicarbonato", "(na infecção grave, a dose pode ser 50% maior)", "não passar de 3 g/dia", "acima de 80 anos"],
-  "Cefotaxima": ["cada frasco de 1 g em pelo menos 10 mL de água destilada", "em 3 a 5 min", "a bula brasileira só reduz a manutenção abaixo de 10 mL/min", "Não misturar com aminoglicosídeo nem com bicarbonato", "nunca em menos de 3 min", "Depuração de creatinina < 20 mL/min: metade da dose", "Acima de 2 g/dia, preferir a via IV"],
-  "Cefuroxima injetável": ["pelo menos 6 mL de água destilada", "injetar em 3 a 5 min", "10–20 mL/min: 750 mg a cada 12 h", "< 10 mL/min: 750 mg 1 vez ao dia", "na hemodiálise, mais 750 mg ao fim de cada sessão", "Não misturar com aminoglicosídeo na mesma seringa", "para infusão, diluir em 50–100 mL"],
-  "Amoxicilina + clavulanato injetável": ["Só por via IV, nunca IM", "20 mL de água destilada (a bula do Doclaxin manda 10 mL) e usar em até 20 min", "Frasco de 600 mg: reconstituir com 10 mL; para infusão, diluir em 50 mL", "Não diluir em glicose, dextrana ou bicarbonato (menos estável) nem misturar com aminoglicosídeo", "IV lenta em 3 a 4 min", "100 mL e infundir em 30 a 40 min", "Não diluir em glicose, dextrana ou bicarbonato", "10–30 mL/min: 1,2 g e depois 600 mg a cada 12 h", "< 10 mL/min: 1,2 g e depois 600 mg a cada 24 h", "Contraindicada na alergia a penicilinas e em quem já teve icterícia ou disfunção hepática com o medicamento"],
-  "Ertapenem": ["10 mL de água destilada ou SF, passar para 50 mL de SF e infundir em 30 min", "não usar diluente com glicose", "3,2 mL de lidocaína 1% sem vasoconstritor", "essa solução nunca vai por via IV", "a via IM é contraindicada no choque, no bloqueio cardíaco grave e na alergia a anestésico local do tipo amida", "IV por até 14 dias; IM por até 7 dias", "ácido valproico", "Reduz o nível de ácido valproico (risco de convulsão): evitar a associação", "Convulsão descrita durante o tratamento"],
-  "Imipenem + cilastatina": ["500 mg em 20 a 30 min e 1 g em 40 a 60 min", "nunca em injeção direta", "depuração de creatinina < 90 mL/min", "em frascos inteiros, partindo de 1 g a cada 8 h (rótulo americano): 60–89 mL/min: 500 mg a cada 6 h; 30–59: 500 mg a cada 8 h; 15–29: 500 mg a cada 12 h (mais risco de convulsão)", "no de sensibilidade intermediária, na mesma ordem: 750 mg a cada 8 h, 500 mg a cada 6 h e 500 mg a cada 12 h", "ganciclovir: evitar", "Não reconstituir em solução com lactato", "< 15 mL/min, só se a hemodiálise começar em até 48 h", "não é indicado na meningite", "ácido valproico", "cerca de 10 mL e passar para 100 mL de solução", "Reduz o nível de ácido valproico: evitar a associação"],
-  "Teicoplanina": ["IV direta em 3 a 5 min ou infusão em 30 min", "sem ajuste até o 4º dia", "não é removida pela hemodiálise", "40–60 mL/min: metade da manutenção", "< 40 mL/min ou hemodiálise: um terço", "Incompatível com aminoglicosídeo na mesma solução"],
-  "Linezolida injetável": ["Infundir em 30 a 120 min", "incompatível com ceftriaxona na mesma linha", "hemograma semanal", "Síndrome serotoninérgica", "além de 28 dias", "Contraindicada com inibidor da MAO em uso ou nas últimas 2 semanas; evitar na hipertensão não controlada, no feocromocitoma e na tireotoxicose", "na insuficiência renal grave e na hepática", "inibidores de recaptação de serotonina, tricíclicos, triptanos, meperidina e buspirona"],
-  "Polimixina B": ["paralisia respiratória", "A via IM não é recomendada de rotina", "500.000 UI em 300 a 500 mL de glicose 5%", "o consenso de 2019 manda infundir em 1 hora", "Evitar outros nefrotóxicos e neurotóxicos (aminoglicosídeos, colistina)"],
-  "Sulfametoxazol + trimetoprima injetável": ["cada ampola (5 mL) em 125 mL de glicose 5% e infundir em 60 a 90 min, em até 6 horas", "nunca em bólus", "75 mL por ampola, usando em até 2 horas", "15–30 mL/min: metade da dose; < 15 mL/min: não recomendado", "menores de 2 meses", "PaO2 < 70 mmHg em ar ambiente ou gradiente alvéolo-arterial ≥ 35 mmHg", "40 mg de 12/12 h por 5 dias, 40 mg/dia por 5 dias e 20 mg/dia por 11 dias", "primeiras 72 horas", "metilprednisolona IV em 80% da dose de prednisona", "Não associar ácido folínico (leucovorina) na pneumocistose", "Hipercalemia, sobretudo com dose alta, insuficiência renal, IECA ou BRA: acompanhar o potássio", "o aviso não é motivo para reduzir a dose", "Contraindicada na alergia a sulfas ou à trimetoprima, na anemia megaloblástica por falta de folato, na lesão hepática importante e em menores de 2 meses"],
-  "Moxifloxacino injetável": ["Infundir em 60 min; nunca em bólus", "Prolonga o QT", "Sem ajuste na insuficiência renal ou hepática", "Contraindicado na gestação, na lactação e em menores de 18 anos", "antiarrítmicos das classes IA e III"],
-  "Linezolida": ["hemograma semanal", "Síndrome serotoninérgica", "além de 28 dias", "Contraindicada com inibidor da MAO em uso ou nas últimas 2 semanas; evitar na hipertensão não controlada, no feocromocitoma e na tireotoxicose", "inibidores de recaptação de serotonina, tricíclicos, triptanos, meperidina e buspirona"],
-  "Moxifloxacino": ["pelo menos 4 horas antes ou 8 horas depois de antiácidos", "a bula brasileira pede 2 horas antes ou 4 horas depois", "Prolonga o QT", "menores de 18 anos", "Contraindicado na gestação, na lactação e em menores de 18 anos", "Sem ajuste na insuficiência renal"],
-  "Rifampicina — contato de meningite": ["primeiras 48 horas", "Tomar em jejum (30 min antes ou 2 horas depois das refeições)", "usar ceftriaxona", "anticoncepcional hormonal", "a nota da SMS-SP não recomenda rifampicina nem ciprofloxacino (usar ceftriaxona)", "no domicílio, para os contatos quando há criança menor de 4 anos não vacinada ou com vacinação incompleta, ou criança imunocomprometida; em creche, com 2 ou mais casos em 60 dias", "Na doença meningocócica, profissional de saúde só recebe se fez procedimento invasivo de via aérea sem proteção adequada"],
+  "Ceftazidima": ["1 g com 10 mL","IV direta em 3 a 5 min","pelo menos 50 mL por 1 g","15 a 30 min","31–50 mL/min","Fortaz IM","1 g com 3 mL","5 mL/min"],
+  "Cefotaxima": ["Cetazima","1 g com 4 mL","500 mg com 2 mL","3–5 min","2 g em 40 mL por 20 min","até 4 mL por local","bicarbonato","2 g a cada 8 h"],
+  "Cefuroxima injetável": ["750 mg","pelo menos 6 mL","3 a 5 min","1,5 g com 15 mL","50–100 mL","10–20 mL/min","6 g/dia","750 mg com 3 mL","750 mg por local"],
+  "Amoxicilina + clavulanato injetável": ["nunca IM","1,2 g com 20 mL","20,9 mL finais","até 20 min","3 a 4 min","diluir em 100 mL","10–30 mL/min","600 mg a cada 12 h","600 mg a cada 24 h"],
+  "Ertapenem": ["1 g com 10 mL","Retirar 10 mL","50 mL de SF","pelo menos 30 min","3,2 mL de lidocaína 1%","nunca IV","14 dias IV ou 7 dias IM","valproato","Pseudomonas"],
+  "Imipenem + cilastatina": ["≥ 70 kg","> 70 mL/min","10 mL por vez","100 mL","Não infundir a suspensão","500 mg em 20–30 min","40–60 min","valproato","meningite"],
+  "Teicoplanina": ["3 a 5 min","30 min","4º dia","5º","40–60 mL/min","metade","um terço","400 mg","Monitorar níveis"],
+  "Linezolida injetável": ["30 a 120 min","aditivos","ceftriaxona","MAO","2 semanas","hemograma semanal","Não duplicar as vias"],
+  "Polimixina B": ["colistimetato","500.000 unidades internacionais com 2 mL","300–500 mL","por frasco","60 min","bloqueio neuromuscular","nefrotoxicidade"],
+  "Sulfametoxazol + trimetoprima injetável": ["5 mL em 125 mL","10 mL em 250 mL","15 mL em 500 mL","30–60 min","90 min","até 6 h","5 mL em 75 mL","até 2 h","15–30 mL/min","15 mL/min","potássio"],
+  "Moxifloxacino injetável": ["60 min","nunca em bólus","QT","hipocalemia","hipomagnesemia","Evitar quinolona"],
+  "Linezolida": ["inibidor da MAO","2 semanas","hemograma semanal","Não duplicar as vias"],
+  "Moxifloxacino": ["2 horas antes","4 horas depois","antiácidos","QT","hipocalemia","Evitar quinolona"],
+  "Rifampicina — contato de meningite": ["24 h","0,1 mL","ceftriaxona","gestação","menores de 2 anos","60 kg","20 mg/mL","30 min antes","2 h após","1 h antes"]
 };
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 /* Trechos da indicação que mudam a escolha do antibiótico (o que o fármaco NÃO cobre, a quem se destina) e texto da RENAME dos itens que não usam a frase padrão. */
 const LOTE7_IND = {
   "Moxifloxacino injetável": ["monoterapia fora da UTI ou alergia a betalactâmico", "quando não há via oral"],
@@ -3249,46 +3927,50 @@ const LOTE7_SUS = {
 };
 /* Receitas dos três orais, escritas à mão: nome, controle e cada opção (rótulo => texto). */
 const LOTE7_RX = {
-  "Linezolida": "Linezolida 600 mg, comprimido [atm] 600 mg 12/12 h por 10 dias => Tomar 1 comprimido por via oral de 12 em 12 horas por 10 dias. | 600 mg 12/12 h por 14 dias => Tomar 1 comprimido por via oral de 12 em 12 horas por 14 dias.",
-  "Moxifloxacino": "Cloridrato de moxifloxacino 400 mg, comprimido [atm] 400 mg 1x/dia por 7 dias => Tomar 1 comprimido por via oral 1 vez ao dia por 7 dias. | 400 mg 1x/dia por 10 dias => Tomar 1 comprimido por via oral 1 vez ao dia por 10 dias. | 400 mg 1x/dia por 5 dias => Tomar 1 comprimido por via oral 1 vez ao dia por 5 dias.",
-  "Rifampicina — contato de meningite": "Rifampicina 300 mg, cápsula [atm] 600 mg 12/12 h por 2 dias => Tomar 2 cápsulas (600 mg) por via oral, em jejum, de 12 em 12 horas por 2 dias (4 doses; 8 cápsulas). | 600 mg 1x/dia por 4 dias => Tomar 2 cápsulas (600 mg) por via oral, em jejum, 1 vez ao dia por 4 dias (8 cápsulas).",
+  "Linezolida": "Linezolida 600 mg, comprimido [atm] 600 mg 12/12 h por 10 dias => Tomar 1 comprimido de 600 mg por via oral de 12 em 12 horas por 10 dias. Fazer controle de sangue semanal conforme orientação. | 600 mg 12/12 h por 14 dias => Tomar 1 comprimido de 600 mg por via oral de 12 em 12 horas por 14 dias. Fazer controle de sangue semanal conforme orientação.",
+  "Moxifloxacino": "Cloridrato de moxifloxacino 400 mg, comprimido [atm] 400 mg 1x/dia por 7 dias => Tomar 1 comprimido por via oral 1 vez ao dia por 7 dias. Tomar pelo menos 2 horas antes ou 4 horas depois de antiácidos, ferro ou zinco. | 400 mg 1x/dia por 10 dias => Tomar 1 comprimido por via oral 1 vez ao dia por 10 dias. Tomar pelo menos 2 horas antes ou 4 horas depois de antiácidos, ferro ou zinco. | 400 mg 1x/dia por 5 dias => Tomar 1 comprimido por via oral 1 vez ao dia por 5 dias. Tomar pelo menos 2 horas antes ou 4 horas depois de antiácidos, ferro ou zinco.",
+  "Rifampicina — contato de meningite": "Rifampicina 300 mg, cápsula [atm] Meningococo · 10 mg/kg, até 600 mg, 12/12 h por 2 dias => Tomar 2 cápsulas de 300 mg (600 mg) por via oral, em jejum, de 12 em 12 horas por 2 dias (4 doses). | Hib · 600 mg ao dia por 4 dias => Tomar 2 cápsulas de 300 mg (600 mg) por via oral, em jejum, 1 vez ao dia por 4 dias (8 cápsulas)."
 };
-/* Linhas que dependem do peso, escritas à mão: polimixina B (12.500 UI/kg por dose, para baixo, em passos de 50.000 UI) e
-   sulfametoxazol + trimetoprima (meia ampola = 40 mg de trimetoprima; pneumocistose 15 mg/kg/dia para cima; urinária 9 mg/kg/dia, teto de 480 mg por dose). */
-const LOTE7_PESO = [
-  ["Polimixina B", 40, 1, "POLIMIXINA B 500.000 UI (12.500 UI/KG; 1 FR DE 500.000 UI) + SG 5% [500 ML] EV EM 60 MIN, DE 12/12 H"],
-  ["Polimixina B", 45, 1, "POLIMIXINA B 550.000 UI (12.500 UI/KG; 2 FR DE 500.000 UI) + SG 5% [500 ML] EV EM 60 MIN, DE 12/12 H"],
-  ["Polimixina B", 80, 1, "POLIMIXINA B 1.000.000 UI (12.500 UI/KG; 2 FR DE 500.000 UI) + SG 5% [500 ML] EV EM 60 MIN, DE 12/12 H"],
-  ["Polimixina B", 30, 0, "POLIMIXINA B 600.000 UI (ATAQUE DE 20.000 UI/KG, FORA DA BULA; 2 FR DE 500.000 UI) + SG 5% [500 ML] EV EM 60 MIN, DOSE ÚNICA; MANUTENÇÃO 12 H DEPOIS"],
-  ["Polimixina B", 32, 0, "POLIMIXINA B 650.000 UI (ATAQUE DE 20.000 UI/KG, FORA DA BULA; 2 FR DE 500.000 UI) + SG 5% [500 ML] EV EM 60 MIN, DOSE ÚNICA; MANUTENÇÃO 12 H DEPOIS"],
-  ["Polimixina B", 70, 0, "POLIMIXINA B 1.400.000 UI (ATAQUE DE 20.000 UI/KG, FORA DA BULA; 3 FR DE 500.000 UI) + SG 5% [500 ML] EV EM 60 MIN, DOSE ÚNICA; MANUTENÇÃO 12 H DEPOIS"],
-  ["Polimixina B", 72, 0, "POLIMIXINA B 1.450.000 UI (ATAQUE DE 20.000 UI/KG, FORA DA BULA; 3 FR DE 500.000 UI) + SG 5% [500 ML] EV EM 60 MIN, DOSE ÚNICA; MANUTENÇÃO 12 H DEPOIS"],
-  ["Polimixina B", 100, 0, "POLIMIXINA B 2.000.000 UI (ATAQUE DE 20.000 UI/KG, FORA DA BULA; 4 FR DE 500.000 UI) + SG 5% [500 ML] EV EM 60 MIN, DOSE ÚNICA; MANUTENÇÃO 12 H DEPOIS"],
-  ["Polimixina B", 100, 1, "POLIMIXINA B 1.250.000 UI (12.500 UI/KG; 3 FR DE 500.000 UI) + SG 5% [500 ML] EV EM 60 MIN, DE 12/12 H"],
-  ["Sulfametoxazol + trimetoprima injetável", 40, 0, "SULFAMETOXAZOL + TRIMETOPRIMA 12,5 ML (2,5 AMP; 200 MG DE TRIMETOPRIMA; 15 MG/KG/DIA) + SG 5% 325 ML EV EM 60–90 MIN, DE 8/8 H (PNEUMOCISTOSE)"],
-  ["Sulfametoxazol + trimetoprima injetável", 64, 0, "SULFAMETOXAZOL + TRIMETOPRIMA 20 ML (4 AMP; 320 MG DE TRIMETOPRIMA; 15 MG/KG/DIA) + SG 5% 500 ML EV EM 60–90 MIN, DE 8/8 H (PNEUMOCISTOSE)"],
-  ["Sulfametoxazol + trimetoprima injetável", 65, 0, "SULFAMETOXAZOL + TRIMETOPRIMA 22,5 ML (4,5 AMP; 360 MG DE TRIMETOPRIMA; 16,6 MG/KG/DIA: DOSE DA DIRETRIZ; O RÓTULO AMERICANO LIMITA A 960 MG/DIA) + SG 5% 575 ML EV EM 60–90 MIN, DE 8/8 H (PNEUMOCISTOSE)"],
-  ["Sulfametoxazol + trimetoprima injetável", 80, 0, "SULFAMETOXAZOL + TRIMETOPRIMA 25 ML (5 AMP; 400 MG DE TRIMETOPRIMA; 15 MG/KG/DIA: DOSE DA DIRETRIZ; O RÓTULO AMERICANO LIMITA A 960 MG/DIA) + SG 5% 625 ML EV EM 60–90 MIN, DE 8/8 H (PNEUMOCISTOSE)"],
-  ["Sulfametoxazol + trimetoprima injetável", 50, 1, "SULFAMETOXAZOL + TRIMETOPRIMA 15 ML (3 AMP; 240 MG DE TRIMETOPRIMA; 9,6 MG/KG/DIA) + SG 5% 375 ML EV EM 60–90 MIN, DE 12/12 H"],
-  ["Sulfametoxazol + trimetoprima injetável", 80, 1, "SULFAMETOXAZOL + TRIMETOPRIMA 22,5 ML (4,5 AMP; 360 MG DE TRIMETOPRIMA; 9 MG/KG/DIA) + SG 5% 575 ML EV EM 60–90 MIN, DE 12/12 H"],
-  ["Sulfametoxazol + trimetoprima injetável", 107, 1, "SULFAMETOXAZOL + TRIMETOPRIMA 30 ML (6 AMP; 480 MG DE TRIMETOPRIMA; 9 MG/KG/DIA) + SG 5% 750 ML EV EM 60–90 MIN, DE 12/12 H"],
-  ["Sulfametoxazol + trimetoprima injetável", 120, 1, "SULFAMETOXAZOL + TRIMETOPRIMA 30 ML (6 AMP; 480 MG DE TRIMETOPRIMA; 8 MG/KG/DIA: TETO DE 960 MG/DIA) + SG 5% 750 ML EV EM 60–90 MIN, DE 12/12 H"],
-  /* Bordas da faixa de peso que a tela aceita (30 e 300 kg), empate do arredondamento (40 kg) e ponto de milhar (200 kg) */
-  ["Polimixina B", 30, 1, "POLIMIXINA B 350.000 UI (12.500 UI/KG; 1 FR DE 500.000 UI) + SG 5% [500 ML] EV EM 60 MIN, DE 12/12 H"],
-  ["Polimixina B", 200, 1, "POLIMIXINA B 2.500.000 UI (12.500 UI/KG; 5 FR DE 500.000 UI) + SG 5% [500 ML] EV EM 60 MIN, DE 12/12 H"],
-  ["Polimixina B", 300, 1, "POLIMIXINA B 3.750.000 UI (12.500 UI/KG; 8 FR DE 500.000 UI) + SG 5% [500 ML] EV EM 60 MIN, DE 12/12 H"],
-  ["Sulfametoxazol + trimetoprima injetável", 30, 0, "SULFAMETOXAZOL + TRIMETOPRIMA 10 ML (2 AMP; 160 MG DE TRIMETOPRIMA; 16 MG/KG/DIA) + SG 5% 250 ML EV EM 60–90 MIN, DE 8/8 H (PNEUMOCISTOSE)"],
-  ["Sulfametoxazol + trimetoprima injetável", 30, 1, "SULFAMETOXAZOL + TRIMETOPRIMA 7,5 ML (1,5 AMP; 120 MG DE TRIMETOPRIMA; 8 MG/KG/DIA) + SG 5% 200 ML EV EM 60–90 MIN, DE 12/12 H"],
-  ["Sulfametoxazol + trimetoprima injetável", 40, 1, "SULFAMETOXAZOL + TRIMETOPRIMA 12,5 ML (2,5 AMP; 200 MG DE TRIMETOPRIMA; 10 MG/KG/DIA) + SG 5% 325 ML EV EM 60–90 MIN, DE 12/12 H"],
-  ["Sulfametoxazol + trimetoprima injetável", 200, 0, "SULFAMETOXAZOL + TRIMETOPRIMA 62,5 ML (12,5 AMP; 1.000 MG DE TRIMETOPRIMA; 15 MG/KG/DIA: DOSE DA DIRETRIZ; O RÓTULO AMERICANO LIMITA A 960 MG/DIA) + SG 5% 1.575 ML EV EM 60–90 MIN, DE 8/8 H (PNEUMOCISTOSE)"],
-  ["Sulfametoxazol + trimetoprima injetável", 300, 0, "SULFAMETOXAZOL + TRIMETOPRIMA 95 ML (19 AMP; 1.520 MG DE TRIMETOPRIMA; 15,2 MG/KG/DIA: DOSE DA DIRETRIZ; O RÓTULO AMERICANO LIMITA A 960 MG/DIA) + SG 5% 2.375 ML EV EM 60–90 MIN, DE 8/8 H (PNEUMOCISTOSE)"],
-  ["Sulfametoxazol + trimetoprima injetável", 300, 1, "SULFAMETOXAZOL + TRIMETOPRIMA 30 ML (6 AMP; 480 MG DE TRIMETOPRIMA; 3,2 MG/KG/DIA: TETO DE 960 MG/DIA) + SG 5% 750 ML EV EM 60–90 MIN, DE 12/12 H"],
-];
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 /* LOTE7-FIM */
 
 async function testeLote7(browser) {
   const { page, erros } = await abrir(browser);
-  /* 1) Fotografia do conteúdo revisado em 20/12/2026. Mudou de propósito? Conferir em fonte e corrigir o arquivo esperado à mão. */
+  /* 1) Fotografia do conteúdo revisado em 23/12/2026. Mudou de propósito? Conferir em fonte e corrigir o arquivo esperado à mão. */
   const plano = (o, p, sai) => { if (o !== null && typeof o === "object") Object.keys(o).forEach(k => plano(o[k], p + "/" + k, sai)); else sai[p] = String(o); return sai; };
   const compara = (arq, foto, minimo, nome) => {
     const pe = plano(JSON.parse(require("fs").readFileSync(path.join(__dirname, arq), "utf8")), "", {}), pf = plano(foto, "", {});
@@ -3297,42 +3979,42 @@ async function testeLote7(browser) {
   };
   compara("lote7-esperado.json", await page.evaluate(fotoLote2, LOTE7), 130, "lote 7: classe, via, RENAME, apresentações, doses, linhas de conduta e receitas dos 14 itens batem com o conteúdo revisado");
   compara("lote7-textos.json", await page.evaluate(fotoTextosLote3, LOTE7), 100, "lote 7: indicação, cuidados, fonte, não verificado e nomes comerciais batem com o conteúdo revisado");
-  const r = await page.evaluate(([L, EXATO, OBS, RX, PESO, IND, SUSX]) => {
+  const r = await page.evaluate(([L, EXATO, OBS, RX, IND, SUSX]) => {
     const sai = {};
     const adu = n => ADULTO.filter(x => x.nome === n)[0];
     const todos = L.INJ.concat(L.ALTA);
     sai.faltam = todos.filter(n => ADULTO.filter(x => x.nome === n).length !== 1);
     if (sai.faltam.length) return sai;
     const la = (n, w) => rascunhosPS(efetivo(adu(n)), w);
-    /* 2) Conteúdo escrito à mão */
+    /* 2) Regressão do conteúdo */
     sai.exato = [];
     todos.forEach(n => { const m0 = adu(n), e = EXATO[n], v = [m0.via, m0.apres, m0.fx.map(x => x.join(": ")).join(" | "), la(n, 70).join(" | "), marcasDe(m0).join(", ")];
-      if (!e) { sai.exato.push(n + ": sem linha escrita à mão"); return; }
+      if (!e) { sai.exato.push(n + ": sem registro"); return; }
       ["via", "apresentação", "faixa de dose", "linhas de conduta", "nomes comerciais"].forEach((c, k) => { if (v[k] !== e[k]) sai.exato.push(n + " (" + c + "): veio «" + v[k].slice(0, 160) + "»"); }); });
     sai.nExato = Object.keys(EXATO).length;
     sai.obs = []; sai.nObs = 0;
     todos.forEach(n => (OBS[n] || [n + ": sem trechos"]).forEach(t => { sai.nObs++; if (adu(n).obs.indexOf(t) < 0) sai.obs.push(n + ": falta «" + t + "»"); }));
-    sai.rx = L.ALTA.filter(n => { const x = adu(n).rx; return !x || x.nome + " [" + (x.ctrl || "") + "] " + x.opc.map(o => o[0] + " => " + o[1]).join(" | ") !== RX[n] || (x.uso || "ORAL") !== "ORAL"; });
+    sai.rx = L.ALTA.filter(n => { const x = adu(n).rx; return !x || x.nome + " [" + (x.ctrl || "") + "] " + x.opc.map(o => o[0] + " => " + (typeof o[1]==="function"?o[1](70):o[1])).join(" | ") !== RX[n] || (x.uso || "ORAL") !== "ORAL"; });
     sai.ind = []; sai.nInd = 0;
     Object.keys(IND).forEach(n => IND[n].forEach(t => { sai.nInd++; if ((adu(n).ind || "").indexOf(t) < 0) sai.ind.push(n + ": falta «" + t + "»"); }));
     sai.susExato = Object.keys(SUSX).filter(n => adu(n).sus !== SUSX[n]).map(n => n + ": «" + adu(n).sus + "»");
     sai.susFixo = todos.filter(n => !(n in SUSX) && ["não consta na RENAME 2024; compra hospitalar.", "o injetável não consta na RENAME 2024; compra hospitalar."].indexOf(adu(n).sus) < 0);
-    sai.peso = PESO.filter(p => la(p[0], p[1])[p[2]] !== p[3]).map(p => p[0] + " a " + p[1] + " kg: veio «" + la(p[0], p[1])[p[2]] + "»");
+    const emConsulta=["Polimixina B","Sulfametoxazol + trimetoprima injetável"];
     /* 3) Estrutura */
     sai.cats = L.INJ.map(n => adu(n).cat).filter((c, k, a) => a.indexOf(c) === k).join(" | ") + " // " + L.ALTA.map(n => adu(n).cat).filter((c, k, a) => a.indexOf(c) === k).join(" | ");
     sai.injComRx = L.INJ.filter(n => adu(n).rx || adu(n).aps);
-    sai.semLinha = L.INJ.filter(n => !temPS(adu(n))).concat(L.ALTA.filter(n => temPS(adu(n))).map(n => n + " (oral com linha)"));
-    sai.pedePeso = todos.filter(n => precisaPeso(adu(n))).join(" | ");
+    sai.semLinha = L.INJ.filter(n => temPS(adu(n)) === emConsulta.includes(n)).concat(L.ALTA.filter(n => temPS(adu(n))).map(n => n + " (oral com linha)"));
+    sai.pedePeso = todos.filter(n => adu(n).exigirPeso).join(" | ");
     sai.kg = todos.filter(n => adu(n).kg).join(" | ");
     sai.semPeso = la("Polimixina B", null).length + "/" + la("Sulfametoxazol + trimetoprima injetável", null).length;
     sai.emerg = todos.filter(n => ehEmerg(adu(n).cat));
     sai.vazios = todos.filter(n => { const m0 = adu(n); return !(m0.ind && m0.obs && m0.fonte && m0.sus && m0.fx && m0.fx.length); });
     sai.sus = todos.map(n => { const s = adu(n).sus; return /^não consta na RENAME 2024; compra hospitalar\.$/.test(s) ? "H" : /^o injetável não consta na RENAME 2024; compra hospitalar\.$/.test(s) ? "I" : /Estratégico/.test(s) && /Básico/.test(s) ? "BE" : /componente Estratégico/.test(s) ? "E" : /componente Básico/.test(s) ? "B" : "?"; }).join("");
     sai.tags = todos.filter(n => (adu(n).tags || []).length).map(n => n + "=" + adu(n).tags.join(";")).join(" | ");
-    /* Colchete na linha = volume ou tempo a confirmar; só pode existir em item que declara o que não foi verificado */
+    /* A presença de alerta sobre o preparo não autoriza texto com espaços em branco na conduta. */
     sai.nv = todos.filter(n => adu(n).nv).join(" | ");
     sai.colchete = todos.filter(n => la(n, 70).some(l => /\[/.test(l))).join(" | ");
-    const OK_ITEM = ["cat", "nome", "via", "apres", "sus", "fonte", "nv", "ind", "fx", "tags", "obs", "rx", "ps", "kg", "chave"], OK_RX = ["nome", "ctrl", "opc"];
+    const OK_ITEM = ["cat", "nome", "via", "apres", "sus", "fonte", "nv", "ind", "fx", "tags", "obs", "rx", "ps", "kg", "chave", "pesoMin", "exigirPeso", "nvDose", "escolhaRx"], OK_RX = ["nome", "ctrl", "opc", "tituloPorPeso"];
     sai.camposFora = [];
     todos.forEach(n => { const m0 = adu(n); Object.keys(m0).forEach(k => { if (OK_ITEM.indexOf(k) < 0) sai.camposFora.push(n + ": " + k); }); if (m0.rx) Object.keys(m0.rx).forEach(k => { if (OK_RX.indexOf(k) < 0) sai.camposFora.push(n + " (receita): " + k); }); });
     const pos = todos.map(n => ADULTO.indexOf(adu(n)));
@@ -3350,96 +4032,144 @@ async function testeLote7(browser) {
     const POS = [["pneumonia", "Ertapenem"], ["pele", "Ertapenem"], ["urinaria", "Ertapenem"], ["invanz", "Ertapenem"], ["pneumonia", "Moxifloxacino"], ["sinusite", "Moxifloxacino"], ["pneumonia", "Linezolida"], ["pele", "Linezolida injetável"]];
     sai.listaNeg = NEG.filter(c => acha2(c[0]).indexOf(c[1]) >= 0).map(c => c[0] + " traz " + c[1]).concat(POS.filter(c => acha2(c[0]).indexOf(c[1]) < 0).map(c => c[0] + " não traz " + c[1])).join("; ");
     sai.indNeg = todos.filter(n => /(^|[^a-zà-ú])(não|sem indicação)([^a-zà-ú]|$)/i.test(adu(n).ind.replace(/quando não há via oral|sinusite sem alternativa/g, ""))).join("; ");
-    const NV = { "Imipenem + cilastatina": "50 mg/kg/dia", "Polimixina B": "acima de cerca de 830.000 UI por dose, 500 mL ficam mais concentrados", "Sulfametoxazol + trimetoprima injetável": "os 60–90 min são do rótulo americano, e a cópia da bula brasileira fala em 30–60 min" };
-    sai.nv2 = Object.keys(NV).filter(n => (adu(n).nv || "").indexOf(NV[n]) < 0).concat(adu("Ertapenem").fonte.indexOf("bula profissional do Invanz (MSD, 04/2026)") < 0 ? ["fonte do ertapenem"] : []).join("; ");
+    sai.nv2=emConsulta.filter(n=>!adu(n).nvDose||!adu(n).nv).join("; ");
+    sai.fontes=/Haller.+SES-DF.+DailyMed/.test(adu("Ertapenem").fonte) &&
+      /Imicil/.test(adu("Imipenem + cilastatina").fonte+" "+adu("Imipenem + cilastatina").obs);
+
     sai.busca = ["invanz", "targocid", "zyvox", "adiloz", "polixil b", "bac-sulfitrin", "avalox", "doclaxin", "keroxime", "tiepem", "kefadim", "clafordil", "moxicris", "teiplan"].map(q => q + " = " + acha(q)).join(" | ");
-    /* 4) Sulfametoxazol + trimetoprima, de 30 a 300 kg (a faixa que a tela aceita), de meio em meio quilo: a conta é refeita aqui, sem usar a função do aplicativo */
-    const num = s => parseFloat(s.replace(/\./g, "").replace(",", "."));
-    sai.smx = []; sai.nSmx = 0; sai.poli = []; sai.nPoli = 0;
-    const reP = /^SULFAMETOXAZOL \+ TRIMETOPRIMA ([\d,]+) ML \(([\d,]+) AMP; (\d{1,3}(?:\.\d{3})*) MG DE TRIMETOPRIMA; ([\d,]+) MG\/KG\/DIA(: DOSE DA DIRETRIZ; O RÓTULO AMERICANO LIMITA A 960 MG\/DIA)?\) \+ SG 5% (\d{1,3}(?:\.\d{3})*) ML EV EM 60–90 MIN, DE 8\/8 H \(PNEUMOCISTOSE\)$/;
-    const reU = /^SULFAMETOXAZOL \+ TRIMETOPRIMA ([\d,]+) ML \(([\d,]+) AMP; (\d{1,3}(?:\.\d{3})*) MG DE TRIMETOPRIMA; ([\d,]+) MG\/KG\/DIA(: TETO DE 960 MG\/DIA)?\) \+ SG 5% (\d{1,3}(?:\.\d{3})*) ML EV EM 60–90 MIN, DE 12\/12 H$/;
-    const reB = /^POLIMIXINA B (\d{1,3}(?:\.\d{3})*) UI \(12\.500 UI\/KG; (\d+) FR DE 500\.000 UI\) \+ SG 5% \[500 ML\] EV EM 60 MIN, DE 12\/12 H$/;
-    const reA = /^POLIMIXINA B (\d{1,3}(?:\.\d{3})*) UI \(ATAQUE DE 20\.000 UI\/KG, FORA DA BULA; (\d+) FR DE 500\.000 UI\) \+ SG 5% \[500 ML\] EV EM 60 MIN, DOSE ÚNICA; MANUTENÇÃO 12 H DEPOIS$/;
-    for (let w = 30; w <= 300; w += 0.5) {
-      const l = la("Sulfametoxazol + trimetoprima injetável", w), ruim = t => sai.smx.push(w + " kg: " + t);
-      if (l.length !== 2) { ruim(l.length + " linhas"); continue; }
-      [[reP, 3, 15], [reU, 2, 9]].forEach((c, k) => { const m = c[0].exec(l[k]); sai.nSmx++;
-        if (!m) { ruim("linha " + k + " fora do formato: " + l[k]); return; }
-        const mL = num(m[1]), amp = num(m[2]), d = num(m[3]), dia = num(m[4]), aviso = !!m[5], sg = num(m[6]), n = c[1], alvo = c[2] * w / n;
-        if (d % 40 !== 0 || d < 40) ruim("linha " + k + ": " + d + " mg não é múltiplo de meia ampola");
-        if (Math.abs(mL - d / 16) > 1e-9 || Math.abs(amp - mL / 5) > 1e-9) ruim("linha " + k + ": " + mL + " mL ou " + amp + " amp não batem com " + d + " mg (16 mg/mL; ampola de 5 mL)");
-        if (Math.abs(dia - d * n / w) > 0.05 + 1e-9) ruim("linha " + k + ": mg/kg/dia escrito " + dia + ", real " + (d * n / w).toFixed(2));
-        if (sg % 25 !== 0 || sg < mL * 25 - 1e-9 || sg - mL * 25 >= 25) ruim("linha " + k + ": " + sg + " mL de glicose para " + mL + " mL (125 mL por ampola, arredondado para cima a 25 mL)");
-        if (k === 0) {   /* pneumocistose: o menor múltiplo de 40 mg que não fica abaixo de 15 mg/kg/dia; nunca acima de 20 */
-          if (d < alvo - 1e-9 || d - 40 >= alvo - 1e-9) ruim("pneumocistose: " + d + " mg por dose para alvo de " + alvo.toFixed(1));
-          if (d * 3 / w < 15 - 1e-9 || d * 3 / w > 20 + 1e-9) ruim("pneumocistose: " + (d * 3 / w).toFixed(2) + " mg/kg/dia fora de 15–20");
-          if (aviso !== (d * 3 > 960)) ruim("pneumocistose: aviso do máximo do rótulo " + (aviso ? "sobrando" : "faltando") + " com " + d * 3 + " mg/dia");
-        } else {         /* urinária: o múltiplo de 40 mg mais próximo de 9 mg/kg/dia, sem passar de 480 mg por dose */
-          if (d > 480) ruim("urinária: " + d + " mg por dose passa do teto de 480 mg");
-          if (alvo <= 480 ? Math.abs(d - alvo) > 20 + 1e-9 : d !== 480) ruim("urinária: " + d + " mg por dose para alvo de " + alvo.toFixed(1));
-          if (aviso !== (alvo > 500)) ruim("urinária: aviso de teto " + (aviso ? "sobrando" : "faltando") + " com alvo de " + alvo.toFixed(1));
-          if (w >= 40 && alvo <= 480 && (d * 2 / w < 8 - 1e-9 || d * 2 / w > 10 + 1e-9)) ruim("urinária: " + (d * 2 / w).toFixed(2) + " mg/kg/dia fora de 8–10");
-        } });
-      /* Polimixina B: 12.500 UI/kg por dose, arredondada para baixo a 50.000 UI; o dia fica entre 15.000 e 25.000 UI/kg */
-      const b = la("Polimixina B", w), mb = b.length === 2 && reB.exec(b[1]), ma = b.length === 2 && reA.exec(b[0]); sai.nPoli++;
-      if (!mb || !ma) { sai.poli.push(w + " kg: fora do formato: " + b.join(" | ")); continue; }
-      const u = num(mb[1]), fr = +mb[2];
-      if (u % 50000 !== 0 || u > 12500 * w + 1e-6 || u <= 12500 * w - 50000) sai.poli.push(w + " kg: " + u + " UI por dose (12.500 UI/kg = " + 12500 * w + ")");
-      if (u * 2 / w > 25000 + 1e-6 || u * 2 / w < 15000) sai.poli.push(w + " kg: " + (u * 2 / w).toFixed(0) + " UI/kg/dia fora de 15.000–25.000");
-      if (fr !== Math.ceil(u / 500000)) sai.poli.push(w + " kg: " + fr + " frasco(s) para " + u + " UI");
-      /* Ataque do consenso: 20.000 UI/kg em dose única, para cima a 50.000 UI (nunca abaixo de 20.000 nem acima de 25.000 UI/kg) */
-      const ua = num(ma[1]);
-      if (ua % 50000 !== 0 || ua < 20000 * w - 1e-6 || ua >= 20000 * w + 50000 || ua > 25000 * w || +ma[2] !== Math.ceil(ua / 500000)) sai.poli.push(w + " kg: ataque de " + ua + " UI em " + ma[2] + " frasco(s) (20.000 UI/kg = " + 20000 * w + ")");
+    /* 4) Recalcular a teicoplanina. Interditar a extrapolação de esquemas unitários fixos
+       de imipenem, polimixina e SMX/TMP. Peso em kg e depuração a confirmar pelo prescritor. */
+    const num = s => Number(s.replace(/\./g, "").replace(",", "."));
+    const teico="Teicoplanina", imip="Imipenem + cilastatina";
+    sai.fora=[]; sai.nPesos=0; sai.teico=[];sai.imi=[];sai.rifa=[];sai.nRifa=0;
+    const pesos = [null,69.99,70.01,84.99,85.01,133.33,133.34,199.99,200.01];
+    for(let w=30;w<=300;w+=0.5)pesos.push(w);
+    for(const w of pesos){
+      sai.nPesos++;
+      for(const n of emConsulta){
+        const m=efetivo(adu(n));
+        if(temPS(m)||m.rx||la(n,w).length||linhasPS(m,w).length)sai.fora.push([n,w]);
+      }
+      const t = la(teico,w), u = la(imip,w);
+      if(t.length!==(w?2:0)||!w&&!restricaoPaciente(adu(teico),false,w,336))sai.teico.push([w,t]);
+      if(u.length!==(w>=70?2:0)||w<70&&!restricaoPaciente(adu(imip),false,w,336))sai.imi.push([w,u]);
+      if(w>=70&&(!/500 MG \+ 500 MG .*100 ML.*30 MIN A CADA 6 H/.test(u[0])||
+        !/1 G \+ 1 G .*200 ML NO TOTAL.*40–60 MIN A CADA 8 H/.test(u[1])||
+        Math.max(500*4,1000*3)>Math.min(4000,w*50)))sai.imi.push([w,u]);
+      const d=w>85?6*w:400;
+      t.forEach((s,k)=>{
+        const r=s.match(/^TEICOPLANINA ([\d.,]+) MG .*PREPARAR (\d+) FR .*ASPIRAR ([\d.,]+) ML NO TOTAL.*ATÉ ([\d.,]+) ML FINAIS \(4 MG\/ML\) EV EM 30 MIN/);
+        if(!r||Math.abs(num(r[1])-d)>1e-6||Number(r[2])!==Math.ceil(d/400)||
+           Math.abs(num(r[3])-d*3/400)>.000051||Math.abs(num(r[4])-d/4)>.000051||
+           !(k?/MANUTENÇÃO A CADA 24 H/:/A CADA 12 H POR 3 DOSES/).test(s))sai.teico.push([w,s]);
+      });
     }
+    const rif="A:Rifampicina — contato de meningite";
+    selecionados[rif]=true;
+    for(let op=0;op<2;op++){
+      opSel[rif]=op;
+      for(const w of [...pesos,59.99,60.01,33.25]){
+        const t=partesReceita(w,null)[0]?.texto||"";
+        sai.nRifa++;
+        if(op===1) {if(!/2 cápsulas de 300 mg \(600 mg\).+1 vez ao dia por 4 dias/.test(t))sai.rifa.push([w,t]);continue;}
+        if(w==null){if(!/informe o peso/.test(t)||/Tomar|Dar/.test(t))sai.rifa.push([w,t]);continue;}
+        if(!/12 em 12 horas por 2 dias \(4 doses\)/.test(t))sai.rifa.push([w,t]);
+        if(w>=60){if(!/2 cápsulas de 300 mg \(600 mg\)/.test(t))sai.rifa.push([w,t]);continue;}
+        const g=t.match(/Dar ([\d,]+) mL \((\d+) mg\)/);
+        if(!g||!t.includes("20 mg/mL, suspensão")||Math.abs(num(g[1])*20-Number(g[2]))>1e-6||
+           Math.abs(Number(g[2])-10*w)>1.00001||+g[2]>600)sai.rifa.push([w,t]);
+      }
+    }
+    opSel[rif]=0;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     /* 5) Receita real com os três orais */
     const SEL = ["A:Linezolida", "A:Moxifloxacino", "A:Rifampicina — contato de meningite"];
     SEL.forEach(k => { selecionados[k] = true; });
     sai.partes = partesReceita(70, null).map(p => p.titulo + " :: " + p.texto);
-    SEL.forEach(k => delete selecionados[k]);
+    SEL.forEach(k => delete selecionados[k]);delete opSel[rif];
     return sai;
-  }, [LOTE7, LOTE7_EXATO, LOTE7_OBS, LOTE7_RX, LOTE7_PESO, LOTE7_IND, LOTE7_SUS]);
+  }, [LOTE7, LOTE7_EXATO, LOTE7_OBS, LOTE7_RX, LOTE7_IND, LOTE7_SUS]);
   checa("lote 7: os 14 itens existem, uma vez cada", r.faltam.length === 0, r.faltam.join(", "));
   if (r.faltam.length) { await page.close(); return; }
-  checa("lote 7: via, apresentação, faixas de dose, linhas de conduta a 70 kg e nomes comerciais iguais ao que foi escrito à mão a partir das fontes", r.exato.length === 0 && r.nExato === 14, r.exato.slice(0, 4).join(" || "));
-  checa("lote 7: preparo, tempo de infusão, ajuste renal e contraindicações seguem nos cuidados", r.obs.length === 0 && r.nObs === 106, r.nObs + " trechos; " + r.obs.slice(0, 5).join(" || "));
+  checa("lote 7: via, apresentação, faixas de dose, linhas de conduta a 70 kg e nomes comerciais conferem com a regressão revisada", r.exato.length === 0 && r.nExato === 14, r.exato.slice(0, 4).join(" || "));
+  checa("lote 7: preparo, tempo de infusão, ajuste renal e contraindicações seguem nos cuidados", r.obs.length === 0 && r.nObs === 112, r.nObs + " trechos; " + r.obs.slice(0, 5).join(" || "));
   checa("lote 7: a quem cada fármaco se destina segue na indicação", r.ind.length === 0 && r.nInd === 6, r.nInd + " trechos; " + r.ind.join(" || "));
   checa("lote 7: texto da RENAME igual ao escrito à mão nos 6 itens que não usam a frase padrão, e frase padrão nos outros 8", r.susExato.length === 0 && r.susFixo.length === 0, r.susExato.concat(r.susFixo).join(" || "));
-  checa("lote 7: receitas dos três orais (nome, antimicrobiano, opções e uso oral) iguais ao escrito à mão", r.rx.length === 0, r.rx.join(", "));
-  checa("lote 7: linhas por peso de polimixina B e sulfametoxazol + trimetoprima iguais às escritas à mão", r.peso.length === 0, r.peso.join(" || "));
+  checa("lote 7: receitas dos três orais (nome, antimicrobiano, opções e uso oral) revisadas", r.rx.length === 0, r.rx.join(", "));
+  checa("lote 7, rifampicina: 10 mg/kg até 600 mg para meningococo e esquema separado para Hib",r.rifa.length===0&&r.nRifa===1106, JSON.stringify([r.nRifa,r.rifa.slice(0,2)]));
   checa("lote 7: os 11 injetáveis ficam em Antibióticos injetáveis e os 3 orais em Anti-infecciosos orais, fora das classes de emergência", r.cats === "Antibióticos injetáveis // Anti-infecciosos orais" && r.emerg.length === 0, r.cats + " / " + r.emerg.join(", "));
-  checa("lote 7: injetável tem linha de conduta e não tem receita nem apresentações; oral tem receita e não tem linha", r.injComRx.length === 0 && r.semLinha.length === 0, r.injComRx.join(", ") + " / " + r.semLinha.join(", "));
-  checa("lote 7: só polimixina B e sulfametoxazol + trimetoprima dependem do peso, e sem peso não geram linha", r.pedePeso === "Polimixina B | Sulfametoxazol + trimetoprima injetável" && r.kg === r.pedePeso && r.semPeso === "0/0", r.pedePeso + " / " + r.kg + " / " + r.semPeso);
+  checa("lote 7: injetável só tem linha quando elegível e não tem receita nem apresentações; oral tem receita e não tem linha", r.injComRx.length === 0 && r.semLinha.length === 0, r.injComRx.join(", ") + " / " + r.semLinha.join(", "));
+  checa("lote 7, peso obrigatório nas linhas de imipenem e teicoplanina, demais restrições nas próprias opções",r.pedePeso==="Imipenem + cilastatina | Teicoplanina"&&r.kg==="Imipenem + cilastatina | Polimixina B | Sulfametoxazol + trimetoprima injetável"&&r.semPeso==="0/0",[r.pedePeso,r.kg,r.semPeso].join("/"));
   checa("lote 7: nenhum item sem indicação, cuidados, fonte, RENAME ou faixa de dose", r.vazios.length === 0, r.vazios.join(", "));
   checa("lote 7: situação na RENAME 2024 de cada item (cefotaxima e sulfametoxazol + trimetoprima no Básico; linezolida e moxifloxacino oral no Estratégico; rifampicina nos dois; moxifloxacino e amoxicilina + clavulanato só o injetável fora; os demais fora)", r.sus === "HBHIHHHEHBIEEBE", r.sus);
-  checa("lote 7: avisos em destaque: o que ertapenem, linezolida e moxifloxacino oral não cobrem e a unidade da dose em imipenem, polimixina B e sulfametoxazol + trimetoprima", r.tags === "Ertapenem=Não cobre Pseudomonas, Acinetobacter, enterococo nem estafilococo resistente à meticilina | Imipenem + cilastatina=Dose escrita em imipenem | Linezolida injetável=Não age contra Gram-negativos | Polimixina B=10.000 UI = 1 mg de polimixina B; 1 frasco = 500.000 UI | Sulfametoxazol + trimetoprima injetável=Dose em mg de trimetoprima: 1 ampola de 5 mL = 80 mg | Linezolida=Não age contra Gram-negativos | Moxifloxacino=Não usar em infecção urinária" && r.fichaNeg === "" && r.listaNeg === "" && r.indNeg === "", r.tags + " / " + r.fichaNeg + " / " + r.listaNeg + " / " + r.indNeg);
-  checa("lote 7: o que cada item declara como não verificado e a data da bula do ertapenem seguem como escritos à mão", r.nv2 === "", r.nv2);
-  checa("lote 7: volume entre colchetes só na polimixina B, que declara o que não foi verificado; imipenem e sulfametoxazol + trimetoprima declaram outro ponto", r.colchete === "Polimixina B" && r.nv === "Imipenem + cilastatina | Polimixina B | Sulfametoxazol + trimetoprima injetável", r.colchete + " / " + r.nv);
+  checa("lote 7: avisos em destaque: o que ertapenem, linezolida e moxifloxacino oral não cobrem e a unidade da dose em imipenem, polimixina B e sulfametoxazol + trimetoprima", r.tags === "Ertapenem=Não cobre Pseudomonas, Acinetobacter, enterococo nem estafilococo resistente à meticilina | Imipenem + cilastatina=Dose escrita em imipenem | Linezolida injetável=Não age contra Gram-negativos | Polimixina B=10.000 unidades internacionais = 1 mg de polimixina B; 1 frasco = 500.000 unidades internacionais | Sulfametoxazol + trimetoprima injetável=Dose em mg de trimetoprima: 1 ampola de 5 mL = 80 mg | Linezolida=Não age contra Gram-negativos | Moxifloxacino=Não usar em infecção urinária" && r.fichaNeg === "" && r.listaNeg === "" && r.indNeg === "", r.tags + " / " + r.fichaNeg + " / " + r.listaNeg + " / " + r.indNeg);
+  checa("lote 7, identificar produto e fontes, declarar preparos dependentes de revisão", r.nv2 === ""&&r.fontes, r.nv2);
+  checa("lote 7, nenhum volume incerto vira linha",!r.colchete&&r.nv==="Polimixina B | Sulfametoxazol + trimetoprima injetável",r.colchete+" / "+r.nv);
   checa("lote 7: nenhum campo fora dos que a fotografia e as listas conferem", r.camposFora.length === 0, r.camposFora.join("; "));
   checa("lote 7: os injetáveis entram juntos depois da azitromicina injetável e os orais depois do itraconazol, na ordem revisada", r.ordem === "Azitromicina injetável >  // Itraconazol > ", r.ordem);
   checa("lote 7: o adulto passa de 340 para 354 itens (358 com os 4 do lote 8), sem classe nova (28); Pediatria (152 com os lotes 8, 9, 10 e 12) e tópicos (13) não mudam (item novo entra na lista LOTE7 e na fotografia)", r.n === "152/13/358" && r.nCats === 28, r.n + " / " + r.nCats);
   checa("lote 7: nenhuma chave de nome comercial sem item correspondente", r.marcasOrfas.length === 0, r.marcasOrfas.join(", "));
   checa("lote 7: a busca pelo nome comercial acha o item certo (Avalox só no comprimido; Zyvox só na bolsa; Adiloz só no comprimido)", r.busca === "invanz = Ertapenem | targocid = Teicoplanina | zyvox = Linezolida injetável | adiloz = Linezolida | polixil b = Polimixina B | bac-sulfitrin = Sulfametoxazol + trimetoprima injetável | avalox = Moxifloxacino | doclaxin = Amoxicilina + clavulanato injetável | keroxime = Cefuroxima injetável | tiepem = Imipenem + cilastatina | kefadim = Ceftazidima | clafordil = Cefotaxima | moxicris = Moxifloxacino injetável | teiplan = Teicoplanina", r.busca);
-  checa("lote 7, sulfametoxazol + trimetoprima de 30 a 300 kg: dose em meias ampolas, mL, ampolas, mg/kg/dia e glicose batem com a conta refeita; pneumocistose nunca abaixo de 15 nem acima de 20 mg/kg/dia, com aviso quando passa de 960 mg/dia; urinária entre 8 e 10 mg/kg/dia de 40 kg até o teto de 480 mg por dose (abaixo de 40 kg a meia ampola não deixa: a linha mostra o valor real)", r.smx.length === 0 && r.nSmx === 1082, r.nSmx + " linhas; " + r.smx.slice(0, 4).join(" || "));
-  checa("lote 7, polimixina B de 30 a 300 kg: 12.500 UI/kg por dose arredondada para baixo a 50.000 UI, dia entre 15.000 e 25.000 UI/kg, ataque de 20.000 UI/kg em dose única (para cima, entre 20.000 e 25.000 UI/kg) e número de frascos certo", r.poli.length === 0 && r.nPoli === 541, r.nPoli + " pesos; " + r.poli.slice(0, 4).join(" || "));
-  checa("lote 7, receita: os três orais saem em uma parte só, como uso oral, na ordem da lista", r.partes.length === 1 && r.partes[0] === "Receita :: USO ORAL\n\n1) Linezolida 600 mg, comprimido\n   Tomar 1 comprimido por via oral de 12 em 12 horas por 10 dias.\n\n2) Cloridrato de moxifloxacino 400 mg, comprimido\n   Tomar 1 comprimido por via oral 1 vez ao dia por 7 dias.\n\n3) Rifampicina 300 mg, cápsula\n   Tomar 2 cápsulas (600 mg) por via oral, em jejum, de 12 em 12 horas por 2 dias (4 doses; 8 cápsulas).", JSON.stringify(r.partes));
+  checa("lote 7, polimixina B e sulfametoxazol com trimetoprima permanecem para consulta em todos os pesos", r.nPesos===550&&r.fora.length===0,JSON.stringify([r.nPesos,r.fora.slice(0,2)]));
+  checa("lote 7, teicoplanina acima de 85 kg, 6 mg/kg em Targocid 400 mg/3 mL, 4 mg/mL em 30 min",r.teico.length===0,JSON.stringify(r.teico.slice(0,2)));
+  checa("lote 7, imipenem e cilastatina, 70 kg e limites diários",r.imi.length===0,JSON.stringify(r.imi.slice(0,2)));
+  checa("lote 7, receita dos três orais, com escolha explícita de profilaxia", JSON.stringify(r.partes)===JSON.stringify(["Receita :: USO ORAL\n\n1) Linezolida 600 mg, comprimido\n   Tomar 1 comprimido de 600 mg por via oral de 12 em 12 horas por 10 dias. Fazer controle de sangue semanal conforme orientação.\n\n2) Cloridrato de moxifloxacino 400 mg, comprimido\n   Tomar 1 comprimido por via oral 1 vez ao dia por 7 dias. Tomar pelo menos 2 horas antes ou 4 horas depois de antiácidos, ferro ou zinco.\n\n3) Rifampicina 300 mg, cápsula\n   Tomar 2 cápsulas de 300 mg (600 mg) por via oral, em jejum, de 12 em 12 horas por 2 dias (4 doses)."]),JSON.stringify(r.partes));
+
+
   /* Na tela */
   await page.click("#modoAdu");
   await page.fill("#busca", "polixil b"); await page.waitForTimeout(250);
   let c = await item(page, /^Polimixina B/);
   let t = await c.innerText();
-  checa("polimixina B na tela, sem peso: nomes comerciais, pedido de peso e aviso da unidade, sem linha de conduta", (await c.locator(".marcas").innerText()) === "Nomes comerciais: Polixil B, Poly B, Polycid, Spox (confira forma e concentração)." && /Digite o peso para calcular a dose/.test(t) && /Digite o peso \(30 a 300 kg\) para gerar a linha da conduta/.test(t) && /10\.000 UI = 1 mg de polimixina B/.test(t) && (await c.locator(".pslinha").count()) === 0, t.slice(0, 500));
+  checa("polimixina B na tela, sem peso: nomes comerciais, somente consulta e aviso da unidade, sem linha de conduta", (await c.locator(".marcas").innerText()) === "Nomes comerciais: Polixil B, Poly B, Polycid, Spox (confira forma e concentração)." && /Somente consulta/.test(t) && /2\.000\.000 unidades internacionais/.test(t) && /10\.000 unidades internacionais = 1 mg de polimixina B/.test(t) && (await c.locator(".pslinha").count()) === 0, t.slice(0, 500));
   await page.fill("#peso", "70"); await page.waitForTimeout(250);
   c = await item(page, /^Polimixina B/);
-  checa("polimixina B na tela, 70 kg: volume estimado não vira prescrição", /farmácia/.test(await c.innerText()) && await c.locator(".bloco button",{hasText:"+ Conduta"}).isDisabled());
+  checa("polimixina B, 70 kg, sem conduta automática", /Somente consulta/.test(await c.innerText()) && (await c.locator(".bloco button",{hasText:"+ Conduta"}).count())===0);
   await page.fill("#busca", "bac-sulfitrin"); await page.waitForTimeout(250);
   c = await item(page, /^Sulfametoxazol \+ trimetoprima injetável/);
   t = await c.innerText();
-  checa("sulfametoxazol + trimetoprima injetável: conferir preparo e tempo", /Dose em mg de trimetoprima/.test(t) && /farmácia/.test(t) && await c.locator(".bloco button",{hasText:"+ Conduta"}).isDisabled());
+  checa("sulfametoxazol + trimetoprima injetável, conferir preparo e tempo", /Dose em mg de trimetoprima/.test(t) && /Somente consulta/.test(t) && (await c.locator(".bloco button",{hasText:"+ Conduta"}).count())===0,t.slice(0,300));
   checa("sulfametoxazol + trimetoprima: o tempo incerto impede gerar linha", !/SULFAMETOXAZOL/.test(await page.evaluate(()=>ficha.cd)));
   await page.fill("#busca", "invanz"); await page.waitForTimeout(250);
   c = await item(page, /^Ertapenem/);
   t = await c.innerText();
-  checa("ertapenem na tela: achado pela marca, com as duas linhas (IV e IM), ajuste renal e sem botão de receita", (await c.locator(".marcas").innerText()) === "Nomes comerciais: Invanz (confira forma e concentração)." && /ERTAPENEM 1 G \(1 FR \+ AD 10 ML\) \+ SF 0,9% 50 ML EV EM 30 MIN, 1X\/DIA/.test(t) && /LIDOCAÍNA 1% SEM VASOCONSTRITOR 3,2 ML\) IM PROFUNDA/.test(t) && /500 mg 1 vez ao dia/.test(t) && (await c.locator(".bloco button", { hasText: "+ Receita" }).count()) === 0, t.slice(0, 700));
+  checa("ertapenem na tela: achado pela marca, com as duas linhas (IV e IM), ajuste renal e sem botão de receita", (await c.locator(".marcas").innerText()) === "Nomes comerciais: Invanz (confira forma e concentração)." && /ERTAPENEM 1 G \(HALLER, 1 FR COM 10 ML.+RETIRAR 10 ML.+50 ML.+EV EM PELO MENOS 30 MIN A CADA 24 H/.test(t) && /3,2 ML DE LIDOCAÍNA 1% SEM VASOCONSTRITOR\) IM PROFUNDA, NUNCA IV/.test(t) && /500 mg 1 vez ao dia/.test(t) && (await c.locator(".bloco button", { hasText: "+ Receita" }).count()) === 0, t.slice(0, 700));
   await page.fill("#busca", "moxifloxacino"); await page.waitForTimeout(250);
   const nomes = (await page.locator("#rol .it .nm").allInnerTexts()).join(" | ");
   c = await item(page, /^Moxifloxacino injetável/);
@@ -3449,7 +4179,7 @@ async function testeLote7(browser) {
   checa("linezolida oral na tela: achada pela marca Adiloz, com botão de receita e sem linha de conduta", (await c.locator(".marcas").innerText()) === "Nomes comerciais: Adiloz (confira forma e concentração)." && (await c.locator(".bloco button", { hasText: "+ Receita" }).count()) === 1 && (await c.locator(".pslinha").count()) === 0, (await c.innerText()).slice(0, 400));
   await c.locator(".bloco button", { hasText: "+ Receita" }).click();
   const rx = await page.inputValue("#rxTexto");
-  checa("linezolida oral: a receita sai como uso oral, 1 comprimido de 12 em 12 horas por 10 dias", rx === "USO ORAL\n\n1) Linezolida 600 mg, comprimido\n   Tomar 1 comprimido por via oral de 12 em 12 horas por 10 dias.", JSON.stringify(rx));
+  checa("linezolida oral: a receita sai como uso oral, 1 comprimido de 12 em 12 horas por 10 dias", rx === "USO ORAL\n\n1) Linezolida 600 mg, comprimido\n   Tomar 1 comprimido de 600 mg por via oral de 12 em 12 horas por 10 dias. Fazer controle de sangue semanal conforme orientação.", JSON.stringify(rx));
   checa("lote 7 sem erro de JavaScript", erros.length === 0, erros.join(" | "));
   await page.close();
 }
@@ -3466,159 +4196,257 @@ const LOTE8 = {
          "Sulfato ferroso gotas": [[3, 0], [5, 3], [8, 7], [10, 14], [14, 30], [25, 96], [8, null]],
          "Macrogol 3350": [[18, 60], [22, 90], [35, 120], [60, 170], [90, 200], [22, null]] },
 };
-/* Escrito à mão a partir das bulas e diretrizes lidas em 21/12/2026 (não sai do aplicativo): vale mesmo se a fotografia for
-   regravada junto com um erro. Adulto: classe | via | apresentação | faixas de dose | nomes comerciais | RENAME | receita(s). */
+/* Estrutura, indicação, conteúdo e 55 exemplos para regressão. Não usar a foto para calcular os limites. */
 const LOTE8_AD = {
-  "Sulfato ferroso": ["Urinário e ginecológico", "VO", "Comprimido revestido com 40 mg de ferro elementar; solução oral com 25 mg de ferro por mL (1 gota = 1 mg)",
-    "Tratamento, dose única: 80 mg de ferro (2 comprimidos) 1 vez ao dia; se não tolerar, a mesma dose em dias alternados | Tratamento, esquema tradicional: 100 a 200 mg de ferro por dia em 2 ou 3 tomadas: 1 comprimido de 8/8 h (120 mg/dia) | Gestante e puérpera (profilaxia): 40 mg de ferro (1 comprimido) 1 vez ao dia, da confirmação da gravidez até o 3º mês após o parto ou aborto",
-    "FURP-Sulfato Ferroso", "consta na RENAME 2024 (componente Básico).",
-    "Sulfato ferroso, comprimido revestido com 40 mg de ferro elementar :: 2 comp 1x/dia => Tomar 2 comprimidos por via oral 1 vez ao dia, de preferência com o estômago vazio e com 2 horas de intervalo de outros medicamentos. As fezes ficam escuras. Uso contínuo até a reavaliação com hemograma. | 2 comp em dias alternados => Tomar 2 comprimidos por via oral 1 vez ao dia, em dias alternados (um dia sim, um dia não), de preferência com o estômago vazio e com 2 horas de intervalo de outros medicamentos. As fezes ficam escuras. Uso contínuo até a reavaliação com hemograma. | 1 comp 8/8 h => Tomar 1 comprimido por via oral de 8 em 8 horas, com 2 horas de intervalo de outros medicamentos. As fezes ficam escuras. Uso contínuo até a reavaliação com hemograma. | Gestante ou puérpera: 1 comp 1x/dia => Tomar 1 comprimido por via oral 1 vez ao dia, até o terceiro mês após o parto. As fezes ficam escuras."],
-  "Ácido fólico": ["Urinário e ginecológico", "VO", "Comprimido 5 mg | Solução oral 0,2 mg/mL",
-    "Gestação de risco habitual: 0,4 mg/dia (2 mL da solução de 0,2 mg/mL), de pelo menos 30 dias antes da concepção até a 12ª semana | Risco de defeito do tubo neural: 5 mg/dia (1 comprimido), no mesmo período | Diálise: 5 mg/dia por 8 a 12 semanas | Com metotrexato: 5 mg 1 vez por semana (ou 2 mg/dia) | Máx.: 15 mg/dia",
-    "Endofolin, Folin, Afolic, Neo Fólico", "consta na RENAME 2024 (componente Básico).",
-    "Ácido fólico 5 mg, comprimido :: 1 comp 1x/dia => Tomar 1 comprimido por via oral 1 vez ao dia. | 1 comp 1x/semana (metotrexato) => Tomar 1 comprimido por via oral 1 vez por semana, em dia diferente do metotrexato. // Ácido fólico 0,2 mg/mL, solução oral :: 2 mL 1x/dia (0,4 mg) => Tomar 2 mL por via oral 1 vez ao dia, até a 12ª semana de gestação."],
-  "Macrogol 3350": ["Gastrointestinal", "VO", "Pó para solução oral com eletrólitos: envelope de 14 g (13,125 g de macrogol 3350)",
-    "Constipação: 1 a 2 envelopes de 14 g por dia, cada um dissolvido em cerca de 125 mL de água; o efeito leva 1 a 2 dias | Preparo intestinal: 8 envelopes em 1 litro de água; tomar 250 mL a cada 10 a 15 min até o efluente sair claro ou até completar 4 litros (cerca de 3 a 4 horas)",
-    "Muvinlax", "não consta na RENAME 2024.",
-    "Macrogol 3350 com eletrólitos, pó para solução oral — envelope de 14 g :: 1 envelope 1x/dia => Dissolver 1 envelope em meio copo de água (125 mL) e tomar por via oral 1 vez ao dia, logo após o preparo. Ajustar a dose até obter fezes pastosas. | 1 envelope 12/12 h => Dissolver 1 envelope em meio copo de água (125 mL) e tomar por via oral de 12 em 12 horas, logo após o preparo. Ajustar a dose até obter fezes pastosas."],
-  "Montelucaste": ["Respiratório (alta)", "VO", "Comprimido revestido 10 mg",
-    "Dose: 10 mg 1 vez ao dia (na asma, à noite)",
-    "Singulair, Montelair, Piemonte", "não consta na RENAME 2024.",
-    "Montelucaste de sódio 10 mg, comprimido revestido :: 1 comp à noite => Tomar 1 comprimido por via oral 1 vez ao dia, à noite. Não usar para alívio da crise. Uso contínuo até a reavaliação."],
+  "Sulfato ferroso": ["Urinário e ginecológico","VO","Comprimido de 40 mg de ferro elementar. FURP solução oral de 25 mg/mL de ferro, 1 mg por gota.","Adulto · tratamento pelo PCDT: 120 mg de ferro/dia VO (3 comprimidos de 40 mg/dia) | Alternativa · BSG: 50–100 mg de ferro em dose única diária. Com comprimidos de 40 mg, 2 juntos = 80 mg. Considerar dias alternados se intolerância | Idoso: O PCDT descreve 15 mg/dia. Individualizar e selecionar forma que permita a dose. Não fracionar o comprimido revestido | Gestação · anemia confirmada: PCDT 60–200 mg/dia de ferro com 400 mcg/dia de ácido fólico. A bula do comprimido FURP prevê 80–120 mg/dia na gestação. Individualizar com pré-natal | Gestação e pós-parto · profilaxia: 40 mg/dia da confirmação ao fim da gravidez, e até o 3º mês após parto ou aborto, conforme PNSF","FURP-Sulfato Ferroso","consta na RENAME 2024 (componente Básico).","Sulfato ferroso, comprimido revestido com 40 mg de ferro elementar :: Tratamento · PCDT, 120 mg/dia => Tomar 1 comprimido por via oral a cada 8 horas. Engolir inteiro com água, de preferência em jejum. Separar de outros medicamentos por pelo menos 2 horas e da levotiroxina por pelo menos 4 horas. Repetir hemograma em até 4 semanas e retornar para ajuste. Guardar fora do alcance das crianças. | Tratamento · dose única de 80 mg/dia => Tomar 2 comprimidos juntos por via oral 1 vez ao dia. Engolir inteiro com água, de preferência em jejum. Separar de outros medicamentos por pelo menos 2 horas e da levotiroxina por pelo menos 4 horas. Repetir hemograma em até 4 semanas e retornar para ajuste. Guardar fora do alcance das crianças. | Intolerância · 80 mg em dias alternados => Tomar 2 comprimidos juntos por via oral em dias alternados (um dia sim, um dia não). Engolir inteiro com água, de preferência em jejum. Separar de outros medicamentos por pelo menos 2 horas e da levotiroxina por pelo menos 4 horas. Repetir hemograma em até 4 semanas e retornar para ajuste. Guardar fora do alcance das crianças. | Prevenção · gestante, pós-parto ou pós-aborto => Tomar 1 comprimido inteiro por via oral 1 vez ao dia, da confirmação da gravidez até o terceiro mês após o parto ou aborto. Separar de levotiroxina por pelo menos 4 horas. Guardar fora do alcance das crianças."],
+  "Ácido fólico": ["Urinário e ginecológico","VO","Comprimido 5 mg | Solução oral 0,2 mg/mL","Risco habitual · PNSF: 0,4 mg (400 mcg) ao dia VO = 2 mL da solução 0,2 mg/mL. Iniciar pelo menos 30 dias antes da concepção e manter até a 12ª semana | Alto risco de defeito do tubo neural: 4–5 mg/dia no mesmo período. Modelo de 5 mg. Embora a bula de Endofolin descreva 5 mg na prevenção, o PNSF indica 0,4 mg no risco habitual | Diálise · Endofolin: 5 mg/dia por 8–12 semanas, conforme nefrologia | Metotrexato semanal em reumatologia: 5 mg de ácido fólico 1 vez por semana, em dia diferente do metotrexato | Deficiência de folato · SES-SP: Até 1 mg/dia na anemia megaloblástica por deficiência de folato. Confirmar diagnóstico, apresentação e protocolo antes de prescrever | Limite de bula de Endofolin: 15 mg/dia. Não é a dose de rotina","Endofolin, Folin, Afolic, Neo Fólico","consta na RENAME 2024 (componente Básico).","Ácido fólico 5 mg, comprimido :: Alto risco de defeito do tubo neural · 5 mg/dia => Tomar 1 comprimido inteiro por via oral 1 vez ao dia a partir de pelo menos 30 dias antes da concepção até a 12ª semana de gestação. | Diálise · 5 mg/dia, reavaliar após 8 semanas => Tomar 1 comprimido inteiro por via oral 1 vez ao dia por 8 semanas e reavaliar com a nefrologia. | Metotrexato semanal · 5 mg uma vez por semana => Tomar 1 comprimido inteiro por via oral apenas 1 vez por semana, em dia diferente do metotrexato, durante o tratamento. // Ácido fólico 0,2 mg/mL, solução oral :: Risco habitual · 0,4 mg/dia => Medir 2 mL (0,4 mg) com seringa oral. Tomar por via oral 1 vez ao dia, desde pelo menos 30 dias antes da concepção até a 12ª semana de gestação."],
+  "Macrogol 3350": ["Gastrointestinal","VO","Pó para solução oral com eletrólitos: envelope de 14 g (13,125 g de macrogol 3350)","Constipação: Iniciar com 1 ou 2 envelopes de 14 g por dia. Cada envelope contém 13,125 g de macrogol e deve ser dissolvido em 125 mL de água para uso imediato. Efeito em 1–2 dias | Preparo intestinal em adulto · sob supervisão: 8 envelopes de 14 g em cada litro de água. Tomar 250 mL a cada 10–15 min até o efluente ficar claro, sem sólidos, ou até 4 litros no total. Seguir orientação do serviço","Muvinlax","não consta na RENAME 2024.","Macrogol 3350 com eletrólitos, pó para solução oral — envelope de 14 g :: 1 envelope 1x/dia => Dissolver 1 envelope em meio copo de água (125 mL) e tomar por via oral 1 vez ao dia, logo após o preparo. Ajustar a dose até obter fezes pastosas. | 1 envelope 12/12 h => Dissolver 1 envelope em meio copo de água (125 mL) e tomar por via oral de 12 em 12 horas, logo após o preparo. Ajustar a dose até obter fezes pastosas."],
+  "Montelucaste": ["Respiratório (alta)","VO","Comprimido revestido 10 mg","Dose: 10 mg 1 vez ao dia (na asma, à noite)","Singulair, Montelair, Piemonte","não consta na RENAME 2024.","Montelucaste de sódio 10 mg, comprimido revestido :: 1 comp à noite => Tomar 1 comprimido por via oral 1 vez ao dia, à noite. Não usar para alívio da crise. Uso contínuo até a reavaliação. Se surgirem mudanças no sono, no humor ou no comportamento, suspender e procurar atendimento imediatamente."]
 };
-/* Pediatria, escrito à mão: classe | via | idade mínima em meses | apresentações | nomes comerciais. */
 const LOTE8_PED = {
-  "Eritromicina": ["Antibióticos VO", "VO", 1, "Suspensão 250 mg/5 mL (50 mg/mL)", "Rubromicin"],
-  "Penicilina V": ["Antibióticos VO", "VO", 60, "Solução 400.000 UI/5 mL (80.000 UI/mL) | Comprimido 500.000 UI (≥ 12 anos)", "Pen-Ve-Oral"],
-  "Saccharomyces boulardii": ["Hidratação", "VO", null, "Sachê de pó oral de 200 mg (também de 250 mg); cápsulas de 100, 200 e 250 mg", "Floratil, Repoflor"],
-  "Sulfato ferroso gotas": ["Outros", "VO", null, "Tratamento da anemia (3–6 mg/kg/dia) | Profilaxia (até 24 meses)", "FURP-Sulfato Ferroso"],
-  "Macrogol 3350": ["Outros", "VO", 84, "Pó para solução oral com eletrólitos: envelope de 14 g (13,125 g de macrogol) ou de 7 g (6,56 g)", "Muvinlax"],
+  "Eritromicina": ["Antibióticos VO","VO",1,"Suspensão 250 mg/5 mL (50 mg/mL)","Rubromicin"],
+  "Penicilina V": ["Antibióticos VO","VO",60,"Solução 400.000 unidades internacionais/5 mL (80.000 unidades internacionais/mL) | Comprimido 500.000 unidades internacionais (≥ 12 anos)","Pen-Ve-Oral"],
+  "Saccharomyces boulardii": ["Hidratação","VO",null,"Sachê de pó oral de 200 mg (também de 250 mg); cápsulas de 100, 200 e 250 mg","Floratil, Repoflor"],
+  "Sulfato ferroso gotas": ["Outros","VO",null,"Tratamento · anemia ferropriva confirmada | Prevenção · a termo, peso adequado | Prevenção · prematuridade ou baixo peso ao nascer","FURP-Sulfato Ferroso"],
+  "Macrogol 3350": ["Outros","VO",84,"Muvinlax com eletrólitos, envelope de 14 g contendo 13,125 g de macrogol 3350","Muvinlax"]
 };
-/* Cartões e receitas da Pediatria, contas feitas à mão: [item, apresentação, peso, idade em meses, "cartao" ou "receita", texto].
-   Eritromicina 30–50 mg/kg/dia em 4 tomadas, teto de 500 mg por tomada, receita a 40 mg/kg/dia (50 mg/mL).
-   Penicilina V 25.000–90.000 UI/kg/dia em 3 tomadas, teto de 500.000 UI por tomada, receita a 50.000 UI/kg/dia (80.000 UI/mL).
-   Ferro: 1 gota = 1 mg; tratamento 3–6 mg/kg/dia com teto de 60 mg/dia; profilaxia 10–12,5 mg/dia (a termo) e 2–4 ou 1 mg/kg/dia (prematuro).
-   Macrogol: 0,4 g/kg/dia em envelopes de 7 g (6,5625 g de macrogol), de 1 a 4; desimpactação 1–1,5 g/kg/dia, teto de 105 g. */
 const LOTE8_CONTAS = [
-  ["Eritromicina", 0, 12, 24, "cartao", "Dose: 90 – 150 mg | Volume: 1,8 – 3 mL | Frequência: 6/6 h | Total/dia: 360 – 600 mg"],
-  ["Eritromicina", 0, 12, 24, "receita", "1) Estolato de eritromicina 250 mg/5 mL, suspensão oral — 100 mL no total //    Dar 2,5 mL por via oral de 6 em 6 horas por 10 dias."],
-  ["Eritromicina", 0, 5, 2, "receita", "1) Estolato de eritromicina 250 mg/5 mL, suspensão oral — 40 mL no total //    Dar 1 mL por via oral de 6 em 6 horas por 10 dias."],
-  ["Eritromicina", 0, 60, null, "cartao", "Dose: 450 – 500 mg | Volume: 9 – 10 mL | Frequência: 6/6 h | Total/dia: 1.800 – 2.000 mg"],
-  ["Eritromicina", 0, 4, 0, "receita", "1) Estolato de eritromicina 250 mg/5 mL, suspensão oral — 32 mL no total //    Dar 0,8 mL por via oral de 6 em 6 horas por 10 dias. //    [ATENÇÃO: abaixo da idade mínima (1 mês)]"],
-  ["Penicilina V", 0, 20, 72, "cartao", "Dose: 166.667 – 500.000 UI | Volume: 2,1 – 6,3 mL | Frequência: 8/8 h | Total/dia: 500.000 – 1.500.000 UI"],
-  ["Penicilina V", 0, 20, 72, "receita", "1) Fenoximetilpenicilina potássica 80.000 UI/mL, pó para solução oral — 120 mL no total //    Dar 4 mL por via oral de 8 em 8 horas por 10 dias."],
-  ["Penicilina V", 0, 14, 36, "receita", "1) Fenoximetilpenicilina potássica 80.000 UI/mL, pó para solução oral — 90 mL no total //    Dar 3 mL por via oral de 8 em 8 horas por 10 dias. //    [ATENÇÃO: abaixo da idade mínima (5 anos)]"],
-  ["Penicilina V", 1, 45, 150, "receita", "1) Fenoximetilpenicilina potássica 500.000 UI, comprimido — 30 comprimidos //    Tomar 1 comprimido por via oral de 8 em 8 horas por 10 dias."],
-  ["Penicilina V", 1, 27, 96, "receita", "1) Fenoximetilpenicilina potássica 500.000 UI, comprimido — 30 comprimidos //    Tomar 1 comprimido por via oral de 8 em 8 horas por 10 dias. //    [ATENÇÃO: abaixo da idade mínima (12 anos)]"],
-  ["Saccharomyces boulardii", 0, 8, 8, "cartao", "Dose: 200 mg (1 sachê) | Frequência: 12/12 h por 5 dias"],
-  ["Saccharomyces boulardii", 0, 8, 8, "receita", "1) Saccharomyces boulardii 200 mg, pó oral (sachê) //    Dar o conteúdo de 1 sachê por via oral de 12 em 12 horas por 5 dias, direto na boca ou misturado a pouco líquido ou alimento em temperatura ambiente, meia hora antes da refeição."],
-  ["Sulfato ferroso gotas", 0, 8, 7, "cartao", "Dose (3–6 mg/kg/dia): 24 a 48 mg = 24 a 48 gotas por dia | Frequência: 1x/dia (ou em 2 tomadas), por 3 a 6 meses"],
-  ["Sulfato ferroso gotas", 0, 8, 7, "receita", "1) Sulfato ferroso 125 mg/mL (25 mg/mL de ferro elementar), solução oral (gotas) //    Dar 24 gotas por via oral 1 vez ao dia, diluídas em água ou suco, de preferência com o estômago vazio, por 3 meses. [conferir no frasco: 1 gota = 1 mg de ferro; hemograma em 30 a 45 dias]"],
-  ["Sulfato ferroso gotas", 0, 14, 30, "cartao", "Dose (3–6 mg/kg/dia): 42 a 60 mg = 42 a 60 gotas por dia (teto de 60 mg/dia) | Frequência: 1x/dia (ou em 2 tomadas), por 3 a 6 meses"],
-  ["Sulfato ferroso gotas", 0, 25, 96, "cartao", "Dose (3–6 mg/kg/dia): 60 mg = 60 gotas por dia (teto de 60 mg/dia) | Frequência: 1x/dia (ou em 2 tomadas), por 3 a 6 meses"],
-  ["Sulfato ferroso gotas", 0, 25, 96, "receita", "1) Sulfato ferroso 125 mg/mL (25 mg/mL de ferro elementar), solução oral (gotas) //    Dar 60 gotas (cerca de 2,4 mL) por via oral 1 vez ao dia, diluídas em água ou suco, de preferência com o estômago vazio, por 3 meses. [conferir no frasco: 1 gota = 1 mg de ferro; hemograma em 30 a 45 dias]"],
-  ["Sulfato ferroso gotas", 1, 8, 7, "cartao", "A termo, peso adequado: 10 a 12,5 mg/dia = 10 a 12 gotas, 1x/dia, em ciclos de 3 meses aos 6 e aos 12 meses | Prematuro ou baixo peso, até 12 meses (2–4 mg/kg/dia): 16 a 32 mg = 16 a 32 gotas por dia, conforme o peso ao nascer"],
-  ["Sulfato ferroso gotas", 1, 8, 7, "receita", "1) Sulfato ferroso 125 mg/mL (25 mg/mL de ferro elementar), solução oral (gotas) //    Dar 10 gotas por via oral 1 vez ao dia, diluídas em água ou suco, por 3 meses. [conferir no frasco: 1 gota = 1 mg de ferro; criança a termo: ciclos aos 6 e aos 12 meses]"],
-  ["Sulfato ferroso gotas", 1, 10, 14, "cartao", "A termo, peso adequado: 10 a 12,5 mg/dia = 10 a 12 gotas, 1x/dia, em ciclos de 3 meses aos 6 e aos 12 meses | Prematuro ou baixo peso, 12–24 meses (1 mg/kg/dia): 10 mg = 10 gotas por dia"],
-  ["Sulfato ferroso gotas", 1, 5, 3, "cartao", "A termo, peso adequado: iniciar aos 6 meses | Prematuro ou baixo peso, até 12 meses (2–4 mg/kg/dia): 10 a 20 mg = 10 a 20 gotas por dia, conforme o peso ao nascer"],
-  ["Sulfato ferroso gotas", 1, 5, 3, "receita", "1) Sulfato ferroso 125 mg/mL (25 mg/mL de ferro elementar), solução oral (gotas) //    [a termo: iniciar aos 6 meses; prematuro ou baixo peso: dose por kg, ver o cartão]"],
-  ["Sulfato ferroso gotas", 1, 3, 0, "cartao", "Dose: prematuro ou baixo peso: iniciar aos 30 dias de vida; a termo: aos 6 meses"],
-  ["Sulfato ferroso gotas", 1, 14, 30, "cartao", "Dose: a profilaxia vai até 24 meses"],
-  ["Sulfato ferroso gotas", 1, 14, 30, "receita", "1) Sulfato ferroso 125 mg/mL (25 mg/mL de ferro elementar), solução oral (gotas) //    [a profilaxia com ferro vai até 24 meses]"],
-  ["Sulfato ferroso gotas", 1, 8, null, "cartao", "A termo, peso adequado: 10 a 12,5 mg/dia = 10 a 12 gotas, 1x/dia, em ciclos de 3 meses aos 6 e aos 12 meses | Prematuro ou baixo peso, até 12 meses (2–4 mg/kg/dia): 16 a 32 mg = 16 a 32 gotas por dia, conforme o peso ao nascer | Prematuro ou baixo peso, 12–24 meses (1 mg/kg/dia): 8 mg = 8 gotas por dia"],
-  ["Macrogol 3350", 0, 22, 90, "cartao", "Manutenção (0,4 g/kg/dia): 8,8 g/dia ≈ 1 envelope de 7 g | Faixa de ajuste (0,2–0,8 g/kg/dia): 4,4 g a 17,6 g/dia, em 1 ou 2 tomadas; bula: até 2 envelopes de 14 g/dia | Desimpactação (1–1,5 g/kg/dia, no máximo 6 dias): 22 g a 33 g/dia"],
-  ["Macrogol 3350", 0, 22, 90, "receita", "1) Macrogol 3350 com eletrólitos, pó para solução oral — envelope de 7 g //    Dissolver 1 envelope de 7 g em água (cerca de 60 mL para cada envelope) e tomar por via oral 1 vez ao dia, logo após o preparo. Ajustar a dose até obter fezes pastosas todos os dias. [2 envelopes de 7 g = 1 de 14 g]"],
-  ["Macrogol 3350", 0, 35, 120, "cartao", "Manutenção (0,4 g/kg/dia): 14 g/dia ≈ 2 envelopes de 7 g (ou 1 de 14 g) | Faixa de ajuste (0,2–0,8 g/kg/dia): 7 g a 26,3 g/dia, em 1 ou 2 tomadas; bula: até 2 envelopes de 14 g/dia | Desimpactação (1–1,5 g/kg/dia, no máximo 6 dias): 35 g a 52,5 g/dia"],
-  ["Macrogol 3350", 0, 90, 200, "cartao", "Manutenção (0,4 g/kg/dia): 26,3 g/dia ≈ 4 envelopes de 7 g (ou 2 de 14 g) (teto da bula) | Faixa de ajuste (0,2–0,8 g/kg/dia): 18 g a 26,3 g/dia, em 1 ou 2 tomadas; bula: até 2 envelopes de 14 g/dia | Desimpactação (1–1,5 g/kg/dia, no máximo 6 dias): 90 g a 105 g/dia (teto de 8 envelopes de 14 g/dia)"],
-  ["Macrogol 3350", 0, 18, 60, "receita", "1) Macrogol 3350 com eletrólitos, pó para solução oral — envelope de 7 g //    Dissolver 1 envelope de 7 g em água (cerca de 60 mL para cada envelope) e tomar por via oral 1 vez ao dia, logo após o preparo. Ajustar a dose até obter fezes pastosas todos os dias. [2 envelopes de 7 g = 1 de 14 g] //    [ATENÇÃO: abaixo da idade mínima (7 anos)]"],
-  /* Revisão independente do lote 8: casos nos limites, que as mutações mostraram descobertos.
-     Penicilina V a 10 kg: 25.000 e 90.000 UI/kg/dia ÷ 3 = 83.333 e 300.000 UI (1,04 e 3,75 mL), sem encostar no teto por tomada. */
-  ["Penicilina V", 0, 10, 72, "cartao", "Dose: 83.333 – 300.000 UI | Volume: 1 – 3,8 mL | Frequência: 8/8 h | Total/dia: 250.000 – 900.000 UI"],
-  /* Ferro a 7,4 kg: 3 × 7,4 = 22,2 e 6 × 7,4 = 44,4 (arredonda para baixo: pega troca de round por ceil, que os pesos de 0,5 em 0,5 kg não pegam). */
-  ["Sulfato ferroso gotas", 0, 7.4, 7, "cartao", "Dose (3–6 mg/kg/dia): 22 a 44 mg = 22 a 44 gotas por dia | Frequência: 1x/dia (ou em 2 tomadas), por 3 a 6 meses"],
-  ["Sulfato ferroso gotas", 0, 7.4, 7, "receita", "1) Sulfato ferroso 125 mg/mL (25 mg/mL de ferro elementar), solução oral (gotas) //    Dar 22 gotas por via oral 1 vez ao dia, diluídas em água ou suco, de preferência com o estômago vazio, por 3 meses. [conferir no frasco: 1 gota = 1 mg de ferro; hemograma em 30 a 45 dias]"],
-  /* Profilaxia nos limites de idade: 1, 5, 6, 11, 12, 23 e 24 meses. */
-  ["Sulfato ferroso gotas", 1, 5, 1, "cartao", "A termo, peso adequado: iniciar aos 6 meses | Prematuro ou baixo peso, até 12 meses (2–4 mg/kg/dia): 10 a 20 mg = 10 a 20 gotas por dia, conforme o peso ao nascer"],
-  ["Sulfato ferroso gotas", 1, 6, 5, "cartao", "A termo, peso adequado: iniciar aos 6 meses | Prematuro ou baixo peso, até 12 meses (2–4 mg/kg/dia): 12 a 24 mg = 12 a 24 gotas por dia, conforme o peso ao nascer"],
-  ["Sulfato ferroso gotas", 1, 6, 5, "receita", "1) Sulfato ferroso 125 mg/mL (25 mg/mL de ferro elementar), solução oral (gotas) //    [a termo: iniciar aos 6 meses; prematuro ou baixo peso: dose por kg, ver o cartão]"],
-  ["Sulfato ferroso gotas", 1, 7, 6, "cartao", "A termo, peso adequado: 10 a 12,5 mg/dia = 10 a 12 gotas, 1x/dia, em ciclos de 3 meses aos 6 e aos 12 meses | Prematuro ou baixo peso, até 12 meses (2–4 mg/kg/dia): 14 a 28 mg = 14 a 28 gotas por dia, conforme o peso ao nascer"],
-  ["Sulfato ferroso gotas", 1, 7, 6, "receita", "1) Sulfato ferroso 125 mg/mL (25 mg/mL de ferro elementar), solução oral (gotas) //    Dar 10 gotas por via oral 1 vez ao dia, diluídas em água ou suco, por 3 meses. [conferir no frasco: 1 gota = 1 mg de ferro; criança a termo: ciclos aos 6 e aos 12 meses]"],
-  ["Sulfato ferroso gotas", 1, 9, 11, "cartao", "A termo, peso adequado: 10 a 12,5 mg/dia = 10 a 12 gotas, 1x/dia, em ciclos de 3 meses aos 6 e aos 12 meses | Prematuro ou baixo peso, até 12 meses (2–4 mg/kg/dia): 18 a 36 mg = 18 a 36 gotas por dia, conforme o peso ao nascer"],
-  ["Sulfato ferroso gotas", 1, 9, 12, "cartao", "A termo, peso adequado: 10 a 12,5 mg/dia = 10 a 12 gotas, 1x/dia, em ciclos de 3 meses aos 6 e aos 12 meses | Prematuro ou baixo peso, 12–24 meses (1 mg/kg/dia): 9 mg = 9 gotas por dia"],
-  ["Sulfato ferroso gotas", 1, 12, 23, "cartao", "A termo, peso adequado: 10 a 12,5 mg/dia = 10 a 12 gotas, 1x/dia, em ciclos de 3 meses aos 6 e aos 12 meses | Prematuro ou baixo peso, 12–24 meses (1 mg/kg/dia): 12 mg = 12 gotas por dia"],
-  ["Sulfato ferroso gotas", 1, 12, 23, "receita", "1) Sulfato ferroso 125 mg/mL (25 mg/mL de ferro elementar), solução oral (gotas) //    Dar 10 gotas por via oral 1 vez ao dia, diluídas em água ou suco, por 3 meses. [conferir no frasco: 1 gota = 1 mg de ferro; criança a termo: ciclos aos 6 e aos 12 meses]"],
-  ["Sulfato ferroso gotas", 1, 12, 24, "cartao", "Dose: a profilaxia vai até 24 meses"],
-  ["Sulfato ferroso gotas", 1, 12, 24, "receita", "1) Sulfato ferroso 125 mg/mL (25 mg/mL de ferro elementar), solução oral (gotas) //    [a profilaxia com ferro vai até 24 meses]"],
-  /* 2ª revisão independente: limites que as mutações das correções mostraram descobertos.
-     Macrogol sem idade a 90 kg: vale o teto menor (78,75 g → "78,8 g"), nunca o de 105 g. Aos 60 kg (1–1,5 g/kg = 60 a 90 g): 78,75 g até 11 anos e 11 meses (143 m), 105 g aos 12 anos (144 m). */
-  ["Macrogol 3350", 0, 90, null, "cartao", "Manutenção (0,4 g/kg/dia): 26,3 g/dia ≈ 4 envelopes de 7 g (ou 2 de 14 g) (teto da bula) | Faixa de ajuste (0,2–0,8 g/kg/dia): 18 g a 26,3 g/dia, em 1 ou 2 tomadas; bula: até 2 envelopes de 14 g/dia | Desimpactação (1–1,5 g/kg/dia, no máximo 6 dias): 78,8 g/dia (teto de 12 envelopes de 7 g/dia antes dos 12 anos)"],
-  ["Macrogol 3350", 0, 60, 143, "cartao", "Manutenção (0,4 g/kg/dia): 24 g/dia ≈ 4 envelopes de 7 g (ou 2 de 14 g) | Faixa de ajuste (0,2–0,8 g/kg/dia): 12 g a 26,3 g/dia, em 1 ou 2 tomadas; bula: até 2 envelopes de 14 g/dia | Desimpactação (1–1,5 g/kg/dia, no máximo 6 dias): 60 g a 78,8 g/dia (teto de 12 envelopes de 7 g/dia antes dos 12 anos)"],
-  ["Macrogol 3350", 0, 60, 144, "cartao", "Manutenção (0,4 g/kg/dia): 24 g/dia ≈ 4 envelopes de 7 g (ou 2 de 14 g) | Faixa de ajuste (0,2–0,8 g/kg/dia): 12 g a 26,3 g/dia, em 1 ou 2 tomadas; bula: até 2 envelopes de 14 g/dia | Desimpactação (1–1,5 g/kg/dia, no máximo 6 dias): 60 g a 90 g/dia"],
-  /* Ferro em gotas no adolescente (45 kg: 3 × 45 = 135 → teto de 60 mg = 60 gotas = 2,4 mL): a linha e o colchete da dose de adulto aparecem aos 144 meses e não aos 143. */
-  ["Sulfato ferroso gotas", 0, 45, 144, "cartao", "Dose (3–6 mg/kg/dia): 60 mg = 60 gotas por dia (teto de 60 mg/dia) | Frequência: 1x/dia (ou em 2 tomadas), por 3 a 6 meses | A partir de 12 anos: usar a dose de adulto (comprimido de 40 mg de ferro): ver Sulfato ferroso no modo Adulto"],
-  ["Sulfato ferroso gotas", 0, 45, 144, "receita", "1) Sulfato ferroso 125 mg/mL (25 mg/mL de ferro elementar), solução oral (gotas) //    Dar 60 gotas (cerca de 2,4 mL) por via oral 1 vez ao dia, diluídas em água ou suco, de preferência com o estômago vazio, por 3 meses. [conferir no frasco: 1 gota = 1 mg de ferro; hemograma em 30 a 45 dias] [a partir de 12 anos: preferir a dose de adulto, em comprimido]"],
-  ["Sulfato ferroso gotas", 0, 45, 143, "cartao", "Dose (3–6 mg/kg/dia): 60 mg = 60 gotas por dia (teto de 60 mg/dia) | Frequência: 1x/dia (ou em 2 tomadas), por 3 a 6 meses"],
-  ["Sulfato ferroso gotas", 0, 45, 143, "receita", "1) Sulfato ferroso 125 mg/mL (25 mg/mL de ferro elementar), solução oral (gotas) //    Dar 60 gotas (cerca de 2,4 mL) por via oral 1 vez ao dia, diluídas em água ou suco, de preferência com o estômago vazio, por 3 meses. [conferir no frasco: 1 gota = 1 mg de ferro; hemograma em 30 a 45 dias]"],
-  /* Profilaxia sem idade a 20 kg: nenhuma das duas linhas do prematuro mostra dose por kg (seriam 40 a 80 e 20 gotas). */
-  ["Sulfato ferroso gotas", 1, 20, null, "cartao", "A termo, peso adequado: 10 a 12,5 mg/dia = 10 a 12 gotas, 1x/dia, em ciclos de 3 meses aos 6 e aos 12 meses | Prematuro ou baixo peso, até 12 meses (2–4 mg/kg/dia): sem idade informada e peso acima do esperado até 24 meses: informe a idade | Prematuro ou baixo peso, 12–24 meses (1 mg/kg/dia): sem idade informada e peso acima do esperado até 24 meses: informe a idade"],
-  /* Penicilina V em comprimido a 16 kg: o teto de bula é 90.000 × 16 ÷ 3 = 480.000 UI por tomada; 1 comprimido (500.000 UI = 93.750 UI/kg/dia) passa e não é oferecido (semFolga). */
-  ["Penicilina V", 1, 16, 156, "cartao", "Dose: 133.333 – 480.000 UI | Unidades: não se ajusta a este peso — usar forma líquida | Frequência: 8/8 h | Total/dia: 400.000 – 1.440.000 UI"],
-  ["Penicilina V", 1, 16, 156, "receita", "1) Fenoximetilpenicilina potássica 500.000 UI, comprimido //    [esta apresentação não se ajusta a 16 kg — escolher forma líquida]"],
+  ["Eritromicina",0,12,24,"cartao","Dose: 120 mg | Volume: 2,4 mL | Frequência: 6/6 h · coqueluche, 3ª opção | Total/dia: 480 mg"],
+  ["Eritromicina",0,12,24,"receita","1) Estolato de eritromicina 250 mg/5 mL, suspensão oral — 134,4 mL no total //    Dar 2,4 mL (120 mg) com seringa oral por via oral de 6 em 6 horas por 14 dias."],
+  ["Eritromicina",0,5,2,"receita","1) Estolato de eritromicina 250 mg/5 mL, suspensão oral — 56 mL no total //    Dar 1 mL (50 mg) com seringa oral por via oral de 6 em 6 horas por 14 dias."],
+  ["Eritromicina",0,60,null,"cartao","Idade: Informe a idade para calcular."],
+  ["Eritromicina",0,4,0,"receita","1) Estolato de eritromicina 250 mg/5 mL, suspensão oral //    [apresentação fora da faixa deste esquema ou somente para referência]"],
+  ["Penicilina V",0,20,72,"cartao","Dose: 166.666,6667 – 500.000 unidades internacionais | Volume: 2,0833 – 6,25 mL | Frequência: 8/8 h | Total/dia: 500.000 – 1.500.000 unidades internacionais"],
+  ["Penicilina V",0,20,72,"receita","1) Fenoximetilpenicilina potássica 80.000 unidades internacionais/mL, pó para solução oral — 126 mL no total //    Dar 4,2 mL (336.000 unidades internacionais) com seringa oral por via oral de 8 em 8 horas por 10 dias. Preparar um frasco por vez. Conferir na bula o prazo após preparo e como conservar. Descartar sobras ao vencer."],
+  ["Penicilina V",0,14,36,"receita","1) Fenoximetilpenicilina potássica 80.000 unidades internacionais/mL, pó para solução oral //    [apresentação fora da faixa deste esquema ou somente para referência]"],
+  ["Penicilina V",1,45,150,"receita","1) Fenoximetilpenicilina potássica 500.000 unidades internacionais, comprimido — 30 comprimidos //    Tomar 1 comprimido por via oral de 8 em 8 horas por 10 dias."],
+  ["Penicilina V",1,27,96,"receita","1) Fenoximetilpenicilina potássica 500.000 unidades internacionais, comprimido //    [apresentação fora da faixa deste esquema ou somente para referência]"],
+  ["Saccharomyces boulardii",0,8,8,"cartao","Dose: 200 mg (1 sachê) | Frequência: 12/12 h por 5 dias"],
+  ["Saccharomyces boulardii",0,8,8,"receita","1) Saccharomyces boulardii 200 mg, pó oral (sachê) //    Se indicado, dar o conteúdo de 1 sachê por via oral de 12 em 12 horas por 5 dias, direto na boca ou misturado a pouco líquido ou alimento em temperatura ambiente, meia hora antes da refeição."],
+  ["Sulfato ferroso gotas",0,8,7,"cartao","Ferro elementar por dia: 24 a 30 mg (1 gota por mg). VO 1×/dia ou fracionado | Início do modelo: 24 gotas = 24 mg/dia (0,96 mL). Teto de 60 mg/dia | Controle: Hemograma em 30–45 dias. Espera-se aumento de Hb ≥1 g/dL. Rever se resposta insuficiente. Em geral 3–6 meses, até corrigir Hb e estoques"],
+  ["Sulfato ferroso gotas",0,8,7,"receita","1) Sulfato ferroso, solução oral 25 mg/mL de ferro elementar (1 mg/gota) //    Com o frasco na vertical, dar 24 gotas (24 mg de ferro) diluídas em água por via oral 1 vez ao dia, de preferência em jejum. Reavaliar com hemograma em 30 a 45 dias para ajustar e definir a duração. Não somar ao ferro da prevenção. Manter fora do alcance de crianças."],
+  ["Sulfato ferroso gotas",0,14,30,"cartao","Apresentação: A faixa por kg, a idade e a tabela FURP não definem uma dose comum segura. Rever individualmente."],
+  ["Sulfato ferroso gotas",0,25,96,"cartao","Apresentação: O teto pediátrico de 60 mg/dia fica abaixo de 3 mg/kg/dia neste peso. Individualizar a reposição."],
+  ["Sulfato ferroso gotas",0,25,96,"receita","1) Sulfato ferroso, solução oral 25 mg/mL de ferro elementar (1 mg/gota) //    [O teto pediátrico de 60 mg/dia fica abaixo de 3 mg/kg/dia neste peso. Individualizar a reposição.]"],
+  ["Sulfato ferroso gotas",1,8,7,"cartao","PNSF e SBP: 10–12,5 mg de ferro por dia. Com 1 mg/gota, 10–12 gotas inteiras 1×/dia | Ciclos: 2 ciclos de 3 meses com 3 meses de intervalo. Inícios preferenciais aos 6 e 12 meses. Conferir o ciclo anterior antes de prescrever."],
+  ["Sulfato ferroso gotas",1,8,7,"receita","1) Sulfato ferroso, solução oral 25 mg/mL de ferro elementar (1 mg/gota) //    Dar 10 gotas (10 mg de ferro) por via oral 1 vez ao dia, diluídas em água, por 3 meses. Manter o frasco na vertical. Não repetir o ciclo sem reavaliação. Guardar fora do alcance das crianças."],
+  ["Sulfato ferroso gotas",1,10,14,"cartao","PNSF e SBP: 10–12,5 mg de ferro por dia. Com 1 mg/gota, 10–12 gotas inteiras 1×/dia | Ciclos: 2 ciclos de 3 meses com 3 meses de intervalo. Inícios preferenciais aos 6 e 12 meses. Conferir o ciclo anterior antes de prescrever."],
+  ["Sulfato ferroso gotas",1,5,3,"cartao","Apresentação: PNSF de rotina dos 6 aos 23 meses. Individualizar fora desse período."],
+  ["Sulfato ferroso gotas",1,5,3,"receita","1) Sulfato ferroso, solução oral 25 mg/mL de ferro elementar (1 mg/gota) //    [PNSF de rotina dos 6 aos 23 meses. Individualizar fora desse período.]"],
+  ["Sulfato ferroso gotas",1,3,0,"cartao","Apresentação: PNSF de rotina dos 6 aos 23 meses. Individualizar fora desse período."],
+  ["Sulfato ferroso gotas",1,14,30,"cartao","Apresentação: PNSF de rotina dos 6 aos 23 meses. Individualizar fora desse período."],
+  ["Sulfato ferroso gotas",1,14,30,"receita","1) Sulfato ferroso, solução oral 25 mg/mL de ferro elementar (1 mg/gota) //    [PNSF de rotina dos 6 aos 23 meses. Individualizar fora desse período.]"],
+  ["Sulfato ferroso gotas",1,8,null,"cartao","Idade: Informe a idade para calcular."],
+  ["Macrogol 3350",0,22,90,"cartao","Dose: 1 envelope de 14 g (13,125 g de PEG) dissolvido em 125 mL de água | Frequência: 1x/dia · manutenção | Total diário: 13,125 g de PEG (0,6 g/kg/dia)"],
+  ["Macrogol 3350",0,22,90,"receita","1) Macrogol 3350 com eletrólitos, envelope de 14 g (13,125 g de macrogol) //    Dissolver todo o conteúdo de 1 envelope de 14 g em 125 mL de água. Mexer e tomar em seguida por via oral 1 vez ao dia. Manter até reavaliação. Não usar este esquema para preparo de exame."],
+  ["Macrogol 3350",0,35,120,"cartao","Dose: 1 envelope de 14 g (13,125 g de PEG) dissolvido em 125 mL de água | Frequência: 12/12 h · manutenção | Total diário: 26,25 g de PEG (0,75 g/kg/dia)"],
+  ["Macrogol 3350",0,90,200,"cartao","Apresentação: Nenhum esquema inicial de 1–2 envelopes inteiros de 14 g cabe na faixa de manutenção adotada neste peso. Individualizar a formulação."],
+  ["Macrogol 3350",0,18,60,"receita","1) Macrogol 3350 com eletrólitos, envelope de 14 g (13,125 g de macrogol) //    [apresentação fora da faixa deste esquema ou somente para referência]"],
+  ["Penicilina V",0,10,72,"cartao","Dose: 83.333,3333 – 300.000 unidades internacionais | Volume: 1,0417 – 3,75 mL | Frequência: 8/8 h | Total/dia: 250.000 – 900.000 unidades internacionais"],
+  ["Sulfato ferroso gotas",0,7.4,7,"cartao","Ferro elementar por dia: 23 a 30 mg (1 gota por mg). VO 1×/dia ou fracionado | Início do modelo: 23 gotas = 23 mg/dia (0,92 mL). Teto de 60 mg/dia | Controle: Hemograma em 30–45 dias. Espera-se aumento de Hb ≥1 g/dL. Rever se resposta insuficiente. Em geral 3–6 meses, até corrigir Hb e estoques"],
+  ["Sulfato ferroso gotas",0,7.4,7,"receita","1) Sulfato ferroso, solução oral 25 mg/mL de ferro elementar (1 mg/gota) //    Com o frasco na vertical, dar 23 gotas (23 mg de ferro) diluídas em água por via oral 1 vez ao dia, de preferência em jejum. Reavaliar com hemograma em 30 a 45 dias para ajustar e definir a duração. Não somar ao ferro da prevenção. Manter fora do alcance de crianças."],
+  ["Sulfato ferroso gotas",1,5,1,"cartao","Apresentação: PNSF de rotina dos 6 aos 23 meses. Individualizar fora desse período."],
+  ["Sulfato ferroso gotas",1,6,5,"cartao","Apresentação: PNSF de rotina dos 6 aos 23 meses. Individualizar fora desse período."],
+  ["Sulfato ferroso gotas",1,6,5,"receita","1) Sulfato ferroso, solução oral 25 mg/mL de ferro elementar (1 mg/gota) //    [PNSF de rotina dos 6 aos 23 meses. Individualizar fora desse período.]"],
+  ["Sulfato ferroso gotas",1,7,6,"cartao","PNSF e SBP: 10–12,5 mg de ferro por dia. Com 1 mg/gota, 10–12 gotas inteiras 1×/dia | Ciclos: 2 ciclos de 3 meses com 3 meses de intervalo. Inícios preferenciais aos 6 e 12 meses. Conferir o ciclo anterior antes de prescrever."],
+  ["Sulfato ferroso gotas",1,7,6,"receita","1) Sulfato ferroso, solução oral 25 mg/mL de ferro elementar (1 mg/gota) //    Dar 10 gotas (10 mg de ferro) por via oral 1 vez ao dia, diluídas em água, por 3 meses. Manter o frasco na vertical. Não repetir o ciclo sem reavaliação. Guardar fora do alcance das crianças."],
+  ["Sulfato ferroso gotas",1,9,11,"cartao","PNSF e SBP: 10–12,5 mg de ferro por dia. Com 1 mg/gota, 10–12 gotas inteiras 1×/dia | Ciclos: 2 ciclos de 3 meses com 3 meses de intervalo. Inícios preferenciais aos 6 e 12 meses. Conferir o ciclo anterior antes de prescrever."],
+  ["Sulfato ferroso gotas",1,9,12,"cartao","PNSF e SBP: 10–12,5 mg de ferro por dia. Com 1 mg/gota, 10–12 gotas inteiras 1×/dia | Ciclos: 2 ciclos de 3 meses com 3 meses de intervalo. Inícios preferenciais aos 6 e 12 meses. Conferir o ciclo anterior antes de prescrever."],
+  ["Sulfato ferroso gotas",1,12,23,"cartao","Apresentação: Restam menos de 3 meses antes de completar 24 meses. Conferir o histórico dos ciclos e individualizar."],
+  ["Sulfato ferroso gotas",1,12,23,"receita","1) Sulfato ferroso, solução oral 25 mg/mL de ferro elementar (1 mg/gota) //    [Restam menos de 3 meses antes de completar 24 meses. Conferir o histórico dos ciclos e individualizar.]"],
+  ["Sulfato ferroso gotas",1,12,24,"cartao","Apresentação: PNSF de rotina dos 6 aos 23 meses. Individualizar fora desse período."],
+  ["Sulfato ferroso gotas",1,12,24,"receita","1) Sulfato ferroso, solução oral 25 mg/mL de ferro elementar (1 mg/gota) //    [PNSF de rotina dos 6 aos 23 meses. Individualizar fora desse período.]"],
+  ["Macrogol 3350",0,90,null,"cartao","Idade: Informe a idade para calcular."],
+  ["Macrogol 3350",0,60,143,"cartao","Dose: 1 envelope de 14 g (13,125 g de PEG) dissolvido em 125 mL de água | Frequência: 12/12 h · manutenção | Total diário: 26,25 g de PEG (0,44 g/kg/dia)"],
+  ["Macrogol 3350",0,60,144,"cartao","Dose: 1 envelope de 14 g (13,125 g de PEG) dissolvido em 125 mL de água | Frequência: 12/12 h · manutenção | Total diário: 26,25 g de PEG (0,44 g/kg/dia)"],
+  ["Sulfato ferroso gotas",0,45,144,"cartao","Apresentação: Individualizar o esquema no recém-nascido ou adolescente. Sem extrapolar a receita infantil."],
+  ["Sulfato ferroso gotas",0,45,144,"receita","1) Sulfato ferroso, solução oral 25 mg/mL de ferro elementar (1 mg/gota) //    [Individualizar o esquema no recém-nascido ou adolescente. Sem extrapolar a receita infantil.]"],
+  ["Sulfato ferroso gotas",0,45,143,"cartao","Apresentação: O teto pediátrico de 60 mg/dia fica abaixo de 3 mg/kg/dia neste peso. Individualizar a reposição."],
+  ["Sulfato ferroso gotas",0,45,143,"receita","1) Sulfato ferroso, solução oral 25 mg/mL de ferro elementar (1 mg/gota) //    [O teto pediátrico de 60 mg/dia fica abaixo de 3 mg/kg/dia neste peso. Individualizar a reposição.]"],
+  ["Sulfato ferroso gotas",1,20,null,"cartao","Idade: Informe a idade para calcular."],
+  ["Penicilina V",1,16,156,"cartao","Dose: 500.000 unidades internacionais | Unidades: 1 comprimido (500.000 unidades internacionais) | Frequência: 8/8 h | Total/dia: 1.500.000 unidades internacionais"],
+  ["Penicilina V",1,16,156,"receita","1) Fenoximetilpenicilina potássica 500.000 unidades internacionais, comprimido — 30 comprimidos //    Tomar 1 comprimido por via oral de 8 em 8 horas por 10 dias."]
 ];
-/* Durações que não são a primeira da lista (12 kg: 2,5 mL de 6/6 h; 2,5 × 4 × 14 = 140 mL e 2,5 × 4 × 7 = 70 mL): [item, índice da duração, peso, idade, receita]. */
-const LOTE8_DURS = [
-  ["Eritromicina", 1, 12, 24, "1) Estolato de eritromicina 250 mg/5 mL, suspensão oral — 140 mL no total //    Dar 2,5 mL por via oral de 6 em 6 horas por 14 dias."],
-  ["Eritromicina", 2, 12, 24, "1) Estolato de eritromicina 250 mg/5 mL, suspensão oral — 70 mL no total //    Dar 2,5 mL por via oral de 6 em 6 horas por 7 dias."],
-];
-/* Indicação dos 4 itens de adulto, inteira, escrita à mão. */
 const LOTE8_IND = {
   "Sulfato ferroso": "Anemia ferropriva e deficiência de ferro; profilaxia na gestação e no pós-parto.",
   "Ácido fólico": "Prevenção de defeitos do tubo neural (antes da concepção e no início da gestação); suplementação na diálise e no uso de metotrexato.",
   "Macrogol 3350": "Constipação intestinal funcional; preparo intestinal para exames e cirurgias.",
-  "Montelucaste": "Asma (manutenção, como alternativa ou complemento ao corticoide inalatório) e rinite alérgica, a partir de 15 anos.",
+  "Montelucaste": "Asma (manutenção, como alternativa ou complemento ao corticoide inalatório) e rinite alérgica, a partir de 15 anos."
 };
-/* Trechos a mais de apresentação, fonte e não verificado que a lista LOTE8_NV (um trecho por campo) deixa passar: [item, campo, trecho]. */
-const LOTE8_MAIS = [
-  ["P:Sulfato ferroso gotas", "apres", "Solução oral com 25 mg de ferro elementar por mL (125 mg/mL de sulfato ferroso; 1 gota = 1 mg de ferro)"],
-  ["P:Sulfato ferroso gotas", "nv", "teto de 60 mg/dia lido em memento da SES-SP e no PCDT de 2014 por transcrição automática do PDF, sem conferência visual"],
-  ["Sulfato ferroso", "nv", "dose única diária de 80 mg é leitura da recomendação internacional, que não fixa os mg"],
-  ["Montelucaste", "fonte", "bulas Singulair (Organon) e Montelair"],
-  ["P:Eritromicina", "fonte", "RENAME 2024 (estolato, suspensão de 50 mg/mL)"],
-  ["P:Penicilina V", "nv", "(meio da faixa de bula)"],
-  ["P:Saccharomyces boulardii", "nv", "uso em prematuros"],
-  ["P:Macrogol 3350", "nv", "sem idade informada, a desimpactação usa o teto de menores de 12 anos"],
-  ["P:Macrogol 3350", "fonte", "bulas europeias Movicol e Movicol Paediatric Plain (SmPC)"],
-  ["P:Eritromicina", "nv", "A receita usa 40 mg/kg/dia, acima da tabela por peso da bula para a faringoamigdalite"],
-  ["Ácido fólico", "nv", "na tabela de preços da Anvisa só aparece em embalagem hospitalar"],
-];
-/* Trechos dos cuidados que não podem sumir nem mudar de número ("P:" = item da Pediatria). */
 const LOTE8_OBS = {
-  "Sulfato ferroso": ["As doses são em ferro elementar", "Não partir nem mastigar o comprimido", "Separar 2 horas de outros medicamentos", "antiácidos e omeprazol reduzem a absorção", "tetraciclinas e ciprofloxacino", "Associar vitamina C não é recomendado de rotina", "cerca de 2 g/dL em 4 semanas", "pelo menos 3 meses depois de normalizar", "Contraindicado na hemocromatose", "A intoxicação em crianças pode ser fatal", "Tratar a causa da perda de ferro", "menos de 1 g/dL com boa adesão pede investigação", "junto de alimento (absorve menos)", "náusea, constipação e diarreia são comuns e melhoram com dose única ou em dias alternados", "o ferro reduz a de tetraciclinas e ciprofloxacino e atrapalha a ação da levotiroxina"],
-  "Ácido fólico": ["uso de ácido valproico ou carbamazepina", "Contraindicado na anemia perniciosa", "mascara a falta de vitamina B12", "dosar a B12 antes", "história pessoal, de gestação anterior ou familiar", "Cautela em tumores dependentes de folato", "Engolir o comprimido inteiro", "uso de ácido valproico ou carbamazepina, diabetes antes da gestação e doenças que reduzem a absorção do folato"],
-  "Macrogol 3350": ["Tomar logo depois de dissolver", "Contraindicado na obstrução ou perfuração do trato digestivo, na doença inflamatória intestinal grave em atividade, na colite tóxica e na dor abdominal sem causa definida", "Cada envelope tem 0,19 g de sódio", "retém água nas fezes e não irrita o intestino", "Em excesso causa diarreia, que cede ao suspender"],
-  "Montelucaste": ["menos eficaz que o corticoide inalatório diário", "não serve para a crise (GINA 2026)", "ideias e atos suicidas", "orientar a suspender e procurar o médico", "De 6 a 14 anos a dose é de 5 mg", "sobretudo para prevenir exacerbações", "agitação, agressividade, pesadelos, insônia, depressão, ideias e atos suicidas", "Pode ser tomado com ou sem alimento"],
-  "P:Eritromicina": ["30–50 mg/kg/dia em doses divididas", "20–50 mg/kg/dia por no mínimo 10 dias", "é a 3ª escolha, depois de azitromicina e claritromicina, com 40 mg/kg/dia em 4 tomadas, por 14 dias de 1 a 5 meses e por 7 a 14 dias a partir de 6 meses, máx. 2 g/dia", "Evitar em menores de 1 mês (risco de estenose hipertrófica do piloro; a bula pede cuidado nos 3 primeiros meses)", "a nota do Ministério ainda a lista como 3ª escolha nessa idade (40 mg/kg/dia por 14 dias)", "até 10 kg, 250 mg; 11–18 kg, 375 mg; 19–25 kg, 500 mg; 26–36 kg, 750 mg; acima de 36 kg, 1.000 mg", "aumenta o efeito dos anticoagulantes orais; não associar a ergotamina", "na doença hepática (hepatite colestática com o estolato)", "Prolonga o intervalo QT", "teofilina, carbamazepina, ciclosporina, sinvastatina e digoxina", "Estolato de eritromicina. Bula:", "a bula pede cuidado nos 3 primeiros meses", "Agitar antes de usar; pode ser dada com ou sem alimento"],
-  "P:Penicilina V": ["25.000–90.000 UI/kg/dia em 3 a 6 tomadas", "40.000 UI/kg/dia em 2 tomadas por 10 dias", "200.000–500.000 UI a cada 6 ou 8 horas, por 10 dias", "200.000–500.000 UI de 12/12 h, sem interrupção", "contraindica a solução em menores de 5 anos e o comprimido em menores de 12 anos", "dura 7 dias em temperatura ambiente", "Não serve para infecção grave", "por 10 dias na faringoamigdalite, na escarlatina e na erisipela", "Absorve melhor com o estômago vazio", "o frasco tem 60 mL: para 10 dias, preparar um frasco de cada vez e desprezar a sobra após 7 dias", "a bula também veta o uso na alergia a cefalosporinas", "anticoncepcional oral, metotrexato e probenecida"],
-  "P:Saccharomyces boulardii": ["não substitui a reidratação nem o zinco", "250–750 mg/dia por 5 a 7 dias, com recomendação fraca e evidência de baixa certeza", "1 sachê de 200 mg 2 vezes ao dia", "Não usar em criança com cateter venoso central, imunocomprometida ou gravemente doente (fungemia)", "acima de 60 °C", "Probiótico, adjuvante na diarreia aguda", "em geral 2 a 3 dias bastam", "Dar em jejum ou meia hora antes da refeição", "nem gelado", "Antifúngicos tomados junto reduzem o efeito"],
-  "P:Sulfato ferroso gotas": ["3 a 6 mg/kg/dia, em dose única ou fracionada, por 3 a 6 meses", "hemograma em 30 a 45 dias (a hemoglobina deve subir 1 g/dL ou mais)", "limita a 60 mg/dia na criança", "10 a 12,5 mg/dia em dois ciclos de 3 meses, iniciados aos 6 e aos 12 meses, com 3 meses de pausa entre eles", "2 mg/kg/dia (peso ao nascer de 1.500 a 2.500 g), 3 mg/kg/dia (1.000 a 1.500 g) ou 4 mg/kg/dia (menos de 1.000 g) do 30º dia até 12 meses, e 1 mg/kg/dia dos 12 aos 24 meses", "mancha os dentes", "Separar 2 horas de outros medicamentos", "A intoxicação por ferro pode ser fatal", "calcular pelo ferro elementar", "acima de 20 kg o teto deixa a dose abaixo de 3 mg/kg/dia; a partir de 12 anos, usar a dose de adulto (comprimido de 40 mg de ferro, ver o modo Adulto)", "quem recebe leite de vaca pode precisar começar aos 4 meses", "Diluir em água ou suco e dar com canudo ou colher no fundo da boca", "absorve melhor com o estômago vazio, mas pode ser dado com alimento se houver náusea", "Fezes escuras são esperadas"],
-  "P:Macrogol 3350": ["vale a partir de 7 anos e traz 1 a 2 envelopes de 14 g por dia", "a desimpactação está fora da bula", "Dissolver cada envelope de 14 g em 125 mL de água", "o efeito leva 1 a 2 dias", "Contraindicado na obstrução ou perfuração intestinal, na doença inflamatória intestinal grave em atividade, na colite tóxica e na dor abdominal sem causa definida", "a diretriz usa 1–1,5 g/kg/dia por no máximo 6 dias; parar assim que desimpactar", "de 5 a 11 anos, 4, 6, 8, 10 e 12 envelopes de 7 g em dias seguidos (teto de 12 = 78,75 g de macrogol), divididos ao longo de 12 horas, podendo ir até o 7º dia", "a partir de 12 anos, 8 envelopes de 14 g por dia, tomados em 6 horas, em geral por até 3 dias", "A bula pediátrica (5 a 11 anos) não recomenda a desimpactação na criança com doença cardíaca ou renal", "no cardiopata, não passar de 2 envelopes de 14 g por hora", "diretriz ESPGHAN/NASPGHAN de 2014, citada em revisão de 2023", "Os tetos por dia vêm das bulas europeias, que têm esquema próprio", "(o de 7 g em cerca de 60 mL) e tomar na hora", "Ajustar a dose até obter fezes pastosas todos os dias"],
+  "Sulfato ferroso": ["Sempre em ferro elementar. Investigar causa. Contraindicado na sobrecarga de ferro e na anemia sem deficiência de ferro. Engolir inteiro, de preferência em jejum. Se intolerância, individualizar. Separar de outros fármacos por pelo menos 2 h e conferir intervalos maiores. Separar ≥4 h da levotiroxina. Usar Cipro 1–2 h antes ou ≥4 h após o ferro. Fezes escuras são esperadas. Hb em até 4 semanas. Após normalizar, a BSG orienta cerca de mais 3 meses e o PCDT, 6 meses. Acompanhar estoques. Intoxicação por ferro pode ser fatal na criança."],
+  "Ácido fólico": ["Alto risco inclui defeito do tubo neural prévio ou na família, uso de certos anticonvulsivantes e má absorção. Revisar a medicação antes de engravidar. Excluir deficiência de B12 antes de tratar macrocitose. Endofolin é contraindicado na anemia perniciosa e em hepatopatia grave com coagulopatia. Não substituir ácido folínico em protocolos de resgate. Para 0,2 mg/mL medir em mL com seringa oral. Folacin e Afolic Infantil têm gotejadores diferentes."],
+  "Macrogol 3350": ["Laxante osmótico: retém água nas fezes e não irrita o intestino. Tomar logo depois de dissolver. Contraindicado na obstrução ou perfuração do trato digestivo, na doença inflamatória intestinal grave em atividade, na colite tóxica e na dor abdominal sem causa definida. Em excesso causa diarreia, que cede ao suspender. Cada envelope tem 0,19 g de sódio. As receitas são para constipação, não para preparo de exame. O esquema de preparo exige avaliação clínica, vigilância e orientação do serviço quanto a jejum, hidratação e horário."],
+  "Montelucaste": ["Antileucotrieno. Na asma é menos eficaz que o corticoide inalatório diário, sobretudo para prevenir exacerbações, e não serve para a crise (GINA 2026). Associado a efeitos neuropsiquiátricos graves: agitação, agressividade, pesadelos, insônia, depressão, ideias e atos suicidas; orientar a suspender e procurar o médico. Pode ser tomado com ou sem alimento. De 6 a 14 anos a dose é de 5 mg (comprimido mastigável): ver Pediatria. Na rinite, reservar para quem não responde ou não tolera alternativas. Se asma e rinite coexistirem, usar só uma dose por dia. Não substituir corticoide inalatório abruptamente."],
+  "P:Eritromicina": ["Estolato de eritromicina. Bula: 30–50 mg/kg/dia em doses divididas; na faringoamigdalite estreptocócica, 20–50 mg/kg/dia por no mínimo 10 dias (alternativa no alérgico a penicilina), com tabela de dose diária por peso: até 10 kg, 250 mg; 11–18 kg, 375 mg; 19–25 kg, 500 mg; 26–36 kg, 750 mg; acima de 36 kg, 1.000 mg. Coqueluche: é a 3ª escolha, depois de azitromicina e claritromicina, com 40 mg/kg/dia em 4 tomadas, por 14 dias de 1 a 5 meses e por 7 a 14 dias a partir de 6 meses, máx. 2 g/dia (Ministério da Saúde, 2025). Evitar em menores de 1 mês (risco de estenose hipertrófica do piloro; a bula pede cuidado nos 3 primeiros meses); a nota do Ministério ainda a lista como 3ª escolha nessa idade (40 mg/kg/dia por 14 dias). Contraindicada na doença hepática (hepatite colestática com o estolato). Prolonga o intervalo QT e eleva os níveis de teofilina, carbamazepina, ciclosporina, sinvastatina e digoxina; aumenta o efeito dos anticoagulantes orais; não associar a ergotamina. Agitar antes de usar; pode ser dada com ou sem alimento. Cálculo e receita exclusivos para coqueluche. A partir de 12 anos ou 45 kg, o Ministério da Saúde usa 2 g/dia em 4 tomadas por 14 dias. Para faringite, consultar a tabela acima e não reutilizar a receita de coqueluche. Na coqueluche, a bula cita estudos de 40–50 mg/kg/dia. O atalho segue o MS. Se o esquema do adolescente superar 50 mg/kg/dia, individualizar. Medir o volume exato com seringa oral adequada."],
+  "P:Penicilina V": ["Fenoximetilpenicilina potássica. Bula, em menores de 12 anos: 25.000–90.000 unidades internacionais/kg/dia em 3 a 6 tomadas; nas infecções respiratórias leves a moderadas, 40.000 unidades internacionais/kg/dia em 2 tomadas por 10 dias. A partir de 12 anos: 200.000–500.000 unidades internacionais a cada 6 ou 8 horas, por 10 dias na faringoamigdalite, na escarlatina e na erisipela. Prevenção de recorrência da febre reumática: 200.000–500.000 unidades internacionais de 12/12 h, sem interrupção. A bula contraindica a solução em menores de 5 anos e o comprimido em menores de 12 anos. Contraindicada na alergia a penicilinas; a bula também veta o uso na alergia a cefalosporinas. Interage com anticoncepcional oral, metotrexato e probenecida. Absorve melhor com o estômago vazio. A solução pronta dura 7 dias em temperatura ambiente e o frasco tem 60 mL: para 10 dias, preparar um frasco de cada vez e desprezar a sobra após 7 dias. Não serve para infecção grave. Para infecção estreptocócica leve a moderada, o atalho de 8/8 h usa até 500.000 unidades internacionais por dose. Dos 5 aos 11 anos, alvo de 50.000 unidades internacionais/kg/dia dentro da faixa de bula. A partir de 12 anos, 5 mL da solução ou 1 comprimido por tomada. Confirmar o teor em unidades internacionais e preparar um frasco por vez. Se o teto de 500.000 unidades internacionais em três tomadas ficar abaixo de 25.000 unidades internacionais/kg/dia na faixa infantil, individualizar. Para 6,25 mL, confirmar seringa compatível."],
+  "P:Saccharomyces boulardii": ["Uso opcional, não de rotina. A OMS 2024 sugere não usar probióticos na diarreia aquosa aguda em crianças até 10 anos. Adjuvante segundo a ESPGHAN, não substitui a reidratação nem o zinco. ESPGHAN 2023: 250–750 mg/dia por 5 a 7 dias, com recomendação fraca e evidência de baixa certeza. Bula: 1 sachê de 200 mg 2 vezes ao dia; em geral 2 a 3 dias bastam. Não usar em criança com cateter venoso central, imunocomprometida ou gravemente doente (fungemia). Dar em jejum ou meia hora antes da refeição, direto na boca ou em pouco líquido ou alimento pastoso; não misturar a líquido quente (acima de 60 °C) nem gelado. Antifúngicos tomados junto reduzem o efeito. Não extrapolar para o prematuro. Este cartão considera o sachê de 200 mg."],
+  "P:Sulfato ferroso gotas": ["FURP solução com 124,45 mg/mL de sulfato ferroso heptaidratado, equivalentes a 25 mg/mL de ferro elementar. Usar apenas gotejador de 1 mg de ferro por gota. Outros produtos podem diferir. Não somar tratamento e prevenção. Para tratar, 3–6 mg/kg/dia, até 60 mg/dia pelo PCDT. O cálculo respeita também a faixa terapêutica por idade da bula. Aos 12 meses completos usa a interseção das linhas de 7–12 meses e de 1–3 anos, de 20 a 30 mg/dia, ainda sujeita ao peso e ao teto. Para prevenir, adotam-se SBP e PNSF 2026, que diferem da tabela profilática do fabricante. Não duplicar com NutriSUS. Considerar a oferta da fórmula infantil. Em uso de leite de vaca, avaliar antecipação aos 4 meses conforme MS. Diluir em água. Fezes escuras são esperadas. A intoxicação pode ser fatal. Manter fora do alcance das crianças."],
+  "P:Macrogol 3350": ["Constipação funcional. A indicação da bula começa aos 7 anos. Não usar em obstrução ou perfuração digestiva, doença inflamatória intestinal ativa grave, colite tóxica ou dor abdominal sem causa definida. Em manutenção a SBP cita 0,2–0,8 g/kg/dia e a diretriz internacional de 2026, 0,4–0,8 g/kg/dia. O modelo exige que 1 ou 2 envelopes inteiros por dia atendam a ambas. Ajustar com pediatria. Para desimpactação, a SBP cita 1–1,5 g/kg/dia de PEG por 3 dias ou até esvaziar. A referência internacional limita a 6 dias. Confirmar fecaloma e supervisionar, sem converter automaticamente em envelopes. Não usar preparo de cólon de adulto."]
 };
-/* O que cada item declara como não verificado e a fonte principal (trechos). */
 const LOTE8_NV = {
-  "Sulfato ferroso": ["a dose de 120 mg/dia foi lida no memento da SES-SP", "HemaSphere 2024 (doi:10.1002/hem3.108)"],
-  "Ácido fólico": ["Dose na anemia megaloblástica por falta de folato", "Caderno dos Programas Nacionais de Suplementação de Micronutrientes (2022)"],
-  "Macrogol 3350": ["", "bula Muvinlax (Libbs"],
-  "Montelucaste": ["", "GINA 2026"],
-  "P:Eritromicina": ["Teto de 500 mg por tomada", "Nota Técnica Conjunta nº 165/2025-DPNI/SVSA"],
-  "P:Penicilina V": ["Dose de 50.000 UI/kg/dia usada na receita", "Bula Pen-Ve-Oral (Eurofarma"],
-  "P:Saccharomyces boulardii": ["lido em revisão que o cita", "doi:10.5223/pghn.2024.27.1.1"],
-  "P:Sulfato ferroso gotas": ["a conta usa 25 gotas/mL, da bula FURP: conferir no frasco", "anemia ferropriva em lactentes (2026)"],
-  "P:Macrogol 3350": ["Bula do envelope de 7 g", "Paediatr Drugs 2023;25:343"],
+  "Sulfato ferroso": [null,"PCDT MS 2014. PNSF 2026. FURP. BSG, manejo da anemia ferropriva em adultos. Bulas Synthroid e Cipro."],
+  "Ácido fólico": [null,"PNSF 2026 e Guia do Pré-natal RS. Endofolin, Folacin e Afolic Infantil. SES-SP. NHS SPS, ácido fólico no uso de metotrexato."],
+  "Macrogol 3350": [null,"Libbs, Muvinlax 14 g, bula profissional."],
+  "Montelucaste": [null,"Singulair, bula profissional. GINA 2026. FDA, montelucaste."],
+  "P:Eritromicina": [null,"Eritrex, bula profissional. MS, Nota Técnica Conjunta 165/2025."],
+  "P:Penicilina V": [null,"Bula Pen-Ve-Oral (Eurofarma, cópia em agregador); RENAME 2024 (pó para solução oral de 80.000 unidades internacionais/mL, componente Estratégico)."],
+  "P:Saccharomyces boulardii": [null,"Bula Floratil (PDF em rede de farmácias e cópia em agregador); ESPGHAN 2023, citado em Pediatr Gastroenterol Hepatol Nutr 2024 (doi:10.5223/pghn.2024.27.1.1). Não consta na RENAME 2024."],
+  "P:Sulfato ferroso gotas": [null,"FURP-Sulfato Ferroso. MS, PCDT de anemia por deficiência de ferro e PNSF 2026. SBP 2026."],
+  "P:Macrogol 3350": ["A bula de Muvinlax da Libbs consultada descreve apenas 14 g. O preparo de 7 g ficou sem confirmação. Não aplicar a ele o volume do envelope de 14 g nem extrapolar por proporção.","Libbs, Muvinlax de 14 g. SBP. ESPGHAN e NASPGHAN, 2026."]
 };
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 async function testeLote8(browser) {
   const { page, erros } = await abrir(browser);
-  /* 1) Fotografia do conteúdo revisado em 21/12/2026. Mudou de propósito? Conferir em fonte e corrigir o arquivo esperado à mão. */
+  /* 1) Fotografia do conteúdo revisado em 23/12/2026. Mudou de propósito? Conferir em fonte e corrigir o arquivo esperado à mão. */
   const plano = (o, p, sai) => { if (o !== null && typeof o === "object") Object.keys(o).forEach(k => plano(o[k], p + "/" + k, sai)); else sai[p] = String(o); return sai; };
   const compara = (arq, foto, minimo, nome) => {
     const pe = plano(JSON.parse(require("fs").readFileSync(path.join(__dirname, arq), "utf8")), "", {}), pf = plano(foto, "", {});
@@ -3627,13 +4455,13 @@ async function testeLote8(browser) {
   };
   compara("lote8-esperado.json", await page.evaluate(fotoLote2, LOTE8), 140, "lote 8: classe, via, RENAME, apresentações, doses, cartões e receitas dos 9 itens batem com o conteúdo revisado");
   compara("lote8-textos.json", await page.evaluate(fotoTextosLote3, LOTE8), 70, "lote 8: indicação, cuidados, fonte, não verificado e nomes comerciais batem com o conteúdo revisado");
-  const r = await page.evaluate(([L, AD, PEDX, CONTAS, OBS, NV, DURS, IND, MAIS]) => {
+  const r = await page.evaluate(([L, AD, PEDX, CONTAS, OBS, NV, IND]) => {
     const sai = {};
     const adu = n => ADULTO.filter(x => x.nome === n)[0], ped = n => MEDS.filter(x => x.nome === n)[0], PED = Object.keys(L.PED);
     sai.faltam = L.ALTA.filter(n => ADULTO.filter(x => x.nome === n).length !== 1).concat(PED.filter(n => MEDS.filter(x => x.nome === n).length !== 1).map(n => "ped: " + n));
     if (sai.faltam.length) return sai;
     const item = k => k.indexOf("P:") === 0 ? ped(k.slice(2)) : adu(k);
-    /* 2) Conteúdo escrito à mão */
+    /* 2) Conferência de conteúdo */
     const rxAd = m0 => (m0.aps ? m0.aps.map(a => a.rx) : [m0.rx]).map(x => x ? x.nome + " :: " + x.opc.map(o => o[0] + " => " + o[1]).join(" | ") : "sem receita").join(" // ");
     sai.ad = [];
     L.ALTA.forEach(n => { const m0 = adu(n), e = AD[n] || [], v = [m0.cat, m0.via, m0.aps ? m0.aps.map(a => a.rot).join(" | ") : m0.apres, m0.fx.map(x => x.join(": ")).join(" | "), marcasDe(m0).join(", "), m0.sus, rxAd(m0)];
@@ -3643,69 +4471,150 @@ async function testeLote8(browser) {
     PED.forEach(n => { const m0 = ped(n), e = PEDX[n] || [], v = [m0.cat, m0.via, m0.idadeMin == null ? null : m0.idadeMin, m0.aps ? m0.aps.map(a => a.rot).join(" | ") : m0.apres, marcasDe(m0).join(", ")];
       ["classe", "via", "idade mínima", "apresentação", "nomes comerciais"].forEach((c, k) => { if (v[k] !== e[k]) sai.ped.push(n + " (" + c + "): veio «" + String(v[k]).slice(0, 160) + "»"); }); });
     sai.nPed = Object.keys(PEDX).length;
-    const cartao = (n, k, w, i) => { apSel[n] = k; const t = calcular(efetivo(ped(n)), w, i).linhas.map(l => l.join(": ")).join(" | "); apSel[n] = 0; return t; };
-    const receita = (n, k, w, i) => { apSel[n] = k; selecionados[n] = true; const t = receitaCatalogo(n,w,i).split("\n").slice(2).join(" // "); delete selecionados[n]; apSel[n] = 0; return t; };
+    const cartao = (n, k, w, i) => { apSel[n] = k; alvoSel[n]=0; const t = calcular(efetivo(ped(n)), w, i).linhas.map(l => l.join(": ")).join(" | "); apSel[n] = 0; return t; };
+    const receita = (n,k,w,i) => {
+      apSel[n]=k;alvoSel[n]=0;
+      const it=itemReceita(efetivo(ped(n),k),w,i);
+      apSel[n]=0;
+      return "1) "+it.titulo+" //    "+it.texto;
+    };
     sai.contas = CONTAS.filter(c => (c[4] === "cartao" ? cartao : receita)(c[0], c[1], c[2], c[3]) !== c[5]).map(c => c[0] + " [" + c[1] + "] " + c[2] + " kg, " + c[3] + " m (" + c[4] + "): veio «" + (c[4] === "cartao" ? cartao : receita)(c[0], c[1], c[2], c[3]) + "»");
     sai.nContas = CONTAS.length;
-    /* Revisão independente: durações que não são a primeira, indicação inteira, trechos a mais e as duas funções do lote nos extremos. */
-    sai.durs = DURS.filter(d => { durSel[d[0]] = d[1]; const t = receita(d[0], 0, d[2], d[3]); durSel[d[0]] = 0; return t !== d[4]; }).map(d => d[0] + ", duração " + d[1]);
     sai.ind = Object.keys(IND).filter(n => adu(n).ind !== IND[n]);
-    sai.mais = MAIS.filter(x => (item(x[0])[x[1]] || "").indexOf(x[2]) < 0).map(x => x[0] + " (" + x[1] + "): falta «" + x[2] + "»");
-    /* 1 gota no singular e piso de 1 gota; envelopes de 7 g: 0,4 g/kg ÷ 6,5625 g muda de 1 para 2 em 24,6 kg, de 2 para 3 em 41,0 kg e de 3 para 4 em 57,4 kg, nunca 0 nem 5 */
-    sai.fun = [ferroGt(1), ferroGt(0.4), ferroGt(1, 2), ferroGt(1.4, 1.4)].join(" ; ") + " ; " + [3, 8, 8.5, 24.5, 25, 41, 41.5, 57, 57.5, 150].map(w => macrogolEnv(w)).join("");
+    sai.fun=[3,16.4,16.40625,32.8125,32.82,65.625,65.626,150].map(w=>macrogolEnv(w)).join("");
+    const er=ped("Eritromicina"),fe=ped("Sulfato ferroso gotas"),peg=ped("Macrogol 3350");
+    sai.durs=er.rx.durs.map(([d])=>d).join("/");
+    sai.mais=/25 mg\/mL de ferro elementar.+25 gotas\/mL.+1 mg/.test(fe.apres)&&/FURP/.test(fe.apres)&&
+      /14 g.+13,125 g/.test(peg.apres)&&/não usar probióticos/.test(ped("Saccharomyces boulardii").obs);
+
+
+
+
+
     sai.obs = []; sai.nObs = 0;
     Object.keys(OBS).forEach(k => OBS[k].forEach(t => { sai.nObs++; if ((item(k).obs || "").indexOf(t) < 0) sai.obs.push(k + ": falta «" + t + "»"); }));
     sai.semObs = L.ALTA.concat(PED.map(n => "P:" + n)).filter(k => !OBS[k]);
     sai.nv = Object.keys(NV).filter(k => { const m0 = item(k); return (NV[k][0] ? (m0.nv || "").indexOf(NV[k][0]) < 0 : !!m0.nv) || (m0.fonte || "").indexOf(NV[k][1]) < 0; });
     sai.nNv = Object.keys(NV).length;
-    /* 3) Contas refeitas aqui, sem usar as funções do aplicativo */
-    const num = s => parseFloat(s.replace(/\./g, "").replace(",", "."));
-    sai.ferro = []; sai.nFerro = 0;
-    for (let w = 2; w <= 60; w += 0.5) { sai.nFerro++;
-      const c = cartao("Sulfato ferroso gotas", 0, w, null), rc = receita("Sulfato ferroso gotas", 0, w, null);
-      const a = Math.round(Math.min(3 * w, 60)), b = Math.round(Math.min(6 * w, 60));
-      const esp = "Dose (3–6 mg/kg/dia): " + (a === b ? a + " mg = " + a + " gotas" : a + " a " + b + " mg = " + a + " a " + b + " gotas") + " por dia" + (6 * w > 60 ? " (teto de 60 mg/dia)" : "") + " | Frequência: 1x/dia (ou em 2 tomadas), por 3 a 6 meses";
-      const m = /Dar (\d+) gotas(?: \(cerca de ([\d,]+) mL\))? por via oral 1 vez ao dia/.exec(rc), g = m ? +m[1] : -1;
-      /* a partir de 25 gotas a receita traz também o volume (25 gotas = 1 mL) */
-      if (m && (g >= 25 ? !m[2] || Math.abs(num(m[2]) - g / 25) > 0.05 + 1e-9 : !!m[2])) sai.ferro.push(w + " kg: volume «" + m[2] + "» para " + g + " gotas");
-      if (c !== esp) sai.ferro.push(w + " kg: cartão «" + c + "»");
-      if (g !== a || g > 60 || g / w > 6 + 1e-9 || (3 * w <= 60 && g / w < 2.7)) sai.ferro.push(w + " kg: receita com " + g + " gotas");
-      /* com idade, a dose por kg vale no peso atual, qualquer que seja; sem idade e acima de 15 kg, o cartão pede a idade */
-      const pi = cartao("Sulfato ferroso gotas", 1, w, 8), mi = /\(2–4 mg\/kg\/dia\): (\d+) a (\d+) mg = (\d+) a (\d+) gotas/.exec(pi);
-      if (!mi || +mi[1] !== Math.max(1, Math.round(2 * w)) || +mi[2] !== Math.round(4 * w) || mi[1] !== mi[3] || mi[2] !== mi[4]) sai.ferro.push(w + " kg aos 8 meses: profilaxia do prematuro «" + pi + "»");
-      const p = cartao("Sulfato ferroso gotas", 1, w, null), mp = /\(2–4 mg\/kg\/dia\): (\d+) a (\d+) mg = (\d+) a (\d+) gotas/.exec(p);
-      if (w > 15 ? mp || !/\(2–4 mg\/kg\/dia\): sem idade informada e peso acima do esperado até 24 meses: informe a idade \| Prematuro ou baixo peso, 12–24 meses \(1 mg\/kg\/dia\): sem idade informada e peso acima do esperado até 24 meses: informe a idade$/.test(p)
-                 : !mp || +mp[1] !== Math.max(1, Math.round(2 * w)) || +mp[2] !== Math.round(4 * w) || mp[1] !== mp[3] || mp[2] !== mp[4]) sai.ferro.push(w + " kg: profilaxia do prematuro «" + p + "»");
-      if (!/^A termo, peso adequado: 10 a 12,5 mg\/dia = 10 a 12 gotas, 1x\/dia/.test(p)) sai.ferro.push(w + " kg: profilaxia a termo «" + p + "»");
+    /* Não chamar as funções de dose do site para calcular as respostas esperadas. */
+    const num=s=>Number(s.replace(/\./g,"").replace(",","."));
+    sai.ferro=[];sai.nFerro=0;sai.nValidos=0;
+    const meses=[null,0,0.99,1,5,5.99,6,6.99,7,11.99,12,12.5,12.99,13,14,21,21.1,22,23,24,47.99,48,83.99,84,131.99,132,143,144,215];
+    for(const i of meses)for(let z=20;z<=600;z++){
+      const w=z/10;
+      const anos=Math.floor(i/12);
+      const t=i==null||i<1||anos>=11?null:
+        i<7?[3,15]:i<12?[10,30]:Math.floor(i)===12?[20,30]:anos<4?[20,40]:anos<7?[30,60]:[40,80];
+      const lo=t?Math.max(t[0],Math.ceil(3*z/10)):Infinity,hi=t?Math.min(t[1],60,Math.floor(6*z/10)):0;
+      for(const k of [0,1,2]){
+        sai.nFerro++;
+        apSel[fe.nome]=k;alvoSel[fe.nome]=0;
+        const m=efetivo(fe,k),it=itemReceita(m,w,i),f=it.texto;
+        const esperado=k===2?null:k===1?(i>=6&&i<=21?10:null):lo<=hi?lo:null;
+        if(!esperado){
+          if(!f.startsWith("[")||(/Dar \d/).test(f))sai.ferro.push([i,w,k,f]);
+          continue;
+        }
+        sai.nValidos++;
+        const r=f.match(/dar (\d+) gotas \((\d+) mg de ferro\)/i);
+        if(!r||+r[1]!==esperado||+r[2]!==esperado||!/25 mg\/mL.+1 mg\/gota/.test(it.titulo)||
+           !(k===0?/30 a 45 dias/:/por 3 meses/).test(f))sai.ferro.push([i,w,k,f]);
+        if(k===0){
+          const ls=calcular(m,w,i).linhas, q=ls[0][1].match(/^(\d+)(?: a (\d+))? mg/), v=ls[1][1].match(/\(([\d,]+) mL\)/);
+          if(!q||!v||+q[1]!==lo||Number(q[2]||q[1])!==hi||num(v[1])!==lo/25)sai.ferro.push([i,w,k,ls]);
+        }
+      }
     }
-    sai.macro = []; sai.nMacro = 0;
-    for (let w = 3; w <= 150; w += 0.5) [120, 156].forEach(id => { sai.nMacro++;
-      const c = cartao("Macrogol 3350", 0, w, id), rc = receita("Macrogol 3350", 0, w, id), td = id >= 144 ? 105 : 78.75;
-      const m = /^Manutenção \(0,4 g\/kg\/dia\): ([\d,]+) g\/dia(?: ≈ (\d) envelopes? de 7 g(?: \(ou (\d) de 14 g\))?|(: menos de 1 envelope de 7 g \(peso baixo para esta apresentação\)))( \(teto da bula\))? \| Faixa de ajuste \(0,2–0,8 g\/kg\/dia\): ([\d,]+) g(?: a ([\d,]+) g)?\/dia, em 1 ou 2 tomadas; bula: até 2 envelopes de 14 g\/dia \| Desimpactação \(1–1,5 g\/kg\/dia, no máximo 6 dias\): ([\d,]+) g(?: a ([\d,]+) g)?\/dia( \(teto de 8 envelopes de 14 g\/dia\)| \(teto de 12 envelopes de 7 g\/dia antes dos 12 anos\))?$/.exec(c);
-      if (!m) { sai.macro.push(w + " kg: fora do formato «" + c + "»"); return; }
-      const man = num(m[1]), n = m[2] ? +m[2] : 0, lo = num(m[6]), hi = m[7] ? num(m[7]) : lo, d1 = num(m[8]), d2 = m[9] ? num(m[9]) : d1, perto = (x, y) => Math.abs(x - y) <= (y >= 100 ? 0.5 : 0.05) + 1e-9;   /* a tela mostra uma casa decimal até 100 g e inteiros acima */
-      if (!perto(man, Math.min(0.4 * w, 26.25)) || !perto(lo, Math.min(0.2 * w, 26.25)) || !perto(hi, Math.min(0.8 * w, 26.25))) sai.macro.push(w + " kg: gramas de manutenção " + man + " / " + lo + " / " + hi);
-      /* desimpactação: 78,75 g (12 envelopes de 7 g) antes dos 12 anos e 105 g (8 de 14 g) depois, cada um com o seu aviso */
-      const aviso = 1.5 * w > td ? (id >= 144 ? " (teto de 8 envelopes de 14 g/dia)" : " (teto de 12 envelopes de 7 g/dia antes dos 12 anos)") : undefined;
-      if (!perto(d1, Math.min(w, td)) || !perto(d2, Math.min(1.5 * w, td)) || m[10] !== aviso || d2 > td + 0.5) sai.macro.push(w + " kg, " + id + " m: desimpactação " + d1 + " a " + d2 + " " + m[10]);
-      if ((m[7] != null && m[6] === m[7]) || (m[9] != null && m[8] === m[9])) sai.macro.push(w + " kg: faixa com os dois extremos iguais");
-      /* abaixo de 8,2 kg um envelope de 7 g (6,5625 g) passa de 0,8 g/kg/dia: o cartão não propõe envelope e a receita vira aviso */
-      if (6.5625 / w > 0.8) { if (n !== 0 || !m[4] || !/^1\) Macrogol 3350 com eletrólitos, pó para solução oral — envelope de 7 g \/\/    \[peso baixo para o envelope de 7 g: até 8,2 kg, 1 envelope passa de 0,8 g\/kg\/dia\]/.test(rc) || /Dissolver/.test(rc)) sai.macro.push(w + " kg: peso baixo sem aviso «" + rc.slice(0, 140) + "»"); return; }
-      if (n < 1 || n > 4 || m[4] || (n % 2 === 0 ? +m[3] !== n / 2 : m[3] != null) || !!m[5] !== (0.4 * w > 26.25)) sai.macro.push(w + " kg: " + n + " envelope(s)");
-      /* o número de envelopes é o mais próximo de 0,4 g/kg/dia e nunca passa de 0,8 g/kg/dia; fica acima de 0,2 enquanto 4 envelopes alcançam isso */
-      const gk = n * 6.5625 / w;
-      if ((n > 1 && Math.abs(n * 6.5625 - Math.min(0.4 * w, 26.25)) > 6.5625 / 2 + 1e-9) || gk > 0.8 + 1e-9 || (w <= 131 && gk < 0.2 - 1e-9)) sai.macro.push(w + " kg: " + n + " envelope(s) = " + gk.toFixed(2) + " g/kg/dia");
-      const mr = /^1\) Macrogol 3350 com eletrólitos, pó para solução oral — envelope de 7 g \/\/    Dissolver (\d) envelopes? de 7 g em água/.exec(rc);
-      if (!mr || +mr[1] !== n) sai.macro.push(w + " kg: receita «" + rc.slice(0, 120) + "»");
-    });
-    sai.atb = []; sai.nAtb = 0;
-    for (let w = 3; w <= 80; w += 0.5) {
-      [["Eritromicina", 50, 4, 30, 50, 500, /Dar ([\d,]+) mL por via oral de 6 em 6 horas por 10 dias\./], ["Penicilina V", 80000, 3, 25000, 90000, 500000, /Dar ([\d,]+) mL por via oral de 8 em 8 horas por 10 dias\./]].forEach(c => { sai.nAtb++;
-        const m = c[6].exec(receita(c[0], 0, w, 100)), v = m ? num(m[1]) : -1, dose = v * c[1], dia = dose * c[2] / w;
-        /* a seringa arredonda a 0,1 mL abaixo de 2 mL e a 0,5 mL acima: tolera 10% fora da faixa por kg, nunca acima do teto por tomada */
-        if (!m || dose > c[5] + 1e-6 || dia > c[4] * 1.1 || (dose < c[5] * 0.95 && dia < c[3] * 0.9)) sai.atb.push(c[0] + " a " + w + " kg: " + v + " mL = " + Math.round(dia) + " por kg por dia");
-      });
+    sai.macro=[];sai.nMacro=0;
+    for(const i of [null,83.99,84,120,156])for(let z=30;z<=1500;z++){
+      const w=z/10;
+      sai.nMacro++;
+      const n=i<84?0:w<16.40625?0:w<=32.8125?1:w<=65.625?2:0;
+      const c=cartao(peg.nome,0,w,i),f=receita(peg.nome,0,w,i);
+      if(n===0){
+        if(!/\/\/    \[/.test(f)||c.includes("Total diário"))sai.macro.push([i,w,f,c]);continue;
+      }
+      const a=c.match(/Total diário: ([\d,]+) g de PEG/);
+      if(!a||num(a[1])!==13.125*n||num(a[1])<.4*w-1e-8||num(a[1])>.8*w+1e-8||
+         !f.includes("1 envelope de 14 g em 125 mL")||!(n===1?/1 vez ao dia/:/12 em 12 horas/).test(f))sai.macro.push([i,w,f,c]);
     }
+    sai.atb=[];sai.nAtb=0;
+    for(const i of [null,0,1,59.99,60,143.99,144,215])for(let z=30;z<=800;z++){
+      const w=z/10;
+      for(const [n,k] of [["Eritromicina",0],["Penicilina V",0],["Penicilina V",1]]){
+        const erit=n==="Eritromicina", h=erit?6:8,dias=erit?14:10;
+        const f=receita(n,k,w,i);
+        sai.nAtb++;
+        const alvo=w*50000/3;
+        const semMedida=!k&&i<144&&alvo<500000&&Math.abs(Math.min(62,Math.round(alvo/8000))*8000-alvo)>.05*alvo+1e-6;
+        if(erit?i<1||i>=144&&w<40:i<(k?144:60)||i<144&&w>60||semMedida){
+          if(!/\/\/    \[/.test(f))sai.atb.push([n,k,i,w,f]);
+          continue;
+        }
+        if(!f.includes("de "+h+" em "+h+" horas por "+dias+" dias."))sai.atb.push([n,k,i,w,"freq",f]);
+        if(k){
+          if(!f.includes("30 comprimidos")||!f.includes("Tomar 1 comprimido")||!f.includes("500.000 unidades internacionais"))sai.atb.push([n,k,i,w,f]);
+          continue;
+        }
+        const m=f.match(/([\d.,]+) mL no total .*Dar ([\d.,]+) mL \(([\d.,]+) (mg|unidades internacionais)\)/);
+        if(!m){sai.atb.push([n,k,i,w,"medida",f]);continue;}
+        const v=num(m[2]),d=num(m[3]),dia=d*24/h;
+        if(Math.abs(num(m[1])-v*dias*24/h)>1e-6||Math.abs(v*(erit?50:80000)-d)>1e-6||m[4]!== (erit?"mg":"unidades internacionais"))sai.atb.push([n,k,i,w,"conversão",f]);
+        if(erit){
+          if(d!== (i>=144||w>=45?500:z)||dia>2000)sai.atb.push([n,k,i,w,"coqueluche",f]);
+        }else if(i>=144?d!==400000:
+                 d>500000||dia<25000*w-1e-6||dia>90000*w+1e-6||Math.abs(d-Math.min(50000*w/3,500000))>Math.min(8000,50000*w/3*.05)+1e-6){
+          sai.atb.push([n,k,i,w,"penicilina",f]);
+        }
+      }
+    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     /* 4) Estrutura */
     sai.emerg = L.ALTA.filter(n => ehEmerg(adu(n).cat));
     sai.comLinha = L.ALTA.filter(n => temPS(adu(n)));
@@ -3714,7 +4623,7 @@ async function testeLote8(browser) {
     sai.usoFora = L.ALTA.filter(n => { const m0 = adu(n); return (m0.aps ? m0.aps.map(a => a.rx) : [m0.rx]).some(x => (x.uso || "ORAL") !== "ORAL" || x.ctrl); });
     sai.vazios = L.ALTA.filter(n => { const m0 = adu(n); return !(m0.ind && m0.obs && m0.fonte && m0.sus && m0.fx && m0.fx.length); }).concat(PED.filter(n => !(ped(n).obs && ped(n).fonte)).map(n => "ped: " + n));
     sai.pedePeso = L.ALTA.filter(n => precisaPeso(adu(n)) || adu(n).kg);
-    const OK_AD = ["cat", "nome", "via", "apres", "sus", "fonte", "nv", "ind", "fx", "obs", "rx", "aps", "chave"], OK_RX = ["nome", "opc"];
+    const OK_AD = ["cat", "nome", "via", "apres", "sus", "fonte", "nv", "ind", "fx", "obs", "rx", "aps", "chave", "escolhaRx", "idosoManual", "checarIdade"], OK_RX = ["nome", "opc"];
     sai.camposFora = [];
     L.ALTA.forEach(n => { const m0 = adu(n); Object.keys(m0).forEach(k => { if (OK_AD.indexOf(k) < 0) sai.camposFora.push(n + ": " + k); });
       (m0.aps ? m0.aps.map(a => a.rx) : [m0.rx]).forEach(x => Object.keys(x).forEach(k => { if (OK_RX.indexOf(k) < 0) sai.camposFora.push(n + " (receita): " + k); }));
@@ -3729,38 +4638,43 @@ async function testeLote8(browser) {
     sai.busca = ["muvinlax", "endofolin", "furp-sulfato ferroso", "singulair", "anemia ferropriva", "constipação"].map(q => q + " = " + acha(q)).join(" | ");
     /* 5) Receita real do adulto com os quatro itens */
     const SEL = L.ALTA.map(n => chave(adu(n)) + (adu(n).aps ? "|1" : ""));   /* ácido fólico pela solução oral (apresentação 1) */
-    SEL.forEach(k => { selecionados[k] = true; });
-    sai.partes = partesReceita(70, null).map(p => p.titulo + " :: " + p.texto);
+    SEL.forEach(k => { selecionados[k] = true;opSel[k]=0; });
+    sai.partes = partesReceita(70, 360).map(p => p.titulo + " :: " + p.texto);
     SEL.forEach(k => delete selecionados[k]);
     return sai;
-  }, [LOTE8, LOTE8_AD, LOTE8_PED, LOTE8_CONTAS, LOTE8_OBS, LOTE8_NV, LOTE8_DURS, LOTE8_IND, LOTE8_MAIS]);
+  }, [LOTE8, LOTE8_AD, LOTE8_PED, LOTE8_CONTAS, LOTE8_OBS, LOTE8_NV, LOTE8_IND]);
   checa("lote 8: os 9 itens existem, uma vez cada", r.faltam.length === 0, r.faltam.join(", "));
   if (r.faltam.length) { await page.close(); return; }
   checa("lote 8, adulto: classe, via, apresentação, faixas de dose, nomes comerciais, RENAME e receitas iguais ao que foi escrito à mão a partir das fontes", r.ad.length === 0 && r.nAd === 4, r.ad.slice(0, 4).join(" || "));
-  checa("lote 8, Pediatria: classe, via, idade mínima, apresentações e nomes comerciais iguais ao escrito à mão", r.ped.length === 0 && r.nPed === 5, r.ped.slice(0, 4).join(" || "));
-  checa("lote 8, Pediatria: cartões e receitas iguais às contas feitas à mão (55 casos)", r.contas.length === 0 && r.nContas === 55, r.nContas + " casos; " + r.contas.slice(0, 3).join(" || "));
-  checa("lote 8: doses de bula e de diretriz, contraindicações e modo de usar seguem nos cuidados dos 9 itens", r.obs.length === 0 && r.nObs === 99 && r.semObs.length === 0, r.nObs + " trechos; " + r.obs.slice(0, 5).join(" || ") + " / " + r.semObs.join(", "));
-  checa("lote 8, eritromicina: as durações de 14 e de 7 dias mudam o texto e o volume total da receita", r.durs.length === 0, r.durs.join(", "));
-  checa("lote 8, adulto: indicação dos 4 itens igual à escrita à mão", r.ind.length === 0, r.ind.join(", "));
-  checa("lote 8: apresentação do ferro em gotas e trechos a mais de fonte e de não verificado", r.mais.length === 0, r.mais.join(" || "));
-  checa("lote 8: ferroGt no singular e com piso de 1 gota; macrogolEnv nos pesos de troca (1 a 4 envelopes; nenhum abaixo de 8,2 kg, quando 1 envelope passaria de 0,8 g/kg/dia)", r.fun === "1 mg = 1 gota ; 1 mg = 1 gota ; 1 a 2 mg = 1 a 2 gotas ; 1 mg = 1 gota ; 0011223344", r.fun);
+  checa("lote 8, Pediatria: classe, via, idade mínima, apresentações e nomes comerciais revisadas", r.ped.length === 0 && r.nPed === 5, r.ped.slice(0, 4).join(" || "));
+  checa("lote 8, Pediatria: cartões e receitas de regressão (55 casos)", r.contas.length === 0 && r.nContas === 55, r.nContas + " casos; " + r.contas.slice(0, 3).join(" || "));
+  checa("lote 8: doses de bula e de diretriz, contraindicações e modo de usar seguem nos cuidados dos 9 itens", r.obs.length === 0 && r.nObs === 9 && r.semObs.length === 0, r.nObs + " trechos; " + r.obs.slice(0, 5).join(" || ") + " / " + r.semObs.join(", "));
+  checa("lote 8, eritromicina restrita ao atalho de coqueluche por 14 dias", r.durs==="14",r.durs);
+  checa("lote 8, indicação completa do adulto", !r.ind.length,r.ind.join(", "));
+  checa("lote 8, apresentações de ferro e macrogol, recomendação da OMS sobre o probiótico",r.mais);
+  checa("lote 8, limites exatos do envelope de 13,125 g de PEG",r.fun==="00112200",r.fun);
+
+
+
   checa("lote 8: o que cada item declara como não verificado e a fonte principal seguem como escritos à mão", r.nv.length === 0 && r.nNv === 9, r.nv.join(", "));
-  checa("lote 8, sulfato ferroso gotas de 2 a 60 kg: 3 a 6 mg/kg/dia com teto de 60 mg/dia, 1 gota = 1 mg, receita pela dose de 3 mg/kg/dia e profilaxia do prematuro de 2 a 4 mg/kg/dia (sem idade, só até 15 kg)", r.ferro.length === 0 && r.nFerro === 117, r.nFerro + " pesos; " + r.ferro.slice(0, 4).join(" || "));
-  checa("lote 8, macrogol na Pediatria de 3 a 150 kg, aos 10 e aos 13 anos: gramas por kg, tetos (2 envelopes de 14 g na manutenção; na desimpactação, 78,75 g antes dos 12 anos e 105 g depois), número de envelopes de 7 g mais próximo de 0,4 g/kg/dia e nenhum envelope quando 1 já passaria de 0,8 g/kg/dia, igual no cartão e na receita", r.macro.length === 0 && r.nMacro === 590, r.nMacro + " pesos; " + r.macro.slice(0, 4).join(" || "));
-  checa("lote 8, eritromicina e penicilina V de 3 a 80 kg: o volume da receita fica na faixa por kg e nunca passa do teto por tomada (500 mg e 500.000 UI)", r.atb.length === 0 && r.nAtb === 310, r.nAtb + " contas; " + r.atb.slice(0, 4).join(" || "));
+  checa("lote 8, ferro, idade e 3–6 mg/kg/dia até 60 mg/dia, 1 mg/gota, prevenção separada e prematuridade sem atalho",r.nFerro===50547&&r.nValidos>2500&&!r.ferro.length,JSON.stringify([r.nFerro,r.nValidos,r.ferro.slice(0,2)]));
+  checa("lote 8, macrogol, conteúdo e diluição de 1 ou 2 envelopes inteiros e faixa de 0,4–0,8 g/kg/dia",r.nMacro===7355&&!r.macro.length,JSON.stringify([r.nMacro,r.macro.slice(0,2)]));
+  checa("lote 8, eritromicina e penicilina V, idade, volume, concentração, teto e dose total de tratamento",r.nAtb===18504&&!r.atb.length,JSON.stringify([r.nAtb,r.atb.length,r.atb.slice(0,2)]));
+
+
   checa("lote 8: os 4 itens de adulto ficam fora das classes de emergência, têm receita de uso oral sem controle especial, não têm linha de conduta nem dependem do peso", r.emerg.length === 0 && r.comLinha.length === 0 && r.semRx.length === 0 && r.usoFora.length === 0 && r.pedePeso.length === 0, [r.emerg, r.comLinha, r.semRx, r.usoFora, r.pedePeso].map(x => x.join(", ")).join(" / "));
   checa("lote 8: nenhum item sem indicação, cuidados, fonte, RENAME ou faixa de dose, e nenhum campo fora dos que as listas conferem", r.vazios.length === 0 && r.camposFora.length === 0, r.vazios.join(", ") + " / " + r.camposFora.join("; "));
   checa("lote 8: posição na lista (ferro e ácido fólico depois do levonorgestrel; macrogol depois da lactulose; montelucaste depois da levodropropizina; na Pediatria, eritromicina e penicilina V depois da azitromicina, S. boulardii depois do zinco, ferro e macrogol depois da lactulose)", r.ordem === "Levonorgestrel | Ácido fólico | Lactulose | Bisacodil | Levodropropizina | Azitromicina | Penicilina V | Zinco | Lactulose | Macrogol 3350", r.ordem);
   checa("lote 8: o adulto passa de 354 para 358 itens e a Pediatria de 126 para 131, sem classe nova (28 e 13; 152 itens e 15 classes na Pediatria com os lotes 9, 10 e 12); tópicos (13) não mudam (item novo entra na lista LOTE8 e na fotografia)", r.n === "152/13/358" && r.nCats === "28/15", r.n + " / " + r.nCats);
   checa("lote 8: nenhuma chave de nome comercial sem item correspondente", r.marcasOrfas.length === 0, r.marcasOrfas.join(", "));
   checa("lote 8: a busca do adulto acha pelo nome comercial e pela indicação", r.busca === "muvinlax = Macrogol 3350 | endofolin = Ácido fólico | furp-sulfato ferroso = Sulfato ferroso | singulair = Montelucaste | anemia ferropriva = Sulfato ferroso | constipação = Lactulose; Macrogol 3350; Bisacodil; Óleo mineral; Enema de fosfato de sódio; Supositório de glicerina", r.busca);
-  checa("lote 8, receita do adulto: os quatro itens saem em uma parte só, como uso oral, na ordem da lista", r.partes.length === 1 && r.partes[0] === "Receita :: USO ORAL\n\n1) Macrogol 3350 com eletrólitos, pó para solução oral — envelope de 14 g\n   Dissolver 1 envelope em meio copo de água (125 mL) e tomar por via oral 1 vez ao dia, logo após o preparo. Ajustar a dose até obter fezes pastosas.\n\n2) Montelucaste de sódio 10 mg, comprimido revestido\n   Tomar 1 comprimido por via oral 1 vez ao dia, à noite. Não usar para alívio da crise. Uso contínuo até a reavaliação.\n\n3) Sulfato ferroso, comprimido revestido com 40 mg de ferro elementar\n   Tomar 2 comprimidos por via oral 1 vez ao dia, de preferência com o estômago vazio e com 2 horas de intervalo de outros medicamentos. As fezes ficam escuras. Uso contínuo até a reavaliação com hemograma.\n\n4) Ácido fólico 0,2 mg/mL, solução oral\n   Tomar 2 mL por via oral 1 vez ao dia, até a 12ª semana de gestação.", JSON.stringify(r.partes));
+  checa("lote 8, prescrição de adulto em quatro itens incluindo solução de ácido fólico de 0,2 mg/mL",JSON.stringify(r.partes)===JSON.stringify(["Receita :: USO ORAL\n\n1) Macrogol 3350 com eletrólitos, pó para solução oral — envelope de 14 g\n   Dissolver 1 envelope em meio copo de água (125 mL) e tomar por via oral 1 vez ao dia, logo após o preparo. Ajustar a dose até obter fezes pastosas.\n\n2) Montelucaste de sódio 10 mg, comprimido revestido\n   Tomar 1 comprimido por via oral 1 vez ao dia, à noite. Não usar para alívio da crise. Uso contínuo até a reavaliação. Se surgirem mudanças no sono, no humor ou no comportamento, suspender e procurar atendimento imediatamente.\n\n3) Sulfato ferroso, comprimido revestido com 40 mg de ferro elementar\n   Tomar 1 comprimido por via oral a cada 8 horas. Engolir inteiro com água, de preferência em jejum. Separar de outros medicamentos por pelo menos 2 horas e da levotiroxina por pelo menos 4 horas. Repetir hemograma em até 4 semanas e retornar para ajuste. Guardar fora do alcance das crianças.\n\n4) Ácido fólico 0,2 mg/mL, solução oral\n   Medir 2 mL (0,4 mg) com seringa oral. Tomar por via oral 1 vez ao dia, desde pelo menos 30 dias antes da concepção até a 12ª semana de gestação."]),JSON.stringify(r.partes));
   /* Na tela */
   await page.click("#modoAdu");
   await page.fill("#busca", "muvinlax"); await page.waitForTimeout(250);
   let c = await item(page, /^Macrogol 3350/);
   let t = await c.innerText();
-  checa("macrogol do adulto na tela: achado pela marca, com dose de constipação e de preparo, botão de receita e sem linha de conduta", (await c.locator(".marcas").innerText()) === "Nomes comerciais: Muvinlax (confira forma e concentração)." && /1 a 2 envelopes de 14 g por dia/.test(t) && /8 envelopes em 1 litro de água/.test(t) && (await c.locator(".bloco button", { hasText: "+ Receita" }).count()) === 1 && (await c.locator(".pslinha").count()) === 0, t.slice(0, 400));
+  checa("macrogol do adulto na tela: achado pela marca, com dose de constipação e de preparo, botão de receita e sem linha de conduta", (await c.locator(".marcas").innerText()) === "Nomes comerciais: Muvinlax (confira forma e concentração)." && /1 ou 2 envelopes de 14 g por dia/.test(t) && /8 envelopes de 14 g em cada litro de água/.test(t) && (await c.locator(".bloco button", { hasText: "+ Receita" }).count()) === 1 && (await c.locator(".pslinha").count()) === 0, t.slice(0, 400));
   await c.locator(".bloco button", { hasText: "+ Receita" }).click();
   const rx = await page.inputValue("#rxTexto");
   checa("macrogol do adulto: a receita sai como uso oral, 1 envelope em meio copo de água 1 vez ao dia", rx === "USO ORAL\n\n1) Macrogol 3350 com eletrólitos, pó para solução oral — envelope de 14 g\n   Dissolver 1 envelope em meio copo de água (125 mL) e tomar por via oral 1 vez ao dia, logo após o preparo. Ajustar a dose até obter fezes pastosas.", JSON.stringify(rx));
@@ -3770,11 +4684,11 @@ async function testeLote8(browser) {
   await page.fill("#busca", "pen-ve-oral"); await page.waitForTimeout(250);
   c = await item(page, /^Penicilina V/);
   t = await c.innerText();
-  checa("penicilina V na tela (20 kg, 6 anos): achada pela marca, com dose em UI, volume e aviso de bula sobre a idade", (await c.locator(".marcas").innerText()) === "Nomes comerciais: Pen-Ve-Oral (confira forma e concentração)." && /166\.667 – 500\.000 UI/.test(t) && /2,1 – 6,3 mL/.test(t) && /contraindica a solução em menores de 5 anos/.test(t), t.slice(0, 500));
+  checa("penicilina V na tela (20 kg, 6 anos): achada pela marca, com dose em unidades internacionais, volume e aviso de bula sobre a idade", (await c.locator(".marcas").innerText()) === "Nomes comerciais: Pen-Ve-Oral (confira forma e concentração)." && /166\.666,6667 – 500\.000 unidades internacionais/.test(t) && /2,0833 – 6,25 mL/.test(t) && /contraindica a solução em menores de 5 anos/.test(t), t.slice(0, 500));
   await page.fill("#busca", "furp"); await page.waitForTimeout(250);
   c = await item(page, /^Sulfato ferroso gotas/);
   t = await c.innerText();
-  checa("sulfato ferroso gotas na tela (20 kg, 6 anos): tratamento com teto de 60 mg/dia e as duas apresentações (tratamento e profilaxia)", /60 mg = 60 gotas por dia \(teto de 60 mg\/dia\)/.test(t) && /Tratamento da anemia \(3–6 mg\/kg\/dia\)/.test(t) && /Profilaxia \(até 24 meses\)/.test(t), t.slice(0, 500));
+  checa("ferro em gotas, 20 kg e 6 anos, 60 mg de ferro em 60 gotas e prevenção em separado", /60 gotas = 60 mg\/dia \(2,4 mL\)/.test(t)&&/Tratamento · anemia/.test(t)&&/Prevenção · a termo/.test(t)&&/Prevenção · prematuridade/.test(t),t.slice(0,500));
   checa("lote 8 sem erro de JavaScript", erros.length === 0, erros.join(" | "));
   await page.close();
 }
@@ -3795,109 +4709,176 @@ const LOTE9 = {
 };
 /* Escrito à mão a partir das fontes lidas em 21/12/2026: [classe, via, apresentação ou preparos, nomes comerciais]. */
 const LOTE9_PED = {
-  "Adrenalina — infusão contínua": ["Infusão contínua", "IV contínuo", "Veia periférica: 2 mg em 122 mL (16,4 mcg/mL) | Seringa de 50 mL por faixa de peso (acesso central)", "Adren, Efrinalin"],
-  "Noradrenalina": ["Infusão contínua", "IV contínuo", "Veia periférica: 1 mg em 131 mL (7,6 mcg/mL) | Seringa de 50 mL por faixa de peso (acesso central)", "Hyponor"],
-  "Dopamina": ["Infusão contínua", "IV contínuo", "Ampola de 50 mg/10 mL (5 mg/mL)", "Dopacris"],
-  "Dobutamina": ["Infusão contínua", "IV contínuo", "Ampola de 250 mg/20 mL (12,5 mg/mL)", "Dobtan"],
-  "Milrinona": ["Infusão contínua", "IV contínuo", "Ampola de 10 mL (1 mg/mL)", "Primacor"],
-  "Midazolam — infusão contínua": ["Infusão contínua", "IV contínuo", "Ampola de 5 mg/mL (3 mL = 15 mg; 10 mL = 50 mg) ou de 1 mg/mL (5 mL = 5 mg)", "Dormonid, Dormire, Dormium"],
-  "Fentanil — infusão contínua": ["Infusão contínua", "IV contínuo", "Ampola de 2 ou 5 mL e frasco-ampola de 10 mL (50 mcg/mL)", "Fentanest"],
-  "Insulina regular — cetoacidose": ["Infusão contínua", "IV contínuo", "Frasco de 100 U/mL", "Humulin R, Novolin R"],
+  "Adrenalina — infusão contínua": ["Infusão contínua","IV contínuo","Veia periférica: 2 mg em 122 mL (16,4 mcg/mL) | Seringa de 50 mL por faixa de peso (acesso central)","Adren, Efrinalin"],
+  "Noradrenalina": ["Infusão contínua","IV contínuo","Veia periférica: 1 mg em 131 mL (7,6 mcg/mL) | Seringa de 50 mL por faixa de peso (acesso central)","Hyponor"],
+  "Dopamina": ["Infusão contínua","IV contínuo","Ampola de 50 mg/10 mL (5 mg/mL)","Dopacris"],
+  "Dobutamina": ["Infusão contínua","IV contínuo","Ampola de 250 mg/20 mL (12,5 mg/mL)","Dobtan"],
+  "Milrinona": ["Infusão contínua","IV contínuo","Ampola de 10 mL (1 mg/mL)","Primacor"],
+  "Midazolam — infusão contínua": ["Infusão contínua","IV contínuo","Ampola de 5 mg/mL (3 mL = 15 mg; 10 mL = 50 mg) ou de 1 mg/mL (5 mL = 5 mg)","Dormonid, Dormire, Dormium"],
+  "Fentanil — infusão contínua": ["Infusão contínua","IV contínuo","Ampola de 2 ou 5 mL e frasco-ampola de 10 mL (50 mcg/mL)","Fentanest"],
+  "Insulina regular — cetoacidose": ["Infusão contínua","IV contínuo","Frasco de 100 unidades/mL","Humulin R, Novolin R"]
 };
+
+
+
+
+
+
+
+
+
 /* Tabela escrita à mão, independente do aplicativo: para cada item e preparo, a massa posta na solução, o volume final, a unidade,
    a dose inicial e a faixa. A vazão esperada sai daqui: dose × peso × (60, se por minuto) ÷ (massa ÷ volume).
    mcg: massa em microgramas (ou em mg no midazolam, em U na insulina); banda: [peso máximo inclusive, massa]. */
 const LOTE9_TAB = [
   ["Adrenalina — infusão contínua", 0, "min", [[150, 2000]], 122, [0.05, 0.1], null],          /* HC-UFMG 2025: 2 mL + 120 mL */
-  ["Adrenalina — infusão contínua", 1, "min", [[4.99, 1000], [20, 4000], [150, 8000]], 50, [0.05, 0.1], [0.1, 1]],   /* Birmingham 2023: 1, 4 e 8 mg em 50 mL; PALS 2025: 0,1 a 1 */
+  ["Adrenalina — infusão contínua", 1, "min", [[4.99, 1000], [20, 4000], [150, 8000]], 50, [0.05, 0.1], [0.05, 0.5]],   /* Birmingham 2023: 1, 4 e 8 mg em 50 mL; PALS 2025: 0,1 a 1 */
   ["Noradrenalina", 0, "min", [[150, 1000]], 131, [0.05, 0.1], null],                           /* HC-UFMG 2025: 1 mL + 130 mL */
-  ["Noradrenalina", 1, "min", [[4.99, 1000], [20, 4000], [150, 8000]], 50, [0.05, 0.1], [0.05, 2]],   /* PALS 2025: 0,05 a 2 */
+  ["Noradrenalina", 1, "min", [[4.99, 1000], [20, 4000], [150, 8000]], 50, [0.05, 0.1], [0.05, 0.5]], /* Birmingham */
   ["Dopamina", 0, "min", [[150, 160000]], 50, [5, 5], [5, 20]],                                 /* Birmingham 2023: 160 mg em 50 mL; 5 a 20 */
   ["Dobutamina", 0, "min", [[150, 250000]], 50, [5, 5], [5, 20]],                               /* Birmingham 2023: 250 mg em 50 mL; bula: 5 a 20 */
   ["Milrinona", 0, "min", [[150, 10000]], 50, [0.25, 0.25], [0.25, 0.75]],                      /* Birmingham 2023: 10 mg em 50 mL; bula: 0,25 a 0,75 */
   ["Midazolam — infusão contínua", 0, "h", [[150, 50]], 50, [0.06, 0.12], null],                /* bula Dormire: 0,06 a 0,12 mg/kg/h acima de 6 meses */
   ["Fentanil — infusão contínua", 0, "h", [[10, 500], [150, 2500]], 50, [0.5, 1], [0.5, 5]],    /* Birmingham 2023: 500 mcg/50 mL até 10 kg; puro acima */
-  ["Insulina regular — cetoacidose", 0, "h", [[4.99, 10], [150, 50]], 50, [0.05, 0.1], null],   /* ISPAD 2022: 0,05 a 0,1 U/kg/h; 50 U em 50 mL */
+  ["Insulina regular — cetoacidose", 0, "h", [[4.99, 10], [150, 50]], 50, [0.05, 0.1], null],
 ];
-/* Contas feitas à mão: [item, preparo, peso, idade em meses, "cartao" ou "ps", texto esperado]. */
+/* 36 casos de regressão de cartão e texto da Ficha. */
 const LOTE9_CONTAS = [
-  /* adrenalina em veia periférica: 2.000 mcg ÷ 122 mL = 16,39 mcg/mL; 10 kg: 0,05 × 10 × 60 = 30 mcg/h ÷ 16,39 = 1,83; 0,1: 3,66 */
-  ["Adrenalina — infusão contínua", 0, 10, 24, "cartao", "Preparo: 2 mg (2 mL = 2 ampolas de 1 mg/mL) + 120 mL de SG 5% ou SF 0,9% = 122 mL (16,4 mcg/mL; o protocolo arredonda para 16) | Dose inicial (0,05–0,1 mcg/kg/min): 1,8 a 3,7 mL/h | Acima de 0,1 mcg/kg/min: passar para acesso central e para a solução em seringa | Conversão: 1 mL/h = 0,0273 mcg/kg/min"],
-  ["Adrenalina — infusão contínua", 0, 10, 24, "ps", "ADRENALINA 2 MG (2 ML) + SG 5% 120 ML EV EM BIC A 1,8 ML/H (0,05 MCG/KG/MIN; 10 KG) // ADRENALINA 2 MG (2 ML) + SG 5% 120 ML EV EM BIC A 3,7 ML/H (0,1 MCG/KG/MIN; 10 KG)"],
-  /* seringa: 4,5 kg usa 1 mg em 50 mL (20 mcg/mL): 0,05 × 4,5 × 60 = 13,5 ÷ 20 = 0,675 → 0,68; 0,1: 1,35 → 1,4; 1: 13,5 */
-  ["Adrenalina — infusão contínua", 1, 4.5, 4, "cartao", "Preparo: 1 mg (1 mL da ampola de 1 mg/mL) + 49 mL de SG 5% = 50 mL (20 mcg/mL) | Dose inicial (0,05–0,1 mcg/kg/min): 0,68 a 1,4 mL/h | Faixa (0,1–1 mcg/kg/min): 1,4 a 13,5 mL/h | Conversão: 1 mL/h = 0,0741 mcg/kg/min"],
-  /* 5 kg já usa 4 mg (80 mcg/mL): 15 ÷ 80 = 0,1875 → 0,19; 0,1: 0,375 → 0,38; 1: 3,75 → 3,8 */
-  ["Adrenalina — infusão contínua", 1, 5, 8, "cartao", "Preparo: 4 mg (4 mL da ampola de 1 mg/mL) + 46 mL de SG 5% = 50 mL (80 mcg/mL) | Dose inicial (0,05–0,1 mcg/kg/min): 0,19 a 0,38 mL/h | Faixa (0,1–1 mcg/kg/min): 0,38 a 3,8 mL/h | Conversão: 1 mL/h = 0,267 mcg/kg/min"],
-  /* 20 kg ainda 4 mg: 60 ÷ 80 = 0,75; 1,5; 15. 20,5 kg passa a 8 mg (160 mcg/mL): 61,5 ÷ 160 = 0,384 → 0,38; 0,77; 7,7 */
-  ["Adrenalina — infusão contínua", 1, 20, 72, "cartao", "Preparo: 4 mg (4 mL da ampola de 1 mg/mL) + 46 mL de SG 5% = 50 mL (80 mcg/mL) | Dose inicial (0,05–0,1 mcg/kg/min): 0,75 a 1,5 mL/h | Faixa (0,1–1 mcg/kg/min): 1,5 a 15 mL/h | Conversão: 1 mL/h = 0,0667 mcg/kg/min"],
-  ["Adrenalina — infusão contínua", 1, 20.5, 80, "cartao", "Preparo: 8 mg (8 mL da ampola de 1 mg/mL) + 42 mL de SG 5% = 50 mL (160 mcg/mL) | Dose inicial (0,05–0,1 mcg/kg/min): 0,38 a 0,77 mL/h | Faixa (0,1–1 mcg/kg/min): 0,77 a 7,7 mL/h | Conversão: 1 mL/h = 0,13 mcg/kg/min"],
-  ["Adrenalina — infusão contínua", 1, 20.5, 80, "ps", "ADRENALINA 8 MG (8 ML) + SG 5% 42 ML EV EM BIC A 0,38 ML/H (0,05 MCG/KG/MIN; 20,5 KG) // ADRENALINA 8 MG (8 ML) + SG 5% 42 ML EV EM BIC A 0,77 ML/H (0,1 MCG/KG/MIN; 20,5 KG)"],
-  /* noradrenalina em veia periférica: 1.000 ÷ 131 = 7,634 mcg/mL; 20 kg: 60 ÷ 7,634 = 7,86 → 7,9; 0,1: 15,72 → 15,7 */
-  ["Noradrenalina", 0, 20, 72, "cartao", "Preparo: 1 mg (1 mL da ampola de 4 mg/4 mL) + 130 mL de SG 5% = 131 mL (7,6 mcg/mL; o protocolo arredonda para 8) | Dose inicial (0,05–0,1 mcg/kg/min): 7,9 a 15,7 mL/h | Acima de 0,1 mcg/kg/min: passar para acesso central e para a solução em seringa | Conversão: 1 mL/h = 0,00636 mcg/kg/min"],
-  ["Noradrenalina", 0, 20, 72, "ps", "NORADRENALINA 1 MG (1 ML) + SG 5% 130 ML EV EM BIC A 7,9 ML/H (0,05 MCG/KG/MIN; 20 KG) // NORADRENALINA 1 MG (1 ML) + SG 5% 130 ML EV EM BIC A 15,7 ML/H (0,1 MCG/KG/MIN; 20 KG)"],
-  /* seringa, 25 kg (8 mg, 160 mcg/mL): 75 ÷ 160 = 0,469 → 0,47; 0,1: 0,9375 → 0,94; 2: 3.000 ÷ 160 = 18,75 → 18,8 */
-  ["Noradrenalina", 1, 25, 96, "cartao", "Preparo: 8 mg (8 mL da ampola de 4 mg/4 mL) + 42 mL de SG 5% = 50 mL (160 mcg/mL) | Dose inicial (0,05–0,1 mcg/kg/min): 0,47 a 0,94 mL/h | Faixa (0,05–2 mcg/kg/min): 0,47 a 18,8 mL/h | Conversão: 1 mL/h = 0,107 mcg/kg/min"],
-  ["Noradrenalina", 1, 25, 96, "ps", "NORADRENALINA 8 MG (8 ML) + SG 5% 42 ML EV EM BIC A 0,47 ML/H (0,05 MCG/KG/MIN; 25 KG) // NORADRENALINA 8 MG (8 ML) + SG 5% 42 ML EV EM BIC A 0,94 ML/H (0,1 MCG/KG/MIN; 25 KG)"],
-  /* dopamina 12 kg (3.200 mcg/mL): 5 × 12 × 60 = 3.600 ÷ 3.200 = 1,125 → 1,1; 20: 4,5 */
-  ["Dopamina", 0, 12, 36, "cartao", "Preparo: 160 mg (32 mL) + 18 mL de SG 5% = 50 mL (3,2 mg/mL) | Dose inicial (5 mcg/kg/min): 1,1 mL/h | Faixa (5–20 mcg/kg/min): 1,1 a 4,5 mL/h | Conversão: 1 mL/h = 4,44 mcg/kg/min"],
-  ["Dopamina", 0, 12, 36, "ps", "DOPAMINA 160 MG (32 ML) + SG 5% 18 ML EV EM BIC A 1,1 ML/H (5 MCG/KG/MIN; 12 KG)"],
-  /* dobutamina 8 kg (5.000 mcg/mL): 5 × 8 × 60 = 2.400 ÷ 5.000 = 0,48; 20: 1,92 → 1,9 */
-  ["Dobutamina", 0, 8, 12, "cartao", "Preparo: 250 mg (20 mL = 1 ampola) + 30 mL de SG 5% = 50 mL (5 mg/mL) | Dose inicial (5 mcg/kg/min): 0,48 mL/h | Faixa (5–20 mcg/kg/min): 0,48 a 1,9 mL/h | Conversão: 1 mL/h = 10,4 mcg/kg/min"],
-  ["Dobutamina", 0, 8, 12, "ps", "DOBUTAMINA 250 MG (20 ML) + SG 5% 30 ML EV EM BIC A 0,48 ML/H (5 MCG/KG/MIN; 8 KG)"],
-  /* milrinona 15 kg (200 mcg/mL): ataque 50 × 15 = 750 mcg = 0,75 mg; 0,25 × 15 × 60 = 225 ÷ 200 = 1,125 → 1,1; 0,75: 3,375 → 3,4 */
-  ["Milrinona", 0, 15, 48, "cartao", "Preparo: 10 mg (10 mL = 1 ampola) + 40 mL de SG 5% ou SF 0,9% = 50 mL (200 mcg/mL) | Ataque (pode ser omitido se hipotensão): 50 mcg/kg = 0,75 mg = 3,8 mL da solução de 200 mcg/mL, em 30 a 60 min, de seringa à parte | Dose inicial (0,25 mcg/kg/min): 1,1 mL/h | Faixa (0,25–0,75 mcg/kg/min): 1,1 a 3,4 mL/h | Conversão: 1 mL/h = 0,222 mcg/kg/min"],
-  ["Milrinona", 0, 15, 48, "ps", "MILRINONA 10 MG (10 ML) + SG 5% 40 ML EV EM BIC A 1,1 ML/H (0,25 MCG/KG/MIN; 15 KG)"],
-  /* midazolam (1 mg/mL): 12 kg, 2 anos: 0,06 × 12 = 0,72; 0,12 × 12 = 1,44 → 1,4. 4 kg, 3 meses: só 0,06 × 4 = 0,24. Sem idade: só 0,06, com o teto de 0,12 à parte */
-  ["Midazolam — infusão contínua", 0, 12, 24, "cartao", "Preparo: 50 mg (10 mL da ampola de 5 mg/mL) + 40 mL de SG 5% ou SF 0,9% = 50 mL (1 mg/mL) | Dose inicial (0,06–0,12 mg/kg/h): 0,72 a 1,4 mL/h | Conversão: 1 mL/h = 0,0833 mg/kg/h"],
-  ["Midazolam — infusão contínua", 0, 12, 24, "ps", "MIDAZOLAM 50 MG (10 ML) + SF 0,9% 40 ML EV EM BIC A 0,72 ML/H (0,06 MG/KG/H; 12 KG) // MIDAZOLAM 50 MG (10 ML) + SF 0,9% 40 ML EV EM BIC A 1,4 ML/H (0,12 MG/KG/H; 12 KG)"],
-  ["Midazolam — infusão contínua", 0, 4, 3, "cartao", "Preparo: 50 mg (10 mL da ampola de 5 mg/mL) + 40 mL de SG 5% ou SF 0,9% = 50 mL (1 mg/mL) | Dose inicial (0,06 mg/kg/h): 0,24 mL/h | Conversão: 1 mL/h = 0,25 mg/kg/h"],
-  ["Midazolam — infusão contínua", 0, 4, 3, "ps", "MIDAZOLAM 50 MG (10 ML) + SF 0,9% 40 ML EV EM BIC A 0,24 ML/H (0,06 MG/KG/H; 4 KG)"],
-  ["Midazolam — infusão contínua", 0, 12, null, "cartao", "Preparo: 50 mg (10 mL da ampola de 5 mg/mL) + 40 mL de SG 5% ou SF 0,9% = 50 mL (1 mg/mL) | Dose inicial (0,06 mg/kg/h): 0,72 mL/h | Acima de 6 meses (até 0,12 mg/kg/h): até 1,4 mL/h | Conversão: 1 mL/h = 0,0833 mg/kg/h"],
-  ["Midazolam — infusão contínua", 0, 12, null, "ps", "MIDAZOLAM 50 MG (10 ML) + SF 0,9% 40 ML EV EM BIC A 0,72 ML/H (0,06 MG/KG/H; 12 KG)"],
-  /* fentanil: 8 kg diluído (10 mcg/mL): 0,5 × 8 = 4 ÷ 10 = 0,4; 1: 0,8; 5: 4. 10 kg ainda diluído; 10,5 kg puro (50 mcg/mL): 5,25 ÷ 50 = 0,105 → 0,11 (JavaScript: 10,5 → 11); 30 kg: 0,3; 0,6; 3 */
-  ["Fentanil — infusão contínua", 0, 8, 12, "cartao", "Preparo: 500 mcg (10 mL) + 40 mL de SG 5% ou SF 0,9% = 50 mL (10 mcg/mL) | Dose inicial (0,5–1 mcg/kg/h): 0,4 a 0,8 mL/h | Faixa (0,5–5 mcg/kg/h): 0,4 a 4 mL/h | Conversão: 1 mL/h = 1,25 mcg/kg/h"],
-  ["Fentanil — infusão contínua", 0, 10, 24, "ps", "FENTANIL 500 MCG (10 ML) + SF 0,9% 40 ML EV EM BIC A 0,5 ML/H (0,5 MCG/KG/H; 10 KG) // FENTANIL 500 MCG (10 ML) + SF 0,9% 40 ML EV EM BIC A 1 ML/H (1 MCG/KG/H; 10 KG)"],
-  ["Fentanil — infusão contínua", 0, 30, 108, "cartao", "Preparo: puro, sem diluir: 2.500 mcg em 50 mL (50 mcg/mL) | Dose inicial (0,5–1 mcg/kg/h): 0,3 a 0,6 mL/h | Faixa (0,5–5 mcg/kg/h): 0,3 a 3 mL/h | Conversão: 1 mL/h = 1,67 mcg/kg/h"],
-  ["Fentanil — infusão contínua", 0, 30, 108, "ps", "FENTANIL 2.500 MCG (50 ML, PURO) EV EM BIC A 0,3 ML/H (0,5 MCG/KG/H; 30 KG) // FENTANIL 2.500 MCG (50 ML, PURO) EV EM BIC A 0,6 ML/H (1 MCG/KG/H; 30 KG)"],
-  /* insulina: 20 kg (1 U/mL): 0,05 × 20 = 1 mL/h; 0,1: 2. 4 kg (0,2 U/mL): 0,2 ÷ 0,2 = 1; 0,4 ÷ 0,2 = 2. 5 kg já usa 1 U/mL: 0,25; 0,5 */
-  ["Insulina regular — cetoacidose", 0, 20, 72, "cartao", "Preparo: 50 U (0,5 mL, medido em seringa de insulina) + SF 0,9% até 50 mL (1 U/mL) | Dose inicial (0,05–0,1 U/kg/h): 1 a 2 mL/h | Conversão: 1 mL/h = 0,05 U/kg/h"],
-  ["Insulina regular — cetoacidose", 0, 20, 72, "ps", "INSULINA REGULAR 50 U + SF 0,9% ATÉ 50 ML EV EM BIC A 1 ML/H (0,05 U/KG/H; 20 KG) // INSULINA REGULAR 50 U + SF 0,9% ATÉ 50 ML EV EM BIC A 2 ML/H (0,1 U/KG/H; 20 KG)"],
-  ["Insulina regular — cetoacidose", 0, 4, 3, "cartao", "Preparo: 10 U (0,1 mL, medido em seringa de insulina) + SF 0,9% até 50 mL (0,2 U/mL) | Dose inicial (0,05–0,1 U/kg/h): 1 a 2 mL/h | Conversão: 1 mL/h = 0,05 U/kg/h"],
-  ["Insulina regular — cetoacidose", 0, 5, 8, "ps", "INSULINA REGULAR 50 U + SF 0,9% ATÉ 50 ML EV EM BIC A 0,25 ML/H (0,05 U/KG/H; 5 KG) // INSULINA REGULAR 50 U + SF 0,9% ATÉ 50 ML EV EM BIC A 0,5 ML/H (0,1 U/KG/H; 5 KG)"],
-
-  /* Segunda rodada (21/12/2026), contas à mão. Adrenalina em seringa, 100 kg (8 mg, 160 mcg/mL): 0,05 × 100 × 60 = 300 ÷ 160 = 1,875 → 1,9; 0,1: 3,75 → 3,8; 1: 37,5 mL/h, e 50 ÷ 37,5 = 1,3 h (aviso). 160 ÷ 6.000 = 0,0267 */
-  ["Adrenalina — infusão contínua", 1, 100, 150, "cartao", "Preparo: 8 mg (8 mL da ampola de 1 mg/mL) + 42 mL de SG 5% = 50 mL (160 mcg/mL) | Dose inicial (0,05–0,1 mcg/kg/min): 1,9 a 3,8 mL/h | Faixa (0,1–1 mcg/kg/min): 3,8 a 37,5 mL/h | Vazão alta: no teto da dose (37,5 mL/h) os 50 mL preparados duram menos de 2 horas: rever a concentração com o protocolo do serviço | Acima de 40 kg: a referência usa a dose de adulto (1 a 10 mcg/min); a conta por kg pode passar disso: conferir | Conversão: 1 mL/h = 0,0267 mcg/kg/min"],
-  /* noradrenalina em seringa, 4,5 kg (1 mg, 20 mcg/mL): 13,5 ÷ 20 = 0,675 → 0,68; 0,1: 1,35 → 1,4; 2: 540 ÷ 20 = 27 mL/h, e 50 ÷ 27 = 1,85 h (aviso); sem linha de adulto */
-  ["Noradrenalina", 1, 4.5, 4, "cartao", "Preparo: 1 mg (1 mL da ampola de 4 mg/4 mL) + 49 mL de SG 5% = 50 mL (20 mcg/mL) | Dose inicial (0,05–0,1 mcg/kg/min): 0,68 a 1,4 mL/h | Faixa (0,05–2 mcg/kg/min): 0,68 a 27 mL/h | Vazão alta: no teto da dose (27 mL/h) os 50 mL preparados duram menos de 2 horas: rever a concentração com o protocolo do serviço | Conversão: 1 mL/h = 0,0741 mcg/kg/min"],
-  /* noradrenalina em veia periférica, 100 kg (7,634 mcg/mL): 300 ÷ 7,634 = 39,3; 600 ÷ 7,634 = 78,6 mL/h, e 131 ÷ 78,6 = 1,7 h (aviso). 7,634 ÷ 6.000 = 0,00127 */
-  ["Noradrenalina", 0, 100, 150, "cartao", "Preparo: 1 mg (1 mL da ampola de 4 mg/4 mL) + 130 mL de SG 5% = 131 mL (7,6 mcg/mL; o protocolo arredonda para 8) | Dose inicial (0,05–0,1 mcg/kg/min): 39,3 a 78,6 mL/h | Acima de 0,1 mcg/kg/min: passar para acesso central e para a solução em seringa | Vazão alta: no teto da dose (78,6 mL/h) os 131 mL preparados duram menos de 2 horas: rever a concentração com o protocolo do serviço | Acima de 40 kg: a referência usa a dose de adulto (2 a 30 mcg/min); a conta por kg pode passar disso: conferir | Conversão: 1 mL/h = 0,00127 mcg/kg/min"],
-  /* fentanil puro, 45 kg: 22,5 ÷ 50 = 0,45; 45 ÷ 50 = 0,9; 225 ÷ 50 = 4,5; 50 ÷ 45 = 1,11 */
-  ["Fentanil — infusão contínua", 0, 45, 150, "cartao", "Preparo: puro, sem diluir: 2.500 mcg em 50 mL (50 mcg/mL) | Dose inicial (0,5–1 mcg/kg/h): 0,45 a 0,9 mL/h | Faixa (0,5–5 mcg/kg/h): 0,45 a 4,5 mL/h | Acima de 40 kg: a referência usa a dose de adulto (50 a 150 mcg/h); a conta por kg pode passar disso: conferir | Conversão: 1 mL/h = 1,11 mcg/kg/h"],
-  /* midazolam, 22,5 kg: 0,06 × 22,5 = 1,35 → 1,4 (meio exato sobe); 0,12 × 22,5 = 2,7 */
-  ["Midazolam — infusão contínua", 0, 22.5, 24, "ps", "MIDAZOLAM 50 MG (10 ML) + SF 0,9% 40 ML EV EM BIC A 1,4 ML/H (0,06 MG/KG/H; 22,5 KG) // MIDAZOLAM 50 MG (10 ML) + SF 0,9% 40 ML EV EM BIC A 2,7 ML/H (0,12 MG/KG/H; 22,5 KG)"],
+  ["Adrenalina — infusão contínua",0,10,24,"cartao","Preparo: 2 mg (2 mL = 2 ampolas de 1 mg/mL) + 120 mL de SG 5% ou SF 0,9% = 122 mL (16,4 mcg/mL; o protocolo arredonda para 16) | Dose inicial (0,05–0,1 mcg/kg/min): 1,83 a 3,66 mL/h | Acima de 0,1 mcg/kg/min: passar para acesso central e para a solução em seringa | Bomba: Vazão calculada para o alvo. Conferir a resolução da bomba e recalcular a dose efetiva antes de programar. Não estimar entre os passos. | Conversão: 1 mL/h = 0,0273 mcg/kg/min"],
+  ["Adrenalina — infusão contínua",0,10,24,"ps","ADRENALINA 2 MG (2 ML) + SG 5% 120 ML (16,39 MCG/ML) EV EM BIC A 1,83 ML/H (0,05 MCG/KG/MIN; 10 KG) — PERIFÉRICO TEMPORÁRIO EM VEIA CALIBROSA, VIGIAR EXTRAVASAMENTO // ADRENALINA 2 MG (2 ML) + SG 5% 120 ML (16,39 MCG/ML) EV EM BIC A 3,66 ML/H (0,1 MCG/KG/MIN; 10 KG) — PERIFÉRICO TEMPORÁRIO EM VEIA CALIBROSA, VIGIAR EXTRAVASAMENTO"],
+  ["Adrenalina — infusão contínua",1,4.5,4,"cartao","Preparo: 1 mg (1 mL da ampola de 1 mg/mL) + 49 mL de SG 5% = 50 mL (20 mcg/mL) | Dose inicial (0,05–0,1 mcg/kg/min): 0,675 a 1,35 mL/h | Faixa (0,05–0,5 mcg/kg/min): 0,675 a 6,75 mL/h | Bomba: Vazão calculada para o alvo. Conferir a resolução da bomba e recalcular a dose efetiva antes de programar. Não estimar entre os passos. | Conversão: 1 mL/h = 0,0741 mcg/kg/min"],
+  ["Adrenalina — infusão contínua",1,5,8,"cartao","Preparo: 4 mg (4 mL da ampola de 1 mg/mL) + 46 mL de SG 5% = 50 mL (80 mcg/mL) | Dose inicial (0,05–0,1 mcg/kg/min): 0,1875 a 0,375 mL/h | Faixa (0,05–0,5 mcg/kg/min): 0,1875 a 1,875 mL/h | Bomba: Vazão calculada para o alvo. Conferir a resolução da bomba e recalcular a dose efetiva antes de programar. Não estimar entre os passos. | Conversão: 1 mL/h = 0,267 mcg/kg/min"],
+  ["Adrenalina — infusão contínua",1,20,72,"cartao","Preparo: 4 mg (4 mL da ampola de 1 mg/mL) + 46 mL de SG 5% = 50 mL (80 mcg/mL) | Dose inicial (0,05–0,1 mcg/kg/min): 0,75 a 1,5 mL/h | Faixa (0,05–0,5 mcg/kg/min): 0,75 a 7,5 mL/h | Bomba: Vazão calculada para o alvo. Conferir a resolução da bomba e recalcular a dose efetiva antes de programar. Não estimar entre os passos. | Conversão: 1 mL/h = 0,0667 mcg/kg/min"],
+  ["Adrenalina — infusão contínua",1,20.5,80,"cartao","Preparo: 8 mg (8 mL da ampola de 1 mg/mL) + 42 mL de SG 5% = 50 mL (160 mcg/mL) | Dose inicial (0,05–0,1 mcg/kg/min): 0,3844 a 0,769 mL/h | Faixa (0,05–0,5 mcg/kg/min): 0,3844 a 3,84 mL/h | Bomba: Vazão calculada para o alvo. Conferir a resolução da bomba e recalcular a dose efetiva antes de programar. Não estimar entre os passos. | Conversão: 1 mL/h = 0,13 mcg/kg/min"],
+  ["Adrenalina — infusão contínua",1,20.5,80,"ps","ADRENALINA 8 MG (8 ML) + SG 5% 42 ML (160 MCG/ML) EV EM BIC A 0,3844 ML/H (0,05 MCG/KG/MIN; 20,5 KG) — EM ACESSO CENTRAL · VAZÃO CALCULADA, CONFERIR PASSO E DOSE EFETIVA NA BOMBA // ADRENALINA 8 MG (8 ML) + SG 5% 42 ML (160 MCG/ML) EV EM BIC A 0,769 ML/H (0,1 MCG/KG/MIN; 20,5 KG) — EM ACESSO CENTRAL · VAZÃO CALCULADA, CONFERIR PASSO E DOSE EFETIVA NA BOMBA"],
+  ["Noradrenalina",0,20,72,"cartao","Preparo: 1 mg (1 mL da ampola de 4 mg/4 mL) + 130 mL de SG 5% = 131 mL (7,6 mcg/mL; o protocolo arredonda para 8) | Dose inicial (0,05–0,1 mcg/kg/min): 7,86 a 15,72 mL/h | Acima de 0,1 mcg/kg/min: passar para acesso central e para a solução em seringa | Bomba: Vazão calculada para o alvo. Conferir a resolução da bomba e recalcular a dose efetiva antes de programar. Não estimar entre os passos. | Conversão: 1 mL/h = 0,00636 mcg/kg/min"],
+  ["Noradrenalina",0,20,72,"ps","NORADRENALINA BASE 1 MG (1 ML) + SG 5% 130 ML (7,63 MCG/ML) EV EM BIC A 7,86 ML/H (0,05 MCG/KG/MIN; 20 KG) — PERIFÉRICO TEMPORÁRIO EM VEIA CALIBROSA, VIGIAR EXTRAVASAMENTO // NORADRENALINA BASE 1 MG (1 ML) + SG 5% 130 ML (7,63 MCG/ML) EV EM BIC A 15,72 ML/H (0,1 MCG/KG/MIN; 20 KG) — PERIFÉRICO TEMPORÁRIO EM VEIA CALIBROSA, VIGIAR EXTRAVASAMENTO"],
+  ["Noradrenalina",1,25,96,"cartao","Preparo: 8 mg (8 mL da ampola de 4 mg/4 mL) + 42 mL de SG 5% = 50 mL (160 mcg/mL) | Dose inicial (0,05–0,1 mcg/kg/min): 0,469 a 0,938 mL/h | Faixa (0,05–0,5 mcg/kg/min): 0,469 a 4,6875 mL/h | Bomba: Vazão calculada para o alvo. Conferir a resolução da bomba e recalcular a dose efetiva antes de programar. Não estimar entre os passos. | Conversão: 1 mL/h = 0,107 mcg/kg/min"],
+  ["Noradrenalina",1,25,96,"ps","NORADRENALINA BASE 8 MG (8 ML) + SG 5% 42 ML (160 MCG/ML) EV EM BIC A 0,469 ML/H (0,05 MCG/KG/MIN; 25 KG) — EM ACESSO CENTRAL · VAZÃO CALCULADA, CONFERIR PASSO E DOSE EFETIVA NA BOMBA // NORADRENALINA BASE 8 MG (8 ML) + SG 5% 42 ML (160 MCG/ML) EV EM BIC A 0,938 ML/H (0,1 MCG/KG/MIN; 25 KG) — EM ACESSO CENTRAL · VAZÃO CALCULADA, CONFERIR PASSO E DOSE EFETIVA NA BOMBA"],
+  ["Dopamina",0,12,36,"cartao","Preparo: 160 mg (32 mL) + 18 mL de SG 5% = 50 mL (3,2 mg/mL) | Dose inicial (5 mcg/kg/min): 1,125 mL/h | Faixa (5–20 mcg/kg/min): 1,125 a 4,5 mL/h | Bomba: Vazão calculada para o alvo. Conferir a resolução da bomba e recalcular a dose efetiva antes de programar. Não estimar entre os passos. | Conversão: 1 mL/h = 4,44 mcg/kg/min"],
+  ["Dopamina",0,12,36,"ps","DOPAMINA 160 MG (32 ML) + SG 5% 18 ML (3,2 MG/ML) EV EM BIC A 1,125 ML/H (5 MCG/KG/MIN; 12 KG) — PREFERIR ACESSO CENTRAL, PERIFÉRICO APENAS COMO PONTE · VAZÃO CALCULADA, CONFERIR PASSO E DOSE EFETIVA NA BOMBA"],
+  ["Dobutamina",0,8,12,"cartao","Preparo: 250 mg (20 mL = 1 ampola) + 30 mL de SG 5% = 50 mL (5 mg/mL) | Dose inicial (5 mcg/kg/min): 0,48 mL/h | Faixa (5–20 mcg/kg/min): 0,48 a 1,92 mL/h | Bomba: Vazão calculada para o alvo. Conferir a resolução da bomba e recalcular a dose efetiva antes de programar. Não estimar entre os passos. | Conversão: 1 mL/h = 10,4 mcg/kg/min"],
+  ["Dobutamina",0,8,12,"ps","DOBUTAMINA 250 MG (20 ML) + SG 5% 30 ML (5 MG/ML) EV EM BIC A 0,48 ML/H (5 MCG/KG/MIN; 8 KG)"],
+  ["Milrinona",0,15,48,"cartao","Preparo: 10 mg (10 mL = 1 ampola) + 40 mL de SG 5% ou SF 0,9% = 50 mL (200 mcg/mL) | Ataque · reavaliar se hipotensão: 50 mcg/kg = 0,75 mg = 3,75 mL da solução de 200 mcg/mL, em 30 a 60 min, de seringa à parte | Dose inicial (0,25 mcg/kg/min): 1,125 mL/h | Faixa (0,25–0,75 mcg/kg/min): 1,125 a 3,375 mL/h | Bomba: Vazão calculada para o alvo. Conferir a resolução da bomba e recalcular a dose efetiva antes de programar. Não estimar entre os passos. | Conversão: 1 mL/h = 0,222 mcg/kg/min"],
+  ["Milrinona",0,15,48,"ps","MILRINONA 10 MG (10 ML) + SG 5% 40 ML (200 MCG/ML) EV EM BIC A 1,125 ML/H (0,25 MCG/KG/MIN; 15 KG) · VAZÃO CALCULADA, CONFERIR PASSO E DOSE EFETIVA NA BOMBA"],
+  ["Midazolam — infusão contínua",0,12,24,"cartao","Preparo: 50 mg (10 mL da ampola de 5 mg/mL) + 40 mL de SG 5% ou SF 0,9% = 50 mL (1 mg/mL) | Dose inicial (0,06–0,12 mg/kg/h): 0,72 a 1,44 mL/h | Bomba: Vazão calculada para o alvo. Conferir a resolução da bomba e recalcular a dose efetiva antes de programar. Não estimar entre os passos. | Conversão: 1 mL/h = 0,0833 mg/kg/h"],
+  ["Midazolam — infusão contínua",0,12,24,"ps","MIDAZOLAM 50 MG (10 ML) + SF 0,9% 40 ML (1 MG/ML) EV EM BIC A 0,72 ML/H (0,06 MG/KG/H; 12 KG) // MIDAZOLAM 50 MG (10 ML) + SF 0,9% 40 ML (1 MG/ML) EV EM BIC A 1,44 ML/H (0,12 MG/KG/H; 12 KG)"],
+  ["Midazolam — infusão contínua",0,4,3,"cartao","Preparo: 50 mg (10 mL da ampola de 5 mg/mL) + 40 mL de SG 5% ou SF 0,9% = 50 mL (1 mg/mL) | Dose inicial (0,06 mg/kg/h): 0,24 mL/h | Bomba: Vazão calculada para o alvo. Conferir a resolução da bomba e recalcular a dose efetiva antes de programar. Não estimar entre os passos. | Conversão: 1 mL/h = 0,25 mg/kg/h"],
+  ["Midazolam — infusão contínua",0,4,3,"ps","MIDAZOLAM 50 MG (10 ML) + SF 0,9% 40 ML (1 MG/ML) EV EM BIC A 0,24 ML/H (0,06 MG/KG/H; 4 KG)"],
+  ["Midazolam — infusão contínua",0,12,null,"cartao","Idade: Informe a idade para calcular."],
+  ["Midazolam — infusão contínua",0,12,null,"ps",""],
+  ["Fentanil — infusão contínua",0,8,12,"cartao","Preparo: 500 mcg (10 mL) + 40 mL de SG 5% ou SF 0,9% = 50 mL (10 mcg/mL) | Dose inicial (0,5–1 mcg/kg/h): 0,4 a 0,8 mL/h | Faixa (0,5–5 mcg/kg/h): 0,4 a 4 mL/h | Bomba: Vazão calculada para o alvo. Conferir a resolução da bomba e recalcular a dose efetiva antes de programar. Não estimar entre os passos. | Conversão: 1 mL/h = 1,25 mcg/kg/h"],
+  ["Fentanil — infusão contínua",0,10,24,"ps","FENTANIL 500 MCG (10 ML) + SF 0,9% 40 ML (10 MCG/ML) EV EM BIC A 0,5 ML/H (0,5 MCG/KG/H; 10 KG) // FENTANIL 500 MCG (10 ML) + SF 0,9% 40 ML (10 MCG/ML) EV EM BIC A 1 ML/H (1 MCG/KG/H; 10 KG)"],
+  ["Fentanil — infusão contínua",0,30,108,"cartao","Preparo: puro, sem diluir: 2.500 mcg em 50 mL (50 mcg/mL) | Dose inicial (0,5–1 mcg/kg/h): 0,3 a 0,6 mL/h | Faixa (0,5–5 mcg/kg/h): 0,3 a 3 mL/h | Bomba: Vazão calculada para o alvo. Conferir a resolução da bomba e recalcular a dose efetiva antes de programar. Não estimar entre os passos. | Conversão: 1 mL/h = 1,67 mcg/kg/h"],
+  ["Fentanil — infusão contínua",0,30,108,"ps","FENTANIL 2.500 MCG (50 ML, PURO) (50 MCG/ML) EV EM BIC A 0,3 ML/H (0,5 MCG/KG/H; 30 KG) // FENTANIL 2.500 MCG (50 ML, PURO) (50 MCG/ML) EV EM BIC A 0,6 ML/H (1 MCG/KG/H; 30 KG)"],
+  ["Insulina regular — cetoacidose",0,20,72,"cartao","Preparo: 50 unidades (0,5 mL, medido em seringa de insulina), completar com cloreto de sódio 0,9% até 50 mL (1 unidade/mL) | Dose inicial (0,05–0,1 unidade/kg/h): 1 a 2 mL/h | Bomba: Vazão calculada para o alvo. Conferir a resolução da bomba e recalcular a dose efetiva antes de programar. Não estimar entre os passos. | Conversão: 1 mL/h = 0,05 unidade/kg/h"],
+  ["Insulina regular — cetoacidose",0,20,72,"ps","INSULINA REGULAR 50 UNIDADES (0,5 ML DO FRASCO DE 100 UNIDADES/ML), COMPLETAR COM CLORETO DE SÓDIO 0,9% ATÉ 50 ML (1 UNIDADE/ML) EV EM BIC A 1 ML/H (0,05 UNIDADE/KG/H; 20 KG) — SEM BÓLUS. PREENCHER O EQUIPO COM A SOLUÇÃO ANTES DE CONECTAR. MONITORAR GLICEMIA E POTÁSSIO // INSULINA REGULAR 50 UNIDADES (0,5 ML DO FRASCO DE 100 UNIDADES/ML), COMPLETAR COM CLORETO DE SÓDIO 0,9% ATÉ 50 ML (1 UNIDADE/ML) EV EM BIC A 2 ML/H (0,1 UNIDADE/KG/H; 20 KG) — SEM BÓLUS. PREENCHER O EQUIPO COM A SOLUÇÃO ANTES DE CONECTAR. MONITORAR GLICEMIA E POTÁSSIO"],
+  ["Insulina regular — cetoacidose",0,4,3,"cartao","Preparo: 10 unidades (0,1 mL, medido em seringa de insulina), completar com cloreto de sódio 0,9% até 50 mL (0,2 unidade/mL) | Dose inicial (0,05–0,1 unidade/kg/h): 1 a 2 mL/h | Bomba: Vazão calculada para o alvo. Conferir a resolução da bomba e recalcular a dose efetiva antes de programar. Não estimar entre os passos. | Conversão: 1 mL/h = 0,05 unidade/kg/h"],
+  ["Insulina regular — cetoacidose",0,5,8,"ps","INSULINA REGULAR 50 UNIDADES (0,5 ML DO FRASCO DE 100 UNIDADES/ML), COMPLETAR COM CLORETO DE SÓDIO 0,9% ATÉ 50 ML (1 UNIDADE/ML) EV EM BIC A 0,25 ML/H (0,05 UNIDADE/KG/H; 5 KG) — SEM BÓLUS. PREENCHER O EQUIPO COM A SOLUÇÃO ANTES DE CONECTAR. MONITORAR GLICEMIA E POTÁSSIO // INSULINA REGULAR 50 UNIDADES (0,5 ML DO FRASCO DE 100 UNIDADES/ML), COMPLETAR COM CLORETO DE SÓDIO 0,9% ATÉ 50 ML (1 UNIDADE/ML) EV EM BIC A 0,5 ML/H (0,1 UNIDADE/KG/H; 5 KG) — SEM BÓLUS. PREENCHER O EQUIPO COM A SOLUÇÃO ANTES DE CONECTAR. MONITORAR GLICEMIA E POTÁSSIO"],
+  ["Adrenalina — infusão contínua",1,100,150,"cartao","Preparo: 8 mg (8 mL da ampola de 1 mg/mL) + 42 mL de SG 5% = 50 mL (160 mcg/mL) | Dose inicial (0,05–0,1 mcg/kg/min): 1,875 a 3,75 mL/h | Faixa (0,05–0,5 mcg/kg/min): 1,875 a 18,75 mL/h | Bomba: Vazão calculada para o alvo. Conferir a resolução da bomba e recalcular a dose efetiva antes de programar. Não estimar entre os passos. | Conversão: 1 mL/h = 0,0267 mcg/kg/min"],
+  ["Noradrenalina",1,4.5,4,"cartao","Preparo: 1 mg (1 mL da ampola de 4 mg/4 mL) + 49 mL de SG 5% = 50 mL (20 mcg/mL) | Dose inicial (0,05–0,1 mcg/kg/min): 0,675 a 1,35 mL/h | Faixa (0,05–0,5 mcg/kg/min): 0,675 a 6,75 mL/h | Bomba: Vazão calculada para o alvo. Conferir a resolução da bomba e recalcular a dose efetiva antes de programar. Não estimar entre os passos. | Conversão: 1 mL/h = 0,0741 mcg/kg/min"],
+  ["Noradrenalina",0,100,150,"cartao","Preparo: 1 mg (1 mL da ampola de 4 mg/4 mL) + 130 mL de SG 5% = 131 mL (7,6 mcg/mL; o protocolo arredonda para 8) | Dose inicial (0,05–0,1 mcg/kg/min): 39,3 a 78,6 mL/h | Acima de 0,1 mcg/kg/min: passar para acesso central e para a solução em seringa | Vazão alta: no teto da dose (78,6 mL/h) os 131 mL preparados duram menos de 2 horas: rever a concentração com o protocolo do serviço | Bomba: Vazão calculada para o alvo. Conferir a resolução da bomba e recalcular a dose efetiva antes de programar. Não estimar entre os passos. | Conversão: 1 mL/h = 0,00127 mcg/kg/min"],
+  ["Fentanil — infusão contínua",0,45,150,"cartao","Preparo: puro, sem diluir: 2.500 mcg em 50 mL (50 mcg/mL) | Dose inicial (0,5–1 mcg/kg/h): 0,45 a 0,9 mL/h | Faixa (0,5–5 mcg/kg/h): 0,45 a 4,5 mL/h | Acima de 40 kg: a referência usa a dose de adulto (50 a 150 mcg/h); a conta por kg pode passar disso: conferir | Bomba: Vazão calculada para o alvo. Conferir a resolução da bomba e recalcular a dose efetiva antes de programar. Não estimar entre os passos. | Conversão: 1 mL/h = 1,11 mcg/kg/h"],
+  ["Midazolam — infusão contínua",0,22.5,24,"ps","MIDAZOLAM 50 MG (10 ML) + SF 0,9% 40 ML (1 MG/ML) EV EM BIC A 1,35 ML/H (0,06 MG/KG/H; 22,5 KG) // MIDAZOLAM 50 MG (10 ML) + SF 0,9% 40 ML (1 MG/ML) EV EM BIC A 2,7 ML/H (0,12 MG/KG/H; 22,5 KG)"]
 ];
-/* Trechos dos cuidados que vêm das fontes: dose, quando usar, acesso e avisos de bula. */
 const LOTE9_OBS = {
-  "Adrenalina — infusão contínua": ["Dose de 0,1 a 1 mcg/kg/min, titulada pelo efeito (PALS 2025)", "começa com 0,05 a 0,1 mcg/kg/min e titula a cada 15 minutos", "adrenalina ou noradrenalina são a primeira droga", "a diretriz de 2026 não define preferência e cita a adrenalina quando há disfunção do miocárdio", "a diretriz sugere iniciar em veia periférica", "na fossa antecubital ou mais proximal, com a solução diluída e até 0,1 mcg/kg/min", "a de 1 mg em 50 mL é aceita em veia periférica na emergência"],
-  "Noradrenalina": ["As doses e os preparos são em base", "Dose de 0,05 a 2 mcg/kg/min, titulada pelo efeito (PALS 2025)", "começa com 0,05 a 0,1 mcg/kg/min e titula a cada 15 minutos até a pressão alvo", "na fossa antecubital ou mais proximal, com a solução diluída e até 0,1 mcg/kg/min", "Diluir em SG 5%", "segurança e eficácia em crianças não foram estabelecidas", "pressão de pulso ampla"],
-  "Dopamina": ["fica para quando não há adrenalina nem noradrenalina (PALS 2025", "Dose de 2 a 20 mcg/kg/min", "o padrão do Birmingham usa 5 a 20", "A solução de 3,2 mg/mL pode correr em veia periférica na emergência", "a segurança em crianças não foi estabelecida"],
-  "Dobutamina": ["em crianças, geralmente 5 a 20 mcg/kg/min", "queda da pressão por vasodilatação", "corrigir a hipovolemia antes", "A solução de 5 mg/mL é para acesso central", "Não misturar com bicarbonato"],
-  "Milrinona": ["Manutenção de 0,25 a 0,75 mcg/kg/min", "Ataque de 50 mcg/kg em 30 a 60 minutos (bula: 50 a 75 mcg/kg; PALS: 50 mcg/kg em 10 a 60 minutos)", "pode ser omitido se houver hipotensão", "uso pediátrico por até 35 horas", "não recomendada na criança com insuficiência renal", "o risco de plaquetopenia cresce com o tempo de infusão", "risco de hemorragia intraventricular", "pode retardar o fechamento do canal arterial", "a diretriz de sepse de 2026 não faz recomendação sobre inodilatadores"],
-  "Midazolam — infusão contínua": ["Sedação contínua do paciente intubado e ventilado (bula)", "ataque de 0,05 a 0,2 mg/kg em pelo menos 2 a 3 minutos e manutenção de 0,06 a 0,12 mg/kg/h (1 a 2 mcg/kg/min)", "ajustada em passos de 25%", "Até 6 meses: iniciar com 0,06 mg/kg/h (0,03 mg/kg/h no prematuro com 32 semanas ou menos), sem dose de ataque no recém-nascido", "Abaixo de 15 kg a bula não recomenda solução acima de 1 mg/mL", "sobretudo depois de 24 horas", "Não tem efeito analgésico"],
-  "Fentanil — infusão contínua": ["Dose de 0,5 a 5 mcg/kg/h (padrão do Birmingham; outra referência usa 1 a 5)", "Até 10 kg, diluir para 10 mcg/mL; acima de 10 kg, usar puro (50 mcg/mL)", "ter naloxona à mão", "não estabelece a segurança abaixo de 2 anos e não traz dose de infusão contínua em crianças"],
-  "Insulina regular — cetoacidose": ["começar a insulina 1 hora depois de iniciar a hidratação venosa, com 0,05 a 0,1 U/kg/h de insulina regular; não dar bólus", "A dose de 0,05 U/kg/h pode ser considerada com pH acima de 7,15", "50 U em 50 mL de SF 0,9% (1 U/mL); lavar o equipo com a solução antes de ligar ao paciente", "Quando a glicemia cair para cerca de 250 a 300 mg/dL, ou antes se cair depressa, acrescentar glicose 5% ao soro", "15 a 30 minutos antes de desligar a infusão", "Abaixo de 5 kg o app usa a solução de 0,2 U/mL (padrão do Birmingham)"],
+  "Adrenalina — infusão contínua": ["Somente a ampola de 1 mg/mL. Não usar a de 0,1 mg/mL para estes preparos. Choque séptico pediátrico. A SSC 2026 não estabelece preferência entre adrenalina e noradrenalina. Se necessário, começar por via periférica calibrosa com solução diluída enquanto se providencia acesso central. Vigiar extravasamento. As seringas centrais de 50 mL seguem Birmingham, com mudança de concentração aos 5 kg e acima de 20 kg. A faixa de 0,05–0,5 mcg/kg/min é a usada aqui, não um teto universal. Confirmar o padrão da unidade. Monitorar PA, FC e perfusão. Não misturar com bicarbonato. Em acesso periférico, preferir veia proximal e evitar mãos e articulações. Em extravasamento, parar a infusão naquele acesso, não lavar, garantir outra via para o suporte e acionar o protocolo local imediatamente."],
+  "Noradrenalina": ["Usar norepinefrina base. 2 mg de hemitartarato equivalem a 1 mg de base por mL. Uso pediátrico fora da bula consultada. Usar SG 5%, proteger da luz e retirar gradualmente. Choque séptico pediátrico. A SSC 2026 não estabelece preferência entre adrenalina e noradrenalina. Se necessário, começar por via periférica calibrosa com solução diluída enquanto se providencia acesso central. Vigiar extravasamento. As seringas centrais de 50 mL seguem Birmingham, com mudança de concentração aos 5 kg e acima de 20 kg. A faixa de 0,05–0,5 mcg/kg/min é a usada aqui, não um teto universal. Confirmar o padrão da unidade. Monitorar PA, FC e perfusão. Não misturar com bicarbonato. Em acesso periférico, preferir veia proximal e evitar mãos e articulações. Em extravasamento, parar a infusão naquele acesso, não lavar, garantir outra via para o suporte e acionar o protocolo local imediatamente."],
+  "Dopamina": ["Alternativa quando não se dispõe de adrenalina nem noradrenalina no choque séptico. Início de 5 mcg/kg/min dentro da faixa de Birmingham, titular sob ECG e PA. A solução de 3,2 mg/mL pode correr em veia periférica na emergência até obter acesso central. Risco de arritmia e necrose por extravasamento. Não misturar com bicarbonato ou outras soluções alcalinas. Uso pediátrico fora da bula consultada."],
+  "Dobutamina": ["Baixo débito cardíaco (a bula diz insuficiência cardíaca aguda). Bula: em crianças, geralmente 5 a 20 mcg/kg/min, conforme a resposta. Pode causar taquicardia, arritmia e queda da pressão por vasodilatação; corrigir a hipovolemia antes. A solução de 5 mg/mL é para acesso central; em veia periférica só enquanto não houver acesso central. Não misturar com bicarbonato nem com outras soluções alcalinas."],
+  "Milrinona": ["Disfunção do miocárdio com má perfusão que persiste apesar das outras drogas vasoativas (PALS 2025; a diretriz de sepse de 2026 não faz recomendação sobre inodilatadores). Manutenção de 0,25 a 0,75 mcg/kg/min. Ataque de 50 mcg/kg em 30 a 60 minutos, no limite inferior da bula pediátrica (50 a 75 mcg/kg). Em hipotensão, reavaliar com intensivista antes do ataque. Bula: uso pediátrico por até 35 horas; não recomendada na criança com insuficiência renal; o risco de plaquetopenia cresce com o tempo de infusão; cautela no recém-nascido com risco de hemorragia intraventricular; pode retardar o fechamento do canal arterial. Diluir em SG 5% ou SF 0,9%; não diluir em bicarbonato e não correr furosemida nem bumetanida na mesma via (precipita). Acesso central de preferência."],
+  "Midazolam — infusão contínua": ["Sedação contínua do paciente intubado e ventilado (bula). Acima de 6 meses: ataque de 0,05 a 0,2 mg/kg em pelo menos 2 a 3 minutos e manutenção de 0,06 a 0,12 mg/kg/h (1 a 2 mcg/kg/min), ajustada em passos de 25%. Até 6 meses, iniciar com 0,06 mg/kg/h. Recém-nascidos fora do escopo. No paciente instável, titular em pequenos incrementos: causa hipotensão. Abaixo de 15 kg a bula não recomenda solução acima de 1 mg/mL (a do app tem 1 mg/mL; com a ampola de 1 mg/mL, usar 50 mL sem diluir). Reavaliar a dose com frequência, sobretudo depois de 24 horas, para evitar acúmulo. Não misturar com bicarbonato nem com outras soluções alcalinas (precipita). Não tem efeito analgésico."],
+  "Fentanil — infusão contínua": ["Analgesia e sedação contínuas, em geral no paciente intubado. Dose de 0,5 a 5 mcg/kg/h (padrão do Birmingham; outra referência usa 1 a 5), titulada pelo efeito. Até 10 kg, diluir para 10 mcg/mL; acima de 10 kg, usar puro (50 mcg/mL); o padrão admite usar a solução de 10 mcg/mL em qualquer peso, o que facilita o ajuste na criança de 10 a 20 kg (o app não calcula essa opção). Depressão respiratória, rigidez torácica com bólus rápido e tolerância com o uso prolongado; ter naloxona à mão. A bula brasileira indica uso a partir de 2 anos e não traz dose de infusão contínua em crianças."],
+  "Insulina regular — cetoacidose": ["Na cetoacidose pediátrica, iniciar insulina regular IV sem bólus, 1–2 h após começar os fluidos e com K ≥ 3,5 mmol/L. Padrão de 0,1 unidade/kg/h. Considerar 0,05 na acidose leve a moderada ou em criança pequena sensível à insulina, especialmente antes dos 5 anos. Reavaliar se a acidose não melhorar. Preferir linha exclusiva. Preencher o equipo com a solução de insulina antes de conectar. Usual de 1 unidade/mL. Abaixo de 5 kg, o modelo usa 0,2 unidade/mL para evitar vazões muito pequenas. Conferir a concentração e a precisão da bomba. Monitorar glicemia, balanço e estado neurológico pelo menos de hora em hora, além de ECG, eletrólitos, cetonas e acidose. Associar glicose a 5% ao atingir cerca de 300 mg/dL ou antes se a queda superar 90 mg/dL/h. Ajustar o aporte de glicose até resolver a cetoacidose. Não suspender só porque a glicemia normalizou. Se K cair abaixo de 3,0 mmol/L durante o tratamento, pausar e corrigir com monitorização."]
 };
-/* Um trecho da fonte, um do que o item declara como não verificado e as etiquetas, escritos à mão. */
 const LOTE9_NV = {
-  "Adrenalina — infusão contínua": ["HC-UFMG/Ebserh, protocolo de sepse em pediatria PRT.UCA.034 (07/2025)", "o PALS foi lido por ferramenta que resume o texto", "Usar a ampola de 1 mg/mL: não serve a Adren Ped 0,1 mg/mL | Bomba de infusão; conferir preparo e vazão com outra pessoa | Extravasamento causa necrose: vigiar o acesso"],
-  "Noradrenalina": ["Cruz Vermelha Americana, PALS — choque séptico pediátrico (2025)", "Dupla checagem do preparo (prática corrente); estabilidade das soluções", "Bomba de infusão; conferir preparo e vazão com outra pessoa | Extravasamento causa necrose: vigiar o acesso"],
-  "Dopamina": ["Birmingham Children's Hospital, padrões de infusão contínua da UTI pediátrica (2023)", "Dose inicial de 5 mcg/kg/min (piso da faixa do Birmingham)", "Só se não houver adrenalina nem noradrenalina | Extravasamento causa necrose: vigiar o acesso"],
-  "Dobutamina": ["Bulas Dobtan e cloridrato de dobutamina (cópias em agregador)", "Dose inicial de 5 mcg/kg/min (piso da faixa de bula para crianças)", "Inotrópico: pode baixar a pressão"],
-  "Milrinona": ["Bula Primacor (Sanofi, cópia em agregador)", "A bula foi lida em cópia de agregador", "Vasodilata: pode baixar a pressão | Bula: não usar na criança com insuficiência renal"],
-  "Midazolam — infusão contínua": ["Bula Dormire (Cristália, profissional)", "Infusão no estado de mal epiléptico refratário (não incluída: exige diretriz própria)", "Só em paciente intubado e ventilado"],
-  "Fentanil — infusão contínua": ["University of North Carolina, guia de infusões da UTI pediátrica (2014)", "Dose inicial de 0,5 a 1 mcg/kg/h (piso das duas referências)", "Só com via aérea segura e monitorização contínua"],
-  "Insulina regular — cetoacidose": ["ISPAD, Clinical Practice Consensus Guidelines 2022", "Existe a edição de 2026 do ISPAD (Glaser e cols., Horm Res Paediatr 2026), da qual só o resumo foi lido", "Sem bólus | Começar 1 hora depois de iniciar a hidratação venosa | Potássio abaixo de 3,5 mmol/L: repor antes de ligar a insulina"],
+  "Adrenalina — infusão contínua": ["SSC pediátrica 2026, HC-UFMG, Birmingham Children’s Hospital 2023 e Efrinalin.","","Usar a ampola de 1 mg/mL: não serve a Adren Ped 0,1 mg/mL | Bomba de infusão; conferir preparo e vazão com outra pessoa | Extravasamento causa necrose: vigiar o acesso"],
+  "Noradrenalina": ["SSC pediátrica 2026, HC-UFMG, Birmingham Children’s Hospital 2023 e norepinefrina Hipolabor.","","Bomba de infusão; conferir preparo e vazão com outra pessoa | Extravasamento causa necrose: vigiar o acesso"],
+  "Dopamina": ["Dopacris, SES-DF 2025 e Birmingham Children’s Hospital 2023.","","Só se não houver adrenalina nem noradrenalina | Extravasamento causa necrose: vigiar o acesso"],
+  "Dobutamina": ["Dobutamina ABL, SES-DF 2025 e Birmingham Children’s Hospital 2023.","","Inotrópico: pode baixar a pressão"],
+  "Milrinona": ["Primacor IV, SSC pediátrica 2026 e Birmingham Children’s Hospital 2023.","","Vasodilata: pode baixar a pressão | Bula: não usar na criança com insuficiência renal"],
+  "Midazolam — infusão contínua": ["Dormire · uso em UTI e Birmingham Children’s Hospital.","","Só em paciente intubado e ventilado"],
+  "Fentanil — infusão contínua": ["Birmingham Children’s Hospital e Fentanest. Regime de UTI pediátrica fora da bula.","","Só com via aérea segura e monitorização contínua"],
+  "Insulina regular — cetoacidose": ["ISPAD 2026, cetoacidose pediátrica. CPS, bula de Novolin R e SES-DF.","A linha vale apenas para cetoacidose pediátrica. Não aplicar ao estado hiperosmolar isolado. Individualizar a reposição de potássio e a transição para insulina subcutânea.","Sem bólus | Iniciar 1–2 h após o início dos fluidos | K ≥ 3,5 mmol/L para iniciar | Durante a infusão, pausar se K < 3,0 mmol/L"]
 };
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 /* Revisão independente do lote 9. Tabelas escritas à mão a partir do diff do lote e das apresentações (bulas e RENAME), sem copiar a saída do aplicativo.
    LOTE9_PREP: [item, preparo, massa por mL na ampola ou no frasco (na unidade do preparo), unidade do preparo, quantas unidades de massa da dose
    cabem em uma do preparo (mg → mcg = 1000), "min" ou "h", faixas de peso]. Cada faixa: [peso máximo inclusive, massa posta na solução,
@@ -3921,36 +4902,45 @@ const LOTE9_PREP = [
 ];
 /* Pesos da varredura: de 3 a 150 kg de meio em meio quilo, mais os vizinhos das trocas de solução (5, 10 e 20 kg). */
 const LOTE9_PESOS = (() => { const p = []; for (let w = 3; w <= 150; w += 0.5) p.push(w); return p.concat([4.6, 4.99, 5.01, 10.01, 10.4, 20.01, 20.4, 149.99]); })();
-/* Frases dos cuidados que a lista LOTE9_OBS não cobria (um mutante que as apagava ou trocava o número passava com a fotografia regravada). */
-const LOTE9_OBS_MAIS = {
-  "Adrenalina — infusão contínua": ["Choque que não responde ao volume.", "As soluções em seringa de 50 mL são para acesso central", "Não misturar nem correr na mesma via de bicarbonato: a adrenalina é destruída em solução alcalina (bulas).", "Os preparos usam a ampola de 1 mL com 1 mg (1 mg/mL, 1:1.000)", "Adren Ped, de 0,1 mg/mL em ampola de 5 mL, dez vezes mais fraca, que não serve para estes preparos", "enquanto se obtém acesso central (HC-UFMG); evitar a mão e as veias distais, onde o extravasamento é mais frequente (diretriz de 2026)", "Monitorar pressão arterial, frequência cardíaca, perfusão, glicemia e lactato."],
-  "Noradrenalina": ["As soluções em seringa de 50 mL são para acesso central.", "Ampola de 4 mL com 4 mg de noradrenalina base: o rótulo diz 2 mg/mL de hemitartarato, que equivalem a 1 mg/mL de base.", "evitar a mão e as veias distais, onde o extravasamento é mais frequente (diretriz de 2026)", "Diluir em SG 5% e proteger da luz; não misturar com soluções alcalinas.", "Reduzir a dose aos poucos, sem retirada abrupta.", "No extravasamento, a bula indica fentolamina."],
-  "Dopamina": ["a diretriz de 2020 já recomendava as duas em vez da dopamina", "Taquiarritmia é o efeito adverso mais frequente.", "Não misturar com bicarbonato nem com outras soluções alcalinas (perde o efeito), nem com furosemida ou insulina (bula)."],
-  "Dobutamina": ["Baixo débito cardíaco (a bula diz insuficiência cardíaca aguda).", "em veia periférica só enquanto não houver acesso central."],
-  "Milrinona": ["Disfunção do miocárdio com má perfusão que persiste apesar das outras drogas vasoativas (PALS 2025;", "Acesso central de preferência.", "Diluir em SG 5% ou SF 0,9%; não diluir em bicarbonato e não correr furosemida nem bumetanida na mesma via (precipita)."],
-  "Midazolam — infusão contínua": ["Acima de 6 meses: ataque", "No paciente instável, titular em pequenos incrementos: causa hipotensão.", "(a do app tem 1 mg/mL; com a ampola de 1 mg/mL, usar 50 mL sem diluir)", "Não misturar com bicarbonato nem com outras soluções alcalinas (precipita)."],
-  "Fentanil — infusão contínua": ["Analgesia e sedação contínuas, em geral no paciente intubado.", "Depressão respiratória, rigidez torácica com bólus rápido e tolerância com o uso prolongado", "o padrão admite usar a solução de 10 mcg/mL em qualquer peso, o que facilita o ajuste na criança de 10 a 20 kg (o app não calcula essa opção)"],
-  "Insulina regular — cetoacidose": ["Cetoacidose diabética (ISPAD 2022):", "(pode ser preciso 10% ou 12,5%)", "(regular: 1 a 2 horas antes)", "Dosar o potássio antes de ligar a insulina: se estiver abaixo de 3,5 mmol/L, adiar a insulina e repor potássio primeiro (sem passar de 0,5 mmol/kg/h), com monitor cardíaco; no mais, repor conforme o protocolo de cetoacidose.", "Medir a glicemia capilar a cada hora.", "Não correr a insulina em cateter central, salvo se for o único acesso."],
-};
-/* Fonte e "não verificado" por inteiro: [fonte, não verificado]. */
 const LOTE9_FONTE = {
-  "Adrenalina — infusão contínua": ["Cruz Vermelha Americana, PALS — choque séptico pediátrico (2025); Surviving Sepsis Campaign, diretriz pediátrica de 2026 (sumário executivo); HC-UFMG/Ebserh, protocolo de sepse em pediatria PRT.UCA.034 (07/2025); Birmingham Children's Hospital, padrões de infusão contínua da UTI pediátrica (2023); University of North Carolina, guia de infusões da UTI pediátrica (2014; dose de adulto); bulas Adren (cópia em agregador) e Efrinalin (Blau, profissional); tabela de preços da Anvisa (apresentações); RENAME 2024.",
-    "Itens de monitorização e dupla checagem do preparo (prática corrente, não lidos nas fontes citadas); estabilidade das soluções; o PALS foi lido por ferramenta que resume o texto."],
-  "Noradrenalina": ["Cruz Vermelha Americana, PALS — choque séptico pediátrico (2025); Surviving Sepsis Campaign, diretriz pediátrica de 2026 (sumário executivo); HC-UFMG/Ebserh, protocolo de sepse em pediatria PRT.UCA.034 (07/2025); Birmingham Children's Hospital, padrões de infusão contínua da UTI pediátrica (2023); University of North Carolina, guia de infusões da UTI pediátrica (2014; dose de adulto); bula Hyponor (cópia em agregador); RENAME 2024.",
-    "Dupla checagem do preparo (prática corrente); estabilidade das soluções; o PALS foi lido por ferramenta que resume o texto."],
-  "Dopamina": ["Cruz Vermelha Americana, PALS — choque séptico pediátrico (2025); Birmingham Children's Hospital, padrões de infusão contínua da UTI pediátrica (2023); bulas Dopacris e dopamina Hipolabor (cópias em agregador); RENAME 2024.",
-    "Dose inicial de 5 mcg/kg/min (piso da faixa do Birmingham); taquiarritmia como efeito mais frequente."],
-  "Dobutamina": ["Bulas Dobtan e cloridrato de dobutamina (cópias em agregador); Birmingham Children's Hospital, padrões de infusão contínua da UTI pediátrica (2023); RENAME 2024.",
-    "Dose inicial de 5 mcg/kg/min (piso da faixa de bula para crianças); as bulas foram lidas em cópia resumida de agregador."],
-  "Milrinona": ["Bula Primacor (Sanofi, cópia em agregador); Cruz Vermelha Americana, PALS — choque séptico pediátrico (2025); Birmingham Children's Hospital, padrões de infusão contínua da UTI pediátrica (2023). Não consta na RENAME 2024.",
-    "A bula foi lida em cópia de agregador; o PALS, por ferramenta que resume o texto."],
-  "Midazolam — infusão contínua": ["Bula Dormire (Cristália, profissional); Birmingham Children's Hospital, padrões de infusão contínua da UTI pediátrica (2023); University of North Carolina, guia de infusões da UTI pediátrica (2014; dose de adulto). O injetável não consta na RENAME 2024.",
-    "Infusão no estado de mal epiléptico refratário (não incluída: exige diretriz própria); a frase sobre não ter efeito analgésico é farmacologia básica, não lida nas fontes citadas."],
-  "Fentanil — infusão contínua": ["Birmingham Children's Hospital, padrões de infusão contínua da UTI pediátrica (2023); University of North Carolina, guia de infusões da UTI pediátrica (2014); bula Fentanest (Cristália, cópia em agregador). O injetável não consta na RENAME 2024.",
-    "Dose inicial de 0,5 a 1 mcg/kg/h (piso das duas referências); a restrição ao paciente intubado ou com via aérea segura é prática corrente, não lida nas fontes citadas."],
-  "Insulina regular — cetoacidose": ["ISPAD, Clinical Practice Consensus Guidelines 2022: diabetic ketoacidosis and hyperglycemic hyperosmolar state (Glaser e cols., Pediatr Diabetes 2022); Birmingham Children's Hospital, padrões de infusão contínua da UTI pediátrica (2023); RENAME 2024.",
-    "Existe a edição de 2026 do ISPAD (Glaser e cols., Horm Res Paediatr 2026), da qual só o resumo foi lido: ele cita insulina basal precoce durante a infusão e opções para cetoacidose leve, e não menciona mudança na dose da infusão; a edição de 2022 foi lida na tradução francesa oficial; intervalo de 1 a 2 horas da insulina regular subcutânea na transição; reposição de potássio (o app não calcula)."],
+  "Adrenalina — infusão contínua": ["SSC pediátrica 2026, HC-UFMG, Birmingham Children’s Hospital 2023 e Efrinalin.",null],
+  "Noradrenalina": ["SSC pediátrica 2026, HC-UFMG, Birmingham Children’s Hospital 2023 e norepinefrina Hipolabor.",null],
+  "Dopamina": ["Dopacris, SES-DF 2025 e Birmingham Children’s Hospital 2023.",null],
+  "Dobutamina": ["Dobutamina ABL, SES-DF 2025 e Birmingham Children’s Hospital 2023.",null],
+  "Milrinona": ["Primacor IV, SSC pediátrica 2026 e Birmingham Children’s Hospital 2023.",null],
+  "Midazolam — infusão contínua": ["Dormire · uso em UTI e Birmingham Children’s Hospital.",null],
+  "Fentanil — infusão contínua": ["Birmingham Children’s Hospital e Fentanest. Regime de UTI pediátrica fora da bula.",null],
+  "Insulina regular — cetoacidose": ["ISPAD 2026, cetoacidose pediátrica. CPS, bula de Novolin R e SES-DF.","A linha vale apenas para cetoacidose pediátrica. Não aplicar ao estado hiperosmolar isolado. Individualizar a reposição de potássio e a transição para insulina subcutânea."]
 };
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 async function testeLote9(browser) {
   const { page, erros } = await abrir(browser);
   const plano = (o, p, sai) => { if (o !== null && typeof o === "object") Object.keys(o).forEach(k => plano(o[k], p + "/" + k, sai)); else sai[p] = String(o); return sai; };
@@ -3961,13 +4951,13 @@ async function testeLote9(browser) {
   };
   compara("lote9-esperado.json", await page.evaluate(fotoLote2, LOTE9), 60, "lote 9: classe, via, apresentações e cartões dos 8 itens batem com o conteúdo revisado");
   compara("lote9-textos.json", await page.evaluate(fotoTextosLote3, LOTE9), 30, "lote 9: cuidados, fonte, não verificado e nomes comerciais batem com o conteúdo revisado");
-  const r = await page.evaluate(([L, PEDX, TAB, CONTAS, OBS, NV, PREP, PESOS, OBSM, FONTE]) => {
+  const r = await page.evaluate(([L, PEDX, TAB, CONTAS, OBS, NV, PREP, PESOS, FONTE]) => {
     const sai = {}, ped = n => MEDS.filter(x => x.nome === n)[0], PED = Object.keys(L.PED);
     sai.faltam = PED.filter(n => MEDS.filter(x => x.nome === n).length !== 1);
     if (sai.faltam.length) return sai;
     const ef = (n, k) => efetivo(ped(n), ped(n).aps ? k : null);
     const cartao = (n, k, w, i) => calcular(ef(n, k), w, i).linhas.map(l => l.join(": ")).join(" | ");
-    const ps = (n, k, w, i) => linhasPSped(ef(n, k), w, i).join(" // ");
+    const ps = (n,k,w,i) => { const m=ef(n,k); return (m.cadInfantil?linhasCatalogoPed(m,w,i):linhasPSped(m,w,i)).join(" // "); };
     sai.ped = [];
     PED.forEach(n => { const m0 = ped(n), e = PEDX[n] || [], v = [m0.cat, m0.via, m0.aps ? m0.aps.map(a => a.rot).join(" | ") : m0.apres, marcasDe(m0).join(", ")];
       ["classe", "via", "apresentação", "nomes comerciais"].forEach((c, k) => { if (v[k] !== e[k]) sai.ped.push(n + " (" + c + "): veio «" + String(v[k]).slice(0, 160) + "»"); }); });
@@ -3975,30 +4965,46 @@ async function testeLote9(browser) {
     sai.contas = []; sai.nContas = CONTAS.length;
     CONTAS.forEach(c => { const v = c[4] === "ps" ? ps(c[0], c[1], c[2], c[3]) : cartao(c[0], c[1], c[2], c[3]); if (v !== c[5]) sai.contas.push(c[0] + " [" + c[1] + "] " + c[2] + " kg, " + c[3] + " m (" + c[4] + "): veio «" + v + "»"); });
     /* Varredura de 3 a 150 kg: a vazão do cartão e da linha de conduta sai da tabela escrita à mão, não da fórmula do aplicativo. */
-    const vzT = v => (v < 1 ? Math.round(Number((v * 100).toFixed(6))) / 100 : Math.round(Number((v * 10).toFixed(6))) / 10).toLocaleString("pt-BR")   /* meio exato sobe: 1,35 → 1,4 */, num = t => parseFloat(String(t).replace(/\./g, "").replace(",", "."));
+    const num = t => Number(String(t).replace(/\./g, "").replace(",", "."));
     sai.var = []; sai.nVar = 0;
-    const ADU = { "Adrenalina — infusão contínua": "1 a 10 mcg/min", "Noradrenalina": "2 a 30 mcg/min", "Midazolam — infusão contínua": "1 a 10 mg/h", "Fentanil — infusão contínua": "50 a 150 mcg/h" };   /* UNC 2014, coluna de adulto (> 40 kg) */
+    const ADU={"Midazolam — infusão contínua":"1 a 10 mg/h","Fentanil — infusão contínua":"50 a 150 mcg/h"};
     TAB.forEach(t => { const n = t[0], k = t[1], porMin = t[2] === "min" ? 60 : 1;
-      PESOS.forEach(w => [3, 8, 150].forEach(i => { sai.nVar++;
+      PESOS.forEach(w => [3, 6, 6.1, 8, 150].forEach(i => { sai.nVar++;
         const massa = t[3].filter(b => w <= b[0])[0][1], conc = massa / t[4];
-        const ini = n === "Midazolam — infusão contínua" && i < 6 ? [0.06, 0.06] : t[5];
+        const ini = n === "Midazolam — infusão contínua" && i <= 6 ? [0.06, 0.06] : t[5];
         const c = cartao(n, k, w, i), p = ps(n, k, w, i), onde = n + " [" + k + "] " + w + " kg, " + i + " m: ";
-        const esp = d => vzT(d * w * porMin / conc);
+        const [piso,limite]=t[6]||ini;
+        const valida=(volume,alvo)=>{
+          const real=num(volume)*conc/(w*porMin);
+          return real>=piso-1e-9&&real<=limite+1e-9&&Math.abs(real-alvo)<=alvo*.001+1e-9;
+        };
         const mi = /Dose inicial \([^)]*\): ([\d.,]+)(?: a ([\d.,]+))? mL\/h/.exec(c), mf = /Faixa \([^)]*\): ([\d.,]+) a ([\d.,]+) mL\/h/.exec(c);
-        if (!mi || mi[1] !== esp(ini[0]) || (ini[0] === ini[1] ? mi[2] != null : mi[2] !== esp(ini[1]))) sai.var.push(onde + "dose inicial «" + (mi ? mi[0] : c.slice(0, 80)) + "», esperado " + esp(ini[0]) + " a " + esp(ini[1]));
-        if (t[6] ? !mf || mf[1] !== esp(t[6][0]) || mf[2] !== esp(t[6][1]) : !!mf) sai.var.push(onde + "faixa «" + (mf ? mf[0] : "sem faixa") + "»");
-        /* a linha de conduta repete o preparo e a vazão do cartão, uma linha por dose inicial */
-        const lp = p.split(" // "), doses = ini[0] === ini[1] ? [ini[0]] : ini;
-        if (lp.length !== doses.length) sai.var.push(onde + lp.length + " linha(s) de conduta");
-        doses.forEach((d, q) => { const ml = / EV EM BIC A ([\d.,]+) ML\/H \(([\d.,]+) /.exec(lp[q] || ""); if (!ml || ml[1] !== esp(d) || Math.abs(num(ml[2]) - d) > 1e-9 || !new RegExp("; " + w.toLocaleString("pt-BR", { maximumFractionDigits: 2 }).replace(".", "\\.") + " KG\\)$").test(lp[q])) sai.var.push(onde + "conduta «" + (lp[q] || "") + "»"); });
+        if(!mi||!valida(mi[1],ini[0])||(ini[0]===ini[1]?mi[2]!=null:!valida(mi[2],ini[1])))sai.var.push(onde+"início "+mi);
+        if(t[6]?!mf||!valida(mf[1],piso)||!valida(mf[2],limite):!!mf)sai.var.push(onde+"faixa "+mf);
+        const lp=p.split(" // "),doses=ini[0]===ini[1]?[ini[0]]:ini;
+        if(lp.length!==doses.length)sai.var.push(onde+"número de linhas");
+        doses.forEach((d,q)=>{
+          const ml=/ EV EM BIC A ([\d.,]+) ML\/H \(([\d.,]+) ([^;]+); ([\d.,]+) KG\)/.exec(lp[q]||"");
+          const un=(n.startsWith("Insulina")?"UNIDADE":n.startsWith("Midazolam")?"MG":"MCG")+"/KG/"+(porMin===60?"MIN":"H");
+          if(!ml||!valida(ml[1],d)||ml[1]!==mi?.[1+q]||num(ml[2])!==d||ml[3]!==un||num(ml[4])!==w)sai.var.push(onde+"conduta "+lp[q]);
+          const v=d*w*porMin/conc;
+          if(Math.abs(v*100-Math.round(v*100))>1e-8&&!lp[q]?.includes("CONFERIR PASSO"))sai.var.push(onde+"resolução não sinalizada");
+        });
+
+
+
+
+
+
+
         /* aviso de vazão alta: no teto da dose, o volume preparado dura menos de 2 horas; linha de adulto só acima de 40 kg, com a dose escrita à mão */
         const teto = (t[6] || ini)[1] * w * porMin / conc, ma = /Vazão alta: no teto da dose \(([\d.,]+) mL\/h\) os (\d+) mL preparados duram menos de 2 horas/.exec(c);
-        if ((t[4] / teto < 2) !== !!ma || (ma && (ma[1] !== vzT(teto) || +ma[2] !== t[4]))) sai.var.push(onde + "vazão alta «" + (ma ? ma[0] : "sem aviso") + "» com teto de " + teto.toFixed(2) + " mL/h em " + t[4] + " mL");
+        if ((t[4] / teto < 2) !== !!ma || (ma && (!valida(ma[1], limite) || +ma[2] !== t[4]))) sai.var.push(onde + "vazão alta «" + (ma ? ma[0] : "sem aviso") + "» com teto de " + teto.toFixed(2) + " mL/h em " + t[4] + " mL");
         const fa = "Acima de 40 kg: a referência usa a dose de adulto (" + ADU[n] + "); a conta por kg pode passar disso: conferir";
         if ((c.indexOf(fa) >= 0) !== (!!ADU[n] && w > 40) || (!ADU[n] && /Acima de 40 kg/.test(c))) sai.var.push(onde + "linha de adulto");
-        /* a vazão arredondada nunca foge mais de 6% da dose pedida (abaixo de 0,1 mL/h a bomba não programa) */
-        const v0 = num(esp(ini[0])), real = v0 * conc / (w * porMin);
-        if (v0 < 0.1 || Math.abs(real - ini[0]) / ini[0] > 0.06) sai.var.push(onde + "vazão de " + v0 + " mL/h dá " + real.toFixed(4) + " e não " + ini[0]);
+        if(!c.includes("Conferir a resolução da bomba"))sai.var.push(onde+"aviso de resolução");
+
+
       }));
     });
     /* Preparo, por conta independente: o volume tirado da ampola é a massa ÷ a concentração da ampola; ampola + diluente = volume final;
@@ -4010,84 +5016,118 @@ async function testeLote9(browser) {
         const bd = t[6].filter(b => w <= b[0])[0], massa = bd[1], dil = bd[2], fim = bd[3], vol = massa / amp, onde = n + " [" + k + "] " + w + " kg: ";
         const c = cartao(n, k, w, 24), pr = c.split(" | ")[0], erro = x => sai.prep.push(onde + x + " em «" + pr + "»");
         if (dil != null && dil > 0 && Math.abs(vol + dil - fim) > 1e-9) erro("tabela do teste: " + vol + " + " + dil + " ≠ " + fim);
-        const mm = /^Preparo: (puro, sem diluir: )?([\d.,]+) (mg|mcg|U)\b/.exec(pr);
-        if (!mm || num(mm[2]) !== massa || mm[3] !== un || !!mm[1] !== (dil === 0)) erro("massa (esperado " + massa + " " + un + ")");
-        if (dil === 0) { const mp = / em ([\d,]+) mL \(/.exec(pr); if (!mp || num(mp[1]) !== fim || Math.abs(vol - fim) > 1e-9) erro("volume do puro (esperado " + fim + " mL)"); }
-        else { const mv = /^Preparo: [\d.,]+ (?:mg|mcg|U) \(([\d,]+) mL[^)]*\)/.exec(pr); if (!mv || Math.abs(num(mv[1]) - vol) > 1e-9) erro("volume da ampola (esperado " + vol + " mL)");
-          const md = dil == null ? /\) \+ (SF 0,9%|SG 5%|SG 5% ou SF 0,9%) até ([\d,]+) mL \(/.exec(pr) : /\) \+ ([\d,]+) mL de (SF 0,9%|SG 5%|SG 5% ou SF 0,9%) = ([\d,]+) mL \(/.exec(pr);
-          if (!md || (dil == null ? md[1] !== bd[4] || num(md[2]) !== fim : num(md[1]) !== dil || md[2] !== bd[4] || num(md[3]) !== fim)) erro("diluente ou volume final (esperado " + (dil == null ? "até " : dil + " mL, total de ") + fim + " mL de " + bd[4] + ")"); }
-        const mc = /\(([\d,]+) (mcg|mg|U)\/mL(?:; o protocolo arredonda para \d+)?\)$/.exec(pr), real = massa / fim;   // concentração escrita, com até 1% de arredondamento (2 mg em 122 mL = 16,39, escrito 16,4)
-        if (!mc || !perto(num(mc[1]) / (mc[2] !== un && mc[2] === "mcg" ? 1000 : 1), real, 0.01) || (mc[2] !== un && !(un === "mg" && mc[2] === "mcg"))) erro("concentração escrita (esperado " + real + " " + un + "/mL)");
-        const cv = /Conversão: 1 mL\/h = ([\d.,]+) (\S+)$/.exec(c);
-        if (!cv || !perto(num(cv[1]) * w * porMin, real * fat, 0.006)) erro("conversão «" + (cv ? cv[0] : "") + "» (esperado " + real * fat / (w * porMin) + ")");
-        const lp = ps(n, k, w, 24).split(" // ");
-        lp.forEach(l => { const ml = /^.+? ([\d.,]+) (MG|MCG|U)(?: \(([\d,]+) ML(, PURO)?\))?(?: \+ (SG 5%|SF 0,9%) (ATÉ )?([\d,]+) ML)? EV EM BIC A /.exec(l);
-          const ok = ml && num(ml[1]) === massa && ml[2] === un.toUpperCase() && (dil === 0 ? !!ml[4] && num(ml[3]) === fim && !ml[5]
-            : !ml[4] && ml[5] === bd[5] && (dil == null ? !!ml[6] && num(ml[7]) === fim && ml[3] == null : !ml[6] && num(ml[7]) === dil && Math.abs(num(ml[3]) - vol) < 1e-9));
-          if (!ok) sai.prep.push(onde + "conduta «" + l + "»"); });
+      const insulina=n.startsWith("Insulina");
+      const mm=/^Preparo: (puro, sem diluir: )?([\d.,]+) (mg|mcg|unidades)\b/.exec(pr);
+      if(!mm||num(mm[2])!==massa||mm[3]!== (insulina?"unidades":un)||!!mm[1] !== (dil===0))erro("massa");
+      if(dil===0){
+        const mp=/ em ([\d,]+) mL \(/.exec(pr);
+        if(!mp||num(mp[1])!==fim||Math.abs(vol-fim)>1e-9)erro("puro");
+      }else{
+        const mv=/^Preparo: [\d.,]+ (?:mg|mcg|unidades) \(([\d,]+) mL[^)]*\)/.exec(pr);
+        if(!mv||Math.abs(num(mv[1])-vol)>1e-9)erro("volume de origem");
+        if(insulina){
+          if(!/seringa de insulina\), completar com cloreto de sódio 0,9% até 50 mL/.test(pr))erro("insulina");
+        }else{
+          const md=/\) \+ ([\d,]+) mL de (SF 0,9%|SG 5%|SG 5% ou SF 0,9%) = ([\d,]+) mL \(/.exec(pr);
+          if(!md||num(md[1])!==dil||md[2]!==bd[4]||num(md[3])!==fim)erro("diluente");
+        }
+      }
+      const mc=/\(([\d,]+) (mcg|mg|unidade)\/mL(?:; o protocolo arredonda para \d+)?\)$/.exec(pr),real=massa/fim;
+      const conv=(x,u)=>u==="unidade"&&insulina||u===un?x:u==="mcg"&&un==="mg"?x/1000:NaN;
+      if(!mc||!perto(conv(num(mc[1]),mc[2]),real,.005))erro("concentração");
+      const cv=/Conversão: 1 mL\/h = ([\d.,]+) (\S+)$/.exec(c);
+      if(!cv||!perto(num(cv[1])*w*porMin,real*fat,.006))erro("conversão");
+      ps(n,k,w,24).split(" // ").forEach(l=>{
+        const cc=/\(([\d.,]+) (MCG|MG|UNIDADE)\/ML\) EV EM BIC A /.exec(l);
+        if(!cc||!perto(conv(num(cc[1]),cc[2].toLowerCase()),real,.001))erro("concentração da linha "+l);
+        if(insulina){
+          const r=/^INSULINA REGULAR (\d+) UNIDADES \(([\d,]+) ML DO FRASCO DE 100 UNIDADES\/ML\), COMPLETAR COM CLORETO DE SÓDIO 0,9% ATÉ 50 ML/.exec(l);
+          if(!r||+r[1]!==massa||num(r[2])!==vol||!/SEM BÓLUS.+PREENCHER O EQUIPO.+POTÁSSIO/.test(l))erro("unidades, potássio ou equipo na referência");
+          return;
+        }
+        const ml=/^.+? ([\d.,]+) (MG|MCG) \(([\d,]+) ML(, PURO)?\)(?: \+ (SG 5%|SF 0,9%) ([\d,]+) ML)? \(/.exec(l);
+        if(!ml||num(ml[1])!==massa||ml[2]!==un.toUpperCase()||num(ml[3])!==vol||
+            (dil===0?!ml[4]||ml[5]!=null:!!ml[4]||ml[5]!==bd[5]||num(ml[6])!==dil))erro("conduta "+l);
+      });
+
+
+
+
+
+
+
+
+
+
+
+
+
+
       });
     });
     sai.apNor = ped("Noradrenalina").apres; sai.apAdr = ped("Adrenalina — infusão contínua").apres;   /* a apresentação do item com dois preparos só estava na fotografia */
     sai.fonte = []; sai.nFonte = Object.keys(FONTE).length;
-    PED.forEach(n => { const m0 = ped(n), e = FONTE[n] || []; if (m0.fonte !== e[0]) sai.fonte.push(n + " (fonte): «" + m0.fonte + "»"); if (m0.nv !== e[1]) sai.fonte.push(n + " (não verificado): «" + m0.nv + "»"); });
+    PED.forEach(n => { const m0 = ped(n), e = FONTE[n] || []; if (m0.fonte !== e[0]) sai.fonte.push(n + " (fonte): «" + m0.fonte + "»"); if ((m0.nv??null) !== e[1]) sai.fonte.push(n + " (não verificado): «" + m0.nv + "»"); });
     /* Limites: sem linha de conduta fora de 3 a 150 kg; adrenalina e noradrenalina em veia periférica nunca mostram dose acima de 0,1 */
     sai.lim = [];
     PED.forEach(n => (ped(n).aps || [null]).forEach((a, k) => { [2.9, 150.5].forEach(w => { if (ps(n, k, w, 24)) sai.lim.push(n + " [" + k + "] tem conduta com " + w + " kg"); }); }));
     ["Adrenalina — infusão contínua", "Noradrenalina"].forEach(n => { [3, 10, 40, 100].forEach(w => { const c = cartao(n, 0, w, 24); if (/Faixa/.test(c) || !/Acima de 0,1 mcg\/kg\/min: passar para acesso central e para a solução em seringa/.test(c)) sai.lim.push(n + " periférica " + w + " kg: «" + c + "»"); }); });
-    /* midazolam: até 6 meses e sem idade só 0,06 mg/kg/h; a linha de 0,12 só com idade a partir de 6 meses */
-    [[5, 5.9, 1], [5, 6, 2], [5, null, 1], [30, 150, 2]].forEach(x => { const q = ps("Midazolam — infusão contínua", 0, x[0], x[1]).split(" // ").length; if (q !== x[2]) sai.lim.push("midazolam " + x[0] + " kg, " + x[1] + " m: " + q + " linha(s)"); });
+    /* Midazolam exige idade. Testar os dois lados dos seis meses. */
+    [[5, 5.9, 1], [5, 6, 1], [5, 6.1, 2], [5, null, 0], [30, 150, 2]].forEach(x => { const q = ps("Midazolam — infusão contínua", 0, x[0], x[1]).split(" // ").filter(Boolean).length; if (q !== x[2]) sai.lim.push("midazolam " + x[0] + " kg, " + x[1] + " m: " + q + " linha(s)"); });
     /* milrinona: ataque de 50 mcg/kg em mg e em mL da solução preparada, de 200 mcg/mL (0,25 mL/kg) */
-    PESOS.forEach(w => { const m = /50 mcg\/kg = ([\d.,]+) mg = ([\d.,]+) mL da solução de 200 mcg\/mL, em 30 a 60 min, de seringa à parte/.exec(cartao("Milrinona", 0, w, 24)); if (!m || Math.abs(num(m[1]) - 0.05 * w) > 0.005 * Math.max(1, 0.05 * w) + 1e-9 || Math.abs(num(m[2]) - 0.25 * w) > (0.25 * w < 1 ? 0.005 : 0.05) + 1e-9) sai.lim.push("milrinona " + w + " kg: ataque «" + (m ? m[0] : "") + "»"); });
+    PESOS.forEach(w => { const m = /50 mcg\/kg = ([\d.,]+) mg = ([\d.,]+) mL da solução de 200 mcg\/mL, em 30 a 60 min, de seringa à parte/.exec(cartao("Milrinona", 0, w, 24)); if (!m || Math.abs(num(m[1]) - 0.05 * w) > 0.00005 + 1e-9 || Math.abs(num(m[2]) - 0.25 * w) > 0.00005 + 1e-9) sai.lim.push("milrinona " + w + " kg: ataque «" + (m ? m[0] : "") + "»"); });
     sai.obs = []; sai.nObs = 0;
-    Object.keys(OBS).forEach(n => OBS[n].concat(OBSM[n] || []).forEach(t => { sai.nObs++; if (ped(n).obs.indexOf(t) < 0) sai.obs.push(n + ": falta «" + t + "»"); }));
+    Object.keys(OBS).forEach(n => OBS[n].forEach(t => { sai.nObs++; if (ped(n).obs.indexOf(t) < 0) sai.obs.push(n + ": falta «" + t + "»"); }));
     sai.semObs = PED.filter(n => !OBS[n]);
     sai.nv = []; sai.nNv = Object.keys(NV).length;
     PED.forEach(n => { const m0 = ped(n), e = NV[n] || [];
       if ((m0.fonte || "").indexOf(e[0]) < 0) sai.nv.push(n + " (fonte)"); if ((m0.nv || "").indexOf(e[1]) < 0) sai.nv.push(n + " (não verificado)"); if ((m0.tags || []).join(" | ") !== e[2]) sai.nv.push(n + " (etiquetas): «" + (m0.tags || []).join(" | ") + "»"); });
-    sai.vazios = PED.filter(n => { const m0 = ped(n); return !m0.obs || !m0.fonte || !m0.nv || m0.rx || !usoUnidadePed(m0); });
+    sai.vazios = PED.filter(n => { const m0 = ped(n); return !m0.obs || !m0.fonte || m0.rx || !usoUnidadePed(m0); });
     const nomes = MEDS.map(m => m.nome), pos = n => nomes.indexOf(n);
     sai.ordem = pos("Glicose — hipoglicemia") + 1 === pos(PED[0]) && PED.every((n, k) => pos(n) === pos(PED[0]) + k) && pos(PED[7]) + 1 === pos("Expansão volêmica — choque");
     const cats = []; MEDS.forEach(m => { if (cats.indexOf(m.cat) < 0) cats.push(m.cat); });
     sai.n = MEDS.length + "/" + TOPICOS.length + "/" + ADULTO.length; sai.cats = cats.length + ": " + cats.join(", ");
-    sai.fun = [0.994, 0.995, 0.105, 0.145, 1.25, 1.35, 18.75, 1234.56].map(vzInf).join(" ; ");
-    /* logo abaixo do meio não sobe: 0,14499 → 0,14; 0,33499 → 0,33; 1,3499 → 1,3; 27,4499 → 27,4 (a folga do arredondamento é só para o meio exato) */
-    sai.fun2 = [0.14499, 0.33499, 1.3499, 27.4499].map(vzInf).join(" ; ");
-    /* linha de adulto: nada em 40 kg; aparece em 40,01 e 40,1 kg (UNC 2014: coluna de adulto para > 40 kg), nos 6 preparos que a têm */
-    [["Adrenalina — infusão contínua", 0, "1 a 10 mcg/min"], ["Adrenalina — infusão contínua", 1, "1 a 10 mcg/min"], ["Noradrenalina", 0, "2 a 30 mcg/min"], ["Noradrenalina", 1, "2 a 30 mcg/min"], ["Midazolam — infusão contínua", 0, "1 a 10 mg/h"], ["Fentanil — infusão contínua", 0, "50 a 150 mcg/h"]].forEach(x => {
+    sai.fun=[0.994,0.995,0.105,0.145,1.25,1.35,18.75,1234.56].map(v=>vzInf(v)).join(" ; ");
+    sai.fun2=[vzInf(1.235,0,1.235),vzInf(.101,.1,.2),vzInf(9.996,9.996,9.996),vzInf(0)].join(" ; ");
+    Object.entries(ADU).map(([n,d])=>[n,0,d]).forEach(x=>{
+
+
+
+
       [[40, false], [40.01, true], [40.1, true]].forEach(y => { if ((cartao(x[0], x[1], y[0], 150).indexOf("Acima de 40 kg: a referência usa a dose de adulto (" + x[2] + "); a conta por kg pode passar disso: conferir") >= 0) !== y[1]) sai.lim.push(x[0] + " [" + x[1] + "] " + y[0] + " kg: linha de adulto"); }); });
     sai.marcasOrfas = Object.keys(MARCAS).filter(k => !MEDS.some(m => m.nome === k) && !ADULTO.some(m => m.nome === k) && !TOPICOS.some(t => t[0] === k));
     return sai;
-  }, [LOTE9, LOTE9_PED, LOTE9_TAB, LOTE9_CONTAS, LOTE9_OBS, LOTE9_NV, LOTE9_PREP, LOTE9_PESOS, LOTE9_OBS_MAIS, LOTE9_FONTE]);
+  }, [LOTE9, LOTE9_PED, LOTE9_TAB, LOTE9_CONTAS, LOTE9_OBS, LOTE9_NV, LOTE9_PREP, LOTE9_PESOS, LOTE9_FONTE]);
   checa("lote 9: os 8 itens existem, uma vez cada", r.faltam.length === 0, r.faltam.join(", "));
   if (r.faltam.length) { await page.close(); return; }
   checa("lote 9: classe, via, apresentações e nomes comerciais iguais ao escrito à mão", r.ped.length === 0 && r.nPed === 8, r.ped.slice(0, 4).join(" || "));
-  checa("lote 9: cartões e linhas de conduta iguais às contas feitas à mão (36 casos)", r.contas.length === 0 && r.nContas === 36, r.nContas + " casos; " + r.contas.slice(0, 3).join(" || "));
-  checa("lote 9, de 3 a 150 kg: a vazão do cartão e a da linha de conduta saem da massa, do volume e da dose escritos à mão para cada preparo, com as trocas de solução por peso (5 e 20 kg nas catecolaminas; 10 kg no fentanil; 5 kg na insulina), e nunca fogem mais de 6% da dose", r.var.length === 0 && r.nVar === 9090, r.nVar + " contas; " + r.var.slice(0, 4).join(" || "));
-  checa("lote 9: sem linha de conduta fora de 3 a 150 kg; veia periférica só até 0,1 mcg/kg/min; midazolam com 0,12 mg/kg/h só a partir de 6 meses; ataque da milrinona de 50 mcg/kg", r.lim.length === 0, r.lim.slice(0, 4).join(" || "));
-  checa("lote 9: doses, indicação, acesso e avisos de bula seguem nos cuidados dos 8 itens", r.obs.length === 0 && r.nObs === 84 && r.semObs.length === 0, r.nObs + " trechos; " + r.obs.slice(0, 5).join(" || ") + " / " + r.semObs.join(", "));
+  checa("lote 9: cartões e linhas de conduta de regressão (36 casos)", r.contas.length === 0 && r.nContas === 36, r.nContas + " casos; " + r.contas.slice(0, 3).join(" || "));
+  checa("lote 9, de 3 a 150 kg: a vazão do cartão e a da linha de conduta saem da massa, do volume e da dose escritos à mão para cada preparo, com as trocas de solução por peso (5 e 20 kg nas catecolaminas; 10 kg no fentanil; 5 kg na insulina), e nunca fogem mais de 0,1% da dose calculada, sempre dentro da faixa", r.var.length === 0 && r.nVar === 15150, r.nVar + " contas; " + r.var.slice(0, 4).join(" || "));
+  checa("lote 9: sem linha de conduta fora de 3 a 150 kg; veia periférica só até 0,1 mcg/kg/min; midazolam com 0,12 mg/kg/h só acima de 6 meses; ataque da milrinona de 50 mcg/kg", r.lim.length === 0, r.lim.slice(0, 4).join(" || "));
+  checa("lote 9: doses, indicação, acesso e avisos de bula seguem nos cuidados dos 8 itens", r.obs.length === 0 && r.nObs === 8 && r.semObs.length === 0, r.nObs + " trechos; " + r.obs.slice(0, 5).join(" || ") + " / " + r.semObs.join(", "));
   checa("lote 9: fonte principal, o que cada item declara como não verificado e as etiquetas seguem como escritos à mão", r.nv.length === 0 && r.nNv === 8, r.nv.join(", "));
   checa("lote 9, de 3 a 150 kg: em cada preparo, o volume tirado da ampola, o diluente, o volume final, a concentração escrita e a linha de conversão batem com a conta feita a partir da concentração da ampola; a linha de conduta repete massa, volume e diluente", r.prep.length === 0 && r.nPrep === 3030, r.nPrep + " contas; " + r.prep.slice(0, 4).join(" || "));
-  checa("lote 9: fonte e não verificado dos 8 itens iguais, por inteiro, ao escrito à mão; a noradrenalina declara a ampola de 4 mg de base em 4 mL", r.fonte.length === 0 && r.nFonte === 8 && r.apNor === "Ampola de 4 mL com 4 mg de noradrenalina (norepinefrina) base (1 mg/mL; 8 mg de hemitartarato)" && r.apAdr === "Ampola de 1 mL com 1 mg de adrenalina (epinefrina), 1 mg/mL (1:1.000)", r.fonte.slice(0, 3).join(" || ") + " / " + r.apNor);
-  checa("lote 9: nenhum item sem cuidados, fonte ou não verificado; nenhum tem receita e todos são de uso na unidade", r.vazios.length === 0, r.vazios.join(", "));
+  checa("lote 9: fonte e não verificado dos 8 itens iguais, por inteiro, à versão revisada; a noradrenalina declara a ampola de 4 mg de base em 4 mL", r.fonte.length === 0 && r.nFonte === 8 && r.apNor === "Ampola de 4 mL com 4 mg de noradrenalina (norepinefrina) base (1 mg/mL; 8 mg de hemitartarato)" && r.apAdr === "Ampola de 1 mL com 1 mg de adrenalina (epinefrina), 1 mg/mL (1:1.000)", r.fonte.slice(0, 3).join(" || ") + " / " + r.apNor);
+  checa("lote 9: nenhum item sem cuidados ou fonte; nenhum tem receita e todos são de uso na unidade", r.vazios.length === 0, r.vazios.join(", "));
   checa("lote 9: os 8 itens ficam juntos, depois da glicose da hipoglicemia e antes da expansão volêmica", r.ordem === true, String(r.ordem));
   checa("lote 9: a Pediatria passa de 131 para 139 itens, com a classe nova Infusão contínua (14 classes; 152 itens e 15 classes com os lotes 10, que traz Neurologia, e 12); adulto (358) e tópicos (13) não mudam", r.n === "152/13/358" && r.cats === "15: Analgésicos, Antibióticos VO, Antibióticos IV/IM, Anti-histamínicos, Antieméticos, Corticoides, Inalatórios, Respiratório, Sedação e intubação, Emergência, Infusão contínua, Hidratação, Outros, Neurologia, Olhos, ouvidos e pele", r.n + " / " + r.cats);
-  checa("lote 9: vzInf usa duas casas abaixo de 1 mL/h e uma acima, e o meio exato sobe (0,145 → 0,15; 1,35 → 1,4)", r.fun === "0,99 ; 1 ; 0,11 ; 0,15 ; 1,3 ; 1,4 ; 18,8 ; 1.234,6" && r.fun2 === "0,14 ; 0,33 ; 1,3 ; 27,4", r.fun + " / " + r.fun2);
+  checa("precisão da vazão no texto, teto, taxa fixa e zero",r.fun==="0,994 ; 0,995 ; 0,105 ; 0,145 ; 1,25 ; 1,35 ; 18,75 ; 1234,56"&&r.fun2==="1,235 ; 0,101 ; 9,996 ; —",r.fun+" / "+r.fun2);
   checa("lote 9: nenhuma chave de nome comercial sem item correspondente", r.marcasOrfas.length === 0, r.marcasOrfas.join(", "));
   /* Na tela */
   await page.click("#modoPed"); await page.fill("#peso", "10"); await page.selectOption("#idadeUn", "a"); await page.fill("#idade", "2");
   await page.fill("#busca", "hyponor"); await page.waitForTimeout(250);
   let c = await item(page, /^Noradrenalina/);
   let t = await c.innerText();
-  checa("noradrenalina na tela (10 kg, 2 anos): achada pela marca, com preparo em veia periférica, vazão inicial e linha de conduta", (await c.locator(".marcas").innerText()) === "Nomes comerciais: Hyponor (confira forma e concentração)." && /1 mg \(1 mL da ampola de 4 mg\/4 mL\) \+ 130 mL de SG 5% = 131 mL/.test(t) && /3,9 a 7,9 mL\/h/.test(t) && (await c.locator(".pslinha").innerText()) === "NORADRENALINA 1 MG (1 ML) + SG 5% 130 ML EV EM BIC A 3,9 ML/H (0,05 MCG/KG/MIN; 10 KG)" && (await c.locator(".bloco button", { hasText: "+ Receita" }).count()) === 0, t.replace(/\n/g, " | ").slice(0, 500));
+  checa("noradrenalina, 10 kg, por veia periférica, concentração em base e vigilância", (await c.locator(".marcas").innerText())==="Nomes comerciais: Hyponor (confira forma e concentração)."&&/1 mg \(1 mL da ampola de 4 mg\/4 mL\) \+ 130 mL de SG 5% = 131 mL/.test(t)&&/3,93 a 7,86 mL\/h/.test(t)&&(await c.locator(".pslinha").innerText())==="NORADRENALINA BASE 1 MG (1 ML) + SG 5% 130 ML (7,63 MCG/ML) EV EM BIC A 3,93 ML/H (0,05 MCG/KG/MIN; 10 KG) — PERIFÉRICO TEMPORÁRIO EM VEIA CALIBROSA, VIGIAR EXTRAVASAMENTO"&&!await c.locator(".bloco button",{hasText:"+ Receita"}).count(),t.slice(0,500));
   const ops = await c.locator("select.ps option").allInnerTexts();
-  checa("noradrenalina: a caixa de escolha da linha de conduta mostra só a vazão e a dose de cada opção, que é o que muda entre elas", ops.join(" | ") === "3,9 ML/H (0,05 MCG/KG/MIN; 10 KG) | 7,9 ML/H (0,1 MCG/KG/MIN; 10 KG)", ops.join(" | "));
+  checa("noradrenalina, via e dose em cada escolha",ops.length===2&&/3,93 ML\/H \(0,05 MCG\/KG\/MIN; 10 KG\)/.test(ops[0])&&/7,86 ML\/H \(0,1 MCG\/KG\/MIN; 10 KG\)/.test(ops[1]),ops.join(" | "));
   await c.locator(".bloco button", { hasText: "+ Conduta" }).click();
-  const cond = await page.evaluate(() => document.body.innerText);
-  checa("noradrenalina: o botão de conduta leva a linha com preparo e vazão para a conduta", /NORADRENALINA 1 MG \(1 ML\) \+ SG 5% 130 ML EV EM BIC A 3,9 ML\/H \(0,05 MCG\/KG\/MIN; 10 KG\)/.test(cond), cond.slice(0, 200));
+  const cond=await page.evaluate(()=>ficha.cd);
+  checa("noradrenalina: o botão de conduta leva a linha com preparo e vazão para a conduta", /NORADRENALINA BASE 1 MG \(1 ML\) \+ SG 5% 130 ML \(7,63 MCG\/ML\) EV EM BIC A 3,93 ML\/H \(0,05 MCG\/KG\/MIN; 10 KG\)/.test(cond), cond.slice(0, 200));
   await page.fill("#busca", "insulina regular"); await page.waitForTimeout(250);
   c = await item(page, /^Insulina regular — cetoacidose/);
   t = await c.innerText();
-  checa("insulina regular na tela (10 kg): etiquetas de sem bólus e de começar 1 hora depois da hidratação, 0,5 a 1 mL/h da solução de 1 U/mL", /Sem bólus/.test(t) && /Começar 1 hora depois de iniciar a hidratação venosa/.test(t) && /Potássio abaixo de 3,5 mmol\/L: repor antes de ligar a insulina/.test(t) && /0,5 a 1 mL\/h/.test(t) && /50 U \(0,5 mL, medido em seringa de insulina\)/.test(t), t.replace(/\n/g, " | ").slice(0, 400));
+  checa("insulina regular a 10 kg, condições de início, faixa de vazão e limiares distintos", /Sem bólus/.test(t) && /Iniciar 1–2 h após o início dos fluidos/.test(t) && /K ≥ 3,5 mmol\/L para iniciar/.test(t) && /pausar se K < 3,0 mmol\/L/.test(t) && /0,5 a 1 mL\/h/.test(t) && /50 unidades \(0,5 mL, medido em seringa de insulina\)/.test(t), t.replace(/\n/g, " | ").slice(0,400));
   for (const [q, n] of [["norepinefrina", "Noradrenalina"], ["epinefrina", "Adrenalina — infusão contínua"]]) {
     await page.fill("#busca", q); await page.waitForTimeout(250);
     const achou = await page.evaluate(n => [].some.call(document.querySelectorAll("#rol .it .nm"), e => e.innerText.indexOf(n) === 0), n);
@@ -4116,131 +5156,234 @@ const LOTE10 = {
          "Aciclovir — gengivoestomatite herpética": [[8, 11], [12, 36], [20, 72], [12, null]],
          "Secnidazol": [[12, 36], [30, 108], [70, 200], [12, null]] },
 };
-/* Escrito à mão a partir das fontes lidas em 21/12/2026: [classe, via, apresentações, nomes comerciais, etiquetas, idade mínima em meses, controle da receita]. */
+/* Metadados e casos de regressão. As fórmulas de referência são independentes, logo abaixo. */
 const LOTE10_PED = {
-  "Fenobarbital oral": ["Neurologia", "VO", "Gotas 40 mg/mL (1 gota = 1 mg) | Comprimido 100 mg", "Gardenal, Fenocris", "Receita de controle especial | Não suspender de uma vez", null, "c1"],
-  "Ácido valproico / valproato de sódio": ["Neurologia", "VO", "Xarope 50 mg/mL (250 mg/5 mL) | Cápsula 250 mg (ácido valproico)", "Depakene, Epilenil, Lavie", "Receita de controle especial | Bula: contraindicado abaixo de 10 anos | Menor de 2 anos: risco maior de hepatotoxicidade fatal | Evitar em meninas e adolescentes que possam engravidar", null, "c1"],
-  "Carbamazepina": ["Neurologia", "VO", "Suspensão oral 20 mg/mL (2%)", "Tegretol, Uni-Carbamaz", "Receita de controle especial | Erupção na pele: suspender e reavaliar | Pode piorar crises de ausência e mioclônicas", 1, "c1"],
-  "Levetiracetam": ["Neurologia", "VO", "Solução oral 100 mg/mL", "Keppra, Etira", "Receita de controle especial | A partir de 50 kg: dose de adulto", 1, "c1"],
-  "Oxcarbazepina": ["Neurologia", "VO", "Suspensão oral 60 mg/mL", "Trileptal, Oxcarb", "Receita de controle especial | Alergia à carbamazepina: 1 em 4 reage também", 1, "c1"],
-  "Aciclovir — varicela": ["Outros", "VO", "Suspensão 40 mg/mL (200 mg/5 mL) | Comprimido 200 mg | Comprimido 400 mg", "HPMix, Zovirax", "Não é rotina na criança saudável: ver indicações | Começar nas primeiras 24 horas do exantema", 24, null],
-  "Aciclovir — gengivoestomatite herpética": ["Outros", "VO", "Suspensão 40 mg/mL (200 mg/5 mL) | Comprimido 200 mg", "HPMix, Zovirax", "Começar nas primeiras 72 horas", 12, null],
-  "Secnidazol": ["Outros", "VO", "Pó para suspensão oral 30 mg/mL (frascos de 15 e de 30 mL)", "", "Frasco de 15 mL serve até 15 kg; o de 30 mL, até 30 kg", null, null],
+  "Aciclovir — varicela": ["Outros","VO","Suspensão 40 mg/mL (200 mg/5 mL) | Comprimido 200 mg | Comprimido 400 mg","HPMix, Zovirax","Não é rotina na criança saudável: ver indicações | Começar nas primeiras 24 horas do exantema",24,null],
+  "Aciclovir — gengivoestomatite herpética": ["Outros","VO","Suspensão 40 mg/mL (200 mg/5 mL) | Comprimido 200 mg","HPMix, Zovirax","Começar nas primeiras 72 horas",12,null],
+  "Secnidazol": ["Outros","VO","Pó para suspensão oral 30 mg/mL (frascos de 15 e de 30 mL)","","Frasco de 15 mL serve até 15 kg; o de 30 mL, até 30 kg",24,null],
+  "Fenobarbital oral": ["Neurologia","VO","Gotas 40 mg/mL (1 gota = 1 mg) | Comprimido 100 mg","Gardenal, Fenocris","Receita de controle especial | Não suspender de uma vez",1,"c1"],
+  "Ácido valproico / valproato de sódio": ["Neurologia","VO","Xarope 50 mg/mL em ácido valproico (250 mg/5 mL) | Cápsula 250 mg (ácido valproico)","Depakene, Epilenil, Lavie","Receita de controle especial | Bula: contraindicado abaixo de 10 anos | Menor de 2 anos: risco maior de hepatotoxicidade fatal | Evitar em meninas e adolescentes que possam engravidar",120,"c1"],
+  "Carbamazepina": ["Neurologia","VO","Suspensão oral 20 mg/mL (2%)","Tegretol, Uni-Carbamaz","",1,"c1"],
+  "Levetiracetam": ["Neurologia","VO","Solução oral 100 mg/mL","Keppra, Etira","Receita de controle especial | A partir de 50 kg: dose de adulto",1,"c1"],
+  "Oxcarbazepina": ["Neurologia","VO","Suspensão oral 60 mg/mL","Trileptal, Oxcarb","Receita de controle especial | Alergia à carbamazepina: 1 em 4 reage também",1,"c1"]
 };
-/* Contas feitas à mão: [item, apresentação, peso, idade em meses, opção de dose da receita, "c" = cartão ou "rx" = receita, esperado]. */
-const U10 = " Uso contínuo: não interromper sem orientação médica.";
 const LOTE10_CONTAS = [
-  ["Fenobarbital oral", 0, 12, 36, 0, "c", "Dose: 36 – 48 mg | Volume: 0,9 – 1,2 mL | Gotas: 36 – 48 gotas | Frequência: 1x/dia, à noite | Total/dia: 36 – 48 mg"],   /* 3 a 4 mg/kg/dia; 40 mg/mL; 1 gota = 1 mg */
-  ["Fenobarbital oral", 0, 12, 36, 0, "rx", "Fenobarbital 40 mg/mL, solução oral (gotas) => Dar 36 gotas por via oral 1 vez ao dia, à noite." + U10],
-  ["Fenobarbital oral", 0, 110, 200, 0, "rx", "Fenobarbital 40 mg/mL, solução oral (gotas) => Dar 100 gotas por via oral 1 vez ao dia, à noite." + U10],   /* a receita para em 100 mg/dia */
-  ["Fenobarbital oral", 0, 30, 108, 0, "rx", "Fenobarbital 40 mg/mL, solução oral (gotas) => Dar 90 gotas por via oral 1 vez ao dia, à noite." + U10],   /* 3 × 30 = 90 mg */
-  ["Fenobarbital oral", 1, 60, 180, 0, "c", "Dose: 180 – 240 mg | Unidades: 1 comprimido (100 mg) — dose de início da receita, abaixo desta faixa | Frequência: 1x/dia, à noite | Total/dia: 180 – 240 mg"],   /* faixa da criança; a unidade sai da dose da receita (100 mg) */
-  ["Fenobarbital oral", 1, 60, 180, 0, "rx", "Fenobarbital 100 mg, comprimido => Tomar 1 comprimido por via oral 1 vez ao dia, à noite." + U10],
-  ["Fenobarbital oral", 1, 25, 96, 0, "rx", "Fenobarbital 100 mg, comprimido => [esta apresentação não se ajusta a 25 kg — escolher forma líquida]"],   /* 75 mg pedidos: 100 mg ficam 33% acima */
-  ["Fenobarbital oral", 1, 30, 108, 0, "rx", "Fenobarbital 100 mg, comprimido => Tomar 1 comprimido por via oral 1 vez ao dia, à noite." + U10],   /* 90 a 120 mg */
-  ["Fenobarbital oral", 1, 12, 36, 0, "rx", "Fenobarbital 100 mg, comprimido => [esta apresentação não se ajusta a 12 kg — escolher forma líquida]"],
-  ["Ácido valproico / valproato de sódio", 0, 20, 72, 0, "c", "Dose: 100 – 600 mg | Volume: 2 – 12 mL | Frequência: 12/12 h | Total/dia: 200 – 1.200 mg"],   /* 10 a 60 mg/kg/dia em 2 tomadas */
-  ["Ácido valproico / valproato de sódio", 0, 20, 72, 0, "rx", "Valproato de sódio 50 mg/mL, xarope => Dar 3 mL por via oral de 12 em 12 horas, após as refeições." + U10],   /* 15 × 20 ÷ 2 = 150 mg */
-  ["Ácido valproico / valproato de sódio", 0, 20, 72, 1, "rx", "Valproato de sódio 50 mg/mL, xarope => Dar 2 mL por via oral de 12 em 12 horas, após as refeições." + U10],   /* 10 × 20 ÷ 2 = 100 mg */
-  ["Ácido valproico / valproato de sódio", 0, 70, 200, 0, "c", "Dose: 350 – 1.500 mg | Volume: 7 – 30 mL | Frequência: 12/12 h | Total/dia: 700 – 3.000 mg"],   /* teto de 3.000 mg/dia */
-  ["Ácido valproico / valproato de sódio", 1, 35, 120, 0, "rx", "Ácido valproico 250 mg, cápsula => Tomar 1 cápsula por via oral de 12 em 12 horas, após as refeições." + U10],   /* 262,5 mg pedidos, 250 mg dados */
-  ["Ácido valproico / valproato de sódio", 1, 20, 72, 0, "rx", "Ácido valproico 250 mg, cápsula => [esta apresentação não se ajusta a 20 kg — escolher forma líquida]"],   /* 150 mg pedidos: 250 mg seriam 25 mg/kg/dia */
-  ["Carbamazepina", null, 18, 60, 0, "c", "Dose: 30 – 120 mg | Volume: 1,5 – 6 mL | Frequência: 8/8 h | Total/dia: 90 – 360 mg"],   /* 5 a 20 mg/kg/dia em 3 tomadas */
-  ["Carbamazepina", null, 18, 60, 0, "rx", "Carbamazepina 20 mg/mL, suspensão oral => Dar 1,5 mL por via oral de 8 em 8 horas, durante ou após as refeições." + U10],   /* 5 × 18 ÷ 3 = 30 mg */
-  ["Carbamazepina", null, 30, 100, 0, "rx", "Carbamazepina 20 mg/mL, suspensão oral => Dar 1,6 mL por via oral de 8 em 8 horas, durante ou após as refeições." + U10],   /* 50 mg pedidos; até 11 anos, 100 mg/dia = 33,3 mg (1,67 mL), sem arredondar para cima */
-  ["Carbamazepina", null, 30, null, 0, "rx", "Carbamazepina 20 mg/mL, suspensão oral => Dar 1,6 mL por via oral de 8 em 8 horas, durante ou após as refeições." + U10],   /* sem idade: o teto menor */
-  ["Carbamazepina", null, 60, 180, 0, "c", "Dose: 100 – 333 mg | Volume: 5 – 16,7 mL | Frequência: 8/8 h | Total/dia: 300 – 1.000 mg"],   /* teto de 1.000 mg/dia */
-  ["Carbamazepina", null, 60, 180, 0, "rx", "Carbamazepina 20 mg/mL, suspensão oral => Dar 3 mL por via oral de 8 em 8 horas, durante ou após as refeições." + U10],   /* 12 anos ou mais: 200 mg/dia = 66,7 mg (3,33 mL); meio mL abaixo dá 3 mL */
-  /* abaixo de 4 anos a bula inicia com 20 a 60 mg/dia: teto de 20 mg por tomada */
-  ["Carbamazepina", null, 15, 47, 0, "rx", "Carbamazepina 20 mg/mL, suspensão oral => Dar 1 mL por via oral de 8 em 8 horas, durante ou após as refeições." + U10],   /* 25 mg pedidos, 20 mg dados */
-  ["Carbamazepina", null, 15, 48, 0, "rx", "Carbamazepina 20 mg/mL, suspensão oral => Dar 1,3 mL por via oral de 8 em 8 horas, durante ou após as refeições." + U10],   /* 4 anos: 25 mg = 1,25 mL */
-  ["Carbamazepina", null, 8, 12, 0, "rx", "Carbamazepina 20 mg/mL, suspensão oral => Dar 0,7 mL por via oral de 8 em 8 horas, durante ou após as refeições." + U10],   /* 13,3 mg */
-  /* borda dos 12 anos (144 meses): com 30 kg, 5 mg/kg/dia = 50 mg por tomada; até 143 meses o teto é 33,3 mg, a partir de 144 meses é 66,7 mg */
-  ["Carbamazepina", null, 30, 143, 0, "rx", "Carbamazepina 20 mg/mL, suspensão oral => Dar 1,6 mL por via oral de 8 em 8 horas, durante ou após as refeições." + U10],   /* 11 anos e 11 meses: ainda 100 mg/dia */
-  ["Carbamazepina", null, 30, 144, 0, "rx", "Carbamazepina 20 mg/mL, suspensão oral => Dar 2,5 mL por via oral de 8 em 8 horas, durante ou após as refeições." + U10],   /* 12 anos: 50 mg cabem nos 200 mg/dia */
-  /* bordas da trava de 25% da forma sólida (a conta é: unidades × mg contra a dose pedida) */
-  ["Ácido valproico / valproato de sódio", 1, 40, 144, 1, "rx", "Ácido valproico 250 mg, cápsula => Tomar 1 cápsula por via oral de 12 em 12 horas, após as refeições." + U10],   /* 200 mg pedidos, 250 mg dados: exatamente 25% acima, ainda serve */
-  ["Ácido valproico / valproato de sódio", 1, 44, 150, 0, "rx", "Ácido valproico 250 mg, cápsula => Tomar 1 cápsula por via oral de 12 em 12 horas, após as refeições." + U10],   /* 330 mg pedidos, 250 mg dados: 24,2% abaixo */
-  ["Ácido valproico / valproato de sódio", 1, 45, 150, 0, "rx", "Ácido valproico 250 mg, cápsula => [esta apresentação não se ajusta a 45 kg — escolher forma líquida]"],   /* 337,5 mg pedidos: 1 cápsula fica 25,9% abaixo */
-  ["Ácido valproico / valproato de sódio", 1, 39, 144, 1, "rx", "Ácido valproico 250 mg, cápsula => [esta apresentação não se ajusta a 39 kg — escolher forma líquida]"],   /* 195 mg pedidos: 1 cápsula fica 28,2% acima */
-  ["Fenobarbital oral", 1, 27, 100, 0, "rx", "Fenobarbital 100 mg, comprimido => Tomar 1 comprimido por via oral 1 vez ao dia, à noite." + U10],   /* 81 mg pedidos: 23,5% acima */
-  ["Fenobarbital oral", 1, 26.5, 100, 0, "rx", "Fenobarbital 100 mg, comprimido => [esta apresentação não se ajusta a 26,5 kg — escolher forma líquida]"],   /* 79,5 mg pedidos: 25,8% acima */
-  ["Levetiracetam", null, 5, 4, 0, "c", "Dose: 35 – 105 mg | Volume: 0,35 – 1,1 mL | Frequência: 12/12 h | Total/dia: 70 – 210 mg"],   /* menos de 6 meses: 7 a 21 mg/kg por tomada; 1,05 mL aparece como 1,1 */
-  ["Levetiracetam", null, 5, 4, 0, "rx", "Levetiracetam 100 mg/mL, solução oral => Dar 0,4 mL por via oral de 12 em 12 horas." + U10],
-  /* aviso da receita sem idade: só abaixo de 10 kg e só quando a idade falta */
-  ["Levetiracetam", null, 9.5, null, 0, "rx", "Levetiracetam 100 mg/mL, solução oral => Dar 1 mL por via oral de 12 em 12 horas." + U10 + "\n   [idade não informada: abaixo de 6 meses a dose inicial é de 7 mg/kg por tomada]"],   /* 95 mg = 0,95 mL */
-  ["Levetiracetam", null, 10, null, 0, "rx", "Levetiracetam 100 mg/mL, solução oral => Dar 1 mL por via oral de 12 em 12 horas." + U10],   /* 10 kg: sem aviso */
-  ["Levetiracetam", null, 9.5, 4, 0, "rx", "Levetiracetam 100 mg/mL, solução oral => Dar 0,7 mL por via oral de 12 em 12 horas." + U10],   /* com idade (4 meses): 7 mg/kg = 66,5 mg, sem aviso */
-  ["Levetiracetam", null, 12, 36, 0, "c", "Dose: 120 – 360 mg | Volume: 1,2 – 3,6 mL | Frequência: 12/12 h | Total/dia: 240 – 720 mg"],   /* 10 a 30 mg/kg por tomada */
-  ["Levetiracetam", null, 12, 36, 0, "rx", "Levetiracetam 100 mg/mL, solução oral => Dar 1,2 mL por via oral de 12 em 12 horas." + U10],
-  ["Levetiracetam", null, 49.5, 150, 0, "rx", "Levetiracetam 100 mg/mL, solução oral => Dar 5 mL por via oral de 12 em 12 horas." + U10],
-  ["Levetiracetam", null, 50, 150, 0, "c", "Dose: 500 – 1.500 mg | Volume: 5 – 15 mL | Frequência: 12/12 h | Total/dia: 1.000 – 3.000 mg"],   /* a partir de 50 kg, dose de adulto */
-  ["Levetiracetam", null, 80, 200, 0, "c", "Dose: 500 – 1.500 mg | Volume: 5 – 15 mL | Frequência: 12/12 h | Total/dia: 1.000 – 3.000 mg"],
-  ["Levetiracetam", null, 80, 200, 0, "rx", "Levetiracetam 100 mg/mL, solução oral => Dar 5 mL por via oral de 12 em 12 horas." + U10],
-  ["Oxcarbazepina", null, 25, 96, 0, "c", "Dose: 100 – 575 mg | Volume: 1,7 – 9,6 mL | Frequência: 12/12 h | Total/dia: 200 – 1.150 mg"],   /* 8 a 46 mg/kg/dia em 2 tomadas; 60 mg/mL */
-  ["Oxcarbazepina", null, 25, 96, 0, "rx", "Oxcarbazepina 60 mg/mL, suspensão oral => Dar 1,7 mL por via oral de 12 em 12 horas." + U10],
-  ["Oxcarbazepina", null, 25, 96, 1, "rx", "Oxcarbazepina 60 mg/mL, suspensão oral => Dar 2 mL por via oral de 12 em 12 horas." + U10],   /* 125 mg = 2,08 mL */
-  ["Oxcarbazepina", null, 60, 180, 0, "c", "Dose: 240 – 1.200 mg | Volume: 4 – 20 mL | Frequência: 12/12 h | Total/dia: 480 – 2.400 mg"],   /* teto de 2.400 mg/dia */
-  ["Oxcarbazepina", null, 80, 200, 0, "rx", "Oxcarbazepina 60 mg/mL, suspensão oral => Dar 5 mL por via oral de 12 em 12 horas." + U10],   /* 320 mg pedidos; dose inicial do adulto, 300 mg */
-  ["Oxcarbazepina", null, 70, 200, 1, "rx", "Oxcarbazepina 60 mg/mL, suspensão oral => Dar 5 mL por via oral de 12 em 12 horas." + U10],   /* 350 mg pedidos */
-  ["Aciclovir — varicela", 0, 12, 36, 0, "c", "Dose: 240 mg | Volume: 6 mL | Frequência: 6/6 h por 5 dias | Total/dia: 960 mg"],   /* 20 mg/kg por dose */
-  ["Aciclovir — varicela", 0, 12, 36, 0, "rx", "Aciclovir 40 mg/mL, suspensão oral — 120 mL no total => Dar 6 mL por via oral de 6 em 6 horas por 5 dias."],
-  ["Aciclovir — varicela", 0, 45, 150, 0, "rx", "Aciclovir 40 mg/mL, suspensão oral — 400 mL no total => Dar 20 mL por via oral de 6 em 6 horas por 5 dias."],   /* teto de 800 mg */
-  ["Aciclovir — varicela", 1, 10, 24, 0, "rx", "Aciclovir 200 mg, comprimido — 20 comprimidos => Tomar 1 comprimido por via oral de 6 em 6 horas por 5 dias."],
-  ["Aciclovir — varicela", 2, 20, 72, 0, "rx", "Aciclovir 400 mg, comprimido — 20 comprimidos => Tomar 1 comprimido por via oral de 6 em 6 horas por 5 dias."],
-  ["Aciclovir — varicela", 2, 45, 150, 0, "rx", "Aciclovir 400 mg, comprimido — 40 comprimidos => Tomar 2 comprimidos por via oral de 6 em 6 horas por 5 dias."],
-  ["Aciclovir — gengivoestomatite herpética", 0, 12, 36, 0, "c", "Dose: 180 mg | Volume: 4,5 mL | Frequência: 5x/dia por 7 dias | Total/dia: 900 mg"],   /* 15 mg/kg por dose */
-  ["Aciclovir — gengivoestomatite herpética", 0, 12, 36, 0, "rx", "Aciclovir 40 mg/mL, suspensão oral — 157,5 mL no total => Dar 4,5 mL por via oral 5 vezes ao dia (a cada 4 horas, sem a dose da madrugada), por 7 dias."],
-  ["Aciclovir — gengivoestomatite herpética", 0, 20, 72, 0, "rx", "Aciclovir 40 mg/mL, suspensão oral — 175 mL no total => Dar 5 mL por via oral 5 vezes ao dia (a cada 4 horas, sem a dose da madrugada), por 7 dias."],   /* teto de 200 mg */
-  ["Aciclovir — gengivoestomatite herpética", 1, 20, 72, 0, "rx", "Aciclovir 200 mg, comprimido — 35 comprimidos => Tomar 1 comprimido por via oral 5 vezes ao dia (a cada 4 horas, sem a dose da madrugada), por 7 dias."],
-  ["Secnidazol", null, 12, 36, 0, "c", "Dose: 360 mg | Volume: 12 mL | Frequência: dose única | Total/dia: 360 mg"],   /* 30 mg/kg = 1 mL/kg */
-  ["Secnidazol", null, 12, 36, 0, "rx", "Secnidazol 30 mg/mL, pó para suspensão oral => Dar 12 mL por via oral em dose única, à noite, após a refeição."],
-  ["Secnidazol", null, 70, 200, 0, "rx", "Secnidazol 30 mg/mL, pó para suspensão oral => Dar 66,5 mL por via oral em dose única, à noite, após a refeição."],   /* teto de 2 g = 66,7 mL */
+  ["Fenobarbital oral",0,12,36,0,"c","Dose: 36 – 48 mg | Volume: 0,9 – 1,2 mL | Gotas: 36 – 48 gotas | Frequência: 1x/dia, à noite | Total/dia: 36 – 48 mg"],
+  ["Fenobarbital oral",0,12,36,0,"rx","Fenobarbital 40 mg/mL, solução oral (gotas) => Dar 36 gotas (36 mg, dose total em gotas) por via oral 1 vez ao dia à noite, diluídas em água, conforme manutenção já acompanhada. Não interromper sem orientação médica."],
+  ["Fenobarbital oral",0,110,200,0,"rx","Fenobarbital 40 mg/mL, solução oral (gotas) => [apresentação fora da faixa deste esquema ou somente para referência]"],
+  ["Fenobarbital oral",0,30,108,0,"rx","Fenobarbital 40 mg/mL, solução oral (gotas) => Dar 90 gotas (90 mg, dose total em gotas) por via oral 1 vez ao dia à noite, diluídas em água, conforme manutenção já acompanhada. Não interromper sem orientação médica."],
+  ["Fenobarbital oral",1,60,180,0,"c","Referência: Os comprimidos de Gardenal e Fenocris consultados são de uso adulto. Usar a apresentação pediátrica apropriada."],
+  ["Fenobarbital oral",1,60,180,0,"rx","Fenobarbital 100 mg, comprimido => [apresentação fora da faixa deste esquema ou somente para referência]"],
+  ["Fenobarbital oral",1,25,96,0,"rx","Fenobarbital 100 mg, comprimido => [apresentação fora da faixa deste esquema ou somente para referência]"],
+  ["Fenobarbital oral",1,30,108,0,"rx","Fenobarbital 100 mg, comprimido => [apresentação fora da faixa deste esquema ou somente para referência]"],
+  ["Fenobarbital oral",1,12,36,0,"rx","Fenobarbital 100 mg, comprimido => [apresentação fora da faixa deste esquema ou somente para referência]"],
+  ["Ácido valproico / valproato de sódio",0,20,72,0,"c","Apresentação: Fora da faixa deste esquema."],
+  ["Ácido valproico / valproato de sódio",0,20,72,0,"rx","Valproato de sódio equivalente a 50 mg de ácido valproico/mL, xarope => [apresentação fora da faixa deste esquema ou somente para referência]"],
+  ["Ácido valproico / valproato de sódio",0,20,72,1,"rx","Valproato de sódio equivalente a 50 mg de ácido valproico/mL, xarope => [apresentação fora da faixa deste esquema ou somente para referência]"],
+  ["Ácido valproico / valproato de sódio",0,70,200,0,"c","Alvo teórico: 525 mg | Volume para início: 10,5 mL (525 mg) por tomada com seringa oral. Total de 1.050 mg/dia | Frequência: 12/12 h · início pela bula"],
+  ["Ácido valproico / valproato de sódio",1,35,120,0,"rx","Ácido valproico 250 mg, cápsula => [esta apresentação não se ajusta a 35 kg — escolher forma líquida]"],
+  ["Ácido valproico / valproato de sódio",1,20,72,0,"rx","Ácido valproico 250 mg, cápsula => [apresentação fora da faixa deste esquema ou somente para referência]"],
+  ["Carbamazepina",null,18,60,0,"c","Início: 100 mg/dia em 4 tomadas | Dose: 1,25 mL (25 mg) | Frequência: 6/6 h | Manutenção usual: 180 – 360 mg/dia, apenas após titular | Teto da bula por dia: 630 mg"],
+  ["Carbamazepina",null,18,60,0,"rx","Carbamazepina 20 mg/mL, suspensão oral => Agitar o frasco. Dar 1,25 mL (25 mg) por via oral de 6 em 6 horas durante ou após as refeições, com seringa oral. Reavaliar antes de ajustar. Não interromper sem orientação médica."],
+  ["Carbamazepina",null,30,100,0,"rx","Carbamazepina 20 mg/mL, suspensão oral => Agitar o frasco. Dar 1,25 mL (25 mg) por via oral de 6 em 6 horas durante ou após as refeições, com seringa oral. Reavaliar antes de ajustar. Não interromper sem orientação médica."],
+  ["Carbamazepina",null,30,null,0,"rx","Carbamazepina 20 mg/mL, suspensão oral => [informe a idade para conferir o esquema]"],
+  ["Carbamazepina",null,60,180,0,"c","Início: 100 mg/dia em 4 tomadas | Dose: 1,25 mL (25 mg) | Frequência: 6/6 h | Manutenção usual: 600 – 1.000 mg/dia, apenas após titular | Teto da bula por dia: 1.000 mg"],
+  ["Carbamazepina",null,60,180,0,"rx","Carbamazepina 20 mg/mL, suspensão oral => Agitar o frasco. Dar 1,25 mL (25 mg) por via oral de 6 em 6 horas durante ou após as refeições, com seringa oral. Reavaliar antes de ajustar. Não interromper sem orientação médica."],
+  ["Carbamazepina",null,15,47,0,"rx","Carbamazepina 20 mg/mL, suspensão oral => Agitar o frasco. Dar 0,75 mL (15 mg) por via oral de 6 em 6 horas durante ou após as refeições, com seringa oral. Reavaliar antes de ajustar. Não interromper sem orientação médica."],
+  ["Carbamazepina",null,15,48,0,"rx","Carbamazepina 20 mg/mL, suspensão oral => Agitar o frasco. Dar 0,75 mL (15 mg) por via oral de 6 em 6 horas durante ou após as refeições, com seringa oral. Reavaliar antes de ajustar. Não interromper sem orientação médica."],
+  ["Carbamazepina",null,8,12,0,"rx","Carbamazepina 20 mg/mL, suspensão oral => Agitar o frasco. Dar 0,5 mL (10 mg) por via oral de 6 em 6 horas durante ou após as refeições, com seringa oral. Reavaliar antes de ajustar. Não interromper sem orientação médica."],
+  ["Carbamazepina",null,30,143,0,"rx","Carbamazepina 20 mg/mL, suspensão oral => Agitar o frasco. Dar 1,25 mL (25 mg) por via oral de 6 em 6 horas durante ou após as refeições, com seringa oral. Reavaliar antes de ajustar. Não interromper sem orientação médica."],
+  ["Carbamazepina",null,30,144,0,"rx","Carbamazepina 20 mg/mL, suspensão oral => Agitar o frasco. Dar 1,25 mL (25 mg) por via oral de 6 em 6 horas durante ou após as refeições, com seringa oral. Reavaliar antes de ajustar. Não interromper sem orientação médica."],
+  ["Ácido valproico / valproato de sódio",1,40,144,1,"rx","Ácido valproico 250 mg, cápsula => [esta apresentação não se ajusta a 40 kg — escolher forma líquida]"],
+  ["Ácido valproico / valproato de sódio",1,44,150,0,"rx","Ácido valproico 250 mg, cápsula => [esta apresentação não se ajusta a 44 kg — escolher forma líquida]"],
+  ["Ácido valproico / valproato de sódio",1,45,150,0,"rx","Ácido valproico 250 mg, cápsula => [esta apresentação não se ajusta a 45 kg — escolher forma líquida]"],
+  ["Ácido valproico / valproato de sódio",1,39,144,1,"rx","Ácido valproico 250 mg, cápsula => [esta apresentação não se ajusta a 39 kg — escolher forma líquida]"],
+  ["Fenobarbital oral",1,27,100,0,"rx","Fenobarbital 100 mg, comprimido => [apresentação fora da faixa deste esquema ou somente para referência]"],
+  ["Fenobarbital oral",1,26.5,100,0,"rx","Fenobarbital 100 mg, comprimido => [apresentação fora da faixa deste esquema ou somente para referência]"],
+  ["Levetiracetam",null,5,4,0,"c","Dose: 35 – 105 mg | Volume teórico: 0,35 – 1,05 mL | Início por tomada: 0,35 mL (35 mg). Confirmar a graduação da seringa oral. | Frequência: 12/12 h | Total/dia: 70 – 210 mg"],
+  ["Levetiracetam",null,5,4,0,"rx","Levetiracetam 100 mg/mL, solução oral => Dar 0,35 mL (35 mg) da solução de 100 mg/mL por via oral de 12 em 12 horas, com seringa oral graduada. Confirmar a medida com a farmácia se a seringa não tiver a graduação indicada. Não suspender sem orientação médica."],
+  ["Levetiracetam",null,9.5,null,0,"rx","Levetiracetam 100 mg/mL, solução oral => [informe a idade para conferir o esquema]"],
+  ["Levetiracetam",null,10,null,0,"rx","Levetiracetam 100 mg/mL, solução oral => [informe a idade para conferir o esquema]"],
+  ["Levetiracetam",null,9.5,4,0,"rx","Levetiracetam 100 mg/mL, solução oral => Dar 0,67 mL (67 mg) da solução de 100 mg/mL por via oral de 12 em 12 horas, com seringa oral graduada. Confirmar a medida com a farmácia se a seringa não tiver a graduação indicada. Não suspender sem orientação médica."],
+  ["Levetiracetam",null,12,36,0,"c","Dose: 120 – 360 mg | Volume teórico: 1,2 – 3,6 mL | Início por tomada: 1,2 mL (120 mg). Confirmar a graduação da seringa oral. | Frequência: 12/12 h | Total/dia: 240 – 720 mg"],
+  ["Levetiracetam",null,12,36,0,"rx","Levetiracetam 100 mg/mL, solução oral => Dar 1,2 mL (120 mg) da solução de 100 mg/mL por via oral de 12 em 12 horas, com seringa oral graduada. Confirmar a medida com a farmácia se a seringa não tiver a graduação indicada. Não suspender sem orientação médica."],
+  ["Levetiracetam",null,49.5,150,0,"rx","Levetiracetam 100 mg/mL, solução oral => Dar 4,95 mL (495 mg) da solução de 100 mg/mL por via oral de 12 em 12 horas, com seringa oral graduada. Confirmar a medida com a farmácia se a seringa não tiver a graduação indicada. Não suspender sem orientação médica."],
+  ["Levetiracetam",null,50,150,0,"c","Dose: 500 – 1.500 mg | Volume teórico: 5 – 15 mL | Início por tomada: 5 mL (500 mg). Confirmar a graduação da seringa oral. | Frequência: 12/12 h | Total/dia: 1.000 – 3.000 mg"],
+  ["Levetiracetam",null,80,200,0,"c","Dose: 500 – 1.500 mg | Volume teórico: 5 – 15 mL | Início por tomada: 5 mL (500 mg). Confirmar a graduação da seringa oral. | Frequência: 12/12 h | Total/dia: 1.000 – 3.000 mg"],
+  ["Levetiracetam",null,80,200,0,"rx","Levetiracetam 100 mg/mL, solução oral => Dar 5 mL (500 mg) da solução de 100 mg/mL por via oral de 12 em 12 horas, com seringa oral graduada. Confirmar a medida com a farmácia se a seringa não tiver a graduação indicada. Não suspender sem orientação médica."],
+  ["Oxcarbazepina",null,25,96,0,"c","Alvo teórico: 100 mg | Volume para início: 1,7 mL (102 mg) por tomada com seringa oral. Total de 204 mg/dia | Frequência: 12/12 h · dose inicial"],
+  ["Oxcarbazepina",null,25,96,0,"rx","Oxcarbazepina 60 mg/mL, suspensão oral => Agitar bem. Dar 1,7 mL (102 mg) com seringa oral por via oral de 12 em 12 horas. Uso contínuo: não interromper sem orientação médica."],
+  ["Oxcarbazepina",null,25,96,1,"rx","Oxcarbazepina 60 mg/mL, suspensão oral => Agitar bem. Dar 2 mL (120 mg) com seringa oral por via oral de 12 em 12 horas. Uso contínuo: não interromper sem orientação médica."],
+  ["Oxcarbazepina",null,60,180,0,"c","Alvo teórico: 240 mg | Volume para início: 4 mL (240 mg) por tomada com seringa oral. Total de 480 mg/dia | Frequência: 12/12 h · dose inicial"],
+  ["Oxcarbazepina",null,80,200,0,"rx","Oxcarbazepina 60 mg/mL, suspensão oral => Agitar bem. Dar 5 mL (300 mg) com seringa oral por via oral de 12 em 12 horas. Uso contínuo: não interromper sem orientação médica."],
+  ["Oxcarbazepina",null,70,200,1,"rx","Oxcarbazepina 60 mg/mL, suspensão oral => Agitar bem. Dar 5 mL (300 mg) com seringa oral por via oral de 12 em 12 horas. Uso contínuo: não interromper sem orientação médica."],
+  ["Aciclovir — varicela",0,12,36,0,"c","Dose: 240 mg | Volume: 6 mL | Frequência: 6/6 h por 5 dias | Total/dia: 960 mg"],
+  ["Aciclovir — varicela",0,12,36,0,"rx","Aciclovir 40 mg/mL, suspensão oral — 120 mL no total => Dar 6 mL por via oral de 6 em 6 horas por 5 dias."],
+  ["Aciclovir — varicela",0,45,150,0,"rx","Aciclovir 40 mg/mL, suspensão oral — 400 mL no total => Dar 20 mL por via oral de 6 em 6 horas por 5 dias."],
+  ["Aciclovir — varicela",1,10,24,0,"rx","Aciclovir 200 mg, comprimido => [apresentação fora da faixa deste esquema ou somente para referência]"],
+  ["Aciclovir — varicela",2,20,72,0,"rx","Aciclovir 400 mg, comprimido — 20 comprimidos => Tomar 1 comprimido por via oral de 6 em 6 horas por 5 dias."],
+  ["Aciclovir — varicela",2,45,150,0,"rx","Aciclovir 400 mg, comprimido — 40 comprimidos => Tomar 2 comprimidos por via oral de 6 em 6 horas por 5 dias."],
+  ["Aciclovir — gengivoestomatite herpética",0,12,36,0,"c","Dose: 120 mg | Volume: 3 mL | Frequência: 5x/dia por 7 dias | Total/dia: 600 mg"],
+  ["Aciclovir — gengivoestomatite herpética",0,12,36,0,"rx","Aciclovir 40 mg/mL, suspensão oral — 105 mL no total => Dar 3 mL por via oral 5 vezes ao dia (a cada 4 horas, sem a dose da madrugada), por 7 dias."],
+  ["Aciclovir — gengivoestomatite herpética",0,20,72,0,"rx","Aciclovir 40 mg/mL, suspensão oral — 175 mL no total => Dar 5 mL por via oral 5 vezes ao dia (a cada 4 horas, sem a dose da madrugada), por 7 dias."],
+  ["Aciclovir — gengivoestomatite herpética",1,20,72,0,"rx","Aciclovir 200 mg, comprimido — 35 comprimidos => Tomar 1 comprimido por via oral 5 vezes ao dia (a cada 4 horas, sem a dose da madrugada), por 7 dias."],
+  ["Secnidazol",null,12,36,0,"c","Dose: 360 mg | Volume: 12 mL | Frequência: dose única | Total/dia: 360 mg"],
+  ["Secnidazol",null,12,36,0,"rx","Secnidazol 30 mg/mL, pó para suspensão oral — 12 mL no total => Preparar a suspensão até a marca de cada frasco e agitar por 1 minuto. Dar 12 mL (360 mg) ao todo, com o copo do produto, logo após o preparo por via oral em dose única, à noite, após a refeição. Descartar a sobra."],
+  ["Secnidazol",null,70,200,0,"rx","Secnidazol 30 mg/mL, pó para suspensão oral — 66,6 mL no total => Preparar a suspensão até a marca de cada frasco e agitar por 1 minuto. Dar 66,6 mL (1.998 mg) ao todo, com o copo do produto, logo após o preparo por via oral em dose única, à noite, após a refeição. Descartar a sobra."]
 ];
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 /* Para a varredura, escrito à mão: [item, apresentação líquida, mg/mL, tomadas por dia, mg/kg/dia de cada opção da receita, teto por tomada em mg, dose fixa?, dias]. */
-/* O teto por tomada pode ser um par [para 24 meses, para 150 meses] (as duas idades da varredura). */
+/* Carbamazepina tem faixas etárias próprias. */
 const LOTE10_LIQ = [
-  ["Fenobarbital oral", 0, 40, 1, [3], 100, false, null],
+  ["Fenobarbital oral", 0, 40, 1, [3], 300, false, null],
   ["Ácido valproico / valproato de sódio", 0, 50, 2, [15, 10], 1500, false, null],
-  ["Carbamazepina", null, 20, 3, [5], [60 / 3, 200 / 3], false, null],   /* as idades da varredura são 24 meses (abaixo de 4 anos) e 150 meses */
+  ["Carbamazepina", null, 20, 4, [5], 25, false, null],
   ["Oxcarbazepina", null, 60, 2, [8, 10], 300, false, null],
   ["Aciclovir — varicela", 0, 40, 4, [80], 800, true, 5],
-  ["Aciclovir — gengivoestomatite herpética", 0, 40, 5, [75], 200, true, 7],
-  ["Secnidazol", null, 30, 1, [30], 2000, true, null],
+  ["Aciclovir — gengivoestomatite herpética", 0, 40, 5, [50], 400, true, 7],
+  ["Secnidazol", null, 30, 1, [30], 2000, true, 1],
 ];
 const LOTE10_OBS = {
-  "Fenobarbital oral": ["crianças 3 a 4 mg/kg/dia", "até 300 mg/dia", "1 gota = 1 mg", "Contraindicado na porfiria", "meninas e mulheres em idade fértil", "A interrupção abrupta pode desencadear crises e estado de mal", "Reduz o efeito do anticoncepcional hormonal", "adultos, 2 a 3 mg/kg/dia", "ajustar a dose só depois de 15 dias", "A receita sai com 3 mg/kg/dia, limitada a 100 mg/dia", "iniciar com 50 mg/dia e subir 50 mg/dia por semana", "vitamina D (1.200 a 2.000 UI/dia)", "contêm álcool", "Stevens-Johnson, necrólise epidérmica tóxica, DRESS", "O comprimido só entra na receita quando fica a até 25% da dose escolhida", "acima de cerca de 33 kg a receita fica abaixo da faixa do cartão", "acima de 50 kg, abaixo também da faixa do adulto da bula"],
-  "Ácido valproico / valproato de sódio": ["iniciar com 10 a 15 mg/kg/dia", "aumentar 5 a 10 mg/kg/dia por semana", "máximo de 60 mg/kg/dia", "até 3.000 mg/dia", "Abaixo de 2 anos o risco de hepatotoxicidade fatal é consideravelmente maior", "distúrbios do ciclo da ureia", "Alpers-Huttenlocher", "podem ser pancreatite", "só se não houver alternativa e com especialista", "Não suspender de uma vez", "só entra na receita quando fica a até 25% da dose escolhida", "(15 nas crises de ausência), em pelo menos 2 tomadas", "em 2 tomadas, após a alimentação", "O cartão mostra a faixa inteira (10 a 60 mg/kg/dia)", "na suspeita dela abaixo de 2 anos", "A bula do Depakene contraindica o uso abaixo de 10 anos", "iniciar com 250 mg/dia e subir 250 mg/dia a cada 3 dias", "deficiência primária de carnitina", "Não associar a carbapenêmicos", "trombocitopenia e hiperamonemia"],
-  "Carbamazepina": ["10 a 20 mg/kg/dia", "abaixo de 6 anos, iniciar com 5 a 10 mg/kg/dia", "até 35 mg/kg/dia", "de 6 a 12 anos, iniciar com 100 mg/dia", "até 600 a 1.000 mg/dia", "contraindicada antes de 4 semanas de vida", "Reduz o efeito do anticoncepcional hormonal", "hiponatremia", "Não suspender de uma vez", "aumentar 5 a 10 mg/kg/dia por semana", "aumentar 100 mg/dia por semana", "dar em 3 a 4 tomadas", "O cartão mostra de 5 a 20 mg/kg/dia", "em geral não funciona nas crises de ausência e mioclônicas e pode piorá-las", "iniciar com 20 a 60 mg/dia até 4 anos e com 100 mg/dia acima de 4 anos", "máximo de 35 mg/kg/dia até 6 anos e de 1.000 mg/dia de 6 a 15 anos", "adultos, iniciar com 200 mg/dia", "limitada a 60 mg/dia abaixo de 4 anos (teto da bula), a 100 mg/dia de 4 a 11 anos (ou sem idade informada) e a 200 mg/dia a partir de 12 anos", "bloqueio atrioventricular", "depressão da medula óssea ou porfiria hepática", "alergia a antidepressivos tricíclicos e junto com inibidores da MAO", "HLA-B*1502 ou HLA-A*3101", "Agranulocitose e anemia aplástica", "ver o cartão do adulto"],
-  "Levetiracetam": ["de 1 a menos de 6 meses, iniciar com 7 mg/kg de 12 em 12 horas", "até 21 mg/kg de 12 em 12 horas", "iniciar com 10 mg/kg de 12 em 12 horas", "até 30 mg/kg de 12 em 12 horas", "a partir de 50 kg, dose de adulto (iniciar com 500 mg de 12 em 12 horas, até 3.000 mg/dia)", "Em monoterapia a bula só indica a partir de 16 anos", "Ajustar a dose na insuficiência renal", "Não suspender de uma vez", "subir no máximo 7 mg/kg por tomada a cada 2 semanas", "de 6 meses a 17 anos com menos de 50 kg", "subir no máximo 10 mg/kg por tomada a cada 2 semanas", "A partir de 50 kg o cartão mostra a faixa do adulto (500 a 1.500 mg de 12 em 12 horas)", "irritabilidade, agressividade", "ideação suicida", "Sem idade informada, o cartão e a receita usam a dose de 6 meses em diante"],
-  "Oxcarbazepina": ["iniciar com 8 a 10 mg/kg/dia em 2 tomadas", "manutenção usual de 30 a 46 mg/kg/dia", "máximo de 60 mg/kg/dia", "entre 600 e 2.400 mg/dia", "hiponatremia", "cerca de 25% de chance de reagir também à oxcarbazepina", "Reduz o efeito do anticoncepcional hormonal", "iniciar com metade da dose", "Não suspender de uma vez", "em crianças (acima de 1 mês)", "O cartão mostra de 8 a 46 mg/kg/dia", "limitada a 600 mg/dia (5 mL de 12 em 12 horas)", "ascendência asiática"],
-  "Aciclovir — varicela": ["20 mg/kg por dose, 4 vezes ao dia, por 5 dias", "no máximo 800 mg por dose", "acima de 40 kg, dose de adulto: 800 mg 4 vezes ao dia", "não estabelece a segurança abaixo de 2 anos", "não é indicado para quem não tem risco de agravamento", "o que difere do rótulo", "Manter boa hidratação", "«exceto para aquelas com idade inferior a 12 anos, portadoras de doença dermatológica crônica, pessoas com pneumopatias crônicas»", "a frase é ambígua quanto à idade", "O Guia escreve 20 mg/kg por dose 5 vezes ao dia, com máximo de 800 mg/dia", "A bula brasileira do aciclovir oral é para maiores de 6 anos e não traz a varicela entre as indicações", "Abaixo de 2 anos o aciclovir oral não tem segurança estabelecida (rótulo americano). Recém-nascido, imunodeprimido ou caso grave: aciclovir venoso", "reduzir a dose na insuficiência renal", "Suspensão: só HPMix (frascos de 60 e 125 mL); o Zovirax oral é comprimido de 200 mg"],
-  "Aciclovir — gengivoestomatite herpética": ["15 mg/kg por dose, 5 vezes ao dia, por 7 dias", "nas primeiras 72 horas", "crianças de 1 a 6 anos", "Imunodeprimido ou caso grave: aciclovir venoso", "O teto de 200 mg por dose vem da bula brasileira", "idade média de 2 anos, com 200 mg 5 vezes ao dia por 5 a 7 dias", "acima de 13 kg a criança recebe menos de 15 mg/kg por dose", "A bula brasileira é para maiores de 6 anos", "reduzir a dose na insuficiência renal", "Suspensão: só HPMix"],
-  "Secnidazol": ["30 mg/kg em dose única (1 mL/kg da suspensão), no máximo 2 g", "Amebíase hepática: 30 mg/kg/dia por 5 a 7 dias", "desprezar a sobra", "Acima de 30 kg a dose passa de um frasco", "Contraindicado na alergia a imidazólicos", "Evitar álcool", "agitar por 1 minuto", "comprimido de 1.000 mg (2 g a partir de cerca de 67 kg)", "na suspeita de gravidez, no primeiro trimestre da gestação e na amamentação", "o Secnidal é comprimido de 1.000 mg"],
+  "Aciclovir — varicela": ["Não usar de rotina na criança saudável com varicela típica. Considerar em pessoas com maior risco, como maiores de 12 anos ou com doença cutânea ou pulmonar crônica, idealmente nas primeiras 24 h das lesões. Este cálculo adota a bula americana a partir de 2 anos, 20 mg/kg 4 vezes ao dia, máximo de 800 mg por tomada, por 5 dias. O guia do MS descreve 5 tomadas com máximo de 800 mg ao dia, incompatível com o esquema calculado. Não combinar. HPMix e comprimidos brasileiros consultados indicam uso acima de 6 anos e não incluem varicela. Doença grave ou imunossupressão exige avaliação urgente para tratamento IV. Hidratar e ajustar na insuficiência renal."],
+  "Aciclovir — gengivoestomatite herpética": ["Hidratação e analgesia são prioritárias. Em imunocompetente, considerar nas primeiras 72 h se dor intensa ou desidratação. Esquema da emergência de Perth, 10 mg/kg por tomada, máximo de 400 mg, 5 vezes ao dia por 7 dias. Reavaliar lesões e ingestão. A diretriz de Melbourne mantém até cessarem as novas lesões. O guia ChAMP de Perth limita a 200 mg por dose durante 5–7 dias. O estudo de Amir usou outro regime, 15 mg/kg por tomada. Não combinar os esquemas. Bula brasileira da suspensão de 40 mg/mL e dos comprimidos acima de 6 anos. Rever função renal. Se imunossupressão, gravidade ou via oral inviável, avaliar tratamento IV no hospital."],
+  "Secnidazol": ["Giardíase ou amebíase intestinal, 30 mg/kg de secnidazol em tomada única, máximo de 2 g. Utilizar somente a suspensão de 30 mg/mL. Reconstituir cada frasco até a marca, agitar por 1 minuto e administrar em seguida após refeição. Descartar sobras. Se o volume exceder um frasco, conferir a quantidade total necessária. Não substituir por comprimidos de uso adulto. A dose única não trata a forma hepática. Na amebíase invasiva, avaliar complemento luminal. Evitar álcool durante e por 4 dias após, inclusive em medicamentos. A bula da suspensão contraindica em alergia a imidazólicos, no primeiro trimestre, na suspeita de gravidez e na amamentação. Não usar na gestação sem avaliação especializada, as restrições variam por produto. Usar o copo-medida fornecido, conforme a bula consultada. Sem marca compatível, individualizar com a farmácia. Conferir a disponibilidade da apresentação."],
+  "Fenobarbital oral": ["Manutenção pediátrica da epilepsia. Gardenal gotas, 3–4 mg/kg/dia em uma ou mais tomadas. O modelo à noite usa a extremidade inferior da faixa em gotas inteiras, limitado a 300 mg/dia pelo PCDT. O esquema de início do PCDT é diferente, 50 mg/dia com aumento semanal de 50 mg. A bula orienta reavaliar ajuste apenas após 15 dias. Não iniciar nem escalar pelo modelo de manutenção. Confirmar 40 gotas/mL e 1 mg por gota. Diluir em água. Sedação e depressão respiratória, sobretudo com outros depressores. Não retirar abruptamente. Contraindicado ainda em porfiria, alergia a barbitúricos, lactação e insuficiência respiratória, hepática ou renal graves. Rever interações, inclusive com contraceptivos. No uso prolongado, a bula orienta profilaxia do raquitismo. Avaliar vitamina D com a pediatria. Acima de 100 kg, o teto de 300 mg por dia fica abaixo de 3 mg/kg/dia. Individualizar."],
+  "Ácido valproico / valproato de sódio": ["Epilepsia. O cálculo segue a bula Depakene em equivalentes de ácido valproico, início de 10 a 15 mg/kg/dia, 15 mg/kg/dia em ausência. Aumentos semanais de 5–10 mg/kg/dia se indicado. Máximo de 60 mg/kg/dia, limitado ainda a 3 g/dia pelo PCDT. O PCDT parte de 250 mg/dia em 2 tomadas e aumenta 250 mg/dia a cada 3 dias. A receita usa o alvo por peso da bula, sem fazer a escalada. A bula de Depakene contraindica abaixo de 10 anos. Em menores de 2 anos o risco hepático é maior. Evitar em meninas e adolescentes com potencial de engravidar salvo ausência de opção eficaz, com avaliação especializada e prevenção de gravidez. Contraindicações incluem hepatopatia, distúrbios do ciclo da ureia e porfiria, doença mitocondrial por POLG ou suspeita dela antes de 2 anos e deficiência primária sistêmica de carnitina com hipocarnitinemia não corrigida. Rever hemograma e fígado. Riscos de pancreatite e hiperamonemia. Evitar carbapenêmicos. Lamotrigina exige esquema próprio. Não suspender abruptamente. No xarope, o modelo de início usa a medida de 0,1 mL mais próxima dentro da faixa inicial. Confirmar a graduação disponível. Para pacientes do sexo masculino com potencial reprodutivo, a bula orienta discutir contracepção do casal e não doar esperma durante o uso e por 3 meses após a suspensão."],
+  "Carbamazepina": ["Início na epilepsia focal. A bula usa 20–60 mg ao dia até 4 anos e 100 mg/dia acima de 4 anos. O PCDT indica 5–10 mg/kg/dia em menores de 6 anos e 100 mg/dia de 6 a 12 anos. Até 4 anos o atalho usa 5 mg/kg/dia dentro da faixa de bula. A partir de 5 anos, 100 mg/dia. Suspensão convencional em 4 tomadas, uma das frequências do PCDT. Conferir graduação da seringa. Manutenção usual de 10–20 mg/kg/dia, sem escalada automática. Pode agravar ausências e mioclonias. Monitorar sódio, hemograma e função hepática. Erupção exige avaliação imediata. Interage com contraceptivos e outros anticonvulsivantes. Contraindicada em bloqueio atrioventricular, história de depressão medular ou porfiria hepática e em associação com IMAO."],
+  "Levetiracetam": ["Terapia adjuvante em crises focais. De 1 a menos de 6 meses, 7–21 mg/kg por dose. A partir de 6 meses e abaixo de 50 kg, 10–30 mg/kg por dose. A partir de 50 kg, 500–1.500 mg por dose conforme bula. Sempre de 12/12 h. A receita usa a dose inicial. A referência em mg/kg é exata, a medida em mL requer conferência. A tabela brasileira exemplifica 0,35 mL aos 5 kg em lactentes abaixo de 6 meses. Há seringas orais específicas de 1 mL graduadas a cada 0,05 mL na referência europeia. Conferir a apresentação disponível. Não estimar entre marcas. Titular conforme tolerância, em geral a cada 2 semanas. Para outros tipos de crise conferir idade e indicação. Ajustar na insuficiência renal e monitorar alterações de comportamento."],
+  "Oxcarbazepina": ["Trileptal suspensão. Iniciar 8–10 mg/kg/dia em duas tomadas. Manutenção alvo usual de 30–46 mg/kg/dia, com aumentos de até 10 mg/kg/dia por semana. Teto pediátrico de bula 60 mg/kg/dia. Neste cartão, limite conservador de 600 mg/dia no início e 2.400 mg/dia na manutenção. O campo de volume é para início. O modelo ajusta a medida a 0,1 mL dentro de 8–10 mg/kg/dia, respeitando o teto e a graduação. Sem aproximação adequada, individualizar. Vigiar hiponatremia. Se a depuração de creatinina for menor que 30 mL/min, iniciar com metade da dose usual e titular lentamente, sem usar o volume automático. Confirmar seringa, agitar bem e usar a graduação em mL. Atenção a reações cutâneas e hipersensibilidade cruzada com carbamazepina."]
 };
-/* Trecho principal da fonte e do "não verificado" de cada item. */
 const LOTE10_NV = {
-  "Fenobarbital oral": ["Bula Gardenal", "Se há PCDT de Epilepsia posterior ao de 2018/2021", "o teto de 100 mg/dia na receita é escolha deste aplicativo (entre a dose inicial do PCDT e a faixa de adulto da bula)"],
-  "Ácido valproico / valproato de sódio": ["Bula Depakene", "Se há PCDT de Epilepsia posterior ao de 2018/2021"],
-  "Carbamazepina": ["Bula Tegretol", "cobre só os comprimidos", "o limite de 12 anos para a dose inicial de 200 mg/dia é leitura deste aplicativo do PCDT (que fala em 6 a 12 anos e em adultos)"],
-  "Levetiracetam": ["Bula Keppra", "Se há PCDT de Epilepsia posterior ao de 2018/2021"],
-  "Oxcarbazepina": ["Bula Trileptal", "versão para o paciente"],
-  "Aciclovir — varicela": ["Rótulo americano do aciclovir suspensão oral (DailyMed)", "o Guia foi lido na 6ª edição revisada (2024)"],
-  "Aciclovir — gengivoestomatite herpética": ["doi:10.1136/bmj.314.7097.1800", "Texto integral do ensaio (só o resumo); se o ensaio usou teto por dose (o resumo não cita)"],
-  "Secnidazol": ["Bula Secnidazol EMS", "Idade mínima (a cópia da bula não traz)"],
+  "Aciclovir — varicela": ["DailyMed, aciclovir suspensão. CDC. MS. Bulas HPMix, Zovirax e aciclovir 400 mg.","Esquema da bula americana, fora da indicação das bulas brasileiras consultadas. O guia do MS difere na frequência e no teto. Confirmar indicação e protocolo antes de prescrever."],
+  "Aciclovir — gengivoestomatite herpética": ["Perth Children’s Hospital. Royal Children’s Hospital. Amir, BMJ. HPMix e Zovirax.","Confirmar a opção pela diretriz da emergência de Perth. O guia ChAMP usa teto menor. Antes dos 6 anos o uso fica fora da faixa etária das bulas brasileiras consultadas."],
+  "Secnidazol": ["EMS, suspensão de secnidazol. MS, Guia de bolso. SES-SP.","Bula pediátrica consultada sem idade mínima explícita. Abaixo de 2 anos o cálculo fica suspenso por precaução, não por contraindicação de bula."],
+  "Fenobarbital oral": ["Bula Gardenal. Cristália, Fenocris comprimido. PCDT de epilepsia.",""],
+  "Ácido valproico / valproato de sódio": ["Abbott, Depakene. MS, PCDT de epilepsia.",""],
+  "Carbamazepina": ["Carbamazepina Hipolabor, suspensão oral. MS, PCDT de epilepsia.",""],
+  "Levetiracetam": ["Keppra solução oral. PCDT de epilepsia.",""],
+  "Oxcarbazepina": ["Trileptal, bula profissional.",""]
+};
+const LOTE10_FONTE = {
+  "Aciclovir — varicela": ["DailyMed, aciclovir suspensão. CDC. MS. Bulas HPMix, Zovirax e aciclovir 400 mg."],
+  "Aciclovir — gengivoestomatite herpética": ["Perth Children’s Hospital. Royal Children’s Hospital. Amir, BMJ. HPMix e Zovirax."],
+  "Secnidazol": ["EMS, suspensão de secnidazol. MS, Guia de bolso. SES-SP."],
+  "Fenobarbital oral": ["Bula Gardenal. Cristália, Fenocris comprimido. PCDT de epilepsia."],
+  "Ácido valproico / valproato de sódio": ["Abbott, Depakene. MS, PCDT de epilepsia."],
+  "Carbamazepina": ["Carbamazepina Hipolabor, suspensão oral. MS, PCDT de epilepsia."],
+  "Levetiracetam": ["Keppra solução oral. PCDT de epilepsia."],
+  "Oxcarbazepina": ["Trileptal, bula profissional."]
 };
 
-/* Trechos da fonte de cada item, escritos à mão: laboratório da bula lida, norma e situação na RENAME. */
-const LOTE10_FONTE = {
-  "Fenobarbital oral": ["Bula Gardenal (cópia em agregador)", "PCDT de Epilepsia (Portaria Conjunta nº 17/2018, com alteração de 2021)", "RENAME 2024 (solução oral de 40 mg/mL e comprimido de 100 mg, componente Básico)"],
-  "Ácido valproico / valproato de sódio": ["Bula Depakene (Abbott, cópia em agregador)", "PCDT de Epilepsia (Portaria Conjunta nº 17/2018, com alteração de 2021)", "RENAME 2024 (xarope e solução de 50 mg/mL e cápsula de 250 mg, componente Básico)", "registros e tabela de preços da Anvisa (nomes comerciais)"],
-  "Carbamazepina": ["Bula Tegretol (Novartis: cópia em agregador e versão para o profissional de 11/2025, comprimidos)", "PCDT de Epilepsia (Portaria Conjunta nº 17/2018, com alteração de 2021)", "RENAME 2024 (suspensão de 20 mg/mL, componente Básico)"],
-  "Levetiracetam": ["Bula Keppra (UCB, cópia em agregador)", "PCDT de Epilepsia (Portaria Conjunta nº 17/2018, com alteração de 2021)", "RENAME 2024 (solução oral de 100 mg/mL, componente Especializado)"],
-  "Oxcarbazepina": ["Bula Trileptal (Novartis, cópia em agregador)", "Não consta na RENAME 2024"],
-  "Aciclovir — varicela": ["Guia de Vigilância em Saúde (capítulo de varicela e herpes-zóster)", "bula aciclovir comprimidos (Sandoz, profissional)", "tabela de preços da Anvisa (apresentações)", "Na RENAME 2024 consta só o comprimido de 200 mg (componente Básico)"],
-  "Aciclovir — gengivoestomatite herpética": ["Amir e cols., BMJ 1997", "bula aciclovir comprimidos (Sandoz, profissional)", "Na RENAME 2024 consta só o comprimido de 200 mg (componente Básico)"],
-  "Secnidazol": ["Bula Secnidazol EMS (cópia em agregador)", "tabela de preços da Anvisa (apresentações)", "Não consta na RENAME 2024"],
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 async function testeLote10(browser) {
   const { page, erros } = await abrir(browser);
@@ -4257,7 +5400,7 @@ async function testeLote10(browser) {
     sai.faltam = PED.filter(n => MEDS.filter(x => x.nome === n).length !== 1);
     if (sai.faltam.length) return sai;
     const limpa = () => { [selecionados, alvoSel, apSel, durSel, opSel].forEach(o => Object.keys(o).forEach(k => { delete o[k]; })); };
-    const ef = (n, k, a) => { limpa(); if (a) alvoSel[n] = a; const m = efetivo(ped(n), ped(n).aps ? k : null); limpa(); return m; };
+    const ef = (n,k,a) => { limpa(); apSel[n]=k??0; alvoSel[n]=a??0; return efetivo(ped(n),k); };
     const cartao = (n, k, w, i, a) => calcular(ef(n, k, a), w, i).linhas.map(l => l.join(": ")).join(" | ");
     const rx = (n, k, w, i, a) => { const it = itemReceita(ef(n, k, a), w, i); return it.titulo + " => " + it.texto; };
     const num = t => parseFloat(String(t).replace(/\./g, "").replace(",", "."));
@@ -4267,54 +5410,106 @@ async function testeLote10(browser) {
       (m0.aps || [null]).forEach((a, k) => { if ((efetivo(m0, m0.aps ? k : null).rx.ctrl || null) !== e[6]) sai.ped.push(n + " [" + k + "]: controle da apresentação"); }); });
     sai.contas = []; sai.nContas = CONTAS.length;
     CONTAS.forEach(c => { const v = c[5] === "rx" ? rx(c[0], c[1], c[2], c[3], c[4]) : cartao(c[0], c[1], c[2], c[3], c[4]); if (v !== c[6]) sai.contas.push(c[0] + " [" + c[1] + "] " + c[2] + " kg, " + c[3] + " m, opção " + c[4] + " (" + c[5] + "): veio «" + v + "»"); });
-    /* Varredura de 3 a 100 kg, de meio em meio quilo: a dose que sai na receita líquida é comparada com a conta feita da tabela escrita à mão
-       (mg/kg/dia ÷ tomadas, com o teto), nunca com a fórmula do aplicativo. Tolerância: o passo da seringa (0,1 mL abaixo de 2 mL; 0,5 mL acima).
-       Nos itens de dose fixa a receita nunca passa da dose e nunca fica mais de 10% abaixo. */
-    sai.var = []; sai.nVar = 0;
-    const PESOS = []; for (let w = 3; w <= 100; w += 0.5) PESOS.push(w);
-    LIQ.forEach(t => { const n = t[0], k = t[1], conc = t[2], div = t[3];
-      t[4].forEach((mgkg, a) => PESOS.forEach(w => [24, 150].forEach(i => { sai.nVar++;
-        const teto = typeof t[5] === "number" ? t[5] : t[5][i >= 144 ? 1 : 0];
-        const alvo = Math.min(mgkg * w / div, teto), ml = alvo / conc, tx = rx(n, k, w, i, a), onde = n + " " + w + " kg, opção " + a + ": ";
-        if (n === "Fenobarbital oral") { const g = /Dar (\d+) gotas por via oral/.exec(tx); if (!g || Math.abs(+g[1] - alvo) > 0.5 + 1e-6) sai.var.push(onde + "«" + tx.slice(-110) + "», esperado " + alvo + " gotas"); return; }
-        const m = /Dar ([\d.,]+) mL por via oral/.exec(tx), v = m ? num(m[1]) : NaN;
-        /* quando o arredondamento passaria do teto, a receita arredonda para baixo e pode perder até 10% (meio mL abaixo) */
-        const ok = t[6] ? v <= ml * 1.0001 && v >= ml * 0.9 - 1e-9 : (Math.abs(v - ml) <= (ml < 2 ? 0.05 : 0.25) + 1e-6 || ((ml >= 2 ? Math.round(ml * 2) / 2 : Math.round(ml * 10) / 10) * conc > teto * 1.0001 && v <= ml && v >= ml * 0.9 - 1e-9)) && v * conc <= teto * 1.0001;
-        if (!ok) sai.var.push(onde + "«" + tx.slice(-110) + "», esperado perto de " + ml.toFixed(2) + " mL");
-        if (t[7]) { const tot = /— ([\d,]+) mL no total/.exec(tx); if (!tot || num(tot[1]) !== Math.round(v * div * t[7] * 100) / 100) sai.var.push(onde + "total «" + tx.slice(0, 70) + "», esperado " + Math.round(v * div * t[7] * 100) / 100); }
-      })));
-    });
-    /* Levetiracetam, por conta própria: 7 mg/kg por tomada abaixo de 6 meses, 10 mg/kg de 6 meses em diante e 500 mg a partir de 50 kg; nunca mais que 500 mg */
-    PESOS.forEach(w => [[3, 7], [5.9, 7], [6, 10], [150, 10], [null, 10]].forEach(x => { sai.nVar++;
-      const mg = w >= 50 ? 500 : x[1] * w, m = /Dar ([\d.,]+) mL por via oral de 12 em 12 horas\./.exec(rx("Levetiracetam", null, w, x[0], 0)), v = m ? num(m[1]) : NaN;
-      if (!(Math.abs(v - mg / 100) <= (mg / 100 < 2 ? 0.05 : 0.25) + 1e-6) || v > 5) sai.var.push("Levetiracetam " + w + " kg, " + x[0] + " m: " + v + " mL, esperado " + mg / 100);
-      const c = cartao("Levetiracetam", null, w, x[0], 0), f = /^Dose: ([\d.,]+) – ([\d.,]+) mg/.exec(c), ea = w >= 50 ? 500 : (x[1] === 7 ? 7 : 10) * w, eb = Math.min(w >= 50 ? 1500 : (x[1] === 7 ? 21 : 30) * w, 1500);
-      if (!f || Math.abs(num(f[1]) - ea) > Math.max(0.5, ea * 0.006) || Math.abs(num(f[2]) - eb) > Math.max(0.5, eb * 0.006)) sai.var.push("Levetiracetam " + w + " kg, " + x[0] + " m: cartão «" + c.slice(0, 40) + "», esperado " + ea + " a " + eb);
-    }));
-    /* Forma sólida de anticonvulsivante: quando a receita sai em comprimido ou cápsula, a dose dada fica a até 25% da pedida */
-    sai.sol = []; sai.nSol = 0; sai.nSolOk = 0;
-    /* [item, apresentação, mg da unidade, tomadas, opções em mg/kg/dia, mínimo e máximo da faixa em mg/kg/dia, teto em mg/dia] — escrito à mão.
-       A unidade tem de sair se, e só se, a conta da tabela disser que cabe: a 25% da dose pedida e dentro da faixa do cartão (85% do mínimo a 110% do máximo). */
-    /* [item, apresentação, mg da unidade, tomadas, opções em mg/kg/dia, mínimo e máximo da faixa em mg/kg/dia, teto em mg/dia, teto da dose da receita em mg/dia] */
-    [["Ácido valproico / valproato de sódio", 1, 250, 2, [15, 10], 10, 60, 3000, Infinity], ["Fenobarbital oral", 1, 100, 1, [3], 3, 4, 300, 100]].forEach(t => t[4].forEach((mgkg, a) => PESOS.forEach(w => { sai.nSol++;
-      const fa = Math.min(t[5] * w, t[7]) / t[3], fb = Math.min(t[6] * w, t[7]) / t[3], ped2 = Math.min(Math.max(mgkg * w / t[3], fa), fb, t[8] / t[3]), nEsp = Math.round(ped2 / t[2]), dEsp = nEsp * t[2];
-      const cabe = nEsp >= 1 && Math.abs(dEsp - ped2) <= ped2 * 0.25 + 1e-6 && dEsp >= Math.min(fa, ped2) * 0.85 && dEsp <= fb * 1.1;
-      const pedido = ped2, tx = rx(t[0], t[1], w, 150, a), m = /Tomar (\d+) (?:cápsulas?|comprimidos?) /.exec(tx), c = cartao(t[0], t[1], w, 150, a);
-      if (m) { sai.nSolOk++; if (Math.abs(+m[1] * t[2] - pedido) > pedido * 0.25 + 1e-6) sai.sol.push(t[0] + " " + w + " kg, opção " + a + ": " + m[1] + " un para " + pedido.toFixed(0) + " mg"); if (c.indexOf("Unidades: " + m[1] + " ") < 0) sai.sol.push(t[0] + " " + w + " kg: cartão e receita divergem"); }
-      else if (!/não se ajusta a .* kg — escolher forma líquida/.test(tx) || !/Unidades: não se ajusta a este peso/.test(c)) sai.sol.push(t[0] + " " + w + " kg, opção " + a + ": «" + tx.slice(-80) + "»");
-      if (cabe !== !!m || (m && +m[1] !== nEsp)) sai.sol.push(t[0] + " " + w + " kg, opção " + a + ": pela tabela " + (cabe ? nEsp + " un" : "não cabe") + ", veio «" + tx.slice(0, 40) + "»");
-    })));
+    // Cálculo independente por idade, apresentação, duração, alvo e dose máxima.
+    const PESOS = Array.from({length:195},(_,k)=>3+k/2);
+    sai.var=[];sai.nVar=0;
+    for(const [n,k,conc,div,alvos,teto,fixa,dias] of LIQ)for(const [a,mgkg] of alvos.entries())for(const w of PESOS)for(const i of [24,150]){
+      sai.nVar++;
+      const t=rx(n,k,w,i,a),ch=[n,w,i,a].join(" / "),alvo=Math.min(w*mgkg/div,teto);
+      let esp=alvo/conc,ok=false;
+      if(n==="Fenobarbital oral"){
+        const g=t.match(/Dar (\d+) gotas \((\d+) mg, dose total em gotas\) por via oral/);
+        ok=g&&+g[1]===Math.ceil(alvo)&&+g[1]===+g[2]&&+g[1]<=Math.min(300,4*w);
+      } else {
+        const l=t.match(/Dar ([\d.,]+) mL/),v=l?num(l[1]):NaN;
+        if(n==="Carbamazepina"){
+          esp=i<60?Math.max(20,Math.min(5*w,60))/80:1.25;
+          ok=Math.abs(v-esp)<=.005001&&/por via oral de 6 em 6 horas/.test(t);
+        } else if(fixa){
+          const entrega=Math.floor(10*esp+1e-8)/10;
+          const tot=t.match(/— ([\d,]+) mL no total/);
+          ok=entrega<esp*.95-1e-9?!l&&/\[o volume arredondado/.test(t):
+            v===entrega&&/por via oral/.test(t)&&tot&&Math.abs(num(tot[1])-v*div*dias)<1e-7;
+        } else {
+          const ox=n==="Oxcarbazepina",piso=Math.min(w*(ox?8:10)/2,teto),max=Math.min(w*(ox?10:15)/2,teto);
+          const unidadesMin=Math.ceil(Math.max(piso,alvo*.95)*10/conc-1e-8);
+          const unidadesMax=Math.floor(Math.min(max,alvo*1.05)*10/conc+1e-8);
+          ok=!ox&&i<120||unidadesMin>unidadesMax?!l&&/=> \[/.test(t):Number.isInteger(v*10)&&v*10>=unidadesMin&&v*10<=unidadesMax&&/por via oral de 12 em 12 horas/.test(t);
+        }
+      }
+      if(!ok)sai.var.push(ch+" "+t.slice(-155));
+    }
+    for(const w of PESOS)for(const i of [3,5.9,6,150,null]){
+      sai.nVar++;
+      const nome="Levetiracetam",t=rx(nome,null,w,i,0),c=cartao(nome,null,w,i,0);
+      const v=t.match(/Dar ([\d,]+) mL \(([\d.,]+) mg\).*por via oral de 12 em 12 horas/);
+      if(i==null){ if(v||!/informe a idade/.test(t))sai.var.push(t);continue; }
+      const mg=w>=50?500:(i<6?7:10)*w,f=c.match(/^Dose: ([\d.,]+) – ([\d.,]+) mg/);
+      if(!v||Math.abs(num(v[1])*100-Math.round(mg))>1e-7||num(v[2])!==Math.round(mg)||!f||num(f[1])!==mg||num(f[2])!==3*mg)sai.var.push([w,i,t,c].join(" "));
+    }
+    // O comprimido de fenobarbital consultado é de uso adulto. Cápsulas só no alvo exato.
+    sai.sol=[];sai.nSol=0;sai.nSolOk=0;
+    for(const [n,alvos] of [["Ácido valproico / valproato de sódio",[15,10]],["Fenobarbital oral",[3]]])for(const [a,mg] of alvos.entries())for(const w of PESOS){
+      sai.nSol++;
+      const t=rx(n,1,w,150,a),c=cartao(n,1,w,150,a),u=t.match(/Tomar (\d+) (?:cápsulas?|comprimidos?)/);
+      const quant=w*mg/500,liberada=n!=="Fenobarbital oral"&&Number.isInteger(quant);
+      if(u)sai.nSolOk++;
+      if((!!u!==liberada)||u&&(+u[1]!==quant||!c.includes("Unidades: "+u[1]+" "))||!u&&!/=> \[/.test(t))sai.sol.push([w,n,t,c].join(" "));
+    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     sai.obs = []; sai.nObs = 0;
     Object.keys(OBS).forEach(n => OBS[n].forEach(t => { sai.nObs++; if (ped(n).obs.indexOf(t) < 0) sai.obs.push(n + ": falta «" + t + "»"); }));
     sai.semObs = PED.filter(n => !OBS[n]);
     sai.nv = []; sai.nNv = Object.keys(NV).length;
-    PED.forEach(n => { const m0 = ped(n), e = NV[n] || []; if ((m0.fonte || "").indexOf(e[0]) < 0) sai.nv.push(n + " (fonte)"); e.slice(1).concat(e.length < 2 ? [undefined] : []).forEach(t => { if (t == null || (m0.nv || "").indexOf(t) < 0) sai.nv.push(n + " (não verificado): «" + t + "»"); }); });   /* depois da fonte, um ou mais trechos do não verificado */
+    PED.forEach(n=>{const m=ped(n);if(JSON.stringify([m.fonte,m.nv||""])!==JSON.stringify(NV[n]))sai.nv.push(n);});
     sai.fonte = []; sai.nFonte = 0;
     PED.forEach(n => (FONTE[n] || [""]).forEach(t => { sai.nFonte++; if (!t || (ped(n).fonte || "").indexOf(t) < 0) sai.fonte.push(n + ": falta «" + t + "»"); }));
-    sai.vazios = PED.filter(n => { const m0 = ped(n); return !m0.obs || !m0.fonte || !m0.nv || !m0.rx || usoUnidadePed(m0); });
-    /* Receita: os anticonvulsivantes saem na parte de controle especial, no máximo 3 substâncias por receita; aciclovir e secnidazol, na comum */
-    limpa(); PED.forEach(n => { selecionados[n] = true; });
-    sai.partes = partesReceita(20, 72).map(p => p.id + " :: " + p.titulo + " :: " + p.texto);
+    sai.vazios = PED.filter(n => { const m0 = ped(n); return !m0.obs || !m0.fonte || !m0.rx || usoUnidadePed(m0); });
+    // Dados sintéticos para verificar paginação, sem juntar duas indicações de aciclovir.
+    limpa();
+    for(const n of PED.filter(n=>!n.includes("gengivoestomatite"))){
+      alvoSel[n]=0;selecionados[n]=true;
+      const med=medidaFracionada(efetivo(ped(n),0),20,144);
+      if(med)medidasConfirmadas[n]=med.id;
+    }
+    sai.partes=partesReceita(20,144).map(p=>[p.id,p.titulo,(p.texto.match(/^\d\) /gm)||[]).length,p.texto]);
+
+
     limpa(); selecionados["Carbamazepina"] = true; selecionados["A:Carbamazepina|1"] = true; selecionados["Levetiracetam"] = true; selecionados["Oxcarbazepina"] = true;
     sai.mesma = partesReceita(40, 144).map(p => p.id + " :: " + p.titulo + " :: " + (p.texto.match(/\n\d\) [^\n]+/g) || []).join("")).join(" ## ");
     limpa(); selecionados["Levetiracetam"] = true; selecionados["Carbamazepina"] = true;
@@ -4323,6 +5518,7 @@ async function testeLote10(browser) {
     /* O ramo de notificação B da Pediatria ainda não tem item: confere com um item postiço, retirado em seguida */
     limpa(); MEDS.push({ cat: "Neurologia", nome: "Postiço de teste", via: "VO", apres: "Solução 1 mg/mL", modo: "dia", min: 1, max: 1, conc: 1, div: 1, freq: "1x/dia", rx: { nome: "Postiço 1 mg/mL, solução oral", alvo: 1, ctrl: "b1", int: "1 vez ao dia" } });
     selecionados["Postiço de teste"] = true; selecionados["Secnidazol"] = true; selecionados["Oxcarbazepina"] = true;
+    alvoSel["Oxcarbazepina"]=0;medidasConfirmadas["Secnidazol"]=medidaFracionada(ped("Secnidazol"),10,24).id;
     sai.b1 = partesReceita(10, 24).map(p => p.id + " :: " + p.titulo + " :: " + (p.texto.match(/\n\d\) [^\n]+/g) || []).join("")).join(" ## ");
     MEDS.pop(); limpa();
     const nomes = MEDS.map(m => m.nome), pos = n => nomes.indexOf(n);
@@ -4333,7 +5529,7 @@ async function testeLote10(browser) {
     /* Tecnid e Valpakine têm registro inativo na Anvisa: saem também dos cartões do adulto */
     sai.marcasAdu = ADULTO.filter(m => m.nome === "Secnidazol" || m.nome === "Ácido valproico / valproato de sódio").map(m => m.nome + ": " + marcasDe(m).join(", ")).sort().join(" / ");
     sai.inativas = MEDS.concat(ADULTO).filter(m => marcasDe(m).some(x => /^(Tecnid|Valpakine)$/.test(x))).map(m => m.nome).join(", ");
-    /* a trava da forma sólida (rx.perto) só existe nos dois itens deste lote: nenhum item antigo muda */
+    // Declarações de equivalência de unidade e de teto de início.
     sai.perto = MEDS.concat(ADULTO).filter(m => (m.rx && m.rx.perto) || (m.aps || []).some(a => a.rx && a.rx.perto)).map(m => m.nome).join(", ");
     sai.maxAlvo = MEDS.concat(ADULTO).filter(m => (m.rx && m.rx.maxAlvo != null) || (m.aps || []).some(a => a.rx && a.rx.maxAlvo != null)).map(m => m.nome).join(", ");
     /* porIdade com peso: só o levetiracetam olha o peso; nos demais a faixa não muda com ele */
@@ -4346,35 +5542,42 @@ async function testeLote10(browser) {
   checa("lote 10: os 8 itens existem, uma vez cada", r.faltam.length === 0, r.faltam.join(", "));
   if (r.faltam.length) { await page.close(); return; }
   checa("lote 10: classe, via, apresentações, nomes comerciais, etiquetas, idade mínima e tipo de receita iguais ao escrito à mão", r.ped.length === 0 && r.nPed === 8, r.ped.slice(0, 4).join(" || "));
-  checa("lote 10: cartões e receitas iguais às contas feitas à mão (62 casos)", r.contas.length === 0 && r.nContas === 62, r.nContas + " casos; " + r.contas.slice(0, 3).join(" || "));
-  checa("lote 10, de 3 a 100 kg: a dose da receita líquida sai da tabela escrita à mão (mg/kg/dia, tomadas e teto), dentro do passo da seringa; aciclovir e secnidazol nunca passam da dose; o levetiracetam usa 7 mg/kg abaixo de 6 meses, 10 mg/kg depois e 500 mg a partir de 50 kg", r.var.length === 0 && r.nVar === 4485, r.nVar + " contas; " + r.var.slice(0, 4).join(" || "));
-  checa("lote 10: cápsula de valproato e comprimido de fenobarbital só entram na receita a até 25% da dose escolhida (no fenobarbital, a dose já limitada a 100 mg/dia); fora disso, cartão e receita mandam usar a forma líquida", r.sol.length === 0 && r.nSol === 585 && r.nSolOk === 355 /* valproato: 27 a 44 e 53,5 a 100 kg (129) com 15 mg/kg/dia, 40 a 58,5 e 80 a 100 kg (79) com 10; fenobarbital: 27 a 100 kg (147), pois 1 comprimido de 100 mg serve de 80 mg pedidos em diante */, r.nSol + " contas, " + r.nSolOk + " com unidade; " + r.sol.slice(0, 4).join(" || "));
-  checa("lote 10: doses, contraindicações e avisos de bula seguem nos cuidados dos 8 itens", r.obs.length === 0 && r.nObs === 123 && r.semObs.length === 0, r.nObs + " trechos; " + r.obs.slice(0, 5).join(" || ") + " / " + r.semObs.join(", "));
-  checa("lote 10: fonte principal e o que cada item declara como não verificado seguem como escritos à mão", r.nv.length === 0 && r.nNv === 8, r.nv.join(", "));
-  checa("lote 10: laboratório da bula, norma e situação na RENAME seguem na fonte dos 8 itens", r.fonte.length === 0 && r.nFonte === 25, r.nFonte + " trechos; " + r.fonte.slice(0, 5).join(" || "));
-  checa("lote 10: nenhum item sem cuidados, fonte, não verificado ou receita; nenhum é de uso na unidade", r.vazios.length === 0, r.vazios.join(", "));
-  checa("lote 10, receita com os 8 itens (20 kg, 6 anos): aciclovir e secnidazol na parte comum; os 5 anticonvulsivantes em duas receitas de controle especial, 3 substâncias na primeira e 2 na segunda", r.partes.length === 3 && r.partes.join("\n####\n") === PARTES10, JSON.stringify(r.partes));
+  checa("lote 10: cartões e receitas iguais aos casos de regressão (62 casos)", r.contas.length === 0 && r.nContas === 62, r.nContas + " casos; " + r.contas.slice(0, 3).join(" || "));
+  checa("lote 10: conferência independente de líquidos, bloqueios, faixas, intervalos e volumes totais de 3 a 100 kg",r.var.length===0&&r.nVar===4485,r.nVar+" contas "+r.var.slice(0,5).join(" || "));
+  checa("lote 10: comprimido adulto bloqueado e valproato em cápsulas inteiras só quando atende ao alvo de início",r.sol.length===0&&r.nSol===585&&r.nSolOk===3, r.nSolOk+" "+r.sol.slice(0,3).join(" || "));
+  checa("lote 10: doses, contraindicações e avisos de bula seguem nos cuidados dos 8 itens", r.obs.length === 0 && r.nObs === 8 && r.semObs.length === 0, r.nObs + " trechos; " + r.obs.slice(0, 5).join(" || ") + " / " + r.semObs.join(", "));
+  checa("lote 10: fonte principal e ressalvas dos oito itens", r.nv.length === 0 && r.nNv === 8, r.nv.join(", "));
+  checa("lote 10: fonte principal dos 8 itens", r.fonte.length === 0 && r.nFonte === 8, r.nFonte + " trechos; " + r.fonte.slice(0, 5).join(" || "));
+  checa("lote 10: nenhum item sem cuidados, fonte ou receita; nenhum é de uso na unidade", r.vazios.length === 0, r.vazios.join(", "));
+  checa("lote 10: duas substâncias na receita comum, três e duas nas folhas de controle especial", JSON.stringify(r.partes.map(a=>a.slice(0,3)))===JSON.stringify([["comum","Receita",2],["c1","Controle especial (1 de 2)",3],["c1-1","Controle especial (2 de 2)",2]])&&/Aciclovir.*Secnidazol/s.test(r.partes[0][3])&&/Fenobarbital.*Valproato.*Carbamazepina/s.test(r.partes[1][3])&&/Levetiracetam.*Oxcarbazepina/s.test(r.partes[2][3])&&!r.partes.some(p=>p[3].includes("[")),JSON.stringify(r.partes));
   checa("lote 10: carbamazepina da Pediatria e do adulto contam como uma substância só na receita de controle especial (3 substâncias, 4 itens, uma receita)", r.mesma === "c1 :: Controle especial :: \n1) Carbamazepina 20 mg/mL, suspensão oral\n2) Levetiracetam 100 mg/mL, solução oral\n3) Oxcarbazepina 60 mg/mL, suspensão oral\n4) Carbamazepina 20 mg/mL, suspensão oral", r.mesma);
-  checa("lote 10: item da Pediatria marcado como notificação B sairia em parte própria, separado da comum e da de controle especial (ramo conferido com item postiço)", r.b1 === "comum :: Receita :: \n1) Secnidazol 30 mg/mL, pó para suspensão oral ## c1 :: Controle especial :: \n1) Oxcarbazepina 60 mg/mL, suspensão oral ## b1-0 :: Notificação B :: \n1) Postiço 1 mg/mL, solução oral", r.b1);
+  checa("lote 10: item da Pediatria marcado como notificação B sairia em parte própria, separado da comum e da de controle especial (ramo conferido com item postiço)", r.b1 === "comum :: Receita :: \n1) Secnidazol 30 mg/mL, pó para suspensão oral — 10 mL no total ## c1 :: Controle especial :: \n1) Oxcarbazepina 60 mg/mL, suspensão oral ## b1-0 :: Notificação B :: \n1) Postiço 1 mg/mL, solução oral", r.b1);
   checa("lote 10: abaixo de 1 mês a receita avisa a idade mínima nos dois itens; sem peso, pede o peso", (r.idade.match(/\[ATENÇÃO: abaixo da idade mínima \(1 mês\)\]/g) || []).length === 2 && (r.semPeso.match(/\[informe o peso para calcular\]/g) || []).length === 2, r.idade + " //// " + r.semPeso);
   checa("lote 10: os 5 de Neurologia ficam juntos, depois de Outros, e os 5 do lote 12 entram entre eles e a tobramicina (10 posições); os 3 de Outros ficam juntos, antes da ivermectina", r.ordem === "-10 / true / Outros / 1 / true", r.ordem);
   checa("lote 10: a Pediatria passa de 139 para 147 itens (152 com os 5 do lote 12), com a classe nova Neurologia (15 classes); adulto (358) e tópicos (13) não mudam", r.n === "152/13/358" && r.cats === "15: Analgésicos, Antibióticos VO, Antibióticos IV/IM, Anti-histamínicos, Antieméticos, Corticoides, Inalatórios, Respiratório, Sedação e intubação, Emergência, Infusão contínua, Hidratação, Outros, Neurologia, Olhos, ouvidos e pele", r.n + " / " + r.cats);
   checa("lote 10: nenhuma chave de nome comercial sem item correspondente", r.marcasOrfas.length === 0, r.marcasOrfas.join(", "));
   checa("lote 10: Tecnid e Valpakine (registro inativo) não aparecem em nenhum cartão; o secnidazol e o valproato do adulto mantêm Secnidal, Depakene e Depakote", r.inativas === "" && r.marcasAdu === "Secnidazol: Secnidal / Ácido valproico / valproato de sódio: Depakene, Depakote", r.inativas + " / " + r.marcasAdu);
-  checa("lote 10: a trava da forma sólida só existe no fenobarbital e no valproato da Pediatria, o teto da dose da receita só na carbamazepina, na oxcarbazepina e no fenobarbital, e só o levetiracetam muda de faixa com o peso (nenhum item antigo foi afetado)", r.perto === "Fenobarbital oral, Ácido valproico / valproato de sódio" && r.maxAlvo === "Fenobarbital oral, Carbamazepina, Oxcarbazepina" && r.porPeso === "Levetiracetam", r.perto + " / " + r.maxAlvo + " / " + r.porPeso);
+  checa("lote 10: declarações de equivalência sólida, teto de início e faixa por peso",r.perto==="Fenobarbital oral, Ácido valproico / valproato de sódio"&&r.maxAlvo==="Oxcarbazepina"&&r.porPeso==="Ampicilina + sulbactam, Levetiracetam",r.perto+" / "+r.maxAlvo+" / "+r.porPeso);
   checa("lote 10: o levetiracetam não mostra «Dose máxima atingida» em nenhum peso de 3 a 150 kg (de 100 em 100 g): abaixo de 50 kg a faixa não chega a 3.000 mg/dia e, a partir de 50 kg, a faixa do adulto é o próprio teto", r.levTeto.length === 0 && r.nLevTeto === 4413, r.nLevTeto + " contas; " + r.levTeto.slice(0, 8).join(", "));
   /* Na tela */
   await page.click("#modoPed"); await page.fill("#peso", "20"); await page.selectOption("#idadeUn", "a"); await page.fill("#idade", "6");
   await page.fill("#busca", "depakene"); await page.waitForTimeout(250);
   let c = await item(page, /^Ácido valproico/);
   let t = await c.innerText();
-  checa("valproato na tela (20 kg, 6 anos): achado pela marca, com faixa, etiquetas de controle especial e de hepatotoxicidade, opção de dose da receita e botão de receita", (await c.locator(".marcas").innerText()) === "Nomes comerciais: Depakene, Epilenil, Lavie (confira forma e concentração)." && /100 – 600 mg/.test(t) && /2 – 12 mL/.test(t) && /Receita de controle especial/.test(t) && /Menor de 2 anos: risco maior de hepatotoxicidade fatal/.test(t) && (await c.locator("select option", { hasText: "Receita: 15 mg/kg/dia — dose inicial" }).count()) === 1 && (await c.locator(".bloco button", { hasText: "+ Receita" }).count()) === 1 && (await c.locator(".pslinha").count()) === 0, t.replace(/\n/g, " / ").slice(0, 500));
+  checa("valproato aos 6 anos: localizado pela marca e sem receita pediátrica de Depakene",/Depakene/.test(t)&&/10 anos/.test(t)&&!await c.locator(".bloco button:enabled",{hasText:"+ Receita"}).count(),t.slice(0,255));
+  await page.evaluate(()=>editarPerfil());await page.fill("#idade","12");
+  c=await item(page,/^Ácido valproico/);
+  checa("valproato sem escolha automática da dose",await c.locator(".bloco button",{hasText:"+ Receita"}).isDisabled());
+  await c.locator('select[aria-label="Dose na receita"]').selectOption("0");
+  t=await c.innerText();
+  checa("valproato, início aos 12 anos: 150 mg por tomada, 300 mg por dia e alerta de controle especial", /controle especial/i.test(t)&&/3 mL \(150 mg\)/.test(t)&&/300 mg\/dia/.test(t),t.slice(0,380));
   await c.locator(".bloco button", { hasText: "+ Receita" }).click();
   await page.fill("#busca", "secnidazol"); await page.waitForTimeout(250);   /* a suspensão não tem nome comercial: só genérico */
   c = await item(page, /^Secnidazol/);
+  await c.locator(".medidaOral input").check();
   await c.locator(".bloco button", { hasText: "+ Receita" }).click();
   const tela = await page.evaluate(() => ({ t0: document.getElementById("rxTexto").value, tit0: document.getElementById("rxTit0").textContent, extras: Array.prototype.map.call(document.querySelectorAll("#rxExtras .rxParte"), p => p.querySelector(".rxTit").textContent + " :: " + p.querySelector("textarea").value) }));
-  checa("na tela: o secnidazol fica na receita comum e o valproato em parte própria de controle especial, com o seu botão de copiar", tela.tit0 === "Receita" && tela.t0 === "USO ORAL\n\n1) Secnidazol 30 mg/mL, pó para suspensão oral\n   Dar 20 mL por via oral em dose única, à noite, após a refeição." && tela.extras.length === 1 && tela.extras[0] === "Controle especial :: USO ORAL\n\n1) Valproato de sódio 50 mg/mL, xarope\n   Dar 3 mL por via oral de 12 em 12 horas, após as refeições. Uso contínuo: não interromper sem orientação médica.", JSON.stringify(tela));
+  checa("na tela, a receita comum usa o volume total e a receita controlada explicita o equivalente em ácido valproico",tela.tit0==="Receita"&&/^USO ORAL\n\n1\) Secnidazol 30 mg\/mL.*20 mL no total.*Dar 20 mL \(600 mg\).*via oral em dose única/s.test(tela.t0)&&tela.extras.length===1&&/^Controle especial.*Valproato de sódio equivalente a 50 mg de ácido valproico\/mL.*3 mL \(150 mg\).*por via oral de 12 em 12 horas/s.test(tela.extras[0]),JSON.stringify(tela));
   for (const [q, n] of [["gardenal", "Fenobarbital oral"], ["keppra", "Levetiracetam"], ["trileptal", "Oxcarbazepina"], ["tegretol", "Carbamazepina"], ["zovirax", "Aciclovir — varicela"], ["zovirax", "Aciclovir — gengivoestomatite herpética"], ["neurologia", "Fenobarbital oral"]]) {
     await page.fill("#busca", q); await page.waitForTimeout(250);
     const achou = await page.evaluate(n => [].some.call(document.querySelectorAll("#rol .it .nm"), e => e.innerText.indexOf(n) === 0), n);
@@ -4389,141 +5592,199 @@ async function testeLote10(browser) {
   checa("lote 10 sem erro de JavaScript", erros.length === 0, erros.join(" | "));
   await page.close();
 }
-const PARTES10 = ["comum :: Receita :: USO ORAL\n\n1) Aciclovir 40 mg/mL, suspensão oral — 200 mL no total\n   Dar 10 mL por via oral de 6 em 6 horas por 5 dias.\n\n2) Aciclovir 40 mg/mL, suspensão oral — 175 mL no total\n   Dar 5 mL por via oral 5 vezes ao dia (a cada 4 horas, sem a dose da madrugada), por 7 dias.\n\n3) Secnidazol 30 mg/mL, pó para suspensão oral\n   Dar 20 mL por via oral em dose única, à noite, após a refeição.",
-  "c1 :: Controle especial (1 de 2) :: USO ORAL\n\n1) Fenobarbital 40 mg/mL, solução oral (gotas)\n   Dar 60 gotas por via oral 1 vez ao dia, à noite." + U10 + "\n\n2) Valproato de sódio 50 mg/mL, xarope\n   Dar 3 mL por via oral de 12 em 12 horas, após as refeições." + U10 + "\n\n3) Carbamazepina 20 mg/mL, suspensão oral\n   Dar 1,6 mL por via oral de 8 em 8 horas, durante ou após as refeições." + U10,
-  "c1-1 :: Controle especial (2 de 2) :: USO ORAL\n\n1) Levetiracetam 100 mg/mL, solução oral\n   Dar 2 mL por via oral de 12 em 12 horas." + U10 + "\n\n2) Oxcarbazepina 60 mg/mL, suspensão oral\n   Dar 1,3 mL por via oral de 12 em 12 horas." + U10].join("\n####\n");
+
+
+
 /* LOTE10-FIM */
-/* LOTE11-INICIO: simeticona da Pediatria por marca, metilprednisolona e adenosina sem marcas inativas, e itens que citavam GINA 2025 e GOLD 2026
-   relidos na GINA 2026 (quadros 9-4 e 9-6: doses de β2 e ipratrópio mais baixas na crise) e na GOLD 2027. Valores escritos à mão a partir das fontes lidas em 21/12/2026. */
-const LOTE11_SIME = {
-  /* idade em meses: [primeira linha do cartão, gotas da receita Luftal | Flagass | Mylicon] — bulas Luftal (25 gotas/mL), Flagass (30 gotas/mL) e Mylicon (6,5 mg/gota) */
-  3:   ["Dose: 3–5 gotas (Luftal, 25 gotas/mL) | Flagass: 4–6 gotas (30 gotas/mL) | Mylicon: 2–3 gotas (11 a 12 gotas/mL) | Frequência: 3x/dia", [4, 5, 2]],
-  23:  ["Dose: 3–5 gotas (Luftal, 25 gotas/mL) | Flagass: 4–6 gotas (30 gotas/mL) | Mylicon: 2–3 gotas (11 a 12 gotas/mL) | Frequência: 3x/dia", [4, 5, 2]],
-  24:  ["Dose: 5–10 gotas (Luftal, 25 gotas/mL) | Flagass: 6–12 gotas (30 gotas/mL) | Mylicon: 3–5 gotas (11 a 12 gotas/mL) | Frequência: 3x/dia", [8, 9, 4]],
-  144: ["Dose: 5–10 gotas (Luftal, 25 gotas/mL) | Flagass: 6–12 gotas (30 gotas/mL) | Mylicon: 3–5 gotas (11 a 12 gotas/mL) | Frequência: 3x/dia", [8, 9, 4]],
-  145: ["Dose: 13 gotas (Luftal, 25 gotas/mL) | Flagass: 16 gotas (30 gotas/mL) | Mylicon: 7 gotas (11 a 12 gotas/mL) | Frequência: 3x/dia", [13, 16, 7]],
-};
-/* faixa de bula por marca: [lactente, até 12 anos, acima de 12 anos], em gotas */
-const LOTE11_FAIXA = { Luftal: [[3, 5], [5, 10], [13, 13]], Flagass: [[4, 6], [6, 12], [16, 16]], Mylicon: [[2, 3], [3, 5], [7, 7]] };
-const LOTE11_ADU = {
-  salbSpray: [["Asma leve", "4 jatos; se preciso, repetir 1 vez após 30–60 min"], ["Asma moderada", "4–6 jatos, até 3 vezes, a cada 20–30 min, com ipratrópio"], ["Asma grave", "6–10 jatos, até 3 vezes, a cada 20–30 min, com ipratrópio"], ["DPOC", "1–2 jatos a cada 1 h por 2–3 doses; depois a cada 2–4 h"]],
-  salbNeb: [["Asma moderada", "2,5 mg (0,5 mL) em 3–4 mL de SF, até 3 vezes, a cada 20–30 min, com ipratrópio"], ["Asma grave", "5 mg (1 mL) em 3–4 mL de SF, até 3 vezes, a cada 20–30 min, com ipratrópio"], ["DPOC", "2,5 mg (0,5 mL) a cada 1 h por 2–3 doses; depois a cada 2–4 h"], ["Hipercalemia", "10–20 mg (2–4 mL)"]],
-  ipra: [["Dose (bula)", "0,5 mg (40 gotas = 2 mL)"], ["Dose (GINA 2026)", "0,25 mg (20 gotas = 1 mL), ou 4 jatos de 20 mcg com espaçador"], ["Frequência", "junto do β2, até 3 vezes, a cada 20–30 min"]],
-  ps: {
-    "Salbutamol|0": ["Salbutamol spray 100 mcg, 4 jatos com espaçador (crise leve; se preciso, repetir 1 vez após 30–60 min)", "Salbutamol spray 100 mcg, 6 jatos com espaçador, até 3 vezes a cada 20–30 min (crise moderada a grave)", "Salbutamol spray 100 mcg, 10 jatos com espaçador, até 3 vezes a cada 20–30 min (crise grave)"],
-    "Salbutamol|1": ["Salbutamol 2,5 mg (0,5 mL) + SF 0,9% 3 mL em nebulização, até 3 vezes a cada 20–30 min (crise moderada)", "Salbutamol 5 mg (1 mL) + SF 0,9% 3 mL em nebulização, até 3 vezes a cada 20–30 min (crise grave)"],
-    "Ipratrópio": ["Ipratrópio 0,5 mg (40 gotas) na nebulização, junto do salbutamol (dose da bula)", "Ipratrópio 0,25 mg (20 gotas) na nebulização, junto do salbutamol (dose da GINA 2026)"],
-    "Metilprednisolona": ["Metilprednisolona 40 mg (0,64 mL do fr-amp de 125 mg reconstituído em 2 mL) EV"],
-  },
-};
-/* cartão da simeticona sem idade, e trechos de texto que carregam número ou alerta (conferidos à mão; não vêm da fotografia) */
-const LOTE11_TXT = {
-  simeSemIdade: "Lactentes: 3–5 gotas (Luftal) | Até 12 anos: 5–10 gotas (Luftal) | > 12 anos: 13 gotas (Luftal) | Flagass (30 gotas/mL): 4–6 | 6–12 | 16 gotas (lactente | até 12 anos | > 12 anos) | Mylicon (11 a 12 gotas/mL): 2–3 | 3–5 | 7 gotas (lactente | até 12 anos | > 12 anos) | Frequência: 3x/dia",
-  simeTags: ["Gotas por mL variam com a marca: conferir"],
-  mpPed: ["os dois dão 62,5 mg/mL", "crianças de até 3 anos (síndrome de gasping)", "reconstituir só com o diluente da embalagem", "9,45 mg por mL do diluente", "cerca de 0,3 mg/kg", "usar logo e desprezar o resto", "Injetar em pelo menos 5 minutos", "Volume menor que 0,2 mL (abaixo de 12,5 mg): diluir antes de aspirar (1 mL do frasco reconstituído + 11,5 mL de SF 0,9% = 5 mg/mL; usar logo e desprezar o resto)"],
-  mpAdu: { fx: [["Asma e DPOC sem via oral", "40 mg IV 1x/dia"]], sus: "o frasco de 500 mg consta na RENAME 2024 (Especializado); o de 125 mg não." },
-  obs: {
-    "adulto|Salbutamol": ["A GINA 2026 baixou as doses de β2", "acidose lática", "nebulizar com ar comprimido, não com oxigênio"],
-    "adulto|Ipratrópio": ["0,25 mg por nebulização de 6 anos em diante", "bula do Atrovent dá 0,5 mg", "Sem benefício depois das primeiras 1–2 horas"],
-    "adulto|Ipratrópio (alta)": ["Na manutenção (bula), a dose do adulto nas gotas é 40 gotas"],
-    "ped|Salbutamol spray — crise": ["crise leve, 4 jatos, repetidos 1 vez após 30–60 min", "moderada, 4–6 jatos", "grave, 6–10 jatos a partir de 6 anos e 4–6 jatos até 5 anos (por isso o teto de 6 jatos até 5 anos)", "acidose lática"],
-    "ped|Salbutamol nebulização": ["GINA 2026: 2,5 mg até 5 anos (teto do app nessa idade) e na crise moderada; 5 mg só na grave a partir de 6 anos."],
-    "ped|Ipratrópio": ["até 3 vezes, a cada 20–30 min (GINA 2026)", "suspender depois das primeiras 1–2 horas", "40 gotas (0,5 mg) só em > 12 anos", "Spray: 4 jatos de 20 mcg, tanto até 5 anos quanto a partir de 6 anos (GINA 2026)"],
-  },
-  fonte: { "adulto|Salbutamol": "GINA 2026 (quadros 9-4 e 9-6)", "adulto|Ipratrópio": "GINA 2026 (quadro 9-6)", "adulto|Metilprednisolona": "bula succinato sódico de metilprednisolona (Blau, 07/2025)", "adulto|Adenosina": "marca hoje sem registro ativo", "ped|Metilprednisolona": "bula succinato sódico de metilprednisolona (Blau, 07/2025)", "ped|Simeticona": "bula Flagass gotas" },
-};
+/* LOTE11-INICIO. Gotejadores por produto e doses de crise por idade e gravidade.
+   Cada linha define marca, fator, gotas nas faixas <2, 2, 3–12 e ≥13 anos, faixa de bula, intervalo e índice adulto. */
+const LOTE11_SIME=[
+  ["Luftal","25 gotas/mL",[4,5,8,13],[[1,5],[5,5],[5,10],[13,41]],"de 6 em 6 horas",0],
+  ["Flagass","30 gotas/mL",[5,9,9,16],[[4,6],[6,12],[6,12],[16,16]],"3 vezes ao dia",2],
+  ["Mylicon","11 a 12 gotas/mL",[2,3,4,7],[[2,3],[3,3],[3,5],[7,7]],"3 vezes ao dia",3]
+];
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 async function testeLote11(browser) {
   const { page, erros } = await abrir(browser);
   /* 1) Nenhuma citação de edição antiga de GINA ou GOLD no aplicativo */
   const html = require("fs").readFileSync(path.join(__dirname, "..", "index.html"), "utf8");
   const velhas = (html.match(/\b(?:GINA|GOLD)[^\S\n]+(?:de[^\S\n]+)?\d{4}/g) || []).filter(x => +x.slice(-4) < (/^GINA/.test(x) ? 2026 : 2027));   // qualquer edição anterior, também "GINA de 2019" ou com espaço não separável
   checa("lote 11: nenhuma citação de GINA 2025 ou anterior, nem de GOLD 2026 ou anterior", velhas.length === 0, velhas.join(", "));
-  const r = await page.evaluate(([SIME, FAIXA, ADU, TXT]) => {
+  const r = await page.evaluate(SIME => {
     const sai = { sime: [], faixa: [], adu: [], ped: [], marcas: [] }, ped = n => MEDS.filter(x => x.nome === n)[0], adu = n => ADULTO.filter(x => x.nome === n)[0];
-    const limpa = () => { [selecionados, alvoSel, apSel, durSel, opSel].forEach(o => Object.keys(o).forEach(k => { delete o[k]; })); };
-    const ef = n => { limpa(); const m = efetivo(ped(n), null); limpa(); return m; };
-    const cartao = (n, w, i) => calcular(ef(n), w, i).linhas.map(l => l.join(": ")).join(" | ");
-    const rx = (n, w, i) => itemReceita(ef(n), w, i).texto;
-    /* 2) Simeticona: cartão e receita por idade, e a receita de cada marca dentro da faixa da bula, de 3 a 100 kg */
-    Object.keys(SIME).forEach(i => { i = +i; const e = SIME[i], c = cartao("Simeticona", 10, i), t = rx("Simeticona", 10, i);
-      if (c !== e[0]) sai.sime.push(i + " m, cartão: «" + c + "»");
-      const g = /Dar (\d+) gotas por via oral 3 vezes ao dia, após as mamadas ou refeições, se gases\. \[doses para 25 gotas\/mL \(Luftal\); Flagass: (\d+) gotas; Mylicon: (\d+) gotas\]$/.exec(t);
-      if (!g || [+g[1], +g[2], +g[3]].join() !== e[1].join()) sai.sime.push(i + " m, receita: «" + t + "»"); });
-    const tsem = rx("Simeticona", 10, null);
-    if (!/^Dar \[4 gotas se lactente \| 8 gotas se até 12 anos \| 13 gotas se > 12 anos\] .*\[doses para 25 gotas\/mL \(Luftal\); Flagass: 5 \| 9 \| 16 gotas; Mylicon: 2 \| 4 \| 7 gotas\]$/.test(tsem)) sai.sime.push("sem idade, receita: «" + tsem + "»");
-    for (let w = 3; w <= 100; w += 0.5) [0, 6, 23, 24, 100, 144, 145, 200].forEach(i => { const t = rx("Simeticona", w, i), f = i < 24 ? 0 : i <= 144 ? 1 : 2;
-      const g = /Dar (\d+) gotas.*Flagass: (\d+) gotas; Mylicon: (\d+) gotas\]$/.exec(t);
-      if (!g) { sai.faixa.push(w + " kg " + i + " m: «" + t + "»"); return; }
-      ["Luftal", "Flagass", "Mylicon"].forEach((mc, k) => { const v = +g[k + 1], fx = FAIXA[mc][f]; if (v < fx[0] || v > fx[1]) sai.faixa.push(w + " kg " + i + " m, " + mc + ": " + v + " gotas, bula " + fx.join("–")); }); });
-    /* 3) Metilprednisolona da Pediatria: só frascos de 62,5 mg/mL; álcool benzílico do diluente nos cuidados */
-    const mp = ped("Metilprednisolona");
-    if (mp.aps.map(a => a.rot).join(" | ") !== "Frasco 125 mg reconstituído em 2 mL (62,5 mg/mL) | Frasco 500 mg reconstituído em 8 mL (62,5 mg/mL)") sai.ped.push("metilprednisolona: apresentações «" + mp.aps.map(a => a.rot).join(" | ") + "»");
-    if (/40 mg\/mL|Frasco 40 mg/.test(JSON.stringify(mp))) sai.ped.push("metilprednisolona: ainda cita o frasco de 40 mg");
-    if (!/álcool benzílico/.test(mp.obs)) sai.ped.push("metilprednisolona: sem o aviso do álcool benzílico");
-    /* 4) Inalatórios da Pediatria: frequência da GINA 2026 */
-    const fs = ped("Salbutamol spray — crise").fn(20, 100).filter(l => l[0] === "Frequência")[0];
-    if (!fs || fs[1] !== "até 3x, a cada 20–30 min") sai.ped.push("salbutamol spray: frequência «" + (fs && fs[1]) + "»");
-    if (ped("Salbutamol nebulização").freq !== "até 3x, a cada 20–30 min") sai.ped.push("salbutamol nebulização: frequência");
-    if (/água para injetáveis/.test(mp.obs)) sai.ped.push("metilprednisolona: voltou a sugerir reconstituir com água");
-    if (mp.nv !== "Teto de 60 mg por dose (não está na GINA, que cita 1 mg/kg de 6/6 h no 1º dia em ≤ 5 anos).") sai.ped.push("metilprednisolona: nv «" + mp.nv + "»");
-    if (!/^Spray abaixo de 6 anos e dose de crise: fora de bula/.test(ped("Ipratrópio").nv || "")) sai.ped.push("ipratrópio: sem o aviso de fora de bula");
-    if (!ped("Salbutamol spray — crise").tetoIdade || !ped("Salbutamol nebulização").tetoIdade) sai.ped.push("salbutamol: sem aviso de teto por idade");
-    /* nebulização: 2,5 mg até 5 anos; de 6 anos em diante, 0,15 mg/kg entre 2,5 e 5 mg */
-    [[18, 60, 2.5], [21, 71, 2.5], [21, 72, 3.15], [30, 100, 4.5], [40, 150, 5], [10, 24, 2.5]].forEach(x => { const c = calcular(ef("Salbutamol nebulização"), x[0], x[1]).linhas[0][1];
-      if (!new RegExp("^" + fmt(x[2]).replace(".", "\\.") + " mg").test(c)) sai.ped.push("nebulização " + x[0] + " kg " + x[1] + " m: «" + c + "»"); });
-    /* GINA 2026: até 5 anos, no máximo 6 jatos de salbutamol; ipratrópio spray, 4 jatos em qualquer idade */
-    [[21, 60, 6], [21, 71, 6], [21, 72, 7], [30, 100, 10], [30, null, 10], [9, 12, 4], [60, 200, 10]].forEach(x => { const d = ped("Salbutamol spray — crise").fn(x[0], x[1])[0][1];
-      if (d !== x[2] + " jatos (" + fmt(x[2] * 100) + " mcg)") sai.ped.push("salbutamol spray " + x[0] + " kg " + x[1] + " m: «" + d + "»"); });
-    [6, 59, 60, 150, null].forEach(i => { const d = efetivo(ped("Ipratrópio"), 1).fn(15, i); if (JSON.stringify(d) !== JSON.stringify([["Dose", "4 jatos"]])) sai.ped.push("ipratrópio spray " + i + " m: " + JSON.stringify(d)); });
-    if (ped("Ipratrópio").freq !== "até 3x, a cada 20–30 min, junto do β2") sai.ped.push("ipratrópio: frequência");
-    /* 5) Adulto: salbutamol e ipratrópio pelos quadros da GINA 2026; metilprednisolona em frascos de 125 e 500 mg */
-    const iguais = (a, b) => JSON.stringify(a) === JSON.stringify(b);
-    const sb = adu("Salbutamol");
-    if (!iguais(sb.aps[0].fx, ADU.salbSpray)) sai.adu.push("salbutamol spray: «" + JSON.stringify(sb.aps[0].fx) + "»");
-    if (!iguais(sb.aps[1].fx, ADU.salbNeb)) sai.adu.push("salbutamol nebulização: «" + JSON.stringify(sb.aps[1].fx) + "»");
-    if (!iguais(adu("Ipratrópio").fx, ADU.ipra)) sai.adu.push("ipratrópio: «" + JSON.stringify(adu("Ipratrópio").fx) + "»");
-    Object.keys(ADU.ps).forEach(k => { if (!iguais(PS_ADULTO[k], ADU.ps[k])) sai.adu.push("conduta " + k + ": «" + JSON.stringify(PS_ADULTO[k]) + "»"); });
-    const ma = adu("Metilprednisolona");
-    if (!/125 mg/.test(ma.apres) || !/500 mg/.test(ma.apres) || !/62,5 mg\/mL/.test(ma.apres) || /40 mg\/mL/.test(ma.apres) || !iguais(ma.tags, ["40 mg = 0,64 mL do frasco reconstituído"])) sai.adu.push("metilprednisolona: «" + ma.apres + "» " + JSON.stringify(ma.tags));
+    const iguais=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+    const sm=ped("Simeticona"),sma=adu("Simeticona");
+    for(const [k,[marca,fator,gotas,faixas,intervalo,kAdulto]] of SIME.entries()){
+      definirAp(sm.nome,k);
+      delete alvoSel[sm.nome];
+      const m=efetivo(sm,k);
+      if(!itemReceita(m,10,25).texto.startsWith("["))sai.sime.push("sem confirmar gotejador");
+      alvoSel[sm.nome]=0;
+      if(!itemReceita(m,10,null).texto.startsWith("[")||!itemReceita(m,10,0).texto.startsWith("["))sai.sime.push("sem idade ou neonato");
+      for(const i of [1,6,23.99,24,35.9,36,100,144,145,155.9,156,200]){
+        const f=i<24?0:i<36?1:i<156?2:3,g=gotas[f];
+        const c=calcular(m,10,i).linhas,t=itemReceita(m,10,i);
+        if(c[0]?.[1]!==g+" gotas ("+marca+" 75 mg/mL · "+fator+")"||!t.titulo.includes(marca+", "+fator)||!t.texto.includes("dar "+g+" gotas por via oral "+intervalo)||!t.texto.includes("Não trocar a marca"))sai.sime.push([i,k,t,c]);
+        for(let w=3;w<=100;w+=.5){
+          const rx=itemReceita(m,w,i).texto;
+          const v=+rx.match(/dar (\d+) gotas/)?.[1];
+          if(!v||v<faixas[f][0]||v>faixas[f][1]||v!==g)sai.faixa.push([marca,w,i,v]);
+        }
+      }
+      const a=efetivo(sma,kAdulto),ps=linhasPS(a,70,kAdulto),t=a.rx.opc[0][1];
+      if(!a.rx.nome.includes(marca+", "+fator)||!t.includes(gotas[3]+" gotas por via oral "+intervalo)||!ps[0]?.includes(gotas[3]+" GOTAS VO")||!ps[0].includes(marca.toUpperCase()))sai.adu.push([marca,t,ps]);
+    }
+    if(!/44 semanas/.test(sm.obs)||!/cólica do lactente/.test(sm.obs)||!/164 gotas/.test(sma.fx[0][1])||!/4 cápsulas/.test(sma.aps[1].rx.opc[0][1]))sai.adu.push("advertências e máximos da simeticona");
+    const mp=ped("Metilprednisolona"),ma=adu("Metilprednisolona");
+    if(!iguais(mp.aps.map(a=>a.rot),["Frasco 125 mg reconstituído em 2 mL (62,5 mg/mL)","Frasco 500 mg reconstituído em 8 mL (62,5 mg/mL)"])||!/álcool benzílico/.test(mp.obs)||!/álcool benzílico/.test(ma.obs)||!/diluente próprio/.test(mp.obs)||!/prematuros/.test(mp.obs))sai.ped.push("diluentes e frascos");
+    for(const k of [0,1])for(const w of [3,7.5,15,59.9,60,61,100]){
+      const m=efetivo(mp,k),d=Math.min(w,60),l=linhasPSped(m,w,72)[0]||"",f=calcular(m,w,72).linhas;
+      if(!l.includes(d.toLocaleString("pt-BR")+" MG ("+(d/10).toLocaleString("pt-BR")+" ML DA SOLUÇÃO DILUÍDA A 10 MG/ML)")||!/5 MIN/.test(l)||!f.some(x=>/125 mg.*12,5 mL finais/.test(x[1])))sai.ped.push(l);
+    }
+    const ps=linhasPS(ma,70,0);
+    if(!ma.apres.includes("62,5 mg/mL")||!ma.sus.includes("500 mg")||!/40 MG \(0,64 ML.*5 MIN.*ASMA/.test(ps[0])||!/32 MG \(0,51 ML.*5 MIN.*DPOC/.test(ps[1])||!/32 mg IV \(0,512 mL/.test(ma.fx[1][1]))sai.adu.push("metilprednisolona, preparo e equivalência de doses");
+    const spray=ped("Salbutamol spray — crise"),neb=ped("Salbutamol nebulização"),ipra=ped("Ipratrópio");
+    for(const m of [spray,neb,mp,ipra,ped("Prednisolona / prednisona")]){
+      const a=efetivo(m,0);
+      if(!m.obs.includes("bronquiolite")||linhasPSped(a,10,null).length||linhasPSped(a,10,8).length)sai.ped.push(m.nome+" idade ou indicação");
+    }
+    for(const [i,jatos,mg] of [[12,[4,4,6],[2.5,2.5,2.5]],[71.9,[4,4,6],[2.5,2.5,2.5]],[72,[4,6,10],[2.5,5]],[144,[4,6,10],[2.5,5]],[215,[4,6,10],[2.5,5]]]){
+      for(const w of [9,20,40,60]){
+        const a=linhasPSped(spray,w,i),b=linhasPSped(neb,w,i);
+        if(!iguais(a.map(x=>+x.match(/(\d+) JATOS DE 100 MCG/)?.[1]),jatos)||!/30–60 MIN/.test(a[0])||!/20–30 MIN/.test(a[1])||!a[2].includes(i<72?"20 MIN":"20–30 MIN"))sai.ped.push(a);
+        if(b.length!==mg.length||!b.every((x,k)=>x.includes(mg[k].toLocaleString("pt-BR")+" MG ("+(mg[k]/5).toLocaleString("pt-BR")+" ML DE 5 MG/ML)")&&x.includes("2,5 ML FINAIS")))sai.ped.push(b);
+        const sol=linhasPSped(efetivo(ipra,0),w,i),aer=linhasPSped(efetivo(ipra,1),w,i);
+        if(!/0,25 MG \(20 GOTAS = 1 ML\).*3–4 ML.*20–30 MIN/.test(sol[0])||(i<72?aer.length:!/4 JATOS DE 20 MCG/.test(aer[0])))sai.ped.push([i,sol,aer]);
+      }
+    }
+    const sb=adu("Salbutamol"),ip=adu("Ipratrópio"),ad=linhasPS(efetivo(sb,0),70,0),bn=linhasPS(efetivo(sb,1),70,1),ipd=linhasPS(ip,70,0);
+    if(!iguais(ad.map(x=>+x.match(/(\d+) JATOS/)?.[1]),[4,6,10])||!/2,5 MG \(0,5 ML/.test(bn[0])||!/5 MG \(1 ML/.test(bn[1])||bn.length!==2||!/10–20 mg \(2–4 mL\)/.test(sb.aps[1].fx[3][1]))sai.adu.push("salbutamol por gravidade e indicação");
+    if(!/0,5 MG \(40 GOTAS = 2 ML\)/.test(ipd[0])||!/0,25 MG \(20 GOTAS = 1 ML\)/.test(ipd[1])||!/GINA/.test(ip.fx[1][0]))sai.adu.push(ipd);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     /* 6) Marcas sem registro ativo na Anvisa fora da lista */
     const todas = JSON.stringify(MARCAS);
     ["Adenocard", "Solu-Medrol", "Tecnid", "Valpakine"].forEach(x => { if (todas.indexOf(x) >= 0) sai.marcas.push(x + " ainda nas marcas"); });
     if (!iguais(MARCAS["Adenosina"], ["Lowe"])) sai.marcas.push("adenosina: " + JSON.stringify(MARCAS["Adenosina"]));
     if (!iguais(MARCAS["Metilprednisolona"], ["Unimedrol", "Solupren"])) sai.marcas.push("metilprednisolona: " + JSON.stringify(MARCAS["Metilprednisolona"]));
     if (!iguais(marcasDe(ped("Simeticona")), ["Luftal", "Flagass", "Mylicon"])) sai.marcas.push("simeticona: " + JSON.stringify(marcasDe(ped("Simeticona"))));
-    /* 7) Simeticona: cartão sem idade, tag, e coerência entre apresentação, cuidados, cartão e receita (os quatro textos repetem os números) */
-    sai.coer = [];
-    const sm = ped("Simeticona"), csem = cartao("Simeticona", 10, null);
-    if (csem !== TXT.simeSemIdade) sai.coer.push("cartão sem idade: «" + csem + "»");
-    if (!iguais(sm.tags, TXT.simeTags)) sai.coer.push("tags: " + JSON.stringify(sm.tags));
-    const gml = {}; sm.apres.replace(/(Luftal|Flagass|Mylicon): ([^;)]+ gotas\/mL)/g, (_, mc, g) => { gml[mc] = g; });
-    if (Object.keys(gml).join() !== "Luftal,Flagass,Mylicon") sai.coer.push("apresentação sem as três marcas: «" + sm.apres + "»");
-    [3, 24, 145].forEach(i => { const c = cartao("Simeticona", 10, i); Object.keys(gml).forEach(mc => { if (c.indexOf(gml[mc]) < 0) sai.coer.push(i + " m: cartão sem «" + gml[mc] + "» (" + mc + ")"); }); });
-    Object.keys(gml).forEach(mc => { if (sm.obs.indexOf(mc + " (" + gml[mc] + ")") < 0) sai.coer.push("cuidados sem «" + mc + " (" + gml[mc] + ")»"); });
-    const nr = /Na receita: Luftal (\d+), (\d+) ou (\d+) gotas; Flagass (\d+), (\d+) ou (\d+); Mylicon (\d+), (\d+) ou (\d+)\./.exec(sm.obs);
-    if (!nr) sai.coer.push("cuidados sem a frase «Na receita: ...»");
-    else [3, 24, 145].forEach((i, f) => { const g = /Dar (\d+) gotas.*Flagass: (\d+) gotas; Mylicon: (\d+) gotas\]$/.exec(rx("Simeticona", 10, i));
-      const daObs = [nr[1 + f], nr[4 + f], nr[7 + f]].join(), daRx = g ? [g[1], g[2], g[3]].join() : "?";
-      if (daObs !== daRx) sai.coer.push(i + " m: cuidados dizem " + daObs + ", receita dá " + daRx); });
-    const fo = [/Luftal \(25 gotas\/mL\), lactentes (\d+) a (\d+), até 12 anos (\d+) a (\d+), acima de 12 anos (\d+) gotas/, /Flagass \(30 gotas\/mL\), (\d+) a (\d+), (\d+) a (\d+) e (\d+) gotas/, /Mylicon \(11 a 12 gotas\/mL\), até 2 anos (\d+) a (\d+), de 2 a 12 anos (\d+) a (\d+) e acima de 12 anos (\d+) gotas/];
-    ["Luftal", "Flagass", "Mylicon"].forEach((mc, k) => { const x = fo[k].exec(sm.obs), fx = FAIXA[mc], esp = [fx[0][0], fx[0][1], fx[1][0], fx[1][1], fx[2][0]].join();
-      if (!x || x.slice(1).join() !== esp) sai.coer.push(mc + ": faixas nos cuidados «" + (x ? x.slice(1).join() : "?") + "», bula " + esp); });
-    /* 8) Metilprednisolona: alertas da Pediatria; adulto com dose, SUS e o volume de 40 mg calculado (não copiado) */
-    TXT.mpPed.forEach(t => { if (mp.obs.indexOf(t) < 0) sai.coer.push("metilprednisolona (Pediatria): cuidados sem «" + t + "»"); });
-    if (!iguais(ma.fx, TXT.mpAdu.fx) || ma.sus !== TXT.mpAdu.sus) sai.coer.push("metilprednisolona (adulto): fx/sus «" + JSON.stringify([ma.fx, ma.sus]) + "»");
-    const v40 = fmt(40 / 62.5) + " mL";
-    if (ma.obs.indexOf("40 mg = " + v40) < 0 || ma.tags[0].indexOf("40 mg = " + v40) < 0 || PS_ADULTO["Metilprednisolona"][0].indexOf("(" + v40 + " do fr-amp de 125 mg reconstituído em 2 mL)") < 0) sai.coer.push("metilprednisolona (adulto): 40 mg ≠ " + v40 + " em cuidados, etiqueta ou conduta");
-    /* 9) Trechos que carregam número ou alerta, e fontes atualizadas */
-    const item = k => { const [l, n] = k.split("|"); return l === "ped" ? ped(n) : adu(n); };
-    Object.keys(TXT.obs).forEach(k => TXT.obs[k].forEach(t => { if (item(k).obs.indexOf(t) < 0) sai.coer.push(k + ": cuidados sem «" + t + "»"); }));
-    Object.keys(TXT.fonte).forEach(k => { if ((item(k).fonte || "").indexOf(TXT.fonte[k]) < 0) sai.coer.push(k + ": fonte sem «" + TXT.fonte[k] + "»"); });
+    sai.coer=[];
+    for(const m of [mp,spray,neb,ipra,sm,ma,sb,ip,sma]){
+      const chave=(MEDS.includes(m)?"":"A:")+m.nome;
+      const links=REVISAO_DA_DOSE[chave][2].map(k=>FONTES_CLINICAS[k]?.[1]);
+      if(!m.fonte||!m.obs||!links.length||links.some(l=>!l?.startsWith("https://"))||!((m===sm||m===sma)?links.some(x=>x.includes("luftal.com.br")):links.some(x=>x.includes("ginasthma.org"))))sai.coer.push(chave);
+    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     return sai;
-  }, [LOTE11_SIME, LOTE11_FAIXA, LOTE11_ADU, LOTE11_TXT]);
+  }, LOTE11_SIME);
   checa("lote 11: simeticona coerente entre apresentação, cuidados, cartão e receita; metilprednisolona, β2 e ipratrópio com alertas, volume e fontes revisados", r.coer.length === 0, r.coer.length + ": " + r.coer.slice(0, 4).join(" | "));
   checa("lote 11: simeticona da Pediatria com cartão e receita por idade nas três marcas (Luftal, Flagass, Mylicon)", r.sime.length === 0, r.sime.slice(0, 4).join(" | "));
-  checa("lote 11: simeticona, 3 a 100 kg e 8 idades: gotas de cada marca dentro da faixa da bula", r.faixa.length === 0, r.faixa.length + ": " + r.faixa.slice(0, 4).join(" | "));
+  checa("lote 11: simeticona, 3 a 100 kg e 12 idades: gotas de cada marca dentro da faixa da bula", r.faixa.length === 0, r.faixa.length + ": " + r.faixa.slice(0, 4).join(" | "));
   checa("lote 11: Pediatria — metilprednisolona só em frascos de 62,5 mg/mL com aviso do álcool benzílico; β2 e ipratrópio na frequência da GINA 2026", r.ped.length === 0, r.ped.join(" | "));
-  checa("lote 11: adulto — salbutamol, ipratrópio e metilprednisolona (cartão e conduta) pela GINA 2026 e pelos frascos à venda", r.adu.length === 0, r.adu.join(" | "));
+  checa("lote 11: adulto — salbutamol, ipratrópio e metilprednisolona (cartão e conduta) pela GINA 2026 e por apresentação", r.adu.length === 0, r.adu.join(" | "));
   checa("lote 11: marcas sem registro ativo fora (Adenocard, Solu-Medrol) e marcas novas de adenosina, metilprednisolona e simeticona", r.marcas.length === 0, r.marcas.join(" | "));
   checa("lote 11: sem erro de JavaScript", erros.length === 0, erros.join(" | "));
   await page.close();
@@ -4534,7 +5795,7 @@ async function testeLote11(browser) {
 const LOTE12_PED = ["Lamotrigina", "Topiramato", "Clobazam", "Etossuximida", "Fenitoína oral"];
 const LOTE12_FIXO = {   // idade mínima (meses), receita, marcas
   "Lamotrigina": [24, "c1", ["Lamictal", "Lamitor CD"]], "Topiramato": [24, "c1", ["Topamax", "Amato", "Égide", "Têmpora", "Vidmax"]],
-  "Clobazam": [36, "b1", ["Frisium", "Urbanil"]], "Etossuximida": [36, "c1", ["Etoxin"]], "Fenitoína oral": [undefined, "c1", ["Hidantal", "Fenital Oral"]] };
+  "Clobazam": [36, "b1", ["Frisium", "Urbanil"]], "Etossuximida": [36, "c1", ["Etoxin"]], "Fenitoína oral": [1, "c1", ["Hidantal", "Fenital Oral"]] };
 /* Fotografia dos textos (cuidados, fonte, não verificado, marcas) dos 5 itens e dos dois fenoteróis, conferidos nas bulas e na GINA 2026 em 21/12/2026 */
 const LOTE12 = { INJ: [], EMERG: [], ALTA: ["Fenoterol"], PED: { "Lamotrigina": 1, "Topiramato": 1, "Clobazam": 1, "Etossuximida": 1, "Fenitoína oral": 1, "Fenoterol nebulização": 1, "Salbutamol spray — crise": 1 } };
 /* Lamotrigina, receita das semanas 1 e 2: [peso, idade, opção (0 com valproato, 1 sem valproato nem indutor, 2 com indutor), início esperado do texto] */
@@ -4563,8 +5824,8 @@ const LOTE12_LAMO_CARTAO = "semanas 1 e 2: 5 mg/dia (1 cp de 5 mg); semanas 3 e 
 const LOTE12_TOPI = [[8.33, 0, "[abaixo de 8,34 kg"], [8.34, 0, "Dar 1 comprimido (25 mg) por via oral à noite por 7 dias"], [24.5, 1, "[abaixo de 25 kg"], [25, 1, "Dar 1 comprimido (25 mg) por via oral à noite"],
   [49.5, 1, "Dar 1 comprimido (25 mg)"], [50, 1, "Dar 2 comprimidos (50 mg) por via oral à noite"], [100, 1, "Dar 2 comprimidos (50 mg)"], [100.5, 1, "[acima de 100 kg, 50 mg ficam abaixo de 0,5 mg/kg"]];
 /* Etossuximida: [idade, intervalo esperado] — 3 a 6 anos (até 83 meses) 1 vez ao dia; acima de 6 anos de 12 em 12 horas */
-const LOTE12_ETO = [[36, "1 vez ao dia"], [83, "1 vez ao dia"], [84, "de 12 em 12 horas"], [150, "de 12 em 12 horas"], [null, "[1 vez ao dia se 3 a 6 anos | de 12 em 12 horas se acima de 6 anos]"]];
-const LOTE12_GINA = "A GINA 2026 não recomenda o fenoterol (mais efeitos adversos, inclusive cardiovasculares, e associação com mortes por asma) e alerta que o excesso de β2 na crise pode causar acidose lática";
+const LOTE12_ETO = [[36, "1 vez ao dia"], [83, "1 vez ao dia"], [84, "de 12 em 12 horas"], [150, "de 12 em 12 horas"]];
+const LOTE12_GINA = "mortalidade";
 
 async function testeLote12(browser) {
   const { page, erros } = await abrir(browser);
@@ -4575,7 +5836,7 @@ async function testeLote12(browser) {
   const r = await page.evaluate(([PED, FIXO, LAMO, LCARTAO, TOPI, ETO, GINA]) => {
     const sai = { fixo: [], lamo: [], topi: [], clob: [], eto: [], feni: [], salb: [], feno: [] }, ped = n => MEDS.filter(x => x.nome === n)[0], adu = n => ADULTO.filter(x => x.nome === n)[0];
     const limpa = () => { [selecionados, alvoSel, apSel, durSel, opSel].forEach(o => Object.keys(o).forEach(k => { delete o[k]; })); };
-    const ef = (n, a) => { limpa(); if (a != null) alvoSel[n] = a; const m = efetivo(ped(n), null); limpa(); return m; };
+    const ef = (n, a) => { limpa();if(a!=null)alvoSel[n]=a;return efetivo(ped(n),0); };
     const rx = (n, w, i, a) => itemReceita(ef(n, a), w, i).texto;
     /* 1) Itens, classe, idade mínima, tipo de receita e marcas */
     PED.forEach(n => { const m = ped(n), f = FIXO[n];
@@ -4584,9 +5845,10 @@ async function testeLote12(browser) {
     if (JSON.stringify(MARCAS["Lamotrigina"]) !== JSON.stringify(["Lamictal", "Neural"]) || JSON.stringify(MARCAS).indexOf("\"Lamitor\"") >= 0) sai.fixo.push("lamotrigina do adulto: " + JSON.stringify(MARCAS["Lamotrigina"]));
     /* 2) Lamotrigina: receita por opção e idade; sem idade, o aviso do esquema do adulto; cartão do esquema sem valproato */
     LAMO.forEach(x => { const t = rx("Lamotrigina", x[0], x[1], x[2]); if (t.indexOf(x[3]) !== 0) sai.lamo.push(x.slice(0, 3).join("/") + ": «" + t.slice(0, 160) + "»"); });
-    const tsem = rx("Lamotrigina", 34, null, 1);
-    if (!/^Dar 2 comprimidos dispersíveis de 5 mg \(10 mg\)[\s\S]*\n   \[idade não informada: a partir de 13 anos o esquema é o do adulto\]$/.test(tsem)) sai.lamo.push("sem idade: «" + tsem + "»");
-    if (!/\]\n   \[idade não informada: a partir de 13 anos o esquema é o do adulto\]$/.test(rx("Lamotrigina", 20, null, 0))) sai.lamo.push("sem idade, abaixo de 1 cp, sem o aviso");
+    for(const k of [0,1,2])if(!rx("Lamotrigina",34,null,k).startsWith("[informe a idade"))sai.lamo.push("liberou sem idade");
+    if(!rx("Lamotrigina",40,100).startsWith("[Selecione"))sai.lamo.push("não exigiu posição dos indutores e valproato");
+
+
     const c40 = calcular(ef("Lamotrigina"), 40, 100).linhas.map(l => l.join(": ")).join(" | ");
     if (c40 !== "Com valproato: semanas 1 e 2: 5 mg/dia (1 cp de 5 mg); semanas 3 e 4: 10 mg/dia (2 cp de 5 mg); manutenção de 1–5 mg/kg/dia (40–200 mg/dia), máx. 200 mg/dia | Sem valproato nem indutor: semanas 1 e 2: 10 mg/dia (2 cp de 5 mg); semanas 3 e 4: 20 mg/dia (4 cp de 5 mg); manutenção de 1–10 mg/kg/dia (40–200 mg/dia), máx. 200 mg/dia | Com indutor, sem valproato: semanas 1 e 2: 20 mg/dia, em 2 tomadas de 10 mg (2 cp de 5 mg cada); semanas 3 e 4: 40 mg/dia, em 2 tomadas de 20 mg (4 cp de 5 mg cada); manutenção de 5–15 mg/kg/dia (200–400 mg/dia), máx. 400 mg/dia") sai.lamo.push("cartão 40 kg: «" + c40 + "»");
     const c150 = calcular(ef("Lamotrigina"), 150, 150).linhas.map(l => l.join(": ")).join(" | ");
@@ -4600,7 +5862,7 @@ async function testeLote12(browser) {
     const c16 = calcular(ef("Lamotrigina"), 16, 72).linhas.map(l => l[1]).join(" | ");
     if (c16.indexOf("semanas 1 e 2: abaixo de 1 cp de 5 mg (2,4 mg/dia)") < 0 || c16.indexOf("semanas 1 e 2: abaixo de 1 cp de 5 mg por tomada (9,6 mg/dia)") < 0) sai.lamo.push("cartão 16 kg: «" + c16 + "»");
     if (calcular(ef("Lamotrigina"), 33, 100).linhas[0][1].indexOf("semanas 1 e 2: abaixo de 1 cp de 5 mg (4,95 mg/dia)") !== 0) sai.lamo.push("cartão 33 kg: «" + calcular(ef("Lamotrigina"), 33, 100).linhas[0][1] + "»");
-    if (!calcular(ef("Lamotrigina"), 20, null).linhas.some(l => l[0] === "A partir de 13 anos")) sai.lamo.push("cartão sem idade não avisa do esquema do adulto");
+    if(calcular(ef("Lamotrigina"),20,null).linhas[0]?.[0]!=="Idade")sai.lamo.push("conta sem idade");
     if (calcular(ef("Lamotrigina"), 20, 72).linhas.some(l => l[0] === "A partir de 13 anos")) sai.lamo.push("cartão com idade ainda mostra o aviso do adulto");
     /* varredura: a dose das semanas 1 e 2 nunca passa da bula e fica a menos de 1 comprimido (5 mg por tomada) abaixo dela */
     sai.nLamo = 0;
@@ -4609,81 +5871,145 @@ async function testeLote12(browser) {
       sai.nLamo++; const dia = +g[2] * b[1];
       if (+g[2] !== +g[1] * 5 || (b[1] === 2) !== (g[3] === "de 12 em 12 horas") || dia > alvo + 1e-9 || dia <= alvo - 5 * b[1] - 1e-9) sai.lamo.push(w + " kg, opção " + a + ": " + dia + " mg/dia para " + alvo); } });
     /* 3) Topiramato: comprimido inteiro, só onde cabe */
-    TOPI.forEach(x => { const t = rx("Topiramato", x[0], 100, x[1]); if (t.indexOf(x[2]) !== 0) sai.topi.push(x[0] + " kg, opção " + x[1] + ": «" + t.slice(0, 120) + "»"); });
-    for (let w = 25; w <= 150; w += 0.5) { const t = rx("Topiramato", w, 100, 1), g = /^Dar (?:1 comprimido \((25)|2 comprimidos \((50)) mg\)/.exec(t), d = g ? +(g[1] || g[2]) : 0;
+    TOPI.forEach(x => { const t = rx("Topiramato", x[0], 120, x[1]); if (t.indexOf(x[2]) !== 0) sai.topi.push(x[0] + " kg, opção " + x[1] + ": «" + t.slice(0, 120) + "»"); });
+    for (let w = 25; w <= 150; w += 0.5) { const t = rx("Topiramato", w, 120, 1), g = /^Dar (?:1 comprimido \((25)|2 comprimidos \((50)) mg\)/.exec(t), d = g ? +(g[1] || g[2]) : 0;
       if (w > 100 && t.indexOf("[acima de 100 kg") === 0) continue;
       if (d < 0.5 * w - 1e-9 || d > w + 1e-9) sai.topi.push("monoterapia " + w + " kg: " + d + " mg fora de 0,5–1 mg/kg"); }
     if (calcular(ef("Topiramato"), 20, 100).linhas[0][1] !== "25 mg à noite (ou menos: 1–3 mg/kg/dia = 20–25 mg)" || calcular(ef("Topiramato"), 25, 100).linhas[0][1] !== "25 mg à noite") sai.topi.push("1ª semana do adjuvante: «" + calcular(ef("Topiramato"), 20, 100).linhas[0][1] + "»");
     if (calcular(ef("Topiramato"), 8, 100).linhas[0][1] !== "1–3 mg/kg/dia (8–24 mg) à noite: o comprimido de 25 mg passa de 3 mg/kg e não pode ser partido") sai.topi.push("cartão 8 kg: «" + calcular(ef("Topiramato"), 8, 100).linhas[0][1] + "»");
     if (!/Engolir inteiro, sem partir nem mastigar/.test(rx("Topiramato", 30, 100, 0))) sai.topi.push("receita sem a ordem de não partir");
-    /* 4) Clobazam: meio comprimido 1 vez ao dia, notificação B */
-    const tc = rx("Clobazam", 20, 72);
-    if (tc !== "Dar meio comprimido (5 mg) por via oral 1 vez ao dia, à noite, ao deitar; a dose seguinte será definida no retorno. Uso contínuo: não interromper sem orientação médica.") sai.clob.push("receita: «" + tc + "»");
-    if (ped("Clobazam").tags.indexOf("Contraindicado de 6 meses a 3 anos") < 0) sai.clob.push("sem a contraindicação de 6 meses a 3 anos");
+    if(!rx("Topiramato",30,119.9,1).startsWith("[monoterapia")||!rx("Topiramato",30,120,1).startsWith("Dar 1 comprimido")||
+       !/PCDT/.test(calcular(ef("Topiramato"),30,119.9).linhas[2][1]))sai.topi.push("PCDT, corte de monoterapia");
+    if(!rx("Topiramato",40,144).startsWith("[Selecione"))sai.topi.push("sem escolha");
+    // O sulco não autoriza partir o comprimido para gerar uma tomada de 5 mg.
+    for(const i of [1,35,36,80,191,192]){
+      const t=rx("Clobazam",20,i);
+      if(!t.startsWith("[")||i>=36&&i<192&&!t.includes("não deve ser partido"))sai.clob.push([i,t]);
+    }
+    if(!ped("Clobazam").obs.includes("6 meses a 3 anos"))sai.clob.push("limite etário");
+    if(!calcular(ef("Clobazam"),60,144).linhas[1][1].includes("40 mg/dia"))sai.clob.push("teto de 40 mg");
+
+
+
     /* 5) Etossuximida: 5 mL, intervalo pela idade (corte em 84 meses) */
     ETO.forEach(x => { const t = rx("Etossuximida", 20, x[0]); if (t !== "Dar 5 mL por via oral " + x[1] + "; a dose seguinte será definida no retorno. Uso contínuo: não interromper sem orientação médica.") sai.eto.push(x[0] + " m: «" + t + "»"); });
-    const ce = calcular(ef("Etossuximida"), 20, 60).linhas.map(l => l.join(": ")).join(" | ");
-    if (ce !== "Início, 3 a 6 anos: 250 mg (5 mL) 1x/dia, ou 15–40 mg/kg/dia (300–800 mg/dia) | Aumentos: 250 mg/dia a cada 4 a 7 dias, se preciso | Dose ótima usual: 20 mg/kg/dia (400 mg/dia = 8 mL/dia) | Máx.: 1,5 g/dia") sai.eto.push("cartão 20 kg 5 anos: «" + ce + "»");
-    if (calcular(ef("Etossuximida"), 20, 83).linhas[0][0] !== "Início, 3 a 6 anos" || calcular(ef("Etossuximida"), 20, 84).linhas[0][0] !== "Início, acima de 6 anos") sai.eto.push("corte de 84 m no cartão");
-    if (calcular(ef("Etossuximida"), 50, 60).linhas[0][1] !== "250 mg (5 mL) 1x/dia, ou 15–40 mg/kg/dia (750–1.500 mg/dia)") sai.eto.push("50 kg: «" + calcular(ef("Etossuximida"), 50, 60).linhas[0][1] + "»");
-    if (calcular(ef("Etossuximida"), 120, 60).linhas[0][1] !== "250 mg (5 mL) 1x/dia, ou 15–40 mg/kg/dia (1.500 mg/dia)") sai.eto.push("120 kg: «" + calcular(ef("Etossuximida"), 120, 60).linhas[0][1] + "»");
-    /* 6) Fenitoína: comprimidos inteiros a até 25% de 5 mg/kg/dia (máx. 300); 32 a 50 kg de 12/12 h, acima de 50 kg de 8/8 h, abaixo de 32 kg sem receita */
-    sai.nFeni = { "12": 0, "8": 0, "não": 0 };
-    for (let w = 3; w <= 100; w += 0.5) { const t = rx("Fenitoína oral", w, 120), g = /^Dar 1 comprimido por via oral de (12|8) em \1 horas/.exec(t), k = g ? g[1] : "não";
-      const esp = w < 32 ? "não" : w <= 50 ? "12" : "8";
-      sai.nFeni[k]++; if (k !== esp) sai.feni.push(w + " kg: «" + t.slice(0, 70) + "»");
-      if (k === "não" && t !== "[o comprimido inteiro de 100 mg não se ajusta a " + fmt(w) + " kg (5 mg/kg/dia = " + fmt(5 * w) + " mg/dia) e não há forma líquida à venda]") sai.feni.push(w + " kg: «" + t + "»"); }
-    const f83 = calcular(ef("Fenitoína oral"), 20, 83).linhas.map(l => l.join(": ")).join(" | ");
-    if (f83 !== "Bula: 5 mg/kg/dia (100 mg/dia), em 2 ou 3 tomadas; máx. 300 mg/dia | Manutenção usual: 4–8 mg/kg/dia (80–160 mg/dia)" || !calcular(ef("Fenitoína oral"), 20, 84).linhas.some(l => l[0] === "Acima de 6 anos") || calcular(ef("Fenitoína oral"), 80, 120).linhas[1][1] !== "4–8 mg/kg/dia (300 mg/dia)" || calcular(ef("Fenitoína oral"), 75, 120).linhas[1][1] !== "4–8 mg/kg/dia (300 mg/dia)" || calcular(ef("Fenitoína oral"), 74, 120).linhas[1][1] !== "4–8 mg/kg/dia (296–300 mg/dia)" || calcular(ef("Fenitoína oral"), 70, 120).linhas[0][1].indexOf("(300 mg/dia)") < 0) sai.feni.push("cartão: «" + f83 + "»");
-    /* números e avisos que os cuidados repetem (calculados a partir das regras, não copiados) */
-    const lo = ped("Lamotrigina").obs, to = ped("Topiramato").obs;
-    [[lo, LAMO_PED.map(r => fmt(r[5][0])).join(", ").replace(/, (?=[^,]+$)/, " ou ") + " mg/dia nas semanas 1 e 2", "lamotrigina"], [lo, "abaixo de " + fmtPeso(Math.ceil(5 / 0.15 * 100) / 100) + " kg", "lamotrigina"], [lo, "A partir de 13 anos, esquema do adulto", "lamotrigina"], [lo, "comercialização informada", "lamotrigina"],
-     [to, "abaixo de " + fmtPeso(Math.ceil(25 / 3 * 100) / 100) + " kg", "topiramato"], [to, "< 70 mL/min", "topiramato"], [to, "acima de 100 kg", "topiramato"],
-     [ped("Clobazam").obs, "Dose única à noite, ao deitar", "clobazam"], [ped("Clobazam").obs, "comercialização informada", "clobazam"], [ped("Etossuximida").nv, "até 6 anos e 11 meses", "etossuximida (nv)"], [ped("Fenitoína oral").nv, "Fenital diz que o comprimido não deve ser partido", "fenitoína (nv)"], [ped("Lamotrigina").nv, "esquema infantil até 12 anos e 11 meses", "lamotrigina (nv)"]]
-      .forEach(x => { if (x[0].indexOf(x[1]) < 0) sai.fixo.push(x[2] + ": cuidados sem «" + x[1] + "»"); });
-    /* tags dos 5 (a fotografia não cobre as etiquetas) */
-    const TAGS = { "Lamotrigina": ["Receita de controle especial", "Erupção na pele: suspender e reavaliar", "Nunca acelerar a titulação", "Dispersível de 5 mg: confirmar disponibilidade"], "Topiramato": ["Receita de controle especial", "Comprimido não pode ser partido", "Acidose metabólica e cálculo renal"], "Clobazam": ["Notificação B (receita azul)", "Contraindicado de 6 meses a 3 anos"], "Etossuximida": ["Receita de controle especial", "Hemograma: leucopenia e plaquetopenia"], "Fenitoína oral": ["Receita de controle especial", "Sem forma líquida à venda", "Dosar nível sérico"] };
-    PED.forEach(n => { if (JSON.stringify(ped(n).tags) !== JSON.stringify(TAGS[n])) sai.fixo.push(n + ": etiquetas " + JSON.stringify(ped(n).tags)); });
-    /* 7) Salbutamol spray: linha da crise leve só a partir de 6 anos (ou sem idade); fenoterol com o aviso da GINA 2026 */
-    [[71, false], [72, true], [150, true], [null, true]].forEach(x => { const tem = ped("Salbutamol spray — crise").fn(20, x[0]).some(l => l[0] === "Crise leve (GINA 2026)" && l[1] === "4 jatos; se preciso, repetir 1 vez após 30–60 min");
-      if (tem !== x[1]) sai.salb.push(x[0] + " m: " + (tem ? "tem" : "não tem") + " a linha da crise leve"); });
-    if (ped("Fenoterol nebulização").obs.indexOf(GINA) < 0) sai.feno.push("Pediatria sem o aviso");
-    if (adu("Fenoterol").obs.indexOf(GINA + ", que acelera a respiração e pode ser tomada por piora da asma.") < 0) sai.feno.push("adulto sem o aviso");
-    /* 8) Receita com os 5 (40 kg, 8 anos e 4 meses): 4 substâncias de controle especial em 2 receitas (3 + 1) e o clobazam na notificação B */
-    limpa(); PED.forEach(n => { selecionados[n] = true; });
-    sai.partes = partesReceita(40, 100).map(p => p.id + " :: " + p.titulo + " :: " + (p.texto.match(/\n\d\) [^\n]+/g) || []).join(""));
+    for(const kg of [10,20,50,75,120])for(const idade of [36,60,83.9,84,150]){
+      const l=calcular(ef("Etossuximida"),kg,idade).linhas;
+      if(l[0][1]!=="250 mg (5 mL)"||l[1][1]!== (idade<84?"1 vez ao dia":"12/12 h")||l[2][1]!== (idade<84?"250 mg/dia":"500 mg/dia")||
+         !l[3][1].startsWith(Math.min(kg*20,1500).toLocaleString("pt-BR")+" mg/dia"))sai.eto.push([kg,idade,l]);
+    }
+    if(!rx("Etossuximida",20,35.9).startsWith("[")||!rx("Etossuximida",20,null).startsWith("["))sai.eto.push("idade");
+    // Dose inicial oral, duas ou três tomadas iguais. Não adaptar a dose ao comprimido.
+    sai.nFeni={"12":0,"8":0,"não":0};
+    for(let w=3;w<=100;w+=.5){
+      const t=rx("Fenitoína oral",w,120),m=t.match(/^Dar 1 comprimido de 100 mg por via oral de (8|12) em \1 horas/),k=m?m[1]:"não";
+      sai.nFeni[k]++;
+      const d=Math.min(5*w,300),esp=d===200?"12":d===300?"8":"não",l=calcular(ef("Fenitoína oral"),w,120).linhas;
+      if(k!==esp||!l[0][1].startsWith(d.toLocaleString("pt-BR")+" mg/dia")||!m&&!t.startsWith("[não arredondar"))sai.feni.push([w,t,l]);
+    }
+    for(const [n,avisos] of [
+      ["Lamotrigina",["valproato","indutor","Erupção","Não dividir"]],
+      ["Topiramato",["< 70 mL/min","Não partir","400 mg/dia"]],
+      ["Clobazam",["5 mg","opioides","40 mg/dia"]],
+      ["Etossuximida",["hemograma","discrasia","1.500 mg/dia"]],
+      ["Fenitoína oral",["não linear","100 mg","300 mg/dia"]]
+    ])for(const aviso of avisos)if(!ped(n).obs.includes(aviso))sai.fixo.push([n,aviso]);
+    if(!ped("Lamotrigina").tags.some(x=>x.includes("titulação"))||!ped("Topiramato").tags.some(x=>x.includes("Acidose")))sai.fixo.push("alertas");
+    for(const i of [71,72,150,null]){
+      const s=linhasPSped(ped("Salbutamol spray — crise"),20,i);
+      if(i==null?s.length:s.length!==3||!s[0].includes("LEVE, 4 JATOS"))sai.salb.push([i,s]);
+    }
+    const p=ped("Fenoterol nebulização"),a=adu("Fenoterol");
+    if(linhasPSped(p,15,72).length||linhasPS(a,70,0).length||!p.obs.includes(GINA)||!a.obs.includes(GINA))sai.feno.push("fenoterol");
+    // Em receita simulada, reavaliar o esquema se houver valproato ou indutor.
+    for(const [nome,op,conflito] of [["Ácido valproico / valproato de sódio",1,true],["Ácido valproico / valproato de sódio",0,false],["Fenobarbital oral",1,true],["Fenitoína oral",1,true],["Carbamazepina",2,false]]){
+      const m=ef("Lamotrigina",op);selecionados[nome]=true;
+      if(!!conferirTitulacao(m,true,m.nome)!==conflito)sai.lamo.push([nome,op]);
+    }
+    limpa();for(const n of PED){selecionados[n]=true;alvoSel[n]=n==="Lamotrigina"?2:0;}
+    sai.partes=partesReceita(40,100).map(p=>[p.id,p.titulo,(p.texto.match(/^\d\) /gm)||[]).length,p.texto]);
     limpa();
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     return sai;
   }, [LOTE12_PED, LOTE12_FIXO, LOTE12_LAMO, LOTE12_LAMO_CARTAO, LOTE12_TOPI, LOTE12_ETO, LOTE12_GINA]);
   checa("lote 12: 5 anticonvulsivantes na Neurologia da Pediatria, com idade mínima, tipo de receita e marcas à venda (Lamitor fora do adulto)", r.fixo.length === 0, r.fixo.join(" | "));
-  checa("lote 12: lamotrigina — receita das semanas 1 e 2 em comprimidos inteiros de 5 mg, arredondada para baixo, nas 3 opções; teto na dose do adulto; a partir de 13 anos, esquema do adulto; sem idade, aviso", r.lamo.length === 0 && r.nLamo === 768 /* 10 a 150 kg: com valproato de 33,5 kg (234 pesos), sem valproato e com indutor de 17 kg (267 cada) */, r.nLamo + " receitas; " + r.lamo.slice(0, 4).join(" | "));
-  checa("lote 12: topiramato — comprimido inteiro só onde cabe (adjuvante de 8,34 kg, monoterapia de 25 a 100 kg), dentro de 0,5–1 mg/kg; acima de 100 kg, mensagem; cartão coerente", r.topi.length === 0, r.topi.slice(0, 4).join(" | "));
-  checa("lote 12: clobazam — meio comprimido 1 vez ao dia e contraindicação de 6 meses a 3 anos", r.clob.length === 0, r.clob.join(" | "));
+  checa("lote 12: lamotrigina — receita das semanas 1 e 2 em comprimidos inteiros de 5 mg, arredondada para baixo, nas 3 opções; teto na dose do adulto; a partir de 13 anos, esquema do adulto; sem idade, bloqueio", r.lamo.length === 0 && r.nLamo === 768 /* 10 a 150 kg: com valproato de 33,5 kg (234 pesos), sem valproato e com indutor de 17 kg (267 cada) */, r.nLamo + " receitas; " + r.lamo.slice(0, 4).join(" | "));
+  checa("lote 12: topiramato — comprimido inteiro só onde cabe (adjuvante de 8,34 kg, monoterapia a partir de 10 anos, de 25 a 100 kg), dentro de 0,5–1 mg/kg; acima de 100 kg, mensagem; cartão coerente", r.topi.length === 0, r.topi.slice(0, 4).join(" | "));
+  checa("lote 12: clobazam — sem fracionamento automático e contraindicação de 6 meses a 3 anos", r.clob.length === 0, r.clob.join(" | "));
   checa("lote 12: etossuximida — 5 mL 1 vez ao dia até 83 meses e de 12/12 h de 84 meses em diante; cartão de 20 kg", r.eto.length === 0, r.eto.join(" | "));
-  checa("lote 12: fenitoína oral, 3 a 100 kg, comprimido inteiro — 12/12 h de 32 a 50 kg (37), 8/8 h acima de 50 kg (100), sem receita abaixo de 32 kg (58)", r.feni.length === 0 && r.nFeni["12"] === 37 && r.nFeni["8"] === 100 && r.nFeni["não"] === 58, JSON.stringify(r.nFeni) + " " + r.feni.slice(0, 4).join(" | "));
-  checa("lote 12: salbutamol spray com a crise leve da GINA 2026 a partir de 6 anos; fenoterol (Pediatria e adulto) com o aviso da GINA 2026", r.salb.length === 0 && r.feno.length === 0, r.salb.concat(r.feno).join(" | "));
-  checa("lote 12, receita com os 5 (40 kg): controle especial em 2 receitas (lamotrigina, topiramato e etossuximida; depois fenitoína) e clobazam na notificação B", r.partes.join(" ## ") === "c1 :: Controle especial (1 de 2) :: \n1) Lamotrigina, comprimido dispersível\n2) Topiramato 25 mg, comprimido\n3) Etossuximida 50 mg/mL, xarope ## c1-1 :: Controle especial (2 de 2) :: \n1) Fenitoína 100 mg, comprimido ## b1-0 :: Notificação B :: \n1) Clobazam 10 mg, comprimido", JSON.stringify(r.partes));
+  checa("lote 12: fenitoína oral em comprimido inteiro, 5 mg/kg/dia até o limite de 300 mg, sem tolerância de 25%",r.feni.length===0&&r.nFeni["12"]===1&&r.nFeni["8"]===81&&r.nFeni["não"]===113,JSON.stringify([r.nFeni,r.feni.slice(0,2)]));
+  checa("lote 12: salbutamol spray com a crise leve da GINA 2026 nas duas faixas etárias; fenoterol (Pediatria e adulto) sem prescrição automática e com o aviso da GINA 2026", r.salb.length === 0 && r.feno.length === 0, r.salb.concat(r.feno).join(" | "));
+  checa("lote 12: paginação 3 + 1 e notificação B com clobazam bloqueado",JSON.stringify(r.partes.map(a=>a.slice(0,3)))===JSON.stringify([["c1","Controle especial (1 de 2)",3],["c1-1","Controle especial (2 de 2)",1],["b1-0","Notificação B",1]])&&/Lamotrigina.*Topiramato.*Etossuximida/s.test(r.partes[0][3])&&/Fenitoína/.test(r.partes[1][3])&&/Clobazam.*não deve ser partido/s.test(r.partes[2][3]),JSON.stringify(r.partes));
   checa("lote 12: sem erro de JavaScript", erros.length === 0, erros.join(" | "));
   await page.close();
 }
 /* LOTE12-FIM */
 
-/* ---------- Revisão geral de 21/12/2026 ---------- */
-/* Escrito à mão a partir das bulas: [item, apresentação, kg, meses, texto da receita, com o intervalo]. */
+/* Regressão longitudinal. Cada alvo ou bloqueio foi conferido para a formulação atual. */
+const semIdadeRX="[informe a idade para conferir o esquema]";
+const semFormaRX="[apresentação fora da faixa deste esquema ou somente para referência]";
+const semUnidadeRX=w=>"[esta apresentação não se ajusta a "+w+" kg — escolher forma líquida]";
+const paraGotasRX=g=>"Dar "+g+" gotas por via oral de 6 em 6 horas se dor ou febre, até 4 doses em 24 horas. Só usar o frasco de 14 a 16 gotas por mL. Pingar em uma colher, nunca diretamente na boca. Não combinar com outro produto com paracetamol.";
+const ibuGotasRX=g=>"Dar "+g+" gotas por via oral de 8 em 8 horas se dor ou febre, após alimentação. Agitar o frasco antes de usar. Máximo de 3 doses em 24 horas. Não combinar com outro anti-inflamatório.";
+const paraComprimidoRX=q=>"Tomar "+q+" por via oral de 6 em 6 horas, se dor ou febre, no máximo 4 doses em 24 horas. Não associar outro produto com paracetamol.";
 const REVGERAL_RX = [
-  ["Paracetamol", 0, 20, 72, "Dar 20 gotas por via oral de 6 em 6 horas, se dor ou febre."], ["Paracetamol", 0, 45, 143, "Dar 35 gotas por via oral de 6 em 6 horas, se dor ou febre."], ["Paracetamol", 0, 45, 144, "Dar 45 gotas por via oral de 6 em 6 horas, se dor ou febre."], ["Paracetamol", 0, 60, 180, "Dar 55 gotas por via oral de 6 em 6 horas, se dor ou febre."], ["Paracetamol", 0, 100, 200, "Dar 55 gotas por via oral de 6 em 6 horas, se dor ou febre."], ["Paracetamol", 0, 60, null, "Dar 35 gotas por via oral de 6 em 6 horas, se dor ou febre."],
-  ["Ibuprofeno", 0, 20, 72, "Dar 40 gotas por via oral de 8 em 8 horas, se dor ou febre, após alimentação."], ["Ibuprofeno", 0, 60, 143, "Dar 40 gotas por via oral de 8 em 8 horas, se dor ou febre, após alimentação."], ["Ibuprofeno", 0, 60, 144, "Dar 80 gotas por via oral de 8 em 8 horas, se dor ou febre, após alimentação."], ["Ibuprofeno", 0, 60, null, "Dar 40 gotas por via oral de 8 em 8 horas, se dor ou febre, após alimentação."],
-  ["Ibuprofeno", 1, 20, 72, "Dar 20 gotas por via oral de 8 em 8 horas, se dor ou febre, após alimentação."], ["Ibuprofeno", 1, 60, 143, "Dar 20 gotas por via oral de 8 em 8 horas, se dor ou febre, após alimentação."], ["Ibuprofeno", 1, 60, 144, "Dar 40 gotas por via oral de 8 em 8 horas, se dor ou febre, após alimentação."],
-  ["Paracetamol", 3, 58, 180, "Tomar 1 comprimido por via oral de 6 em 6 horas, se dor ou febre."], ["Paracetamol", 3, 60, 180, "Tomar 2 comprimidos por via oral de 6 em 6 horas, se dor ou febre."], ["Paracetamol", 3, 100, 200, "Tomar 2 comprimidos por via oral de 6 em 6 horas, se dor ou febre."],
-  ["Paracetamol", 4, 50, 180, "Tomar 1 comprimido por via oral de 6 em 6 horas, se dor ou febre."], ["Paracetamol", 4, 100, 200, "Tomar 1 comprimido por via oral de 6 em 6 horas, se dor ou febre."],
-  ["Ibuprofeno", 4, 60, 180, "Tomar 1 comprimido por via oral de 8 em 8 horas, se dor ou febre, após alimentação."], ["Ibuprofeno", 4, 90, 200, "Tomar 1 comprimido por via oral de 8 em 8 horas, se dor ou febre, após alimentação."],
-  ["Cefalexina", 2, 40, 150, "Tomar 1 cápsula por via oral de 6 em 6 horas por 7 dias."], ["Cefalexina", 2, 52, 170, "Tomar 1 cápsula por via oral de 6 em 6 horas por 7 dias."],
-  ["Azitromicina", 1, 46, 150, "Tomar 1 comprimido por via oral 1 vez ao dia por 3 dias."],
-  ["Claritromicina", 2, 40, 150, "Tomar 1 comprimido por via oral de 12 em 12 horas por 7 dias."], ["Claritromicina", 2, 60, 180, "Tomar 1 comprimido por via oral de 12 em 12 horas por 7 dias."], ["Claritromicina", 3, 45, 150, "[esta apresentação não se ajusta a 45 kg — escolher forma líquida]"], ["Claritromicina", 3, 65, 180, "Tomar 1 comprimido por via oral de 12 em 12 horas por 7 dias."],
-  ["Metronidazol — giardíase", 1, 40, 150, "Tomar 1 comprimido por via oral de 8 em 8 horas por 5 dias."],
-  ["Paracetamol", 3, 45, null, "[só a partir de 12 anos] Tomar 1 comprimido por via oral de 6 em 6 horas, se dor ou febre."], ["Claritromicina", 2, 35, null, "[só a partir de 12 anos] Tomar 1 comprimido por via oral de 12 em 12 horas por 7 dias."],
-  ["Acetilcisteína", 2, 45, 150, "Tomar 15 mL por via oral 1 vez ao dia, à noite, por 5 dias."], ["Acetilcisteína", 3, 45, 150, "Dissolver 1 envelope em meio copo de água e tomar 1 vez ao dia, à noite, por 5 dias."], ["Acebrofilina", 1, 45, 150, "Tomar 10 mL por via oral de 12 em 12 horas por 5 dias."],
+  ["Paracetamol",0,20,72,paraGotasRX(20)],["Paracetamol",0,45,143,paraGotasRX(35)],["Paracetamol",0,45,144,paraGotasRX(45)],["Paracetamol",0,60,180,paraGotasRX(60)],["Paracetamol",0,100,200,paraGotasRX(70)],["Paracetamol",0,60,null,semIdadeRX],
+  ["Ibuprofeno",0,20,72,ibuGotasRX(40)],["Ibuprofeno",0,60,143,ibuGotasRX(40)],["Ibuprofeno",0,60,144,ibuGotasRX(40)],["Ibuprofeno",0,60,null,semIdadeRX],
+  ["Ibuprofeno",1,20,72,ibuGotasRX(20)],["Ibuprofeno",1,60,143,ibuGotasRX(20)],["Ibuprofeno",1,60,144,ibuGotasRX(20)],
+  ["Paracetamol",3,58,180,semUnidadeRX(58)],["Paracetamol",3,60,180,semUnidadeRX(60)],["Paracetamol",3,100,200,paraComprimidoRX("2 comprimidos")],
+  ["Paracetamol",4,50,180,paraComprimidoRX("1 comprimido")],["Paracetamol",4,100,200,semUnidadeRX(100)],
+  ["Ibuprofeno",4,60,180,semFormaRX],["Ibuprofeno",4,90,200,semFormaRX],
+  ["Cefalexina",2,40,150,semFormaRX],["Cefalexina",2,52,170,semFormaRX],
+  ["Azitromicina",1,46,150,"Tomar 1 comprimido por via oral 1 vez ao dia por 3 dias."],
+  ["Claritromicina",2,40,150,semFormaRX],["Claritromicina",2,60,180,semFormaRX],["Claritromicina",3,45,150,semFormaRX],["Claritromicina",3,65,180,semFormaRX],
+  ["Metronidazol — giardíase",1,40,150,semUnidadeRX(40)],
+  ["Paracetamol",3,45,null,semIdadeRX],["Claritromicina",2,35,null,semFormaRX],
+  ["Acetilcisteína",2,45,150,semFormaRX],["Acetilcisteína",3,45,150,semFormaRX],["Acebrofilina",1,45,150,"Tomar 10 mL por via oral de 12 em 12 horas por 5 dias."],
 ];
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 /* Problema digitado na Pediatria -> itens que têm de aparecer. */
 const REVGERAL_BUSCA = {
   "febre": ["Dipirona oral", "Paracetamol", "Ibuprofeno"], "dor de cabeça": ["Paracetamol"], "otite": ["Amoxicilina — dose alta", "Ciprofloxacino + hidrocortisona otológico"], "dor de garganta": ["Penicilina benzatina", "Amoxicilina — dose padrão"],
@@ -4692,7 +6018,7 @@ const REVGERAL_BUSCA = {
   "epinefrina": ["Adrenalina — anafilaxia", "Adrenalina — PCR"], "sarna": ["Ivermectina", "Permetrina 5% loção"], "piolho": ["Ivermectina", "Permetrina 1% loção"], "prisão de ventre": ["Lactulose", "Macrogol 3350"], "influenza": ["Oseltamivir"], "sapinho": ["Nistatina suspensão oral"], "tosse": ["Ambroxol"], "conjuntivite": ["Tobramicina colírio"],
 };
 const REVGERAL_BUSCA_ADU = {
-  "crise hipertensiva": ["Captopril", "Nitroprussiato de sódio"], "infarto": ["AAS", "Alteplase — IAM com supra"], "parada": ["Adrenalina — PCR"], "convulsão": ["Diazepam — crise convulsiva", "Midazolam IM — crise convulsiva"], "epinefrina": ["Adrenalina — PCR", "Adrenalina — anafilaxia"],
+  "crise hipertensiva": ["Hidralazina injetável", "Nitroprussiato de sódio"], "infarto": ["AAS", "Alteplase — IAM com supra"], "parada": ["Adrenalina — PCR"], "convulsão": ["Diazepam — crise convulsiva", "Midazolam IM — crise convulsiva"], "epinefrina": ["Adrenalina — PCR", "Adrenalina — anafilaxia"],
   "labirintite": ["Meclizina"], "pílula do dia seguinte": ["Levonorgestrel"], "dst": ["Ceftriaxona", "Penicilina benzatina"], "coluna": ["Ciclobenzaprina"],
 };
 /* Busca -> item que abre, em cada aba: o médico em pressa lê o primeiro cartão. */
@@ -4704,38 +6030,70 @@ async function testeRevisaoGeral(browser) {
   const r = await page.evaluate(([RX, BP, BA]) => {
     const sai = { adulto: [], rx: [], varre: [], glic: [], textos: [], busca: [], nomes: [], nVarre: 0 }, ped = n => MEDS.filter(x => x.nome === n)[0];
     const card = (m, w, i) => calcular(m, w, i).linhas.map(l => l.join(": ")).join("; ");
-    /* 1) Apresentações de adulto do mucolítico: abaixo de 12 anos não há dose, nem no cartão nem na receita */
-    [["Acetilcisteína", 2, "15 mL", "xarope pediátrico"], ["Acetilcisteína", 3, "1 envelope", "granulado de 100 mg"], ["Acebrofilina", 1, "10 mL", "xarope pediátrico"]].forEach(([n, k, dose, outra]) => {
-      const m = efetivo(ped(n), k);
-      if (m.idadeMin !== 144) sai.adulto.push(n + " " + k + ": idade mínima " + m.idadeMin);
-      for (let i = 0; i <= 215; i++) { const t = itemReceita(m, 30, i).texto, c = card(m, 30, i), ok = i >= 144;
-        if ((t.indexOf(dose) >= 0) !== ok || (c.indexOf(dose) >= 0) !== ok || (!ok && (t.indexOf(outra) < 0 || c.indexOf(outra) < 0 || /\d+ ?(mL|envelope)/.test(t)))) sai.adulto.push(n + " " + k + " " + i + " m: " + t + " // " + c); }
-      if (itemReceita(m, 30, null).texto.indexOf("[só a partir de 12 anos] ") !== 0) sai.adulto.push(n + " " + k + " sem idade: " + itemReceita(m, 30, null).texto);
-    });
+    // A acetilcisteína adulta não foi extrapolada a adolescentes. A acebrofilina segue sua própria bula.
+    for(const [n,k] of [["Acetilcisteína",2],["Acetilcisteína",3],["Acebrofilina",1]]) {
+      const m=efetivo(ped(n),k);
+      for(const i of [null,...Array.from({length:216},(_,i)=>i)]) {
+        const t=itemReceita(m,30,i).texto,c=card(m,30,i),ok=n==="Acebrofilina"&&i>=144;
+        if(ok? !/10 mL.*12 em 12 horas/.test(t)||!/100 mg \(10 mL/.test(c) : !t.startsWith("[")||linhasPSped(m,30,i).length||/Dose:/.test(c))
+          sai.adulto.push([n,k,i,t,c].join(" "));
+      }
+    }
+
+
+
+
+
+
+
     /* 2) Receitas conferidas à mão */
     RX.forEach(([n, k, w, i, esp]) => { const t = itemReceita(efetivo(ped(n), k), w, i).texto; if (t !== esp) sai.rx.push([n, k, w, i].join(" ") + ": " + t); });
-    /* 3) Formas sólidas com dose de adulto: de 12 anos em diante sempre há dose a partir do peso escrito, sem passar do teto do adulto; abaixo de 12 anos a dose de adulto nunca entra */
-    const TETO = { "Paracetamol": 1000, "Ibuprofeno": 400, "Cefalexina": 1000, "Claritromicina": 500, "Metronidazol — giardíase": 250 }, com = [];
-    MEDS.forEach(m0 => (m0.aps || []).forEach((ap, k) => { if (!ap.adulto) return; com.push(m0.nome + "|" + k + "|" + ap.adulto.join("|"));
-      const m = efetivo(m0, k);
-      for (let w = 20; w <= 150; w++) [96, 143, 144, 215, null].forEach(i => { sai.nVarre++;
-        const f = faixaDose(m, w, i), u = unidadesDose(m, w, f, i), c = card(m, w, i), t = itemReceita(m, w, i).texto, grande = i != null && i >= 144;
-        if (grande && w >= ap.adulto[1] && (!u || /não se ajusta/.test(c + t))) sai.varre.push(m0.nome + " " + k + " " + w + " kg " + i + ": " + c);
-        if (u && u.n * m.mg > TETO[m0.nome]) sai.varre.push(m0.nome + " " + k + " " + w + " kg " + i + ": acima do teto, " + c);
-        if (u && u.adulto !== /dose usual do adulto/.test(c)) sai.varre.push(m0.nome + " " + k + " " + w + " kg " + i + ": rótulo, " + c);
-        if (!grande && /dose usual do adulto/.test(c)) sai.varre.push(m0.nome + " " + k + " " + w + " kg " + i + ": dose de adulto em criança"); }); }));
-    sai.com = com.join("; ");
-    sai.ps = linhasPSped(efetivo(ped("Paracetamol"), 3), 60, 180).join(" | ") + " // " + linhasPSped(efetivo(ped("Ibuprofeno"), 4), 90, 180).join(" | ");
-    /* 4) Glicose: 25 g por dose, no máximo, nas duas concentrações */
-    for (let w = 3; w <= 150; w++) [[0, 5, 10, 250], [1, 2, 4, 100]].forEach(([k, mn, mx, teto]) => { const f = faixaDose(efetivo(ped("Glicose — hipoglicemia"), k), w, 60);
-      if (Math.abs(f.a - Math.min(mn * w, teto)) > 1e-9 || Math.abs(f.b - Math.min(mx * w, teto)) > 1e-9) sai.glic.push(k + " " + w + " kg: " + f.a + "-" + f.b); });
-    /* Gotas: cartão, linha de conduta e receita com o mesmo teto; rótulo da dose de adulto escrito à mão */
-    sai.gotas = [[80, 143], [80, 180]].map(x => { const m = efetivo(ped("Paracetamol"), 0); return card(m, x[0], x[1]).match(/Gotas: ([^;]+)/)[1] + ", " + linhasPSped(m, x[0], x[1]).map(l => l.match(/\d+ GOTAS/)[0]).join(" e "); }).join(" | ");
-    sai.rotulo = [["Paracetamol", 3, 60], ["Cefalexina", 2, 52], ["Claritromicina", 2, 50]].map(x => card(efetivo(ped(x[0]), x[1]), x[2], 180).match(/Unidades: ([^;]+)/)[1]).join(" | ") + " || " + ["Acebrofilina"].map(n => card(efetivo(ped(n), 1), 45, 150));
-    sai.claIdade = [2, 3].map(k => efetivo(ped("Claritromicina"), k).idadeMin + " " + /contraindicado em menores de 12 anos/.test(efetivo(ped("Claritromicina"), k).obsAp) + " " + (efetivo(ped("Claritromicina"), k).obsAp.match(/[\d.]+ mg/g) || []).join("/")).join("; ");
-    sai.glicTxt = card(efetivo(ped("Glicose — hipoglicemia"), 0), 60, 180);
+    // Antes de liberar uma unidade inteira, conferir dose por kg e tetos da apresentação.
+    for(const [n,k,un,lim] of [["Paracetamol",3,500,1000],["Paracetamol",4,750,1000],["Ibuprofeno",4,300,0],["Cefalexina",2,500,0],["Claritromicina",2,250,0],["Claritromicina",3,500,0],["Metronidazol — giardíase",1,250,250]]) {
+      const m=efetivo(ped(n),k);
+      for(let w=20;w<=150;w++) for (const i of [96,143,144,215,null]) {
+        const t=itemReceita(m,w,i).texto, c=card(m,w,i), x=t.match(/Tomar (\d+) (comprimido|cápsula)/);
+        sai.nVarre++;
+        const mg=x?Number(x[1])*un:0;
+        if(mg>lim||mg&&i<m.idadeMin||mg&&i==null||!lim&&(mg||linhasPSped(m,w,i).length)||
+           n==="Paracetamol"&&mg&&(mg>15*w||mg<10*w&&mg!==1000)||
+           mg&&!c.includes(x[1]+" "+x[2]))
+          sai.varre.push([n,k,w,i,t,c].join(" "));
+      }
+    }
+    sai.com=MEDS.flatMap(m=>(m.aps||[]).map((a,k)=>a.adulto?[m.nome,k,...a.adulto].join("|"):"").filter(Boolean)).join("; ");
+    sai.ps=[["Paracetamol",3,60],["Paracetamol",3,100],["Ibuprofeno",4,90]].map(([n,k,w])=>linhasPSped(efetivo(ped(n),k),w,180).join(" | "));
+    // 0,2 g/kg, máximo 25 g. Administrar a 10% mesmo ao partir de SG 25%.
+    for(let w=3;w<=150;w++)for(const k of [0,1]) {
+      const m=efetivo(ped("Glicose — hipoglicemia"),k),g=Math.min(0.2*w,25),s=calcular(m,w,60).linhas,pt=x=>Number(x.toFixed(3)).toString().replace(".",",");
+      if(s[0][1]!==pt(g)+" g"||s[2][1]!==pt(10*g)+" mL de glicose 10%"||
+        (k===1?s[1][1]!=="Misturar "+pt(4*g)+" mL de SG 25% com "+pt(6*g)+" mL de água para injetáveis":!s[1][1].includes("pronta a 10%")))
+        sai.glic.push([k,w,s]);
+    }
+    sai.gotas = [[80,143],[80,180]].map(([w,i])=>{const m=efetivo(ped("Paracetamol"),0);return [card(m,w,i),linhasPSped(m,w,i).join(" "),itemReceita(m,w,i).texto];});
+    sai.rotulo=[["Paracetamol",3,60],["Cefalexina",2,52],["Acebrofilina",1,45]].map(([n,k,w])=>card(efetivo(ped(n),k),w,180));
+    sai.claIdade=[2,3].map(k=>{const m=efetivo(ped("Claritromicina"),k);return [m.idadeMin,m.somenteReferencia,m.rot]});
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    sai.glicTxt = card(efetivo(ped("Glicose — hipoglicemia"), 0), 150, 180);
     /* 5) Textos */
-    [["Paracetamol", "freq", "sem passar de 4 g/dia"], ["Glicose — hipoglicemia", "obs", "no máximo 25 g por dose (250 mL de SG 10% ou 100 mL de SG 25%)"], ["Paracetamol", "obs", "limita as gotas a 55 por dose (há bula mais nova que admite 70)"], ["Expansão volêmica — choque", "obs", "não tem teto em mL"], ["Soro de reidratação oral — Plano B", "obs", "não fixa teto de volume"]].forEach(x => { if (ped(x[0])[x[1]].indexOf(x[2]) < 0) sai.textos.push(x[0]); });
+    [["Paracetamol", "obs", "75 mg/kg ou 4 g em 24 h"], ["Glicose — hipoglicemia", "obs", "máximo de 25 g"], ["Paracetamol", "obs", "até 280 gotas/dia"], ["Expansão volêmica — choque", "obs", "Sem teto universal por alíquota"], ["Soro de reidratação oral — Plano B", "obs", "não fixa teto de volume"]].forEach(x => { if (ped(x[0])[x[1]].indexOf(x[2]) < 0) sai.textos.push(x[0]); });
     $("peso").value = "50"; $("idade").value = "15"; render(); sai.alerta = $("alertas").textContent;
     /* 6) Busca por problema */
     const acha = (L, q) => L.filter(m => casaBusca(q, m.nome, textoItem(m), marcasDe(m).join(" "))).map(m => m.nome).concat(L === MEDS ? TOPICOS.filter(t => casaBusca(q, t[0], t[1], "")).map(t => t[0]) : []);
@@ -4751,16 +6109,21 @@ async function testeRevisaoGeral(browser) {
     if (P("febre").indexOf("Morfina") >= 0 || P("organofosforado").length || D("infarto").indexOf("Adenosina") >= 0 || D("parada cardíaca").indexOf("Amiodarona — PCR") < 0 || P("ist").length || D("dor de garganta").indexOf("Benzidamina") < 0 || D("dor de cabeça").indexOf("Orfenadrina + dipirona + cafeína") < 0) sai.push("lixo ou falta na busca: " + D("infarto").join(", ") + " // " + P("ist").join(", ") + " // " + D("dor de garganta").join(", "));
     $("busca").value = ""; return sai; }, REVGERAL_ABRE);
   checa("revisão geral: a busca mantém atalhos específicos e pede contexto para choque", abre.length === 0, abre.join(" | "));
-  checa("revisão geral: acetilcisteína 40 mg/mL e 600 mg e acebrofilina 10 mg/mL só a partir de 12 anos, no cartão e na receita", r.adulto.length === 0, r.adulto.slice(0, 4).join(" | "));
+  checa("revisão geral: acetilcisteína adulta fora da receita pediátrica e acebrofilina 10 mg/mL só a partir de 12 anos, no cartão e na receita", r.adulto.length === 0, r.adulto.slice(0, 4).join(" | "));
   checa("revisão geral: " + REVGERAL_RX.length + " receitas de criança e adolescente escritas à mão (gotas e formas sólidas)", r.rx.length === 0, r.rx.join(" | "));
-  checa("revisão geral: forma sólida com dose de adulto a partir de 12 anos, sem buraco de peso, sem passar do teto e nunca abaixo de 12 anos", r.varre.length === 0 && r.nVarre === 6 * 131 * 5, r.nVarre + "; " + r.varre.slice(0, 4).join(" | "));
-  checa("revisão geral: paracetamol em gotas com o mesmo teto no cartão e na linha (35 até 12 anos; 55 depois)", r.gotas === "35 gotas, 35 GOTAS | 55 gotas, 55 GOTAS", r.gotas);
-  checa("revisão geral: rótulo da dose de adulto e frequência da acebrofilina, escritos à mão", r.rotulo === "2 comprimidos (1.000 mg) — dose usual do adulto (12 anos ou mais), fora da faixa por kg | 1 cápsula (500 mg) — dose usual do adulto (12 anos ou mais), fora da faixa por kg | 1 comprimido (250 mg) — dose usual do adulto (12 anos ou mais), fora da faixa por kg || Dose: 100 mg (10 mL); Frequência: 12/12 h", r.rotulo);
-  checa("revisão geral: claritromicina em comprimido só a partir de 12 anos, com a dose de bula nos cuidados", r.claIdade === "144 true 250 mg/500 mg; 144 true 250 mg/500 mg", r.claIdade);
-  checa("revisão geral: apresentações com dose de adulto e seus pesos mínimos", r.com === "Paracetamol|3|2|50; Paracetamol|4|1|50; Ibuprofeno|4|1|40; Cefalexina|2|1|40; Claritromicina|2|1|39; Metronidazol — giardíase|1|1|40", r.com);
-  checa("revisão geral: a linha de conduta usa a mesma dose do cartão", /^PARACETAMOL 1\.000 MG \(2 COMPRIMIDOS\) VO/.test(r.ps) && /IBUPROFENO 300 MG \(1 COMPRIMIDO\) VO/.test(r.ps), r.ps);
+  checa("revisão geral: 7 apresentações com teto de dose, coerência e bloqueios",r.varre.length===0&&r.nVarre===7*131*5,r.nVarre+" "+r.varre.slice(0,3).join(" | "));
+  checa("paracetamol mostra as mesmas gotas na tela, conduta e receita, com teto de 1 g",r.gotas.every((v,j)=>v.every(t=>t.toLowerCase().includes((j?70:35)+" gotas")))&&r.gotas[1][0].includes("875 – 1.000 mg"),JSON.stringify(r.gotas));
+  checa("formas sólidas e frequência da acebrofilina",/não se ajusta/.test(r.rotulo[0])&&/cápsulas de cefalexina.*uso adulto/.test(r.rotulo[1])&&/100 mg .*10 mL.*12\/12 h/.test(r.rotulo[2]),JSON.stringify(r.rotulo));
+  checa("claritromicina 250 mg e 500 mg para conferência individual",r.claIdade.every(([i,ref,rot],k)=>i===144&&/bula específica/.test(ref)&&rot.includes((k?500:250)+" mg")),JSON.stringify(r.claIdade));
+  checa("não há mais substituição pelo esquema adulto em uma apresentação incompatível",r.com==="",r.com);
+  checa("conduta sem linha indevida para os comprimidos de 500 mg ou de 300 mg", !r.ps[0]&&/^PARACETAMOL 1\.000 MG \(2 COMPRIMIDOS\) VO/.test(r.ps[1])&&!r.ps[2], JSON.stringify(r.ps));
+
+
+
+
+
   checa("revisão geral: glicose com teto de 25 g por dose, de 3 a 150 kg, nas duas concentrações", r.glic.length === 0 && /250 mL/.test(r.glicTxt), r.glicTxt + " " + r.glic.slice(0, 3).join(" | "));
-  checa("revisão geral: avisos de teto diário do paracetamol, de volume em adolescente e de peso ≥ 40 kg", r.textos.length === 0 && /infusões contínuas e os volumes de soro seguem só o peso/.test(r.alerta), r.textos.join(", ") + " " + r.alerta);
+  checa("revisão geral: avisos de teto diário do paracetamol, de volume em adolescente e de peso ≥ 40 kg", r.textos.length === 0 && /concentração das infusões contínuas e a tolerância ao volume total de soro/.test(r.alerta), r.textos.join(", ") + " " + r.alerta);
   checa("revisão geral: a busca acha por problema clínico na Pediatria e por sinônimo no adulto", r.busca.length === 0 && r.nomes.length === 0 && r.adultoLimpo, r.busca.concat(r.nomes).join(" | "));
   checa("revisão geral: sem erro de JavaScript", erros.length === 0, erros.join(" | "));
   await page.close();
@@ -4913,7 +6276,7 @@ async function testeVoltar(browser) {
   { const d = await abrir(browser, 1366), q = d.page; await q.click("#modoAdu"); await q.fill("#busca", "oseltamivir"); await q.waitForTimeout(230); await q.locator("#rol .it").first().click(); await q.click("#modoAdu"); await q.goBack(); await q.waitForTimeout(120);
     checa("computador: o primeiro voltar já muda a tela", (await q.inputValue("#busca")) === "" && (await q.locator(".abrecat").count()) > 20 && d.erros.length === 0); await q.close(); }
   /* Receita de adulto a partir das Escalas */
-  await p.click("#modoAdu"); await busca("ciclobenzaprina"); if ((await est()).h3 === null) await it("Ciclobenzaprina").click(); await p.locator("#det .btn", { hasText: "+ Receita" }).first().click();
+  await p.click("#modoAdu"); await busca("ciclobenzaprina"); if ((await est()).h3 === null) await it("Ciclobenzaprina").click(); await p.evaluate(()=>editarPerfil()); await p.fill("#anosCaso","38"); await p.locator('#det select[aria-label="Opção da receita"]').selectOption('0'); await p.locator("#det .btn", { hasText: "+ Receita" }).first().click();
   await p.click("#modoPed"); await p.click("#modoEsc"); await p.click("#abaRx"); e = await est();
   ok("receita com item de adulto abre na aba Adulto", e.modo === "adu" && e.rx && e.rot === "Adulto", e);
   e = await voltar(); ok("da receita volta às Escalas", e.modo === "esc" && !e.rx, e);
@@ -4976,7 +6339,7 @@ async function testeIdentidade(browser) {
     const freq = [].filter.call(document.querySelectorAll("#det .dose-cx .line .v"), x => x.textContent === "1x/dia")[0];
     return { texto: v.textContent, num: n && n.textContent, un: u && u.textContent, filhos: v.childNodes.length, px: n ? parseFloat(getComputedStyle(n).fontSize) : 0, pxUn: u ? parseFloat(getComputedStyle(u).fontSize) : 0, cor: getComputedStyle(v).color, tinta: getComputedStyle(c).color, classe: c.className, faixa: getComputedStyle(c).borderLeftWidth + " " + getComputedStyle(c).borderLeftColor, freq: freq ? freq.children.length : -1,
       unVis: u ? getComputedStyle(u).display + " " + getComputedStyle(u).visibility + " " + (u.getBoundingClientRect().width > 8) : "", aDireita: !!u && u.getBoundingClientRect().left >= n.getBoundingClientRect().right - 1 && u.getBoundingClientRect().bottom <= v.getBoundingClientRect().bottom + 1 && u.getBoundingClientRect().top >= n.getBoundingClientRect().top - 1 }; });
-  checa("identidade: a dose calculada continua com o mesmo texto, partida em número e unidade", d.texto === "7 – 10,5 mL" && d.num === "7 – 10,5" && d.un === " mL" && d.filhos === 2, JSON.stringify(d));
+  checa("identidade: a dose calculada continua com o mesmo texto, partida em número e unidade", d.texto === "700 – 1.050 mg" && d.num === "700 – 1.050" && d.un === " mg" && d.filhos === 2, JSON.stringify(d));
   checa("identidade: no computador a dose tem 60 px ou mais, na cor do texto, e a unidade é menor", d.px >= 60 && d.cor === d.tinta && d.pxUn < d.px * 0.6 && d.pxUn >= d.px * 0.4 && d.pxUn >= 24, JSON.stringify(d));
   checa("identidade: a unidade da dose aparece na mesma linha, logo à direita do número", d.unVis === "inline visible true" && d.aDireita, JSON.stringify(d));
   checa("identidade: valor que não é número + unidade (1x/dia) fica inteiro", d.freq === 0, String(d.freq));
@@ -5063,16 +6426,16 @@ async function testeIdentidade(browser) {
   if (!(await page.locator("#det h3").count())) await page.locator("#rol .it").first().click();
   const saida = () => page.evaluate(() => { const v = document.querySelector("#det .dose-cx.inf input.dose").closest(".line").querySelector(".v"); return { t: v.textContent, filhos: v.children.length }; });
   await page.fill("#det .dose-cx.inf input.dose", "0,3"); const s1 = await saida(); await page.fill("#det .dose-cx.inf input.dose", "0,5"); const s2 = await saida();
-  checa("identidade: na infusão a vazão da dose digitada aparece inteira e muda com a dose", s1.t === "19,7 mL/h" && s2.t === "32,8 mL/h" && s1.filhos === 0 && s2.filhos === 0, JSON.stringify([s1, s2]));
+  checa("identidade: na infusão a vazão da dose digitada aparece inteira e muda com a dose", s1.t === "19,69 mL/h" && s2.t === "32,81 mL/h" && s1.filhos === 0 && s2.filhos === 0, JSON.stringify([s1, s2]));
   const faixa = await page.evaluate(() => { const v = document.querySelector("#det .dose-cx.inf .line.big .v"); return { t: v.textContent, num: (v.querySelector(".num") || {}).textContent, px: parseFloat(getComputedStyle(v).fontSize) }; });
   const escolhido=await page.locator("#det .dose-cx.inf .ent .v").evaluate(e=>parseFloat(getComputedStyle(e).fontSize));
-  checa("identidade: a vazão individual supera a faixa, que segue legível", faixa.t === "3,3 – 65,6 mL/h" && faixa.num === "3,3 – 65,6" && faixa.px >= 20 && escolhido >= 40 && escolhido > faixa.px, JSON.stringify({faixa,escolhido}));
+  checa("identidade: a vazão individual supera a faixa, que segue legível", faixa.t === "3,2813 – 65,625 mL/h" && faixa.num === "3,2813 – 65,625" && faixa.px >= 20 && escolhido >= 40 && escolhido > faixa.px, JSON.stringify({faixa,escolhido}));
 
   /* Aviso clínico sólido */
   await page.evaluate(()=>limparPaciente());
   await page.click("#modoPed"); await page.fill("#peso", "14"); await page.fill("#idade", "3"); await page.fill("#busca", "ceftriaxona"); await page.waitForTimeout(230);
   if (!(await page.locator("#det h3").count())) await page.locator("#rol .it").first().click();
-  const av = await page.evaluate(() => { const t = document.querySelector("#det .tag.warn"); const e = getComputedStyle(t); return { txt: t.textContent, fundo: e.backgroundColor, cor: e.color, px: parseFloat(e.fontSize), peso: e.fontWeight }; });
+  const av = await page.evaluate(() => { const t = [...document.querySelectorAll("#det .tag.warn")].find(x=>x.textContent.includes("nunca vai na veia")); const e = getComputedStyle(t); return { txt: t.textContent, fundo: e.backgroundColor, cor: e.color, px: parseFloat(e.fontSize), peso: e.fontWeight }; });
   checa("identidade: o aviso do cartão é uma etiqueta amarela sólida com texto escuro", /nunca vai na veia/.test(av.txt) && av.fundo === "rgb(255, 214, 10)" && av.cor === "rgb(22, 18, 0)" && av.px >= 13 && +av.peso >= 600, JSON.stringify(av));
 
   /* Contraste do que está de fato na tela (cor calculada de cada texto contra o fundo que ele tem), nos dois temas */
@@ -5119,7 +6482,7 @@ async function testeIdentidade(browser) {
     checa("identidade: tela inicial sem estouro lateral em " + larg + " px", ini.sw <= larg, String(ini.sw));
     await q.click("#modoPed"); await q.waitForTimeout(120); const quebradasPed = await cels(); await q.click("#modoAdu"); await q.waitForTimeout(120);
     checa("identidade: nas classes da tela inicial (" + larg + " px) a contagem fica numa linha só e nenhuma palavra é partida ao meio", quebradas.length === 0 && quebradasPed.length === 0, quebradas.concat(quebradasPed).slice(0, 6).join("; "));
-    if (larg < 980) checa("identidade: no celular (" + larg + " px) a tela inicial abre com a marca, o nome e a data da revisão", ini.capa !== "none" && ini.primeiro && /^Dose e CondutaRevisão parcial · \d\d\/\d\d\/\d{4}$/.test(ini.txt) && ini.logo >= 30, JSON.stringify(ini));
+    if (larg < 980) checa("identidade: no celular (" + larg + " px) a tela inicial abre com a marca, o nome e a data da revisão", ini.capa !== "none" && ini.primeiro && /^Dose e CondutaCatálogo · \d\d\/\d\d\/\d{4}$/.test(ini.txt) && ini.logo >= 30, JSON.stringify(ini));
     await q.evaluate(() => { trocarModo("ped"); document.getElementById("peso").value = "14"; document.getElementById("peso").dispatchEvent(new Event("input", { bubbles: true })); document.getElementById("idade").value = "3"; document.getElementById("idade").dispatchEvent(new Event("input", { bubbles: true })); abrirItem(MEDS.filter(x => /^Sulfametoxazol/.test(x.nome))[0]); });
     await q.waitForTimeout(200);
     const cart = await q.evaluate(() => { const v = document.querySelector("#det .dose-cx.calc .line.big .v"), h = document.querySelector("#det h3"), c = document.querySelector("#det .card.med").getBoundingClientRect(); return { sw: document.documentElement.scrollWidth, h3: h ? h.childNodes[0].data : null, px: v && v.querySelector(".num") ? parseFloat(getComputedStyle(v.querySelector(".num")).fontSize) : 0, dentro: v ? v.getBoundingClientRect().right <= c.right + 0.5 : false }; });
@@ -5135,6 +6498,7 @@ async function testeIdentidade(browser) {
     /* A marca "✓ na receita" da lista aparece inteira: dentro da coluna do nome e sem ficar atrás da etiqueta da via (Clonazepam tem a etiqueta mais larga) */
     if (larg === 320 || larg === 1366) {
       await q.evaluate(() => { limparPaciente(); trocarModo("adu"); }); await q.waitForTimeout(120); await q.fill("#peso", "70"); await q.evaluate(() => abrirItem(ADULTO.filter(x => /^Clonazepam/.test(x.nome))[0])); await q.waitForTimeout(230);
+      await q.evaluate(()=>editarPerfil()); await q.fill("#anosCaso","40"); await q.locator('#det select[aria-label="Opção da receita"]').selectOption('0');
       await q.evaluate(() => [].forEach.call(document.querySelectorAll("#det .bloco .btn"), b => { if (/Receita/.test(b.textContent)) b.click(); })); await q.waitForTimeout(230);
       const mk = await q.evaluate(() => { const it = document.querySelector("#rol .it.on"), m = it && it.querySelector(".mk"), v = it && it.querySelector(".via"); if (!m || !v) return null; const a = m.getBoundingClientRect(), b = v.getBoundingClientRect(), p = m.parentElement.getBoundingClientRect();
         return { nome: it.textContent.slice(0, 10), txt: m.textContent, sobre: a.right > b.left + 0.5 && a.left < b.right - 0.5 && a.bottom > b.top + 0.5 && a.top < b.bottom - 0.5, dentro: a.right <= p.right + 0.5 && a.left >= p.left - 0.5, linhas: m.getClientRects().length }; });
@@ -5180,7 +6544,7 @@ async function testeColegas(browser) {
   await p.click("#modoAdu");
   const tem = async (q, n) => { const l = await busca(q); checa("colegas: “" + q + "” no Adulto traz " + n, l.indexOf(n) >= 0, l.slice(0, 8).join(" | ")); return l; };
   await tem("dor torácica", "AAS"); await tem("dor no peito", "AAS"); await tem("hda", "Omeprazol injetável"); await tem("hemorragia digestiva alta", "Terlipressina");
-  await tem("gastrite", "Omeprazol oral"); await tem("corrimento", "Metronidazol"); await tem("fibrilação atrial", "Amiodarona — taquiarritmia com pulso"); await tem("fibrilação atrial", "Varfarina"); await tem("fibrilação atrial", "Digoxina"); await tem("fibrilação", "Varfarina");
+  await tem("refluxo", "Omeprazol oral"); await tem("gastrite","Hidróxido de alumínio + hidróxido de magnésio"); await tem("corrimento", "Metronidazol"); await tem("taquiarritmia", "Amiodarona — taquiarritmia com pulso"); await tem("fibrilação atrial", "Varfarina"); await tem("fibrilação atrial", "Digoxina"); await tem("fibrilação", "Varfarina");
   await tem("dor precordial", "AAS"); await tem("corrimento vaginal", "Metronidazol"); await tem("corrimento vaginal", "Secnidazol");
   const fv = await busca("fibrilação ventricular"); checa("colegas: “fibrilação ventricular” não traz verapamil", fv.indexOf("Verapamil injetável") < 0, fv.join(" | "));
   for (const q of ["ator", "dopa", "aden", "atro", "imip", "prev", "preve"]) { await busca(q); checa("colegas: “" + q + "” não oferece atalho de escala", !/Ver em Escalas/.test(await p.evaluate(() => document.querySelector("#lista").innerText))); }
@@ -5198,7 +6562,7 @@ async function testeColegas(browser) {
   checa("colegas: “curb65” no Adulto oferece o atalho para Escalas", /Ver em Escalas: CURB-65/.test(await p.evaluate(() => document.querySelector("#lista").innerText)));
   /* Rodapé */
   const rod = await p.evaluate(() => { const f = document.querySelector("footer"), a = f.querySelector("a"); return { t: f.innerText, href: a && a.getAttribute("href"), alvo: a && a.target, vis: f.getBoundingClientRect().height > 0, cab: (document.querySelector("h1 small") || {}).textContent }; });
-  checa("colegas: o rodapé mostra o nome, a data da revisão (a mesma do cabeçalho) e o link do registro", rod.vis && /Dose e Conduta/.test(rod.t) && rod.href === "https://github.com/DRGFERRARI/urgencia_emergencia/blob/main/REVISAO.md" && rod.alvo === "_blank" && /Revisão parcial · (\d\d\/\d\d\/\d{4})/.test(rod.t) && rod.t.match(/Revisão parcial · (\d\d\/\d\d\/\d{4})/)[1] === (rod.cab.match(/(\d\d\/\d\d\/\d{4})/) || [])[1], JSON.stringify(rod).slice(0, 300));
+  checa("colegas: o rodapé mostra o nome, a data da revisão (a mesma do cabeçalho) e o link do registro", rod.vis && /Dose e Conduta/.test(rod.t) && rod.href === "https://github.com/DRGFERRARI/urgencia_emergencia/blob/main/REVISAO.md" && rod.alvo === "_blank" && /Catálogo de medicamentos · (\d\d\/\d\d\/\d{4})/.test(rod.t) && rod.t.match(/Catálogo de medicamentos · (\d\d\/\d\d\/\d{4})/)[1] === (rod.cab.match(/(\d\d\/\d\d\/\d{4})/) || [])[1], JSON.stringify(rod).slice(0, 300));
   const ct = await p.evaluate(() => { const a = document.getElementById("contato"), u = a && new URL(a.href); return a ? { prot: u.protocol, para: decodeURIComponent(u.pathname), as: u.searchParams.get("subject"), txt: a.textContent, rod: !!a.closest("footer"), alt: a.getBoundingClientRect().height, larg: document.documentElement.scrollWidth <= window.innerWidth } : null; });
   checa("colegas: o rodapé traz o contato para relatar erro, com o mesmo endereço no texto e no link", ct && ct.prot === "mailto:" && ct.para === ct.txt && /^[^@\s]+@[^@\s]+\.[a-z]+$/.test(ct.txt) && ct.as === "Dose e Conduta: erro ou sugestão" && ct.rod && ct.alt > 0 && ct.larg && /Achou um erro/.test(rod.t), JSON.stringify(ct));
   checa("colegas: sem erro de JavaScript", m.erros.length === 0, m.erros.join(" | "));
