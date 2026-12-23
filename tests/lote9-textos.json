@@ -98,7 +98,7 @@
    "ind": "",
    "obs": "Na cetoacidose pediátrica, iniciar insulina regular IV sem bólus, 1–2 h após começar os fluidos e com K ≥ 3,5 mmol/L. Padrão de 0,1 unidade/kg/h. Considerar 0,05 na acidose leve a moderada ou em criança pequena sensível à insulina, especialmente antes dos 5 anos. Reavaliar se a acidose não melhorar. Preferir linha exclusiva. Preencher o equipo com a solução de insulina antes de conectar. Usual de 1 unidade/mL. Abaixo de 5 kg, o modelo usa 0,2 unidade/mL para evitar vazões muito pequenas. Conferir a concentração e a precisão da bomba. Monitorar glicemia, balanço e estado neurológico pelo menos de hora em hora, além de ECG, eletrólitos, cetonas e acidose. Associar glicose a 5% ao atingir cerca de 300 mg/dL ou antes se a queda superar 90 mg/dL/h. Ajustar o aporte de glicose até resolver a cetoacidose. Não suspender só porque a glicemia normalizou. Se K cair abaixo de 3,0 mmol/L durante o tratamento, pausar e corrigir com monitorização.",
    "fonte": "ISPAD 2026, cetoacidose pediátrica. CPS, bula de Novolin R e SES-DF.",
-   "nv": "A linha vale apenas para cetoacidose pediátrica. Não aplicar ao estado hiperosmolar isolado. Individualizar a reposição de potássio e a transição para insulina subcutânea.",
+   "nv": "",
    "apresPai": "Frasco de 100 unidades/mL",
    "kg": false,
    "marcas": "Humulin R | Novolin R",

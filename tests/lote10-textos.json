@@ -70,9 +70,9 @@
   },
   "Aciclovir — varicela": {
    "ind": "",
-   "obs": "Não usar de rotina na criança saudável com varicela típica. Considerar em pessoas com maior risco, como maiores de 12 anos ou com doença cutânea ou pulmonar crônica, idealmente nas primeiras 24 h das lesões. Este cálculo adota a bula americana a partir de 2 anos, 20 mg/kg 4 vezes ao dia, máximo de 800 mg por tomada, por 5 dias. O guia do MS descreve 5 tomadas com máximo de 800 mg ao dia, incompatível com o esquema calculado. Não combinar. HPMix e comprimidos brasileiros consultados indicam uso acima de 6 anos e não incluem varicela. Doença grave ou imunossupressão exige avaliação urgente para tratamento IV. Hidratar e ajustar na insuficiência renal.",
-   "fonte": "DailyMed, aciclovir suspensão. CDC. MS. Bulas HPMix, Zovirax e aciclovir 400 mg.",
-   "nv": "Esquema da bula americana, fora da indicação das bulas brasileiras consultadas. O guia do MS difere na frequência e no teto. Confirmar indicação e protocolo antes de prescrever.",
+   "obs": "Não usar de rotina na criança saudável com varicela típica. Segundo o CDC, considerar via oral em pessoas com maior risco, como maiores de 12 anos ou com doença cutânea ou pulmonar crônica, nas primeiras 24 h do exantema. O cálculo segue a bula dos EUA a partir de 2 anos, 20 mg/kg por tomada a cada 6 h, máximo de 800 mg por tomada e 3.200 mg/dia, por 5 dias. O guia do MS descreve 5 tomadas e teto de 800 mg ao dia. Não associar as instruções. A varicela não consta das indicações das bulas brasileiras consultadas, que descrevem uso acima de 6 anos. Com imunossupressão, doença grave ou via oral inviável, avaliação hospitalar urgente para terapia IV. Manter hidratação e rever função renal. Agitar a suspensão antes de medir.",
+   "fonte": "DailyMed, suspensão oral. Zovirax Suspension, Reino Unido. CDC. Guia de Vigilância do MS. HPMix, Zovirax Brasil e aciclovir 400 mg.",
+   "nv": "Uso fora das bulas brasileiras consultadas. Confirmar indicação, janela, função renal e opção pelo esquema de quatro tomadas. O teto desta conta é por tomada.",
    "apresPai": "",
    "kg": false,
    "marcas": "HPMix | Zovirax",
@@ -85,23 +85,23 @@
   },
   "Aciclovir — gengivoestomatite herpética": {
    "ind": "",
-   "obs": "Hidratação e analgesia são prioritárias. Em imunocompetente, considerar nas primeiras 72 h se dor intensa ou desidratação. Esquema da emergência de Perth, 10 mg/kg por tomada, máximo de 400 mg, 5 vezes ao dia por 7 dias. Reavaliar lesões e ingestão. A diretriz de Melbourne mantém até cessarem as novas lesões. O guia ChAMP de Perth limita a 200 mg por dose durante 5–7 dias. O estudo de Amir usou outro regime, 15 mg/kg por tomada. Não combinar os esquemas. Bula brasileira da suspensão de 40 mg/mL e dos comprimidos acima de 6 anos. Rever função renal. Se imunossupressão, gravidade ou via oral inviável, avaliar tratamento IV no hospital.",
-   "fonte": "Perth Children’s Hospital. Royal Children’s Hospital. Amir, BMJ. HPMix e Zovirax.",
-   "nv": "Confirmar a opção pela diretriz da emergência de Perth. O guia ChAMP usa teto menor. Antes dos 6 anos o uso fica fora da faixa etária das bulas brasileiras consultadas.",
+   "obs": "Priorizar analgesia e hidratação. Na primoinfecção em imunocompetente, considerar nas primeiras 72 h se houver dor intensa ou desidratação e a via oral for viável. ChAMP, março de 2026, 10 mg/kg por tomada até 200 mg, 5 vezes ao dia por 7 dias. Máximo de 1.000 mg/dia neste esquema. Melbourne admite 400 mg por dose até cessarem novas lesões. Não combinar os protocolos. Agitar a suspensão. Reavaliar ingestão e função renal. Sem automatismo para ajuste renal. Se imunossupressão, desidratação grave, incapacidade de ingerir ou complicações oculares ou neurológicas, encaminhar com urgência para avaliação hospitalar.",
+   "fonte": "ChAMP, monografia de aciclovir, março de 2026. Royal Children’s Hospital, 2025. HPMix e Zovirax, bulas profissionais. Amir, BMJ.",
+   "nv": "A conta adota exclusivamente o esquema ChAMP de 2026 para primoinfecção. As bulas brasileiras consultadas descrevem uso acima de 6 anos e não especificam esse esquema pediátrico por peso.",
    "apresPai": "",
    "kg": false,
    "marcas": "HPMix | Zovirax",
    "obsAp": " | ",
    "regra": [
-    "50 mg/kg/dia ÷ 5 · máx. 400 mg/dose / 50 mg/kg/dia ÷ 5 · máx. 400 mg/dose / 50 mg/kg/dia ÷ 5 · máx. 400 mg/dose",
-    "50 mg/kg/dia ÷ 5 · máx. 400 mg/dose / 50 mg/kg/dia ÷ 5 · máx. 400 mg/dose / 50 mg/kg/dia ÷ 5 · máx. 400 mg/dose"
+    "50 mg/kg/dia ÷ 5 · máx. 200 mg/dose / 50 mg/kg/dia ÷ 5 · máx. 200 mg/dose / 50 mg/kg/dia ÷ 5 · máx. 200 mg/dose",
+    "50 mg/kg/dia ÷ 5 · máx. 200 mg/dose / 50 mg/kg/dia ÷ 5 · máx. 200 mg/dose / 50 mg/kg/dia ÷ 5 · máx. 200 mg/dose"
    ]
   },
   "Secnidazol": {
    "ind": "",
-   "obs": "Giardíase ou amebíase intestinal, 30 mg/kg de secnidazol em tomada única, máximo de 2 g. Utilizar somente a suspensão de 30 mg/mL. Reconstituir cada frasco até a marca, agitar por 1 minuto e administrar em seguida após refeição. Descartar sobras. Se o volume exceder um frasco, conferir a quantidade total necessária. Não substituir por comprimidos de uso adulto. A dose única não trata a forma hepática. Na amebíase invasiva, avaliar complemento luminal. Evitar álcool durante e por 4 dias após, inclusive em medicamentos. A bula da suspensão contraindica em alergia a imidazólicos, no primeiro trimestre, na suspeita de gravidez e na amamentação. Não usar na gestação sem avaliação especializada, as restrições variam por produto. Usar o copo-medida fornecido, conforme a bula consultada. Sem marca compatível, individualizar com a farmácia. Conferir a disponibilidade da apresentação.",
-   "fonte": "EMS, suspensão de secnidazol. MS, Guia de bolso. SES-SP.",
-   "nv": "Bula pediátrica consultada sem idade mínima explícita. Abaixo de 2 anos o cálculo fica suspenso por precaução, não por contraindicação de bula.",
+   "obs": "Giardíase ou amebíase intestinal leve a moderada. Este cartão adota o esquema da suspensão EMS, 30 mg/kg em uma única tomada, máximo de 2 g. Não repetir na noite seguinte. A SBP descreve dois dias na giardíase. São esquemas distintos. Utilizar somente a suspensão de 30 mg/mL. Reconstituir cada frasco até a marca, agitar por 1 minuto e administrar em seguida após refeição. Descartar sobras. Se o volume exceder um frasco, conferir a quantidade total necessária. Não substituir por comprimidos de uso adulto. A dose única não trata a forma hepática. Na amebíase invasiva, avaliar complemento luminal. Evitar álcool durante e por 4 dias após, inclusive em medicamentos. A bula da suspensão contraindica em alergia a imidazólicos, no primeiro trimestre, na suspeita de gravidez e na amamentação. Não usar na gestação sem avaliação especializada, as restrições variam por produto. Usar o copo-medida fornecido, conforme a bula consultada. Sem marca compatível, individualizar com a farmácia. A formulação consultada contém aspartamo (fonte de fenilalanina) e sacarose. Confirmar o frasco e a disponibilidade.",
+   "fonte": "EMS, secnidazol 30 mg/mL, 1.0235.0670, cópia sem data de revisão confirmada. MS, SES-SP e SBP.",
+   "nv": "A cópia de bula da suspensão EMS não define idade mínima. O site começa em 2 anos por precaução. Não localizei a versão dessa apresentação no Bulário. Confirmar a bula do produto dispensado.",
    "apresPai": "Pó para suspensão oral 30 mg/mL (frascos de 15 e de 30 mL)",
    "kg": false,
    "marcas": "",

@@ -99,9 +99,9 @@
   },
   "Macrogol 3350": {
    "ind": "",
-   "obs": "Constipação funcional. A indicação da bula começa aos 7 anos. Não usar em obstrução ou perfuração digestiva, doença inflamatória intestinal ativa grave, colite tóxica ou dor abdominal sem causa definida. Em manutenção a SBP cita 0,2–0,8 g/kg/dia e a diretriz internacional de 2026, 0,4–0,8 g/kg/dia. O modelo exige que 1 ou 2 envelopes inteiros por dia atendam a ambas. Ajustar com pediatria. Para desimpactação, a SBP cita 1–1,5 g/kg/dia de PEG por 3 dias ou até esvaziar. A referência internacional limita a 6 dias. Confirmar fecaloma e supervisionar, sem converter automaticamente em envelopes. Não usar preparo de cólon de adulto.",
-   "fonte": "Libbs, Muvinlax de 14 g. SBP. ESPGHAN e NASPGHAN, 2026.",
-   "nv": "A bula de Muvinlax da Libbs consultada descreve apenas 14 g. O preparo de 7 g ficou sem confirmação. Não aplicar a ele o volume do envelope de 14 g nem extrapolar por proporção.",
+   "obs": "Constipação funcional. A indicação da bula começa aos 7 anos. Dissolver cada envelope de 14 g em 125 mL de água e beber logo após misturar. O efeito pode demorar 1–2 dias. Evitar uso simultâneo com outros medicamentos. Cada envelope contém 194 mg de sódio e 24 mg de potássio. Conferir restrições e risco de aspiração. Não usar em obstrução ou perfuração digestiva, doença inflamatória intestinal ativa grave, colite tóxica ou dor abdominal sem causa definida. Em manutenção a SBP cita 0,2–0,8 g/kg/dia e a diretriz internacional de 2026, 0,4–0,8 g/kg/dia. O modelo exige que 1 ou 2 envelopes inteiros por dia atendam a ambas. No limite entre 1 e 2 envelopes, a dose diária dobra. Ajustar com pediatria conforme a resposta, sem aumentar só por mudança no peso. Para desimpactação, a SBP cita 1–1,5 g/kg/dia de PEG por 3 dias ou até esvaziar. A referência internacional limita a 6 dias. Confirmar fecaloma e supervisionar, sem converter automaticamente em envelopes. Não usar preparo de cólon de adulto.",
+   "fonte": "Libbs, Muvinlax MLAX V.10-25. SBP e diretriz ESPGHAN/NASPGHAN de 2026. CMED, Portaria 11/2026.",
+   "nv": "A bula de 14 g não informa o preparo de 7 g. A CMED identifica o envelope menor, mas a listagem não estabelece como diluir ou administrar. Não substituir nem fracionar por conta própria.",
    "apresPai": "Muvinlax com eletrólitos, envelope de 14 g contendo 13,125 g de macrogol 3350",
    "kg": true,
    "marcas": "Muvinlax",

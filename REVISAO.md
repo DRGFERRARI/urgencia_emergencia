@@ -1,3 +1,13 @@
+# Dose e Conduta · segunda revisão de 23 de dezembro de 2026
+
+**Versão 2026.12.23-r2** · [Consultar as decisões e as fontes dos 27 cartões](docs/revisao-27-cartoes-2026-12-23.md)
+
+A segunda revisão abrangeu 39 apresentações, começando pelas seis situações de maior risco. Foram documentadas nove correções, 15 usos condicionados e três pendências. Dezenove cartões conservam aviso explícito de conferência. A ferramenta não gera automaticamente a conduta de estreptoquinase, a dose de cetoprofeno em gotas dos 12 aos 17 anos ou o preparo do envelope de macrogol de 7 g.
+
+O catálogo mantém 510 cartões e 733 apresentações. Na [aplicação](https://doseeconduta.com.br/), confira **Fontes e critérios da dose**. A revisão teve assistência de IA e ainda requer validação clínica independente. As versões anteriores abaixo preservam o histórico e podem descrever condutas já alteradas.
+
+---
+
 # Dose e Conduta · revisão de 23 de dezembro de 2026
 
 **Versão 2026.12.23-r1**. A revisão documental abrangeu 510 cartões de medicamentos, sendo 358 de adulto e 152 de pediatria. O catálogo passou de 701 para 733 apresentações. Os 13 atalhos pediátricos de uso local são adicionais.
