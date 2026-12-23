@@ -76,7 +76,11 @@ grupo("catalogo",()=>{
         verificar(m.nome===m0.nome&&!!m.via&&!!m.fonte&&!/\b(undefined|NaN|Infinity)\b/.test(card.textContent),nome+" campos",m.nome);
         verificar(entrada?.dataset.codigo===codigo&&entrada.textContent.includes(nota)&&
           urls.every(url=>[...entrada.querySelectorAll("a")].some(a=>a.getAttribute("href")===url&&a.rel.includes("noopener"))),nome+" fontes visíveis",id);
-        if(m.somenteReferencia || m.nvDose || m.cargaPendente) {
+        const referenciaAdulto=letra==="A"&&!m.rx?.nome&&!m.inf?.ps&&!m.ps?.length&&!m.enox&&!m.regCorrecao;
+        const relevantes=[m.apres,m.via,m.freq,m.obs,m.rx?.nome,m.inf?.un,m.inf?.prep,m.un,...(m.fx||[]).flat()];
+        const automaticas=letra==="A"?linhasPS(m,w,k):linhasPSped(m,w,i);
+        verificar(![...relevantes,...automaticas].some(s=>/\bUI?\b/.test(s)),nome+" unidade por extenso",m.nome);
+        if(m.somenteReferencia || m.nvDose || m.cargaPendente||referenciaAdulto) {
           const ls=letra==="A"?linhasPS(m,w,k):linhasPSped(m,w,i);
           verificar(!ls.length&&![...card.querySelectorAll("button:enabled")].some(b=>/^\+ (Receita|Conduta)$/.test(b.textContent)),nome+" sem automatismo",ls);
           semSaida++;
@@ -170,7 +174,7 @@ grupo("im",()=>{
     delete selecionados[m.nome];
   }
   for(const [id,k,w,esperado] of [
-    ["P022",0,27,/600\.000 UI \(2 mL/], ["P022",0,27.01,/1\.200\.000 UI \(4 mL/],
+    ["P022",0,27,/600\.000 unidades internacionais \(2 mL/], ["P022",0,27.01,/1\.200\.000 unidades internacionais \(4 mL/],
     ["P023",2,14,/700 mg \(≈ 2,46 mL a 285 mg\/mL.*2,9 mL de lidocaína 1%, nunca IV/],
     ["P023",2,20,/1\.000 mg \(frasco IM inteiro, adicionar 3,5 mL de lidocaína 1%, nunca IV/],
     ["P023",3,9,/450 mg \(≈ 1,8 mL a 250 mg\/mL.*1,7 mL de lidocaína 1%, nunca IV/],
@@ -187,5 +191,165 @@ grupo("im",()=>{
   }
   verificar(outras>0&&mantidas>0&&retiradas===404,"via IM");
   resultadoClinico.totais={mantidas,retiradas,outras};
+});
+grupo("insulina",()=>{
+  casoClinico("adu",78,504);
+  const m=apresentacao("A233");
+  verificar(!linhasPS(m,78,0).length,"sem escolha não existe dose de correção");
+  verificar(!buscarPS("insulina regular",78).some(x=>x.item===m.nome&&x.linha),"atalho direto");
+  const esperado=[[0,1,1,2,2,3,3,4],[1,2,3,4,5,6,7,8],[2,4,6,8,10,12,14,16]];
+  const faixas=["141–180","181–220","221–260","261–300","301–340","341–380","381–420","> 420"];
+  for(let s=0;s<3;s++)for(let g=0;g<8;g++){
+    const x=esperado[s][g];
+    const dados={g:String(g+1),s:String(s+1),paciente:idPacienteRenal(),conf:false};
+    Object.assign(correcaoSC,dados);
+    verificar(!linhasPS(m,78,0).length,"falta confirmação",[s,g]);
+    correcaoSC.conf=true;
+    const ls=linhasPS(m,78,0),l=ls[0]||"";
+    verificar(x===0?ls.length===0:
+      ls.length===1&&l.startsWith("INSULINA REGULAR "+x+" "+(x===1?"UNIDADE":"UNIDADES")+" POR VIA SUBCUTÂNEA")&&
+      l.includes(faixas[g]+" MG/DL")&&l.includes(["SENSÍVEL","USUAL","RESISTENTE"][s])&&l.includes("DOSE ÚNICA"),
+      "escala SBD",[g,s,x,ls]);
+  }
+  for(const [g,s] of [["","1"],["1",""],["1","4"],["9","1"],["1.1","2"]]){
+    Object.assign(correcaoSC,{g,s,conf:true});
+    verificar(!linhasPS(m,78,0).length,"escolha ausente ou inválida",[s,g]);
+  }
+  Object.assign(correcaoSC,{g:"6",s:"2",conf:true});
+  const l=linhasPS(m,78,0)[0], origem=origemPlano(m,"adu",0,l);
+  correcaoSC.g="1";
+  verificar(!!validarPlano(origem),"a glicemia mudou e o plano anterior continuou válido");
+  $("peso").value="79";render();
+  $("peso").value="78";render();
+  verificar(!linhasPS(m,78,0).length&&!correcaoSC.conf,"reaproveitou verificação após mudança do caso");
+  limparPaciente();
+  verificar(!Object.keys(correcaoSC).length,"novo caso herdou insulina");
+});
+grupo("seringa",()=>{
+  casoClinico("ped",20,72);
+  let medidas=0, recusas=0;
+  for(const [codigo,alvos,conc,min,max,cap] of [["P138",[15,10],50,10,15,3000],["P141",[8,10],60,8,10,600]]){
+    for(const [k,alvo] of alvos.entries()){
+      const a=apresentacao(codigo);alvoSel[a.nome]=k;
+      const m=apresentacao(codigo);
+      for(let deci=30;deci<=1000;deci++){
+        const w=deci/10,lo=Math.min(min*w,cap),hi=Math.min(max*w,cap),d=Math.min(alvo*w,cap);
+        const t=itemReceita(m,w,144).texto;
+        const passo=conc*2/10;
+        const loteMin=Math.ceil(Math.max(lo,d*.95)/passo-1e-8),loteMax=Math.floor(Math.min(hi,d*1.05)/passo+1e-8);
+        const chave=codigo+" "+alvo+" mg/kg/dia "+w+" kg";
+        const match=t.match(/Dar ([\d,]+) mL \(([\d.,]+) mg\).*por via oral de 12 em 12 horas/);
+        if(!match){
+          recusas++;
+          verificar(loteMax<loteMin&&t.startsWith("["),chave+" bloqueio",t);
+        }else{
+          medidas++;
+          const ml=numeroBR(match[1]),mg=numeroBR(match[2]);
+          verificar(Math.abs(ml*conc-mg)<1e-8 && Number.isInteger(ml*10)&&ml*10>=loteMin&&ml*10<=loteMax,chave+" dose, limite e alvo",t);
+          const r=calcular(m,w,144).linhas;
+          verificar(r.some(([rot,v])=>rot==="Volume para início"&&v.includes(match[1]+" mL ("+match[2]+" mg)")),chave+" cartão",r);
+        }
+      }
+    }
+  }
+  for(const meses of [1,5.99,6,59,60,72,144,192]){
+    for(const w of [3,3.1,4,4.1,5,5.5,7,8,8.9,9,10,12.5,15,19.9,20,24.9,35,49.9,50,65,90,100]){
+      for(const id of ["P139","P140"]){
+        const m=apresentacao(id),tx=itemReceita(m,w,meses).texto,k=tx.match(/Dar ([\d,]+) mL \(([\d.,]+) mg\)/);
+        const v=k&&numeroBR(k[1]),mg=k&&numeroBR(k[2]),lev=id==="P140";
+        const alvo=lev?(w>=50?500:w*(meses<6?7:10)):(meses<60?Math.max(20,Math.min(5*w,60)):100)/4;
+        const ch=[id,w,meses].join(" ");
+        verificar(k&&Math.abs(v*(lev?100:20)-mg)<1e-7&&Math.abs(alvo-mg)<=(lev?.50001:.10001)&&tx.includes("por via oral de "+(lev?"12 em 12":"6 em 6")+" horas"),ch,tx);
+        if(k&&k[1].split(",")[1]?.length===2)verificar(/seringa oral/.test(motivoReceita(m,true,w,meses,m.nome)),ch+" exige graduação",tx);
+      }
+    }
+  }
+  for(const id of ["P011","P012","P137"]){
+    const m0=apresentacao(id);alvoSel[m0.nome]=0;const m=apresentacao(id);
+    for(let w10=30;w10<=1001;w10++){
+      const w=w10/10,tx=itemReceita(m,w,96).texto,ch=id+" "+w;
+      if(id==="P137"){
+        const g=tx.match(/Dar (\d+) gotas \((\d+) mg/);
+        verificar(w>100?tx.startsWith("["):g&&+g[1]===+g[2]&&+g[1]===Math.ceil(3*w-1e-8)&&+g[1]<=Math.min(4*w,300),ch,tx);
+      }else{
+        const got=tx.match(/Dar ([\d,]+) mL \(([\d.,]+)/);
+        if(id==="P011")verificar(got&&Math.abs(numeroBR(got[1])*m.conc-numeroBR(got[2]))<1e-8&&Math.abs(numeroBR(got[2])*4-(w>=45?2000:w*40))<1e-8&&/6 em 6 horas.*14 dias/.test(tx),ch,tx);
+        if(id==="P012"){
+          const ui=got&&numeroBR(got[2]);
+          const alvo=Math.min(500000,w*50000/3);
+          const semMedida=alvo<500000&&Math.abs(Math.round(alvo/8000)*8000-alvo)>alvo*.05+1e-7;
+          verificar(w>60||semMedida?tx.startsWith("["):got&&Math.abs(numeroBR(got[1])*80000-ui)<1e-8&&ui<=500000&&ui*3>=25000*w-1e-7&&ui*3<=90000*w+1e-7&&Math.abs(alvo-ui)<=alvo*.05+1e-7&&/8 em 8 horas.*10 dias/.test(tx),ch,tx);
+        }
+      }
+    }
+  }
+  resultadoClinico.totais={medidas,recusas};
+});
+
+grupo("frascos",()=>{
+  casoClinico("ped",10,36);
+  for(const [id,k,diasValidos] of [["P008",0,7],["P008",1,7],["P008",2,7],["P008",3,10],["P012",0,7]]){
+    const m=apresentacao(id,k);durSel[m.nome]=m.rx.durs.findIndex(x=>x[0]===10);
+    const q=itemReceita(m,10,72).liquido;
+    verificar(q?.dias===10&&q.estavel===diasValidos,id+" após reconstituição "+k,q);
+    if(!q)continue;
+    verificar(totalFrascos(q,250)===Math.ceil(10/diasValidos)&&!totalFrascos(q,250,diasValidos+1),id+" limite de utilização "+k,q);
+  }
+  for(const ml of [.25,.35,1.25,1.3,2.1,3.3,5,6.25,7.5,8.7,11.1,20,30])for(const vezes of [1,2,3,4,5]){
+    for(const dias of [3,5,7,10,14])for(const v of [15,30,40,52.49,52.5,60,70,80,100,120,140])for(const prazo of [1,5,7,10,14]){
+      let saldo=0,expira=0,frascos=0;
+      if(ml<=v)for(let dia=0;dia<dias;dia++)for(let j=0;j<vezes;j++){
+        // Abertura logo antes da primeira dose do frasco. Prazo em períodos de 24 horas.
+        const hora=24*dia+(vezes===5?4:24/vezes)*j;
+        if(saldo+1e-7<ml||hora>=expira){saldo=v;expira=hora+24*prazo;frascos++;}
+        saldo-=ml;
+      }
+      const q={ml,vezes,dias,total:ml*vezes*dias};
+      verificar(totalFrascos(q,v,prazo)===(frascos||null),"dispensação sem juntar sobras",[q,v,prazo,frascos]);
+    }
+  }
+});
+grupo("vazao",()=>{
+  /* Verificar a dose efetivamente representada pelo texto. A meta e o teto
+     precisam sobreviver à conversão para mL/h. Passo da bomba verificado à parte. */
+  const estado={adulto:0,ped:0,precisao:0}, taxa=l=>{
+    const s=l?.match(/BIC A ([\d.,]+) ML\/H/);
+    return s?numeroBR(s[1]):NaN;
+  };
+  const pesos=[30,30.01,30.15,31.27,33.33,41.08,43.83,56.71,61.11,69.95,70,73.21,80.65,83.33,83.34,83.35,90.25,100,122.34,281.17,300];
+  casoClinico("adu",70,360);
+  ADULTO.forEach((m0,j)=>(m0.aps||[m0]).forEach((_,k)=>{
+    const m=efetivo(m0,k),f=m.inf;if(!f)return;
+    for(const w of pesos)for(const d of new Set([f.min,f.max,...(f.fases||[(f.min+f.max)/2])])){
+      const ck=chaveInf(m,k);infSel[ck]=String(d);
+      const l=linhasPS(m,w,k).find(s=>s.includes("BIC A "));
+      const mH=(f.un.includes("/kg")?w:1)*(f.un.endsWith("/min")?60:1);
+      const alvo=Math.min(d*mH,f.tetoH||Infinity),lo=Math.min(f.min*mH,f.tetoH||Infinity),hi=Math.min(f.max*mH,f.tetoH||Infinity);
+      const v=taxa(l),h=v*f.sol;
+      verificar(h>=lo-1e-8&&h<=hi+1e-8&&Math.abs(h-alvo)<=alvo*.001+1e-8,
+        "A"+(j+1)+"/"+k+" · "+d,[w,lo,alvo,hi,h,l?.slice(-95)]);
+      if(Math.abs(v*100-Math.round(v*100))>1e-6)estado.precisao++;
+      estado.adulto++;
+      delete infSel[ck];
+    }
+  }));
+  casoClinico("ped",10,24);
+  const pp=[3,3.01,3.05,3.16,3.27,4.63,4.99,5,5.01,5.07,6.23,7.49,9.99,10,10.01,10.49,11.03,12.54,19.99,20,20.01,27.99,30.13,41.07,45.97,52.71,70.97,75.37,150];
+  MEDS.forEach((m0,j)=>(m0.aps||[m0]).forEach((_,k)=>{
+    const m=efetivo(m0,k);if(!m.psInf)return;
+    for(const w of pp)for(const i of [5,6,6.1,96]){
+      const f=infusaoDoCartao(m,w,i),ls=linhasPSped(m,w,i);
+      verificar(ls.length>0,"P"+(j+1)+" sem linha",[k,w,i]);
+      for(const l of ls){
+        const d=numeroBR(l.match(/ML\/H \(([\d.,]+) /)[1]);
+        const v=taxa(l),real=v*f.sol/w/(f.un.endsWith("/min")?60:1);
+        verificar(real>=f.min-1e-9&&real<=f.max+1e-9&&Math.abs(real-d)<=.001*d+1e-9,
+          "P"+(j+1)+"/"+k+" · "+d,[w,i,f.min,f.max,real,l.slice(-95)]);
+        estado.ped++;
+      }
+    }
+  }));
+  verificar(estado.adulto>1000&&estado.ped>1500&&estado.precisao>100,"cobertura de infusões",estado);
+  resultadoClinico.totais=estado;
 });
 executar();

@@ -233,7 +233,7 @@ caso("ficha","fentanil ao trocar preparo",async({p,ok,abrir,botao,ficha})=>{
   ok(/10 mcg\/mL/i.test(txt)&&/50 mcg\/mL/i.test(txt),txt);
   ok(await p.isDisabled("#atualizarPlano"),"concentração sem confirmar");
   await p.check("#confirmarPreparo");await p.click("#atualizarPlano");await ficha();
-  ok(/0,1 ML\/H/.test(await p.inputValue("#rxTexto")),"nova infusão");
+  ok(/0,101 ML\/H/.test(await p.inputValue("#rxTexto"))&&/CONFERIR PASSO/.test(await p.inputValue("#rxTexto")),"nova infusão");
 });
 caso("ficha","alergia reconhecida após inclusão, inclusive na prévia",async({p,ok,abrir,botao,ficha})=>{
   await abrir("Dipirona oral","ped",15,36);await botao("+ Receita").click();
@@ -938,15 +938,15 @@ caso("auditoria","repetir a auditoria de vazões, entradas inválidas e equival�
       "Amiodarona — taquiarritmia com pulso/0":[900/500,"MG/MIN"],
       "Noradrenalina/0":[16000/250,"MCG/KG/MIN"],"Noradrenalina/1":[32000/250,"MCG/KG/MIN"],
       "Adrenalina — infusão/0":[6000/100,"MCG/KG/MIN"],"Adrenalina — infusão/1":[2000/250,"MCG/MIN"],
-      "Vasopressina/0":[20/100,"U/MIN"],"Dopamina/0":[250000/250,"MCG/KG/MIN"],
+      "Vasopressina/0":[20/100,"UNIDADE/MIN"],"Dopamina/0":[250000/250,"MCG/KG/MIN"],
       "Dobutamina/0":[250000/250,"MCG/KG/MIN"],"Dobutamina/1":[1e6/250,"MCG/KG/MIN"],
       "Nitroglicerina/0":[50000/250,"MCG/MIN"],"Nitroprussiato de sódio/0":[50000/250,"MCG/KG/MIN"],
       "Esmolol/0":[2500000/250,"MCG/KG/MIN"],"Fentanil/0":[1000/100,"MCG/KG/H"],
       "Fentanil/1":[50,"MCG/KG/H"],"Propofol/0":[10,"MG/KG/H"],"Midazolam/0":[100/100,"MG/KG/H"],
-      "Dexmedetomidina/0":[200/50,"MCG/KG/H"],"Heparina não fracionada/0":[25000/250,"U/KG/H",1000],
-      "Heparina não fracionada/1":[25000/250,"U/KG/H"],
-      "Insulina regular — cetoacidose e estado hiperosmolar/0":[100/100,"U/KG/H"],
-      "Insulina regular — cetoacidose e estado hiperosmolar/1":[50/250,"U/KG/H"],
+      "Dexmedetomidina/0":[200/50,"MCG/KG/H"],"Heparina não fracionada/0":[25000/250,"UNIDADES/KG/H",1000],
+      "Heparina não fracionada/1":[25000/250,"UNIDADES/KG/H"],
+      "Insulina regular — cetoacidose e estado hiperosmolar/0":[100/100,"UNIDADE/KG/H"],
+      "Insulina regular — cetoacidose e estado hiperosmolar/1":[50/250,"UNIDADE/KG/H"],
       "Octreotida/0":[500/250,"MCG/H"]
     };
     const criancas=w=>({
@@ -955,7 +955,7 @@ caso("auditoria","repetir a auditoria de vazões, entradas inválidas e equival�
       "Noradrenalina/0":[1000/131,"MCG/KG/MIN"],"Noradrenalina/1":[w<5?20:w<=20?80:160,"MCG/KG/MIN"],
       "Dopamina/0":[160000/50,"MCG/KG/MIN"],"Dobutamina/0":[250000/50,"MCG/KG/MIN"],
       "Milrinona/0":[10000/50,"MCG/KG/MIN"],"Midazolam — infusão contínua/0":[50/50,"MG/KG/H"],
-      "Fentanil — infusão contínua/0":[w<=10?10:50,"MCG/KG/H"],"Insulina regular — cetoacidose/0":[w<5?0.2:1,"U/KG/H"]
+      "Fentanil — infusão contínua/0":[w<=10?10:50,"MCG/KG/H"],"Insulina regular — cetoacidose/0":[w<5?0.2:1,"UNIDADE/KG/H"]
     });
     const pc=[[3.5,1],[4.5,2],[4.99,2],[5,3],[5.01,3],[6,5],[6.5,6],[7,7],[9.99,14],[10,18],[10.01,18],[12,24],[15,36],[19.99,60],[20,60],[20.01,60],[25,84],[30,96],[35,108],[40,132],[41,144],[55,168],[70,192],[80,204]];
     const pv=[[3.5,1],[4.5,2],[5,3],[5.5,4],[6,5],[7,6],[8,8],[9,9],[10,12],[11,18],[12,24],[14,36],[16,48],[18,60],[20,72],[22,84],[25,96],[30,108],[32,108],[36,120],[40,132],[45,144],[50,156],[55,168],[60,180],[70,192],[80,204]];
@@ -1084,4 +1084,46 @@ caso("consultaPed","quem começa pela Ficha escolhe o perfil, sem inferir idade 
   ok(await p.locator("#f-res a.irPerfil").isVisible()&&!await p.locator("#f-res button").count(),"perfil incompatível sem correção");
   await p.selectOption("#perfil","adu");await p.fill("#f-busca-med","dipirona");
   ok(await p.locator("#f-res a.irPerfil").isVisible()&&/abaixo de 30 kg/.test(await p.innerText("#f-res"))&&!await p.locator("#f-res button").count(),"peso incompatível");
+},390);
+
+caso("preparo","clavulanato BD, o volume do frasco cobre o curso, a estabilidade não",async({p,ok,abrir,botao})=>{
+  await abrir("Amoxicilina + clavulanato","ped",7.5,14,1);
+  await p.selectOption('#det [aria-label="Duração na receita"]',"1");
+  await p.locator("#frascos summary").click();
+  await p.fill("#volumeUtil","70");await p.check("#frascoConferido");await p.check("#frascoEstavel");
+  const resultado=()=>p.locator("#totalFrascos").innerText();
+  ok(/42 mL no total/.test(await resultado())&&/2 frascos de 70 mL/.test(await resultado()),await resultado());
+  for(const prazo of ["0","-1","1.5","8","1e2",""]){
+    await p.fill("#prazoUtil",prazo);
+    ok(await p.isDisabled("#aplicarFrascos"),"prazo "+prazo);
+  }
+  await p.fill("#prazoUtil","3");ok(/4 frascos/.test(await resultado()),"validade menor");
+  await p.fill("#prazoUtil","7");await p.click("#aplicarFrascos");
+  await botao("+ Receita").click();
+  const t=await p.inputValue("#rxTexto");
+  ok(/2 frascos de 70 mL úteis · usar cada frasco por até 7 dias/i.test(t)&&/preparar um frasco por vez/i.test(t),t);
+  await p.selectOption('#det [aria-label="Duração na receita"]',"0");
+  ok(!/2 frascos de 70/i.test(await p.inputValue("#rxTexto")),"confirmação preservada indevidamente");
+},390);
+
+caso("preparo","secnidazol, volume total em uma tomada e copo do produto",async({p,ok,abrir,botao})=>{
+  await abrir("Secnidazol","ped",31,108);
+  ok(await botao("+ Receita").isDisabled(),"não exigiu conferência");
+  ok(/31 mL.*copo/.test(await p.innerText(".medidaOral")),"não identificou medida");
+  await p.check(".medidaOral input");await p.locator("#frascos summary").click();await p.fill("#volumeUtil","30");
+  await p.check("#frascoConferido");await p.check("#frascoEstavel");
+  ok(!await p.locator("#prazoUtil").count()&&/2 frascos/.test(await p.innerText("#totalFrascos")),"frasco parcial na dose única");
+  await p.click("#aplicarFrascos");await botao("+ Receita").click();
+  const t=await p.inputValue("#rxTexto");
+  ok(/31 mL no total.*2 frascos/i.test(t)&&/31 mL \(930 mg\) ao todo.*por via oral em dose única/i.test(t)&&/descartar a sobra/i.test(t),t);
+  await p.fill("#peso","29");ok(!await p.isChecked(".medidaOral input")&&!/930 MG/i.test(await p.inputValue("#rxTexto")),"medida antiga");
+});
+
+caso("preparo","levetiracetam em lactente, volume e graduação da seringa",async({p,ok,abrir,botao})=>{
+  await abrir("Levetiracetam","ped",5,3);
+  ok(await botao("+ Receita").isDisabled()&&/0,35 mL/.test(await p.innerText(".medidaOral")),"medida sem confirmação");
+  await p.check(".medidaOral input");await botao("+ Receita").click();
+  ok(/0,35 mL \(35 mg\).*por via oral de 12 em 12 horas/i.test(await p.inputValue("#rxTexto")),"início 7 mg/kg por dose");
+  await p.fill("#peso","6");ok(!await p.isChecked(".medidaOral input")&&!/35 MG/i.test(await p.inputValue("#rxTexto")),"trouxe confirmação anterior");
+  await p.fill("#peso","5");ok(!await p.isChecked(".medidaOral input"),"reutilizou confirmação");
 },390);
