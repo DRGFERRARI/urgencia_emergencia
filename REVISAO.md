@@ -1,3 +1,11 @@
+# Dose e Conduta · 23 de dezembro de 2026
+
+**Versão 2026.12.23-r3** · [Como usar](https://doseeconduta.com.br/#ajuda) · [Tutorial interativo](https://doseeconduta.com.br/#tutorial) · [Guia rápido em PDF](https://doseeconduta.com.br/guia-rapido.pdf)
+
+A atualização de interface acrescenta boas-vindas opcionais, uma demonstração com dados fictícios, compartilhamento do endereço público e ajuda pesquisável. O catálogo e os cálculos permanecem os da versão 2026.12.23-r2, com as mesmas ressalvas clínicas descritas abaixo. Para ter os novos recursos na consulta offline, baixe a versão atual no rodapé do aplicativo.
+
+---
+
 # Dose e Conduta · segunda revisão de 23 de dezembro de 2026
 
 **Versão 2026.12.23-r2** · [Consultar as decisões e as fontes dos 27 cartões](docs/revisao-27-cartoes-2026-12-23.md)
