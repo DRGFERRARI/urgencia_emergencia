@@ -2,7 +2,7 @@
  "adulto": {
   "Metaraminol": {
    "ind": "Hipotensão aguda (indução anestésica, sedação, peri-intubação), como ponte até a causa ser tratada ou a noradrenalina estar pronta.",
-   "obs": "Agonista alfa com efeito indireto: sobe a PA em 1 a 2 minutos, por 20 minutos ou mais; pode dar bradicardia reflexa. Pode ser feito em veia periférica. Não substitui volume nem a noradrenalina no choque que persiste. Cautela na cardiopatia isquêmica e com IMAO, antidepressivos tricíclicos e digitálicos. Identificar a seringa diluída.",
+   "obs": "Agonista alfa com efeito indireto: pode elevar a PA em 1 a 2 minutos, com duração variável; pode dar bradicardia reflexa. Pode ser feito em veia periférica. Não substitui volume nem a noradrenalina no choque que persiste. Cautela na cardiopatia isquêmica e com IMAO, antidepressivos tricíclicos e digitálicos. Identificar a seringa diluída.",
    "fonte": "bula Aramin (Cristália); protocolo de metaraminol do South Eastern Sydney Local Health District (2020), para o bólus diluído.",
    "nv": "",
    "apresPai": "Ampola 10 mg/mL (1 mL)",
@@ -12,10 +12,10 @@
   },
   "Tiopental": {
    "ind": "Indução anestésica quando não há outro indutor; estado de mal epiléptico refratário, em UTI.",
-   "obs": "A bula contraindica na hipotensão, no choque, na doença cardiovascular grave, no estado asmático e na porfiria: preferir outro indutor. Hipotensão e depressão miocárdica marcadas; reduzir a dose no idoso. Depressão respiratória e apneia. Solução muito alcalina: o extravasamento causa necrose e a injeção arterial, isquemia. Acumula em infusão prolongada.",
+   "obs": "A bula contraindica na hipotensão, no choque, na doença cardiovascular grave, no estado asmático e na porfiria: preferir outro indutor. Hipotensão e depressão miocárdica marcadas; reduzir a dose no idoso. Depressão respiratória e apneia. Solução muito alcalina: o extravasamento causa necrose e a injeção arterial, isquemia. Acumula em infusão prolongada. Na indução, titular ao efeito. Não usar o preparo a 25 mg/mL como concentração de infusão contínua. Garantir suporte ventilatório e monitorização hemodinâmica.",
    "fonte": "bula Thiopentax (Cristália); diretriz da Neurocritical Care Society de estado de mal (2012).",
    "nv": "",
-   "apresPai": "Frasco-ampola 0,5 g ou 1 g (pó); 1 g + 40 mL de AD = 25 mg/mL",
+   "apresPai": "Frasco 500 mg ou 1 g. Reconstituir com 20 ou 40 mL de água para injetáveis, respectivamente, para 25 mg/mL",
    "kg": true,
    "marcas": "Thiopentax",
    "obsAp": ""
@@ -32,7 +32,7 @@
   },
   "Prasugrel": {
    "ind": "Síndrome coronariana aguda tratada com angioplastia, associado ao AAS, depois de conhecida a anatomia coronária.",
-   "obs": "Contraindicado em quem já teve AVC ou AIT, no sangramento ativo e na insuficiência hepática grave. O comprimido não deve ser partido nem mastigado. Em geral não recomendado a partir de 75 anos (se usado, 5 mg/dia). Não dar antes de conhecer a anatomia coronária na síndrome sem supra, nem junto de fibrinolítico.",
+   "obs": "Contraindicado em quem já teve AVC ou AIT, no sangramento ativo e na insuficiência hepática grave. O comprimido não deve ser partido nem mastigado. Em geral não recomendado a partir de 75 anos (se excepcionalmente indicado, manutenção de 5 mg/dia conforme ESC). Não dar antes de conhecer a anatomia coronária na síndrome sem supra, nem junto de fibrinolítico.",
    "fonte": "bula Effient (Daiichi Sankyo); SBC 2021.",
    "nv": "",
    "apresPai": "Comprimidos de 5 e 10 mg",
@@ -42,38 +42,38 @@
   },
   "Nimodipino": {
    "ind": "Hemorragia subaracnóidea por aneurisma: prevenção de isquemia cerebral tardia.",
-   "obs": "Em dezembro de 2026 não há nimodipino com registro ativo na Anvisa nem na tabela de preços: depende de estoque, importação ou manipulação; confirmar com a farmácia. Começar nas primeiras 96 horas. Só por via oral ou por sonda: o conteúdo de formulações orais nunca deve ser injetado. Hipotensão é o principal efeito adverso: manter a pressão de perfusão. Não é anti-hipertensivo de escolha para a HSA.",
-   "fonte": "diretriz AHA/ASA 2023 de hemorragia subaracnóidea; label FDA do nimodipino (Nymalize); bula antiga do Nimotop (Bayer); dados abertos da Anvisa (registros e tabela de preços, dez/2026).",
-   "nv": "fracionamento de 30 mg de 2/2 h na hipotensão (prática, sem fonte).",
-   "apresPai": "Comprimido 30 mg (sem registro ativo na Anvisa em dez/2026)",
+   "obs": "Iniciar precocemente, dentro de 96 h da HSA. Confirmar disponibilidade e apresentação. Na sonda gástrica, só usar formulação enteral compatível. Para a solução de 6 mg/mL (Nymalize), 60 mg = 10 mL. Usar seringa enteral e lavar a sonda com 10 mL de SF 0,9%. Administrar 1 h antes ou 2 h após alimentação. Nunca injetar formulações orais. Monitorar PA e perfusão cerebral. O esquema enteral de 21 dias difere da sequência de tratamento da bula brasileira de Nimovas.",
+   "fonte": "AHA/ASA 2023, HSA aneurismática. Nymalize, rótulo americano. Nimovas, bula brasileira.",
+   "nv": "",
+   "apresPai": "Comprimido 30 mg para uso oral",
    "kg": false,
    "marcas": "",
    "obsAp": ""
   },
   "Neostigmina": {
    "ind": "Reversão de bloqueador neuromuscular não despolarizante quando não há sugamadex; pseudo-obstrução colônica aguda (síndrome de Ogilvie) que não cede com medidas clínicas.",
-   "obs": "Sempre com atropina (ou glicopirrolato): bradicardia, broncoespasmo e sialorreia. Só reverte bloqueio que já começou a se recuperar. Na pseudo-obstrução, excluir obstrução mecânica e perfuração antes; contraindicada com bradicardia, broncoespasmo ativo e insuficiência renal grave.",
-   "fonte": "bula de metilsulfato de neostigmina (Blau); label FDA da neostigmina; Ponec et al., NEJM 1999 (pseudo-obstrução colônica).",
-   "nv": "tempo de 3–5 min na pseudo-obstrução.",
+   "obs": "Na reversão, a bula brasileira cita 1–5 mg e atropina 0,4–1,2 mg. A dose depende da recuperação neuromuscular, usar monitor quantitativo e suporte ventilatório. A linha por peso exemplifica 0,04 mg/kg. Para Ogilvie, excluir obstrução mecânica, perfuração e contraindicações. Risco de bradicardia e broncoespasmo. A atropina deve estar disponível para resgate.",
+   "fonte": "Normastig, bula de neostigmina Nivagen, SES-DF e ASCRS.",
+   "nv": "",
    "apresPai": "Ampola 0,5 mg/mL (1 mL)",
    "kg": true,
    "marcas": "Normastig",
    "obsAp": ""
   },
   "Pralidoxima": {
-   "ind": "Intoxicação grave por organofosforado, depois da atropina, só discutida com o CIATox: a diretriz brasileira (2018) não recomenda oximas. Não usar na intoxicação por carbamato isolado.",
+   "ind": "Intoxicação por organofosforados. O Ministério da Saúde faz recomendação condicional contrária ao uso de oximas. Priorizar suporte respiratório e atropina.",
    "obs": "Reativa a colinesterase enquanto a ligação não envelheceu: quanto antes, melhor. O benefício clínico é incerto nos ensaios; a atropina e o suporte ventilatório são o tratamento que salva. Infusão rápida causa taquicardia, laringoespasmo e rigidez muscular. Ajustar na insuficiência renal. Discutir com o CIATox.",
-   "fonte": "OMS (Eddleston et al., QJM 2002); label FDA do Protopam; bula Contrathion (doses menores: 200–400 mg); Diretrizes brasileiras de intoxicações por agrotóxicos, Ministério da Saúde, 2018 (recomendação condicional contra oximas); RENAME 2024.",
-   "nv": "disponibilidade real nos serviços.",
-   "apresPai": "Frasco-ampola 200 mg (pó; reconstituir cada frasco em 10 mL). Contrathion com registro inativo na Anvisa",
-   "kg": true,
+   "fonte": "MS, diretrizes para agrotóxicos, e Protopam Chloride, Baxter.",
+   "nv": "Conferir indicação com o CIATox, sal, produto e disponibilidade locais. Sem prescrição automática.",
+   "apresPai": "Exemplo exclusivo de Protopam cloreto de pralidoxima 1 g reconstituído com 20 mL de água para injetáveis, 50 mg/mL. Não converter automaticamente para outros sais ou apresentações.",
+   "kg": false,
    "marcas": "",
    "obsAp": ""
   },
   "Hidroxocobalamina": {
    "ind": "Intoxicação por cianeto, suspeita ou confirmada: vítima de incêndio em ambiente fechado com rebaixamento de consciência, instabilidade ou lactato alto.",
-   "obs": "Reconstituir o frasco em 200 mL de SF 0,9% e infundir em acesso exclusivo. Deixa pele e urina vermelhas por dias e interfere em exames colorimétricos (creatinina, bilirrubina): colher os exames antes. Hipertensão transitória. Tratar junto com oxigênio a 100%. Fornecida pelo Ministério da Saúde (componente Estratégico); não tem preço de venda no Brasil.",
-   "fonte": "resumo europeu do Cyanokit (EMA) e label FDA; relatório da Conitec sobre hidroxocobalamina na intoxicação por cianeto.",
+   "obs": "Reconstituir o frasco em 200 mL de SF 0,9% e infundir em acesso exclusivo. Deixa pele e urina vermelhas por dias e interfere em exames colorimétricos (creatinina, bilirrubina): se possível colher antes, sem atrasar o antídoto. Hipertensão transitória. Tratar junto com oxigênio a 100%. Fornecida pelo Ministério da Saúde (componente Estratégico); não tem preço de venda no Brasil.",
+   "fonte": "Ministério da Saúde e Cyanokit, bula profissional dos EUA.",
    "nv": "",
    "apresPai": "Frasco 5 g (pó)",
    "kg": false,
@@ -82,28 +82,28 @@
   },
   "Azul de metileno": {
    "ind": "Metemoglobinemia sintomática ou acima de 20–30% (dapsona, anestésicos locais, nitritos, anilina).",
-   "obs": "Contraindicado na deficiência de G6PD (hemólise e falta de efeito). Risco de síndrome serotoninérgica com inibidores de recaptação de serotonina e IMAO. Deixa a urina azul-esverdeada e falseia a oximetria de pulso para baixo. Na dapsona e na anilina a metemoglobinemia volta, mas o total não deve passar de 4 mg/kg (o azul agrava a hemólise). Se diluir, usar SG 5% (50 mL); não diluir em SF.",
-   "fonte": "resumo europeu do Proveblue (EMA); label FDA do Provayblue.",
-   "nv": "concentração da ampola manipulada nos hospitais.",
-   "apresPai": "Sem produto injetável registrado no Brasil: ampola manipulada, em geral a 1% (10 mg/mL). Conferir a concentração no rótulo: os volumes valem só para 1%",
-   "kg": true,
+   "obs": "A bula europeia do Proveblue adota limites diferentes da americana, inclusive na disfunção renal. Não combinar esquemas. A bula americana permite diluir em 50 mL de SG 5%. Evitar soluções de cloreto de sódio. Contraindicado na deficiência de G6PD. Risco de hemólise e de síndrome serotoninérgica com serotoninérgicos e opioides. Pode interferir na oximetria. Confirmar a formulação com a farmácia e discutir repetição e rebote com o CIATox.",
+   "fonte": "ProvayBlue, bula dos EUA de novembro de 2026. EMA e Red de Antídotos.",
+   "nv": "A disponibilidade e a concentração locais impedem uma linha de volume universal.",
+   "apresPai": "Confirmar a concentração e grau farmacêutico. 0,5% = 5 mg/mL. 1% = 10 mg/mL. Não intercambiar volumes.",
+   "kg": false,
    "marcas": "",
    "obsAp": ""
   },
   "Complexo protrombínico": {
-   "ind": "Sangramento grave ou cirurgia de emergência em uso de varfarina; alternativa na reversão de inibidores do fator Xa (fora de bula).",
-   "obs": "Sempre junto de vitamina K 10 mg EV lento, porque o efeito do complexo dura poucas horas. A tabela por INR é a da bula do Beriplex P/N; a dose é calculada até 100 kg e arredondada ao frasco. Não repetir a dose. Risco de trombose: pesar na trombose recente; contraindicado na coagulação intravascular disseminada. Contraindicado na trombocitopenia induzida por heparina (os produtos contêm heparina). Repetir o INR 15 a 30 minutos depois.",
-   "fonte": "bula Beriplex P/N (CSL Behring); diretriz ACC 2020 de sangramento em uso de anticoagulante.",
-   "nv": "se as bulas do Octaplex e do Prothromplex usam a mesma tabela por INR; frasco de 1.000 UI (consta na RENAME, não visto na bula lida); dose fixa de 2.000 UI do ACC 2020 (lida em extrato, não no PDF).",
-   "apresPai": "Frascos de 500 UI (Beriplex P/N, Octaplex), 600 UI (Prothromplex) ou 1.000 UI (Beriplex P/N): conferir as UI no rótulo",
+   "ind": "Reversão urgente de antagonista de vitamina K em hemorragia grave ou cirurgia de emergência. Selecionar INR imediatamente anterior à reversão.",
+   "obs": "Para varfarina, associar vitamina K1 IV adequada e reavaliar INR. A tabela calculada é exclusiva do Beriplex. Usa o peso até 100 kg, sem arredondar a frascos inteiros. A potência real de fator IX pode alterar o volume. Não repetir automaticamente. Avaliar trombose, CIVD e trombocitopenia por heparina. Na reversão de inibidores do fator Xa não usar a tabela de INR nem vitamina K. O ACC 2020 descreve, em cenário específico de sangramento grave, alternativa fora de bula de 2.000 unidades internacionais de complexo de quatro fatores. Confirmar protocolo atualizado com a equipe de hemostasia.",
+   "fonte": "Beriplex P/N, Octaplex e Prothromplex, bulas brasileiras. ACC 2020.",
+   "nv": "",
+   "apresPai": "Cálculo exclusivo de Beriplex P/N 500 unidades internacionais com os 20 mL do diluente fornecido. Conferir potência de fator IX no frasco",
    "kg": true,
    "marcas": "Beriplex P/N | Octaplex | Prothromplex",
    "obsAp": ""
   },
   "Atenolol": {
    "ind": "Hipertensão arterial, angina e controle de frequência; renovação de receita de uso contínuo.",
-   "obs": "Betabloqueador não é primeira escolha na hipertensão sem outra indicação. Contraindicado na bradicardia, no bloqueio AV de 2º e 3º graus, na insuficiência cardíaca descompensada e na asma. Evitar na gestação (restrição de crescimento fetal) e na lactação. Depuração de creatinina de 15–35 mL/min: até 50 mg/dia; abaixo de 15: 25 mg/dia ou 50 mg em dias alternados. Não suspender de repente no coronariopata.",
-   "fonte": "bula Angipress (Aché); Diretrizes Brasileiras de Hipertensão 2020 e 2025.",
+   "obs": "Não é primeira escolha na hipertensão isolada. Não usar em bradicardia, bloqueio AV de 2º ou 3º grau sem marca-passo ou IC descompensada. Avaliar risco de broncoespasmo. Evitar na gravidez e lactação. Não suspender de repente no coronariopata. Para 25 mg preferir apresentação exata ou metade do Atenol de 50 mg conforme bula. Não partir o de 25 mg. Betabloqueadores são contraindicados na FA pré-excitada. Não usar o esquema de manutenção para instabilidade aguda.",
+   "fonte": "Atenol. SBC 2025, hipertensão e fibrilação atrial.",
    "nv": "",
    "apresPai": "Comprimidos de 25, 50 e 100 mg",
    "kg": false,
@@ -112,8 +112,8 @@
   },
   "Metoprolol succinato": {
    "ind": "Insuficiência cardíaca com fração de ejeção reduzida, hipertensão, angina e controle de frequência.",
-   "obs": "Só iniciar na insuficiência cardíaca fora da descompensação. Só o comprimido de 25 mg pode ser partido em doses iguais; nos de 50 e 100 mg o sulco não divide a dose. Não mastigar nem triturar. Contraindicado na bradicardia, no bloqueio AV avançado e no choque. Não confundir com o tartarato, de ação curta.",
-   "fonte": "bula Selozok (AstraZeneca); Diretriz Brasileira de Insuficiência Cardíaca (SBC 2018).",
+   "obs": "Só iniciar na insuficiência cardíaca fora da descompensação. Só o comprimido de 25 mg pode ser partido em doses iguais; nos de 50 e 100 mg o sulco não divide a dose. Não mastigar nem triturar. Contraindicado na bradicardia, no bloqueio AV avançado e no choque. Não confundir com o tartarato, de ação curta. Betabloqueadores são contraindicados na FA pré-excitada. Não usar o esquema de manutenção para instabilidade aguda.",
+   "fonte": "Selozok, bula brasileira. MS, PCDT de ICFEr. SBC, hipertensão e FA de 2025.",
    "nv": "",
    "apresPai": "Comprimidos de liberação prolongada de 25, 50 e 100 mg",
    "kg": false,
@@ -122,8 +122,8 @@
   },
   "Carvedilol": {
    "ind": "Insuficiência cardíaca com fração de ejeção reduzida; hipertensão.",
-   "obs": "Tomar junto de alimento, para reduzir a hipotensão postural. Há bulas (genérico EMS) que não permitem partir o comprimido: prescrever a concentração exata. Só iniciar fora da descompensação. Contraindicado na asma, na bradicardia, no bloqueio AV avançado e na insuficiência hepática grave. Pode mascarar a hipoglicemia.",
-   "fonte": "bulas Cardilol (Libbs) e carvedilol (EMS); Diretriz Brasileira de Insuficiência Cardíaca (SBC 2018).",
+   "obs": "Tomar junto de alimento, para reduzir a hipotensão postural. Há bulas (genérico EMS) que não permitem partir o comprimido: prescrever a concentração exata. Só iniciar fora da descompensação. Contraindicado na asma, na bradicardia, no bloqueio AV avançado e na insuficiência hepática grave. Pode mascarar a hipoglicemia. Betabloqueadores são contraindicados na FA pré-excitada. Não usar o esquema de manutenção para instabilidade aguda.",
+   "fonte": "Carvedilol, bula profissional Torrent. MS, PCDT de ICFEr. SBC, hipertensão 2025.",
    "nv": "",
    "apresPai": "Comprimidos de 3,125, 6,25, 12,5 e 25 mg",
    "kg": false,
@@ -132,9 +132,9 @@
   },
   "Enalapril": {
    "ind": "Hipertensão arterial e insuficiência cardíaca.",
-   "obs": "Contraindicado na gestação, na história de angioedema e na estenose bilateral de artéria renal. Tosse seca em até 1 em cada 10. Dosar creatinina e potássio em 1 a 2 semanas; não associar a bloqueador do receptor de angiotensina, a sacubitril/valsartana (intervalo de 36 horas) nem a alisquireno em diabéticos. Na insuficiência cardíaca, em idosos e em quem usa diurético, começar com dose menor.",
-   "fonte": "bula Renitec (Organon); Diretrizes Brasileiras de Hipertensão 2020 e 2025; Diretriz Brasileira de Insuficiência Cardíaca (SBC 2018).",
-   "nv": "dose inicial menor (2,5–5 mg) em idosos e em uso de diurético.",
+   "obs": "Evitar na gestação, angioedema prévio relacionado a IECA ou hereditário e estenose bilateral significativa de artérias renais. Risco de tosse, hipotensão, hipercalemia e injúria renal. Reavaliar pressão, creatinina e K no início, após ajustes e em 1–2 semanas ou antes se houver risco. Não somar a BRA. Respeitar pelo menos 36 horas em ambos os sentidos na troca com sacubitril/valsartana. Para doses abaixo de 10 mg confirmar a apresentação. O modelo de 10 mg não se aplica ao início da IC ou em disfunção renal importante.",
+   "fonte": "Renitec, bula profissional. SBC, hipertensão 2025. MS, PCDT de ICFEr.",
+   "nv": "",
    "apresPai": "Comprimidos de 5, 10 e 20 mg",
    "kg": false,
    "marcas": "Renitec",
@@ -143,7 +143,7 @@
   "Hidroclorotiazida": {
    "ind": "Hipertensão arterial.",
    "obs": "Hipocalemia, hiponatremia (sobretudo em idosas), hiperuricemia e piora da glicemia. Contraindicada (e pouco eficaz) com depuração de creatinina abaixo de 30 mL/min. Evitar na gota ativa. Uso prolongado aumenta o risco de câncer de pele não melanoma: orientar proteção solar e reavaliar em quem já teve câncer de pele. Contraindicada na anúria e na alergia a sulfas. Para 12,5 mg, conferir se o comprimido de 25 mg é sulcado (há genéricos sem sulco).",
-   "fonte": "bula Clorana (Sanofi); Diretrizes Brasileiras de Hipertensão 2020 e 2025.",
+   "fonte": "Clorana. SBC, hipertensão 2025. MS, PCDT de ICFEr.",
    "nv": "",
    "apresPai": "Comprimidos de 25 e 50 mg (a RENAME lista 12,5 e 25 mg)",
    "kg": false,
@@ -152,9 +152,9 @@
   },
   "Espironolactona": {
    "ind": "Insuficiência cardíaca com fração de ejeção reduzida; ascite da cirrose; hipertensão resistente.",
-   "obs": "Hipercalemia: não iniciar com potássio acima de 5,0 mEq/L nem com depuração de creatinina abaixo de 30 mL/min; dosar potássio e creatinina em 1 semana. Cuidado com IECA, BRA, suplemento de potássio e anti-inflamatórios. Ginecomastia. Contraindicada na gestação.",
-   "fonte": "bula Aldactone (Pfizer); Diretriz Brasileira de Insuficiência Cardíaca (SBC 2018); Diretriz Brasileira de Hipertensão 2025.",
-   "nv": "cortes de potássio (5,0 mEq/L) e de depuração (30 mL/min) para iniciar; proporção 100:40 com furosemida na ascite.",
+   "obs": "Risco de hipercalemia, sobretudo com IECA, BRA, reposição de K ou trimetoprima. Não combinar com outros poupadores de K. Controlar K e creatinina no início, uma semana após introdução ou aumento e mensalmente nos primeiros 3 meses. Com hipercalemia reavaliar imediatamente. Na IC, a bula orienta interromper se K >5 mEq/L. A diretriz americana indica suspender se não for possível manter K <5,5 mEq/L. Não usar o limite de seguimento como autorização para iniciar. Na ascite monitorar peso, PA, Na, K e função renal. Não extrapolar a dose de ascite ao tratamento da IC.",
+   "fonte": "Aldactone. MS, PCDT de ICFEr. AHA/ACC/HFSA 2022. BSG/BASL, ascite. SBC, hipertensão 2025.",
+   "nv": "",
    "apresPai": "Comprimidos de 25, 50 e 100 mg",
    "kg": false,
    "marcas": "Aldactone | Diacqua",
@@ -162,9 +162,9 @@
   },
   "Atorvastatina": {
    "ind": "Síndrome coronariana aguda, AVC isquêmico ou AIT aterotrombótico: estatina de alta intensidade já na internação; dislipidemia.",
-   "obs": "Pode ser tomada a qualquer hora. Contraindicada na doença hepática ativa, na gestação e na lactação. Mialgia: dosar CPK se houver sintomas. Interage com claritromicina, itraconazol e inibidores de protease (risco de rabdomiólise). Com ciclosporina, não passar de 10 mg/dia.",
-   "fonte": "bula de atorvastatina cálcica (EMS); Diretriz Brasileira de Dislipidemias (SBC 2025); SBC 2021 (síndrome coronariana aguda).",
-   "nv": "classificação de intensidade das estatinas (tabela da diretriz não lida).",
+   "obs": "Tomar 1 vez ao dia, em qualquer horário. Bula brasileira contraindica na doença hepática ativa, gestação e lactação. Investigar mialgias, fraqueza e urina escura. Interações com macrolídeos, antifúngicos azólicos, antivirais e ciclosporina aumentam o risco de rabdomiólise. A SBC orienta evitar claritromicina com atorvastatina. Pela bula americana, com claritromicina ou itraconazol não exceder 20 mg/dia. Com ciclosporina a bula brasileira limita a 10 mg/dia se indispensável e a americana desaconselha associação.",
+   "fonte": "Lipitor, bula brasileira. SBC, dislipidemias 2025. ACC/AHA, SCA 2025. DailyMed.",
+   "nv": "",
    "apresPai": "Comprimidos de 10, 20, 40 e 80 mg",
    "kg": false,
    "marcas": "Lipitor | Citalor",
@@ -172,8 +172,8 @@
   },
   "Sinvastatina": {
    "ind": "Dislipidemia e prevenção cardiovascular (moderada intensidade).",
-   "obs": "A dose de 80 mg não deve ser iniciada (miopatia). Limite de 20 mg/dia com anlodipino e amiodarona, e de 10 mg/dia com verapamil e diltiazem; contraindicada com claritromicina, itraconazol, ciclosporina e genfibrozila. Contraindicada na gestação e na doença hepática ativa.",
-   "fonte": "bula de sinvastatina (EMS); label FDA do Zocor (limites por interação); Diretriz Brasileira de Dislipidemias (SBC 2025).",
+   "obs": "Não iniciar 80 mg por risco de miopatia. Contraindicada com inibidores fortes de CYP3A4 como claritromicina e itraconazol, ciclosporina e genfibrozila, bem como em doença hepática ativa e, na bula brasileira, gestação e lactação. Em ClCr <30 mL/min, reavaliar cuidadosamente doses acima de 10 mg/dia. Investigar mialgia e fraqueza. Se precisar de maior intensidade, rever a escolha da estatina.",
+   "fonte": "Zocor, bula brasileira e DailyMed. Norvasc. SBC, dislipidemias 2025. ACC/AHA, SCA 2025.",
    "nv": "",
    "apresPai": "Comprimidos de 10, 20 e 40 mg",
    "kg": false,
@@ -182,9 +182,9 @@
   },
   "Varfarina": {
    "ind": "Fibrilação atrial com prótese mecânica ou estenose mitral moderada a grave; prótese valvar mecânica; tromboembolismo venoso quando não se usa anticoagulante direto.",
-   "obs": "No tromboembolismo agudo, manter heparina por pelo menos 5 dias e até INR ≥ 2 por 24 horas. Teratogênica: contraindicada na gestação. Muitas interações (antibióticos, antifúngicos, amiodarona, anti-inflamatórios) e efeito da dieta: orientar a tomar sempre no mesmo horário e a não mudar a dose por conta própria.",
-   "fonte": "bula Marevan (Farmoquímica); Atualização das Diretrizes Brasileiras de Valvopatias (SBC 2020).",
-   "nv": "heparina por pelo menos 5 dias e até INR ≥ 2 por 24 horas (regra clássica, não relida em fonte).",
+   "obs": "No tromboembolismo agudo, manter heparina por pelo menos 5 dias e até INR na faixa terapêutica por pelo menos 24 horas. Teratogênica: contraindicada na gestação. Muitas interações (antibióticos, antifúngicos, amiodarona, anti-inflamatórios) e efeito da dieta: orientar a tomar sempre no mesmo horário e a não mudar a dose por conta própria.",
+   "fonte": "Marevan, ASH sobre tratamento do TEV e SBC sobre valvopatias.",
+   "nv": "",
    "apresPai": "Comprimidos de 2,5, 5 e 7,5 mg (Marevan); genérico de 5 mg",
    "kg": false,
    "marcas": "Marevan",
@@ -192,18 +192,18 @@
   },
   "Apixabana": {
    "ind": "Tromboembolismo venoso (trombose venosa profunda e embolia pulmonar de baixo risco) e fibrilação atrial não valvar.",
-   "obs": "Não precisa de heparina antes. Não usar com prótese valvar mecânica, na estenose mitral moderada a grave, na gestação nem na síndrome antifosfolípide. Não iniciar na embolia pulmonar com instabilidade hemodinâmica. A dose reduzida da fibrilação atrial exige o comprimido de 2,5 mg (prescrever apixabana 2,5 mg): o de 5 mg não deve ser partido. Evitar com depuração de creatinina abaixo de 15 mL/min e com inibidores ou indutores fortes de CYP3A4 e glicoproteína P (cetoconazol, ritonavir, rifampicina, carbamazepina).",
-   "fonte": "bula Eliquis (Pfizer/BMS).",
+   "obs": "Não aplicar ao TEV a redução de dose da fibrilação atrial. Na bula brasileira, entre 15 e 29 mL/min usar com cautela e, em FA não valvar, manter a regra de 2 dos 3 critérios. A bula britânica recomenda 2,5 mg 2×/dia nessa faixa para FA. Aqui vale a brasileira. Confirmar a creatinina manualmente. Abaixo de 15 mL/min ou em diálise não há esquema recomendado. Não precisa de heparina antes. Não usar com prótese valvar mecânica, na estenose mitral moderada a grave, na gestação nem na síndrome antifosfolípide. Não iniciar na embolia pulmonar com instabilidade hemodinâmica. A dose reduzida da fibrilação atrial exige o comprimido de 2,5 mg inteiro. Não partir o de 5 mg. Evitar com inibidores ou indutores fortes de CYP3A4 e glicoproteína P (cetoconazol, ritonavir, rifampicina, carbamazepina).",
+   "fonte": "Eliquis, Pfizer, bula profissional brasileira de setembro de 2026.",
    "nv": "",
    "apresPai": "Comprimidos de 2,5 e 5 mg",
    "kg": false,
    "marcas": "Eliquis",
-   "obsAp": ""
+   "obsAp": " | "
   },
   "Metildopa": {
-   "ind": "Hipertensão na gestação (primeira escolha por via oral).",
-   "obs": "Sonolência, boca seca e hipotensão postural no início. Contraindicada na doença hepática ativa. Pode positivar o teste de Coombs. Não associar a IMAO. Na gestante com PA ≥ 160/110 mmHg ou sintomas, o caso é de emergência hipertensiva: hidralazina ou nifedipino e sulfato de magnésio, não de ajuste ambulatorial.",
-   "fonte": "bula Aldomet (Aspen); Manual de Gestação de Alto Risco (Ministério da Saúde, 2022).",
+   "ind": "Opção de primeira linha para manutenção da hipertensão na gestação. Não é medicamento de resgate.",
+   "obs": "Sonolência e hipotensão postural. Contraindicada em hepatopatia ativa, lesão hepática prévia por metildopa ou uso de IMAO. Avaliar função hepática e sinais de anemia hemolítica. Pode positivar Coombs. Ferro oral reduz a absorção, revisar horários e resposta pressórica. Na gestação, PAS ≥160 ou PAD ≥110 mmHg persistente por 15 minutos, sintomas de gravidade ou suspeita de pré-eclâmpsia exigem avaliação obstétrica urgente. Não aguardar a resposta à manutenção. Avaliar necessidade de anti-hipertensivo de ação rápida e indicação de sulfato de magnésio para prevenir ou tratar eclâmpsia.",
+   "fonte": "Aldomet, bula profissional. MS, Manual de Gestação de Alto Risco. HU-UFGD 2026. SBC 2025.",
    "nv": "",
    "apresPai": "Comprimidos de 250 e 500 mg",
    "kg": false,
@@ -211,19 +211,19 @@
    "obsAp": ""
   },
   "Nifedipino retard": {
-   "ind": "Hipertensão arterial, inclusive na gestação (associado ou alternativo à metildopa).",
-   "obs": "A cápsula de liberação rápida é proscrita na urgência hipertensiva e nunca deve ser dada por via sublingual (queda brusca, isquemia); a exceção é a gestante com PA ≥ 160/110 mmHg, em que se usa nifedipino 10 mg por via oral. Não partir nem mastigar. Cefaleia, rubor e edema de tornozelos.",
-   "fonte": "bula Nifedipress Retard; Manual de Gestação de Alto Risco (Ministério da Saúde, 2022); Diretriz Brasileira de Hipertensão 2025; lista de medicamentos de referência excluídos (Anvisa).",
-   "nv": "teto de 40 mg de 12/12 h em bula profissional.",
-   "apresPai": "Comprimido de liberação prolongada (retard) de 20 mg. As formas de 30 e 60 mg de 1 vez ao dia perderam o produto de referência (Adalat Oros, registro cancelado em 2022): conferir a disponibilidade",
+   "ind": "Hipertensão arterial em manutenção. Na gestação, observar restrições específicas da apresentação e protocolo obstétrico.",
+   "obs": "Não partir, mastigar nem administrar por via sublingual. Não usar o Retard como resgate nem substituir por formulação de 24 h. Nas bulas citadas, contraindicado antes da 20ª semana de gestação, durante a amamentação e com rifampicina. Protocolos obstétricos podem divergir. Confirmar produto e regime com obstetrícia. Fora do protocolo obstétrico, evitar liberação rápida para queda brusca da PA. Cuidado com hipotensão, edema, rubor e cefaleia. Na gestação, PAS ≥160 ou PAD ≥110 mmHg persistente por 15 minutos, sintomas de gravidade ou suspeita de pré-eclâmpsia exigem avaliação obstétrica urgente. Não aguardar a resposta à manutenção. Avaliar necessidade de anti-hipertensivo de ação rápida e indicação de sulfato de magnésio para prevenir ou tratar eclâmpsia.",
+   "fonte": "Nifedipress Retard e Adalat Retard. MS, Manual de Gestação de Alto Risco. HU-UFGD 2026. SBC 2025.",
+   "nv": "",
+   "apresPai": "Comprimido revestido de ação prolongada de 20 mg · Retard de 12 h",
    "kg": false,
    "marcas": "Nifedipress Retard",
    "obsAp": ""
   },
   "Hidralazina oral": {
    "ind": "Insuficiência cardíaca com fração de ejeção reduzida em quem não pode usar IECA nem BRA (com nitrato); hipertensão resistente.",
-   "obs": "Taquicardia reflexa e retenção de líquido: em geral associada a betabloqueador e diurético. Cefaleia. Síndrome semelhante ao lúpus em doses altas e uso prolongado. Evitar na doença coronariana sem betabloqueador. Contraindicada no lúpus, no aneurisma dissecante de aorta e no infarto recente (bula).",
-   "fonte": "bula Apresolina; Diretriz Brasileira de Insuficiência Cardíaca (SBC 2018).",
+   "obs": "Não partir, abrir ou mastigar a drágea. Na hipertensão, evitar ultrapassar 100 mg/dia sem avaliação da capacidade de acetilação ou em mulheres, conforme restrição de bula. Individualizar dose ou intervalo se ClCr <30 mL/min ou doença hepática. Pode causar hipotensão, taquicardia reflexa, retenção de líquido, angina, síndrome semelhante ao lúpus e vasculite. Contraindicada em lúpus idiopático, dissecção de aorta e certas obstruções cardíacas. Não transpor a dose oral ao tratamento IV de emergência.",
+   "fonte": "Apresolina, bula profissional. MS, PCDT de ICFEr. SBC, hipertensão 2025.",
    "nv": "",
    "apresPai": "Comprimidos revestidos (drágeas) de 25 e 50 mg",
    "kg": false,
@@ -231,19 +231,19 @@
    "obsAp": ""
   },
   "Digoxina": {
-   "ind": "Controle de frequência na fibrilação atrial com insuficiência cardíaca; insuficiência cardíaca que segue sintomática com o tratamento otimizado.",
-   "obs": "Janela terapêutica estreita: manter o nível sérico abaixo de 1,2 ng/mL, de preferência entre 0,5 e 0,9 ng/mL (a faixa de 0,8–2,0 ng/mL da bula associa-se a maior mortalidade). Evitar na doença renal avançada. Intoxicação (náuseas, alteração visual, arritmias) é favorecida por insuficiência renal, hipocalemia e por amiodarona, verapamil e claritromicina. Contraindicada no bloqueio AV avançado e na pré-excitação com fibrilação atrial.",
-   "fonte": "bulas de digoxina (Pharlab, Prati-Donaduzzi); Diretriz Brasileira de Insuficiência Cardíaca (SBC 2018); Diretriz Brasileira de Fibrilação Atrial (SBC 2025); Rathore et al., JAMA 2003.",
-   "nv": "pré-excitação com fibrilação atrial como contraindicação (não consta na bula lida).",
-   "apresPai": "Comprimido 0,25 mg; elixir 0,05 mg/mL",
+   "ind": "Manutenção no controle de frequência da FA com resposta insuficiente ou intolerância a outras opções. ICFEr persistentemente sintomática apesar de terapia otimizada, em casos selecionados.",
+   "obs": "Janela terapêutica estreita. Antes de prescrever, conferir função renal, massa magra, idade, uso prévio de digitálico, frequência cardíaca, ECG, K e Mg. Evitar em doença renal avançada. Contraindicada em FA pré-excitada. Risco em bloqueio AV avançado sem marca-passo. Náuseas, confusão, alterações visuais, bradicardia ou arritmia exigem avaliação urgente de intoxicação, possível mesmo com nível dito normal. Amiodarona, verapamil e claritromicina elevam o risco. Ao iniciar amiodarona, a bula americana indica reduzir a digoxina à metade ou suspender, com monitorização. Não trocar forma farmacêutica sem reavaliar biodisponibilidade e dose. Não confundir com deslanosídeo IV.",
+   "fonte": "Digoxina, bula do comprimido e do elixir Prati. MS, PCDT de ICFEr. SBC 2025. AHA/ACC/HFSA 2022. ACC/AHA/HRS 2023. DailyMed.",
+   "nv": "",
+   "apresPai": "Comprimido de 0,25 mg ou elixir de 0,05 mg/mL",
    "kg": false,
    "marcas": "",
-   "obsAp": ""
+   "obsAp": " | "
   },
   "Amiodarona oral": {
    "ind": "Manutenção do ritmo sinusal e controle de arritmias ventriculares e supraventriculares, depois da fase aguda.",
-   "obs": "Contraindicada na bradicardia sinusal e nos bloqueios sinoatrial e AV sem marca-passo, na disfunção da tireoide, na alergia ao iodo, na gestação e na lactação. Antes de iniciar: ECG (QT e frequência), TSH e transaminases. Prolonga o QT e causa bradicardia. O comprimido não deve ser partido. Uso prolongado: toxicidade de tireoide, pulmão, fígado e córnea; pedir TSH, transaminases e radiografia de tórax no seguimento. Potencializa a varfarina (reduzir a dose e vigiar o INR) e a digoxina; limita a sinvastatina a 20 mg/dia. Fotossensibilidade.",
-   "fonte": "bulas Ancoron (Libbs) e Atlansil (Sanofi); Diretriz Brasileira de Fibrilação Atrial (SBC 2025).",
+   "obs": "Uso com supervisão. Evitar em FA pré-excitada. Contraindicada em bradicardia sinusal, distúrbios de condução relevantes sem marca-passo, disfunção tireoidiana, hipersensibilidade ao iodo ou amiodarona e lactação. Evitar na gestação, exceto em circunstância excepcional especializada. Antes de iniciar, ECG, TSH, transaminases, K, Mg e radiografia de tórax. Reavaliar tireoide e fígado em 3–6 meses e semestralmente, ECG ao menos anual. Tosse ou dispneia nova requer investigação imediata, com imagem se suspeita de toxicidade pulmonar. Vigiar sintomas oculares, bradicardia, QT e fotossensibilidade. Não partir Ancoron. Interações persistem após suspensão.",
+   "fonte": "Ancoron e Atlansil. SBC 2025. ACC/AHA/HRS 2023, tabelas de antiarrítmicos e monitorização. NHS SPS. DailyMed.",
    "nv": "",
    "apresPai": "Comprimidos de 100 e 200 mg",
    "kg": false,
@@ -254,29 +254,29 @@
  "ped": {
   "Fentanil": {
    "ind": "",
-   "obs": "Analgesia da dor intensa: 1–2 mcg/kg (máx. 100 mcg por dose), titulados. Na sequência rápida de intubação pode ser dado como pré-medicação, 3 minutos antes do indutor (2–3 mcg/kg nas referências de via aérea pediátrica). Injeção rápida ou dose alta causa rigidez torácica. Depressão respiratória, sobretudo com benzodiazepínico: monitorar e ter naloxona e material de ventilação à mão. Volume menor que 0,2 mL: diluir antes de aspirar (1 mL + 4 mL de SF = 10 mcg/mL).",
-   "fonte": "Bula Fentanest (Cristália); monografia de fentanil do Perth Children's Hospital. O injetável não consta na RENAME 2024.",
-   "nv": "Teto de 100 mcg por dose (na sedação de procedimento o Perth Children's Hospital limita a dose inicial a 50 mcg).",
+   "obs": "Dor em procedimento a partir de 6 meses, com equipe habilitada e monitorização. A dose inicial máxima do protocolo de Perth é 50 mcg neste cenário. Se necessária repetição, o mesmo protocolo orienta metade da dose inicial após 3–5 min. Não reutilizar a dose cheia. O regime para dor no paciente intubado e ventilado em terapia intensiva é diferente, 1–2 mcg/kg se < 50 kg ou 50–100 mcg a partir de 50 kg, com reavaliação em 5–10 min pelo mesmo protocolo. Ventilação assistida e naloxona disponíveis. Risco de depressão respiratória, bradicardia e rigidez torácica, sobretudo com injeção rápida. O volume calculado corresponde à solução diluída, não ao frasco original. Identificar a seringa e descartar a sobra conforme o protocolo do serviço.",
+   "fonte": "Perth Children’s Hospital · Fentanyl. Fentanest e SES-DF 2025.",
+   "nv": "",
    "apresPai": "Ampola de 2 ou 5 mL e frasco-ampola de 10 mL (50 mcg/mL)",
    "kg": false,
    "marcas": "Fentanest",
    "obsAp": "",
    "regra": [
-    "1–2 mcg/kg/dose · máx. 100 mcg/dose / 1–2 mcg/kg/dose · máx. 100 mcg/dose / 1–2 mcg/kg/dose · máx. 100 mcg/dose"
+    "0,5–2 mcg/kg/dose · máx. 50 mcg/dose / 0,5–2 mcg/kg/dose · máx. 50 mcg/dose / 0,5–2 mcg/kg/dose · máx. 50 mcg/dose"
    ]
   },
   "Cetamina": {
    "ind": "",
-   "obs": "Conferir no frasco qual é o produto: o Ketamin e o Ketamin NP (Cristália) são escetamina (dextrocetamina, S+), duas vezes mais potente que a cetamina racêmica. Escetamina: 0,5–1 mg/kg IV em 1–2 minutos (bula alemã do Ketanest S, que traz 2–4 mg/kg IM); por via IM o app usa 2–2,5 mg/kg, metade da dose da racêmica. A bula brasileira repete os números da racêmica (1–4,5 mg/kg IV e 6,5–13 mg/kg IM). Racêmica: sedação dissociativa com 1–1,5 mg/kg IV em 1–2 minutos, ou 4–5 mg/kg IM; indução para intubação, 1–2 mg/kg IV. Mantém a pressão arterial e, em geral, a ventilação; laringoespasmo é raro, mas exige material de via aérea e aspiração à mão. Injeção IV rápida causa apneia. Vômitos, sialorreia e agitação no despertar. Não usar em menores de 3 meses nem na psicose ou esquizofrenia (Green 2011). Em lactentes o volume é muito pequeno: diluir antes de aspirar (1 mL + 4 mL de SF = 10 mg/mL).",
-   "fonte": "Bula Ketamin (Cristália); bula Ketanest S (Pfizer, Alemanha); Green et al., diretriz de sedação dissociativa com cetamina no pronto-socorro (Ann Emerg Med 2011); Royal Children's Hospital, Ketamine use for procedural sedation. Não consta na RENAME 2024.",
-   "nv": "Dose IM da escetamina de 2–2,5 mg/kg (metade da racêmica; a bula alemã traz 2–4 mg/kg).",
+   "obs": "Não intercambiar os produtos. Para indução com escetamina, o cálculo usa 0,5–1 mg/kg IV ou a parte inferior da faixa IM de 2–4 mg/kg da ficha europeia. A bula brasileira de Ketamin traz doses diferentes. Para procedimento com a racêmica, o RCH orienta, se preciso após 10 min, 0,25–0,5 mg/kg IV (total até 4,5 mg/kg, reavaliar alternativa se ultrapassar 2,5 mg/kg) ou uma repetição de 2 mg/kg IM (total até 6 mg/kg). Não repetir a dose inicial inteira. Exigir monitorização e suporte de via aérea. Cautela especial abaixo de 12 meses. Risco de apneia e laringoespasmo. Neste modelo IV, a solução de 50 mg/mL é diluída a 10 mg/mL com SF 0,9%. Pela via IM o cálculo considera 50 mg/mL sem diluir. Rotular e verificar a via antes de administrar. Para uso IM, conferir massa muscular, idade, volume por sítio e protocolo do serviço. O site retém linhas IM acima de 1 mL antes dos 3 anos, 1,5 mL dos 3 aos 11 anos e 2 mL dos 12 aos 17 anos. São limites de triagem do modelo, não máximos universais. Não dividir ou trocar a via automaticamente.",
+   "fonte": "Ketamin, HPRA · escetamina em mg/kg, SES-DF 2025 e RCH · cetamina racêmica.",
+   "nv": "",
    "apresPai": "",
    "kg": false,
    "marcas": "Ketamin",
    "obsAp": " | ",
    "regra": [
-    "0,5–1 mg/kg/dose / 0,5–1 mg/kg/dose / 0,5–1 mg/kg/dose",
-    "1–2 mg/kg/dose / 1–2 mg/kg/dose / 1–2 mg/kg/dose"
+    "IV 0,5–1 mg/kg/dose · IM 2–2,5 mg/kg/dose / IV 0,5–1 mg/kg/dose · IM 2–2,5 mg/kg/dose / IV 0,5–1 mg/kg/dose · IM 2–2,5 mg/kg/dose",
+    "IV 1–1,5 mg/kg/dose · IM 4 mg/kg/dose / IV 1–1,5 mg/kg/dose · IM 4 mg/kg/dose / IV 1–1,5 mg/kg/dose · IM 4 mg/kg/dose"
    ]
   },
   "Midazolam — sedação": {
@@ -295,8 +295,8 @@
   },
   "Etomidato": {
    "ind": "",
-   "obs": "Indutor de ação rápida e pouco efeito hemodinâmico: útil no trauma e na instabilidade. Suprime o cortisol por pelo menos 6 a 8 horas, com retorno em até 24 horas (bula): a campanha Surviving Sepsis pediátrica (2020, mantida em 2026) sugere não usar na sepse. A bula brasileira não traz idade mínima (0,2–0,3 mg/kg; abaixo de 15 anos pode ser preciso até 30% a mais). Mioclonias e dor à injeção. Sem efeito analgésico.",
-   "fonte": "Bula de etomidato (Cristália); label FDA Amidate; Surviving Sepsis Campaign pediátrica 2026 (sumário executivo). Não consta na RENAME 2024.",
+   "obs": "Indução para intubação. A SSC pediátrica 2026 sugere não usar etomidato na sepse ou choque séptico. Risco de supressão adrenal, mioclonias e dor à injeção. Garantir analgesia, ventilação e sedação após a intubação.",
+   "fonte": "Cristália, HU-UFGD e SSC pediátrica 2026.",
    "nv": "",
    "apresPai": "Ampola 20 mg/10 mL (2 mg/mL)",
    "kg": false,
@@ -308,8 +308,8 @@
   },
   "Rocurônio": {
    "ind": "",
-   "obs": "Bloqueador neuromuscular para a sequência rápida de intubação: 1–1,2 mg/kg, com efeito em cerca de 60 segundos e duração de 30 a 60 minutos. Só depois do indutor e com material de via aérea difícil pronto. Reversão com sugamadex: a dose de 16 mg/kg (reversão imediata) é de adulto e não foi estudada em crianças; a partir de 2 anos o rótulo traz 2–4 mg/kg na reversão de rotina.",
-   "fonte": "Bula Rocuron (Cristália); labels FDA do rocurônio e do sugamadex; monografias do Perth Children's Hospital e do Royal Children's Hospital (via aérea de emergência). Não consta na RENAME 2024.",
+   "obs": "Sequência rápida conforme protocolo pediátrico. A bula de Esmeron não recomenda este uso em crianças por experiência limitada. A paralisia não produz inconsciência nem analgesia. Conferir o peso de dose em obesidade. Não extrapolar a reversão imediata do adulto para a criança.",
+   "fonte": "Bula Esmeron, SES-DF 2025 e HU-UFGD.",
    "nv": "",
    "apresPai": "Frasco 50 mg/5 mL (10 mg/mL)",
    "kg": false,
@@ -321,9 +321,9 @@
   },
   "Succinilcolina": {
    "ind": "",
-   "obs": "Sequência rápida de intubação: 2 mg/kg abaixo de 10 kg e 1,5 mg/kg a partir de 10 kg (as bulas decidem pela idade: 2 mg/kg em lactentes e crianças pequenas e 1 mg/kg nas maiores; o corte de 10 kg é simplificação do app). Os volumes valem para o frasco reconstituído em 10 mL; em 2 mL a concentração é 5 vezes maior. Efeito em 30 a 60 segundos, duração de 5 a 10 minutos. Contraindicada na hipercalemia, na hipertermia maligna (pessoal ou familiar), nas miopatias e doenças neuromusculares, e depois de 48 a 72 horas de queimadura extensa, esmagamento ou denervação. Em crianças há relato de parada por hipercalemia em miopatia não diagnosticada: o rótulo americano reserva o uso para a intubação de emergência. Sem acesso venoso, 4 mg/kg IM (máx. 150 mg).",
-   "fonte": "Bula Succitrat (Blau); label FDA Quelicin. Não consta na RENAME 2024.",
-   "nv": "Corte de 10 kg para a dose de 2 mg/kg (as fontes usam idade); dose de 1,5 mg/kg acima da bula (1 mg/kg), dentro da faixa de 1–2 mg/kg do Perth Children's Hospital.",
+   "obs": "Emergência de via aérea, 2 mg/kg antes de 12 meses e 1 mg/kg a partir de 12 meses, conforme faixas do Perth Children’s Hospital e ficha britânica. Outras referências usam 2 mg/kg por mais tempo. Confirmar protocolo local. Os volumes são exclusivos da reconstituição com 10 mL. Com 2 mL a concentração é cinco vezes maior. Risco de hipercalemia fatal em miopatia não reconhecida. Evitar em hipercalemia, miopatias, denervação, após a fase aguda de queimaduras graves ou trauma extenso e em suscetíveis à hipertermia maligna. Preparar ventilação e sedação.",
+   "fonte": "Succitrat, Perth Children’s Hospital, eMC e HU-UFGD.",
+   "nv": "",
    "apresPai": "",
    "kg": false,
    "marcas": "Succitrat",
@@ -349,8 +349,8 @@
   },
   "Adenosina": {
    "ind": "",
-   "obs": "Taquicardia supraventricular com pulso, estável ou enquanto se prepara a cardioversão: 0,1 mg/kg (máx. 6 mg); se não reverter, 0,2 mg/kg (máx. 12 mg). Injetar o mais perto possível do coração, em bólus rápido, com flush imediato e monitor. Assistolia de segundos, rubor e mal-estar são esperados. Na instabilidade com pulso, cardioversão sincronizada (0,5–1 J/kg, subindo a 2 J/kg). Em lactentes o volume é muito pequeno: diluir antes de aspirar (1 mL + 2 mL de SF = 1 mg/mL).",
-   "fonte": "AHA, algoritmo de taquicardia pediátrica (PALS 2025); bula de adenosina (Fresenius Kabi). Não consta na RENAME 2024.",
+   "obs": "TSV regular com pulso. Na instabilidade, não atrasar cardioversão sincronizada. Se QRS largo, considerar apenas em ritmo regular monomórfico com avaliação especializada. Em acesso central, individualizar. Monitorar ECG. Se dose < 0,6 mg, diluir 1 mL da ampola de 3 mg/mL em 2 mL de SF 0,9% (3 mL a 1 mg/mL). O volume abaixo é o da solução indicada no cálculo. Se ≥ 0,6 mg, usar a ampola a 3 mg/mL.",
+   "fonte": "PALS 2025. LowE · uso adulto em bula. SES-DF 2025 · preparo pediátrico.",
    "nv": "",
    "apresPai": "Ampola 6 mg/2 mL (3 mg/mL)",
    "kg": false,
@@ -363,7 +363,7 @@
   },
   "Amiodarona — PCR": {
    "ind": "",
-   "obs": "Fibrilação ventricular ou taquicardia ventricular sem pulso que persiste após o choque e a adrenalina: 5 mg/kg em bólus (máx. 300 mg na 1ª dose); pode repetir até completar 3 doses, com máximo de 150 mg em cada repetição (AHA 2025). Na taquicardia com pulso, a mesma dose é infundida em 20 a 60 minutos, com monitor, pelo risco de hipotensão. A lidocaína (1 mg/kg) é alternativa.",
+   "obs": "FV ou TV sem pulso refratária. Somente na PCR. Volume indicado da ampola de 50 mg/mL. Confirmar produto e preparo com protocolo do serviço. Se diluir, usar SG 5% e recalcular o volume. Uso pediátrico pelo PALS fora da bula Hipolabor, que contém álcool benzílico. Não administrar este bólus em taquicardia com pulso.",
    "fonte": "AHA, algoritmo de PCR pediátrica (PALS 2025); SBC, Atualização da Diretriz de RCP 2019. RENAME 2024.",
    "nv": "",
    "apresPai": "Ampola 150 mg/3 mL (50 mg/mL)",
@@ -376,22 +376,22 @@
   },
   "Naloxona": {
    "ind": "",
-   "obs": "Intoxicação por opioide com depressão respiratória: 0,1 mg/kg (máx. 2 mg), repetidos conforme a resposta; ventilar enquanto isso. Para reverter só a depressão respiratória de um opioide terapêutico, sem tirar a analgesia, usam-se doses bem menores (1–5 mcg/kg), tituladas. A ação dura menos que a da maioria dos opioides: observar por recorrência.",
-   "fonte": "AHA, PALS 2020; bula Narcan (Cristália). RENAME 2024.",
-   "nv": "Dose baixa de titulação.",
+   "obs": "Depressão respiratória grave por superdose de opioide. Ventilar imediatamente e observar recorrência. Cálculo inicial de 0,1 mg/kg até 2 mg. A bula do Narcan usa também um corte etário de 5 anos. O esquema por peso evita ultrapassar 0,1 mg/kg na criança mais velha com baixo peso. A via IM é alternativa quando IV não é viável. Conferir volume por sítio. Se dependência ou risco de perder analgesia, o centro de Québec orienta iniciar titulação IV com 0,001–0,005 mg/kg até 0,04 mg, sob monitorização. Não usar a linha de superdose para titulação pós-operatória.",
+   "fonte": "Narcan, SES-DF e Centre antipoison du Québec.",
+   "nv": "",
    "apresPai": "Ampola 0,4 mg/mL (1 mL)",
    "kg": false,
    "marcas": "Narcan",
    "obsAp": "",
    "regra": [
-    "0,1 mg/kg/dose · máx. 2 mg/dose / 0,1 mg/kg/dose · máx. 2 mg/dose / 0,1 mg/kg/dose · máx. 2 mg/dose"
+    "IV 0,1 mg/kg/dose · máx. 2 mg/dose · IM 0,1 mg/kg/dose · máx. 2 mg/dose / IV 0,1 mg/kg/dose · máx. 2 mg/dose · IM 0,1 mg/kg/dose · máx. 2 mg/dose / IV 0,1 mg/kg/dose · máx. 2 mg/dose · IM 0,1 mg/kg/dose · máx. 2 mg/dose"
    ]
   },
   "Flumazenil": {
    "ind": "",
-   "obs": "Reversão da sedação por benzodiazepínico em crianças acima de 1 ano: 0,01 mg/kg (até 0,2 mg) em 15 segundos, repetidos a cada minuto até o máximo de 0,05 mg/kg ou 1 mg, o que for menor. Não usar em quem toma benzodiazepínico para epilepsia nem na intoxicação mista com tricíclicos: pode precipitar convulsão. A sedação pode voltar: observar por pelo menos 1 a 2 horas.",
-   "fonte": "Bula Lanexat (cópia); bula Flumazil (Cristália). RENAME 2024.",
-   "nv": "Texto da bula do fabricante.",
+   "obs": "Somente reversão de sedação consciente por benzodiazepínico acima de 1 ano, com monitorização e suporte ventilatório. Dose inicial de 0,01 mg/kg, máximo de 0,2 mg por dose. Até quatro repetições respeitando o limite acumulado. Observar ressedação. Evitar no uso crônico, em risco de convulsões ou ingestão mista. Não usar quando o benzodiazepínico controla situação potencialmente fatal.",
+   "fonte": "Cristália, Flumazil e SES-DF 2025.",
+   "nv": "",
    "apresPai": "Ampola 0,5 mg/5 mL (0,1 mg/mL)",
    "kg": false,
    "marcas": "Lanexat | Flumazil",
@@ -402,35 +402,35 @@
   },
   "Gluconato de cálcio 10%": {
    "ind": "",
-   "obs": "Hipocalcemia sintomática, hipercalemia com alteração do ECG, hipermagnesemia e intoxicação por bloqueador de canal de cálcio: 60–100 mg/kg (0,6–1 mL/kg). Na PCR ou na hipercalemia com ECG alterado, em 5 a 10 minutos; na hipocalcemia sem instabilidade, diluído e em 10 a 60 minutos (o rótulo americano limita a 100 mg/min em crianças). Sempre com monitor cardíaco; parar se houver bradicardia. Acesso calibroso: o extravasamento causa necrose. Não misturar com bicarbonato, fosfato nem ceftriaxona.",
-   "fonte": "Monografias de cálcio do Perth Children's Hospital e de hipercalemia do Royal Children's Hospital; label FDA do gluconato de cálcio. Não consta na RENAME 2024.",
-   "nv": "Limite superior de 100 mg/kg (as monografias lidas trazem 50 e 68 mg/kg); teto de 2 g por dose (3 g na PCR e na hipercalemia).",
-   "apresPai": "Ampola 10 mL (1 g; 100 mg/mL)",
+   "obs": "Cálculo exclusivo para hipercalemia com alterações no ECG conforme RCH. 0,68 mL/kg, máximo de 30 mL da solução a 10%, aproximadamente 0,15 mmol/kg de cálcio. IV ou IO em emergência. Não aplicar essa conta a PCR de rotina, hipocalcemia ou intoxicação. Para hipocalcemia sintomática em crianças a bula Fresenius Kabi cita 2–5 mL IV lentamente e traz esquema próprio para lactentes. Em via periférica fora da emergência diluir conforme apresentação e protocolo. Monitorar bradicardia e extravasamento. Não misturar com bicarbonato, fosfato ou ceftriaxona. Não usar este esquema se suspeita de intoxicação por digoxina.",
+   "fonte": "RCH, hipercalemia. Fresenius Kabi e SES-DF 2025.",
+   "nv": "",
+   "apresPai": "Gluconato 10% (100 mg/mL do sal). Conferir o teor de cálcio elementar",
    "kg": false,
    "marcas": "",
    "obsAp": "",
    "regra": [
-    "60–100 mg/kg/dose · máx. 2.000 mg/dose / 60–100 mg/kg/dose · máx. 2.000 mg/dose / 60–100 mg/kg/dose · máx. 2.000 mg/dose"
+    "68 mg/kg/dose · máx. 3.000 mg/dose / 68 mg/kg/dose · máx. 3.000 mg/dose / 68 mg/kg/dose · máx. 3.000 mg/dose"
    ]
   },
   "Bicarbonato de sódio 8,4%": {
    "ind": "",
-   "obs": "Hipercalemia grave, intoxicação por antidepressivo tricíclico e acidose metabólica grave documentada: 1 mEq/kg (1 mL/kg da solução a 8,4%). Em menores de 2 anos, diluir 1:1 com água destilada (4,2%) para reduzir a osmolaridade. Não faz parte da rotina da reanimação. Lavar o acesso antes e depois: precipita com cálcio e inativa catecolaminas.",
-   "fonte": "AHA, PALS 2020; monografia de bicarbonato do Perth Children's Hospital; label FDA. RENAME 2024.",
+   "obs": "O Perth Children’s Hospital admite 1–2 mEq/kg até 100 mEq por bólus. O cartão usa o extremo inicial de 1 mEq/kg. Na hipotensão, QRS alargado ou arritmias por tricíclico, titular com toxicologia pelo QRS e pH. Reavaliar em 3–5 min antes de eventual repetição. Não exceder pH de 7,55 ou Na de 155 mEq/L. Limite cumulativo do protocolo de Perth de 6 mEq/kg até 600 mEq. Abaixo de 2 anos, diluir 1:1 em água para injetáveis para 0,5 mEq/mL. Lavar a via antes e depois. Não misturar com cálcio ou catecolaminas. Não extrapolar a outros tipos de acidose ou à PCR de rotina.",
+   "fonte": "Perth Children’s Hospital, AHA 2025, Farmace e SES-DF 2025.",
    "nv": "",
    "apresPai": "Solução a 8,4% (1 mEq/mL)",
    "kg": false,
    "marcas": "",
    "obsAp": "",
    "regra": [
-    "1 mEq/kg/dose · máx. 50 mEq/dose / 1 mEq/kg/dose · máx. 50 mEq/dose / 1 mEq/kg/dose · máx. 50 mEq/dose"
+    "1 mEq/kg/dose · máx. 100 mEq/dose / 1 mEq/kg/dose · máx. 100 mEq/dose / 1 mEq/kg/dose · máx. 100 mEq/dose"
    ]
   },
   "Furosemida": {
    "ind": "",
-   "obs": "Congestão e edema agudo de pulmão, sobrecarga de volume: 1 mg/kg IV lento, sem passar de 0,5 mg/kg/min nem de 4 mg/min (bula: até o máximo de 20 mg por dia abaixo de 15 anos). A via IM é exceção e não serve para o edema agudo de pulmão. Referências pediátricas admitem 1–2 mg/kg por dose a cada 6 a 12 horas, até 40 mg por dose. Hipocalemia e hipovolemia; ototóxica em dose alta ou injeção rápida.",
-   "fonte": "Bula Lasix injetável (Sanofi, cópia); monografia de furosemida do Perth Children's Hospital (velocidade por kg). RENAME 2024.",
-   "nv": "Dose acima da bula (1–2 mg/kg, até 40 mg).",
+   "obs": "Furosemida IV direta sem diluir. Abaixo de 15 anos, reservar a via parenteral a situações de risco de vida. 1 mg/kg até 20 mg no dia, incluindo as doses anteriores. Limitar a 0,5 mg/kg/min e a 4 mg/min ou 2,5 mg/min se creatinina > 5 mg/dL. A partir de 15 anos a bula permite dose inicial de 20–40 mg. O cartão mantém o limite inferior de 20 mg. Reavaliar diurese e eletrólitos. Risco de hipovolemia e ototoxicidade.",
+   "fonte": "Furosemida Hipolabor e SES-DF 2025.",
+   "nv": "",
    "apresPai": "Ampola 20 mg/2 mL (10 mg/mL)",
    "kg": false,
    "marcas": "Lasix",
@@ -441,10 +441,10 @@
   },
   "Carvão ativado": {
    "ind": "",
-   "obs": "Ingestão recente de dose tóxica de substância adsorvível: 1 g/kg (máx. 50 g). Só com via aérea protegida: contraindicado no rebaixamento de consciência sem intubação, na ingestão de cáusticos e hidrocarbonetos e na obstrução intestinal. Não adsorve ferro, lítio, álcoois nem cáusticos. Discutir com o centro de informações toxicológicas (CIATox).",
-   "fonte": "Diretrizes brasileiras de intoxicações por agrotóxicos (Ministério da Saúde); posição conjunta AACT/EAPCCT sobre carvão em dose única. RENAME 2024.",
+   "obs": "Somente em dose potencialmente tóxica de agente adsorvível e se o benefício superar o risco de aspiração. Não usar de rotina. Evitar em rebaixamento sem via aérea protegida, obstrução ou íleo, corrosivos e hidrocarbonetos com risco de aspiração. Uma sonda não protege a via aérea. Formulações de liberação prolongada ou ingestão maciça podem ter outra janela, decidir com o CIATox. Verificar formulação pronta versus pó e o volume tolerado.",
+   "fonte": "Centre antipoison du Québec e Ministério da Saúde, intoxicações por agrotóxicos.",
    "nv": "",
-   "apresPai": "Pó para suspensão oral (diluir em água: cerca de 8 mL por grama)",
+   "apresPai": "Pó para suspensão, cerca de 5 mL de água por grama conforme centro de Québec. Conferir a formulação",
    "kg": false,
    "marcas": "",
    "obsAp": "",
@@ -454,30 +454,30 @@
   },
   "Dexametasona — crise de asma": {
    "ind": "",
-   "obs": "Crise de asma: 0,3–0,6 mg/kg (máx. 12 mg) por via oral (a via IM vem dos ensaios), 1 vez ao dia, por 1 ou 2 dias (GINA 2026), com eficácia semelhante à de 3 a 5 dias de prednisolona e menos vômitos. Não passar de 2 dias; se não resolver ou recair, trocar por prednisolona. A prednisolona (1–2 mg/kg/dia) segue como primeira opção das diretrizes. Sem comprimido que se ajuste ao peso, a solução injetável de 4 mg/mL pode ser dada por via oral (prática dos ensaios, fora de bula).",
-   "fonte": "GINA 2026 (Strategy Report); Keeney et al., metanálise (Pediatrics 2014). RENAME 2024.",
-   "nv": "Uso oral da solução injetável e via IM (vêm dos ensaios, não da GINA).",
+   "obs": "Alternativa à prednisolona na crise de asma. GINA 2026, VO 0,3–0,6 mg/kg, máximo de 12 mg, por 1–2 dias. Ampola somente IM neste cartão, em dose única de 0,6 mg/kg se não tolerar VO. O estudo IM adotou teto de 15 mg, aqui limitado a 12 mg. Não associar os esquemas. Conferir o volume por sítio de injeção. Para uso IM, conferir massa muscular, idade, volume por sítio e protocolo do serviço. O site retém linhas IM acima de 1 mL antes dos 3 anos, 1,5 mL dos 3 aos 11 anos e 2 mL dos 12 aos 17 anos. São limites de triagem do modelo, não máximos universais. Não dividir ou trocar a via automaticamente.",
+   "fonte": "GINA 2026. Ensaio de dexametasona IM. Bula Decadron.",
+   "nv": "",
    "apresPai": "",
    "kg": false,
    "marcas": "Decadron",
    "obsAp": " | ",
    "regra": [
     "0,3–0,6 mg/kg/dose · máx. 12 mg/dose / 0,3–0,6 mg/kg/dose · máx. 12 mg/dose / 0,3–0,6 mg/kg/dose · máx. 12 mg/dose",
-    "0,3–0,6 mg/kg/dose · máx. 12 mg/dose / 0,3–0,6 mg/kg/dose · máx. 12 mg/dose / 0,3–0,6 mg/kg/dose · máx. 12 mg/dose"
+    "0,6 mg/kg/dose · máx. 12 mg/dose / 0,6 mg/kg/dose · máx. 12 mg/dose / 0,6 mg/kg/dose · máx. 12 mg/dose"
    ]
   },
   "Metilprednisolona": {
    "ind": "",
-   "obs": "Asma grave ou anafilaxia sem via oral: 1–2 mg/kg (máx. 60 mg). Não é mais eficaz que o corticoide oral quando a criança consegue engolir. Os frascos à venda são de 125 mg (com 2 mL de diluente) e de 500 mg (com 8 mL): os dois dão 62,5 mg/mL; o de 40 mg (Solu-Medrol) não tem mais registro ativo. O diluente contém álcool benzílico, tóxico sobretudo em prematuros, recém-nascidos e crianças de até 3 anos (síndrome de gasping); a dose usual traz pouco álcool (9,45 mg por mL do diluente, cerca de 0,3 mg/kg na dose de 2 mg/kg). A bula manda reconstituir só com o diluente da embalagem. Injetar em pelo menos 5 minutos. Volume menor que 0,2 mL (abaixo de 12,5 mg): diluir antes de aspirar (1 mL do frasco reconstituído + 11,5 mL de SF 0,9% = 5 mg/mL; usar logo e desprezar o resto).",
-   "fonte": "GINA 2026; bula Solu-Medrol (cópia); bula succinato sódico de metilprednisolona (Blau, 07/2025); monografia de metilprednisolona do Perth Children's Hospital; registros e tabela de preços da Anvisa. O frasco de 500 mg consta na RENAME 2024.",
-   "nv": "Teto de 60 mg por dose (não está na GINA, que cita 1 mg/kg de 6/6 h no 1º dia em ≤ 5 anos).",
+   "obs": "Asma grave sem via oral. Referência hospitalar de 1 mg/kg por dose, até 60 mg, no primeiro dia, seguida de reavaliação. Preferir VO sempre que possível. Usar apenas o succinato IV, nunca acetato de depósito. Com Solu-Medrol, usar o diluente próprio, 125 mg em 2 mL ou 500 mg em 8 mL. Não usar como rotina na anafilaxia. O volume calculado corresponde à solução diluída, não ao frasco original. Identificar a seringa e descartar a sobra conforme o protocolo do serviço. Em menores de 12 meses, o primeiro episódio de sibilância sugere mais frequentemente bronquiolite. Este esquema de asma não se aplica ao tratamento rotineiro da bronquiolite. O diluente próprio de Solu-Medrol e Unimedrol contém álcool benzílico. Risco de toxicidade em crianças, sobretudo prematuros e recém-nascidos. Conferir a exposição total a esse conservante e a formulação com a farmácia.",
+   "fonte": "GINA 2026. Child Health BC. Protocolo de Belo Horizonte. Solu-Medrol. SES-DF e CHEO.",
+   "nv": "",
    "apresPai": "",
    "kg": false,
    "marcas": "Unimedrol | Solupren",
    "obsAp": " | ",
    "regra": [
-    "1–2 mg/kg/dose · máx. 60 mg/dose / 1–2 mg/kg/dose · máx. 60 mg/dose / 1–2 mg/kg/dose · máx. 60 mg/dose",
-    "1–2 mg/kg/dose · máx. 60 mg/dose / 1–2 mg/kg/dose · máx. 60 mg/dose / 1–2 mg/kg/dose · máx. 60 mg/dose"
+    "1 mg/kg/dose · máx. 60 mg/dose / 1 mg/kg/dose · máx. 60 mg/dose / 1 mg/kg/dose · máx. 60 mg/dose",
+    "1 mg/kg/dose · máx. 60 mg/dose / 1 mg/kg/dose · máx. 60 mg/dose / 1 mg/kg/dose · máx. 60 mg/dose"
    ]
   }
  }

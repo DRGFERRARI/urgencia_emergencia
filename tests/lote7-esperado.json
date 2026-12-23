@@ -8,7 +8,7 @@
    "apres": "Frasco-ampola 1 g (pó)",
    "fx": [
     "Dose usual: 1 g a cada 8 h ou 2 g a cada 12 h",
-    "Infecção grave, imunossuprimido ou neutropênico: 2 g a cada 8 h (ou a cada 12 h)",
+    "Infecção grave, imunossuprimido ou neutropênico: 2 g a cada 8 h (ou a cada 12 h), máximo usual de 6 g/dia",
     "Infecção urinária e infecções menos graves: 500 mg–1 g a cada 12 h"
    ],
    "tags": [],
@@ -26,19 +26,18 @@
    "cat": "Antibióticos injetáveis",
    "via": "IV / IM",
    "sus": "o frasco de 500 mg consta na RENAME 2024 (componente Básico).",
-   "apres": "Frascos de 500 mg e 1 g (pó)",
+   "apres": "Cetazima 1 g ou 500 mg, pó e diluente",
    "fx": [
     "Infecção não complicada: 1 g a cada 12 h",
-    "Infecção moderada a grave: 1–2 g a cada 8 h",
-    "Infecção que pede dose alta (sepse): 2 g a cada 6–8 h",
-    "Infecção com risco de vida: 2 g a cada 4 h; máx. 12 g/dia"
+    "Vários patógenos de sensibilidade alta a moderada · bula: 1–2 g a cada 12 h",
+    "Risco de vida · bula: 2–3 g a cada 6–8 h, máximo de 12 g/dia"
    ],
    "tags": [],
    "aps": [
     {
      "linhas": [
-      "CEFOTAXIMA 1 G (1 FR DE 1 G) + AD 10 ML EV LENTO EM 3–5 MIN",
-      "CEFOTAXIMA 2 G (2 FR DE 1 G, CADA UM + AD 10 ML) EV LENTO EM 3–5 MIN"
+      "CEFOTAXIMA 1 G (CETAZIMA, 1 FR COM 4 ML DE ÁGUA PARA INJETÁVEIS) EV EM 3–5 MIN",
+      "CEFOTAXIMA 2 G (CETAZIMA, 2 FR DE 1 G) EM SF 0,9% 40 ML EV EM 20 MIN"
      ],
      "rx": null
     }
@@ -78,8 +77,8 @@
    "aps": [
     {
      "linhas": [
-      "AMOXICILINA + CLAVULANATO 1,2 G (1 FR + AD 20 ML) EV LENTO EM 3–4 MIN",
-      "AMOXICILINA + CLAVULANATO 1,2 G (1 FR + AD 20 ML) + SF 0,9% 100 ML EV EM 30–40 MIN"
+      "AMOXICILINA + CLAVULANATO 1,2 G (CLAVULIN IV 1 FR COM 20 ML DE ÁGUA PARA INJETÁVEIS) EV LENTO EM 3–4 MIN",
+      "AMOXICILINA + CLAVULANATO 1,2 G (CLAVULIN IV 1 FR COM 20 ML DE ÁGUA PARA INJETÁVEIS) + SF 0,9% 100 ML EV EM 30–40 MIN"
      ],
      "rx": null
     }
@@ -101,8 +100,8 @@
    "aps": [
     {
      "linhas": [
-      "ERTAPENEM 1 G (1 FR + AD 10 ML) + SF 0,9% 50 ML EV EM 30 MIN, 1X/DIA",
-      "ERTAPENEM 1 G (1 FR + LIDOCAÍNA 1% SEM VASOCONSTRITOR 3,2 ML) IM PROFUNDA, 1X/DIA"
+      "ERTAPENEM 1 G (HALLER, 1 FR COM 10 ML DE ÁGUA PARA INJETÁVEIS), RETIRAR 10 ML DA BOLSA DE SF 0,9% DE 50 ML E TRANSFERIR O MEDICAMENTO PARA A BOLSA, EV EM PELO MENOS 30 MIN A CADA 24 H SE DEPURAÇÃO > 30 ML/MIN",
+      "ERTAPENEM 1 G (1 FR COM 3,2 ML DE LIDOCAÍNA 1% SEM VASOCONSTRITOR) IM PROFUNDA, NUNCA IV, A CADA 24 H SE DEPURAÇÃO > 30 ML/MIN E SEM CONTRAINDICAÇÃO À LIDOCAÍNA"
      ],
      "rx": null
     }
@@ -114,9 +113,9 @@
    "sus": "não consta na RENAME 2024; compra hospitalar.",
    "apres": "Frasco-ampola 500 mg + 500 mg (pó)",
    "fx": [
-    "Germe sensível: 500 mg a cada 6 h ou 1 g a cada 8 h",
-    "Germe de sensibilidade intermediária: 1 g a cada 6 h",
-    "Máx.: 4 g/dia; abaixo de 70 kg, reduzir em proporção ao peso (bula brasileira: não passar de 50 mg/kg/dia)"
+    "Infecção grave por germe sensível: 500 mg a cada 6 h",
+    "Risco de vida ou menor sensibilidade: 1 g a cada 8 h. A cada 6 h somente se peso ≥ 80 kg e função renal preservada, com avaliação da infectologia",
+    "Máximo: O menor entre 50 mg/kg/dia e 4 g/dia. Abaixo de 70 kg ou disfunção renal, individualizar antes de prescrever"
    ],
    "tags": [
     "Dose escrita em imipenem"
@@ -124,8 +123,8 @@
    "aps": [
     {
      "linhas": [
-      "IMIPENEM + CILASTATINA 500 MG (1 FR) + SF 0,9% 100 ML EV EM 30 MIN",
-      "IMIPENEM + CILASTATINA 1 G (2 FR, CADA UM EM 100 ML DE SF 0,9%; 200 ML NO TOTAL) EV EM 40–60 MIN"
+      "IMIPENEM + CILASTATINA 500 MG + 500 MG (1 FR EM 100 ML DE SF 0,9%) EV EM 30 MIN A CADA 6 H, SÓ COM FUNÇÃO RENAL NORMAL",
+      "IMIPENEM + CILASTATINA 1 G + 1 G (2 FR, 100 ML DE SF 0,9% POR FRASCO, 200 ML NO TOTAL) EV EM 40–60 MIN A CADA 8 H, PARA MENOR SENSIBILIDADE E FUNÇÃO RENAL NORMAL"
      ],
      "rx": null
     }
@@ -135,7 +134,7 @@
    "cat": "Antibióticos injetáveis",
    "via": "IV / IM",
    "sus": "não consta na RENAME 2024; compra hospitalar.",
-   "apres": "Frascos de 200 mg e 400 mg (pó), com ou sem ampola de diluente (3 mL)",
+   "apres": "Targocid 200 mg ou 400 mg. Usar toda a ampola de 3 mL de água para injetáveis do produto",
    "fx": [
     "Ataque: 400 mg IV a cada 12 h, por 3 doses",
     "Manutenção: 400 mg IV ou IM 1 vez ao dia",
@@ -148,8 +147,8 @@
    "aps": [
     {
      "linhas": [
-      "TEICOPLANINA 400 MG (1 FR DE 400 MG + AD 3 ML) EV LENTO EM 3–5 MIN OU EM INFUSÃO DE 30 MIN, DE 12/12 H POR 3 DOSES (ATAQUE; ACIMA DE 85 KG: 6 MG/KG)",
-      "TEICOPLANINA 400 MG (1 FR DE 400 MG + AD 3 ML) EV LENTO EM 3–5 MIN OU EM INFUSÃO DE 30 MIN, 1X/DIA (ACIMA DE 85 KG: 6 MG/KG)"
+      "TEICOPLANINA 400 MG (TARGOCID 400 MG, PREPARAR 1 FR COM O DILUENTE PRÓPRIO DE 3 ML POR FRASCO E ASPIRAR 3 ML NO TOTAL), COMPLETAR COM SF 0,9% ATÉ 100 ML FINAIS (4 MG/ML) EV EM 30 MIN, A CADA 12 H POR 3 DOSES DE ATAQUE. REVER NÍVEL SÉRICO E PROTOCOLO DO FOCO",
+      "TEICOPLANINA 400 MG (TARGOCID 400 MG, PREPARAR 1 FR COM O DILUENTE PRÓPRIO DE 3 ML POR FRASCO E ASPIRAR 3 ML NO TOTAL), COMPLETAR COM SF 0,9% ATÉ 100 ML FINAIS (4 MG/ML) EV EM 30 MIN, MANUTENÇÃO A CADA 24 H APÓS ATAQUE, SE FUNÇÃO RENAL PRESERVADA. REVER NÍVEL SÉRICO E PROTOCOLO DO FOCO"
      ],
      "rx": null
     }
@@ -180,21 +179,18 @@
    "cat": "Antibióticos injetáveis",
    "via": "IV",
    "sus": "não consta na RENAME 2024; compra hospitalar.",
-   "apres": "Frasco-ampola 500.000 UI (pó)",
+   "apres": "Frasco-ampola 500.000 unidades internacionais (pó)",
    "fx": [
-    "Dose: 15.000–25.000 UI/kg/dia, divididas a cada 12 h; máx. 25.000 UI/kg/dia",
-    "Ataque (consenso internacional de 2019; fora da bula): 20.000–25.000 UI/kg em 1 hora; depois 12.500–15.000 UI/kg a cada 12 h",
-    "Insuficiência renal: reduzir, partindo de 15.000 UI/kg/dia para baixo (bula); o consenso de 2019 recomenda não reduzir: decidir com a infectologia"
+    "SBI · grave · fora de bula: Ataque de 20.000 unidades internacionais/kg. Manutenção de 12.500–15.000 unidades internacionais/kg a cada 12 h. Não ultrapassar 2.000.000 unidades internacionais (200 mg) em dose única, inclusive no ataque",
+    "Bula ABL: 15.000–25.000 unidades internacionais/kg no total por dia, máximo de 25.000 unidades internacionais/kg/dia. Não combinar esquemas",
+    "Insuficiência renal: Bula orienta reduzir. Consenso internacional desaconselha redução sistemática. Decidir com infectologia e farmácia clínica"
    ],
    "tags": [
-    "10.000 UI = 1 mg de polimixina B; 1 frasco = 500.000 UI"
+    "10.000 unidades internacionais = 1 mg de polimixina B; 1 frasco = 500.000 unidades internacionais"
    ],
    "aps": [
     {
-     "linhas": [
-      "POLIMIXINA B 1.400.000 UI (ATAQUE DE 20.000 UI/KG, FORA DA BULA; 3 FR DE 500.000 UI) + SG 5% [500 ML] EV EM 60 MIN, DOSE ÚNICA; MANUTENÇÃO 12 H DEPOIS",
-      "POLIMIXINA B 850.000 UI (12.500 UI/KG; 2 FR DE 500.000 UI) + SG 5% [500 ML] EV EM 60 MIN, DE 12/12 H"
-     ],
+     "linhas": [],
      "rx": null
     }
    ]
@@ -205,19 +201,16 @@
    "sus": "consta na RENAME 2024 (componente Básico).",
    "apres": "Ampola de 5 mL com 400 mg + 80 mg (80 mg/mL + 16 mg/mL)",
    "fx": [
-    "Pneumocistose: 15–20 mg/kg/dia de trimetoprima, divididos a cada 6–8 h, por 21 dias (diretriz; o rótulo americano traz 14 dias)",
-    "Infecção urinária grave e shigelose: 8–10 mg/kg/dia de trimetoprima, divididos a cada 6, 8 ou 12 h, por 14 dias (shigelose: 5 dias)",
-    "Máx. do rótulo americano: 60 mL/dia (12 ampolas; 960 mg de trimetoprima); a diretriz de pneumocistose não traz teto"
+    "Pneumocistose moderada a grave no HIV · PCDT: 15–20 mg/kg/dia de trimetoprima IV em doses a cada 6–8 h, total de 21 dias. Bula brasileira traz até 20 mg/kg/dia de 6/6 h por 14 dias",
+    "Bula nacional · outras infecções sensíveis sem via oral: Padrão de 10 mL a cada 12 h (160 mg de TMP por dose). Casos particularmente graves, 15 mL a cada 12 h (240 mg de TMP por dose). Não usar esse esquema para pneumocistose",
+    "Limite do rótulo americano: 60 mL/dia (960 mg de TMP). O PCDT não especifica esse teto no esquema de pneumocistose. Se ultrapassado, discutir antes de administrar"
    ],
    "tags": [
     "Dose em mg de trimetoprima: 1 ampola de 5 mL = 80 mg"
    ],
    "aps": [
     {
-     "linhas": [
-      "SULFAMETOXAZOL + TRIMETOPRIMA 22,5 ML (4,5 AMP; 360 MG DE TRIMETOPRIMA; 15,4 MG/KG/DIA: DOSE DA DIRETRIZ; O RÓTULO AMERICANO LIMITA A 960 MG/DIA) + SG 5% 575 ML EV EM 60–90 MIN, DE 8/8 H (PNEUMOCISTOSE)",
-      "SULFAMETOXAZOL + TRIMETOPRIMA 20 ML (4 AMP; 320 MG DE TRIMETOPRIMA; 9,1 MG/KG/DIA) + SG 5% 500 ML EV EM 60–90 MIN, DE 12/12 H"
-     ],
+     "linhas": [],
      "rx": null
     }
    ]
@@ -260,8 +253,8 @@
       "ctrl": "atm",
       "uso": "",
       "opc": [
-       "600 mg 12/12 h por 10 dias => Tomar 1 comprimido por via oral de 12 em 12 horas por 10 dias.",
-       "600 mg 12/12 h por 14 dias => Tomar 1 comprimido por via oral de 12 em 12 horas por 14 dias."
+       "600 mg 12/12 h por 10 dias => Tomar 1 comprimido de 600 mg por via oral de 12 em 12 horas por 10 dias. Fazer controle de sangue semanal conforme orientação.",
+       "600 mg 12/12 h por 14 dias => Tomar 1 comprimido de 600 mg por via oral de 12 em 12 horas por 14 dias. Fazer controle de sangue semanal conforme orientação."
       ]
      }
     }
@@ -287,9 +280,9 @@
       "ctrl": "atm",
       "uso": "",
       "opc": [
-       "400 mg 1x/dia por 7 dias => Tomar 1 comprimido por via oral 1 vez ao dia por 7 dias.",
-       "400 mg 1x/dia por 10 dias => Tomar 1 comprimido por via oral 1 vez ao dia por 10 dias.",
-       "400 mg 1x/dia por 5 dias => Tomar 1 comprimido por via oral 1 vez ao dia por 5 dias."
+       "400 mg 1x/dia por 7 dias => Tomar 1 comprimido por via oral 1 vez ao dia por 7 dias. Tomar pelo menos 2 horas antes ou 4 horas depois de antiácidos, ferro ou zinco.",
+       "400 mg 1x/dia por 10 dias => Tomar 1 comprimido por via oral 1 vez ao dia por 10 dias. Tomar pelo menos 2 horas antes ou 4 horas depois de antiácidos, ferro ou zinco.",
+       "400 mg 1x/dia por 5 dias => Tomar 1 comprimido por via oral 1 vez ao dia por 5 dias. Tomar pelo menos 2 horas antes ou 4 horas depois de antiácidos, ferro ou zinco."
       ]
      }
     }
@@ -299,24 +292,25 @@
    "cat": "Anti-infecciosos orais",
    "via": "VO",
    "sus": "consta na RENAME 2024 (componentes Básico e Estratégico); na quimioprofilaxia, é fornecida pela vigilância epidemiológica.",
-   "apres": "Cápsula 300 mg",
+   "apres": "Cápsula 300 mg ou suspensão oral 20 mg/mL",
    "fx": [
-    "Doença meningocócica: 600 mg a cada 12 h por 2 dias (4 doses)",
-    "Haemophilus influenzae tipo b: 600 mg 1 vez ao dia por 4 dias",
-    "Alternativas na doença meningocócica (Guia): ceftriaxona 250 mg IM em dose única; ciprofloxacino 500 mg VO em dose única (maiores de 18 anos)",
-    "Gestante ou contraindicação à rifampicina, contato de Haemophilus (SMS-SP): ceftriaxona 1 g IM ou IV 1 vez ao dia por 2 dias"
+    "Doença meningocócica: 10 mg/kg por dose, até 600 mg, a cada 12 h por 2 dias (4 doses)",
+    "Haemophilus influenzae b: A partir de 18 anos, 600 mg uma vez ao dia por 4 dias",
+    "Alternativas · meningococo: Ceftriaxona 250 mg IM em dose única, preferida na gestação. Ciprofloxacino 500 mg VO em dose única a partir de 18 anos se protocolo e sensibilidade permitirem, evitar na gestação",
+    "Hib · contraindicação à rifampicina: Ceftriaxona 1 g IM ou IV a cada 24 h por 2 dias"
    ],
    "tags": [],
    "aps": [
     {
+     "conferir": "Confirmar o agente, o peso e a indicação da profilaxia",
      "linhas": [],
      "rx": {
       "nome": "Rifampicina 300 mg, cápsula",
       "ctrl": "atm",
       "uso": "",
       "opc": [
-       "600 mg 12/12 h por 2 dias => Tomar 2 cápsulas (600 mg) por via oral, em jejum, de 12 em 12 horas por 2 dias (4 doses; 8 cápsulas).",
-       "600 mg 1x/dia por 4 dias => Tomar 2 cápsulas (600 mg) por via oral, em jejum, 1 vez ao dia por 4 dias (8 cápsulas)."
+       "Meningococo · 10 mg/kg, até 600 mg, 12/12 h por 2 dias => Tomar 2 cápsulas de 300 mg (600 mg) por via oral, em jejum, de 12 em 12 horas por 2 dias (4 doses).",
+       "Hib · 600 mg ao dia por 4 dias => Tomar 2 cápsulas de 300 mg (600 mg) por via oral, em jejum, 1 vez ao dia por 4 dias (8 cápsulas)."
       ]
      }
     }

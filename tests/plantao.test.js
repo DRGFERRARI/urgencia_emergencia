@@ -997,12 +997,20 @@ caso("auditoria","repetir a auditoria de vazões, entradas inválidas e equival�
     for(const m0 of MEDS)for(let j=0;j<(m0.aps?.length||1);j++){
       const m=efetivo(m0,j),id=m.nome+"/"+j;
       if(m.psInf)for(const [w,i] of pc)for(const l of linhasPSped(m,w,i))comparar(id,w,l);
-      if(usoUnidadePed(m0))for(const [w,i] of pv)for(const l of linhasPSped(m,w,i)){
+      if(usoUnidadePed(m0))for(const [w,i] of pv){
+        const c=conferirLactente(m,w,i);
+        if(c) {
+          if(linhasPSped(m,w,i).length)erros.push([id,w,i,"lactente sem confirmação"]);
+          medidasConfirmadas[c.chave]=c.id;
+        }
+        for(const l of linhasPSped(m,w,i)){
         const a=l.match(/([\d.,]+) (MG|MCG) \(([\d.,]+) ML (?:DA SOLUÇÃO DE |DA SOLUÇÃO DILUÍDA A |DA AMPOLA (?:DL |DE )|DA SUSPENSÃO DE |DE (?:OXACILIL A )?)([\d.,]+) (MG|MCG)\/ML(?=[), ])/);
         if(!a||a[2]!==a[5])continue;
         // Sinalizador histórico de investigação, sem valor de tolerância clínica.
         if(!(Math.abs(valor(a[3])*valor(a[4])/valor(a[1])-1)<0.001))erros.push([id,w,l,Math.abs(valor(a[3])*valor(a[4])/valor(a[1])-1)]);
-        pares++;
+          pares++;
+        }
+        if(c)delete medidasConfirmadas[c.chave];
       }
     }
     return {ad,ped,invalidos,pares,erros:erros.slice(0,20)};
@@ -1085,6 +1093,39 @@ caso("consultaPed","quem começa pela Ficha escolhe o perfil, sem inferir idade 
   await p.selectOption("#perfil","adu");await p.fill("#f-busca-med","dipirona");
   ok(await p.locator("#f-res a.irPerfil").isVisible()&&/abaixo de 30 kg/.test(await p.innerText("#f-res"))&&!await p.locator("#f-res button").count(),"peso incompatível");
 },390);
+
+caso("lactente","chiado no lactente não indica automaticamente tratamento de asma",async({p,ok,abrir,botao})=>{
+  for(const nome of ["Salbutamol spray — crise","Salbutamol nebulização","Ipratrópio","Metilprednisolona","Prednisolona / prednisona"]){
+    await abrir(nome,"ped",7,6);
+    ok(await botao("+ Conduta").isDisabled()&&/bronquiolite/.test(await p.innerText("#det .alert.warn"))&&
+      !await p.locator("#det .pslinha").count(),nome+" sem confirmação");
+    await p.check(".confirmarLactente input");
+    ok(!await botao("+ Conduta").isDisabled()&&!!await p.locator("#det .pslinha").count(),nome+" após confirmação");
+    await p.fill("#peso","7,5");
+    ok(await botao("+ Conduta").isDisabled()&&!await p.isChecked(".confirmarLactente input"),nome+" perdeu vínculo");
+    await p.fill("#idade","12");ok(!await p.locator(".confirmarLactente").count(),nome+" após completar um ano");
+  }
+},390);
+
+caso("lactente","prematuridade em Luftal e conferência de outro gotejador",async({p,ok,abrir,botao})=>{
+  await abrir("Simeticona","ped",5,2);
+  await p.selectOption('#det [aria-label="Dose na receita"]',"0");
+  ok(await botao("+ Receita").isDisabled()&&/44 semanas/.test(await p.innerText(".confirmarLactente")),"faltou a idade pós-menstrual");
+  await p.check(".confirmarLactente input");
+  ok(!await botao("+ Receita").isDisabled(),"confirmações de gotejador e prematuridade");
+  await p.selectOption('#det [aria-label^="Apresentação"]',"2");
+  ok(!await p.locator(".confirmarLactente").count()&&await botao("+ Receita").isDisabled(),"troca de marca exige nova confirmação");
+  await p.selectOption('#det [aria-label^="Apresentação"]',"0");
+  ok(!await p.isChecked(".confirmarLactente input"),"confirmação reaproveitada");
+},390);
+
+caso("lactente","dose por tomada realmente dispensada",async({p,ok,abrir,botao})=>{
+  await abrir("Amoxicilina + clavulanato","ped",7.5,14,1);
+  const t=await p.innerText(".doseNaReceita");
+  ok(/2,1 mL \(168 mg de amoxicilina\).*2 vezes ao dia por 7 dias/.test(t),t);
+  await botao("+ Receita").click();
+  ok(/Dar 2,1 mL por via oral de 12 em 12 horas/.test(await p.inputValue("#rxTexto")),"divergência");
+});
 
 caso("preparo","clavulanato BD, o volume do frasco cobre o curso, a estabilidade não",async({p,ok,abrir,botao})=>{
   await abrir("Amoxicilina + clavulanato","ped",7.5,14,1);

@@ -2,19 +2,19 @@
  "adulto": {
   "Sulfato ferroso": {
    "ind": "Anemia ferropriva e deficiência de ferro; profilaxia na gestação e no pós-parto.",
-   "obs": "As doses são em ferro elementar. Tomar de preferência com o estômago vazio; se houver náusea ou azia, junto de alimento (absorve menos). Não partir nem mastigar o comprimido. Fezes escuras são esperadas; náusea, constipação e diarreia são comuns e melhoram com dose única ou em dias alternados. Separar 2 horas de outros medicamentos: antiácidos e omeprazol reduzem a absorção, e o ferro reduz a de tetraciclinas e ciprofloxacino e atrapalha a ação da levotiroxina. Associar vitamina C não é recomendado de rotina. Resposta: a hemoglobina sobe cerca de 2 g/dL em 4 semanas (menos de 1 g/dL com boa adesão pede investigação); manter por pelo menos 3 meses depois de normalizar, para repor os estoques. Tratar a causa da perda de ferro. Contraindicado na hemocromatose e nas anemias que não são por falta de ferro. A intoxicação em crianças pode ser fatal: guardar fora do alcance.",
-   "fonte": "bulas FURP-Sulfato Ferroso e Vitafer (cópias); Ministério da Saúde, Caderno dos Programas Nacionais de Suplementação de Micronutrientes (2022); Iolascon e cols., HemaSphere 2024 (doi:10.1002/hem3.108); Conitec, relatório 813/2023; SES-SP, memento do sulfato ferroso.",
-   "nv": "PCDT de anemia por deficiência de ferro no original (a dose de 120 mg/dia foi lida no memento da SES-SP); dose única diária de 80 mg é leitura da recomendação internacional, que não fixa os mg.",
-   "apresPai": "Comprimido revestido com 40 mg de ferro elementar; solução oral com 25 mg de ferro por mL (1 gota = 1 mg)",
+   "obs": "Sempre em ferro elementar. Investigar causa. Contraindicado na sobrecarga de ferro e na anemia sem deficiência de ferro. Engolir inteiro, de preferência em jejum. Se intolerância, individualizar. Separar de outros fármacos por pelo menos 2 h e conferir intervalos maiores. Separar ≥4 h da levotiroxina. Usar Cipro 1–2 h antes ou ≥4 h após o ferro. Fezes escuras são esperadas. Hb em até 4 semanas. Após normalizar, a BSG orienta cerca de mais 3 meses e o PCDT, 6 meses. Acompanhar estoques. Intoxicação por ferro pode ser fatal na criança.",
+   "fonte": "PCDT MS 2014. PNSF 2026. FURP. BSG, manejo da anemia ferropriva em adultos. Bulas Synthroid e Cipro.",
+   "nv": "",
+   "apresPai": "Comprimido de 40 mg de ferro elementar. FURP solução oral de 25 mg/mL de ferro, 1 mg por gota.",
    "kg": false,
    "marcas": "FURP-Sulfato Ferroso",
    "obsAp": ""
   },
   "Ácido fólico": {
    "ind": "Prevenção de defeitos do tubo neural (antes da concepção e no início da gestação); suplementação na diálise e no uso de metotrexato.",
-   "obs": "Risco aumentado de defeito do tubo neural (dose de 5 mg): história pessoal, de gestação anterior ou familiar, uso de ácido valproico ou carbamazepina, diabetes antes da gestação e doenças que reduzem a absorção do folato. Contraindicado na anemia perniciosa: corrige o hemograma e mascara a falta de vitamina B12; na anemia macrocítica, dosar a B12 antes. Cautela em tumores dependentes de folato. Engolir o comprimido inteiro.",
-   "fonte": "bula Endofolin (Marjan, cópia em agregador); Ministério da Saúde, Caderno dos Programas Nacionais de Suplementação de Micronutrientes (2022); RENAME 2024 (comprimido de 5 mg e solução oral de 0,2 mg/mL).",
-   "nv": "Dose na anemia megaloblástica por falta de folato (não está na bula lida); gotas por mL e venda da solução oral (na tabela de preços da Anvisa só aparece em embalagem hospitalar; os nomes comerciais listados são do comprimido).",
+   "obs": "Alto risco inclui defeito do tubo neural prévio ou na família, uso de certos anticonvulsivantes e má absorção. Revisar a medicação antes de engravidar. Excluir deficiência de B12 antes de tratar macrocitose. Endofolin é contraindicado na anemia perniciosa e em hepatopatia grave com coagulopatia. Não substituir ácido folínico em protocolos de resgate. Para 0,2 mg/mL medir em mL com seringa oral. Folacin e Afolic Infantil têm gotejadores diferentes.",
+   "fonte": "PNSF 2026 e Guia do Pré-natal RS. Endofolin, Folacin e Afolic Infantil. SES-SP. NHS SPS, ácido fólico no uso de metotrexato.",
+   "nv": "",
    "apresPai": "",
    "kg": false,
    "marcas": "Endofolin | Folin | Afolic | Neo Fólico",
@@ -22,8 +22,8 @@
   },
   "Macrogol 3350": {
    "ind": "Constipação intestinal funcional; preparo intestinal para exames e cirurgias.",
-   "obs": "Laxante osmótico: retém água nas fezes e não irrita o intestino. Tomar logo depois de dissolver. Contraindicado na obstrução ou perfuração do trato digestivo, na doença inflamatória intestinal grave em atividade, na colite tóxica e na dor abdominal sem causa definida. Em excesso causa diarreia, que cede ao suspender. Cada envelope tem 0,19 g de sódio.",
-   "fonte": "bula Muvinlax (Libbs, cópia em agregador).",
+   "obs": "Laxante osmótico: retém água nas fezes e não irrita o intestino. Tomar logo depois de dissolver. Contraindicado na obstrução ou perfuração do trato digestivo, na doença inflamatória intestinal grave em atividade, na colite tóxica e na dor abdominal sem causa definida. Em excesso causa diarreia, que cede ao suspender. Cada envelope tem 0,19 g de sódio. As receitas são para constipação, não para preparo de exame. O esquema de preparo exige avaliação clínica, vigilância e orientação do serviço quanto a jejum, hidratação e horário.",
+   "fonte": "Libbs, Muvinlax 14 g, bula profissional.",
    "nv": "",
    "apresPai": "Pó para solução oral com eletrólitos: envelope de 14 g (13,125 g de macrogol 3350)",
    "kg": false,
@@ -32,8 +32,8 @@
   },
   "Montelucaste": {
    "ind": "Asma (manutenção, como alternativa ou complemento ao corticoide inalatório) e rinite alérgica, a partir de 15 anos.",
-   "obs": "Antileucotrieno. Na asma é menos eficaz que o corticoide inalatório diário, sobretudo para prevenir exacerbações, e não serve para a crise (GINA 2026). Associado a efeitos neuropsiquiátricos graves: agitação, agressividade, pesadelos, insônia, depressão, ideias e atos suicidas; orientar a suspender e procurar o médico. Pode ser tomado com ou sem alimento. De 6 a 14 anos a dose é de 5 mg (comprimido mastigável): ver Pediatria.",
-   "fonte": "bulas Singulair (Organon) e Montelair (cópias em agregador); GINA 2026.",
+   "obs": "Antileucotrieno. Na asma é menos eficaz que o corticoide inalatório diário, sobretudo para prevenir exacerbações, e não serve para a crise (GINA 2026). Associado a efeitos neuropsiquiátricos graves: agitação, agressividade, pesadelos, insônia, depressão, ideias e atos suicidas; orientar a suspender e procurar o médico. Pode ser tomado com ou sem alimento. De 6 a 14 anos a dose é de 5 mg (comprimido mastigável): ver Pediatria. Na rinite, reservar para quem não responde ou não tolera alternativas. Se asma e rinite coexistirem, usar só uma dose por dia. Não substituir corticoide inalatório abruptamente.",
+   "fonte": "Singulair, bula profissional. GINA 2026. FDA, montelucaste.",
    "nv": "",
    "apresPai": "Comprimido revestido 10 mg",
    "kg": false,
@@ -44,36 +44,36 @@
  "ped": {
   "Eritromicina": {
    "ind": "",
-   "obs": "Estolato de eritromicina. Bula: 30–50 mg/kg/dia em doses divididas; na faringoamigdalite estreptocócica, 20–50 mg/kg/dia por no mínimo 10 dias (alternativa no alérgico a penicilina), com tabela de dose diária por peso: até 10 kg, 250 mg; 11–18 kg, 375 mg; 19–25 kg, 500 mg; 26–36 kg, 750 mg; acima de 36 kg, 1.000 mg. Coqueluche: é a 3ª escolha, depois de azitromicina e claritromicina, com 40 mg/kg/dia em 4 tomadas, por 14 dias de 1 a 5 meses e por 7 a 14 dias a partir de 6 meses, máx. 2 g/dia (Ministério da Saúde, 2025). Evitar em menores de 1 mês (risco de estenose hipertrófica do piloro; a bula pede cuidado nos 3 primeiros meses); a nota do Ministério ainda a lista como 3ª escolha nessa idade (40 mg/kg/dia por 14 dias). Contraindicada na doença hepática (hepatite colestática com o estolato). Prolonga o intervalo QT e eleva os níveis de teofilina, carbamazepina, ciclosporina, sinvastatina e digoxina; aumenta o efeito dos anticoagulantes orais; não associar a ergotamina. Agitar antes de usar; pode ser dada com ou sem alimento.",
-   "fonte": "Bula Rubromicin (Prati-Donaduzzi, cópia em agregador); Ministério da Saúde, Nota Técnica Conjunta nº 165/2025-DPNI/SVSA (coqueluche); RENAME 2024 (estolato, suspensão de 50 mg/mL).",
-   "nv": "Teto de 500 mg por tomada (2 g/dia vem da nota de coqueluche, para 6 meses a 12 anos). A receita usa 40 mg/kg/dia, acima da tabela por peso da bula para a faringoamigdalite.",
+   "obs": "Estolato de eritromicina. Bula: 30–50 mg/kg/dia em doses divididas; na faringoamigdalite estreptocócica, 20–50 mg/kg/dia por no mínimo 10 dias (alternativa no alérgico a penicilina), com tabela de dose diária por peso: até 10 kg, 250 mg; 11–18 kg, 375 mg; 19–25 kg, 500 mg; 26–36 kg, 750 mg; acima de 36 kg, 1.000 mg. Coqueluche: é a 3ª escolha, depois de azitromicina e claritromicina, com 40 mg/kg/dia em 4 tomadas, por 14 dias de 1 a 5 meses e por 7 a 14 dias a partir de 6 meses, máx. 2 g/dia (Ministério da Saúde, 2025). Evitar em menores de 1 mês (risco de estenose hipertrófica do piloro; a bula pede cuidado nos 3 primeiros meses); a nota do Ministério ainda a lista como 3ª escolha nessa idade (40 mg/kg/dia por 14 dias). Contraindicada na doença hepática (hepatite colestática com o estolato). Prolonga o intervalo QT e eleva os níveis de teofilina, carbamazepina, ciclosporina, sinvastatina e digoxina; aumenta o efeito dos anticoagulantes orais; não associar a ergotamina. Agitar antes de usar; pode ser dada com ou sem alimento. Cálculo e receita exclusivos para coqueluche. A partir de 12 anos ou 45 kg, o Ministério da Saúde usa 2 g/dia em 4 tomadas por 14 dias. Para faringite, consultar a tabela acima e não reutilizar a receita de coqueluche. Na coqueluche, a bula cita estudos de 40–50 mg/kg/dia. O atalho segue o MS. Se o esquema do adolescente superar 50 mg/kg/dia, individualizar. Medir o volume exato com seringa oral adequada.",
+   "fonte": "Eritrex, bula profissional. MS, Nota Técnica Conjunta 165/2025.",
+   "nv": "",
    "apresPai": "",
    "kg": false,
    "marcas": "Rubromicin",
    "obsAp": "",
    "regra": [
-    "30–50 mg/kg/dia ÷ 4 · máx. 500 mg/dose / 30–50 mg/kg/dia ÷ 4 · máx. 500 mg/dose / 30–50 mg/kg/dia ÷ 4 · máx. 500 mg/dose"
+    "Coqueluche · 40 mg/kg/dia ÷ 4 · a partir de 12 anos ou 45 kg, 500 mg por dose / Coqueluche · 40 mg/kg/dia ÷ 4 · a partir de 12 anos ou 45 kg, 500 mg por dose / Coqueluche · 40 mg/kg/dia ÷ 4 · a partir de 12 anos ou 45 kg, 500 mg por dose"
    ]
   },
   "Penicilina V": {
    "ind": "",
-   "obs": "Fenoximetilpenicilina potássica. Bula, em menores de 12 anos: 25.000–90.000 UI/kg/dia em 3 a 6 tomadas; nas infecções respiratórias leves a moderadas, 40.000 UI/kg/dia em 2 tomadas por 10 dias. A partir de 12 anos: 200.000–500.000 UI a cada 6 ou 8 horas, por 10 dias na faringoamigdalite, na escarlatina e na erisipela. Prevenção de recorrência da febre reumática: 200.000–500.000 UI de 12/12 h, sem interrupção. A bula contraindica a solução em menores de 5 anos e o comprimido em menores de 12 anos. Contraindicada na alergia a penicilinas; a bula também veta o uso na alergia a cefalosporinas. Interage com anticoncepcional oral, metotrexato e probenecida. Absorve melhor com o estômago vazio. A solução pronta dura 7 dias em temperatura ambiente e o frasco tem 60 mL: para 10 dias, preparar um frasco de cada vez e desprezar a sobra após 7 dias. Não serve para infecção grave.",
-   "fonte": "Bula Pen-Ve-Oral (Eurofarma, cópia em agregador); RENAME 2024 (pó para solução oral de 80.000 UI/mL, componente Estratégico).",
-   "nv": "Dose de 50.000 UI/kg/dia usada na receita (meio da faixa de bula).",
+   "obs": "Fenoximetilpenicilina potássica. Bula, em menores de 12 anos: 25.000–90.000 unidades internacionais/kg/dia em 3 a 6 tomadas; nas infecções respiratórias leves a moderadas, 40.000 unidades internacionais/kg/dia em 2 tomadas por 10 dias. A partir de 12 anos: 200.000–500.000 unidades internacionais a cada 6 ou 8 horas, por 10 dias na faringoamigdalite, na escarlatina e na erisipela. Prevenção de recorrência da febre reumática: 200.000–500.000 unidades internacionais de 12/12 h, sem interrupção. A bula contraindica a solução em menores de 5 anos e o comprimido em menores de 12 anos. Contraindicada na alergia a penicilinas; a bula também veta o uso na alergia a cefalosporinas. Interage com anticoncepcional oral, metotrexato e probenecida. Absorve melhor com o estômago vazio. A solução pronta dura 7 dias em temperatura ambiente e o frasco tem 60 mL: para 10 dias, preparar um frasco de cada vez e desprezar a sobra após 7 dias. Não serve para infecção grave. Para infecção estreptocócica leve a moderada, o atalho de 8/8 h usa até 500.000 unidades internacionais por dose. Dos 5 aos 11 anos, alvo de 50.000 unidades internacionais/kg/dia dentro da faixa de bula. A partir de 12 anos, 5 mL da solução ou 1 comprimido por tomada. Confirmar o teor em unidades internacionais e preparar um frasco por vez. Se o teto de 500.000 unidades internacionais em três tomadas ficar abaixo de 25.000 unidades internacionais/kg/dia na faixa infantil, individualizar. Para 6,25 mL, confirmar seringa compatível.",
+   "fonte": "Bula Pen-Ve-Oral (Eurofarma, cópia em agregador); RENAME 2024 (pó para solução oral de 80.000 unidades internacionais/mL, componente Estratégico).",
+   "nv": "",
    "apresPai": "",
    "kg": false,
    "marcas": "Pen-Ve-Oral",
    "obsAp": " | ",
    "regra": [
-    "25.000–90.000 UI/kg/dia ÷ 3 · máx. 500.000 UI/dose / 25.000–90.000 UI/kg/dia ÷ 3 · máx. 500.000 UI/dose / 25.000–90.000 UI/kg/dia ÷ 3 · máx. 500.000 UI/dose",
-    "25.000–90.000 UI/kg/dia ÷ 3 · máx. 500.000 UI/dose / 25.000–90.000 UI/kg/dia ÷ 3 · máx. 500.000 UI/dose / 25.000–90.000 UI/kg/dia ÷ 3 · máx. 500.000 UI/dose"
+    "5 a 11 anos · 25.000–90.000 unidades internacionais/kg/dia em 3 tomadas neste esquema · a partir de 12 anos, 200.000–500.000 unidades internacionais por dose de 6/6 ou 8/8 h / 5 a 11 anos · 25.000–90.000 unidades internacionais/kg/dia em 3 tomadas neste esquema · a partir de 12 anos, 200.000–500.000 unidades internacionais por dose de 6/6 ou 8/8 h / 5 a 11 anos · 25.000–90.000 unidades internacionais/kg/dia em 3 tomadas neste esquema · a partir de 12 anos, 200.000–500.000 unidades internacionais por dose de 6/6 ou 8/8 h",
+    "5 a 11 anos · 25.000–90.000 unidades internacionais/kg/dia em 3 tomadas neste esquema · a partir de 12 anos, 200.000–500.000 unidades internacionais por dose de 6/6 ou 8/8 h / 5 a 11 anos · 25.000–90.000 unidades internacionais/kg/dia em 3 tomadas neste esquema · a partir de 12 anos, 200.000–500.000 unidades internacionais por dose de 6/6 ou 8/8 h / 5 a 11 anos · 25.000–90.000 unidades internacionais/kg/dia em 3 tomadas neste esquema · a partir de 12 anos, 200.000–500.000 unidades internacionais por dose de 6/6 ou 8/8 h"
    ]
   },
   "Saccharomyces boulardii": {
    "ind": "",
-   "obs": "Probiótico, adjuvante na diarreia aguda: não substitui a reidratação nem o zinco. ESPGHAN 2023: 250–750 mg/dia por 5 a 7 dias, com recomendação fraca e evidência de baixa certeza. Bula: 1 sachê de 200 mg 2 vezes ao dia; em geral 2 a 3 dias bastam. Não usar em criança com cateter venoso central, imunocomprometida ou gravemente doente (fungemia). Dar em jejum ou meia hora antes da refeição, direto na boca ou em pouco líquido ou alimento pastoso; não misturar a líquido quente (acima de 60 °C) nem gelado. Antifúngicos tomados junto reduzem o efeito.",
+   "obs": "Uso opcional, não de rotina. A OMS 2024 sugere não usar probióticos na diarreia aquosa aguda em crianças até 10 anos. Adjuvante segundo a ESPGHAN, não substitui a reidratação nem o zinco. ESPGHAN 2023: 250–750 mg/dia por 5 a 7 dias, com recomendação fraca e evidência de baixa certeza. Bula: 1 sachê de 200 mg 2 vezes ao dia; em geral 2 a 3 dias bastam. Não usar em criança com cateter venoso central, imunocomprometida ou gravemente doente (fungemia). Dar em jejum ou meia hora antes da refeição, direto na boca ou em pouco líquido ou alimento pastoso; não misturar a líquido quente (acima de 60 °C) nem gelado. Antifúngicos tomados junto reduzem o efeito. Não extrapolar para o prematuro. Este cartão considera o sachê de 200 mg.",
    "fonte": "Bula Floratil (PDF em rede de farmácias e cópia em agregador); ESPGHAN 2023, citado em Pediatr Gastroenterol Hepatol Nutr 2024 (doi:10.5223/pghn.2024.27.1.1). Não consta na RENAME 2024.",
-   "nv": "Texto original do documento da ESPGHAN (lido em revisão que o cita); uso em prematuros.",
+   "nv": "",
    "apresPai": "Sachê de pó oral de 200 mg (também de 250 mg); cápsulas de 100, 200 e 250 mg",
    "kg": false,
    "marcas": "Floratil | Repoflor",
@@ -84,25 +84,26 @@
   },
   "Sulfato ferroso gotas": {
    "ind": "",
-   "obs": "As doses são em ferro elementar. Tratamento da anemia ferropriva: 3 a 6 mg/kg/dia, em dose única ou fracionada, por 3 a 6 meses; hemograma em 30 a 45 dias (a hemoglobina deve subir 1 g/dL ou mais). O Ministério da Saúde limita a 60 mg/dia na criança (PCDT de 2014): acima de 20 kg o teto deixa a dose abaixo de 3 mg/kg/dia; a partir de 12 anos, usar a dose de adulto (comprimido de 40 mg de ferro, ver o modo Adulto). Profilaxia (SBP 2026 e Ministério da Saúde): a termo e com peso adequado, 10 a 12,5 mg/dia em dois ciclos de 3 meses, iniciados aos 6 e aos 12 meses, com 3 meses de pausa entre eles (quem recebe leite de vaca pode precisar começar aos 4 meses); prematuro ou baixo peso, 2 mg/kg/dia (peso ao nascer de 1.500 a 2.500 g), 3 mg/kg/dia (1.000 a 1.500 g) ou 4 mg/kg/dia (menos de 1.000 g) do 30º dia até 12 meses, e 1 mg/kg/dia dos 12 aos 24 meses. Diluir em água ou suco e dar com canudo ou colher no fundo da boca (mancha os dentes); absorve melhor com o estômago vazio, mas pode ser dado com alimento se houver náusea. Fezes escuras são esperadas. Separar 2 horas de outros medicamentos. A intoxicação por ferro pode ser fatal: guardar fora do alcance. Outros sais (ferripolimaltose: Noripurum, Endofer) têm outra concentração: calcular pelo ferro elementar.",
-   "fonte": "SBP, Recomendações para o tratamento e prevenção da deficiência de ferro e anemia ferropriva em lactentes (2026); Ministério da Saúde, Caderno dos Programas Nacionais de Suplementação de Micronutrientes (2022); bula FURP-Sulfato Ferroso (cópia em agregador); SES-SP, memento do sulfato ferroso; RENAME 2024.",
-   "nv": "Gotas por mL de outros fabricantes (a conta usa 25 gotas/mL, da bula FURP: conferir no frasco); teto de 60 mg/dia lido em memento da SES-SP e no PCDT de 2014 por transcrição automática do PDF, sem conferência visual.",
-   "apresPai": "Solução oral com 25 mg de ferro elementar por mL (125 mg/mL de sulfato ferroso; 1 gota = 1 mg de ferro)",
+   "obs": "FURP solução com 124,45 mg/mL de sulfato ferroso heptaidratado, equivalentes a 25 mg/mL de ferro elementar. Usar apenas gotejador de 1 mg de ferro por gota. Outros produtos podem diferir. Não somar tratamento e prevenção. Para tratar, 3–6 mg/kg/dia, até 60 mg/dia pelo PCDT. O cálculo respeita também a faixa terapêutica por idade da bula. Aos 12 meses completos usa a interseção das linhas de 7–12 meses e de 1–3 anos, de 20 a 30 mg/dia, ainda sujeita ao peso e ao teto. Para prevenir, adotam-se SBP e PNSF 2026, que diferem da tabela profilática do fabricante. Não duplicar com NutriSUS. Considerar a oferta da fórmula infantil. Em uso de leite de vaca, avaliar antecipação aos 4 meses conforme MS. Diluir em água. Fezes escuras são esperadas. A intoxicação pode ser fatal. Manter fora do alcance das crianças.",
+   "fonte": "FURP-Sulfato Ferroso. MS, PCDT de anemia por deficiência de ferro e PNSF 2026. SBP 2026.",
+   "nv": "",
+   "apresPai": "FURP 25 mg/mL de ferro elementar. 25 gotas/mL na vertical. Confirmar 1 mg de ferro por gota.",
    "kg": false,
    "marcas": "FURP-Sulfato Ferroso",
-   "obsAp": " | ",
+   "obsAp": " |  | ",
    "regra": [
+    " /  / ",
     " /  / ",
     " /  / "
    ]
   },
   "Macrogol 3350": {
    "ind": "",
-   "obs": "Laxante osmótico para a constipação funcional. A bula brasileira (Muvinlax) vale a partir de 7 anos e traz 1 a 2 envelopes de 14 g por dia; as doses por kg e a desimpactação vêm da diretriz ESPGHAN/NASPGHAN de 2014, citada em revisão de 2023, e a desimpactação está fora da bula. Dissolver cada envelope de 14 g em 125 mL de água (o de 7 g em cerca de 60 mL) e tomar na hora; o efeito leva 1 a 2 dias. Ajustar a dose até obter fezes pastosas todos os dias. Contraindicado na obstrução ou perfuração intestinal, na doença inflamatória intestinal grave em atividade, na colite tóxica e na dor abdominal sem causa definida. Desimpactação: a diretriz usa 1–1,5 g/kg/dia por no máximo 6 dias; parar assim que desimpactar. Os tetos por dia vêm das bulas europeias, que têm esquema próprio: de 5 a 11 anos, 4, 6, 8, 10 e 12 envelopes de 7 g em dias seguidos (teto de 12 = 78,75 g de macrogol), divididos ao longo de 12 horas, podendo ir até o 7º dia; a partir de 12 anos, 8 envelopes de 14 g por dia, tomados em 6 horas, em geral por até 3 dias. A bula pediátrica (5 a 11 anos) não recomenda a desimpactação na criança com doença cardíaca ou renal; a partir de 12 anos, no cardiopata, não passar de 2 envelopes de 14 g por hora.",
-   "fonte": "Bula Muvinlax (Libbs, cópia em agregador); de Geus e cols., Paediatr Drugs 2023;25:343 (revisão do tratamento da constipação funcional); bulas europeias Movicol e Movicol Paediatric Plain (SmPC). Não consta na RENAME 2024.",
-   "nv": "Bula do envelope de 7 g (volume de água e idade mínima: usados os do envelope de 14 g, em proporção); sem idade informada, a desimpactação usa o teto de menores de 12 anos; texto original da diretriz ESPGHAN/NASPGHAN.",
-   "apresPai": "Pó para solução oral com eletrólitos: envelope de 14 g (13,125 g de macrogol) ou de 7 g (6,56 g)",
-   "kg": false,
+   "obs": "Constipação funcional. A indicação da bula começa aos 7 anos. Excluir obstrução antes de tratar. Em manutenção a SBP cita 0,2–0,8 g/kg/dia e a diretriz internacional de 2026, 0,4–0,8 g/kg/dia. O modelo exige que 1 ou 2 envelopes inteiros por dia atendam a ambas. Ajustar com pediatria. Para desimpactação, a SBP cita 1–1,5 g/kg/dia de PEG por 3 dias ou até esvaziar. A referência internacional limita a 6 dias. Confirmar fecaloma e supervisionar, sem converter automaticamente em envelopes. Não usar preparo de cólon de adulto.",
+   "fonte": "Libbs, Muvinlax de 14 g. SBP. ESPGHAN e NASPGHAN, 2026.",
+   "nv": "Não confirmei a bula brasileira do envelope de 7 g. Não aplicar a ele o volume do envelope de 14 g nem extrapolar por proporção.",
+   "apresPai": "Muvinlax com eletrólitos, envelope de 14 g contendo 13,125 g de macrogol 3350",
+   "kg": true,
    "marcas": "Muvinlax",
    "obsAp": "",
    "regra": [

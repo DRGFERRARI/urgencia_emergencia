@@ -5,38 +5,68 @@
    "cat": "Gastrointestinal",
    "via": "VO",
    "sus": "não consta na RENAME 2024.",
-   "apres": "Gotas 75 mg/mL | Cápsula gelatinosa 125 mg",
+   "apres": "Luftal 75 mg/mL · 25 gotas/mL | Cápsula gelatinosa de 125 mg | Flagass 75 mg/mL · 30 gotas/mL | Mylicon 75 mg/mL · 11 a 12 gotas/mL",
    "fx": [
-    "Gotas 75 mg/mL: 3 vezes ao dia; o número de gotas muda com a marca: Luftal (25 gotas/mL), 13 gotas; Flagass (30 gotas/mL), 16 gotas; Mylicon (11 a 12 gotas/mL), 7 gotas",
-    "Cápsula 125 mg: 1 cápsula até 4 vezes ao dia",
-    "Máx.: 500 mg/dia"
+    "Luftal 75 mg/mL · 25 gotas/mL: 13–41 gotas, intervalo de 6 h se preciso. Máximo de 164 gotas/dia pelo rótulo consultado",
+    "Flagass 75 mg/mL · 30 gotas/mL: 16 gotas, 3 vezes/dia",
+    "Mylicon 75 mg/mL · 11 a 12 gotas/mL: 7 gotas, 3 vezes/dia",
+    "Cápsula de 125 mg: 1 a cada 6 h se preciso. Máximo de 4 em 24 h (500 mg)"
    ],
    "tags": [],
    "aps": [
     {
+     "conferir": "Confirmar conta-gotas ou cápsula",
      "linhas": [
-      "SIMETICONA 13 GOTAS VO (LUFTAL; FLAGASS: 16 GOTAS; MYLICON: 7 GOTAS)"
+      "SIMETICONA 75 MG/ML (LUFTAL, 25 GOTAS/ML), 13 GOTAS VO"
      ],
      "rx": {
-      "nome": "Simeticona 75 mg/mL, emulsão oral (gotas)",
+      "nome": "Simeticona 75 mg/mL, gotas (Luftal, 25 gotas/mL)",
       "ctrl": "",
       "uso": "",
       "opc": [
-       "13 gotas 3x/dia (Luftal) => Tomar 13 gotas por via oral 3 vezes ao dia, após as refeições. [dose do Luftal (25 gotas/mL); Flagass: 16 gotas; Mylicon: 7 gotas]",
-       "16 gotas 3x/dia (Flagass) => Tomar 16 gotas por via oral 3 vezes ao dia, após as refeições. [dose do Flagass (30 gotas/mL); Luftal: 13 gotas; Mylicon: 7 gotas]"
+       "13 gotas se necessário => Agitar e tomar 13 gotas por via oral de 6 em 6 horas, se necessário. Usar somente o conta-gotas da apresentação indicada."
       ]
      }
     },
     {
+     "conferir": "Confirmar conta-gotas ou cápsula",
      "linhas": [
-      "SIMETICONA 125 MG (1 CÁPS) VO"
+      "SIMETICONA 125 MG (1 CÁPSULA) VO"
      ],
      "rx": {
       "nome": "Simeticona 125 mg, cápsula gelatinosa",
       "ctrl": "",
       "uso": "",
       "opc": [
-       "3x/dia após as refeições => Tomar 1 cápsula por via oral 3 vezes ao dia, após as refeições."
+       "1 cápsula se necessário => Tomar 1 cápsula por via oral de 6 em 6 horas se necessário. Máximo de 4 cápsulas em 24 horas."
+      ]
+     }
+    },
+    {
+     "conferir": "Confirmar conta-gotas ou cápsula",
+     "linhas": [
+      "SIMETICONA 75 MG/ML (FLAGASS, 30 GOTAS/ML), 16 GOTAS VO"
+     ],
+     "rx": {
+      "nome": "Simeticona 75 mg/mL, gotas (Flagass, 30 gotas/mL)",
+      "ctrl": "",
+      "uso": "",
+      "opc": [
+       "16 gotas 3 vezes ao dia => Agitar e tomar 16 gotas por via oral 3 vezes ao dia se necessário. Usar somente o conta-gotas da apresentação indicada."
+      ]
+     }
+    },
+    {
+     "conferir": "Confirmar conta-gotas ou cápsula",
+     "linhas": [
+      "SIMETICONA 75 MG/ML (MYLICON, 11 A 12 GOTAS/ML), 7 GOTAS VO"
+     ],
+     "rx": {
+      "nome": "Simeticona 75 mg/mL, gotas (Mylicon, 11 a 12 gotas/mL)",
+      "ctrl": "",
+      "uso": "",
+      "opc": [
+       "7 gotas 3 vezes ao dia => Agitar e tomar 7 gotas por via oral 3 vezes ao dia se necessário. Usar somente o conta-gotas da apresentação indicada."
       ]
      }
     }
@@ -49,54 +79,54 @@
    "via": "VO",
    "idadeMin": 12,
    "tags": [
-    "Contraindicado na suspeita de dengue (bula)"
+    "Não usar na suspeita de dengue"
    ],
    "apres": "Solução oral 20 mg/mL (20 gotas/mL; 1 gota = 1 mg)",
    "aps": [
     {
      "10 kg, 11 m": {
-      "cartao": "Dose: 10 gotas (10 mg) | Frequência: a cada 6–8 h",
-      "receita": "1) Cetoprofeno 20 mg/mL, solução oral (gotas) //    Dar 10 gotas, diluídas em um pouco de água, por via oral de 8 em 8 horas, se dor, por até 3 dias. //    [ATENÇÃO: abaixo da idade mínima (1 ano)]"
+      "cartao": "Apresentação: Fora da faixa deste esquema.",
+      "receita": "1) Cetoprofeno 20 mg/mL, solução oral de 1 mg por gota //    [apresentação fora da faixa deste esquema ou somente para referência] //    [ATENÇÃO: abaixo da idade mínima (1 ano)]"
      },
      "10 kg, 12 m": {
-      "cartao": "Dose: 10 gotas (10 mg) | Frequência: a cada 6–8 h",
-      "receita": "1) Cetoprofeno 20 mg/mL, solução oral (gotas) //    Dar 10 gotas, diluídas em um pouco de água, por via oral de 8 em 8 horas, se dor, por até 3 dias."
+      "cartao": "Dose: 10 gotas (10 mg) da solução de 20 mg/mL, diluídas em água | Frequência: 6/6 a 8/8 h. No modelo, 8/8 h se necessário",
+      "receita": "1) Cetoprofeno 20 mg/mL, solução oral de 1 mg por gota //    Dar 10 gotas diluídas em um pouco de água por via oral de 8 em 8 horas se necessário. Não associar outro anti-inflamatório. Reavaliar se os sintomas persistirem ou piorarem."
      },
      "18 kg, 60 m": {
-      "cartao": "Dose: 18 gotas (18 mg) | Frequência: a cada 6–8 h",
-      "receita": "1) Cetoprofeno 20 mg/mL, solução oral (gotas) //    Dar 18 gotas, diluídas em um pouco de água, por via oral de 8 em 8 horas, se dor, por até 3 dias."
+      "cartao": "Dose: 18 gotas (18 mg) da solução de 20 mg/mL, diluídas em água | Frequência: 6/6 a 8/8 h. No modelo, 8/8 h se necessário",
+      "receita": "1) Cetoprofeno 20 mg/mL, solução oral de 1 mg por gota //    Dar 18 gotas diluídas em um pouco de água por via oral de 8 em 8 horas se necessário. Não associar outro anti-inflamatório. Reavaliar se os sintomas persistirem ou piorarem."
      },
      "24.4 kg, 83 m": {
-      "cartao": "Dose: 24 gotas (24 mg) | Frequência: a cada 6–8 h",
-      "receita": "1) Cetoprofeno 20 mg/mL, solução oral (gotas) //    Dar 24 gotas, diluídas em um pouco de água, por via oral de 8 em 8 horas, se dor, por até 3 dias."
+      "cartao": "Dose: 24 gotas (24 mg) da solução de 20 mg/mL, diluídas em água | Frequência: 6/6 a 8/8 h. No modelo, 8/8 h se necessário",
+      "receita": "1) Cetoprofeno 20 mg/mL, solução oral de 1 mg por gota //    Dar 24 gotas diluídas em um pouco de água por via oral de 8 em 8 horas se necessário. Não associar outro anti-inflamatório. Reavaliar se os sintomas persistirem ou piorarem."
      },
      "24.6 kg, 83 m": {
-      "cartao": "Dose: 25 gotas (25 mg) | Frequência: a cada 6–8 h",
-      "receita": "1) Cetoprofeno 20 mg/mL, solução oral (gotas) //    Dar 25 gotas, diluídas em um pouco de água, por via oral de 8 em 8 horas, se dor, por até 3 dias."
+      "cartao": "Dose: 24 gotas (24 mg) da solução de 20 mg/mL, diluídas em água | Frequência: 6/6 a 8/8 h. No modelo, 8/8 h se necessário",
+      "receita": "1) Cetoprofeno 20 mg/mL, solução oral de 1 mg por gota //    Dar 24 gotas diluídas em um pouco de água por via oral de 8 em 8 horas se necessário. Não associar outro anti-inflamatório. Reavaliar se os sintomas persistirem ou piorarem."
      },
      "30 kg, 83 m": {
-      "cartao": "Dose: 25 gotas (25 mg) | Frequência: a cada 6–8 h",
-      "receita": "1) Cetoprofeno 20 mg/mL, solução oral (gotas) //    Dar 25 gotas, diluídas em um pouco de água, por via oral de 8 em 8 horas, se dor, por até 3 dias."
+      "cartao": "Dose: 30 gotas (30 mg) da solução de 20 mg/mL, diluídas em água | Frequência: 6/6 a 8/8 h. No modelo, 8/8 h se necessário",
+      "receita": "1) Cetoprofeno 20 mg/mL, solução oral de 1 mg por gota //    Dar 30 gotas diluídas em um pouco de água por via oral de 8 em 8 horas se necessário. Não associar outro anti-inflamatório. Reavaliar se os sintomas persistirem ou piorarem."
      },
      "30 kg, 84 m": {
-      "cartao": "Dose: 25 gotas (25 mg) | Frequência: a cada 6–8 h",
-      "receita": "1) Cetoprofeno 20 mg/mL, solução oral (gotas) //    Dar 25 gotas, diluídas em um pouco de água, por via oral de 8 em 8 horas, se dor, por até 3 dias."
+      "cartao": "Dose: 25 gotas (25 mg) da solução de 20 mg/mL, diluídas em água | Frequência: 6/6 a 8/8 h. No modelo, 8/8 h se necessário",
+      "receita": "1) Cetoprofeno 20 mg/mL, solução oral de 1 mg por gota //    Dar 25 gotas diluídas em um pouco de água por via oral de 8 em 8 horas se necessário. Não associar outro anti-inflamatório. Reavaliar se os sintomas persistirem ou piorarem."
      },
      "40 kg, 143 m": {
-      "cartao": "Dose: 25 gotas (25 mg) | Frequência: a cada 6–8 h",
-      "receita": "1) Cetoprofeno 20 mg/mL, solução oral (gotas) //    Dar 25 gotas, diluídas em um pouco de água, por via oral de 8 em 8 horas, se dor, por até 3 dias."
+      "cartao": "Dose: 25 gotas (25 mg) da solução de 20 mg/mL, diluídas em água | Frequência: 6/6 a 8/8 h. No modelo, 8/8 h se necessário",
+      "receita": "1) Cetoprofeno 20 mg/mL, solução oral de 1 mg por gota //    Dar 25 gotas diluídas em um pouco de água por via oral de 8 em 8 horas se necessário. Não associar outro anti-inflamatório. Reavaliar se os sintomas persistirem ou piorarem."
      },
      "40 kg, 144 m": {
-      "cartao": "Dose (de adulto): 50 gotas (50 mg) | Frequência: a cada 6–8 h",
-      "receita": "1) Cetoprofeno 20 mg/mL, solução oral (gotas) //    Dar 50 gotas, diluídas em um pouco de água, por via oral de 8 em 8 horas, se dor, por até 3 dias."
+      "cartao": "Indicação: Fora da idade deste esquema. Conferir a alternativa em Observações.",
+      "receita": "1) Cetoprofeno 20 mg/mL, solução oral de 1 mg por gota //    [apresentação fora da faixa deste esquema ou somente para referência]"
      },
      "18 kg, sem idade": {
-      "cartao": "1–6 anos (1 gota/kg): 18 gotas (18 mg) | 7–11 anos: 25 gotas (25 mg) | ≥ 12 anos (dose de adulto): 50 gotas (50 mg) | Frequência: a cada 6–8 h",
-      "receita": "1) Cetoprofeno 20 mg/mL, solução oral (gotas) //    Dar [18 gotas se 1–6 anos | 25 gotas se 7–11 anos | 50 gotas se ≥ 12 anos], diluídas em um pouco de água, por via oral de 8 em 8 horas, se dor, por até 3 dias."
+      "cartao": "Idade: Informe a idade para calcular.",
+      "receita": "1) Cetoprofeno 20 mg/mL, solução oral de 1 mg por gota //    [informe a idade para conferir o esquema]"
      },
      "30 kg, sem idade": {
-      "cartao": "1–6 anos (1 gota/kg): 25 gotas (25 mg) | 7–11 anos: 25 gotas (25 mg) | ≥ 12 anos (dose de adulto): 50 gotas (50 mg) | Frequência: a cada 6–8 h",
-      "receita": "1) Cetoprofeno 20 mg/mL, solução oral (gotas) //    Dar [25 gotas se 1–6 anos | 25 gotas se 7–11 anos | 50 gotas se ≥ 12 anos], diluídas em um pouco de água, por via oral de 8 em 8 horas, se dor, por até 3 dias."
+      "cartao": "Idade: Informe a idade para calcular.",
+      "receita": "1) Cetoprofeno 20 mg/mL, solução oral de 1 mg por gota //    [informe a idade para conferir o esquema]"
      }
     }
    ]
@@ -106,144 +136,144 @@
    "via": "VO",
    "idadeMin": 6,
    "tags": [],
-   "apres": "Suspensão oral 6 mg/mL | Comprimido 120 mg (≥ 12 anos) | Comprimido 180 mg (≥ 12 anos)",
+   "apres": "Suspensão oral 6 mg/mL | Comprimido 120 mg (rinite, ≥ 12 anos) | Comprimido 180 mg (rinite ou urticária, ≥ 12 anos)",
    "aps": [
     {
      "8 kg, 5 m": {
-      "cartao": "Dose (nesta idade, só urticária): 15 mg (2,5 mL) | Frequência: 12/12 h",
-      "receita": "1) Cloridrato de fexofenadina 6 mg/mL, suspensão oral //    Dar 2,5 mL por via oral de 12 em 12 horas por 7 dias. Agitar o frasco antes de usar. //    [ATENÇÃO: abaixo da idade mínima (6 meses)]"
+      "cartao": "Apresentação: Fora da faixa deste esquema.",
+      "receita": "1) Cloridrato de fexofenadina 6 mg/mL, suspensão oral //    [apresentação fora da faixa deste esquema ou somente para referência] //    [ATENÇÃO: abaixo da idade mínima (6 meses)]"
      },
      "8 kg, 6 m": {
       "cartao": "Dose (nesta idade, só urticária): 15 mg (2,5 mL) | Frequência: 12/12 h",
-      "receita": "1) Cloridrato de fexofenadina 6 mg/mL, suspensão oral //    Dar 2,5 mL por via oral de 12 em 12 horas por 7 dias. Agitar o frasco antes de usar."
+      "receita": "1) Cloridrato de fexofenadina 6 mg/mL, suspensão oral //    Para urticária, dar 2,5 mL por via oral de 12 em 12 horas por até 7 dias. Usar com água, sem suco de frutas. Separar por 2 horas de antiácidos com alumínio ou magnésio. Agitar o frasco antes de usar."
      },
      "11 kg, 23 m": {
       "cartao": "Dose (nesta idade, só urticária): 15 mg (2,5 mL) | Frequência: 12/12 h",
-      "receita": "1) Cloridrato de fexofenadina 6 mg/mL, suspensão oral //    Dar 2,5 mL por via oral de 12 em 12 horas por 7 dias. Agitar o frasco antes de usar."
+      "receita": "1) Cloridrato de fexofenadina 6 mg/mL, suspensão oral //    Para urticária, dar 2,5 mL por via oral de 12 em 12 horas por até 7 dias. Usar com água, sem suco de frutas. Separar por 2 horas de antiácidos com alumínio ou magnésio. Agitar o frasco antes de usar."
      },
      "11 kg, 24 m": {
       "cartao": "Dose: 30 mg (5 mL) | Frequência: 12/12 h",
-      "receita": "1) Cloridrato de fexofenadina 6 mg/mL, suspensão oral //    Dar 5 mL por via oral de 12 em 12 horas por 7 dias. Agitar o frasco antes de usar."
+      "receita": "1) Cloridrato de fexofenadina 6 mg/mL, suspensão oral //    Dar 5 mL por via oral de 12 em 12 horas por até 7 dias. Usar com água, sem suco de frutas. Separar por 2 horas de antiácidos com alumínio ou magnésio. Agitar o frasco antes de usar."
      },
      "10 kg, 30 m": {
-      "cartao": "Dose (até 10,5 kg): 15 mg (2,5 mL) | Frequência: 12/12 h",
-      "receita": "1) Cloridrato de fexofenadina 6 mg/mL, suspensão oral //    Dar 2,5 mL por via oral de 12 em 12 horas por 7 dias. Agitar o frasco antes de usar."
+      "cartao": "Dose (até 10,5 kg, somente urticária e rever idade/peso): 15 mg (2,5 mL) | Frequência: 12/12 h",
+      "receita": "1) Cloridrato de fexofenadina 6 mg/mL, suspensão oral //    Para urticária, dar 2,5 mL por via oral de 12 em 12 horas por até 7 dias. Usar com água, sem suco de frutas. Separar por 2 horas de antiácidos com alumínio ou magnésio. Agitar o frasco antes de usar."
      },
      "10.5 kg, 30 m": {
-      "cartao": "Dose (até 10,5 kg): 15 mg (2,5 mL) | Frequência: 12/12 h",
-      "receita": "1) Cloridrato de fexofenadina 6 mg/mL, suspensão oral //    Dar 2,5 mL por via oral de 12 em 12 horas por 7 dias. Agitar o frasco antes de usar."
+      "cartao": "Dose (até 10,5 kg, somente urticária e rever idade/peso): 15 mg (2,5 mL) | Frequência: 12/12 h",
+      "receita": "1) Cloridrato de fexofenadina 6 mg/mL, suspensão oral //    Para urticária, dar 2,5 mL por via oral de 12 em 12 horas por até 7 dias. Usar com água, sem suco de frutas. Separar por 2 horas de antiácidos com alumínio ou magnésio. Agitar o frasco antes de usar."
      },
      "10.6 kg, 30 m": {
       "cartao": "Dose: 30 mg (5 mL) | Frequência: 12/12 h",
-      "receita": "1) Cloridrato de fexofenadina 6 mg/mL, suspensão oral //    Dar 5 mL por via oral de 12 em 12 horas por 7 dias. Agitar o frasco antes de usar."
+      "receita": "1) Cloridrato de fexofenadina 6 mg/mL, suspensão oral //    Dar 5 mL por via oral de 12 em 12 horas por até 7 dias. Usar com água, sem suco de frutas. Separar por 2 horas de antiácidos com alumínio ou magnésio. Agitar o frasco antes de usar."
      },
      "30 kg, 143 m": {
       "cartao": "Dose: 30 mg (5 mL) | Frequência: 12/12 h",
-      "receita": "1) Cloridrato de fexofenadina 6 mg/mL, suspensão oral //    Dar 5 mL por via oral de 12 em 12 horas por 7 dias. Agitar o frasco antes de usar."
+      "receita": "1) Cloridrato de fexofenadina 6 mg/mL, suspensão oral //    Dar 5 mL por via oral de 12 em 12 horas por até 7 dias. Usar com água, sem suco de frutas. Separar por 2 horas de antiácidos com alumínio ou magnésio. Agitar o frasco antes de usar."
      },
      "30 kg, 144 m": {
-      "cartao": "Dose: a partir de 12 anos: usar o comprimido",
-      "receita": "1) Cloridrato de fexofenadina 6 mg/mL, suspensão oral //    [≥ 12 anos: usar o comprimido de 120 ou de 180 mg, 1 vez ao dia]"
+      "cartao": "Indicação: Fora da idade deste esquema. Conferir a alternativa em Observações.",
+      "receita": "1) Cloridrato de fexofenadina 6 mg/mL, suspensão oral //    [apresentação fora da faixa deste esquema ou somente para referência]"
      },
      "20 kg, sem idade": {
-      "cartao": "6 meses a < 2 anos (só urticária), ou até 10,5 kg: 15 mg (2,5 mL), 12/12 h | 2–11 anos, com mais de 10,5 kg: 30 mg (5 mL), 12/12 h",
-      "receita": "1) Cloridrato de fexofenadina 6 mg/mL, suspensão oral //    Dar [2,5 mL se 6 meses a < 2 anos ou até 10,5 kg | 5 mL se 2–11 anos com mais de 10,5 kg] por via oral de 12 em 12 horas por 7 dias. Agitar o frasco antes de usar."
+      "cartao": "Idade: Informe a idade para calcular.",
+      "receita": "1) Cloridrato de fexofenadina 6 mg/mL, suspensão oral //    [informe a idade para conferir o esquema]"
      },
      "10 kg, sem idade": {
-      "cartao": "6 meses a < 2 anos (só urticária), ou até 10,5 kg: 15 mg (2,5 mL), 12/12 h | 2–11 anos, com mais de 10,5 kg: 30 mg (5 mL), 12/12 h",
-      "receita": "1) Cloridrato de fexofenadina 6 mg/mL, suspensão oral //    Dar [2,5 mL se 6 meses a < 2 anos ou até 10,5 kg | 5 mL se 2–11 anos com mais de 10,5 kg] por via oral de 12 em 12 horas por 7 dias. Agitar o frasco antes de usar."
+      "cartao": "Idade: Informe a idade para calcular.",
+      "receita": "1) Cloridrato de fexofenadina 6 mg/mL, suspensão oral //    [informe a idade para conferir o esquema]"
      }
     },
     {
      "8 kg, 5 m": {
-      "cartao": "Dose: 1 comprimido (120 mg) | Frequência: 1x/dia",
-      "receita": "1) Cloridrato de fexofenadina 120 mg, comprimido //    Tomar 1 comprimido por via oral 1 vez ao dia por 7 dias. //    [ATENÇÃO: abaixo da idade mínima (12 anos)]"
+      "cartao": "Apresentação: Fora da faixa deste esquema.",
+      "receita": "1) Cloridrato de fexofenadina 120 mg, comprimido //    [apresentação fora da faixa deste esquema ou somente para referência] //    [ATENÇÃO: abaixo da idade mínima (12 anos)]"
      },
      "8 kg, 6 m": {
-      "cartao": "Dose: 1 comprimido (120 mg) | Frequência: 1x/dia",
-      "receita": "1) Cloridrato de fexofenadina 120 mg, comprimido //    Tomar 1 comprimido por via oral 1 vez ao dia por 7 dias. //    [ATENÇÃO: abaixo da idade mínima (12 anos)]"
+      "cartao": "Apresentação: Fora da faixa deste esquema.",
+      "receita": "1) Cloridrato de fexofenadina 120 mg, comprimido //    [apresentação fora da faixa deste esquema ou somente para referência] //    [ATENÇÃO: abaixo da idade mínima (12 anos)]"
      },
      "11 kg, 23 m": {
-      "cartao": "Dose: 1 comprimido (120 mg) | Frequência: 1x/dia",
-      "receita": "1) Cloridrato de fexofenadina 120 mg, comprimido //    Tomar 1 comprimido por via oral 1 vez ao dia por 7 dias. //    [ATENÇÃO: abaixo da idade mínima (12 anos)]"
+      "cartao": "Apresentação: Fora da faixa deste esquema.",
+      "receita": "1) Cloridrato de fexofenadina 120 mg, comprimido //    [apresentação fora da faixa deste esquema ou somente para referência] //    [ATENÇÃO: abaixo da idade mínima (12 anos)]"
      },
      "11 kg, 24 m": {
-      "cartao": "Dose: 1 comprimido (120 mg) | Frequência: 1x/dia",
-      "receita": "1) Cloridrato de fexofenadina 120 mg, comprimido //    Tomar 1 comprimido por via oral 1 vez ao dia por 7 dias. //    [ATENÇÃO: abaixo da idade mínima (12 anos)]"
+      "cartao": "Apresentação: Fora da faixa deste esquema.",
+      "receita": "1) Cloridrato de fexofenadina 120 mg, comprimido //    [apresentação fora da faixa deste esquema ou somente para referência] //    [ATENÇÃO: abaixo da idade mínima (12 anos)]"
      },
      "10 kg, 30 m": {
-      "cartao": "Dose: 1 comprimido (120 mg) | Frequência: 1x/dia",
-      "receita": "1) Cloridrato de fexofenadina 120 mg, comprimido //    Tomar 1 comprimido por via oral 1 vez ao dia por 7 dias. //    [ATENÇÃO: abaixo da idade mínima (12 anos)]"
+      "cartao": "Apresentação: Fora da faixa deste esquema.",
+      "receita": "1) Cloridrato de fexofenadina 120 mg, comprimido //    [apresentação fora da faixa deste esquema ou somente para referência] //    [ATENÇÃO: abaixo da idade mínima (12 anos)]"
      },
      "10.5 kg, 30 m": {
-      "cartao": "Dose: 1 comprimido (120 mg) | Frequência: 1x/dia",
-      "receita": "1) Cloridrato de fexofenadina 120 mg, comprimido //    Tomar 1 comprimido por via oral 1 vez ao dia por 7 dias. //    [ATENÇÃO: abaixo da idade mínima (12 anos)]"
+      "cartao": "Apresentação: Fora da faixa deste esquema.",
+      "receita": "1) Cloridrato de fexofenadina 120 mg, comprimido //    [apresentação fora da faixa deste esquema ou somente para referência] //    [ATENÇÃO: abaixo da idade mínima (12 anos)]"
      },
      "10.6 kg, 30 m": {
-      "cartao": "Dose: 1 comprimido (120 mg) | Frequência: 1x/dia",
-      "receita": "1) Cloridrato de fexofenadina 120 mg, comprimido //    Tomar 1 comprimido por via oral 1 vez ao dia por 7 dias. //    [ATENÇÃO: abaixo da idade mínima (12 anos)]"
+      "cartao": "Apresentação: Fora da faixa deste esquema.",
+      "receita": "1) Cloridrato de fexofenadina 120 mg, comprimido //    [apresentação fora da faixa deste esquema ou somente para referência] //    [ATENÇÃO: abaixo da idade mínima (12 anos)]"
      },
      "30 kg, 143 m": {
-      "cartao": "Dose: 1 comprimido (120 mg) | Frequência: 1x/dia",
-      "receita": "1) Cloridrato de fexofenadina 120 mg, comprimido //    Tomar 1 comprimido por via oral 1 vez ao dia por 7 dias. //    [ATENÇÃO: abaixo da idade mínima (12 anos)]"
+      "cartao": "Apresentação: Fora da faixa deste esquema.",
+      "receita": "1) Cloridrato de fexofenadina 120 mg, comprimido //    [apresentação fora da faixa deste esquema ou somente para referência] //    [ATENÇÃO: abaixo da idade mínima (12 anos)]"
      },
      "30 kg, 144 m": {
       "cartao": "Dose: 1 comprimido (120 mg) | Frequência: 1x/dia",
-      "receita": "1) Cloridrato de fexofenadina 120 mg, comprimido //    Tomar 1 comprimido por via oral 1 vez ao dia por 7 dias."
+      "receita": "1) Cloridrato de fexofenadina 120 mg, comprimido //    Tomar 1 comprimido por via oral 1 vez ao dia por até 7 dias. Usar com água, sem suco de frutas. Separar por 2 horas de antiácidos com alumínio ou magnésio."
      },
      "20 kg, sem idade": {
-      "cartao": "Dose: 1 comprimido (120 mg) | Frequência: 1x/dia",
-      "receita": "1) Cloridrato de fexofenadina 120 mg, comprimido //    [só a partir de 12 anos] Tomar 1 comprimido por via oral 1 vez ao dia por 7 dias."
+      "cartao": "Idade: Informe a idade para calcular.",
+      "receita": "1) Cloridrato de fexofenadina 120 mg, comprimido //    [informe a idade para conferir o esquema]"
      },
      "10 kg, sem idade": {
-      "cartao": "Dose: 1 comprimido (120 mg) | Frequência: 1x/dia",
-      "receita": "1) Cloridrato de fexofenadina 120 mg, comprimido //    [só a partir de 12 anos] Tomar 1 comprimido por via oral 1 vez ao dia por 7 dias."
+      "cartao": "Idade: Informe a idade para calcular.",
+      "receita": "1) Cloridrato de fexofenadina 120 mg, comprimido //    [informe a idade para conferir o esquema]"
      }
     },
     {
      "8 kg, 5 m": {
-      "cartao": "Dose: 1 comprimido (180 mg) | Frequência: 1x/dia",
-      "receita": "1) Cloridrato de fexofenadina 180 mg, comprimido //    Tomar 1 comprimido por via oral 1 vez ao dia por 7 dias. //    [ATENÇÃO: abaixo da idade mínima (12 anos)]"
+      "cartao": "Apresentação: Fora da faixa deste esquema.",
+      "receita": "1) Cloridrato de fexofenadina 180 mg, comprimido //    [apresentação fora da faixa deste esquema ou somente para referência] //    [ATENÇÃO: abaixo da idade mínima (12 anos)]"
      },
      "8 kg, 6 m": {
-      "cartao": "Dose: 1 comprimido (180 mg) | Frequência: 1x/dia",
-      "receita": "1) Cloridrato de fexofenadina 180 mg, comprimido //    Tomar 1 comprimido por via oral 1 vez ao dia por 7 dias. //    [ATENÇÃO: abaixo da idade mínima (12 anos)]"
+      "cartao": "Apresentação: Fora da faixa deste esquema.",
+      "receita": "1) Cloridrato de fexofenadina 180 mg, comprimido //    [apresentação fora da faixa deste esquema ou somente para referência] //    [ATENÇÃO: abaixo da idade mínima (12 anos)]"
      },
      "11 kg, 23 m": {
-      "cartao": "Dose: 1 comprimido (180 mg) | Frequência: 1x/dia",
-      "receita": "1) Cloridrato de fexofenadina 180 mg, comprimido //    Tomar 1 comprimido por via oral 1 vez ao dia por 7 dias. //    [ATENÇÃO: abaixo da idade mínima (12 anos)]"
+      "cartao": "Apresentação: Fora da faixa deste esquema.",
+      "receita": "1) Cloridrato de fexofenadina 180 mg, comprimido //    [apresentação fora da faixa deste esquema ou somente para referência] //    [ATENÇÃO: abaixo da idade mínima (12 anos)]"
      },
      "11 kg, 24 m": {
-      "cartao": "Dose: 1 comprimido (180 mg) | Frequência: 1x/dia",
-      "receita": "1) Cloridrato de fexofenadina 180 mg, comprimido //    Tomar 1 comprimido por via oral 1 vez ao dia por 7 dias. //    [ATENÇÃO: abaixo da idade mínima (12 anos)]"
+      "cartao": "Apresentação: Fora da faixa deste esquema.",
+      "receita": "1) Cloridrato de fexofenadina 180 mg, comprimido //    [apresentação fora da faixa deste esquema ou somente para referência] //    [ATENÇÃO: abaixo da idade mínima (12 anos)]"
      },
      "10 kg, 30 m": {
-      "cartao": "Dose: 1 comprimido (180 mg) | Frequência: 1x/dia",
-      "receita": "1) Cloridrato de fexofenadina 180 mg, comprimido //    Tomar 1 comprimido por via oral 1 vez ao dia por 7 dias. //    [ATENÇÃO: abaixo da idade mínima (12 anos)]"
+      "cartao": "Apresentação: Fora da faixa deste esquema.",
+      "receita": "1) Cloridrato de fexofenadina 180 mg, comprimido //    [apresentação fora da faixa deste esquema ou somente para referência] //    [ATENÇÃO: abaixo da idade mínima (12 anos)]"
      },
      "10.5 kg, 30 m": {
-      "cartao": "Dose: 1 comprimido (180 mg) | Frequência: 1x/dia",
-      "receita": "1) Cloridrato de fexofenadina 180 mg, comprimido //    Tomar 1 comprimido por via oral 1 vez ao dia por 7 dias. //    [ATENÇÃO: abaixo da idade mínima (12 anos)]"
+      "cartao": "Apresentação: Fora da faixa deste esquema.",
+      "receita": "1) Cloridrato de fexofenadina 180 mg, comprimido //    [apresentação fora da faixa deste esquema ou somente para referência] //    [ATENÇÃO: abaixo da idade mínima (12 anos)]"
      },
      "10.6 kg, 30 m": {
-      "cartao": "Dose: 1 comprimido (180 mg) | Frequência: 1x/dia",
-      "receita": "1) Cloridrato de fexofenadina 180 mg, comprimido //    Tomar 1 comprimido por via oral 1 vez ao dia por 7 dias. //    [ATENÇÃO: abaixo da idade mínima (12 anos)]"
+      "cartao": "Apresentação: Fora da faixa deste esquema.",
+      "receita": "1) Cloridrato de fexofenadina 180 mg, comprimido //    [apresentação fora da faixa deste esquema ou somente para referência] //    [ATENÇÃO: abaixo da idade mínima (12 anos)]"
      },
      "30 kg, 143 m": {
-      "cartao": "Dose: 1 comprimido (180 mg) | Frequência: 1x/dia",
-      "receita": "1) Cloridrato de fexofenadina 180 mg, comprimido //    Tomar 1 comprimido por via oral 1 vez ao dia por 7 dias. //    [ATENÇÃO: abaixo da idade mínima (12 anos)]"
+      "cartao": "Apresentação: Fora da faixa deste esquema.",
+      "receita": "1) Cloridrato de fexofenadina 180 mg, comprimido //    [apresentação fora da faixa deste esquema ou somente para referência] //    [ATENÇÃO: abaixo da idade mínima (12 anos)]"
      },
      "30 kg, 144 m": {
       "cartao": "Dose: 1 comprimido (180 mg) | Frequência: 1x/dia",
-      "receita": "1) Cloridrato de fexofenadina 180 mg, comprimido //    Tomar 1 comprimido por via oral 1 vez ao dia por 7 dias."
+      "receita": "1) Cloridrato de fexofenadina 180 mg, comprimido //    Tomar 1 comprimido por via oral 1 vez ao dia por até 7 dias. Usar com água, sem suco de frutas. Separar por 2 horas de antiácidos com alumínio ou magnésio."
      },
      "20 kg, sem idade": {
-      "cartao": "Dose: 1 comprimido (180 mg) | Frequência: 1x/dia",
-      "receita": "1) Cloridrato de fexofenadina 180 mg, comprimido //    [só a partir de 12 anos] Tomar 1 comprimido por via oral 1 vez ao dia por 7 dias."
+      "cartao": "Idade: Informe a idade para calcular.",
+      "receita": "1) Cloridrato de fexofenadina 180 mg, comprimido //    [informe a idade para conferir o esquema]"
      },
      "10 kg, sem idade": {
-      "cartao": "Dose: 1 comprimido (180 mg) | Frequência: 1x/dia",
-      "receita": "1) Cloridrato de fexofenadina 180 mg, comprimido //    [só a partir de 12 anos] Tomar 1 comprimido por via oral 1 vez ao dia por 7 dias."
+      "cartao": "Idade: Informe a idade para calcular.",
+      "receita": "1) Cloridrato de fexofenadina 180 mg, comprimido //    [informe a idade para conferir o esquema]"
      }
     }
    ]
@@ -251,18 +281,18 @@
   "Beclometasona spray — manutenção": {
    "cat": "Respiratório",
    "via": "Inalatória",
-   "idadeMin": null,
+   "idadeMin": 60,
    "tags": [],
    "apres": "Aerossol de 50 mcg por jato (200 doses), com espaçador",
    "aps": [
     {
      "20 kg, 72 m": {
-      "cartao": "Dose inicial: 2 jatos (100 mcg) de 12/12 h | Teto de bula na criança: 8 jatos por dia (400 mcg), em 2 a 4 tomadas",
-      "receita": "1) Dipropionato de beclometasona 50 mcg/dose, aerossol oral — 1 frasco //    Aplicar 2 jatos, com espaçador, de 12 em 12 horas, todos os dias, mesmo sem sintomas. Enxaguar a boca após o uso. Não serve para alívio da crise. Uso contínuo até a reavaliação."
+      "cartao": "Dose: 2 jatos de 50 mcg com espaçador (100 mcg) | Frequência: 12/12 h, manutenção | Total diário: 200 mcg | Bula pediátrica: Dose inicial de 2 jatos de 12/12 h. Até 8 jatos ao dia (400 mcg), divididos em 2–4 tomadas",
+      "receita": "1) Dipropionato de beclometasona 50 mcg/dose, aerossol oral — 1 frasco //    [Conferir idade, tipo do spray e dose de manutenção]"
      },
      "20 kg, sem idade": {
-      "cartao": "Dose inicial: 2 jatos (100 mcg) de 12/12 h | Teto de bula na criança: 8 jatos por dia (400 mcg), em 2 a 4 tomadas",
-      "receita": "1) Dipropionato de beclometasona 50 mcg/dose, aerossol oral — 1 frasco //    Aplicar 2 jatos, com espaçador, de 12 em 12 horas, todos os dias, mesmo sem sintomas. Enxaguar a boca após o uso. Não serve para alívio da crise. Uso contínuo até a reavaliação."
+      "cartao": "Idade: Informe a idade para calcular.",
+      "receita": "1) Dipropionato de beclometasona 50 mcg/dose, aerossol oral — 1 frasco //    [informe a idade para conferir o esquema]"
      }
     }
    ]
@@ -276,36 +306,36 @@
    "aps": [
     {
      "9 kg, 11 m": {
-      "cartao": "Dose: 2 jatos (100 mcg) | Frequência: 12/12 h",
-      "receita": "1) Propionato de fluticasona 50 mcg/dose, aerossol oral — 1 frasco //    Aplicar 2 jatos, com espaçador e máscara, de 12 em 12 horas, todos os dias, mesmo sem sintomas. Enxaguar a boca após o uso. Não serve para alívio da crise. Uso contínuo até a reavaliação. //    [ATENÇÃO: abaixo da idade mínima (1 ano)]"
+      "cartao": "Apresentação: Fora da faixa deste esquema.",
+      "receita": "1) Propionato de fluticasona 50 mcg/dose, aerossol oral — 1 frasco //    [apresentação fora da faixa deste esquema ou somente para referência] //    [ATENÇÃO: abaixo da idade mínima (1 ano)]"
      },
      "9 kg, 12 m": {
-      "cartao": "Dose: 2 jatos (100 mcg) | Frequência: 12/12 h",
-      "receita": "1) Propionato de fluticasona 50 mcg/dose, aerossol oral — 1 frasco //    Aplicar 2 jatos, com espaçador e máscara, de 12 em 12 horas, todos os dias, mesmo sem sintomas. Enxaguar a boca após o uso. Não serve para alívio da crise. Uso contínuo até a reavaliação."
+      "cartao": "Dose: 2 jatos de 50 mcg (100 mcg) com espaçador e máscara | Frequência: 12/12 h, manutenção | Total diário: 200 mcg",
+      "receita": "1) Propionato de fluticasona 50 mcg/dose, aerossol oral — 1 frasco //    [Conferir faixa etária, gravidade e dose de manutenção]"
      },
      "15 kg, 47 m": {
-      "cartao": "Dose: 2 jatos (100 mcg) | Frequência: 12/12 h",
-      "receita": "1) Propionato de fluticasona 50 mcg/dose, aerossol oral — 1 frasco //    Aplicar 2 jatos, com espaçador e máscara, de 12 em 12 horas, todos os dias, mesmo sem sintomas. Enxaguar a boca após o uso. Não serve para alívio da crise. Uso contínuo até a reavaliação."
+      "cartao": "Dose: 2 jatos de 50 mcg (100 mcg) com espaçador e máscara | Frequência: 12/12 h, manutenção | Total diário: 200 mcg",
+      "receita": "1) Propionato de fluticasona 50 mcg/dose, aerossol oral — 1 frasco //    [Conferir faixa etária, gravidade e dose de manutenção]"
      },
      "15 kg, 48 m": {
-      "cartao": "Dose: 1 a 4 jatos (50–200 mcg), conforme a gravidade | Frequência: 12/12 h",
-      "receita": "1) Propionato de fluticasona 50 mcg/dose, aerossol oral — 1 frasco //    Aplicar 1 jato, com espaçador, de 12 em 12 horas, todos os dias, mesmo sem sintomas. [bula: de 1 a 4 jatos por vez, conforme a gravidade] Enxaguar a boca após o uso. Não serve para alívio da crise. Uso contínuo até a reavaliação."
+      "cartao": "Dose: 2 jatos de 50 mcg (100 mcg) com espaçador e máscara | Frequência: 12/12 h, manutenção | Total diário: 200 mcg",
+      "receita": "1) Propionato de fluticasona 50 mcg/dose, aerossol oral — 1 frasco //    [Conferir faixa etária, gravidade e dose de manutenção]"
      },
      "50 kg, 192 m": {
-      "cartao": "Dose: 1 a 4 jatos (50–200 mcg), conforme a gravidade | Frequência: 12/12 h",
-      "receita": "1) Propionato de fluticasona 50 mcg/dose, aerossol oral — 1 frasco //    Aplicar 1 jato, com espaçador, de 12 em 12 horas, todos os dias, mesmo sem sintomas. [bula: de 1 a 4 jatos por vez, conforme a gravidade] Enxaguar a boca após o uso. Não serve para alívio da crise. Uso contínuo até a reavaliação."
+      "cartao": "Dose: 1 jato de 50 mcg com espaçador | Frequência: 12/12 h, manutenção | Total diário: 100 mcg",
+      "receita": "1) Propionato de fluticasona 50 mcg/dose, aerossol oral — 1 frasco //    [Conferir faixa etária, gravidade e dose de manutenção]"
      },
      "60 kg, 203 m": {
-      "cartao": "Dose: 1 a 4 jatos (50–200 mcg), conforme a gravidade | Frequência: 12/12 h",
-      "receita": "1) Propionato de fluticasona 50 mcg/dose, aerossol oral — 1 frasco //    Aplicar 1 jato, com espaçador, de 12 em 12 horas, todos os dias, mesmo sem sintomas. [bula: de 1 a 4 jatos por vez, conforme a gravidade] Enxaguar a boca após o uso. Não serve para alívio da crise. Uso contínuo até a reavaliação."
+      "cartao": "Dose: 1 jato de 50 mcg com espaçador | Frequência: 12/12 h, manutenção | Total diário: 100 mcg",
+      "receita": "1) Propionato de fluticasona 50 mcg/dose, aerossol oral — 1 frasco //    [Conferir faixa etária, gravidade e dose de manutenção]"
      },
      "60 kg, 204 m": {
-      "cartao": "Dose (> 16 anos): 100 a 1.000 mcg, conforme a gravidade (2 jatos ou mais; para doses altas, usar o spray de 250 mcg) | Frequência: 12/12 h",
-      "receita": "1) Propionato de fluticasona 50 mcg/dose, aerossol oral — 1 frasco //    Aplicar 2 jatos, com espaçador, de 12 em 12 horas, todos os dias, mesmo sem sintomas. [bula, acima de 16 anos: 100 a 1.000 mcg por vez, conforme a gravidade] Enxaguar a boca após o uso. Não serve para alívio da crise. Uso contínuo até a reavaliação."
+      "cartao": "Dose: 2 jatos de 50 mcg (100 mcg) com espaçador | Frequência: 12/12 h, manutenção | Total diário: 200 mcg",
+      "receita": "1) Propionato de fluticasona 50 mcg/dose, aerossol oral — 1 frasco //    [Conferir faixa etária, gravidade e dose de manutenção]"
      },
      "20 kg, sem idade": {
-      "cartao": "1 a 4 anos: 2 jatos (100 mcg) de 12/12 h | 4 a 16 anos: 1 a 4 jatos (50–200 mcg) de 12/12 h | > 16 anos: 100 a 1.000 mcg de 12/12 h",
-      "receita": "1) Propionato de fluticasona 50 mcg/dose, aerossol oral — 1 frasco //    Aplicar [2 jatos, com espaçador e máscara, se 1 a 3 anos | 1 jato, com espaçador, de 4 a 16 anos (bula: 1 a 4 jatos) | 2 jatos, com espaçador, se > 16 anos], de 12 em 12 horas, todos os dias, mesmo sem sintomas. Enxaguar a boca após o uso. Não serve para alívio da crise. Uso contínuo até a reavaliação."
+      "cartao": "Idade: Informe a idade para calcular.",
+      "receita": "1) Propionato de fluticasona 50 mcg/dose, aerossol oral — 1 frasco //    [informe a idade para conferir o esquema]"
      }
     }
    ]
@@ -319,30 +349,30 @@
    "aps": [
     {
      "15 kg, 47 m": {
-      "cartao": "Dose: 2 jatos (50 + 100 mcg) | Frequência: 12/12 h",
-      "receita": "1) Xinafoato de salmeterol 25 mcg + propionato de fluticasona 50 mcg por dose, aerossol oral — 1 frasco //    Aplicar 2 jatos, com espaçador, de 12 em 12 horas, todos os dias, mesmo sem sintomas. Enxaguar a boca após o uso. Não usar para alívio da crise. Uso contínuo até a reavaliação. //    [ATENÇÃO: abaixo da idade mínima (4 anos)]"
+      "cartao": "Apresentação: Fora da faixa deste esquema.",
+      "receita": "1) Salmeterol (como xinafoato) 25 mcg + propionato de fluticasona 50 mcg por dose, aerossol oral — 1 frasco //    [apresentação fora da faixa deste esquema ou somente para referência] //    [ATENÇÃO: abaixo da idade mínima (4 anos)]"
      },
      "15 kg, 48 m": {
-      "cartao": "Dose: 2 jatos (50 + 100 mcg) | Frequência: 12/12 h",
-      "receita": "1) Xinafoato de salmeterol 25 mcg + propionato de fluticasona 50 mcg por dose, aerossol oral — 1 frasco //    Aplicar 2 jatos, com espaçador, de 12 em 12 horas, todos os dias, mesmo sem sintomas. Enxaguar a boca após o uso. Não usar para alívio da crise. Uso contínuo até a reavaliação."
+      "cartao": "Dose: 2 jatos do spray de 25 + 50 mcg com espaçador (total de 50 + 100 mcg) | Frequência: 12/12 h",
+      "receita": "1) Salmeterol (como xinafoato) 25 mcg + propionato de fluticasona 50 mcg por dose, aerossol oral — 1 frasco //    Aplicar 2 jatos, um de cada vez com espaçador, de 12 em 12 horas, todos os dias, mesmo sem sintomas. Enxaguar a boca após o uso. Não usar para alívio da crise. Uso contínuo até a reavaliação."
      },
      "20 kg, sem idade": {
-      "cartao": "Dose: 2 jatos (50 + 100 mcg) | Frequência: 12/12 h",
-      "receita": "1) Xinafoato de salmeterol 25 mcg + propionato de fluticasona 50 mcg por dose, aerossol oral — 1 frasco //    Aplicar 2 jatos, com espaçador, de 12 em 12 horas, todos os dias, mesmo sem sintomas. Enxaguar a boca após o uso. Não usar para alívio da crise. Uso contínuo até a reavaliação."
+      "cartao": "Idade: Informe a idade para calcular.",
+      "receita": "1) Salmeterol (como xinafoato) 25 mcg + propionato de fluticasona 50 mcg por dose, aerossol oral — 1 frasco //    [informe a idade para conferir o esquema]"
      }
     },
     {
      "15 kg, 47 m": {
-      "cartao": "Dose: 1 inalação (50 + 100 mcg) | Frequência: 12/12 h",
-      "receita": "1) Xinafoato de salmeterol 50 mcg + propionato de fluticasona 100 mcg por dose, pó para inalação — 1 inalador //    Fazer 1 inalação de 12 em 12 horas, todos os dias, mesmo sem sintomas. Enxaguar a boca após o uso. Não usar para alívio da crise. Uso contínuo até a reavaliação. //    [ATENÇÃO: abaixo da idade mínima (4 anos)]"
+      "cartao": "Apresentação: Fora da faixa deste esquema.",
+      "receita": "1) Salmeterol (como xinafoato) 50 mcg + propionato de fluticasona 100 mcg por dose, pó para inalação — 1 inalador //    [apresentação fora da faixa deste esquema ou somente para referência] //    [ATENÇÃO: abaixo da idade mínima (4 anos)]"
      },
      "15 kg, 48 m": {
-      "cartao": "Dose: 1 inalação (50 + 100 mcg) | Frequência: 12/12 h",
-      "receita": "1) Xinafoato de salmeterol 50 mcg + propionato de fluticasona 100 mcg por dose, pó para inalação — 1 inalador //    Fazer 1 inalação de 12 em 12 horas, todos os dias, mesmo sem sintomas. Enxaguar a boca após o uso. Não usar para alívio da crise. Uso contínuo até a reavaliação."
+      "cartao": "Dose: 1 inalação do Diskus 50 + 100 mcg, sem espaçador | Frequência: 12/12 h",
+      "receita": "1) Salmeterol (como xinafoato) 50 mcg + propionato de fluticasona 100 mcg por dose, pó para inalação — 1 inalador //    Fazer 1 inalação pelo Diskus, sem espaçador, de 12 em 12 horas, todos os dias, mesmo sem sintomas. Enxaguar a boca após o uso. Não usar para alívio da crise. Uso contínuo até a reavaliação."
      },
      "20 kg, sem idade": {
-      "cartao": "Dose: 1 inalação (50 + 100 mcg) | Frequência: 12/12 h",
-      "receita": "1) Xinafoato de salmeterol 50 mcg + propionato de fluticasona 100 mcg por dose, pó para inalação — 1 inalador //    Fazer 1 inalação de 12 em 12 horas, todos os dias, mesmo sem sintomas. Enxaguar a boca após o uso. Não usar para alívio da crise. Uso contínuo até a reavaliação."
+      "cartao": "Idade: Informe a idade para calcular.",
+      "receita": "1) Salmeterol (como xinafoato) 50 mcg + propionato de fluticasona 100 mcg por dose, pó para inalação — 1 inalador //    [informe a idade para conferir o esquema]"
      }
     }
    ]
@@ -352,28 +382,28 @@
    "via": "Inalatória",
    "idadeMin": 48,
    "tags": [],
-   "apres": "Pó para inalação de 6 + 100 mcg por dose (inalador multidose)",
+   "apres": "Turbuhaler multidose, 6 + 100 mcg nominais (4,5 + 80 mcg liberados)",
    "aps": [
     {
      "15 kg, 47 m": {
-      "cartao": "Manutenção em dose fixa: 1–2 inalações de 12/12 h (máx. 4 por dia) | Manutenção e alívio com o mesmo inalador: 1 inalação 1x/dia + 1 inalação se sintomas; no máximo 4 de uma vez; mais de 4 por dia só por pouco tempo (até 8)",
-      "receita": "1) Fumarato de formoterol 6 mcg + budesonida 100 mcg por dose, pó para inalação — 1 inalador //    Fazer 1 inalação de 12 em 12 horas, todos os dias, mesmo sem sintomas. Enxaguar a boca após o uso. Manter o salbutamol para alívio das crises. Uso contínuo até a reavaliação. //    [ATENÇÃO: abaixo da idade mínima (4 anos)]"
+      "cartao": "Apresentação: Fora da faixa deste esquema.",
+      "receita": "1) Fumarato de formoterol 6 mcg + budesonida 100 mcg por dose, pó para inalação — 1 inalador multidose Turbuhaler //    [apresentação fora da faixa deste esquema ou somente para referência] //    [ATENÇÃO: abaixo da idade mínima (4 anos)]"
      },
      "15 kg, 48 m": {
-      "cartao": "Manutenção em dose fixa: 1–2 inalações de 12/12 h (máx. 4 por dia) | Manutenção e alívio com o mesmo inalador: 1 inalação 1x/dia + 1 inalação se sintomas; no máximo 4 de uma vez; mais de 4 por dia só por pouco tempo (até 8)",
-      "receita": "1) Fumarato de formoterol 6 mcg + budesonida 100 mcg por dose, pó para inalação — 1 inalador //    Fazer 1 inalação de 12 em 12 horas, todos os dias, mesmo sem sintomas. Enxaguar a boca após o uso. Manter o salbutamol para alívio das crises. Uso contínuo até a reavaliação."
+      "cartao": "Apresentação: Aos 4 anos completos, confirmar com especialista o enquadramento na bula e a técnica antes de prescrever.",
+      "receita": "1) Fumarato de formoterol 6 mcg + budesonida 100 mcg por dose, pó para inalação — 1 inalador multidose Turbuhaler //    [Aos 4 anos completos, confirmar com especialista o enquadramento na bula e a técnica antes de prescrever.]"
      },
      "40 kg, 143 m": {
-      "cartao": "Manutenção em dose fixa: 1–2 inalações de 12/12 h (máx. 4 por dia) | Manutenção e alívio com o mesmo inalador: 1 inalação 1x/dia + 1 inalação se sintomas; no máximo 4 de uma vez; mais de 4 por dia só por pouco tempo (até 8)",
-      "receita": "1) Fumarato de formoterol 6 mcg + budesonida 100 mcg por dose, pó para inalação — 1 inalador //    Fazer 1 inalação de 12 em 12 horas, todos os dias, mesmo sem sintomas. Enxaguar a boca após o uso. Manter o salbutamol para alívio das crises. Uso contínuo até a reavaliação."
+      "cartao": "Dose: 1 inalação de 6 + 100 mcg pelo Turbuhaler | Frequência: 12/12 h em dose fixa, com plano de resgate separado | Dose fixa de bula: 1–2 inalações de 12/12 h. Máximo de 4 ao dia | Outro esquema · só com plano específico: Manutenção e alívio de bula, 1 inalação ao dia e 1 se sintomas. Se persistirem após alguns minutos, mais 1. Não passar de 4 na mesma ocasião. Mais de 4 no dia requer revisão. Teto temporário de 8 em 24 h somando tudo | GINA 2026 · 6–11 anos: Etapa 3, 1 vez/dia mais alívio. Etapa 4, 1 de 12/12 h mais alívio. A GINA também descreve uso só sob demanda nas etapas 1–2, diferente da bula local. Sem automatizar esses esquemas",
+      "receita": "1) Fumarato de formoterol 6 mcg + budesonida 100 mcg por dose, pó para inalação — 1 inalador multidose Turbuhaler //    [Conferir dispositivo, idade e plano de alívio]"
      },
      "40 kg, 144 m": {
-      "cartao": "Manutenção em dose fixa: 1–2 inalações, 1 ou 2 vezes ao dia | Manutenção e alívio com o mesmo inalador: 2 inalações por dia + 1 inalação se sintomas; no máximo 6 de uma vez; mais de 8 por dia só por pouco tempo (até 12)",
-      "receita": "1) Fumarato de formoterol 6 mcg + budesonida 100 mcg por dose, pó para inalação — 1 inalador //    Fazer 1 inalação de 12 em 12 horas, todos os dias, mesmo sem sintomas. Enxaguar a boca após o uso. Manter o salbutamol para alívio das crises. Uso contínuo até a reavaliação."
+      "cartao": "Dose: 1 inalação de 6 + 100 mcg pelo Turbuhaler | Frequência: 12/12 h em dose fixa, com plano de resgate separado | Dose fixa de bula: 1–2 inalações 1 ou 2 vezes ao dia | A partir de 12 anos: Para alívio com formoterol e budesonida, a GINA e o PCDT usam 6/200, não o 6/100 deste cartão. A bula local descreve também manutenção e resgate com 6/100. Não transferir o plano entre concentrações",
+      "receita": "1) Fumarato de formoterol 6 mcg + budesonida 100 mcg por dose, pó para inalação — 1 inalador multidose Turbuhaler //    [Conferir dispositivo, idade e plano de alívio]"
      },
      "20 kg, sem idade": {
-      "cartao": "4–11 anos: manutenção em dose fixa: 1–2 inalações de 12/12 h (máx. 4 por dia) | 4–11 anos: manutenção e alívio com o mesmo inalador: 1 inalação 1x/dia + 1 inalação se sintomas; no máximo 4 de uma vez; mais de 4 por dia só por pouco tempo (até 8) | ≥ 12 anos: manutenção em dose fixa: 1–2 inalações, 1 ou 2 vezes ao dia | ≥ 12 anos: manutenção e alívio com o mesmo inalador: 2 inalações por dia + 1 inalação se sintomas; no máximo 6 de uma vez; mais de 8 por dia só por pouco tempo (até 12)",
-      "receita": "1) Fumarato de formoterol 6 mcg + budesonida 100 mcg por dose, pó para inalação — 1 inalador //    Fazer 1 inalação de 12 em 12 horas, todos os dias, mesmo sem sintomas. Enxaguar a boca após o uso. Manter o salbutamol para alívio das crises. Uso contínuo até a reavaliação."
+      "cartao": "Idade: Informe a idade para calcular.",
+      "receita": "1) Fumarato de formoterol 6 mcg + budesonida 100 mcg por dose, pó para inalação — 1 inalador multidose Turbuhaler //    [informe a idade para conferir o esquema]"
      }
     }
    ]
@@ -387,154 +417,154 @@
    "aps": [
     {
      "7 kg, 5 m": {
-      "cartao": "Dose: nesta idade: não usar abaixo de 6 meses",
-      "receita": "1) Montelucaste de sódio 4 mg, granulado (sachê) //    [apresentação fora da faixa de idade; nesta idade: não usar abaixo de 6 meses] //    [ATENÇÃO: abaixo da idade mínima (6 meses)]"
+      "cartao": "Apresentação: Fora da faixa deste esquema.",
+      "receita": "1) Montelucaste de sódio 4 mg, granulado (sachê) //    [apresentação fora da faixa deste esquema ou somente para referência] //    [ATENÇÃO: abaixo da idade mínima (6 meses)]"
      },
      "7 kg, 6 m": {
       "cartao": "Dose: 1 sachê (4 mg) | Frequência: 1x/dia, à noite",
-      "receita": "1) Montelucaste de sódio 4 mg, granulado (sachê) //    Dar o conteúdo de 1 sachê por via oral 1 vez ao dia, à noite, direto na boca ou misturado a uma colher de alimento pastoso frio ou em temperatura ambiente. Dar logo depois de abrir o sachê. Uso contínuo até a reavaliação."
+      "receita": "1) Montelucaste de sódio 4 mg, granulado (sachê) //    [Conferir indicação e risco neuropsiquiátrico]"
      },
      "11 kg, 23 m": {
       "cartao": "Dose: 1 sachê (4 mg) | Frequência: 1x/dia, à noite",
-      "receita": "1) Montelucaste de sódio 4 mg, granulado (sachê) //    Dar o conteúdo de 1 sachê por via oral 1 vez ao dia, à noite, direto na boca ou misturado a uma colher de alimento pastoso frio ou em temperatura ambiente. Dar logo depois de abrir o sachê. Uso contínuo até a reavaliação."
+      "receita": "1) Montelucaste de sódio 4 mg, granulado (sachê) //    [Conferir indicação e risco neuropsiquiátrico]"
      },
      "11 kg, 24 m": {
       "cartao": "Dose: 1 sachê (4 mg) | Frequência: 1x/dia, à noite",
-      "receita": "1) Montelucaste de sódio 4 mg, granulado (sachê) //    Dar o conteúdo de 1 sachê por via oral 1 vez ao dia, à noite, direto na boca ou misturado a uma colher de alimento pastoso frio ou em temperatura ambiente. Dar logo depois de abrir o sachê. Uso contínuo até a reavaliação."
+      "receita": "1) Montelucaste de sódio 4 mg, granulado (sachê) //    [Conferir indicação e risco neuropsiquiátrico]"
      },
      "20 kg, 71 m": {
       "cartao": "Dose: 1 sachê (4 mg) | Frequência: 1x/dia, à noite",
-      "receita": "1) Montelucaste de sódio 4 mg, granulado (sachê) //    Dar o conteúdo de 1 sachê por via oral 1 vez ao dia, à noite, direto na boca ou misturado a uma colher de alimento pastoso frio ou em temperatura ambiente. Dar logo depois de abrir o sachê. Uso contínuo até a reavaliação."
+      "receita": "1) Montelucaste de sódio 4 mg, granulado (sachê) //    [Conferir indicação e risco neuropsiquiátrico]"
      },
      "20 kg, 72 m": {
-      "cartao": "Dose: nesta idade: comprimido mastigável de 5 mg",
-      "receita": "1) Montelucaste de sódio 4 mg, granulado (sachê) //    [apresentação fora da faixa de idade; nesta idade: comprimido mastigável de 5 mg]"
+      "cartao": "Indicação: Fora da idade deste esquema. Conferir a alternativa em Observações.",
+      "receita": "1) Montelucaste de sódio 4 mg, granulado (sachê) //    [apresentação fora da faixa deste esquema ou somente para referência]"
      },
      "50 kg, 179 m": {
-      "cartao": "Dose: nesta idade: comprimido mastigável de 5 mg",
-      "receita": "1) Montelucaste de sódio 4 mg, granulado (sachê) //    [apresentação fora da faixa de idade; nesta idade: comprimido mastigável de 5 mg]"
+      "cartao": "Indicação: Fora da idade deste esquema. Conferir a alternativa em Observações.",
+      "receita": "1) Montelucaste de sódio 4 mg, granulado (sachê) //    [apresentação fora da faixa deste esquema ou somente para referência]"
      },
      "50 kg, 180 m": {
-      "cartao": "Dose: nesta idade: comprimido de 10 mg",
-      "receita": "1) Montelucaste de sódio 4 mg, granulado (sachê) //    [apresentação fora da faixa de idade; nesta idade: comprimido de 10 mg]"
+      "cartao": "Indicação: Fora da idade deste esquema. Conferir a alternativa em Observações.",
+      "receita": "1) Montelucaste de sódio 4 mg, granulado (sachê) //    [apresentação fora da faixa deste esquema ou somente para referência]"
      },
      "20 kg, sem idade": {
-      "cartao": "Dose: 1 sachê (4 mg) | Frequência: 1x/dia, à noite",
-      "receita": "1) Montelucaste de sódio 4 mg, granulado (sachê) //    [só 6 meses a 5 anos] Dar o conteúdo de 1 sachê por via oral 1 vez ao dia, à noite, direto na boca ou misturado a uma colher de alimento pastoso frio ou em temperatura ambiente. Dar logo depois de abrir o sachê. Uso contínuo até a reavaliação."
+      "cartao": "Idade: Informe a idade para calcular.",
+      "receita": "1) Montelucaste de sódio 4 mg, granulado (sachê) //    [informe a idade para conferir o esquema]"
      }
     },
     {
      "7 kg, 5 m": {
-      "cartao": "Dose: nesta idade: não usar abaixo de 6 meses",
-      "receita": "1) Montelucaste de sódio 4 mg, comprimido mastigável //    [apresentação fora da faixa de idade; nesta idade: não usar abaixo de 6 meses] //    [ATENÇÃO: abaixo da idade mínima (2 anos)]"
+      "cartao": "Apresentação: Fora da faixa deste esquema.",
+      "receita": "1) Montelucaste de sódio 4 mg, comprimido mastigável //    [apresentação fora da faixa deste esquema ou somente para referência] //    [ATENÇÃO: abaixo da idade mínima (2 anos)]"
      },
      "7 kg, 6 m": {
-      "cartao": "Dose: nesta idade: sachê de granulado de 4 mg",
-      "receita": "1) Montelucaste de sódio 4 mg, comprimido mastigável //    [apresentação fora da faixa de idade; nesta idade: sachê de granulado de 4 mg] //    [ATENÇÃO: abaixo da idade mínima (2 anos)]"
+      "cartao": "Apresentação: Fora da faixa deste esquema.",
+      "receita": "1) Montelucaste de sódio 4 mg, comprimido mastigável //    [apresentação fora da faixa deste esquema ou somente para referência] //    [ATENÇÃO: abaixo da idade mínima (2 anos)]"
      },
      "11 kg, 23 m": {
-      "cartao": "Dose: nesta idade: sachê de granulado de 4 mg",
-      "receita": "1) Montelucaste de sódio 4 mg, comprimido mastigável //    [apresentação fora da faixa de idade; nesta idade: sachê de granulado de 4 mg] //    [ATENÇÃO: abaixo da idade mínima (2 anos)]"
+      "cartao": "Apresentação: Fora da faixa deste esquema.",
+      "receita": "1) Montelucaste de sódio 4 mg, comprimido mastigável //    [apresentação fora da faixa deste esquema ou somente para referência] //    [ATENÇÃO: abaixo da idade mínima (2 anos)]"
      },
      "11 kg, 24 m": {
       "cartao": "Dose: 1 comprimido mastigável (4 mg) | Frequência: 1x/dia, à noite",
-      "receita": "1) Montelucaste de sódio 4 mg, comprimido mastigável //    Dar 1 comprimido para mastigar, por via oral, 1 vez ao dia, à noite. Uso contínuo até a reavaliação."
+      "receita": "1) Montelucaste de sódio 4 mg, comprimido mastigável //    [Conferir indicação e risco neuropsiquiátrico]"
      },
      "20 kg, 71 m": {
       "cartao": "Dose: 1 comprimido mastigável (4 mg) | Frequência: 1x/dia, à noite",
-      "receita": "1) Montelucaste de sódio 4 mg, comprimido mastigável //    Dar 1 comprimido para mastigar, por via oral, 1 vez ao dia, à noite. Uso contínuo até a reavaliação."
+      "receita": "1) Montelucaste de sódio 4 mg, comprimido mastigável //    [Conferir indicação e risco neuropsiquiátrico]"
      },
      "20 kg, 72 m": {
-      "cartao": "Dose: nesta idade: comprimido mastigável de 5 mg",
-      "receita": "1) Montelucaste de sódio 4 mg, comprimido mastigável //    [apresentação fora da faixa de idade; nesta idade: comprimido mastigável de 5 mg]"
+      "cartao": "Indicação: Fora da idade deste esquema. Conferir a alternativa em Observações.",
+      "receita": "1) Montelucaste de sódio 4 mg, comprimido mastigável //    [apresentação fora da faixa deste esquema ou somente para referência]"
      },
      "50 kg, 179 m": {
-      "cartao": "Dose: nesta idade: comprimido mastigável de 5 mg",
-      "receita": "1) Montelucaste de sódio 4 mg, comprimido mastigável //    [apresentação fora da faixa de idade; nesta idade: comprimido mastigável de 5 mg]"
+      "cartao": "Indicação: Fora da idade deste esquema. Conferir a alternativa em Observações.",
+      "receita": "1) Montelucaste de sódio 4 mg, comprimido mastigável //    [apresentação fora da faixa deste esquema ou somente para referência]"
      },
      "50 kg, 180 m": {
-      "cartao": "Dose: nesta idade: comprimido de 10 mg",
-      "receita": "1) Montelucaste de sódio 4 mg, comprimido mastigável //    [apresentação fora da faixa de idade; nesta idade: comprimido de 10 mg]"
+      "cartao": "Indicação: Fora da idade deste esquema. Conferir a alternativa em Observações.",
+      "receita": "1) Montelucaste de sódio 4 mg, comprimido mastigável //    [apresentação fora da faixa deste esquema ou somente para referência]"
      },
      "20 kg, sem idade": {
-      "cartao": "Dose: 1 comprimido mastigável (4 mg) | Frequência: 1x/dia, à noite",
-      "receita": "1) Montelucaste de sódio 4 mg, comprimido mastigável //    [só 2 a 5 anos] Dar 1 comprimido para mastigar, por via oral, 1 vez ao dia, à noite. Uso contínuo até a reavaliação."
+      "cartao": "Idade: Informe a idade para calcular.",
+      "receita": "1) Montelucaste de sódio 4 mg, comprimido mastigável //    [informe a idade para conferir o esquema]"
      }
     },
     {
      "7 kg, 5 m": {
-      "cartao": "Dose: nesta idade: não usar abaixo de 6 meses",
-      "receita": "1) Montelucaste de sódio 5 mg, comprimido mastigável //    [apresentação fora da faixa de idade; nesta idade: não usar abaixo de 6 meses] //    [ATENÇÃO: abaixo da idade mínima (6 anos)]"
+      "cartao": "Apresentação: Fora da faixa deste esquema.",
+      "receita": "1) Montelucaste de sódio 5 mg, comprimido mastigável //    [apresentação fora da faixa deste esquema ou somente para referência] //    [ATENÇÃO: abaixo da idade mínima (6 anos)]"
      },
      "7 kg, 6 m": {
-      "cartao": "Dose: nesta idade: sachê de granulado de 4 mg",
-      "receita": "1) Montelucaste de sódio 5 mg, comprimido mastigável //    [apresentação fora da faixa de idade; nesta idade: sachê de granulado de 4 mg] //    [ATENÇÃO: abaixo da idade mínima (6 anos)]"
+      "cartao": "Apresentação: Fora da faixa deste esquema.",
+      "receita": "1) Montelucaste de sódio 5 mg, comprimido mastigável //    [apresentação fora da faixa deste esquema ou somente para referência] //    [ATENÇÃO: abaixo da idade mínima (6 anos)]"
      },
      "11 kg, 23 m": {
-      "cartao": "Dose: nesta idade: sachê de granulado de 4 mg",
-      "receita": "1) Montelucaste de sódio 5 mg, comprimido mastigável //    [apresentação fora da faixa de idade; nesta idade: sachê de granulado de 4 mg] //    [ATENÇÃO: abaixo da idade mínima (6 anos)]"
+      "cartao": "Apresentação: Fora da faixa deste esquema.",
+      "receita": "1) Montelucaste de sódio 5 mg, comprimido mastigável //    [apresentação fora da faixa deste esquema ou somente para referência] //    [ATENÇÃO: abaixo da idade mínima (6 anos)]"
      },
      "11 kg, 24 m": {
-      "cartao": "Dose: nesta idade: sachê de granulado ou comprimido mastigável de 4 mg",
-      "receita": "1) Montelucaste de sódio 5 mg, comprimido mastigável //    [apresentação fora da faixa de idade; nesta idade: sachê de granulado ou comprimido mastigável de 4 mg] //    [ATENÇÃO: abaixo da idade mínima (6 anos)]"
+      "cartao": "Apresentação: Fora da faixa deste esquema.",
+      "receita": "1) Montelucaste de sódio 5 mg, comprimido mastigável //    [apresentação fora da faixa deste esquema ou somente para referência] //    [ATENÇÃO: abaixo da idade mínima (6 anos)]"
      },
      "20 kg, 71 m": {
-      "cartao": "Dose: nesta idade: sachê de granulado ou comprimido mastigável de 4 mg",
-      "receita": "1) Montelucaste de sódio 5 mg, comprimido mastigável //    [apresentação fora da faixa de idade; nesta idade: sachê de granulado ou comprimido mastigável de 4 mg] //    [ATENÇÃO: abaixo da idade mínima (6 anos)]"
+      "cartao": "Apresentação: Fora da faixa deste esquema.",
+      "receita": "1) Montelucaste de sódio 5 mg, comprimido mastigável //    [apresentação fora da faixa deste esquema ou somente para referência] //    [ATENÇÃO: abaixo da idade mínima (6 anos)]"
      },
      "20 kg, 72 m": {
       "cartao": "Dose: 1 comprimido mastigável (5 mg) | Frequência: 1x/dia, à noite",
-      "receita": "1) Montelucaste de sódio 5 mg, comprimido mastigável //    Dar 1 comprimido para mastigar, por via oral, 1 vez ao dia, à noite. Uso contínuo até a reavaliação."
+      "receita": "1) Montelucaste de sódio 5 mg, comprimido mastigável //    [Conferir indicação e risco neuropsiquiátrico]"
      },
      "50 kg, 179 m": {
       "cartao": "Dose: 1 comprimido mastigável (5 mg) | Frequência: 1x/dia, à noite",
-      "receita": "1) Montelucaste de sódio 5 mg, comprimido mastigável //    Dar 1 comprimido para mastigar, por via oral, 1 vez ao dia, à noite. Uso contínuo até a reavaliação."
+      "receita": "1) Montelucaste de sódio 5 mg, comprimido mastigável //    [Conferir indicação e risco neuropsiquiátrico]"
      },
      "50 kg, 180 m": {
-      "cartao": "Dose: nesta idade: comprimido de 10 mg",
-      "receita": "1) Montelucaste de sódio 5 mg, comprimido mastigável //    [apresentação fora da faixa de idade; nesta idade: comprimido de 10 mg]"
+      "cartao": "Indicação: Fora da idade deste esquema. Conferir a alternativa em Observações.",
+      "receita": "1) Montelucaste de sódio 5 mg, comprimido mastigável //    [apresentação fora da faixa deste esquema ou somente para referência]"
      },
      "20 kg, sem idade": {
-      "cartao": "Dose: 1 comprimido mastigável (5 mg) | Frequência: 1x/dia, à noite",
-      "receita": "1) Montelucaste de sódio 5 mg, comprimido mastigável //    [só 6 a 14 anos] Dar 1 comprimido para mastigar, por via oral, 1 vez ao dia, à noite. Uso contínuo até a reavaliação."
+      "cartao": "Idade: Informe a idade para calcular.",
+      "receita": "1) Montelucaste de sódio 5 mg, comprimido mastigável //    [informe a idade para conferir o esquema]"
      }
     },
     {
      "7 kg, 5 m": {
-      "cartao": "Dose: nesta idade: não usar abaixo de 6 meses",
-      "receita": "1) Montelucaste de sódio 10 mg, comprimido revestido //    [apresentação fora da faixa de idade; nesta idade: não usar abaixo de 6 meses] //    [ATENÇÃO: abaixo da idade mínima (15 anos)]"
+      "cartao": "Apresentação: Fora da faixa deste esquema.",
+      "receita": "1) Montelucaste de sódio 10 mg, comprimido revestido //    [apresentação fora da faixa deste esquema ou somente para referência] //    [ATENÇÃO: abaixo da idade mínima (15 anos)]"
      },
      "7 kg, 6 m": {
-      "cartao": "Dose: nesta idade: sachê de granulado de 4 mg",
-      "receita": "1) Montelucaste de sódio 10 mg, comprimido revestido //    [apresentação fora da faixa de idade; nesta idade: sachê de granulado de 4 mg] //    [ATENÇÃO: abaixo da idade mínima (15 anos)]"
+      "cartao": "Apresentação: Fora da faixa deste esquema.",
+      "receita": "1) Montelucaste de sódio 10 mg, comprimido revestido //    [apresentação fora da faixa deste esquema ou somente para referência] //    [ATENÇÃO: abaixo da idade mínima (15 anos)]"
      },
      "11 kg, 23 m": {
-      "cartao": "Dose: nesta idade: sachê de granulado de 4 mg",
-      "receita": "1) Montelucaste de sódio 10 mg, comprimido revestido //    [apresentação fora da faixa de idade; nesta idade: sachê de granulado de 4 mg] //    [ATENÇÃO: abaixo da idade mínima (15 anos)]"
+      "cartao": "Apresentação: Fora da faixa deste esquema.",
+      "receita": "1) Montelucaste de sódio 10 mg, comprimido revestido //    [apresentação fora da faixa deste esquema ou somente para referência] //    [ATENÇÃO: abaixo da idade mínima (15 anos)]"
      },
      "11 kg, 24 m": {
-      "cartao": "Dose: nesta idade: sachê de granulado ou comprimido mastigável de 4 mg",
-      "receita": "1) Montelucaste de sódio 10 mg, comprimido revestido //    [apresentação fora da faixa de idade; nesta idade: sachê de granulado ou comprimido mastigável de 4 mg] //    [ATENÇÃO: abaixo da idade mínima (15 anos)]"
+      "cartao": "Apresentação: Fora da faixa deste esquema.",
+      "receita": "1) Montelucaste de sódio 10 mg, comprimido revestido //    [apresentação fora da faixa deste esquema ou somente para referência] //    [ATENÇÃO: abaixo da idade mínima (15 anos)]"
      },
      "20 kg, 71 m": {
-      "cartao": "Dose: nesta idade: sachê de granulado ou comprimido mastigável de 4 mg",
-      "receita": "1) Montelucaste de sódio 10 mg, comprimido revestido //    [apresentação fora da faixa de idade; nesta idade: sachê de granulado ou comprimido mastigável de 4 mg] //    [ATENÇÃO: abaixo da idade mínima (15 anos)]"
+      "cartao": "Apresentação: Fora da faixa deste esquema.",
+      "receita": "1) Montelucaste de sódio 10 mg, comprimido revestido //    [apresentação fora da faixa deste esquema ou somente para referência] //    [ATENÇÃO: abaixo da idade mínima (15 anos)]"
      },
      "20 kg, 72 m": {
-      "cartao": "Dose: nesta idade: comprimido mastigável de 5 mg",
-      "receita": "1) Montelucaste de sódio 10 mg, comprimido revestido //    [apresentação fora da faixa de idade; nesta idade: comprimido mastigável de 5 mg] //    [ATENÇÃO: abaixo da idade mínima (15 anos)]"
+      "cartao": "Apresentação: Fora da faixa deste esquema.",
+      "receita": "1) Montelucaste de sódio 10 mg, comprimido revestido //    [apresentação fora da faixa deste esquema ou somente para referência] //    [ATENÇÃO: abaixo da idade mínima (15 anos)]"
      },
      "50 kg, 179 m": {
-      "cartao": "Dose: nesta idade: comprimido mastigável de 5 mg",
-      "receita": "1) Montelucaste de sódio 10 mg, comprimido revestido //    [apresentação fora da faixa de idade; nesta idade: comprimido mastigável de 5 mg] //    [ATENÇÃO: abaixo da idade mínima (15 anos)]"
+      "cartao": "Apresentação: Fora da faixa deste esquema.",
+      "receita": "1) Montelucaste de sódio 10 mg, comprimido revestido //    [apresentação fora da faixa deste esquema ou somente para referência] //    [ATENÇÃO: abaixo da idade mínima (15 anos)]"
      },
      "50 kg, 180 m": {
       "cartao": "Dose: 1 comprimido (10 mg) | Frequência: 1x/dia, à noite",
-      "receita": "1) Montelucaste de sódio 10 mg, comprimido revestido //    Tomar 1 comprimido por via oral 1 vez ao dia, à noite. Uso contínuo até a reavaliação."
+      "receita": "1) Montelucaste de sódio 10 mg, comprimido revestido //    [Conferir indicação e risco neuropsiquiátrico]"
      },
      "20 kg, sem idade": {
-      "cartao": "Dose: 1 comprimido (10 mg) | Frequência: 1x/dia, à noite",
-      "receita": "1) Montelucaste de sódio 10 mg, comprimido revestido //    [só a partir de 15 anos] Tomar 1 comprimido por via oral 1 vez ao dia, à noite. Uso contínuo até a reavaliação."
+      "cartao": "Idade: Informe a idade para calcular.",
+      "receita": "1) Montelucaste de sódio 10 mg, comprimido revestido //    [informe a idade para conferir o esquema]"
      }
     }
    ]
@@ -548,86 +578,86 @@
    "aps": [
     {
      "5 kg, 6 m": {
-      "cartao": "Dose: 7,5 mg (2,5 mL) | Frequência: 2x/dia | Pela regra de 0,5 mg/kg (bula): 2,4 mg (0,8 mL), 3x/dia",
-      "receita": "1) Cloridrato de ambroxol 15 mg/5 mL, xarope pediátrico //    Dar 2,5 mL por via oral de 12 em 12 horas por 5 dias."
+      "cartao": "Apresentação: Antes de 2 anos, a bula exige prescrição médica e há diferença entre dose por idade e por peso. Ver observações. Sem cálculo automático.",
+      "receita": "1) Cloridrato de ambroxol 15 mg/5 mL, xarope pediátrico //    [Antes de 2 anos, a bula exige prescrição médica e há diferença entre dose por idade e por peso. Ver observações. Sem cálculo automático.]"
      },
      "10 kg, 23 m": {
-      "cartao": "Dose: 7,5 mg (2,5 mL) | Frequência: 2x/dia | Pela regra de 0,5 mg/kg (bula): 5,1 mg (1,7 mL), 3x/dia",
-      "receita": "1) Cloridrato de ambroxol 15 mg/5 mL, xarope pediátrico //    Dar 2,5 mL por via oral de 12 em 12 horas por 5 dias."
+      "cartao": "Apresentação: Antes de 2 anos, a bula exige prescrição médica e há diferença entre dose por idade e por peso. Ver observações. Sem cálculo automático.",
+      "receita": "1) Cloridrato de ambroxol 15 mg/5 mL, xarope pediátrico //    [Antes de 2 anos, a bula exige prescrição médica e há diferença entre dose por idade e por peso. Ver observações. Sem cálculo automático.]"
      },
      "10 kg, 24 m": {
-      "cartao": "Dose: 7,5 mg (2,5 mL) | Frequência: 3x/dia",
-      "receita": "1) Cloridrato de ambroxol 15 mg/5 mL, xarope pediátrico //    Dar 2,5 mL por via oral de 8 em 8 horas por 5 dias."
+      "cartao": "Dose: 7,5 mg (2,5 mL do xarope de 3 mg/mL) | Frequência: 8/8 h",
+      "receita": "1) Cloridrato de ambroxol 15 mg/5 mL, xarope pediátrico //    Dar 2,5 mL do xarope de 3 mg/mL por via oral de 8 em 8 horas por até 5 dias."
      },
      "20 kg, 71 m": {
-      "cartao": "Dose: 7,5 mg (2,5 mL) | Frequência: 3x/dia",
-      "receita": "1) Cloridrato de ambroxol 15 mg/5 mL, xarope pediátrico //    Dar 2,5 mL por via oral de 8 em 8 horas por 5 dias."
+      "cartao": "Dose: 7,5 mg (2,5 mL do xarope de 3 mg/mL) | Frequência: 8/8 h",
+      "receita": "1) Cloridrato de ambroxol 15 mg/5 mL, xarope pediátrico //    Dar 2,5 mL do xarope de 3 mg/mL por via oral de 8 em 8 horas por até 5 dias."
      },
      "20 kg, 72 m": {
-      "cartao": "Dose: 15 mg (5 mL) | Frequência: 3x/dia",
-      "receita": "1) Cloridrato de ambroxol 15 mg/5 mL, xarope pediátrico //    Dar 5 mL por via oral de 8 em 8 horas por 5 dias."
+      "cartao": "Dose: 15 mg (5 mL do xarope de 3 mg/mL) | Frequência: 8/8 h",
+      "receita": "1) Cloridrato de ambroxol 15 mg/5 mL, xarope pediátrico //    Dar 5 mL do xarope de 3 mg/mL por via oral de 8 em 8 horas por até 5 dias."
      },
      "40 kg, 143 m": {
-      "cartao": "Dose: 15 mg (5 mL) | Frequência: 3x/dia",
-      "receita": "1) Cloridrato de ambroxol 15 mg/5 mL, xarope pediátrico //    Dar 5 mL por via oral de 8 em 8 horas por 5 dias."
+      "cartao": "Dose: 15 mg (5 mL do xarope de 3 mg/mL) | Frequência: 8/8 h",
+      "receita": "1) Cloridrato de ambroxol 15 mg/5 mL, xarope pediátrico //    Dar 5 mL do xarope de 3 mg/mL por via oral de 8 em 8 horas por até 5 dias."
      },
      "40 kg, 144 m": {
-      "cartao": "Dose: 15 mg (5 mL) | Frequência: 3x/dia",
-      "receita": "1) Cloridrato de ambroxol 15 mg/5 mL, xarope pediátrico //    Dar 5 mL por via oral de 8 em 8 horas por 5 dias."
+      "cartao": "Dose: 15 mg (5 mL do xarope de 3 mg/mL) | Frequência: 8/8 h",
+      "receita": "1) Cloridrato de ambroxol 15 mg/5 mL, xarope pediátrico //    Dar 5 mL do xarope de 3 mg/mL por via oral de 8 em 8 horas por até 5 dias."
      },
      "45 kg, 155 m": {
-      "cartao": "Dose: 15 mg (5 mL) | Frequência: 3x/dia",
-      "receita": "1) Cloridrato de ambroxol 15 mg/5 mL, xarope pediátrico //    Dar 5 mL por via oral de 8 em 8 horas por 5 dias."
+      "cartao": "Dose: 15 mg (5 mL do xarope de 3 mg/mL) | Frequência: 8/8 h",
+      "receita": "1) Cloridrato de ambroxol 15 mg/5 mL, xarope pediátrico //    Dar 5 mL do xarope de 3 mg/mL por via oral de 8 em 8 horas por até 5 dias."
      },
      "45 kg, 156 m": {
-      "cartao": "Dose: a partir de 13 anos: usar o xarope adulto",
-      "receita": "1) Cloridrato de ambroxol 15 mg/5 mL, xarope pediátrico //    [a partir de 13 anos: usar o xarope adulto]"
+      "cartao": "Indicação: Fora da idade deste esquema. Conferir a alternativa em Observações.",
+      "receita": "1) Cloridrato de ambroxol 15 mg/5 mL, xarope pediátrico //    [apresentação fora da faixa deste esquema ou somente para referência]"
      },
      "20 kg, sem idade": {
-      "cartao": "< 2 anos: 7,5 mg (2,5 mL), 2x/dia | 2–5 anos: 7,5 mg (2,5 mL), 3x/dia | 6–12 anos: 15 mg (5 mL), 3x/dia",
-      "receita": "1) Cloridrato de ambroxol 15 mg/5 mL, xarope pediátrico //    Dar [2,5 mL de 12 em 12 horas se < 2 anos | 2,5 mL de 8 em 8 horas se 2–5 anos | 5 mL de 8 em 8 horas se 6–12 anos], por via oral, por 5 dias."
+      "cartao": "Idade: Informe a idade para calcular.",
+      "receita": "1) Cloridrato de ambroxol 15 mg/5 mL, xarope pediátrico //    [informe a idade para conferir o esquema]"
      }
     },
     {
      "5 kg, 6 m": {
-      "cartao": "Dose: 30 mg (5 mL) | Frequência: 3x/dia",
-      "receita": "1) Cloridrato de ambroxol 30 mg/5 mL, xarope adulto //    Tomar 5 mL por via oral 3 vezes ao dia por 5 dias. //    [ATENÇÃO: abaixo da idade mínima (13 anos)]"
+      "cartao": "Apresentação: Fora da faixa deste esquema.",
+      "receita": "1) Cloridrato de ambroxol 30 mg/5 mL, xarope adulto //    [apresentação fora da faixa deste esquema ou somente para referência] //    [ATENÇÃO: abaixo da idade mínima (13 anos)]"
      },
      "10 kg, 23 m": {
-      "cartao": "Dose: 30 mg (5 mL) | Frequência: 3x/dia",
-      "receita": "1) Cloridrato de ambroxol 30 mg/5 mL, xarope adulto //    Tomar 5 mL por via oral 3 vezes ao dia por 5 dias. //    [ATENÇÃO: abaixo da idade mínima (13 anos)]"
+      "cartao": "Apresentação: Fora da faixa deste esquema.",
+      "receita": "1) Cloridrato de ambroxol 30 mg/5 mL, xarope adulto //    [apresentação fora da faixa deste esquema ou somente para referência] //    [ATENÇÃO: abaixo da idade mínima (13 anos)]"
      },
      "10 kg, 24 m": {
-      "cartao": "Dose: 30 mg (5 mL) | Frequência: 3x/dia",
-      "receita": "1) Cloridrato de ambroxol 30 mg/5 mL, xarope adulto //    Tomar 5 mL por via oral 3 vezes ao dia por 5 dias. //    [ATENÇÃO: abaixo da idade mínima (13 anos)]"
+      "cartao": "Apresentação: Fora da faixa deste esquema.",
+      "receita": "1) Cloridrato de ambroxol 30 mg/5 mL, xarope adulto //    [apresentação fora da faixa deste esquema ou somente para referência] //    [ATENÇÃO: abaixo da idade mínima (13 anos)]"
      },
      "20 kg, 71 m": {
-      "cartao": "Dose: 30 mg (5 mL) | Frequência: 3x/dia",
-      "receita": "1) Cloridrato de ambroxol 30 mg/5 mL, xarope adulto //    Tomar 5 mL por via oral 3 vezes ao dia por 5 dias. //    [ATENÇÃO: abaixo da idade mínima (13 anos)]"
+      "cartao": "Apresentação: Fora da faixa deste esquema.",
+      "receita": "1) Cloridrato de ambroxol 30 mg/5 mL, xarope adulto //    [apresentação fora da faixa deste esquema ou somente para referência] //    [ATENÇÃO: abaixo da idade mínima (13 anos)]"
      },
      "20 kg, 72 m": {
-      "cartao": "Dose: 30 mg (5 mL) | Frequência: 3x/dia",
-      "receita": "1) Cloridrato de ambroxol 30 mg/5 mL, xarope adulto //    Tomar 5 mL por via oral 3 vezes ao dia por 5 dias. //    [ATENÇÃO: abaixo da idade mínima (13 anos)]"
+      "cartao": "Apresentação: Fora da faixa deste esquema.",
+      "receita": "1) Cloridrato de ambroxol 30 mg/5 mL, xarope adulto //    [apresentação fora da faixa deste esquema ou somente para referência] //    [ATENÇÃO: abaixo da idade mínima (13 anos)]"
      },
      "40 kg, 143 m": {
-      "cartao": "Dose: 30 mg (5 mL) | Frequência: 3x/dia",
-      "receita": "1) Cloridrato de ambroxol 30 mg/5 mL, xarope adulto //    Tomar 5 mL por via oral 3 vezes ao dia por 5 dias. //    [ATENÇÃO: abaixo da idade mínima (13 anos)]"
+      "cartao": "Apresentação: Fora da faixa deste esquema.",
+      "receita": "1) Cloridrato de ambroxol 30 mg/5 mL, xarope adulto //    [apresentação fora da faixa deste esquema ou somente para referência] //    [ATENÇÃO: abaixo da idade mínima (13 anos)]"
      },
      "40 kg, 144 m": {
-      "cartao": "Dose: 30 mg (5 mL) | Frequência: 3x/dia",
-      "receita": "1) Cloridrato de ambroxol 30 mg/5 mL, xarope adulto //    Tomar 5 mL por via oral 3 vezes ao dia por 5 dias. //    [ATENÇÃO: abaixo da idade mínima (13 anos)]"
+      "cartao": "Apresentação: Fora da faixa deste esquema.",
+      "receita": "1) Cloridrato de ambroxol 30 mg/5 mL, xarope adulto //    [apresentação fora da faixa deste esquema ou somente para referência] //    [ATENÇÃO: abaixo da idade mínima (13 anos)]"
      },
      "45 kg, 155 m": {
-      "cartao": "Dose: 30 mg (5 mL) | Frequência: 3x/dia",
-      "receita": "1) Cloridrato de ambroxol 30 mg/5 mL, xarope adulto //    Tomar 5 mL por via oral 3 vezes ao dia por 5 dias. //    [ATENÇÃO: abaixo da idade mínima (13 anos)]"
+      "cartao": "Apresentação: Fora da faixa deste esquema.",
+      "receita": "1) Cloridrato de ambroxol 30 mg/5 mL, xarope adulto //    [apresentação fora da faixa deste esquema ou somente para referência] //    [ATENÇÃO: abaixo da idade mínima (13 anos)]"
      },
      "45 kg, 156 m": {
-      "cartao": "Dose: 30 mg (5 mL) | Frequência: 3x/dia",
-      "receita": "1) Cloridrato de ambroxol 30 mg/5 mL, xarope adulto //    Tomar 5 mL por via oral 3 vezes ao dia por 5 dias."
+      "cartao": "Dose: 30 mg (5 mL do xarope de 6 mg/mL) | Frequência: 3x/dia",
+      "receita": "1) Cloridrato de ambroxol 30 mg/5 mL, xarope adulto //    Tomar 5 mL por via oral 3 vezes ao dia por até 5 dias."
      },
      "20 kg, sem idade": {
-      "cartao": "Dose: 30 mg (5 mL) | Frequência: 3x/dia",
-      "receita": "1) Cloridrato de ambroxol 30 mg/5 mL, xarope adulto //    [só a partir de 13 anos] Tomar 5 mL por via oral 3 vezes ao dia por 5 dias."
+      "cartao": "Idade: Informe a idade para calcular.",
+      "receita": "1) Cloridrato de ambroxol 30 mg/5 mL, xarope adulto //    [informe a idade para conferir o esquema]"
      }
     }
    ]
@@ -641,24 +671,24 @@
    "aps": [
     {
      "12 kg, 23 m": {
-      "cartao": "Dose: 1 jato em cada narina | Frequência: 1x/dia",
-      "receita": "1) Furoato de mometasona 50 mcg/dose, suspensão nasal — 1 frasco //    Aplicar 1 jato em cada narina 1 vez ao dia. Uso diário, mesmo sem sintomas, até a reavaliação. //    [ATENÇÃO: abaixo da idade mínima (2 anos)]"
+      "cartao": "Apresentação: Fora da faixa deste esquema.",
+      "receita": "1) Furoato de mometasona 50 mcg/dose, suspensão nasal — 1 frasco //    [apresentação fora da faixa deste esquema ou somente para referência] //    [ATENÇÃO: abaixo da idade mínima (2 anos)]"
      },
      "12 kg, 24 m": {
-      "cartao": "Dose: 1 jato em cada narina | Frequência: 1x/dia",
+      "cartao": "Dose: 1 jato de 50 mcg em cada narina | Frequência: 1x/dia",
       "receita": "1) Furoato de mometasona 50 mcg/dose, suspensão nasal — 1 frasco //    Aplicar 1 jato em cada narina 1 vez ao dia. Uso diário, mesmo sem sintomas, até a reavaliação."
      },
      "40 kg, 143 m": {
-      "cartao": "Dose: 1 jato em cada narina | Frequência: 1x/dia",
+      "cartao": "Dose: 1 jato de 50 mcg em cada narina | Frequência: 1x/dia",
       "receita": "1) Furoato de mometasona 50 mcg/dose, suspensão nasal — 1 frasco //    Aplicar 1 jato em cada narina 1 vez ao dia. Uso diário, mesmo sem sintomas, até a reavaliação."
      },
      "40 kg, 144 m": {
-      "cartao": "Dose: 2 jatos em cada narina | Frequência: 1x/dia",
+      "cartao": "Dose: 2 jatos de 50 mcg em cada narina | Frequência: 1x/dia",
       "receita": "1) Furoato de mometasona 50 mcg/dose, suspensão nasal — 1 frasco //    Aplicar 2 jatos em cada narina 1 vez ao dia. Uso diário, mesmo sem sintomas, até a reavaliação."
      },
      "20 kg, sem idade": {
-      "cartao": "2–11 anos: 1 jato em cada narina 1x/dia | ≥ 12 anos: 2 jatos em cada narina 1x/dia",
-      "receita": "1) Furoato de mometasona 50 mcg/dose, suspensão nasal — 1 frasco //    Aplicar [1 jato se 2–11 anos | 2 jatos se ≥ 12 anos] em cada narina 1 vez ao dia. Uso diário, mesmo sem sintomas, até a reavaliação."
+      "cartao": "Idade: Informe a idade para calcular.",
+      "receita": "1) Furoato de mometasona 50 mcg/dose, suspensão nasal — 1 frasco //    [informe a idade para conferir o esquema]"
      }
     }
    ]
@@ -672,62 +702,62 @@
    "aps": [
     {
      "12 kg, 23 m": {
-      "cartao": "Dose: 1 jato em cada narina (sem resposta, 2 jatos) | Frequência: 1x/dia",
-      "receita": "1) Furoato de fluticasona 27,5 mcg/dose, suspensão nasal — 1 frasco //    Aplicar 1 jato em cada narina 1 vez ao dia. Uso diário, mesmo sem sintomas, até a reavaliação. //    [ATENÇÃO: abaixo da idade mínima (2 anos)]"
+      "cartao": "Apresentação: Fora da faixa deste esquema.",
+      "receita": "1) Furoato de fluticasona 27,5 mcg/dose, suspensão nasal — 1 frasco //    [apresentação fora da faixa deste esquema ou somente para referência] //    [ATENÇÃO: abaixo da idade mínima (2 anos)]"
      },
      "12 kg, 24 m": {
-      "cartao": "Dose: 1 jato em cada narina (sem resposta, 2 jatos) | Frequência: 1x/dia",
+      "cartao": "Dose: 1 jato de furoato 27,5 mcg em cada narina | Frequência: 1x/dia",
       "receita": "1) Furoato de fluticasona 27,5 mcg/dose, suspensão nasal — 1 frasco //    Aplicar 1 jato em cada narina 1 vez ao dia. Uso diário, mesmo sem sintomas, até a reavaliação."
      },
      "15 kg, 47 m": {
-      "cartao": "Dose: 1 jato em cada narina (sem resposta, 2 jatos) | Frequência: 1x/dia",
+      "cartao": "Dose: 1 jato de furoato 27,5 mcg em cada narina | Frequência: 1x/dia",
       "receita": "1) Furoato de fluticasona 27,5 mcg/dose, suspensão nasal — 1 frasco //    Aplicar 1 jato em cada narina 1 vez ao dia. Uso diário, mesmo sem sintomas, até a reavaliação."
      },
      "15 kg, 48 m": {
-      "cartao": "Dose: 1 jato em cada narina (sem resposta, 2 jatos) | Frequência: 1x/dia",
+      "cartao": "Dose: 1 jato de furoato 27,5 mcg em cada narina | Frequência: 1x/dia",
       "receita": "1) Furoato de fluticasona 27,5 mcg/dose, suspensão nasal — 1 frasco //    Aplicar 1 jato em cada narina 1 vez ao dia. Uso diário, mesmo sem sintomas, até a reavaliação."
      },
      "40 kg, 143 m": {
-      "cartao": "Dose: 1 jato em cada narina (sem resposta, 2 jatos) | Frequência: 1x/dia",
+      "cartao": "Dose: 1 jato de furoato 27,5 mcg em cada narina | Frequência: 1x/dia",
       "receita": "1) Furoato de fluticasona 27,5 mcg/dose, suspensão nasal — 1 frasco //    Aplicar 1 jato em cada narina 1 vez ao dia. Uso diário, mesmo sem sintomas, até a reavaliação."
      },
      "40 kg, 144 m": {
-      "cartao": "Dose: 2 jatos em cada narina | Frequência: 1x/dia",
+      "cartao": "Dose: 2 jatos de furoato 27,5 mcg em cada narina | Frequência: 1x/dia",
       "receita": "1) Furoato de fluticasona 27,5 mcg/dose, suspensão nasal — 1 frasco //    Aplicar 2 jatos em cada narina 1 vez ao dia. Uso diário, mesmo sem sintomas, até a reavaliação."
      },
      "20 kg, sem idade": {
-      "cartao": "2–11 anos: 1 jato em cada narina 1x/dia (sem resposta, 2 jatos) | ≥ 12 anos: 2 jatos em cada narina 1x/dia",
-      "receita": "1) Furoato de fluticasona 27,5 mcg/dose, suspensão nasal — 1 frasco //    Aplicar [1 jato se 2–11 anos | 2 jatos se ≥ 12 anos] em cada narina 1 vez ao dia. Uso diário, mesmo sem sintomas, até a reavaliação."
+      "cartao": "Idade: Informe a idade para calcular.",
+      "receita": "1) Furoato de fluticasona 27,5 mcg/dose, suspensão nasal — 1 frasco //    [informe a idade para conferir o esquema]"
      }
     },
     {
      "12 kg, 23 m": {
-      "cartao": "Dose: 1 jato em cada narina | Frequência: 1x/dia, pela manhã | Máx.: 2 jatos em cada narina por dia",
-      "receita": "1) Propionato de fluticasona 50 mcg/dose, suspensão nasal — 1 frasco //    Aplicar 1 jato em cada narina 1 vez ao dia, pela manhã. Uso diário, mesmo sem sintomas, até a reavaliação. //    [ATENÇÃO: abaixo da idade mínima (4 anos)]"
+      "cartao": "Apresentação: Fora da faixa deste esquema.",
+      "receita": "1) Propionato de fluticasona 50 mcg/dose, suspensão nasal — 1 frasco //    [apresentação fora da faixa deste esquema ou somente para referência] //    [ATENÇÃO: abaixo da idade mínima (4 anos)]"
      },
      "12 kg, 24 m": {
-      "cartao": "Dose: 1 jato em cada narina | Frequência: 1x/dia, pela manhã | Máx.: 2 jatos em cada narina por dia",
-      "receita": "1) Propionato de fluticasona 50 mcg/dose, suspensão nasal — 1 frasco //    Aplicar 1 jato em cada narina 1 vez ao dia, pela manhã. Uso diário, mesmo sem sintomas, até a reavaliação. //    [ATENÇÃO: abaixo da idade mínima (4 anos)]"
+      "cartao": "Apresentação: Fora da faixa deste esquema.",
+      "receita": "1) Propionato de fluticasona 50 mcg/dose, suspensão nasal — 1 frasco //    [apresentação fora da faixa deste esquema ou somente para referência] //    [ATENÇÃO: abaixo da idade mínima (4 anos)]"
      },
      "15 kg, 47 m": {
-      "cartao": "Dose: 1 jato em cada narina | Frequência: 1x/dia, pela manhã | Máx.: 2 jatos em cada narina por dia",
-      "receita": "1) Propionato de fluticasona 50 mcg/dose, suspensão nasal — 1 frasco //    Aplicar 1 jato em cada narina 1 vez ao dia, pela manhã. Uso diário, mesmo sem sintomas, até a reavaliação. //    [ATENÇÃO: abaixo da idade mínima (4 anos)]"
+      "cartao": "Apresentação: Fora da faixa deste esquema.",
+      "receita": "1) Propionato de fluticasona 50 mcg/dose, suspensão nasal — 1 frasco //    [apresentação fora da faixa deste esquema ou somente para referência] //    [ATENÇÃO: abaixo da idade mínima (4 anos)]"
      },
      "15 kg, 48 m": {
-      "cartao": "Dose: 1 jato em cada narina | Frequência: 1x/dia, pela manhã | Máx.: 2 jatos em cada narina por dia",
+      "cartao": "Dose: 1 jato de propionato 50 mcg em cada narina | Frequência: 1x/dia, pela manhã | Máx.: 2 jatos em cada narina por dia",
       "receita": "1) Propionato de fluticasona 50 mcg/dose, suspensão nasal — 1 frasco //    Aplicar 1 jato em cada narina 1 vez ao dia, pela manhã. Uso diário, mesmo sem sintomas, até a reavaliação."
      },
      "40 kg, 143 m": {
-      "cartao": "Dose: 1 jato em cada narina | Frequência: 1x/dia, pela manhã | Máx.: 2 jatos em cada narina por dia",
+      "cartao": "Dose: 1 jato de propionato 50 mcg em cada narina | Frequência: 1x/dia, pela manhã | Máx.: 2 jatos em cada narina por dia",
       "receita": "1) Propionato de fluticasona 50 mcg/dose, suspensão nasal — 1 frasco //    Aplicar 1 jato em cada narina 1 vez ao dia, pela manhã. Uso diário, mesmo sem sintomas, até a reavaliação."
      },
      "40 kg, 144 m": {
-      "cartao": "Dose: 2 jatos em cada narina | Frequência: 1x/dia, pela manhã | Máx.: 4 jatos em cada narina por dia",
-      "receita": "1) Propionato de fluticasona 50 mcg/dose, suspensão nasal — 1 frasco //    Aplicar 2 jatos em cada narina 1 vez ao dia, pela manhã. Uso diário, mesmo sem sintomas, até a reavaliação."
+      "cartao": "Apresentação: A bula brasileira consultada discrimina 4 a 11 anos e maiores de 12. Aos 12 anos completos, confirmar a dose no produto em mãos.",
+      "receita": "1) Propionato de fluticasona 50 mcg/dose, suspensão nasal — 1 frasco //    [A bula brasileira consultada discrimina 4 a 11 anos e maiores de 12. Aos 12 anos completos, confirmar a dose no produto em mãos.]"
      },
      "20 kg, sem idade": {
-      "cartao": "4–11 anos: 1 jato em cada narina 1x/dia (máx. 2 jatos em cada narina por dia) | ≥ 12 anos: 2 jatos em cada narina 1x/dia (máx. 4 jatos em cada narina por dia)",
-      "receita": "1) Propionato de fluticasona 50 mcg/dose, suspensão nasal — 1 frasco //    Aplicar [1 jato se 4–11 anos | 2 jatos se ≥ 12 anos] em cada narina 1 vez ao dia, pela manhã. Uso diário, mesmo sem sintomas, até a reavaliação."
+      "cartao": "Idade: Informe a idade para calcular.",
+      "receita": "1) Propionato de fluticasona 50 mcg/dose, suspensão nasal — 1 frasco //    [informe a idade para conferir o esquema]"
      }
     }
    ]
@@ -735,22 +765,22 @@
   "Tobramicina colírio": {
    "cat": "Olhos, ouvidos e pele",
    "via": "Oftálmica",
-   "idadeMin": 2,
+   "idadeMin": 3,
    "tags": [],
    "apres": "Solução oftálmica 0,3% (3 mg/mL)",
    "aps": [
     {
      "4 kg, 1 m": {
-      "cartao": "Dose: 1–2 gotas no olho afetado a cada 4 h | Casos graves: 2 gotas de hora em hora até melhorar; depois, espaçar",
-      "receita": "1) Tobramicina 3 mg/mL, solução oftálmica — 1 frasco //    Pingar 1 gota no olho afetado de 4 em 4 horas (enquanto acordado) por 7 dias. Não encostar o bico do frasco no olho. //    [ATENÇÃO: abaixo da idade mínima (2 meses)]"
+      "cartao": "Apresentação: Fora da faixa deste esquema.",
+      "receita": "1) Tobramicina 3 mg/mL, solução oftálmica — 1 frasco //    [apresentação fora da faixa deste esquema ou somente para referência] //    [ATENÇÃO: abaixo da idade mínima (3 meses)]"
      },
      "5 kg, 2 m": {
-      "cartao": "Dose: 1–2 gotas no olho afetado a cada 4 h | Casos graves: 2 gotas de hora em hora até melhorar; depois, espaçar",
-      "receita": "1) Tobramicina 3 mg/mL, solução oftálmica — 1 frasco //    Pingar 1 gota no olho afetado de 4 em 4 horas (enquanto acordado) por 7 dias. Não encostar o bico do frasco no olho."
+      "cartao": "Apresentação: Fora da faixa deste esquema.",
+      "receita": "1) Tobramicina 3 mg/mL, solução oftálmica — 1 frasco //    [apresentação fora da faixa deste esquema ou somente para referência] //    [ATENÇÃO: abaixo da idade mínima (3 meses)]"
      },
      "20 kg, sem idade": {
-      "cartao": "Dose: 1–2 gotas no olho afetado a cada 4 h | Casos graves: 2 gotas de hora em hora até melhorar; depois, espaçar",
-      "receita": "1) Tobramicina 3 mg/mL, solução oftálmica — 1 frasco //    Pingar 1 gota no olho afetado de 4 em 4 horas (enquanto acordado) por 7 dias. Não encostar o bico do frasco no olho."
+      "cartao": "Idade: Informe a idade para calcular.",
+      "receita": "1) Tobramicina 3 mg/mL, solução oftálmica — 1 frasco //    [informe a idade para conferir o esquema]"
      }
     }
    ]
@@ -758,22 +788,22 @@
   "Cetotifeno colírio": {
    "cat": "Olhos, ouvidos e pele",
    "via": "Oftálmica",
-   "idadeMin": 36,
+   "idadeMin": 37,
    "tags": [],
-   "apres": "Solução oftálmica de 0,25 mg/mL (5 mL)",
+   "apres": "Cetotifeno 0,25 mg/mL (fumarato de cetotifeno 0,345 mg/mL), solução oftálmica",
    "aps": [
     {
      "14 kg, 35 m": {
-      "cartao": "Dose: 1 gota em cada olho 2 vezes ao dia, pela manhã e à noite | Máx.: 4 vezes ao dia",
-      "receita": "1) Fumarato de cetotifeno 0,25 mg/mL, solução oftálmica — 1 frasco //    Pingar 1 gota em cada olho 2 vezes ao dia, pela manhã e à noite, enquanto durarem os sintomas, até o retorno. //    [ATENÇÃO: abaixo da idade mínima (3 anos)]"
+      "cartao": "Apresentação: Fora da faixa deste esquema.",
+      "receita": "1) Fumarato de cetotifeno 0,345 mg/mL (equivale a 0,25 mg/mL de cetotifeno), solução oftálmica — 1 frasco //    [apresentação fora da faixa deste esquema ou somente para referência] //    [ATENÇÃO: abaixo da idade mínima (3,1 anos)]"
      },
      "14 kg, 36 m": {
-      "cartao": "Dose: 1 gota em cada olho 2 vezes ao dia, pela manhã e à noite | Máx.: 4 vezes ao dia",
-      "receita": "1) Fumarato de cetotifeno 0,25 mg/mL, solução oftálmica — 1 frasco //    Pingar 1 gota em cada olho 2 vezes ao dia, pela manhã e à noite, enquanto durarem os sintomas, até o retorno."
+      "cartao": "Apresentação: Fora da faixa deste esquema.",
+      "receita": "1) Fumarato de cetotifeno 0,345 mg/mL (equivale a 0,25 mg/mL de cetotifeno), solução oftálmica — 1 frasco //    [apresentação fora da faixa deste esquema ou somente para referência] //    [ATENÇÃO: abaixo da idade mínima (3,1 anos)]"
      },
      "20 kg, sem idade": {
-      "cartao": "Dose: 1 gota em cada olho 2 vezes ao dia, pela manhã e à noite | Máx.: 4 vezes ao dia",
-      "receita": "1) Fumarato de cetotifeno 0,25 mg/mL, solução oftálmica — 1 frasco //    Pingar 1 gota em cada olho 2 vezes ao dia, pela manhã e à noite, enquanto durarem os sintomas, até o retorno."
+      "cartao": "Idade: Informe a idade para calcular.",
+      "receita": "1) Fumarato de cetotifeno 0,345 mg/mL (equivale a 0,25 mg/mL de cetotifeno), solução oftálmica — 1 frasco //    [informe a idade para conferir o esquema]"
      }
     }
    ]
@@ -781,22 +811,22 @@
   "Ciprofloxacino + hidrocortisona otológico": {
    "cat": "Olhos, ouvidos e pele",
    "via": "Otológica",
-   "idadeMin": 12,
+   "idadeMin": 13,
    "tags": [],
-   "apres": "Suspensão otológica de 2 mg/mL + 10 mg/mL",
+   "apres": "Suspensão otológica · cloridrato de ciprofloxacino 2,33 mg/mL (2 mg/mL de ciprofloxacino) + hidrocortisona 10 mg/mL",
    "aps": [
     {
      "9 kg, 11 m": {
-      "cartao": "Dose: 3 gotas no ouvido afetado | Frequência: 12/12 h, por 7 dias",
-      "receita": "1) Cloridrato de ciprofloxacino 2 mg/mL + hidrocortisona 10 mg/mL, suspensão otológica — 1 frasco //    Agitar o frasco e pingar 3 gotas no ouvido afetado de 12 em 12 horas por 7 dias. Não molhar o ouvido. //    [ATENÇÃO: abaixo da idade mínima (1 ano)]"
+      "cartao": "Apresentação: Fora da faixa deste esquema.",
+      "receita": "1) Cloridrato de ciprofloxacino 2,33 mg/mL (equivale a 2 mg/mL de ciprofloxacino) + hidrocortisona 10 mg/mL, suspensão otológica — 1 frasco //    [apresentação fora da faixa deste esquema ou somente para referência] //    [ATENÇÃO: abaixo da idade mínima (13 meses)]"
      },
      "9 kg, 12 m": {
-      "cartao": "Dose: 3 gotas no ouvido afetado | Frequência: 12/12 h, por 7 dias",
-      "receita": "1) Cloridrato de ciprofloxacino 2 mg/mL + hidrocortisona 10 mg/mL, suspensão otológica — 1 frasco //    Agitar o frasco e pingar 3 gotas no ouvido afetado de 12 em 12 horas por 7 dias. Não molhar o ouvido."
+      "cartao": "Apresentação: Fora da faixa deste esquema.",
+      "receita": "1) Cloridrato de ciprofloxacino 2,33 mg/mL (equivale a 2 mg/mL de ciprofloxacino) + hidrocortisona 10 mg/mL, suspensão otológica — 1 frasco //    [apresentação fora da faixa deste esquema ou somente para referência] //    [ATENÇÃO: abaixo da idade mínima (13 meses)]"
      },
      "20 kg, sem idade": {
-      "cartao": "Dose: 3 gotas no ouvido afetado | Frequência: 12/12 h, por 7 dias",
-      "receita": "1) Cloridrato de ciprofloxacino 2 mg/mL + hidrocortisona 10 mg/mL, suspensão otológica — 1 frasco //    Agitar o frasco e pingar 3 gotas no ouvido afetado de 12 em 12 horas por 7 dias. Não molhar o ouvido."
+      "cartao": "Idade: Informe a idade para calcular.",
+      "receita": "1) Cloridrato de ciprofloxacino 2,33 mg/mL (equivale a 2 mg/mL de ciprofloxacino) + hidrocortisona 10 mg/mL, suspensão otológica — 1 frasco //    [informe a idade para conferir o esquema]"
      }
     }
    ]
@@ -813,39 +843,39 @@
     {
      "4 kg, 2 m": {
       "cartao": "Dose máxima: até 1 g em 10 cm²; não passar de 1 h | Como aplicar: camada espessa, cerca de 1 g por 10 cm², sob curativo oclusivo, 1 h antes",
-      "receita": "1) Lidocaína 25 mg/g + prilocaína 25 mg/g, creme — 1 bisnaga de 5 g //    Aplicar camada espessa do creme sobre a pele do local indicado, sem espalhar, e cobrir com o curativo oclusivo 1 hora antes do procedimento. Usar no máximo 1 g (um quinto da bisnaga) e retirar depois de 1 hora. Não aplicar em pele ferida."
+      "receita": "1) Lidocaína 25 mg/g + prilocaína 25 mg/g, creme — 1 bisnaga de 5 g //    Aplicar camada espessa do creme (cerca de 1 g por 10 cm²) sobre a pele do local indicado, sem espalhar, e cobrir com o curativo oclusivo 1 hora antes do procedimento. Usar no máximo 1 g em até 10 cm² e retirar depois de 1 hora. Não aplicar em pele ferida."
      },
      "5 kg, 3 m": {
       "cartao": "Dose máxima: até 2 g em 20 cm²; cerca de 1 h | Como aplicar: camada espessa, cerca de 1 g por 10 cm², sob curativo oclusivo, 1 h antes",
-      "receita": "1) Lidocaína 25 mg/g + prilocaína 25 mg/g, creme — 1 bisnaga de 5 g //    Aplicar camada espessa do creme sobre a pele do local indicado, sem espalhar, e cobrir com o curativo oclusivo 1 hora antes do procedimento. Usar no máximo 2 g (menos da metade da bisnaga) e retirar depois de cerca de 1 hora. Não aplicar em pele ferida."
+      "receita": "1) Lidocaína 25 mg/g + prilocaína 25 mg/g, creme — 1 bisnaga de 5 g //    Aplicar camada espessa do creme (cerca de 1 g por 10 cm²) sobre a pele do local indicado, sem espalhar, e cobrir com o curativo oclusivo 1 hora antes do procedimento. Usar no máximo 2 g em até 20 cm² e retirar depois de 1 hora. Não aplicar em pele ferida."
      },
      "9 kg, 11 m": {
       "cartao": "Dose máxima: até 2 g em 20 cm²; cerca de 1 h | Como aplicar: camada espessa, cerca de 1 g por 10 cm², sob curativo oclusivo, 1 h antes",
-      "receita": "1) Lidocaína 25 mg/g + prilocaína 25 mg/g, creme — 1 bisnaga de 5 g //    Aplicar camada espessa do creme sobre a pele do local indicado, sem espalhar, e cobrir com o curativo oclusivo 1 hora antes do procedimento. Usar no máximo 2 g (menos da metade da bisnaga) e retirar depois de cerca de 1 hora. Não aplicar em pele ferida."
+      "receita": "1) Lidocaína 25 mg/g + prilocaína 25 mg/g, creme — 1 bisnaga de 5 g //    Aplicar camada espessa do creme (cerca de 1 g por 10 cm²) sobre a pele do local indicado, sem espalhar, e cobrir com o curativo oclusivo 1 hora antes do procedimento. Usar no máximo 2 g em até 20 cm² e retirar depois de 1 hora. Não aplicar em pele ferida."
      },
      "9 kg, 12 m": {
       "cartao": "Dose máxima: até 10 g em 100 cm²; de 1 a 5 h | Como aplicar: camada espessa, cerca de 1 g por 10 cm², sob curativo oclusivo, 1 h antes",
-      "receita": "1) Lidocaína 25 mg/g + prilocaína 25 mg/g, creme — 1 bisnaga de 5 g //    Aplicar camada espessa do creme sobre a pele do local indicado, sem espalhar, e cobrir com o curativo oclusivo 1 hora antes do procedimento. Não aplicar em pele ferida."
+      "receita": "1) Lidocaína 25 mg/g + prilocaína 25 mg/g, creme — 1 bisnaga de 5 g //    Aplicar camada espessa do creme (cerca de 1 g por 10 cm²) sobre a pele do local indicado, sem espalhar, e cobrir com o curativo oclusivo 1 hora antes do procedimento. Não exceder 10 g e 100 cm². Retirar após 1 hora. Não aplicar em pele ferida."
      },
      "20 kg, 71 m": {
       "cartao": "Dose máxima: até 10 g em 100 cm²; de 1 a 5 h | Como aplicar: camada espessa, cerca de 1 g por 10 cm², sob curativo oclusivo, 1 h antes",
-      "receita": "1) Lidocaína 25 mg/g + prilocaína 25 mg/g, creme — 1 bisnaga de 5 g //    Aplicar camada espessa do creme sobre a pele do local indicado, sem espalhar, e cobrir com o curativo oclusivo 1 hora antes do procedimento. Não aplicar em pele ferida."
+      "receita": "1) Lidocaína 25 mg/g + prilocaína 25 mg/g, creme — 1 bisnaga de 5 g //    Aplicar camada espessa do creme (cerca de 1 g por 10 cm²) sobre a pele do local indicado, sem espalhar, e cobrir com o curativo oclusivo 1 hora antes do procedimento. Não exceder 10 g e 100 cm². Retirar após 1 hora. Não aplicar em pele ferida."
      },
      "20 kg, 72 m": {
       "cartao": "Dose máxima: até 20 g em 200 cm²; de 1 a 5 h | Como aplicar: camada espessa, cerca de 1 g por 10 cm², sob curativo oclusivo, 1 h antes",
-      "receita": "1) Lidocaína 25 mg/g + prilocaína 25 mg/g, creme — 1 bisnaga de 5 g //    Aplicar camada espessa do creme sobre a pele do local indicado, sem espalhar, e cobrir com o curativo oclusivo 1 hora antes do procedimento. Não aplicar em pele ferida."
+      "receita": "1) Lidocaína 25 mg/g + prilocaína 25 mg/g, creme — 1 bisnaga de 5 g //    Aplicar camada espessa do creme (cerca de 1 g por 10 cm²) sobre a pele do local indicado, sem espalhar, e cobrir com o curativo oclusivo 1 hora antes do procedimento. Não exceder 20 g e 200 cm². Retirar após 1 hora. Não aplicar em pele ferida."
      },
      "40 kg, 143 m": {
       "cartao": "Dose máxima: até 20 g em 200 cm²; de 1 a 5 h | Como aplicar: camada espessa, cerca de 1 g por 10 cm², sob curativo oclusivo, 1 h antes",
-      "receita": "1) Lidocaína 25 mg/g + prilocaína 25 mg/g, creme — 1 bisnaga de 5 g //    Aplicar camada espessa do creme sobre a pele do local indicado, sem espalhar, e cobrir com o curativo oclusivo 1 hora antes do procedimento. Não aplicar em pele ferida."
+      "receita": "1) Lidocaína 25 mg/g + prilocaína 25 mg/g, creme — 1 bisnaga de 5 g //    Aplicar camada espessa do creme (cerca de 1 g por 10 cm²) sobre a pele do local indicado, sem espalhar, e cobrir com o curativo oclusivo 1 hora antes do procedimento. Não exceder 20 g e 200 cm². Retirar após 1 hora. Não aplicar em pele ferida."
      },
      "40 kg, 144 m": {
-      "cartao": "Dose (≥ 12 anos): camada espessa, cerca de 1,5–2 g por 10 cm², sob curativo oclusivo, por no mínimo 1 h (máx. 5 h)",
-      "receita": "1) Lidocaína 25 mg/g + prilocaína 25 mg/g, creme — 1 bisnaga de 5 g //    Aplicar camada espessa do creme sobre a pele do local indicado, sem espalhar, e cobrir com o curativo oclusivo 1 hora antes do procedimento. Não aplicar em pele ferida."
+      "cartao": "Dose (≥ 12 anos): pequeno procedimento em pele íntegra, cerca de 2 g sob oclusão por 1–5 h",
+      "receita": "1) Lidocaína 25 mg/g + prilocaína 25 mg/g, creme — 1 bisnaga de 5 g //    Aplicar camada espessa do creme sobre a pele do local indicado, sem espalhar, e cobrir com o curativo oclusivo 1 hora antes do procedimento. Usar 2 g para pequeno procedimento e retirar após 1 hora. Não aplicar em pele ferida."
      },
      "20 kg, sem idade": {
-      "cartao": "0–2 meses: até 1 g em 10 cm²; não passar de 1 h | 3–11 meses: até 2 g em 20 cm²; cerca de 1 h | 1–5 anos: até 10 g em 100 cm²; de 1 a 5 h | 6–11 anos: até 20 g em 200 cm²; de 1 a 5 h | Como aplicar: camada espessa, cerca de 1 g por 10 cm², sob curativo oclusivo, 1 h antes",
-      "receita": "1) Lidocaína 25 mg/g + prilocaína 25 mg/g, creme — 1 bisnaga de 5 g //    Aplicar camada espessa do creme sobre a pele do local indicado, sem espalhar, e cobrir com o curativo oclusivo 1 hora antes do procedimento. [quantidade máxima: 1 g até 2 meses | 2 g de 3 a 11 meses | 10 g de 1 a 5 anos | 20 g de 6 a 11 anos] Não aplicar em pele ferida."
+      "cartao": "Idade: Informe a idade para calcular.",
+      "receita": "1) Lidocaína 25 mg/g + prilocaína 25 mg/g, creme — 1 bisnaga de 5 g //    [informe a idade para conferir o esquema]"
      }
     }
    ]
@@ -853,22 +883,22 @@
   "Desonida creme": {
    "cat": "Olhos, ouvidos e pele",
    "via": "Tópica",
-   "idadeMin": 3,
+   "idadeMin": 4,
    "tags": [],
-   "apres": "Creme, pomada ou gel creme 0,05% (0,5 mg/g)",
+   "apres": "Adinos gel-creme 0,05% (0,5 mg/g)",
    "aps": [
     {
      "5 kg, 2 m": {
-      "cartao": "Dose: fina camada 1 vez ao dia",
-      "receita": "1) Desonida 0,5 mg/g, creme //    Aplicar fina camada na área afetada 1 vez ao dia por 7 dias. //    [ATENÇÃO: abaixo da idade mínima (3 meses)]"
+      "cartao": "Apresentação: Fora da faixa deste esquema.",
+      "receita": "1) Desonida 0,5 mg/g, gel-creme //    [apresentação fora da faixa deste esquema ou somente para referência] //    [ATENÇÃO: abaixo da idade mínima (4 meses)]"
      },
      "5 kg, 3 m": {
-      "cartao": "Dose: fina camada 1 vez ao dia",
-      "receita": "1) Desonida 0,5 mg/g, creme //    Aplicar fina camada na área afetada 1 vez ao dia por 7 dias."
+      "cartao": "Apresentação: Fora da faixa deste esquema.",
+      "receita": "1) Desonida 0,5 mg/g, gel-creme //    [apresentação fora da faixa deste esquema ou somente para referência] //    [ATENÇÃO: abaixo da idade mínima (4 meses)]"
      },
      "20 kg, sem idade": {
-      "cartao": "Dose: fina camada 1 vez ao dia",
-      "receita": "1) Desonida 0,5 mg/g, creme //    Aplicar fina camada na área afetada 1 vez ao dia por 7 dias."
+      "cartao": "Idade: Informe a idade para calcular.",
+      "receita": "1) Desonida 0,5 mg/g, gel-creme //    [informe a idade para conferir o esquema]"
      }
     }
    ]
@@ -876,22 +906,22 @@
   "Mometasona creme": {
    "cat": "Olhos, ouvidos e pele",
    "via": "Tópica",
-   "idadeMin": 24,
+   "idadeMin": 25,
    "tags": [],
    "apres": "Furoato de mometasona 0,1% (1 mg/g), creme ou pomada",
    "aps": [
     {
      "12 kg, 23 m": {
-      "cartao": "Dose: fina camada 1 vez ao dia, sem curativo fechado",
-      "receita": "1) Furoato de mometasona 1 mg/g, creme //    Aplicar fina camada na área afetada 1 vez ao dia por 7 dias. //    [ATENÇÃO: abaixo da idade mínima (2 anos)]"
+      "cartao": "Apresentação: Fora da faixa deste esquema.",
+      "receita": "1) Furoato de mometasona 1 mg/g, creme //    [apresentação fora da faixa deste esquema ou somente para referência] //    [ATENÇÃO: abaixo da idade mínima (2,1 anos)]"
      },
      "12 kg, 24 m": {
-      "cartao": "Dose: fina camada 1 vez ao dia, sem curativo fechado",
-      "receita": "1) Furoato de mometasona 1 mg/g, creme //    Aplicar fina camada na área afetada 1 vez ao dia por 7 dias."
+      "cartao": "Apresentação: Fora da faixa deste esquema.",
+      "receita": "1) Furoato de mometasona 1 mg/g, creme //    [apresentação fora da faixa deste esquema ou somente para referência] //    [ATENÇÃO: abaixo da idade mínima (2,1 anos)]"
      },
      "20 kg, sem idade": {
-      "cartao": "Dose: fina camada 1 vez ao dia, sem curativo fechado",
-      "receita": "1) Furoato de mometasona 1 mg/g, creme //    Aplicar fina camada na área afetada 1 vez ao dia por 7 dias."
+      "cartao": "Idade: Informe a idade para calcular.",
+      "receita": "1) Furoato de mometasona 1 mg/g, creme //    [informe a idade para conferir o esquema]"
      }
     }
    ]

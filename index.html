@@ -760,6 +760,8 @@ ul.ref .alert{margin-top:6px}
 #f-res .consultaPed{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px;border-bottom:1px solid var(--line);padding:7px 3px;text-decoration:none;color:var(--accent);font-weight:600;overflow-wrap:anywhere}
 #f-res .consultaPed::after{content:"›";font-size:21px}
 #f-res .consultaPed:hover,#f-res .consultaPed:focus-visible{text-decoration:underline;text-underline-offset:3px}
+.doseNaReceita{flex-basis:100%;line-height:1.45;overflow-wrap:anywhere}
+.doseNaReceita strong{color:var(--fg,inherit)}
 .medidaOral{display:flex;gap:8px;align-items:center;min-height:44px;max-width:35em;margin:5px 0;font-size:15px;line-height:1.4;cursor:pointer}
 .medidaOral input[type=checkbox]{flex:none;width:20px;height:20px;accent-color:var(--accent)}
 </style>
@@ -1586,10 +1588,10 @@ const MEDS = [
         return i>=144&&w>=35?"Dar 10 mL"+fim:"[exige idade de 12 anos ou mais e peso mínimo de 35 kg]";
       } } },
   /* ---------- Corticoides ---------- */
-  { cat: "Corticoides", nome: "Prednisolona / prednisona", tetoIdade: true, idadeMax: 143, estrita: true, exigirIdade: true, precisa: true, via: "VO", unid: true,
+  { cat: "Corticoides", nome: "Prednisolona / prednisona", asmaPed: true, tetoIdade: true, idadeMax: 143, estrita: true, exigirIdade: true, precisa: true, via: "VO", unid: true,
     modo: "dose", min: 1, max: 2, freq: "1x/dia por 3–5 dias",
     teto: (w,i) => i<24?20:i<72?30:40,
-    obs: "Asma (GINA): teto de 20 mg em < 2 anos, 30 mg de 2 a 5 anos e 40 mg de 6 a 11 anos. Conferir a idade antes do cálculo. A partir dos 12 anos, conferir o esquema para adolescentes segundo o protocolo local. O esquema infantil deste cartão vai até 11 anos. Prednisona e prednisolona têm a mesma dose em mg. Na forma sólida, conferir a capacidade de deglutição. O modelo aceita apenas unidades inteiras dentro da faixa e a até 5% do alvo calculado após aplicar os limites. Se não couber, conferir a forma líquida.",
+    obs: "Asma (GINA): teto de 20 mg em < 2 anos, 30 mg de 2 a 5 anos e 40 mg de 6 a 11 anos. Conferir a idade antes do cálculo. A partir dos 12 anos, conferir o esquema para adolescentes segundo o protocolo local. O esquema infantil deste cartão vai até 11 anos. Prednisona e prednisolona têm a mesma dose em mg. Na forma sólida, conferir a capacidade de deglutição. O modelo aceita apenas unidades inteiras dentro da faixa e a até 5% do alvo calculado após aplicar os limites. Se não couber, conferir a forma líquida. Em menores de 12 meses, o primeiro episódio de sibilância sugere mais frequentemente bronquiolite. Este esquema de asma não se aplica ao tratamento rotineiro da bronquiolite.",
     fonte: "GINA 2026; RENAME 2024.",
     rx: { alvo: 1, vezes: 1, int: "1 vez ao dia, pela manhã", durs: [[5, "5 dias"], [3, "3 dias"]] },
     aps: [
@@ -1621,9 +1623,9 @@ const MEDS = [
       { via: "VO", rot: "Comprimido 4 mg", forma: "comprimido", mg: 4 },
       { via: "IM", min: 0.6, freq: "dose única IM, uso fora de bula", rot: "Frasco-ampola 4 mg/mL (2,5 mL)", conc: 4 },
     ] },
-  { cat: "Corticoides", nome: "Metilprednisolona", etapaPreparo: "Reconstituir o succinato com o diluente próprio a 62,5 mg/mL. Retirar 2 mL (125 mg) e completar com SF 0,9% até 12,5 mL finais (10 mg/mL). Medir só o volume da dose.", volSuf: " da solução diluída a 10 mg/mL", psSol: "da solução diluída a 10 mg/mL", psNome: "Metilprednisolona (succinato) após diluição", psFim: "reconstituir com diluente próprio a 62,5 mg/mL. Retirar 2 mL (125 mg) e completar com SF 0,9% até 12,5 mL. Administrar apenas a dose prescrita", precisa: true, via: "IV",
+  { cat: "Corticoides", nome: "Metilprednisolona", exigirIdade: true, asmaPed: true, etapaPreparo: "Reconstituir o succinato com o diluente próprio a 62,5 mg/mL. Retirar 2 mL (125 mg) e completar com SF 0,9% até 12,5 mL finais (10 mg/mL). Medir só o volume da dose.", volSuf: " da solução diluída a 10 mg/mL", psSol: "da solução diluída a 10 mg/mL", psNome: "Metilprednisolona (succinato) após diluição", psFim: "reconstituir com diluente próprio a 62,5 mg/mL. Retirar 2 mL (125 mg) e completar com SF 0,9% até 12,5 mL. Administrar apenas a dose prescrita", precisa: true, via: "IV",
     modo: "dose", min: 1, max: 1, maxDose: 60, freq: "a cada 6 h no primeiro dia se necessário, em pelo menos 5 min",
-    obs: "Asma grave sem via oral. Referência hospitalar de 1 mg/kg por dose, até 60 mg, no primeiro dia, seguida de reavaliação. Preferir VO sempre que possível. Usar apenas o succinato IV, nunca acetato de depósito. Com Solu-Medrol, usar o diluente próprio, 125 mg em 2 mL ou 500 mg em 8 mL. Não usar como rotina na anafilaxia. O volume calculado corresponde à solução diluída, não ao frasco original. Identificar a seringa e descartar a sobra conforme o protocolo do serviço.",
+    obs: "Asma grave sem via oral. Referência hospitalar de 1 mg/kg por dose, até 60 mg, no primeiro dia, seguida de reavaliação. Preferir VO sempre que possível. Usar apenas o succinato IV, nunca acetato de depósito. Com Solu-Medrol, usar o diluente próprio, 125 mg em 2 mL ou 500 mg em 8 mL. Não usar como rotina na anafilaxia. O volume calculado corresponde à solução diluída, não ao frasco original. Identificar a seringa e descartar a sobra conforme o protocolo do serviço. Em menores de 12 meses, o primeiro episódio de sibilância sugere mais frequentemente bronquiolite. Este esquema de asma não se aplica ao tratamento rotineiro da bronquiolite. O diluente próprio de Solu-Medrol e Unimedrol contém álcool benzílico. Risco de toxicidade em crianças, sobretudo prematuros e recém-nascidos. Conferir a exposição total a esse conservante e a formulação com a farmácia.",
     fonte: "GINA 2026. Child Health BC. Protocolo de Belo Horizonte. Solu-Medrol. SES-DF e CHEO.",
     aps: [
       { rot: "Frasco 125 mg reconstituído em 2 mL (62,5 mg/mL)", conc: 10 },
@@ -1631,23 +1633,23 @@ const MEDS = [
     ] },
 
   /* ---------- Inalatórios ---------- */
-  { cat: "Inalatórios", nome: "Salbutamol spray — crise", exigirIdade: true, saba: "spray", via: "Inalatória", unid: true, tetoIdade: true, apres: "100 mcg/jato, com espaçador (máscara em < 4–5 anos)",
+  { cat: "Inalatórios", nome: "Salbutamol spray — crise", asmaPed: true, exigirIdade: true, saba: "spray", via: "Inalatória", unid: true, tetoIdade: true, apres: "100 mcg/jato, com espaçador (máscara em < 4–5 anos)",
     fn: (w,i) => salbutamolCrise({saba:"spray"},i),
-    obs: "Doses para atendimento supervisionado conforme idade e gravidade, uma opção por vez. Até 5 anos, 4 jatos na crise moderada e 4–6 na grave. A partir de 6 anos, 4–6 na moderada e 6–10 na grave. As linhas usam o extremo superior da faixa. Sem resposta ou sinais de gravidade, suporte imediato. Para a alta, o limite escolhido segue a bula. Prescrever também o tratamento controlador indicado, sem manter salbutamol isolado. Uso excessivo pode causar taquicardia, hipocalemia e acidose láctica.",
+    obs: "Doses para atendimento supervisionado conforme idade e gravidade, uma opção por vez. Até 5 anos, 4 jatos na crise moderada e 4–6 na grave. A partir de 6 anos, 4–6 na moderada e 6–10 na grave. As linhas usam o extremo superior da faixa. Sem resposta ou sinais de gravidade, suporte imediato. Para a alta, o limite escolhido segue a bula. Prescrever também o tratamento controlador indicado, sem manter salbutamol isolado. Uso excessivo pode causar taquicardia, hipocalemia e acidose láctica. Em menores de 12 meses, o primeiro episódio de sibilância sugere mais frequentemente bronquiolite. Este esquema de asma não se aplica ao tratamento rotineiro da bronquiolite.",
     fonte: "GINA 2026, quadros 9-6 e 12-5. Aerolin spray, bula profissional.",
     rx: { nome: "Sulfato de salbutamol 100 mcg/jato, aerossol — 1 frasco", uso: "INALATÓRIO",
       txt: () => "Para alívio, se chiado ou falta de ar, aplicar 2 jatos com espaçador, um de cada vez, agitando antes de cada jato. No máximo 4 vezes ao dia conforme o plano médico, sem uso de horário. Procurar atendimento se precisar repetir antes de 4 horas, se não melhorar ou se houver piora. Seguir o plano de controle da asma." } },
-  { cat: "Inalatórios", nome: "Salbutamol nebulização", exigirIdade: true, saba: "nebulizar", via: "Inalatória", apres: "Solução 5 mg/mL",
+  { cat: "Inalatórios", nome: "Salbutamol nebulização", asmaPed: true, exigirIdade: true, saba: "nebulizar", via: "Inalatória", apres: "Solução 5 mg/mL",
     fn: (w,i) => salbutamolCrise({saba:"nebulizar"},i),
-    obs: "Medir em mL com seringa, não em gotas. Completar com SF 0,9% até 2,5 mL para Aerolin isolado. Se associado no mesmo copo, confirmar compatibilidade e volume final do nebulizador. A eficácia é incerta antes de 18 meses. Na crise leve, preferir spray com espaçador. Reavaliar a resposta e monitorar sinais de toxicidade e hipóxia. Sinais de gravidade exigem assistência imediata.",
+    obs: "Medir em mL com seringa, não em gotas. Completar com SF 0,9% até 2,5 mL para Aerolin isolado. Se associado no mesmo copo, confirmar compatibilidade e volume final do nebulizador. A eficácia é incerta antes de 18 meses. Na crise leve, preferir spray com espaçador. Reavaliar a resposta e monitorar sinais de toxicidade e hipóxia. Sinais de gravidade exigem assistência imediata. Em menores de 12 meses, o primeiro episódio de sibilância sugere mais frequentemente bronquiolite. Este esquema de asma não se aplica ao tratamento rotineiro da bronquiolite.",
     fonte: "Bula Aerolin solução para nebulização e GINA 2026." },
   { cat: "Inalatórios", nome: "Fenoterol nebulização", somenteReferencia: "A GINA 2026 não recomenda fenoterol para asma. Não extrapolar esquemas antigos de altas doses. Conferir as alternativas de salbutamol.", via: "Inalatória", apres: "Gotas 5 mg/mL (20 gotas/mL; 0,25 mg/gota)",
     fn: () => [["Asma","Fenoterol não recomendado pela GINA 2026. Preferir salbutamol."]],
     tags: ["Sem dose automática na asma"],
-    obs: "Bula da solução de 5 mg/mL, 20 gotas por mL. Para nebulização, de 6 a 12 anos a faixa usual é de 1–2 gotas, e não 1 gota por 3 kg. Antes dos 6 anos há restrições adicionais de peso e supervisão. Há risco de efeitos cardiovasculares e hipocalemia. Não confundir com uso oral.",
+    obs: "Bula da solução de 5 mg/mL, 20 gotas por mL. Para nebulização, de 6 a 12 anos a faixa usual é de 1–2 gotas, e não 1 gota por 3 kg. Antes dos 6 anos há restrições adicionais de peso e supervisão. Há risco de efeitos cardiovasculares e hipocalemia. Não confundir com uso oral. A GINA 2026 desaconselha o fenoterol na asma, inclusive pela associação com maior mortalidade. Preferir salbutamol conforme indicação.",
     fonte: "Bula Berotec gotas e GINA 2026." },
-  { cat: "Inalatórios", nome: "Ipratrópio", exigirIdade: true, via: "Inalatória", freq: "até 3x, a cada 20–30 min, junto do β2",
-    obs: "Adjuvante do salbutamol nas crises moderadas a graves, por até 3 administrações iniciais. GINA 2026 usa 0,25 mg por nebulização ou 4 jatos de 20 mcg com espaçador. A bula de Atrovent N restringe a idade do spray. Antes de 6 anos, o cartão oferece apenas a solução sob supervisão. A partir dos 13 anos a bula prevê 0,5 mg nebulizado, diferente da faixa da GINA. Proteger os olhos e descartar sobras.",
+  { cat: "Inalatórios", nome: "Ipratrópio", asmaPed: true, exigirIdade: true, via: "Inalatória", freq: "até 3x, a cada 20–30 min, junto do β2",
+    obs: "Adjuvante do salbutamol nas crises moderadas a graves, por até 3 administrações iniciais. GINA 2026 usa 0,25 mg por nebulização ou 4 jatos de 20 mcg com espaçador. A bula de Atrovent N restringe a idade do spray. Antes de 6 anos, o cartão oferece apenas a solução sob supervisão. A partir dos 13 anos a bula prevê 0,5 mg nebulizado, diferente da faixa da GINA. Proteger os olhos e descartar sobras. Em menores de 12 meses, o primeiro episódio de sibilância sugere mais frequentemente bronquiolite. Este esquema de asma não se aplica ao tratamento rotineiro da bronquiolite.",
     fonte: "Atrovent e Atrovent N, bula profissional. GINA 2026.",
     aps: [
       { rot: "Gotas 0,25 mg/mL (20 gotas/mL)", fn: () => [["Dose","0,25 mg (20 gotas = 1 mL) com SF até 3–4 mL de volume final para nebulização"]] },
@@ -2283,12 +2285,12 @@ const MEDS = [
     idadeMin:1,
     fn:(w,i,m)=>[["Dose",m.g(i)+" gotas ("+m.rot+")"],["Frequência",m.intervalo],["Faixas de bula",m.faixasGotas]],
     tags: ["Gotas por mL variam com a marca: conferir"],
-    obs: "Mesmo teor de 75 mg/mL não significa o mesmo número de gotas. Agitar e usar o gotejador original. Abaixo de 2 anos, conferir a idade mínima do produto. No Luftal, aos 2 anos usar a dose comum às duas faixas, 5 gotas. Para Mylicon, aos 2 anos usar 3 gotas. Não diagnosticar cólica do lactente só pelo choro. Revisão Cochrane não demonstrou benefício da simeticona na cólica do lactente. Não usar se suspeita de obstrução, perfuração, dor intensa, persistente ou distensão grave.",
+    obs: "Mesmo teor de 75 mg/mL não significa o mesmo número de gotas. Agitar e usar o gotejador original. Conferir idade e prematuridade. O fabricante do Luftal não indica o uso até 28 dias de vida nem em prematuros antes de 44 semanas de idade pós-menstrual. No Luftal, aos 2 anos usar a dose comum às duas faixas, 5 gotas. Para Mylicon, aos 2 anos usar 3 gotas. Não diagnosticar cólica do lactente só pelo choro. Revisão Cochrane não demonstrou benefício da simeticona na cólica do lactente. Não usar se suspeita de obstrução, perfuração, dor intensa, persistente ou distensão grave.",
     fonte: "Luftal, Flagass, Mylicon. Cochrane, cólica do lactente.",
 
     rx: {alvos:[[1,"Gotejador e apresentação conferidos"]],txt:(w,i,m)=>"Agitar e dar "+m.g(i)+" gotas por via oral "+m.escrito+" se gases. Usar apenas o conta-gotas da apresentação indicada. Não trocar a marca mantendo o número de gotas."},
     aps:[
-      {rot:"Luftal 75 mg/mL · 25 gotas/mL", g:i=>i<24?4:i<36?5:i<156?8:13, intervalo:"Se necessário, intervalo mínimo de 6 h", escrito:"de 6 em 6 horas", faixasGotas:"Até 2 anos, até 5 por dose e 25/dia. De 2 a 12, 5–10 por dose e até 60/dia. Acima de 12, 13–41 por dose e até 164/dia. Respeitar 6 h mesmo se isso resultar em menos gotas.",rx:{nome:"Simeticona 75 mg/mL, gotas (Luftal, 25 gotas/mL)"}},
+      {luftal:true, rot:"Luftal 75 mg/mL · 25 gotas/mL", g:i=>i<24?4:i<36?5:i<156?8:13, intervalo:"Se necessário, intervalo mínimo de 6 h", escrito:"de 6 em 6 horas", faixasGotas:"Até 2 anos, até 5 por dose e 25/dia. De 2 a 12, 5–10 por dose e até 60/dia. Acima de 12, 13–41 por dose e até 164/dia. Respeitar 6 h mesmo se isso resultar em menos gotas.",rx:{nome:"Simeticona 75 mg/mL, gotas (Luftal, 25 gotas/mL)"}},
       {rot:"Flagass 75 mg/mL · 30 gotas/mL",g:i=>i<24?5:i<156?9:16, intervalo:"3 vezes ao dia", escrito:"3 vezes ao dia",faixasGotas:"Lactentes, 4–6 por dose. Até 12 anos, 6–12. Acima de 12 anos, 16.",rx:{nome:"Simeticona 75 mg/mL, gotas (Flagass, 30 gotas/mL)"}},
       {rot:"Mylicon 75 mg/mL · 11 a 12 gotas/mL",g:i=>i<24?2:i<36?3:i<156?4:7, intervalo:"3 vezes ao dia", escrito:"3 vezes ao dia",faixasGotas:"Até 2 anos, 2–3 por dose. De 2 a 12 anos, 3–5. Acima de 12 anos, 7.",rx:{nome:"Simeticona 75 mg/mL, gotas (Mylicon, 11 a 12 gotas/mL)"}}
     ] },
@@ -2369,9 +2371,9 @@ const MEDS = [
         return "Dar " + n + (n === 1 ? " comprimido dispersível" : " comprimidos dispersíveis") + " de 5 mg (" + n * 5 + " mg) por via oral " + (r[4] > 1 ? "de 12 em 12 horas" : "1 vez ao dia") + ", mastigado ou dissolvido em um pouco de água" + fim + aviso; } } },
   { cat: "Neurologia", nome: "Topiramato", exigirIdade: true, oralAtb: true, escolhaRx: "Selecione monoterapia ou terapia adjuvante", via: "VO", idadeMin: 24, marcas: ["Topamax", "Amato", "Égide", "Têmpora", "Vidmax"], apres: "Comprimido 25 mg (não partir)",
     fn: (w, i) => [["Adjuvante, 1ª semana", w >= 25 ? "25 mg à noite" : 25 > 3 * w + 1e-9 ? "1–3 mg/kg/dia (" + fmt(w) + "–" + fmt(3 * w) + " mg) à noite: o comprimido de 25 mg passa de 3 mg/kg e não pode ser partido" : "25 mg à noite (ou menos: 1–3 mg/kg/dia = " + fmt(w) + "–" + fmt(Math.min(3 * w, 25)) + " mg)"], ["Adjuvante, manutenção", "5–9 mg/kg/dia (" + intervaloExato(Math.min(5*w,400),Math.min(9*w,400)) + " mg/dia), em 2 tomadas; subir 1–3 mg/kg/dia a cada 1–2 semanas"],
-      ["Monoterapia, 1ª semana", "0,5–1 mg/kg à noite (" + fmt(0.5 * w) + "–" + fmt(w) + " mg)"], ["Monoterapia, alvo", "3–6 mg/kg/dia (" + intervaloExato(Math.min(3*w,400),Math.min(6*w,400)) + " mg/dia), em 2 tomadas; subir 0,5–1 mg/kg/dia a cada 1–2 semanas"]],
+      ...(i<120?[["Monoterapia","O PCDT indica a partir de 10 anos. Confirmar com a neurologia."]]:[["Monoterapia, 1ª semana", "0,5–1 mg/kg à noite (" + fmt(0.5 * w) + "–" + fmt(w) + " mg)"], ["Monoterapia, alvo", "3–6 mg/kg/dia (" + intervaloExato(Math.min(3*w,400),Math.min(6*w,400)) + " mg/dia), em 2 tomadas; subir 0,5–1 mg/kg/dia a cada 1–2 semanas"]])],
     tags: ["Receita de controle especial", "Comprimido não pode ser partido", "Acidose metabólica e cálculo renal"],
-    obs: "Adjuvante a partir de 2 anos. Bula orienta início com 25 mg ou menos à noite, respeitar 1–3 mg/kg nas doses menores. Meta de 5–9 mg/kg/dia em duas tomadas. Para monoterapia, 0,5–1 mg/kg à noite na primeira semana e alvo inicial de 3–6 mg/kg/dia em duas tomadas. A bula descreve monoterapia acima de 2 anos, o PCDT a partir de 10 anos. A receita segue esse corte e o teto de 400 mg/dia do PCDT. Não partir, triturar ou mastigar o comprimido. Monitorar acidose, hidratação, cálculo renal, intolerância ao calor e sintomas visuais. Reduzir na insuficiência renal. Conferir risco gestacional e contracepção antes de iniciar.",
+    obs: "Adjuvante a partir de 2 anos. Bula orienta início com 25 mg ou menos à noite, respeitar 1–3 mg/kg nas doses menores. Meta de 5–9 mg/kg/dia em duas tomadas. Para monoterapia, 0,5–1 mg/kg à noite na primeira semana e alvo inicial de 3–6 mg/kg/dia em duas tomadas. A bula descreve monoterapia acima de 2 anos, o PCDT a partir de 10 anos. A receita segue esse corte e o teto de 400 mg/dia do PCDT. Não partir, triturar ou mastigar o comprimido. Monitorar acidose, hidratação, cálculo renal, intolerância ao calor e sintomas visuais. Com depuração de creatinina < 70 mL/min, a bula recomenda metade da dose habitual de início e manutenção. Não usar o atalho nessa condição. Em diálise, individualizar a suplementação. Conferir risco gestacional e contracepção antes de iniciar.",
     fonte: "Topamax, bula profissional. PCDT de epilepsia. EMA.",
     rx: { nome: "Topiramato 25 mg, comprimido", ctrl: "c1", alvos: [[1, "adjuvante: 25 mg à noite"], [2, "monoterapia: 0,5–1 mg/kg à noite"]],
       txt: (w, i, m) => { const k = m.rx.alvo || 1, fim = " por 7 dias; a dose seguinte será definida no retorno. Engolir inteiro, sem partir nem mastigar, e beber bastante água ao longo do dia. Uso contínuo: não interromper sem orientação médica.";
@@ -2380,17 +2382,17 @@ const MEDS = [
         const n = Math.min(Math.floor(w / 25 + 1e-9), 2);
         if (n === 2 && 50 < 0.5 * w - 1e-9) return "[acima de 100 kg, 50 mg ficam abaixo de 0,5 mg/kg: definir a dose com o neurologista]";
         return n < 1 ? "[abaixo de 25 kg o comprimido de 25 mg passa de 1 mg/kg e não pode ser partido]" : "Dar " + (n === 1 ? "1 comprimido (25 mg)" : "2 comprimidos (50 mg)") + " por via oral à noite" + fim; } } },
-  { cat: "Neurologia", nome: "Clobazam", fonte: "Frisium. Urbanil. MS, PCDT de epilepsia.", nv: "Frisium e Urbanil de 10 mg não devem ser partidos segundo as bulas consultadas. Sem atalho de receita para 5 mg.", obs: "Epilepsia adjuvante. De 3 a 15 anos, a bula cita início de 5 mg ao dia e manutenção habitual de 0,3–1 mg/kg/dia. O PCDT usa 5–10 mg/dia no início, aumentos semanais de 5 mg/dia e limite de 40 mg/dia em 1–2 tomadas. Não extrapolar o limite adulto de 80 mg. Confirmar formulação para dose de 5 mg. Benzodiazepínico, risco de dependência e depressão respiratória com opioides. Não suspender abruptamente.", oralAtb: true, exigirIdade: true, idadeMax: 191, via: "VO", idadeMin: 36, apres: "Comprimido 10 mg · não partir para obter 5 mg",
+  { cat: "Neurologia", nome: "Clobazam", fonte: "Frisium. Urbanil. MS, PCDT de epilepsia.", nv: "Frisium e Urbanil de 10 mg não devem ser partidos segundo as bulas consultadas. Sem atalho de receita para 5 mg.", obs: "Epilepsia adjuvante. De 3 a 15 anos, a bula cita início de 5 mg ao dia e manutenção habitual de 0,3–1 mg/kg/dia. O PCDT usa 5–10 mg/dia no início, aumentos semanais de 5 mg/dia e limite de 40 mg/dia em 1–2 tomadas. Não extrapolar o limite adulto de 80 mg. Confirmar formulação para dose de 5 mg. Benzodiazepínico, risco de dependência e depressão respiratória com opioides. Não suspender abruptamente. Na bula de Frisium há contraindicação de 6 meses a 3 anos, com exceção de indicação anticonvulsivante obrigatória. Não usar na insuficiência respiratória ou hepática grave.", oralAtb: true, exigirIdade: true, idadeMax: 191, via: "VO", idadeMin: 36, apres: "Comprimido 10 mg · não partir para obter 5 mg",
     fn:w=>[["Início · bula","5 mg ao dia. A apresentação de 10 mg não deve ser partida."],["Manutenção orientativa",intervaloExato(Math.min(0.3*w,40),Math.min(w,40))+" mg/dia (0,3–1 mg/kg/dia até o teto do PCDT)"]],
     rx:{nome:"Clobazam 10 mg, comprimido",ctrl:"b1",txt:()=>"[o comprimido de 10 mg não deve ser partido para obter 5 mg. Confirmar apresentação com neurologia e farmácia]"} },
   { cat: "Neurologia", nome: "Etossuximida", oralAtb: true, exigirIdade: true, via: "VO", idadeMin: 36, apres: "Xarope 50 mg/mL",
     fn:(w,i)=>[["Dose","250 mg (5 mL)"],["Frequência",i<84?"1 vez ao dia":"12/12 h"],["Total de início",i<84?"250 mg/dia":"500 mg/dia"],["Manutenção",valorDose(Math.min(20*w,1500))+" mg/dia se aplicável (20 mg/kg/dia, teto de 1.500 mg/dia)"]],
-    obs: "Crise de ausência. O xarope tem 50 mg/mL. A bula de Etoxin orienta início com 250 mg ao dia dos 3 aos 6 anos completos e 500 mg ao dia em duas doses a partir de 7 anos. Ajustar a cada 4–7 dias conforme resposta. O PCDT parte de 250 mg ao dia, aumenta 250 mg por semana e usa limite de 1.500 mg/dia. Avaliar hemograma e sintomas de discrasia sanguínea. Pode agravar crises tônico-clônicas nas formas mistas. Não suspender abruptamente.",
+    obs: "Crise de ausência. O xarope tem 50 mg/mL. A bula de Etoxin orienta início com 250 mg ao dia dos 3 aos 6 anos completos e 500 mg ao dia em duas doses a partir de 7 anos. Ajustar a cada 4–7 dias conforme resposta. O PCDT parte de 250 mg ao dia, aumenta 250 mg por semana e usa limite de 1.500 mg/dia. Avaliar hemograma e sintomas de discrasia sanguínea. Pode agravar crises tônico-clônicas nas formas mistas. Não suspender abruptamente. Em sinais de infecção, investigar discrasia sanguínea. Cautela na doença renal ou hepática.",
     fonte: "Apsen, Etoxin. MS, PCDT de epilepsia.",
 
     rx: { nome: "Etossuximida 50 mg/mL, xarope", ctrl: "c1",
       txt: (w, i) => "Dar 5 mL por via oral " + (i == null ? "[1 vez ao dia se 3 a 6 anos | de 12 em 12 horas se acima de 6 anos]" : i < 84 ? "1 vez ao dia" : "de 12 em 12 horas") + "; a dose seguinte será definida no retorno. Uso contínuo: não interromper sem orientação médica." } },
-  { cat: "Neurologia", nome: "Fenitoína oral", fonte: "Hidantal. PCDT de epilepsia. NHS SPS.", obs: "Bula pediátrica de Hidantal, dose inicial de 5 mg/kg/dia dividida em duas ou três tomadas, até 300 mg/dia. O teto geral de 500 mg do PCDT não substitui o pediátrico. Não usar a dose de ataque IV deste fármaco como manutenção oral. Confirmar apresentação e sal ao trocar a formulação. Cinética não linear, pequenos aumentos podem causar toxicidade. Nível total usual de 10–20 mcg/mL, interpretar com a clínica e albumina, considerar fração livre. Atenção a nistagmo, ataxia, erupção e interações. Não suspender abruptamente.", oralAtb: true, exigirIdade: true, idadeMin: 1, via: "VO", apres: "Comprimido 100 mg",
+  { cat: "Neurologia", nome: "Fenitoína oral", fonte: "Hidantal. PCDT de epilepsia. NHS SPS.", obs: "Bula pediátrica de Hidantal, dose inicial de 5 mg/kg/dia dividida em duas ou três tomadas, até 300 mg/dia. O teto geral de 500 mg do PCDT não substitui o pediátrico. Não usar a dose de ataque IV deste fármaco como manutenção oral. Confirmar apresentação e sal ao trocar a formulação. Cinética não linear, pequenos aumentos podem causar toxicidade. Nível total usual de 10–20 mcg/mL, interpretar com a clínica e albumina, considerar fração livre. Atenção a nistagmo, ataxia, erupção e interações. Não suspender abruptamente. Hidantal e Fenital Oral contêm 100 mg de fenitoína por comprimido. A bula refere que maiores de 6 anos e adolescentes podem necessitar de 300 mg/dia. Individualizar com níveis séricos. Não elevar a dose automaticamente pela idade.", oralAtb: true, exigirIdade: true, idadeMin: 1, via: "VO", apres: "Comprimido 100 mg",
     fn:w=>{
       const d=Math.min(5*w,300);
       return [["Início · bula",valorDose(d)+" mg/dia (5 mg/kg/dia, máximo 300 mg)"],["Divisão",d===200?"100 mg de 12/12 h":d===300?"100 mg de 8/8 h":"Dividir em 2 ou 3 tomadas iguais. Não cabe em comprimidos inteiros de 100 mg."],["Manutenção usual",intervaloExato(Math.min(4*w,300),Math.min(8*w,300))+" mg/dia (4–8 mg/kg/dia)"]];
@@ -2863,7 +2865,7 @@ const ADULTO = [
     fx: [["Asma sem via oral","40 mg IV (0,64 mL) uma vez ao dia, equivalentes a 50 mg de prednisona"],["DPOC sem via oral","32 mg IV (0,512 mL antes do ajuste à graduação), equivalentes a 40 mg de prednisona por dia. Completar 5 dias incluindo a via oral"]],
     tags: ["Usar succinato, não acetato"],
     ind: "Exacerbação grave de asma ou DPOC sem via oral.",
-    obs: "Usar diluente próprio. Os volumes do cartão dependem da concentração de 62,5 mg/mL. Administrar as doses abaixo em pelo menos 5 min. Passar à via oral quando possível. Vigiar glicemia. Equivalência aproximada de 4 mg de metilprednisolona para 5 mg de prednisona.",
+    obs: "Usar diluente próprio. Os volumes do cartão dependem da concentração de 62,5 mg/mL. Administrar as doses abaixo em pelo menos 5 min. Passar à via oral quando possível. Vigiar glicemia. Equivalência aproximada de 4 mg de metilprednisolona para 5 mg de prednisona. As apresentações de 125 e 500 mg de Solu-Medrol e Unimedrol usam diluente próprio com álcool benzílico. Conferir os excipientes da marca disponível.",
     sus: "o frasco de 500 mg consta na RENAME 2024 (Especializado); o de 125 mg não.", fonte: "Solu-Medrol. Manual SES-DF 2025. Endotext, GINA 2026 e GOLD 2027." },
   { cat: "Respiratório e anafilaxia", nome: "Prednisona", via: "VO", aps: [{ rot: "Comprimido 20 mg" }, { rot: "Comprimido 5 mg" }],
     fx: [["Asma", "40–50 mg/dia por 5–7 dias"], ["DPOC", "40 mg/dia por 5 dias"]],
@@ -3118,7 +3120,7 @@ const ADULTO = [
     ind: "Referência da solução de fenoterol para broncoespasmo. Conferir diagnóstico e alternativas.",
     fx: [["Bula da solução 5 mg/mL","2 gotas (0,5 mg). Se grave em ambiente hospitalar, até 5 gotas (1,25 mg). Completar com SF 0,9% até 3–4 mL. Intervalo mínimo de 4 h, até 8 gotas por dia sob supervisão"],["Asma","Não recomendado pela GINA 2026. Preferir salbutamol"]],
     tags: ["Sem prescrição automática"],
-    obs: "A GINA não recomenda fenoterol na asma pelo risco de eventos adversos, inclusive cardiovasculares. Não usar esquemas antigos acima do limite da apresentação. Contraindicado em taquiarritmias e cardiomiopatia hipertrófica obstrutiva. Confirmar produto disponível." },
+    obs: "A GINA não recomenda fenoterol na asma pelo risco de hipocalemia e eventos cardiovasculares e pela associação com maior mortalidade por asma. Não usar esquemas antigos acima do limite da apresentação. Contraindicado em taquiarritmias e cardiomiopatia hipertrófica obstrutiva. Confirmar produto disponível." },
 ];
 /* FASE2-INICIO — pronto-socorro geral e alta: consulta, linha de conduta e receita */
 const ADULTO_PS = [
@@ -5578,7 +5580,7 @@ function ondansetronaB(m,w,i){
 function salbutamolCrise(m,i){
   if(i==null)return [];
   const pequeno=i<72,spray=m.saba==="spray";
-  const horarios=["reavaliar em 30–60 min e repetir só uma vez se preciso","se necessário, até 3 vezes com intervalo de 20–30 min","se necessário, até 3 vezes com intervalo de "+(pequeno?"20":"20–30")+" min, monitorar e providenciar suporte imediato"];
+  const horarios=["Reavaliar em 30–60 min e repetir só uma vez se preciso","Se necessário, até 3 vezes com intervalo de 20–30 min","Se necessário, até 3 vezes com intervalo de "+(pequeno?"20":"20–30")+" min, monitorar e providenciar suporte imediato"];
   const doses=spray?[4,pequeno?4:6,pequeno?6:10]:[2.5,2.5,pequeno?2.5:5];
   return ["Leve","Moderada","Grave"].map((g,k)=>{
     const d=doses[k];
@@ -5849,9 +5851,22 @@ function restricaoPaciente(m, ped, w, i) {
     return "informe a idade para conferir a apresentação";
   return "";
 }
+// O dado não pode ser inferido do peso nem da idade cronológica isolada.
+// A confirmação pertence ao cartão e é invalidada ao mudar o caso ou a apresentação.
+function conferirLactente(m,w,i){
+  if(!m||!w||i==null||i<1||i>=12||i<m.idadeMin||!m.asmaPed&&!m.luftal)return null;
+  const chave="lactente|"+m.nome,id=JSON.stringify([w,i,m.apres]);
+  const asma=!!m.asmaPed;
+  return {chave,id,ok:medidasConfirmadas[chave]===id,
+    aviso:asma?"Antes de 1 ano, o primeiro episódio de chiado costuma ser bronquiolite. Não usar este esquema de asma para bronquiolite.":"Luftal não é indicado até 28 dias de vida nem em prematuros com menos de 44 semanas de idade pós-menstrual.",
+    texto:asma?"Conferi a indicação de tratamento da crise de asma neste lactente e avaliei outras causas de sibilância.":"Conferi mais de 28 dias de vida e, se prematuro, pelo menos 44 semanas de idade pós-menstrual.",
+    motivo:asma?"confirme a indicação de asma neste lactente":"confirme idade e prematuridade antes de usar Luftal"};
+}
 function impedimento(m, ped, w, i) {
   const c = contextoPaciente();
   if(m?.somenteReferencia) return m.somenteReferencia;
+  const lactente=ped&&conferirLactente(m,w,i);
+  if(lactente&&!lactente.ok&&!alertaAlergia(m))return lactente.motivo;
   const im=ped&&confirmarIM(m,w,i);
   if(im&&medidasConfirmadas[m.nome]!==im.id&&!alertaAlergia(m))return "confirme o preparo IM e o volume por sítio de aplicação";
   if(m && / — PCR$/.test(m.nome) && !c.perfil) return "escolha o perfil do atendimento antes de usar o cartão de PCR";
@@ -5968,6 +5983,7 @@ function definirAp(id,k) {
   if(!ehChaveAdulto(id) && (apSel[id]??0)!==k) {
     delete alvoSel[id];
     delete medidasConfirmadas[id];
+    delete medidasConfirmadas["lactente|"+id];
     durSel[id]=0;
   }
   apSel[id]=k;
@@ -6484,6 +6500,8 @@ const psPedIdade = (m, w) => !!(m.exigirIdade || m.idadeMin || m.soIM || (m.porI
 function minutosVanco(mg) { return Math.max(60,Math.ceil(mg / 10 - 1e-9)); }
 function linhasPSped(m, w, i) {
   if (restricaoPaciente(m, true, w, i)) return [];
+  const lactente=conferirLactente(m,w,i);
+  if(lactente&&!lactente.ok)return [];
   return linhasCatalogoPed(m, w, i);
 }
 /* Texto de referência das apresentações. Para o atendimento usar linhasPSped com validação do caso. */
@@ -9557,6 +9575,9 @@ const FONTES_CLINICAS = {
   "predso2:1": ["Prelone · bula da solução, Aché · p. 1","https://www.ache.com.br/wp-content/uploads/Prelone_solucao_BU04a_VP_SAP-4100030_SITE-4.pdf#page=1"],
   "predcp:1": ["Meticorten · bula profissional, Organon · p. 1","https://www.organon.com/brazil/wp-content/uploads/sites/33/2023/06/meticorten_bula_profissional.pdf#page=1"],
   "predcp:5": ["Meticorten · bula profissional, Organon · p. 5","https://www.organon.com/brazil/wp-content/uploads/sites/33/2023/06/meticorten_bula_profissional.pdf#page=5"],
+  "ginapdf:193": ["GINA · estratégia global para asma, 2026 · p. 193","https://ginasthma.org/wp-content/uploads/2026/05/GINA-2026-Strategy-Report-WMS.pdf#page=193"],
+  "sgina1:9": ["Belo Horizonte · protocolo de bronquiolite viral aguda, 2020 · p. 9","https://prefeitura.pbh.gov.br/sites/default/files/estrutura-de-governo/saude/2026/11-3-26_smsa_prtcl_bronquiolite-2020.pdf#page=9"],
+  "sgina2": ["NICE NG9 · bronquiolite, recomendação 1.4.3","https://www.nice.org.uk/guidance/ng9/chapter/Recommendations"],
   "crupe:4": ["SBP · crupe viral e bacteriano · p. 4","https://www.sbp.com.br/fileadmin/user_upload/2017/01/Emergncia-Crupe-Viral-e-Bacteriano.pdf#page=4"],
   "cruper": ["Royal Children’s Hospital Melbourne · laringotraqueíte","https://www.rch.org.au/clinicalguide/guideline_index/Croup_Laryngotracheobronchitis/"],
   "dexain:2": ["Decadron injetável · bula profissional (cópia) · p. 2","https://uploads.consultaremedios.com.br/drug_leaflet/pro/Bula-Decadron-Injetavel-Profissional-Consulta-Remedios.pdf#page=2"],
@@ -9569,6 +9590,8 @@ const FONTES_CLINICAS = {
   "imcrise": ["Dexametasona IM em dose única na asma infantil · ensaio, PMID 17726409","https://pubmed.ncbi.nlm.nih.gov/17726409/"],
   "dexasbc:3": ["Child Health BC · exacerbação da asma pediátrica · p. 3","https://childhealthbc.ca/asthma/guideline/initial_mgmt_ped_asthma_exacerbation_algo#page=3"],
   "metilp:1": ["Solu-Medrol · bula profissional, Pfizer · p. 1","https://www.pfizer.com.br/files/Solu_Medrol_Profissional_de_Saude_25-1.pdf#page=1"],
+  "metilp:9-10": ["Solu-Medrol · bula profissional, Pfizer · pp. 9–10","https://www.pfizer.com.br/files/Solu_Medrol_Profissional_de_Saude_25-1.pdf#page=9"],
+  "ummp2:1-2": ["Unimedrol · União Química, bula da solução injetável · pp. 1–2","https://www.uniaoquimica.com.br/wp-content/uploads/2020/01/4013343_BU_UNIMEDROL_SOL_INJ_EG.pdf#page=1"],
   "ses25:203": ["SES-DF · Manual de injetáveis 2025 · p. 203","https://www.saude.df.gov.br/documents/37101/0/Formatacao_Manual_Injetaveis_FINAL_ABRIL2025-07-05-25.pdf/cfce3f0e-a8c0-88e8-e71f-9ded9e052835?t=1746619798361#page=203"],
   "smedqa2": ["CHEO · succinato de metilprednisolona, diluição IV direta","https://outreach.cheo.on.ca/manual/1642"],
   "microdose3": ["CMAJ · risco de imprecisão ao medir volumes abaixo de 0,1 mL","https://pmc.ncbi.nlm.nih.gov/articles/PMC3050974/"],
@@ -9818,11 +9841,15 @@ const FONTES_CLINICAS = {
   "topamb:19-21": ["Janssen · Topamax, bula profissional · pp. 19–21","https://assets.jnjlabels.com/innovativemedicine/latam/brasil/topamax-pub-vps.pdf#page=19"],
   "epipc:26-27": ["Ministério da Saúde · PCDT da epilepsia, anexo atualizado em maio de 2026 · pp. 26–27","https://www.gov.br/saude/pt-br/assuntos/pcdt/e/epilepsia/@@download/file#page=26"],
   "topEMA": ["EMA · restrições ao uso de topiramato na gestação","https://www.ema.europa.eu/en/medicines/human/referrals/topiramate"],
+  "frispro:5": ["Frisium · bula profissional (cópia) · p. 5","https://uploads.consultaremedios.com.br/drug_leaflet/pro/Bula-Frisium-Profissional-Consulta-Remedios.pdf#page=5"],
   "frispro:10-11": ["Frisium · bula profissional (cópia) · pp. 10–11","https://uploads.consultaremedios.com.br/drug_leaflet/pro/Bula-Frisium-Profissional-Consulta-Remedios.pdf#page=10"],
   "urbab:9": ["Urbanil · bula do paciente (cópia) · p. 9","https://img.drogasil.com.br/raiadrogasil_bula/URBANIL.pdf#page=9"],
+  "etoss:7": ["Apsen · Etoxin, bula profissional (cópia) · p. 7","https://uploads.consultaremedios.com.br/drug_leaflet/pro/Bula-Etoxin-Profissional-Consulta-Remedios.pdf#page=7"],
   "etoss:9": ["Apsen · Etoxin, bula profissional (cópia) · p. 9","https://uploads.consultaremedios.com.br/drug_leaflet/pro/Bula-Etoxin-Profissional-Consulta-Remedios.pdf#page=9"],
   "fenip:2": ["Hidantal · bula profissional de fenitoína oral · p. 2","https://www.mantecorpsaude.com.br/assets/bulas/hidantal-bula-profissional.pdf#page=2"],
   "fenip:11": ["Hidantal · bula profissional de fenitoína oral · p. 11","https://www.mantecorpsaude.com.br/assets/bulas/hidantal-bula-profissional.pdf#page=11"],
+  "fenitbsp:2": ["Fenital Oral · comprimido de 100 mg, bula profissional (cópia) · p. 2","https://uploads.consultaremedios.com.br/drug_leaflet/pro/Bula-Fenital-Oral-Profissional-Consulta-Remedios.pdf#page=2"],
+  "fenitbsp:13": ["Fenital Oral · comprimido de 100 mg, bula profissional (cópia) · p. 13","https://uploads.consultaremedios.com.br/drug_leaflet/pro/Bula-Fenital-Oral-Profissional-Consulta-Remedios.pdf#page=13"],
   "phensp": ["NHS Specialist Pharmacy Service · monitorização de fenitoína","https://sps.nhs.uk/monitorings/phenytoin-monitoring/"],
   "tobrexbr:6-7": ["Tobrex colírio · bula profissional brasileira (cópia) · pp. 6–7","https://uploads.consultaremedios.com.br/drug_leaflet/pro/Bula-Tobrex-Profissional-Consulta-Remedios.pdf#page=6"],
   "tobrexpro:21": ["SMS Curitiba · Manual de Pediatria de inverno, 2023 · p. 21","https://saude.curitiba.pr.gov.br/images/35%20-%20Manual%20Pediatria%20Inverno%202023%20corrigido%202.pdf#page=21"],
@@ -10728,15 +10755,15 @@ const REVISAO_DA_DOSE = {
   "Dimenidrinato gotas": ["P054","Dimenidrinato, 1,25 mg por gota. O esquema de 8/8 h respeita 60 e 120 gotas/dia conforme idade.",["drab:2-6","sup054b:4"]],
   "Dimenidrinato injetável (DL)": ["P055","A forma DL tem 3 mg/mL. 1,25 mg/kg IV em 10 mL de SF, pelo menos 2 min. Bula até 300 mg/dia.",["drami:2-3","ses25:126"]],
   "Domperidona": ["P056","O critério britânico é mais restritivo que o brasileiro para a suspensão. Risco cardíaco e falta de benefício demonstrado na gastroenterite infantil.",["dompr:2","dompr:11-12","domema:2","mothr"]],
-  "Prednisolona / prednisona": ["P057","Asma pediátrica. Prednisolona ou prednisona VO 1–2 mg/kg/dia por 3–5 dias, tetos de 20, 30 e 40 mg conforme a idade.",["ginapdf:184","ginapdf:221","pred1:2","predso2:1","predcp:1","predcp:5"]],
+  "Prednisolona / prednisona": ["P057","Asma pediátrica. Prednisolona ou prednisona VO 1–2 mg/kg/dia por 3–5 dias, tetos de 20, 30 e 40 mg conforme a idade.",["ginapdf:184","ginapdf:221","pred1:2","predso2:1","predcp:1","predcp:5","ginapdf:193","sgina1:9","sgina2"]],
   "Dexametasona — crupe": ["P058","Crupe. Dose oral de 0,15 mg/kg em quadros menos graves quando indicada. No grave, 0,6 mg/kg até 12 mg VO, IM ou IV segundo RCH.",["crupe:4","cruper","dexain:2","dexacp:1","ses25:119","imcor2:5","imcor:4","imrch"]],
   "Hidrocortisona": ["P059","Hidrocortisona na asma grave. Protocolo de Belo Horizonte aceita 2–4 mg/kg por dose e até 250 mg. Adotado limite conservador de 100 mg a cada 6 h. Gliocort 100 mg com 2 mL.",["broncf:12","glioc:11","ses25:181","txna:33"]],
   "Dexametasona — crise de asma": ["P060","Asma. Dexametasona VO 0,3–0,6 mg/kg até 12 mg por 1–2 dias. Estudo IM em dose única de 0,6 mg/kg com teto de 15 mg. Mantido teto conservador de 12 mg.",["ginapdf:221","imcrise","dexacp:1","dexain:2","imcor2:5","imcor:4","imrch"]],
-  "Metilprednisolona": ["P061","Asma grave sem via oral. Succinato 1 mg/kg até 60 mg por dose a cada 6 h no primeiro dia. Solu-Medrol 125 mg em 2 mL ou 500 mg em 8 mL. Após reconstituição a 62,5 mg/mL, o modelo pediátrico usa 10 mg/mL para administração IV.",["ginapdf:221","dexasbc:3","broncf:12","metilp:1","ses25:203","txna:33","smedqa2","microdose3"]],
-  "Salbutamol spray — crise": ["P062","Aerolin 100 mcg por jato. A GINA separa menores de 6 anos dos demais e orienta doses diferentes por gravidade. Na alta, adotado o limite de 8 jatos/dia da bula.",["ginapdf:187","ginapdf:221-222","ginapdf:226","salbsp:20-23"]],
-  "Salbutamol nebulização": ["P063","Aerolin 5 mg/mL. 2,5 mg em 0,5 mL ou 5 mg em 1 mL. Eficácia incerta abaixo de 18 meses.",["ginapdf:187","ginapdf:221-222","salsol:3-5"]],
+  "Metilprednisolona": ["P061","Asma grave sem via oral. Succinato 1 mg/kg até 60 mg por dose a cada 6 h no primeiro dia. Solu-Medrol e Unimedrol têm álcool benzílico no diluente. Frascos de 125 mg em 2 mL ou 500 mg em 8 mL. Após reconstituição a 62,5 mg/mL, o modelo pediátrico usa 10 mg/mL para administração IV.",["ginapdf:221","dexasbc:3","broncf:12","metilp:1","metilp:9-10","ummp2:1-2","ses25:203","txna:33","smedqa2","microdose3","ginapdf:193","sgina1:9","sgina2"]],
+  "Salbutamol spray — crise": ["P062","Aerolin 100 mcg por jato. A GINA separa menores de 6 anos dos demais e orienta doses diferentes por gravidade. Na alta, adotado o limite de 8 jatos/dia da bula.",["ginapdf:187","ginapdf:221-222","ginapdf:226","salbsp:20-23","ginapdf:193","sgina1:9","sgina2"]],
+  "Salbutamol nebulização": ["P063","Aerolin 5 mg/mL. 2,5 mg em 0,5 mL ou 5 mg em 1 mL. Eficácia incerta abaixo de 18 meses.",["ginapdf:187","ginapdf:221-222","salsol:3-5","ginapdf:193","sgina1:9","sgina2"]],
   "Fenoterol nebulização": ["P064","Fenoterol 5 mg/mL com 0,25 mg por gota. Doses superiores às usuais da bula exigem contexto hospitalar. A GINA desaconselha o uso na asma.",["feno:18-19","ginapdf:101"]],
-  "Ipratrópio": ["P065","Ipratrópio adjuvante inicial. 0,25 mg em 1 mL ou 20 gotas, com SF até 3–4 mL. Spray de 20 mcg, 4 jatos a partir de 6 anos.",["ipratr:2","ipratr:6-8","ginapdf:187","ginapdf:221-226"]],
+  "Ipratrópio": ["P065","Ipratrópio adjuvante inicial. 0,25 mg em 1 mL ou 20 gotas, com SF até 3–4 mL. Spray de 20 mcg, 4 jatos a partir de 6 anos.",["ipratr:2","ipratr:6-8","ginapdf:187","ginapdf:221-226","ginapdf:193","sgina1:9","sgina2"]],
   "Adrenalina nebulização — crupe": ["P066","SBP adota adrenalina 1 mg/mL a 0,5 mL/kg até 5 mL. A sociedade canadense utiliza 5 mL fixos.",["crupe:4","adr:2","crupecps","cruper"]],
   "Budesonida nebulização — crupe": ["P067","Pulmicort tem indicação em bula brasileira para crupe a partir de 3 meses. Total de 2 mg em nebulizador a jato.",["budebr:2-3","budebr:13-15","crupe:4","crupecps"]],
   "Acetilcisteína": ["P068","Xarope de 20 mg/mL e granulado de 100 mg conferidos. Dose de 100 mg por tomada conforme idade. O limite geral de 15 mg/kg/dia pode ser superado pelo esquema fixo.",["acen:5-6","acgra2:23-24","mucog"]],
@@ -10807,7 +10834,7 @@ const REVISAO_DA_DOSE = {
   "Mebendazol": ["P133","5 mL a 20 mg/mL equivalem a 100 mg. Não confundir com comprimido de 500 mg. Bula diferencia restrições em menores de 1 e 2 anos.",["mebliq:12","mebliq:15","mebliq:17","mec100:2","albenc","trichsoil"]],
   "Racecadotrila": ["P134","O plano do MS orienta não usar antidiarreicos. A SBP discute uso coadjuvante. A tabela do Tiorfan pode ultrapassar o limite aproximado de 6 mg/kg/dia do próprio fabricante.",["racet:2","racet:5-8","sbpdi:11","ondbr"]],
   "Escopolamina gotas": ["P135","Buscopan simples de 10 mg/mL, 20 gotas/mL. Conferi esquemas por idade e peso e a proibição em crianças com diarreia.",["buscgts:1-2","sup135b:4"]],
-  "Simeticona": ["P136","Os gotejadores de 75 mg/mL não liberam a mesma quantidade. Em Luftal prevalece o modo de uso atual do fabricante, com intervalo de 6 horas se necessário. Os outros dois indicam 3 tomadas por dia.",["lfnew","lfin","lftal:10-12","flga:1-2","mylic:2-5","cochcol"]],
+  "Simeticona": ["P136","Os gotejadores de 75 mg/mL não liberam a mesma quantidade. Em Luftal prevalece o modo de uso atual do fabricante, com intervalo de 6 horas se necessário. Os outros dois indicam 3 tomadas por dia. Para Luftal, conferir também prematuridade e o limite de 44 semanas de idade pós-menstrual.",["lfnew","lfin","lftal:10-12","flga:1-2","mylic:2-5","cochcol"]],
   "Fenobarbital oral": ["P137","Gardenal pediátrico, 40 gotas por mL, 1 mg por gota. Manutenção 3–4 mg/kg/dia. A bula e o protocolo diferenciam início e momento de ajuste.",["gardpr:2","gardpr:20","gardpr:27","phenocp","epipc:24"]],
   "Ácido valproico / valproato de sódio": ["P138","Bula, 10–15 mg/kg/dia em doses divididas, 15 mg/kg/dia para ausências. O PCDT parte de 250 mg/dia, limite de 3 g/dia. No início, confirmar a graduação da seringa e a medida ajustada em mL.",["depakoral:1","depakoral:5","depakoral:10-11","depakoral:15","depakoral:17-18","depakcap:1","depakcap:6","epipc:17-18","epipc:23","microdose4"]],
   "Carbamazepina": ["P139","Bula, 20–60 mg/dia até 4 anos ou 100 mg/dia após essa faixa. PCDT distingue menores de 6 anos, crianças de 6 a 12 e adultos. Suspensão em 3–4 tomadas pelo PCDT.",["carbhip:18","carbhip:29-30","epipc:23-24","microdose1:4"]],
@@ -10815,9 +10842,9 @@ const REVISAO_DA_DOSE = {
   "Oxcarbazepina": ["P141","8–10 mg/kg/dia em 2 doses. Alvo adjuvante de manutenção de 30–46 mg/kg/dia. Teto descrito de 60 mg/kg/dia. O volume inicial considera passos de 0,1 mL dentro da faixa e do teto.",["oxccr:1","oxccr:13-14","usoxcqa","oxccr:12","oxcsyr:8","microdose4"]],
   "Lamotrigina": ["P142","Regimes pediátricos combinados da bula de 2 a 12 anos, depois esquema do adolescente. Manutenção até 200 ou 400 mg/dia conforme interação no esquema infantil.",["lamib:1","lamib:10-13","epipc:24-25"]],
   "Topiramato": ["P143","Adjuvante, 25 mg ou menos, alvo de 5–9 mg/kg/dia. Monoterapia de 0,5–1 mg/kg ao início. PCDT limita a 400 mg/dia e situa monoterapia a partir de 10 anos.",["topamb:19-21","epipc:26-27","topEMA"]],
-  "Clobazam": ["P144","Clobazam dos 3 aos 15 anos, início de 5 mg. Bula não permite partir o comprimido. PCDT limita a 40 mg por dia.",["frispro:10-11","urbab:9","epipc:24"]],
-  "Etossuximida": ["P145","Bula, 250 mg por dia de 3 a 6 anos e 500 mg em duas tomadas após essa idade. PCDT diferencia início e traz teto de 1.500 mg/dia.",["etoss:9","epipc:24"]],
-  "Fenitoína oral": ["P146","Crianças, 5 mg/kg/dia em 2–3 tomadas iguais até 300 mg/dia. Manutenção de 4–8 mg/kg/dia.",["fenip:2","fenip:11","epipc:24","phensp"]],
+  "Clobazam": ["P144","Clobazam dos 3 aos 15 anos, início de 5 mg. Bula não permite partir o comprimido. PCDT limita a 40 mg por dia.",["frispro:5","frispro:10-11","urbab:9","epipc:24"]],
+  "Etossuximida": ["P145","Bula, 250 mg por dia de 3 a 6 anos e 500 mg em duas tomadas após essa idade. PCDT diferencia início e traz teto de 1.500 mg/dia.",["etoss:7","etoss:9","epipc:24"]],
+  "Fenitoína oral": ["P146","Crianças, 5 mg/kg/dia em 2–3 tomadas iguais até 300 mg/dia. Manutenção de 4–8 mg/kg/dia.",["fenip:2","fenip:11","fenitbsp:2","fenitbsp:13","epipc:24","phensp"]],
   "Tobramicina colírio": ["P147","Bula brasileira acima de 2 meses. 1–2 gotas de 4/4 h no quadro leve a moderado. Duração de 7 dias pelo manual pediátrico municipal.",["tobrexbr:6-7","tobrexpro:21","bacteriale"]],
   "Cetotifeno colírio": ["P148","Cada mL contém 0,345 mg de fumarato equivalentes a 0,25 mg de cetotifeno. Uma gota 2 vezes/dia. A posologia é descrita para maiores de 3 anos.",["octfb:2","octfb:4-5","zaditeb:5"]],
   "Ciprofloxacino + hidrocortisona otológico": ["P149","Ciprofloxacino 2 mg/mL + hidrocortisona 10 mg/mL. Acima de 1 ano, 3 gotas de 12/12 h por 7 dias. Agitar. Apenas com tímpano íntegro.",["otocbr:2-3","otocbr:5-6","otitbr"]],
@@ -10882,7 +10909,7 @@ const REVISAO_DA_DOSE = {
   "A:Salbutamol": ["A056","Asma, DPOC e hiperpotassemia usam esquemas distintos. A dose nebulizada de 10–20 mg na hiperpotassemia é adjuvante.",["ginapdf:187","salbsp:23","salsol:4","gold27:125","uka26:14"]],
   "A:Ipratrópio": ["A057","A bula adulta indica 0,5 mg de ipratrópio e o quadro da GINA usa 0,25 mg no esquema combinado.",["ipratr:7-8","ginapdf:187"]],
   "A:Hidrocortisona": ["A058","Choque séptico com necessidade de vasopressor e asma grave podem empregar 200 mg/dia. Crise adrenal requer dose de ataque de 100 mg.",["glioc:11","ginapdf:188","hidrocsep","sepse","pcdtadr:10","txna:33"]],
-  "A:Metilprednisolona": ["A059","4 mg de metilprednisolona equivalem a 5 mg de prednisona. Solu-Medrol a 62,5 mg/mL.",["metilp:1","ses25:203","methylratio","ginapdf:188","gold27:125"]],
+  "A:Metilprednisolona": ["A059","4 mg de metilprednisolona equivalem a 5 mg de prednisona. Solu-Medrol a 62,5 mg/mL.",["metilp:1","metilp:9-10","ummp2:1-2","ses25:203","methylratio","ginapdf:188","gold27:125"]],
   "A:Prednisona": ["A060","Prednisona oral 40–50 mg por 5–7 dias na asma ou 40 mg por 5 dias na DPOC. Comprimidos de 5 e 20 mg.",["predcp:1","ginapdf:184","gold27:125"]],
   "A:Prometazina": ["A061","25–50 mg IM profunda na urgência, até 100 mg/dia. Associação na agitação exige avaliação e monitorização.",["fener:7","agitbr"]],
   "A:Glicose hipertônica — hipoglicemia": ["A062","Na hipoglicemia de nível 2 ou 3 com indicação IV, 20–30 g. O exemplo de 25 g equivale a 50 mL da solução a 50% ou 100 mL a 25%.",["hipog","glic:2","glic:4","ses25:171"]],
@@ -11346,6 +11373,14 @@ function cartao(m0, w, i, pesoOk) {
     const f=faixaDose(x,w,i), corte=triagemVolumeIM(i);
     if(x.conc&&f.b/x.conc>corte+1e-9)card.appendChild(el("div","alert warn","Via IM · "+intervaloExato(f.a/x.conc,f.b/x.conc)+" mL no total. Para volumes acima de "+valorDose(corte)+" mL, sem linha IM automática neste cartão. Conferir músculo, idade, via e volume por local."));
   }
+  const lactente=ped&&!limite&&pesoOk&&conferirLactente(m,w,i);
+  if(lactente&&!alertaAlergia(m)){
+    const label=el("label","medidaOral confirmarLactente"), chk=el("input");
+    chk.type="checkbox";chk.checked=lactente.ok;
+    chk.onchange=()=>{if(chk.checked)medidasConfirmadas[lactente.chave]=lactente.id;else delete medidasConfirmadas[lactente.chave];render();};
+    label.append(chk,document.createTextNode(lactente.texto));
+    card.append(el("div","alert warn",lactente.aviso),label);
+  }
   const im=ped&&!limite&&pesoOk&&confirmarIM(m,w,i);
   if(im&&!alertaAlergia(m)){
     const label=el("label","medidaOral confirmarIM"), chk=el("input");
@@ -11455,11 +11490,15 @@ function cartao(m0, w, i, pesoOk) {
         b.appendChild(label);
       }
       const motivo = motivoReceita(m,!ehChaveAdulto(ch),w,i,ch);
-      b.appendChild(botaoRx(ch,!motivo));
-      if(!ehChaveAdulto(ch)&&!motivo&&w){
-        const q=itemReceita(m,w,i).liquido;
-        if(q)b.appendChild(calculoFrascos(m,w,i,q));
+      const q=!ehChaveAdulto(ch)&&!motivo&&w?itemReceita(m,w,i).liquido:null;
+      if(q){
+        const dose=valorDose(q.ml*m.conc)+" "+(m.un||"mg"),unica=q.dias===1&&q.vezes===1;
+        const aviso=el("div","nota doseNaReceita");
+        aviso.append(el("strong",null,"Na receita · "+fmtPeso(q.ml)+" mL ("+dose+")"),unica?" em dose única.":" por tomada, "+q.vezes+(q.vezes===1?" vez":" vezes")+" ao dia por "+q.dias+" dias.");
+        b.appendChild(aviso);
       }
+      b.appendChild(botaoRx(ch,!motivo));
+      if(q)b.appendChild(calculoFrascos(m,w,i,q));
       if (motivo) b.appendChild(el("span","tag danger",motivo.charAt(0).toUpperCase()+motivo.slice(1)+". Receita bloqueada."));
     } else b.appendChild(el("div", "nota", "Esta apresentação não tem receita. Escolha outra apresentação."));
     /* Outras apresentações deste item que já estão na receita. */

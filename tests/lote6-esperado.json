@@ -11,86 +11,86 @@
    "aps": [
     {
      "3 kg, 0 m": {
-      "cartao": "Dose: 20 – 40 mg | Volume: 0,4 – 0,8 mL | Frequência: 8/8 h | Total/dia: 60 – 120 mg",
-      "receita": "1) Cefaclor 250 mg/5 mL, suspensão oral — 24 mL no total //    Dar 0,8 mL por via oral de 8 em 8 horas por 10 dias. //    [ATENÇÃO: abaixo da idade mínima (1 mês)]"
+      "cartao": "Apresentação: Fora da faixa deste esquema.",
+      "receita": "1) Cefaclor 250 mg/5 mL, suspensão oral //    [apresentação fora da faixa deste esquema ou somente para referência] //    [ATENÇÃO: abaixo da idade mínima (1 mês)]"
      },
      "3 kg, 1 m": {
       "cartao": "Dose: 20 – 40 mg | Volume: 0,4 – 0,8 mL | Frequência: 8/8 h | Total/dia: 60 – 120 mg",
-      "receita": "1) Cefaclor 250 mg/5 mL, suspensão oral — 24 mL no total //    Dar 0,8 mL por via oral de 8 em 8 horas por 10 dias."
+      "receita": "1) Cefaclor 250 mg/5 mL, suspensão oral — 24 mL no total //    Dar 0,8 mL por via oral de 8 em 8 horas, 1 hora antes ou 2 horas depois das refeições, por 10 dias."
      },
      "8 kg, 10 m": {
-      "cartao": "Dose: 53,3 – 107 mg | Volume: 1,1 – 2,1 mL | Frequência: 8/8 h | Total/dia: 160 – 320 mg",
-      "receita": "1) Cefaclor 250 mg/5 mL, suspensão oral — 60 mL no total //    Dar 2 mL por via oral de 8 em 8 horas por 10 dias."
+      "cartao": "Dose: 53,3333 – 106,6667 mg | Volume: 1,0667 – 2,1333 mL | Frequência: 8/8 h | Total/dia: 160 – 320 mg",
+      "receita": "1) Cefaclor 250 mg/5 mL, suspensão oral — 63 mL no total //    Dar 2,1 mL por via oral de 8 em 8 horas, 1 hora antes ou 2 horas depois das refeições, por 10 dias."
      },
      "12 kg, 24 m": {
       "cartao": "Dose: 80 – 160 mg | Volume: 1,6 – 3,2 mL | Frequência: 8/8 h | Total/dia: 240 – 480 mg",
-      "receita": "1) Cefaclor 250 mg/5 mL, suspensão oral — 90 mL no total //    Dar 3 mL por via oral de 8 em 8 horas por 10 dias."
+      "receita": "1) Cefaclor 250 mg/5 mL, suspensão oral — 96 mL no total //    Dar 3,2 mL por via oral de 8 em 8 horas, 1 hora antes ou 2 horas depois das refeições, por 10 dias."
      },
      "20 kg, 72 m": {
-      "cartao": "Dose: 133 – 267 mg | Volume: 2,7 – 5,3 mL | Frequência: 8/8 h | Total/dia: 400 – 800 mg",
-      "receita": "1) Cefaclor 250 mg/5 mL, suspensão oral — 150 mL no total //    Dar 5 mL por via oral de 8 em 8 horas por 10 dias."
+      "cartao": "Dose: 133,3333 – 266,6667 mg | Volume: 2,6667 – 5,3333 mL | Frequência: 8/8 h | Total/dia: 400 – 800 mg",
+      "receita": "1) Cefaclor 250 mg/5 mL, suspensão oral — 159 mL no total //    Dar 5,3 mL por via oral de 8 em 8 horas, 1 hora antes ou 2 horas depois das refeições, por 10 dias."
      },
      "25 kg, 96 m": {
-      "cartao": "Dose: 167 – 333 mg | Volume: 3,3 – 6,7 mL | Frequência: 8/8 h | Total/dia: 500 – 1.000 mg",
-      "receita": "1) Cefaclor 250 mg/5 mL, suspensão oral — 195 mL no total //    Dar 6,5 mL por via oral de 8 em 8 horas por 10 dias."
+      "cartao": "Dose: 166,6667 – 333,3333 mg | Volume: 3,3333 – 6,6667 mL | Frequência: 8/8 h | Total/dia: 500 – 1.000 mg",
+      "receita": "1) Cefaclor 250 mg/5 mL, suspensão oral — 198 mL no total //    Dar 6,6 mL por via oral de 8 em 8 horas, 1 hora antes ou 2 horas depois das refeições, por 10 dias."
      },
      "26 kg, 96 m": {
-      "cartao": "Dose: 173 – 333 mg | Volume: 3,5 – 6,7 mL | Frequência: 8/8 h | Total/dia: 520 – 1.000 mg",
-      "receita": "1) Cefaclor 250 mg/5 mL, suspensão oral — 195 mL no total //    Dar 6,5 mL por via oral de 8 em 8 horas por 10 dias."
+      "cartao": "Dose: 173,3333 – 333,3333 mg | Volume: 3,4667 – 6,6667 mL | Frequência: 8/8 h | Total/dia: 520 – 1.000 mg",
+      "receita": "1) Cefaclor 250 mg/5 mL, suspensão oral — 198 mL no total //    Dar 6,6 mL por via oral de 8 em 8 horas, 1 hora antes ou 2 horas depois das refeições, por 10 dias."
      },
      "40 kg, 144 m": {
-      "cartao": "Dose: 267 – 333 mg | Volume: 5,3 – 6,7 mL | Frequência: 8/8 h | Total/dia: 800 – 1.000 mg",
-      "receita": "1) Cefaclor 250 mg/5 mL, suspensão oral — 195 mL no total //    Dar 6,5 mL por via oral de 8 em 8 horas por 10 dias."
+      "cartao": "Dose: 266,6667 – 333,3333 mg | Volume: 5,3333 – 6,6667 mL | Frequência: 8/8 h | Total/dia: 800 – 1.000 mg",
+      "receita": "1) Cefaclor 250 mg/5 mL, suspensão oral — 198 mL no total //    Dar 6,6 mL por via oral de 8 em 8 horas, 1 hora antes ou 2 horas depois das refeições, por 10 dias."
      },
      "60 kg, 180 m": {
-      "cartao": "Dose: 333 mg | Volume: 6,7 mL | Frequência: 8/8 h | Total/dia: 1.000 mg",
-      "receita": "1) Cefaclor 250 mg/5 mL, suspensão oral — 195 mL no total //    Dar 6,5 mL por via oral de 8 em 8 horas por 10 dias."
+      "cartao": "Dose: 333,3333 mg | Volume: 6,6667 mL | Frequência: 8/8 h | Total/dia: 1.000 mg",
+      "receita": "1) Cefaclor 250 mg/5 mL, suspensão oral — 198 mL no total //    Dar 6,6 mL por via oral de 8 em 8 horas, 1 hora antes ou 2 horas depois das refeições, por 10 dias."
      },
      "12 kg, sem idade": {
-      "cartao": "Dose: 80 – 160 mg | Volume: 1,6 – 3,2 mL | Frequência: 8/8 h | Total/dia: 240 – 480 mg",
-      "receita": "1) Cefaclor 250 mg/5 mL, suspensão oral — 90 mL no total //    Dar 3 mL por via oral de 8 em 8 horas por 10 dias."
+      "cartao": "Idade: Informe a idade para calcular.",
+      "receita": "1) Cefaclor 250 mg/5 mL, suspensão oral //    [informe a idade para conferir o esquema]"
      }
     },
     {
      "3 kg, 0 m": {
-      "cartao": "Dose: 30 – 60 mg | Volume: 0,4 – 0,8 mL | Frequência: 12/12 h | Total/dia: 60 – 120 mg",
-      "receita": "1) Cefaclor 375 mg/5 mL, suspensão oral — 16 mL no total //    Dar 0,8 mL por via oral de 12 em 12 horas por 10 dias. //    [ATENÇÃO: abaixo da idade mínima (1 mês)]"
+      "cartao": "Apresentação: Fora da faixa deste esquema.",
+      "receita": "1) Cefaclor 375 mg/5 mL, suspensão oral //    [apresentação fora da faixa deste esquema ou somente para referência] //    [ATENÇÃO: abaixo da idade mínima (1 mês)]"
      },
      "3 kg, 1 m": {
       "cartao": "Dose: 30 – 60 mg | Volume: 0,4 – 0,8 mL | Frequência: 12/12 h | Total/dia: 60 – 120 mg",
-      "receita": "1) Cefaclor 375 mg/5 mL, suspensão oral — 16 mL no total //    Dar 0,8 mL por via oral de 12 em 12 horas por 10 dias."
+      "receita": "1) Cefaclor 375 mg/5 mL, suspensão oral — 16 mL no total //    Dar 0,8 mL por via oral de 12 em 12 horas, 1 hora antes ou 2 horas depois das refeições, por 10 dias."
      },
      "8 kg, 10 m": {
-      "cartao": "Dose: 80 – 160 mg | Volume: 1,1 – 2,1 mL | Frequência: 12/12 h | Total/dia: 160 – 320 mg",
-      "receita": "1) Cefaclor 375 mg/5 mL, suspensão oral — 40 mL no total //    Dar 2 mL por via oral de 12 em 12 horas por 10 dias."
+      "cartao": "Dose: 80 – 160 mg | Volume: 1,0667 – 2,1333 mL | Frequência: 12/12 h | Total/dia: 160 – 320 mg",
+      "receita": "1) Cefaclor 375 mg/5 mL, suspensão oral — 42 mL no total //    Dar 2,1 mL por via oral de 12 em 12 horas, 1 hora antes ou 2 horas depois das refeições, por 10 dias."
      },
      "12 kg, 24 m": {
       "cartao": "Dose: 120 – 240 mg | Volume: 1,6 – 3,2 mL | Frequência: 12/12 h | Total/dia: 240 – 480 mg",
-      "receita": "1) Cefaclor 375 mg/5 mL, suspensão oral — 60 mL no total //    Dar 3 mL por via oral de 12 em 12 horas por 10 dias."
+      "receita": "1) Cefaclor 375 mg/5 mL, suspensão oral — 64 mL no total //    Dar 3,2 mL por via oral de 12 em 12 horas, 1 hora antes ou 2 horas depois das refeições, por 10 dias."
      },
      "20 kg, 72 m": {
-      "cartao": "Dose: 200 – 400 mg | Volume: 2,7 – 5,3 mL | Frequência: 12/12 h | Total/dia: 400 – 800 mg",
-      "receita": "1) Cefaclor 375 mg/5 mL, suspensão oral — 100 mL no total //    Dar 5 mL por via oral de 12 em 12 horas por 10 dias."
+      "cartao": "Dose: 200 – 400 mg | Volume: 2,6667 – 5,3333 mL | Frequência: 12/12 h | Total/dia: 400 – 800 mg",
+      "receita": "1) Cefaclor 375 mg/5 mL, suspensão oral — 106 mL no total //    Dar 5,3 mL por via oral de 12 em 12 horas, 1 hora antes ou 2 horas depois das refeições, por 10 dias."
      },
      "25 kg, 96 m": {
-      "cartao": "Dose: 250 – 500 mg | Volume: 3,3 – 6,7 mL | Frequência: 12/12 h | Total/dia: 500 – 1.000 mg",
-      "receita": "1) Cefaclor 375 mg/5 mL, suspensão oral — 130 mL no total //    Dar 6,5 mL por via oral de 12 em 12 horas por 10 dias."
+      "cartao": "Dose: 250 – 500 mg | Volume: 3,3333 – 6,6667 mL | Frequência: 12/12 h | Total/dia: 500 – 1.000 mg",
+      "receita": "1) Cefaclor 375 mg/5 mL, suspensão oral — 132 mL no total //    Dar 6,6 mL por via oral de 12 em 12 horas, 1 hora antes ou 2 horas depois das refeições, por 10 dias."
      },
      "26 kg, 96 m": {
-      "cartao": "Dose: 260 – 500 mg | Volume: 3,5 – 6,7 mL | Frequência: 12/12 h | Total/dia: 520 – 1.000 mg",
-      "receita": "1) Cefaclor 375 mg/5 mL, suspensão oral — 130 mL no total //    Dar 6,5 mL por via oral de 12 em 12 horas por 10 dias."
+      "cartao": "Dose: 260 – 500 mg | Volume: 3,4667 – 6,6667 mL | Frequência: 12/12 h | Total/dia: 520 – 1.000 mg",
+      "receita": "1) Cefaclor 375 mg/5 mL, suspensão oral — 132 mL no total //    Dar 6,6 mL por via oral de 12 em 12 horas, 1 hora antes ou 2 horas depois das refeições, por 10 dias."
      },
      "40 kg, 144 m": {
-      "cartao": "Dose: 400 – 500 mg | Volume: 5,3 – 6,7 mL | Frequência: 12/12 h | Total/dia: 800 – 1.000 mg",
-      "receita": "1) Cefaclor 375 mg/5 mL, suspensão oral — 130 mL no total //    Dar 6,5 mL por via oral de 12 em 12 horas por 10 dias."
+      "cartao": "Dose: 400 – 500 mg | Volume: 5,3333 – 6,6667 mL | Frequência: 12/12 h | Total/dia: 800 – 1.000 mg",
+      "receita": "1) Cefaclor 375 mg/5 mL, suspensão oral — 132 mL no total //    Dar 6,6 mL por via oral de 12 em 12 horas, 1 hora antes ou 2 horas depois das refeições, por 10 dias."
      },
      "60 kg, 180 m": {
-      "cartao": "Dose: 500 mg | Volume: 6,7 mL | Frequência: 12/12 h | Total/dia: 1.000 mg",
-      "receita": "1) Cefaclor 375 mg/5 mL, suspensão oral — 130 mL no total //    Dar 6,5 mL por via oral de 12 em 12 horas por 10 dias."
+      "cartao": "Dose: 500 mg | Volume: 6,6667 mL | Frequência: 12/12 h | Total/dia: 1.000 mg",
+      "receita": "1) Cefaclor 375 mg/5 mL, suspensão oral — 132 mL no total //    Dar 6,6 mL por via oral de 12 em 12 horas, 1 hora antes ou 2 horas depois das refeições, por 10 dias."
      },
      "12 kg, sem idade": {
-      "cartao": "Dose: 120 – 240 mg | Volume: 1,6 – 3,2 mL | Frequência: 12/12 h | Total/dia: 240 – 480 mg",
-      "receita": "1) Cefaclor 375 mg/5 mL, suspensão oral — 60 mL no total //    Dar 3 mL por via oral de 12 em 12 horas por 10 dias."
+      "cartao": "Idade: Informe a idade para calcular.",
+      "receita": "1) Cefaclor 375 mg/5 mL, suspensão oral //    [informe a idade para conferir o esquema]"
      }
     }
    ]
@@ -106,32 +106,32 @@
    "aps": [
     {
      "10 kg, 24 m": {
-      "cartao": "Dose: 22 mg (2,2 mg/kg) | Frequência: 12/12 h | Como dar: dissolver 1 comprimido solúvel de 100 mg em 50 mL de água (2 mg/mL) e dar 11 mL; desprezar o resto | Duração: em geral 7 dias; manter até completar 3 dias sem febre",
-      "receita": "1) Doxiciclina 100 mg, comprimido solúvel //    Dissolver 1 comprimido em 50 mL de água medidos com a seringa, mexer bem e dar 11 mL logo em seguida, por via oral, de 12 em 12 horas; desprezar o resto e preparar de novo a cada dose. Manter por 7 dias e, se a febre demorar a ceder, até completar 3 dias sem febre (para 7 dias, 14 comprimidos). Dar com bastante água; pode ser com alimento ou leite se enjoar; não dar junto com antiácido ou ferro."
+      "cartao": "Dose: 22 mg (2,2 mg/kg) | Frequência: 12/12 h | Preparo · POP Campinas: Somente comprimido solúvel de 100 mg em 10 mL de água, concentração de 10 mg/mL. Uso fora da bula. Não usar esse volume com outra diluição. | Volume calculado: 2,2 mL. Conferir graduação da seringa antes de administrar. | Duração: Em geral 7 dias. Manter até pelo menos 3 dias após o fim da febre, com melhora clínica.",
+      "receita": "1) Doxiciclina 100 mg, comprimido solúvel //    Usar apenas comprimido SOLÚVEL. Para cada tomada, dissolver 1 comprimido solúvel de 100 mg em 10 mL de água filtrada (10 mg/mL, preparo de Campinas). Misturar bem e dar imediatamente 2,2 mL (22 mg) com seringa oral por via oral, a cada 12 horas, em geral por 7 dias. Manter por pelo menos 3 dias após o fim da febre e reavaliar com o médico. Descartar o restante. Preparar novamente a cada dose."
      },
      "20 kg, 72 m": {
-      "cartao": "Dose: 44 mg (2,2 mg/kg) | Frequência: 12/12 h | Como dar: dissolver 1 comprimido solúvel de 100 mg em 50 mL de água (2 mg/mL) e dar 22 mL; desprezar o resto | Duração: em geral 7 dias; manter até completar 3 dias sem febre",
-      "receita": "1) Doxiciclina 100 mg, comprimido solúvel //    Dissolver 1 comprimido em 50 mL de água medidos com a seringa, mexer bem e dar 22 mL logo em seguida, por via oral, de 12 em 12 horas; desprezar o resto e preparar de novo a cada dose. Manter por 7 dias e, se a febre demorar a ceder, até completar 3 dias sem febre (para 7 dias, 14 comprimidos). Dar com bastante água; pode ser com alimento ou leite se enjoar; não dar junto com antiácido ou ferro."
+      "cartao": "Dose: 44 mg (2,2 mg/kg) | Frequência: 12/12 h | Preparo · POP Campinas: Somente comprimido solúvel de 100 mg em 10 mL de água, concentração de 10 mg/mL. Uso fora da bula. Não usar esse volume com outra diluição. | Volume calculado: 4,4 mL. Conferir graduação da seringa antes de administrar. | Duração: Em geral 7 dias. Manter até pelo menos 3 dias após o fim da febre, com melhora clínica.",
+      "receita": "1) Doxiciclina 100 mg, comprimido solúvel //    Usar apenas comprimido SOLÚVEL. Para cada tomada, dissolver 1 comprimido solúvel de 100 mg em 10 mL de água filtrada (10 mg/mL, preparo de Campinas). Misturar bem e dar imediatamente 4,4 mL (44 mg) com seringa oral por via oral, a cada 12 horas, em geral por 7 dias. Manter por pelo menos 3 dias após o fim da febre e reavaliar com o médico. Descartar o restante. Preparar novamente a cada dose."
      },
      "44 kg, 120 m": {
-      "cartao": "Dose: 97 mg (2,2 mg/kg) | Frequência: 12/12 h | Como dar: dissolver 1 comprimido solúvel de 100 mg em 50 mL de água (2 mg/mL) e dar 48,5 mL; desprezar o resto | Duração: em geral 7 dias; manter até completar 3 dias sem febre",
-      "receita": "1) Doxiciclina 100 mg, comprimido solúvel //    Dissolver 1 comprimido em 50 mL de água medidos com a seringa, mexer bem e dar 48,5 mL logo em seguida, por via oral, de 12 em 12 horas; desprezar o resto e preparar de novo a cada dose. Manter por 7 dias e, se a febre demorar a ceder, até completar 3 dias sem febre (para 7 dias, 14 comprimidos). Dar com bastante água; pode ser com alimento ou leite se enjoar; não dar junto com antiácido ou ferro."
+      "cartao": "Dose: 96,8 mg (2,2 mg/kg) | Frequência: 12/12 h | Preparo · POP Campinas: Somente comprimido solúvel de 100 mg em 10 mL de água, concentração de 10 mg/mL. Uso fora da bula. Não usar esse volume com outra diluição. | Volume calculado: 9,68 mL. Conferir graduação da seringa antes de administrar. | Duração: Em geral 7 dias. Manter até pelo menos 3 dias após o fim da febre, com melhora clínica.",
+      "receita": "1) Doxiciclina 100 mg, comprimido solúvel //    Usar apenas comprimido SOLÚVEL. Para cada tomada, dissolver 1 comprimido solúvel de 100 mg em 10 mL de água filtrada (10 mg/mL, preparo de Campinas). Misturar bem e dar imediatamente 9,7 mL (97 mg) com seringa oral por via oral, a cada 12 horas, em geral por 7 dias. Manter por pelo menos 3 dias após o fim da febre e reavaliar com o médico. Descartar o restante. Preparar novamente a cada dose."
      },
      "44.9 kg, 130 m": {
-      "cartao": "Dose: 99 mg (2,2 mg/kg) | Frequência: 12/12 h | Como dar: dissolver 1 comprimido solúvel de 100 mg em 50 mL de água (2 mg/mL) e dar 49,5 mL; desprezar o resto | Duração: em geral 7 dias; manter até completar 3 dias sem febre",
-      "receita": "1) Doxiciclina 100 mg, comprimido solúvel //    Dissolver 1 comprimido em 50 mL de água medidos com a seringa, mexer bem e dar 49,5 mL logo em seguida, por via oral, de 12 em 12 horas; desprezar o resto e preparar de novo a cada dose. Manter por 7 dias e, se a febre demorar a ceder, até completar 3 dias sem febre (para 7 dias, 14 comprimidos). Dar com bastante água; pode ser com alimento ou leite se enjoar; não dar junto com antiácido ou ferro."
+      "cartao": "Dose: 98,78 mg (2,2 mg/kg) | Frequência: 12/12 h | Preparo · POP Campinas: Somente comprimido solúvel de 100 mg em 10 mL de água, concentração de 10 mg/mL. Uso fora da bula. Não usar esse volume com outra diluição. | Volume calculado: 9,878 mL. Conferir graduação da seringa antes de administrar. | Duração: Em geral 7 dias. Manter até pelo menos 3 dias após o fim da febre, com melhora clínica.",
+      "receita": "1) Doxiciclina 100 mg, comprimido solúvel //    Usar apenas comprimido SOLÚVEL. Para cada tomada, dissolver 1 comprimido solúvel de 100 mg em 10 mL de água filtrada (10 mg/mL, preparo de Campinas). Misturar bem e dar imediatamente 9,9 mL (99 mg) com seringa oral por via oral, a cada 12 horas, em geral por 7 dias. Manter por pelo menos 3 dias após o fim da febre e reavaliar com o médico. Descartar o restante. Preparar novamente a cada dose."
      },
      "45 kg, 130 m": {
-      "cartao": "Dose: 100 mg (1 comprimido; peso ≥ 45 kg) | Frequência: 12/12 h | Duração: em geral 7 dias; manter até completar 3 dias sem febre",
-      "receita": "1) Doxiciclina 100 mg, comprimido solúvel //    Tomar 1 comprimido por via oral de 12 em 12 horas. Manter por 7 dias e, se a febre demorar a ceder, até completar 3 dias sem febre (para 7 dias, 14 comprimidos). Dar com bastante água; pode ser com alimento ou leite se enjoar; não dar junto com antiácido ou ferro."
+      "cartao": "Dose: 100 mg (1 comprimido, peso ≥ 45 kg) | Frequência: 12/12 h | Duração: Em geral 7 dias. Manter até pelo menos 3 dias após o fim da febre, com melhora clínica.",
+      "receita": "1) Doxiciclina 100 mg, comprimido solúvel //    Tomar 1 comprimido (100 mg) por via oral, a cada 12 horas, em geral por 7 dias. Manter por pelo menos 3 dias após o fim da febre e reavaliar com o médico."
      },
      "60 kg, 180 m": {
-      "cartao": "Dose: 100 mg (1 comprimido; peso ≥ 45 kg) | Frequência: 12/12 h | Duração: em geral 7 dias; manter até completar 3 dias sem febre",
-      "receita": "1) Doxiciclina 100 mg, comprimido solúvel //    Tomar 1 comprimido por via oral de 12 em 12 horas. Manter por 7 dias e, se a febre demorar a ceder, até completar 3 dias sem febre (para 7 dias, 14 comprimidos). Dar com bastante água; pode ser com alimento ou leite se enjoar; não dar junto com antiácido ou ferro."
+      "cartao": "Dose: 100 mg (1 comprimido, peso ≥ 45 kg) | Frequência: 12/12 h | Duração: Em geral 7 dias. Manter até pelo menos 3 dias após o fim da febre, com melhora clínica.",
+      "receita": "1) Doxiciclina 100 mg, comprimido solúvel //    Tomar 1 comprimido (100 mg) por via oral, a cada 12 horas, em geral por 7 dias. Manter por pelo menos 3 dias após o fim da febre e reavaliar com o médico."
      },
      "20 kg, sem idade": {
-      "cartao": "Dose: 44 mg (2,2 mg/kg) | Frequência: 12/12 h | Como dar: dissolver 1 comprimido solúvel de 100 mg em 50 mL de água (2 mg/mL) e dar 22 mL; desprezar o resto | Duração: em geral 7 dias; manter até completar 3 dias sem febre",
-      "receita": "1) Doxiciclina 100 mg, comprimido solúvel //    Dissolver 1 comprimido em 50 mL de água medidos com a seringa, mexer bem e dar 22 mL logo em seguida, por via oral, de 12 em 12 horas; desprezar o resto e preparar de novo a cada dose. Manter por 7 dias e, se a febre demorar a ceder, até completar 3 dias sem febre (para 7 dias, 14 comprimidos). Dar com bastante água; pode ser com alimento ou leite se enjoar; não dar junto com antiácido ou ferro."
+      "cartao": "Dose: 44 mg (2,2 mg/kg) | Frequência: 12/12 h | Preparo · POP Campinas: Somente comprimido solúvel de 100 mg em 10 mL de água, concentração de 10 mg/mL. Uso fora da bula. Não usar esse volume com outra diluição. | Volume calculado: 4,4 mL. Conferir graduação da seringa antes de administrar. | Duração: Em geral 7 dias. Manter até pelo menos 3 dias após o fim da febre, com melhora clínica.",
+      "receita": "1) Doxiciclina 100 mg, comprimido solúvel //    Usar apenas comprimido SOLÚVEL. Para cada tomada, dissolver 1 comprimido solúvel de 100 mg em 10 mL de água filtrada (10 mg/mL, preparo de Campinas). Misturar bem e dar imediatamente 4,4 mL (44 mg) com seringa oral por via oral, a cada 12 horas, em geral por 7 dias. Manter por pelo menos 3 dias após o fim da febre e reavaliar com o médico. Descartar o restante. Preparar novamente a cada dose."
      }
     }
    ]
@@ -139,116 +139,116 @@
   "Rifampicina — contato de meningite": {
    "cat": "Antibióticos VO",
    "via": "VO",
-   "idadeMin": null,
+   "idadeMin": 1,
    "tags": [],
    "apres": "Contato de doença meningocócica (2 dias) | Contato de doença invasiva por H. influenzae b (4 dias)",
    "aps": [
     {
      "3 kg, 0 m": {
-      "cartao": "Dose: 15 mg (5 mg/kg) | Volume: 0,8 mL da suspensão de 20 mg/mL | Frequência: 12/12 h, por 2 dias (4 doses)",
-      "receita": "1) Rifampicina 20 mg/mL, suspensão oral //    Dar 0,8 mL por via oral, em jejum, de 12 em 12 horas por 2 dias (4 doses)."
+      "cartao": "Apresentação: Fora da faixa deste esquema.",
+      "receita": "1) Rifampicina 20 mg/mL, suspensão oral //    [apresentação fora da faixa deste esquema ou somente para referência] //    [ATENÇÃO: abaixo da idade mínima (1 mês)]"
      },
      "3 kg, 0.5 m": {
-      "cartao": "Dose: 15 mg (5 mg/kg) | Volume: 0,8 mL da suspensão de 20 mg/mL | Frequência: 12/12 h, por 2 dias (4 doses)",
-      "receita": "1) Rifampicina 20 mg/mL, suspensão oral //    Dar 0,8 mL por via oral, em jejum, de 12 em 12 horas por 2 dias (4 doses)."
+      "cartao": "Apresentação: Fora da faixa deste esquema.",
+      "receita": "1) Rifampicina 20 mg/mL, suspensão oral //    [apresentação fora da faixa deste esquema ou somente para referência] //    [ATENÇÃO: abaixo da idade mínima (1 mês)]"
      },
      "3 kg, 1 m": {
-      "cartao": "Dose: 30 mg (10 mg/kg) | Volume: 1,5 mL da suspensão de 20 mg/mL | Frequência: 12/12 h, por 2 dias (4 doses)",
-      "receita": "1) Rifampicina 20 mg/mL, suspensão oral //    Dar 1,5 mL por via oral, em jejum, de 12 em 12 horas por 2 dias (4 doses)."
+      "cartao": "Alvo: 30 mg (10 mg/kg, máximo de 600 mg) | Volume: 1,5 mL (30 mg) da suspensão de 20 mg/mL, com seringa oral graduada | Frequência: de 12 em 12 horas por 2 dias (4 doses)",
+      "receita": "1) Rifampicina 20 mg/mL, suspensão oral //    Agitar bem. Dar 1,5 mL (30 mg) da suspensão de 20 mg/mL com seringa oral graduada por via oral, em jejum, de 12 em 12 horas por 2 dias (4 doses)."
      },
      "4.5 kg, 1 m": {
-      "cartao": "Dose: 45 mg (10 mg/kg) | Volume: 2,3 mL da suspensão de 20 mg/mL | Frequência: 12/12 h, por 2 dias (4 doses)",
-      "receita": "1) Rifampicina 20 mg/mL, suspensão oral //    Dar 2,3 mL por via oral, em jejum, de 12 em 12 horas por 2 dias (4 doses)."
+      "cartao": "Alvo: 45 mg (10 mg/kg, máximo de 600 mg) | Volume: 2,3 mL (46 mg) da suspensão de 20 mg/mL, com seringa oral graduada | Frequência: de 12 em 12 horas por 2 dias (4 doses)",
+      "receita": "1) Rifampicina 20 mg/mL, suspensão oral //    Agitar bem. Dar 2,3 mL (46 mg) da suspensão de 20 mg/mL com seringa oral graduada por via oral, em jejum, de 12 em 12 horas por 2 dias (4 doses)."
      },
      "10.5 kg, 12 m": {
-      "cartao": "Dose: 105 mg (10 mg/kg) | Volume: 5,5 mL da suspensão de 20 mg/mL | Frequência: 12/12 h, por 2 dias (4 doses)",
-      "receita": "1) Rifampicina 20 mg/mL, suspensão oral //    Dar 5,5 mL por via oral, em jejum, de 12 em 12 horas por 2 dias (4 doses)."
+      "cartao": "Alvo: 105 mg (10 mg/kg, máximo de 600 mg) | Volume: 5,3 mL (106 mg) da suspensão de 20 mg/mL, com seringa oral graduada | Frequência: de 12 em 12 horas por 2 dias (4 doses)",
+      "receita": "1) Rifampicina 20 mg/mL, suspensão oral //    Agitar bem. Dar 5,3 mL (106 mg) da suspensão de 20 mg/mL com seringa oral graduada por via oral, em jejum, de 12 em 12 horas por 2 dias (4 doses)."
      },
      "10 kg, 12 m": {
-      "cartao": "Dose: 100 mg (10 mg/kg) | Volume: 5 mL da suspensão de 20 mg/mL | Frequência: 12/12 h, por 2 dias (4 doses)",
-      "receita": "1) Rifampicina 20 mg/mL, suspensão oral //    Dar 5 mL por via oral, em jejum, de 12 em 12 horas por 2 dias (4 doses)."
+      "cartao": "Alvo: 100 mg (10 mg/kg, máximo de 600 mg) | Volume: 5 mL (100 mg) da suspensão de 20 mg/mL, com seringa oral graduada | Frequência: de 12 em 12 horas por 2 dias (4 doses)",
+      "receita": "1) Rifampicina 20 mg/mL, suspensão oral //    Agitar bem. Dar 5 mL (100 mg) da suspensão de 20 mg/mL com seringa oral graduada por via oral, em jejum, de 12 em 12 horas por 2 dias (4 doses)."
      },
      "20 kg, 72 m": {
-      "cartao": "Dose: 200 mg (10 mg/kg) | Volume: 10 mL da suspensão de 20 mg/mL | Frequência: 12/12 h, por 2 dias (4 doses)",
-      "receita": "1) Rifampicina 20 mg/mL, suspensão oral //    Dar 10 mL por via oral, em jejum, de 12 em 12 horas por 2 dias (4 doses)."
+      "cartao": "Alvo: 200 mg (10 mg/kg, máximo de 600 mg) | Volume: 10 mL (200 mg) da suspensão de 20 mg/mL, com seringa oral graduada | Frequência: de 12 em 12 horas por 2 dias (4 doses)",
+      "receita": "1) Rifampicina 20 mg/mL, suspensão oral //    Agitar bem. Dar 10 mL (200 mg) da suspensão de 20 mg/mL com seringa oral graduada por via oral, em jejum, de 12 em 12 horas por 2 dias (4 doses)."
      },
      "30 kg, 100 m": {
-      "cartao": "Dose: 300 mg (10 mg/kg) | Volume: 15 mL da suspensão de 20 mg/mL (ou 1 cápsula de 300 mg) | Frequência: 12/12 h, por 2 dias (4 doses)",
-      "receita": "1) Rifampicina 20 mg/mL, suspensão oral //    Dar 15 mL (ou 1 cápsula de 300 mg) por via oral, em jejum, de 12 em 12 horas por 2 dias (4 doses)."
+      "cartao": "Alvo: 300 mg (10 mg/kg, máximo de 600 mg) | Volume: 15 mL (300 mg) da suspensão de 20 mg/mL, com seringa oral graduada | Frequência: de 12 em 12 horas por 2 dias (4 doses)",
+      "receita": "1) Rifampicina 20 mg/mL, suspensão oral //    Agitar bem. Dar 15 mL (300 mg) da suspensão de 20 mg/mL com seringa oral graduada por via oral, em jejum, de 12 em 12 horas por 2 dias (4 doses)."
      },
      "31 kg, 100 m": {
-      "cartao": "Dose: 310 mg (10 mg/kg) | Volume: 15,5 mL da suspensão de 20 mg/mL | Frequência: 12/12 h, por 2 dias (4 doses)",
-      "receita": "1) Rifampicina 20 mg/mL, suspensão oral //    Dar 15,5 mL por via oral, em jejum, de 12 em 12 horas por 2 dias (4 doses)."
+      "cartao": "Alvo: 310 mg (10 mg/kg, máximo de 600 mg) | Volume: 15,5 mL (310 mg) da suspensão de 20 mg/mL, com seringa oral graduada | Frequência: de 12 em 12 horas por 2 dias (4 doses)",
+      "receita": "1) Rifampicina 20 mg/mL, suspensão oral //    Agitar bem. Dar 15,5 mL (310 mg) da suspensão de 20 mg/mL com seringa oral graduada por via oral, em jejum, de 12 em 12 horas por 2 dias (4 doses)."
      },
      "60 kg, 144 m": {
-      "cartao": "Dose: 600 mg (10 mg/kg) | Volume: 30 mL da suspensão de 20 mg/mL (ou 2 cápsulas de 300 mg) | Frequência: 12/12 h, por 2 dias (4 doses)",
-      "receita": "1) Rifampicina 20 mg/mL, suspensão oral //    Dar 30 mL (ou 2 cápsulas de 300 mg) por via oral, em jejum, de 12 em 12 horas por 2 dias (4 doses)."
+      "cartao": "Alvo: 600 mg (10 mg/kg, máximo de 600 mg) | Volume: 30 mL (600 mg) da suspensão de 20 mg/mL, com seringa oral graduada | Frequência: de 12 em 12 horas por 2 dias (4 doses)",
+      "receita": "1) Rifampicina 20 mg/mL, suspensão oral //    Agitar bem. Dar 30 mL (600 mg) da suspensão de 20 mg/mL com seringa oral graduada por via oral, em jejum, de 12 em 12 horas por 2 dias (4 doses)."
      },
      "61 kg, 150 m": {
-      "cartao": "Dose: 600 mg (10 mg/kg) | Volume: 30 mL da suspensão de 20 mg/mL (ou 2 cápsulas de 300 mg) | Frequência: 12/12 h, por 2 dias (4 doses)",
-      "receita": "1) Rifampicina 20 mg/mL, suspensão oral //    Dar 30 mL (ou 2 cápsulas de 300 mg) por via oral, em jejum, de 12 em 12 horas por 2 dias (4 doses)."
+      "cartao": "Alvo: 600 mg (10 mg/kg, máximo de 600 mg) | Volume: 30 mL (600 mg) da suspensão de 20 mg/mL, com seringa oral graduada | Frequência: de 12 em 12 horas por 2 dias (4 doses)",
+      "receita": "1) Rifampicina 20 mg/mL, suspensão oral //    Agitar bem. Dar 30 mL (600 mg) da suspensão de 20 mg/mL com seringa oral graduada por via oral, em jejum, de 12 em 12 horas por 2 dias (4 doses)."
      },
      "70 kg, 180 m": {
-      "cartao": "Dose: 600 mg (10 mg/kg) | Volume: 30 mL da suspensão de 20 mg/mL (ou 2 cápsulas de 300 mg) | Frequência: 12/12 h, por 2 dias (4 doses)",
-      "receita": "1) Rifampicina 20 mg/mL, suspensão oral //    Dar 30 mL (ou 2 cápsulas de 300 mg) por via oral, em jejum, de 12 em 12 horas por 2 dias (4 doses)."
+      "cartao": "Alvo: 600 mg (10 mg/kg, máximo de 600 mg) | Volume: 30 mL (600 mg) da suspensão de 20 mg/mL, com seringa oral graduada | Frequência: de 12 em 12 horas por 2 dias (4 doses)",
+      "receita": "1) Rifampicina 20 mg/mL, suspensão oral //    Agitar bem. Dar 30 mL (600 mg) da suspensão de 20 mg/mL com seringa oral graduada por via oral, em jejum, de 12 em 12 horas por 2 dias (4 doses)."
      },
      "20 kg, sem idade": {
-      "cartao": "Dose: 200 mg (10 mg/kg; 5 mg/kg se < 1 mês) | Volume: 10 mL da suspensão de 20 mg/mL | Frequência: 12/12 h, por 2 dias (4 doses)",
-      "receita": "1) Rifampicina 20 mg/mL, suspensão oral //    [dose para 1 mês ou mais; abaixo de 1 mês, metade] Dar 10 mL por via oral, em jejum, de 12 em 12 horas por 2 dias (4 doses)."
+      "cartao": "Idade: Informe a idade para calcular.",
+      "receita": "1) Rifampicina 20 mg/mL, suspensão oral //    [informe a idade para conferir o esquema]"
      }
     },
     {
      "3 kg, 0 m": {
-      "cartao": "Dose: 30 mg (10 mg/kg) | Volume: 1,5 mL da suspensão de 20 mg/mL | Frequência: 1x/dia, por 4 dias",
-      "receita": "1) Rifampicina 20 mg/mL, suspensão oral //    Dar 1,5 mL por via oral, em jejum, 1 vez ao dia por 4 dias."
+      "cartao": "Apresentação: Fora da faixa deste esquema.",
+      "receita": "1) Rifampicina 20 mg/mL, suspensão oral //    [apresentação fora da faixa deste esquema ou somente para referência] //    [ATENÇÃO: abaixo da idade mínima (1 mês)]"
      },
      "3 kg, 0.5 m": {
-      "cartao": "Dose: 30 mg (10 mg/kg) | Volume: 1,5 mL da suspensão de 20 mg/mL | Frequência: 1x/dia, por 4 dias",
-      "receita": "1) Rifampicina 20 mg/mL, suspensão oral //    Dar 1,5 mL por via oral, em jejum, 1 vez ao dia por 4 dias."
+      "cartao": "Apresentação: Fora da faixa deste esquema.",
+      "receita": "1) Rifampicina 20 mg/mL, suspensão oral //    [apresentação fora da faixa deste esquema ou somente para referência] //    [ATENÇÃO: abaixo da idade mínima (1 mês)]"
      },
      "3 kg, 1 m": {
-      "cartao": "Dose: 60 mg (20 mg/kg) | Volume: 3 mL da suspensão de 20 mg/mL | Frequência: 1x/dia, por 4 dias",
-      "receita": "1) Rifampicina 20 mg/mL, suspensão oral //    Dar 3 mL por via oral, em jejum, 1 vez ao dia por 4 dias."
+      "cartao": "Alvo: 60 mg (20 mg/kg, máximo de 600 mg) | Volume: 3 mL (60 mg) da suspensão de 20 mg/mL, com seringa oral graduada | Frequência: 1 vez ao dia por 4 dias",
+      "receita": "1) Rifampicina 20 mg/mL, suspensão oral //    Agitar bem. Dar 3 mL (60 mg) da suspensão de 20 mg/mL com seringa oral graduada por via oral, em jejum, 1 vez ao dia por 4 dias."
      },
      "4.5 kg, 1 m": {
-      "cartao": "Dose: 90 mg (20 mg/kg) | Volume: 4,5 mL da suspensão de 20 mg/mL | Frequência: 1x/dia, por 4 dias",
-      "receita": "1) Rifampicina 20 mg/mL, suspensão oral //    Dar 4,5 mL por via oral, em jejum, 1 vez ao dia por 4 dias."
+      "cartao": "Alvo: 90 mg (20 mg/kg, máximo de 600 mg) | Volume: 4,5 mL (90 mg) da suspensão de 20 mg/mL, com seringa oral graduada | Frequência: 1 vez ao dia por 4 dias",
+      "receita": "1) Rifampicina 20 mg/mL, suspensão oral //    Agitar bem. Dar 4,5 mL (90 mg) da suspensão de 20 mg/mL com seringa oral graduada por via oral, em jejum, 1 vez ao dia por 4 dias."
      },
      "10.5 kg, 12 m": {
-      "cartao": "Dose: 210 mg (20 mg/kg) | Volume: 10,5 mL da suspensão de 20 mg/mL | Frequência: 1x/dia, por 4 dias",
-      "receita": "1) Rifampicina 20 mg/mL, suspensão oral //    Dar 10,5 mL por via oral, em jejum, 1 vez ao dia por 4 dias."
+      "cartao": "Alvo: 210 mg (20 mg/kg, máximo de 600 mg) | Volume: 10,5 mL (210 mg) da suspensão de 20 mg/mL, com seringa oral graduada | Frequência: 1 vez ao dia por 4 dias",
+      "receita": "1) Rifampicina 20 mg/mL, suspensão oral //    Agitar bem. Dar 10,5 mL (210 mg) da suspensão de 20 mg/mL com seringa oral graduada por via oral, em jejum, 1 vez ao dia por 4 dias."
      },
      "10 kg, 12 m": {
-      "cartao": "Dose: 200 mg (20 mg/kg) | Volume: 10 mL da suspensão de 20 mg/mL | Frequência: 1x/dia, por 4 dias",
-      "receita": "1) Rifampicina 20 mg/mL, suspensão oral //    Dar 10 mL por via oral, em jejum, 1 vez ao dia por 4 dias."
+      "cartao": "Alvo: 200 mg (20 mg/kg, máximo de 600 mg) | Volume: 10 mL (200 mg) da suspensão de 20 mg/mL, com seringa oral graduada | Frequência: 1 vez ao dia por 4 dias",
+      "receita": "1) Rifampicina 20 mg/mL, suspensão oral //    Agitar bem. Dar 10 mL (200 mg) da suspensão de 20 mg/mL com seringa oral graduada por via oral, em jejum, 1 vez ao dia por 4 dias."
      },
      "20 kg, 72 m": {
-      "cartao": "Dose: 400 mg (20 mg/kg) | Volume: 20 mL da suspensão de 20 mg/mL | Frequência: 1x/dia, por 4 dias",
-      "receita": "1) Rifampicina 20 mg/mL, suspensão oral //    Dar 20 mL por via oral, em jejum, 1 vez ao dia por 4 dias."
+      "cartao": "Alvo: 400 mg (20 mg/kg, máximo de 600 mg) | Volume: 20 mL (400 mg) da suspensão de 20 mg/mL, com seringa oral graduada | Frequência: 1 vez ao dia por 4 dias",
+      "receita": "1) Rifampicina 20 mg/mL, suspensão oral //    Agitar bem. Dar 20 mL (400 mg) da suspensão de 20 mg/mL com seringa oral graduada por via oral, em jejum, 1 vez ao dia por 4 dias."
      },
      "30 kg, 100 m": {
-      "cartao": "Dose: 600 mg (20 mg/kg) | Volume: 30 mL da suspensão de 20 mg/mL (ou 2 cápsulas de 300 mg) | Frequência: 1x/dia, por 4 dias",
-      "receita": "1) Rifampicina 20 mg/mL, suspensão oral //    Dar 30 mL (ou 2 cápsulas de 300 mg) por via oral, em jejum, 1 vez ao dia por 4 dias."
+      "cartao": "Alvo: 600 mg (20 mg/kg, máximo de 600 mg) | Volume: 30 mL (600 mg) da suspensão de 20 mg/mL, com seringa oral graduada | Frequência: 1 vez ao dia por 4 dias",
+      "receita": "1) Rifampicina 20 mg/mL, suspensão oral //    Agitar bem. Dar 30 mL (600 mg) da suspensão de 20 mg/mL com seringa oral graduada por via oral, em jejum, 1 vez ao dia por 4 dias."
      },
      "31 kg, 100 m": {
-      "cartao": "Dose: 600 mg (20 mg/kg) | Volume: 30 mL da suspensão de 20 mg/mL (ou 2 cápsulas de 300 mg) | Frequência: 1x/dia, por 4 dias",
-      "receita": "1) Rifampicina 20 mg/mL, suspensão oral //    Dar 30 mL (ou 2 cápsulas de 300 mg) por via oral, em jejum, 1 vez ao dia por 4 dias."
+      "cartao": "Alvo: 600 mg (20 mg/kg, máximo de 600 mg) | Volume: 30 mL (600 mg) da suspensão de 20 mg/mL, com seringa oral graduada | Frequência: 1 vez ao dia por 4 dias",
+      "receita": "1) Rifampicina 20 mg/mL, suspensão oral //    Agitar bem. Dar 30 mL (600 mg) da suspensão de 20 mg/mL com seringa oral graduada por via oral, em jejum, 1 vez ao dia por 4 dias."
      },
      "60 kg, 144 m": {
-      "cartao": "Dose: 600 mg (20 mg/kg) | Volume: 30 mL da suspensão de 20 mg/mL (ou 2 cápsulas de 300 mg) | Frequência: 1x/dia, por 4 dias",
-      "receita": "1) Rifampicina 20 mg/mL, suspensão oral //    Dar 30 mL (ou 2 cápsulas de 300 mg) por via oral, em jejum, 1 vez ao dia por 4 dias."
+      "cartao": "Alvo: 600 mg (20 mg/kg, máximo de 600 mg) | Volume: 30 mL (600 mg) da suspensão de 20 mg/mL, com seringa oral graduada | Frequência: 1 vez ao dia por 4 dias",
+      "receita": "1) Rifampicina 20 mg/mL, suspensão oral //    Agitar bem. Dar 30 mL (600 mg) da suspensão de 20 mg/mL com seringa oral graduada por via oral, em jejum, 1 vez ao dia por 4 dias."
      },
      "61 kg, 150 m": {
-      "cartao": "Dose: 600 mg (20 mg/kg) | Volume: 30 mL da suspensão de 20 mg/mL (ou 2 cápsulas de 300 mg) | Frequência: 1x/dia, por 4 dias",
-      "receita": "1) Rifampicina 20 mg/mL, suspensão oral //    Dar 30 mL (ou 2 cápsulas de 300 mg) por via oral, em jejum, 1 vez ao dia por 4 dias."
+      "cartao": "Alvo: 600 mg (20 mg/kg, máximo de 600 mg) | Volume: 30 mL (600 mg) da suspensão de 20 mg/mL, com seringa oral graduada | Frequência: 1 vez ao dia por 4 dias",
+      "receita": "1) Rifampicina 20 mg/mL, suspensão oral //    Agitar bem. Dar 30 mL (600 mg) da suspensão de 20 mg/mL com seringa oral graduada por via oral, em jejum, 1 vez ao dia por 4 dias."
      },
      "70 kg, 180 m": {
-      "cartao": "Dose: 600 mg (20 mg/kg) | Volume: 30 mL da suspensão de 20 mg/mL (ou 2 cápsulas de 300 mg) | Frequência: 1x/dia, por 4 dias",
-      "receita": "1) Rifampicina 20 mg/mL, suspensão oral //    Dar 30 mL (ou 2 cápsulas de 300 mg) por via oral, em jejum, 1 vez ao dia por 4 dias."
+      "cartao": "Alvo: 600 mg (20 mg/kg, máximo de 600 mg) | Volume: 30 mL (600 mg) da suspensão de 20 mg/mL, com seringa oral graduada | Frequência: 1 vez ao dia por 4 dias",
+      "receita": "1) Rifampicina 20 mg/mL, suspensão oral //    Agitar bem. Dar 30 mL (600 mg) da suspensão de 20 mg/mL com seringa oral graduada por via oral, em jejum, 1 vez ao dia por 4 dias."
      },
      "20 kg, sem idade": {
-      "cartao": "Dose: 400 mg (20 mg/kg; 10 mg/kg se < 1 mês) | Volume: 20 mL da suspensão de 20 mg/mL | Frequência: 1x/dia, por 4 dias",
-      "receita": "1) Rifampicina 20 mg/mL, suspensão oral //    [dose para 1 mês ou mais; abaixo de 1 mês, metade] Dar 20 mL por via oral, em jejum, 1 vez ao dia por 4 dias."
+      "cartao": "Idade: Informe a idade para calcular.",
+      "receita": "1) Rifampicina 20 mg/mL, suspensão oral //    [informe a idade para conferir o esquema]"
      }
     }
    ]
@@ -258,64 +258,64 @@
    "via": "IV",
    "idadeMin": 1,
    "tags": [],
-   "apres": "Frasco 1 g + 10 mL de AD (≈ 94 mg/mL)",
+   "apres": "Kefazol IV 1 g com 10 mL de água para injetáveis, cerca de 94 mg/mL antes da diluição",
    "aps": [
     {
      "3 kg, 0 m": {
-      "cartao": "Dose: 25 – 100 mg | Volume: 0,27 – 1,1 mL | Frequência: 8/8 h | Se 6/6 h: 18,8 – 75 mg por dose (0,2 – 0,8 mL) | Total/dia (8/8 h): 75 – 300 mg",
+      "cartao": "Apresentação: Fora da faixa deste esquema.",
       "conduta": []
      },
      "3 kg, 1 m": {
-      "cartao": "Dose: 25 – 100 mg | Volume: 0,27 – 1,1 mL | Frequência: 8/8 h | Se 6/6 h: 18,8 – 75 mg por dose (0,2 – 0,8 mL) | Total/dia (8/8 h): 75 – 300 mg",
+      "cartao": "Dose: 25 – 100 mg | Aspirar: 0,266 – 1,0638 mL | IV · menor dose: 25 mg, completar com SF 0,9% até 1,6667 mL finais (15 mg/mL), infundir em pelo menos 30 min | IV · maior dose: 100 mg, completar com SF 0,9% até 6,6667 mL finais (15 mg/mL), infundir em pelo menos 30 min | Frequência: 8/8 h | Se 6/6 h: 18,75 – 75 mg por dose (0,1995 – 0,7979 mL), se IV completar com SF 0,9% até 1,25 – 5 mL finais, infundir em 30 min | Total/dia (8/8 h): 75 – 300 mg",
       "conduta": [
-       "CEFAZOLINA 25 MG (0,27 ML DA SOLUÇÃO DE 94 MG/ML) IV, 8/8 H",
-       "CEFAZOLINA 100 MG (1,1 ML DA SOLUÇÃO DE 94 MG/ML) IV, 8/8 H"
+       "CEFAZOLINA 25 MG (0,266 ML DA SOLUÇÃO DE 94 MG/ML) IV, 8/8 H — COMPLETAR COM SF 0,9% ATÉ 1,6667 ML FINAIS (15 MG/ML), INFUNDIR EM PELO MENOS 30 MIN",
+       "CEFAZOLINA 100 MG (1,0638 ML DA SOLUÇÃO DE 94 MG/ML) IV, 8/8 H — COMPLETAR COM SF 0,9% ATÉ 6,6667 ML FINAIS (15 MG/ML), INFUNDIR EM PELO MENOS 30 MIN"
       ]
      },
      "12 kg, 12 m": {
-      "cartao": "Dose: 100 – 400 mg | Volume: 1,1 – 4,3 mL | Frequência: 8/8 h | Se 6/6 h: 75 – 300 mg por dose (0,8 – 3,2 mL) | Total/dia (8/8 h): 300 – 1.200 mg",
+      "cartao": "Dose: 100 – 400 mg | Aspirar: 1,0638 – 4,2553 mL | IV · menor dose: 100 mg, completar com SF 0,9% até 6,6667 mL finais (15 mg/mL), infundir em pelo menos 30 min | IV · maior dose: 400 mg, completar com SF 0,9% até 26,6667 mL finais (15 mg/mL), infundir em pelo menos 30 min | Frequência: 8/8 h | Se 6/6 h: 75 – 300 mg por dose (0,7979 – 3,1915 mL), se IV completar com SF 0,9% até 5 – 20 mL finais, infundir em 30 min | Total/dia (8/8 h): 300 – 1.200 mg",
       "conduta": [
-       "CEFAZOLINA 100 MG (1,1 ML DA SOLUÇÃO DE 94 MG/ML) IV, 8/8 H",
-       "CEFAZOLINA 400 MG (4,3 ML DA SOLUÇÃO DE 94 MG/ML) IV, 8/8 H"
+       "CEFAZOLINA 100 MG (1,0638 ML DA SOLUÇÃO DE 94 MG/ML) IV, 8/8 H — COMPLETAR COM SF 0,9% ATÉ 6,6667 ML FINAIS (15 MG/ML), INFUNDIR EM PELO MENOS 30 MIN",
+       "CEFAZOLINA 400 MG (4,2553 ML DA SOLUÇÃO DE 94 MG/ML) IV, 8/8 H — COMPLETAR COM SF 0,9% ATÉ 26,6667 ML FINAIS (15 MG/ML), INFUNDIR EM PELO MENOS 30 MIN"
       ]
      },
      "20 kg, 72 m": {
-      "cartao": "Dose: 167 – 667 mg | Volume: 1,8 – 7,1 mL | Frequência: 8/8 h | Se 6/6 h: 125 – 500 mg por dose (1,3 – 5,3 mL) | Total/dia (8/8 h): 500 – 2.000 mg",
+      "cartao": "Dose: 166,6667 – 666,6667 mg | Aspirar: 1,773 – 7,0922 mL | IV · menor dose: 166,6667 mg, completar com SF 0,9% até 11,1111 mL finais (15 mg/mL), infundir em pelo menos 30 min | IV · maior dose: 666,6667 mg, completar com SF 0,9% até 44,4444 mL finais (15 mg/mL), infundir em pelo menos 30 min | Frequência: 8/8 h | Se 6/6 h: 125 – 500 mg por dose (1,3298 – 5,3191 mL), se IV completar com SF 0,9% até 8,3333 – 33,3333 mL finais, infundir em 30 min | Total/dia (8/8 h): 500 – 2.000 mg",
       "conduta": [
-       "CEFAZOLINA 167 MG (1,8 ML DA SOLUÇÃO DE 94 MG/ML) IV, 8/8 H",
-       "CEFAZOLINA 667 MG (7,1 ML DA SOLUÇÃO DE 94 MG/ML) IV, 8/8 H"
+       "CEFAZOLINA 166,6667 MG (1,773 ML DA SOLUÇÃO DE 94 MG/ML) IV, 8/8 H — COMPLETAR COM SF 0,9% ATÉ 11,1111 ML FINAIS (15 MG/ML), INFUNDIR EM PELO MENOS 30 MIN",
+       "CEFAZOLINA 666,6667 MG (7,0922 ML DA SOLUÇÃO DE 94 MG/ML) IV, 8/8 H — COMPLETAR COM SF 0,9% ATÉ 44,4444 ML FINAIS (15 MG/ML), INFUNDIR EM PELO MENOS 30 MIN"
       ]
      },
      "60 kg, 144 m": {
-      "cartao": "Dose: 500 – 2.000 mg | Volume: 5,3 – 21,3 mL | Frequência: 8/8 h | Se 6/6 h: 375 – 1.500 mg por dose (4 – 16 mL) | Total/dia (8/8 h): 1.500 – 6.000 mg",
+      "cartao": "Dose: 500 – 2.000 mg | Aspirar: 5,3191 – 21,2766 mL | IV · menor dose: 500 mg, completar com SF 0,9% até 33,3333 mL finais (15 mg/mL), infundir em pelo menos 30 min | IV · maior dose: 2.000 mg, Preparo com 2 frascos de 1.000 mg. Aspirar só o volume calculado. completar com SF 0,9% até 133,3333 mL finais (15 mg/mL), infundir em pelo menos 30 min | Frequência: 8/8 h | Se 6/6 h: 375 – 1.500 mg por dose (3,9894 – 15,9574 mL), se IV completar com SF 0,9% até 25 – 100 mL finais, infundir em 30 min | Total/dia (8/8 h): 1.500 – 6.000 mg",
       "conduta": [
-       "CEFAZOLINA 500 MG (5,3 ML DA SOLUÇÃO DE 94 MG/ML) IV, 8/8 H",
-       "CEFAZOLINA 2.000 MG (21,3 ML DA SOLUÇÃO DE 94 MG/ML) IV, 8/8 H"
+       "CEFAZOLINA 500 MG (5,3191 ML DA SOLUÇÃO DE 94 MG/ML) IV, 8/8 H — COMPLETAR COM SF 0,9% ATÉ 33,3333 ML FINAIS (15 MG/ML), INFUNDIR EM PELO MENOS 30 MIN",
+       "CEFAZOLINA 2.000 MG (21,2766 ML DA SOLUÇÃO DE 94 MG/ML) IV, 8/8 H — PREPARO COM 2 FRASCOS DE 1.000 MG. ASPIRAR SÓ O VOLUME CALCULADO. COMPLETAR COM SF 0,9% ATÉ 133,3333 ML FINAIS (15 MG/ML), INFUNDIR EM PELO MENOS 30 MIN"
       ]
      },
      "61 kg, 150 m": {
-      "cartao": "Dose: 508 – 2.000 mg | Volume: 5,4 – 21,3 mL | Frequência: 8/8 h | Se 6/6 h: 381 – 1.500 mg por dose (4,1 – 16 mL) | Total/dia (8/8 h): 1.525 – 6.000 mg",
+      "cartao": "Dose: 508,3333 – 2.000 mg | Aspirar: 5,4078 – 21,2766 mL | IV · menor dose: 508,3333 mg, completar com SF 0,9% até 33,8889 mL finais (15 mg/mL), infundir em pelo menos 30 min | IV · maior dose: 2.000 mg, Preparo com 2 frascos de 1.000 mg. Aspirar só o volume calculado. completar com SF 0,9% até 133,3333 mL finais (15 mg/mL), infundir em pelo menos 30 min | Frequência: 8/8 h | Se 6/6 h: 381,25 – 1.500 mg por dose (4,0559 – 15,9574 mL), se IV completar com SF 0,9% até 25,4167 – 100 mL finais, infundir em 30 min | Total/dia (8/8 h): 1.525 – 6.000 mg",
       "conduta": [
-       "CEFAZOLINA 508 MG (5,4 ML DA SOLUÇÃO DE 94 MG/ML) IV, 8/8 H",
-       "CEFAZOLINA 2.000 MG (21,3 ML DA SOLUÇÃO DE 94 MG/ML) IV, 8/8 H"
+       "CEFAZOLINA 508,3333 MG (5,4078 ML DA SOLUÇÃO DE 94 MG/ML) IV, 8/8 H — COMPLETAR COM SF 0,9% ATÉ 33,8889 ML FINAIS (15 MG/ML), INFUNDIR EM PELO MENOS 30 MIN",
+       "CEFAZOLINA 2.000 MG (21,2766 ML DA SOLUÇÃO DE 94 MG/ML) IV, 8/8 H — PREPARO COM 2 FRASCOS DE 1.000 MG. ASPIRAR SÓ O VOLUME CALCULADO. COMPLETAR COM SF 0,9% ATÉ 133,3333 ML FINAIS (15 MG/ML), INFUNDIR EM PELO MENOS 30 MIN"
       ]
      },
      "70 kg, 180 m": {
-      "cartao": "Dose: 583 – 2.000 mg | Volume: 6,2 – 21,3 mL | Frequência: 8/8 h | Se 6/6 h: 438 – 1.500 mg por dose (4,7 – 16 mL) | Total/dia (8/8 h): 1.750 – 6.000 mg",
+      "cartao": "Dose: 583,3333 – 2.000 mg | Aspirar: 6,2057 – 21,2766 mL | IV · menor dose: 583,3333 mg, completar com SF 0,9% até 38,8889 mL finais (15 mg/mL), infundir em pelo menos 30 min | IV · maior dose: 2.000 mg, Preparo com 2 frascos de 1.000 mg. Aspirar só o volume calculado. completar com SF 0,9% até 133,3333 mL finais (15 mg/mL), infundir em pelo menos 30 min | Frequência: 8/8 h | Se 6/6 h: 437,5 – 1.500 mg por dose (4,6543 – 15,9574 mL), se IV completar com SF 0,9% até 29,1667 – 100 mL finais, infundir em 30 min | Total/dia (8/8 h): 1.750 – 6.000 mg",
       "conduta": [
-       "CEFAZOLINA 583 MG (6,2 ML DA SOLUÇÃO DE 94 MG/ML) IV, 8/8 H",
-       "CEFAZOLINA 2.000 MG (21,3 ML DA SOLUÇÃO DE 94 MG/ML) IV, 8/8 H"
+       "CEFAZOLINA 583,3333 MG (6,2057 ML DA SOLUÇÃO DE 94 MG/ML) IV, 8/8 H — COMPLETAR COM SF 0,9% ATÉ 38,8889 ML FINAIS (15 MG/ML), INFUNDIR EM PELO MENOS 30 MIN",
+       "CEFAZOLINA 2.000 MG (21,2766 ML DA SOLUÇÃO DE 94 MG/ML) IV, 8/8 H — PREPARO COM 2 FRASCOS DE 1.000 MG. ASPIRAR SÓ O VOLUME CALCULADO. COMPLETAR COM SF 0,9% ATÉ 133,3333 ML FINAIS (15 MG/ML), INFUNDIR EM PELO MENOS 30 MIN"
       ]
      },
      "150 kg, 200 m": {
-      "cartao": "Dose: 1.250 – 2.000 mg | Volume: 13,3 – 21,3 mL | Frequência: 8/8 h | Se 6/6 h: 938 – 1.500 mg por dose (10 – 16 mL) | Total/dia (8/8 h): 3.750 – 6.000 mg",
+      "cartao": "Dose: 1.250 – 2.000 mg | Aspirar: 13,2979 – 21,2766 mL | IV · menor dose: 1.250 mg, Preparo com 2 frascos de 1.000 mg. Aspirar só o volume calculado. completar com SF 0,9% até 83,3333 mL finais (15 mg/mL), infundir em pelo menos 30 min | IV · maior dose: 2.000 mg, Preparo com 2 frascos de 1.000 mg. Aspirar só o volume calculado. completar com SF 0,9% até 133,3333 mL finais (15 mg/mL), infundir em pelo menos 30 min | Frequência: 8/8 h | Se 6/6 h: 937,5 – 1.500 mg por dose (9,9734 – 15,9574 mL), se IV completar com SF 0,9% até 62,5 – 100 mL finais, infundir em 30 min | Total/dia (8/8 h): 3.750 – 6.000 mg",
       "conduta": [
-       "CEFAZOLINA 1.250 MG (13,3 ML DA SOLUÇÃO DE 94 MG/ML) IV, 8/8 H",
-       "CEFAZOLINA 2.000 MG (21,3 ML DA SOLUÇÃO DE 94 MG/ML) IV, 8/8 H"
+       "CEFAZOLINA 1.250 MG (13,2979 ML DA SOLUÇÃO DE 94 MG/ML) IV, 8/8 H — PREPARO COM 2 FRASCOS DE 1.000 MG. ASPIRAR SÓ O VOLUME CALCULADO. COMPLETAR COM SF 0,9% ATÉ 83,3333 ML FINAIS (15 MG/ML), INFUNDIR EM PELO MENOS 30 MIN",
+       "CEFAZOLINA 2.000 MG (21,2766 ML DA SOLUÇÃO DE 94 MG/ML) IV, 8/8 H — PREPARO COM 2 FRASCOS DE 1.000 MG. ASPIRAR SÓ O VOLUME CALCULADO. COMPLETAR COM SF 0,9% ATÉ 133,3333 ML FINAIS (15 MG/ML), INFUNDIR EM PELO MENOS 30 MIN"
       ]
      },
      "20 kg, sem idade": {
-      "cartao": "Dose: 167 – 667 mg | Volume: 1,8 – 7,1 mL | Frequência: 8/8 h | Se 6/6 h: 125 – 500 mg por dose (1,3 – 5,3 mL) | Total/dia (8/8 h): 500 – 2.000 mg",
+      "cartao": "Dose: 166,6667 – 666,6667 mg | Aspirar: 1,773 – 7,0922 mL | IV · menor dose: 166,6667 mg, completar com SF 0,9% até 11,1111 mL finais (15 mg/mL), infundir em pelo menos 30 min | IV · maior dose: 666,6667 mg, completar com SF 0,9% até 44,4444 mL finais (15 mg/mL), infundir em pelo menos 30 min | Frequência: 8/8 h | Se 6/6 h: 125 – 500 mg por dose (1,3298 – 5,3191 mL), se IV completar com SF 0,9% até 8,3333 – 33,3333 mL finais, infundir em 30 min | Total/dia (8/8 h): 500 – 2.000 mg",
       "conduta": []
      }
     }
@@ -332,105 +332,101 @@
    "aps": [
     {
      "4 kg, 1 m": {
-      "cartao": "Dose: 200 mg | Volume: 2,2 mL | Frequência: 12/12 h",
+      "cartao": "Apresentação: Fora da faixa deste esquema.",
       "conduta": []
      },
      "4 kg, 2 m": {
-      "cartao": "Dose: 200 mg | Volume: 2,2 mL | Frequência: 12/12 h",
+      "cartao": "Dose: 200 mg | Aspirar: 2,2222 mL | Preparo IV: 200 mg, completar com SF 0,9% até 10 mL finais (20 mg/mL), infundir em pelo menos 30 min | Frequência: 12/12 h na infecção usual ou 8/8 h em septicemia, meningite ou neutropenia febril",
       "conduta": [
-       "CEFEPIMA 200 MG (2,2 ML DA SOLUÇÃO DE 90 MG/ML) IV, 12/12 H"
+       "CEFEPIMA 200 MG (2,2222 ML DA SOLUÇÃO DE 90 MG/ML) IV, 12/12 H NA INFECÇÃO USUAL — COMPLETAR COM SF 0,9% ATÉ 10 ML FINAIS (20 MG/ML), INFUNDIR EM PELO MENOS 30 MIN",
+       "CEFEPIMA 200 MG (2,2222 ML DA SOLUÇÃO DE 90 MG/ML) IV, 8/8 H NA SEPTICEMIA, MENINGITE OU NEUTROPENIA FEBRIL — COMPLETAR COM SF 0,9% ATÉ 10 ML FINAIS (20 MG/ML), INFUNDIR EM PELO MENOS 30 MIN"
       ]
      },
      "12 kg, 12 m": {
-      "cartao": "Dose: 600 mg | Volume: 6,7 mL | Frequência: 12/12 h",
+      "cartao": "Dose: 600 mg | Aspirar: 6,6667 mL | Preparo IV: 600 mg, completar com SF 0,9% até 30 mL finais (20 mg/mL), infundir em pelo menos 30 min | Frequência: 12/12 h na infecção usual ou 8/8 h em septicemia, meningite ou neutropenia febril",
       "conduta": [
-       "CEFEPIMA 600 MG (6,7 ML DA SOLUÇÃO DE 90 MG/ML) IV, 12/12 H"
+       "CEFEPIMA 600 MG (6,6667 ML DA SOLUÇÃO DE 90 MG/ML) IV, 12/12 H NA INFECÇÃO USUAL — COMPLETAR COM SF 0,9% ATÉ 30 ML FINAIS (20 MG/ML), INFUNDIR EM PELO MENOS 30 MIN",
+       "CEFEPIMA 600 MG (6,6667 ML DA SOLUÇÃO DE 90 MG/ML) IV, 8/8 H NA SEPTICEMIA, MENINGITE OU NEUTROPENIA FEBRIL — COMPLETAR COM SF 0,9% ATÉ 30 ML FINAIS (20 MG/ML), INFUNDIR EM PELO MENOS 30 MIN"
       ]
      },
      "20 kg, 72 m": {
-      "cartao": "Dose: 1.000 mg | Volume: 11,1 mL | Frequência: 12/12 h",
+      "cartao": "Dose: 1.000 mg | Aspirar: 11,1111 mL | Preparo IV: 1.000 mg, completar com SF 0,9% até 50 mL finais (20 mg/mL), infundir em pelo menos 30 min | Frequência: 12/12 h na infecção usual ou 8/8 h em septicemia, meningite ou neutropenia febril",
       "conduta": [
-       "CEFEPIMA 1.000 MG (11,1 ML DA SOLUÇÃO DE 90 MG/ML) IV, 12/12 H"
+       "CEFEPIMA 1.000 MG (11,1111 ML DA SOLUÇÃO DE 90 MG/ML) IV, 12/12 H NA INFECÇÃO USUAL — COMPLETAR COM SF 0,9% ATÉ 50 ML FINAIS (20 MG/ML), INFUNDIR EM PELO MENOS 30 MIN",
+       "CEFEPIMA 1.000 MG (11,1111 ML DA SOLUÇÃO DE 90 MG/ML) IV, 8/8 H NA SEPTICEMIA, MENINGITE OU NEUTROPENIA FEBRIL — COMPLETAR COM SF 0,9% ATÉ 50 ML FINAIS (20 MG/ML), INFUNDIR EM PELO MENOS 30 MIN"
       ]
      },
      "40 kg, 144 m": {
-      "cartao": "Dose: 2.000 mg | Volume: 22,2 mL | Frequência: 12/12 h",
+      "cartao": "Dose: 2.000 mg | Aspirar: 22,2222 mL | Preparo IV: 2.000 mg, Preparo com 2 frascos de 1.000 mg. Aspirar só o volume calculado. completar com SF 0,9% até 100 mL finais (20 mg/mL), infundir em pelo menos 30 min | Frequência: 12/12 h na infecção usual ou 8/8 h em septicemia, meningite ou neutropenia febril",
       "conduta": [
-       "CEFEPIMA 2.000 MG (22,2 ML DA SOLUÇÃO DE 90 MG/ML) IV, 12/12 H"
+       "CEFEPIMA 2.000 MG (22,2222 ML DA SOLUÇÃO DE 90 MG/ML) IV, 12/12 H NA INFECÇÃO USUAL — PREPARO COM 2 FRASCOS DE 1.000 MG. ASPIRAR SÓ O VOLUME CALCULADO. COMPLETAR COM SF 0,9% ATÉ 100 ML FINAIS (20 MG/ML), INFUNDIR EM PELO MENOS 30 MIN",
+       "CEFEPIMA 2.000 MG (22,2222 ML DA SOLUÇÃO DE 90 MG/ML) IV, 8/8 H NA SEPTICEMIA, MENINGITE OU NEUTROPENIA FEBRIL — PREPARO COM 2 FRASCOS DE 1.000 MG. ASPIRAR SÓ O VOLUME CALCULADO. COMPLETAR COM SF 0,9% ATÉ 100 ML FINAIS (20 MG/ML), INFUNDIR EM PELO MENOS 30 MIN"
       ]
      },
      "41 kg, 150 m": {
-      "cartao": "Dose: 2.000 mg | Volume: 22,2 mL | Frequência: 12/12 h",
-      "conduta": [
-       "CEFEPIMA 2.000 MG (22,2 ML DA SOLUÇÃO DE 90 MG/ML) IV, 12/12 H"
-      ]
+      "cartao": "Apresentação: Mais de 40 kg. A posologia de adulto muda conforme foco, gravidade e função renal. Não extrapolar 50 mg/kg. Manter o perfil pediátrico e individualizar.",
+      "conduta": []
      },
      "60 kg, 180 m": {
-      "cartao": "Dose: 2.000 mg | Volume: 22,2 mL | Frequência: 12/12 h",
-      "conduta": [
-       "CEFEPIMA 2.000 MG (22,2 ML DA SOLUÇÃO DE 90 MG/ML) IV, 12/12 H"
-      ]
+      "cartao": "Apresentação: Mais de 40 kg. A posologia de adulto muda conforme foco, gravidade e função renal. Não extrapolar 50 mg/kg. Manter o perfil pediátrico e individualizar.",
+      "conduta": []
      },
      "150 kg, 200 m": {
-      "cartao": "Dose: 2.000 mg | Volume: 22,2 mL | Frequência: 12/12 h",
-      "conduta": [
-       "CEFEPIMA 2.000 MG (22,2 ML DA SOLUÇÃO DE 90 MG/ML) IV, 12/12 H"
-      ]
+      "cartao": "Apresentação: Mais de 40 kg. A posologia de adulto muda conforme foco, gravidade e função renal. Não extrapolar 50 mg/kg. Manter o perfil pediátrico e individualizar.",
+      "conduta": []
      },
      "20 kg, sem idade": {
-      "cartao": "Dose: 1.000 mg | Volume: 11,1 mL | Frequência: 12/12 h",
+      "cartao": "Dose: 1.000 mg | Aspirar: 11,1111 mL | Preparo IV: 1.000 mg, completar com SF 0,9% até 50 mL finais (20 mg/mL), infundir em pelo menos 30 min | Frequência: 12/12 h na infecção usual ou 8/8 h em septicemia, meningite ou neutropenia febril",
       "conduta": []
      }
     },
     {
      "4 kg, 1 m": {
-      "cartao": "Dose: 200 mg | Volume: 1,3 mL | Frequência: 12/12 h",
+      "cartao": "Apresentação: Fora da faixa deste esquema.",
       "conduta": []
      },
      "4 kg, 2 m": {
-      "cartao": "Dose: 200 mg | Volume: 1,3 mL | Frequência: 12/12 h",
+      "cartao": "Dose: 200 mg | Aspirar: 1,25 mL | Preparo IV: 200 mg, completar com SF 0,9% até 10 mL finais (20 mg/mL), infundir em pelo menos 30 min | Frequência: 12/12 h na infecção usual ou 8/8 h em septicemia, meningite ou neutropenia febril",
       "conduta": [
-       "CEFEPIMA 200 MG (1,3 ML DA SOLUÇÃO DE 160 MG/ML) IV, 12/12 H"
+       "CEFEPIMA 200 MG (1,25 ML DA SOLUÇÃO DE 160 MG/ML) IV, 12/12 H NA INFECÇÃO USUAL — COMPLETAR COM SF 0,9% ATÉ 10 ML FINAIS (20 MG/ML), INFUNDIR EM PELO MENOS 30 MIN",
+       "CEFEPIMA 200 MG (1,25 ML DA SOLUÇÃO DE 160 MG/ML) IV, 8/8 H NA SEPTICEMIA, MENINGITE OU NEUTROPENIA FEBRIL — COMPLETAR COM SF 0,9% ATÉ 10 ML FINAIS (20 MG/ML), INFUNDIR EM PELO MENOS 30 MIN"
       ]
      },
      "12 kg, 12 m": {
-      "cartao": "Dose: 600 mg | Volume: 3,8 mL | Frequência: 12/12 h",
+      "cartao": "Dose: 600 mg | Aspirar: 3,75 mL | Preparo IV: 600 mg, completar com SF 0,9% até 30 mL finais (20 mg/mL), infundir em pelo menos 30 min | Frequência: 12/12 h na infecção usual ou 8/8 h em septicemia, meningite ou neutropenia febril",
       "conduta": [
-       "CEFEPIMA 600 MG (3,8 ML DA SOLUÇÃO DE 160 MG/ML) IV, 12/12 H"
+       "CEFEPIMA 600 MG (3,75 ML DA SOLUÇÃO DE 160 MG/ML) IV, 12/12 H NA INFECÇÃO USUAL — COMPLETAR COM SF 0,9% ATÉ 30 ML FINAIS (20 MG/ML), INFUNDIR EM PELO MENOS 30 MIN",
+       "CEFEPIMA 600 MG (3,75 ML DA SOLUÇÃO DE 160 MG/ML) IV, 8/8 H NA SEPTICEMIA, MENINGITE OU NEUTROPENIA FEBRIL — COMPLETAR COM SF 0,9% ATÉ 30 ML FINAIS (20 MG/ML), INFUNDIR EM PELO MENOS 30 MIN"
       ]
      },
      "20 kg, 72 m": {
-      "cartao": "Dose: 1.000 mg | Volume: 6,3 mL | Frequência: 12/12 h",
+      "cartao": "Dose: 1.000 mg | Aspirar: 6,25 mL | Preparo IV: 1.000 mg, completar com SF 0,9% até 50 mL finais (20 mg/mL), infundir em pelo menos 30 min | Frequência: 12/12 h na infecção usual ou 8/8 h em septicemia, meningite ou neutropenia febril",
       "conduta": [
-       "CEFEPIMA 1.000 MG (6,3 ML DA SOLUÇÃO DE 160 MG/ML) IV, 12/12 H"
+       "CEFEPIMA 1.000 MG (6,25 ML DA SOLUÇÃO DE 160 MG/ML) IV, 12/12 H NA INFECÇÃO USUAL — COMPLETAR COM SF 0,9% ATÉ 50 ML FINAIS (20 MG/ML), INFUNDIR EM PELO MENOS 30 MIN",
+       "CEFEPIMA 1.000 MG (6,25 ML DA SOLUÇÃO DE 160 MG/ML) IV, 8/8 H NA SEPTICEMIA, MENINGITE OU NEUTROPENIA FEBRIL — COMPLETAR COM SF 0,9% ATÉ 50 ML FINAIS (20 MG/ML), INFUNDIR EM PELO MENOS 30 MIN"
       ]
      },
      "40 kg, 144 m": {
-      "cartao": "Dose: 2.000 mg | Volume: 12,5 mL | Frequência: 12/12 h",
+      "cartao": "Dose: 2.000 mg | Aspirar: 12,5 mL | Preparo IV: 2.000 mg, completar com SF 0,9% até 100 mL finais (20 mg/mL), infundir em pelo menos 30 min | Frequência: 12/12 h na infecção usual ou 8/8 h em septicemia, meningite ou neutropenia febril",
       "conduta": [
-       "CEFEPIMA 2.000 MG (12,5 ML DA SOLUÇÃO DE 160 MG/ML) IV, 12/12 H"
+       "CEFEPIMA 2.000 MG (12,5 ML DA SOLUÇÃO DE 160 MG/ML) IV, 12/12 H NA INFECÇÃO USUAL — COMPLETAR COM SF 0,9% ATÉ 100 ML FINAIS (20 MG/ML), INFUNDIR EM PELO MENOS 30 MIN",
+       "CEFEPIMA 2.000 MG (12,5 ML DA SOLUÇÃO DE 160 MG/ML) IV, 8/8 H NA SEPTICEMIA, MENINGITE OU NEUTROPENIA FEBRIL — COMPLETAR COM SF 0,9% ATÉ 100 ML FINAIS (20 MG/ML), INFUNDIR EM PELO MENOS 30 MIN"
       ]
      },
      "41 kg, 150 m": {
-      "cartao": "Dose: 2.000 mg | Volume: 12,5 mL | Frequência: 12/12 h",
-      "conduta": [
-       "CEFEPIMA 2.000 MG (12,5 ML DA SOLUÇÃO DE 160 MG/ML) IV, 12/12 H"
-      ]
+      "cartao": "Apresentação: Mais de 40 kg. A posologia de adulto muda conforme foco, gravidade e função renal. Não extrapolar 50 mg/kg. Manter o perfil pediátrico e individualizar.",
+      "conduta": []
      },
      "60 kg, 180 m": {
-      "cartao": "Dose: 2.000 mg | Volume: 12,5 mL | Frequência: 12/12 h",
-      "conduta": [
-       "CEFEPIMA 2.000 MG (12,5 ML DA SOLUÇÃO DE 160 MG/ML) IV, 12/12 H"
-      ]
+      "cartao": "Apresentação: Mais de 40 kg. A posologia de adulto muda conforme foco, gravidade e função renal. Não extrapolar 50 mg/kg. Manter o perfil pediátrico e individualizar.",
+      "conduta": []
      },
      "150 kg, 200 m": {
-      "cartao": "Dose: 2.000 mg | Volume: 12,5 mL | Frequência: 12/12 h",
-      "conduta": [
-       "CEFEPIMA 2.000 MG (12,5 ML DA SOLUÇÃO DE 160 MG/ML) IV, 12/12 H"
-      ]
+      "cartao": "Apresentação: Mais de 40 kg. A posologia de adulto muda conforme foco, gravidade e função renal. Não extrapolar 50 mg/kg. Manter o perfil pediátrico e individualizar.",
+      "conduta": []
      },
      "20 kg, sem idade": {
-      "cartao": "Dose: 1.000 mg | Volume: 6,3 mL | Frequência: 12/12 h",
+      "cartao": "Dose: 1.000 mg | Aspirar: 6,25 mL | Preparo IV: 1.000 mg, completar com SF 0,9% até 50 mL finais (20 mg/mL), infundir em pelo menos 30 min | Frequência: 12/12 h na infecção usual ou 8/8 h em septicemia, meningite ou neutropenia febril",
       "conduta": []
      }
     }
@@ -439,64 +435,61 @@
   "Ceftazidima": {
    "cat": "Antibióticos IV/IM",
    "via": "IV",
-   "idadeMin": 2,
+   "idadeMin": 3,
    "tags": [],
-   "apres": "Frasco 1 g + 10 mL de AD",
+   "apres": "Fortaz 1 g com 10 mL de água para injetáveis, cerca de 90 mg/mL. Conferir a marca antes de aspirar",
    "aps": [
     {
      "4 kg, 1 m": {
-      "cartao": "Dose: 133 – 200 mg | Frequência: 8/8 h | Total/dia: 400 – 600 mg",
+      "cartao": "Apresentação: Fora da faixa deste esquema.",
       "conduta": []
      },
      "4 kg, 2 m": {
-      "cartao": "Dose: 133 – 200 mg | Frequência: 8/8 h | Total/dia: 400 – 600 mg",
-      "conduta": [
-       "CEFTAZIDIMA 133 MG IV, 8/8 H",
-       "CEFTAZIDIMA 200 MG IV, 8/8 H"
-      ]
+      "cartao": "Apresentação: Fora da faixa deste esquema.",
+      "conduta": []
      },
      "12 kg, 12 m": {
-      "cartao": "Dose: 400 – 600 mg | Frequência: 8/8 h | Total/dia: 1.200 – 1.800 mg",
+      "cartao": "Dose: 400 – 600 mg | Aspirar: 4,4444 – 6,6667 mL | IV · menor dose: 400 mg, completar com SF 0,9% até 20 mL finais (20 mg/mL), infundir em pelo menos 30 min | IV · maior dose: 600 mg, completar com SF 0,9% até 30 mL finais (20 mg/mL), infundir em pelo menos 30 min | Frequência: 8/8 h | Total/dia: 1.200 – 1.800 mg",
       "conduta": [
-       "CEFTAZIDIMA 400 MG IV, 8/8 H",
-       "CEFTAZIDIMA 600 MG IV, 8/8 H"
+       "CEFTAZIDIMA 400 MG (4,4444 ML DA SOLUÇÃO DE 90 MG/ML) IV, 8/8 H — COMPLETAR COM SF 0,9% ATÉ 20 ML FINAIS (20 MG/ML), INFUNDIR EM PELO MENOS 30 MIN",
+       "CEFTAZIDIMA 600 MG (6,6667 ML DA SOLUÇÃO DE 90 MG/ML) IV, 8/8 H — COMPLETAR COM SF 0,9% ATÉ 30 ML FINAIS (20 MG/ML), INFUNDIR EM PELO MENOS 30 MIN"
       ]
      },
      "20 kg, 72 m": {
-      "cartao": "Dose: 667 – 1.000 mg | Frequência: 8/8 h | Total/dia: 2.000 – 3.000 mg",
+      "cartao": "Dose: 666,6667 – 1.000 mg | Aspirar: 7,4074 – 11,1111 mL | IV · menor dose: 666,6667 mg, completar com SF 0,9% até 33,3333 mL finais (20 mg/mL), infundir em pelo menos 30 min | IV · maior dose: 1.000 mg, completar com SF 0,9% até 50 mL finais (20 mg/mL), infundir em pelo menos 30 min | Frequência: 8/8 h | Total/dia: 2.000 – 3.000 mg",
       "conduta": [
-       "CEFTAZIDIMA 667 MG IV, 8/8 H",
-       "CEFTAZIDIMA 1.000 MG IV, 8/8 H"
+       "CEFTAZIDIMA 666,6667 MG (7,4074 ML DA SOLUÇÃO DE 90 MG/ML) IV, 8/8 H — COMPLETAR COM SF 0,9% ATÉ 33,3333 ML FINAIS (20 MG/ML), INFUNDIR EM PELO MENOS 30 MIN",
+       "CEFTAZIDIMA 1.000 MG (11,1111 ML DA SOLUÇÃO DE 90 MG/ML) IV, 8/8 H — COMPLETAR COM SF 0,9% ATÉ 50 ML FINAIS (20 MG/ML), INFUNDIR EM PELO MENOS 30 MIN"
       ]
      },
      "40 kg, 144 m": {
-      "cartao": "Dose: 1.333 – 2.000 mg | Frequência: 8/8 h | Total/dia: 4.000 – 6.000 mg",
+      "cartao": "Dose: 1.333,3333 – 2.000 mg | Aspirar: 14,8148 – 22,2222 mL | IV · menor dose: 1.333,3333 mg, Preparo com 2 frascos de 1.000 mg. Aspirar só o volume calculado. completar com SF 0,9% até 66,6667 mL finais (20 mg/mL), infundir em pelo menos 30 min | IV · maior dose: 2.000 mg, Preparo com 2 frascos de 1.000 mg. Aspirar só o volume calculado. completar com SF 0,9% até 100 mL finais (20 mg/mL), infundir em pelo menos 30 min | Frequência: 8/8 h | Total/dia: 4.000 – 6.000 mg",
       "conduta": [
-       "CEFTAZIDIMA 1.333 MG IV, 8/8 H",
-       "CEFTAZIDIMA 2.000 MG IV, 8/8 H"
+       "CEFTAZIDIMA 1.333,3333 MG (14,8148 ML DA SOLUÇÃO DE 90 MG/ML) IV, 8/8 H — PREPARO COM 2 FRASCOS DE 1.000 MG. ASPIRAR SÓ O VOLUME CALCULADO. COMPLETAR COM SF 0,9% ATÉ 66,6667 ML FINAIS (20 MG/ML), INFUNDIR EM PELO MENOS 30 MIN",
+       "CEFTAZIDIMA 2.000 MG (22,2222 ML DA SOLUÇÃO DE 90 MG/ML) IV, 8/8 H — PREPARO COM 2 FRASCOS DE 1.000 MG. ASPIRAR SÓ O VOLUME CALCULADO. COMPLETAR COM SF 0,9% ATÉ 100 ML FINAIS (20 MG/ML), INFUNDIR EM PELO MENOS 30 MIN"
       ]
      },
      "41 kg, 150 m": {
-      "cartao": "Dose: 1.367 – 2.000 mg | Frequência: 8/8 h | Total/dia: 4.100 – 6.000 mg",
+      "cartao": "Dose: 1.366,6667 – 2.000 mg | Aspirar: 15,1852 – 22,2222 mL | IV · menor dose: 1.366,6667 mg, Preparo com 2 frascos de 1.000 mg. Aspirar só o volume calculado. completar com SF 0,9% até 68,3333 mL finais (20 mg/mL), infundir em pelo menos 30 min | IV · maior dose: 2.000 mg, Preparo com 2 frascos de 1.000 mg. Aspirar só o volume calculado. completar com SF 0,9% até 100 mL finais (20 mg/mL), infundir em pelo menos 30 min | Frequência: 8/8 h | Total/dia: 4.100 – 6.000 mg",
       "conduta": [
-       "CEFTAZIDIMA 1.367 MG IV, 8/8 H",
-       "CEFTAZIDIMA 2.000 MG IV, 8/8 H"
+       "CEFTAZIDIMA 1.366,6667 MG (15,1852 ML DA SOLUÇÃO DE 90 MG/ML) IV, 8/8 H — PREPARO COM 2 FRASCOS DE 1.000 MG. ASPIRAR SÓ O VOLUME CALCULADO. COMPLETAR COM SF 0,9% ATÉ 68,3333 ML FINAIS (20 MG/ML), INFUNDIR EM PELO MENOS 30 MIN",
+       "CEFTAZIDIMA 2.000 MG (22,2222 ML DA SOLUÇÃO DE 90 MG/ML) IV, 8/8 H — PREPARO COM 2 FRASCOS DE 1.000 MG. ASPIRAR SÓ O VOLUME CALCULADO. COMPLETAR COM SF 0,9% ATÉ 100 ML FINAIS (20 MG/ML), INFUNDIR EM PELO MENOS 30 MIN"
       ]
      },
      "60 kg, 180 m": {
-      "cartao": "Dose: 2.000 mg | Frequência: 8/8 h | Total/dia: 6.000 mg",
+      "cartao": "Dose: 2.000 mg | Aspirar: 22,2222 mL | Preparo IV: 2.000 mg, Preparo com 2 frascos de 1.000 mg. Aspirar só o volume calculado. completar com SF 0,9% até 100 mL finais (20 mg/mL), infundir em pelo menos 30 min | Frequência: 8/8 h | Total/dia: 6.000 mg",
       "conduta": [
-       "CEFTAZIDIMA 2.000 MG IV, 8/8 H"
+       "CEFTAZIDIMA 2.000 MG (22,2222 ML DA SOLUÇÃO DE 90 MG/ML) IV, 8/8 H — PREPARO COM 2 FRASCOS DE 1.000 MG. ASPIRAR SÓ O VOLUME CALCULADO. COMPLETAR COM SF 0,9% ATÉ 100 ML FINAIS (20 MG/ML), INFUNDIR EM PELO MENOS 30 MIN"
       ]
      },
      "150 kg, 200 m": {
-      "cartao": "Dose: 2.000 mg | Frequência: 8/8 h | Total/dia: 6.000 mg",
+      "cartao": "Dose: 2.000 mg | Aspirar: 22,2222 mL | Preparo IV: 2.000 mg, Preparo com 2 frascos de 1.000 mg. Aspirar só o volume calculado. completar com SF 0,9% até 100 mL finais (20 mg/mL), infundir em pelo menos 30 min | Frequência: 8/8 h | Total/dia: 6.000 mg",
       "conduta": [
-       "CEFTAZIDIMA 2.000 MG IV, 8/8 H"
+       "CEFTAZIDIMA 2.000 MG (22,2222 ML DA SOLUÇÃO DE 90 MG/ML) IV, 8/8 H — PREPARO COM 2 FRASCOS DE 1.000 MG. ASPIRAR SÓ O VOLUME CALCULADO. COMPLETAR COM SF 0,9% ATÉ 100 ML FINAIS (20 MG/ML), INFUNDIR EM PELO MENOS 30 MIN"
       ]
      },
      "20 kg, sem idade": {
-      "cartao": "Dose: 667 – 1.000 mg | Frequência: 8/8 h | Total/dia: 2.000 – 3.000 mg",
+      "cartao": "Dose: 666,6667 – 1.000 mg | Aspirar: 7,4074 – 11,1111 mL | IV · menor dose: 666,6667 mg, completar com SF 0,9% até 33,3333 mL finais (20 mg/mL), infundir em pelo menos 30 min | IV · maior dose: 1.000 mg, completar com SF 0,9% até 50 mL finais (20 mg/mL), infundir em pelo menos 30 min | Frequência: 8/8 h | Total/dia: 2.000 – 3.000 mg",
       "conduta": []
      }
     }
@@ -509,63 +502,58 @@
    "tags": [
     "Volume calculado para 1 g reconstituído com 10 mL: com os 4 mL do diluente que vem na caixa a solução fica bem mais concentrada"
    ],
-   "apres": "Frasco 1 g + 10 mL de AD (≈ 95 mg/mL)",
+   "apres": "Cetazima 1 g com 4 mL de água para injetáveis, volume final de 4,63 mL (216 mg/mL). Conferir a marca",
    "aps": [
     {
      "3 kg, 0 m": {
-      "cartao": "Dose: 75 – 150 mg | Volume: 0,79 – 1,6 mL | Frequência: 6/6 h | Se 8/8 h: 100 – 200 mg por dose (1,1 – 2,1 mL) | Total/dia (6/6 h): 300 – 600 mg",
+      "cartao": "Apresentação: Fora da faixa deste esquema.",
       "conduta": []
      },
      "3 kg, 1 m": {
-      "cartao": "Dose: 75 – 150 mg | Volume: 0,79 – 1,6 mL | Frequência: 6/6 h | Se 8/8 h: 100 – 200 mg por dose (1,1 – 2,1 mL) | Total/dia (6/6 h): 300 – 600 mg",
+      "cartao": "Dose: 75 – 150 mg | Aspirar: 0,3472 – 0,6944 mL | IV · menor dose: 75 mg, completar com SF 0,9% até 3,75 mL finais (20 mg/mL), infundir em pelo menos 20 min | IV · maior dose: 150 mg, completar com SF 0,9% até 7,5 mL finais (20 mg/mL), infundir em pelo menos 20 min | Frequência: 6/6 h | Total/dia: 300 – 600 mg",
       "conduta": [
-       "CEFOTAXIMA 75 MG (0,79 ML DA SOLUÇÃO DE 95 MG/ML) IV, 6/6 H",
-       "CEFOTAXIMA 150 MG (1,6 ML DA SOLUÇÃO DE 95 MG/ML) IV, 6/6 H"
+       "CEFOTAXIMA 75 MG (0,3472 ML DA SOLUÇÃO DE 216 MG/ML) IV, 6/6 H — COMPLETAR COM SF 0,9% ATÉ 3,75 ML FINAIS (20 MG/ML), INFUNDIR EM PELO MENOS 20 MIN",
+       "CEFOTAXIMA 150 MG (0,6944 ML DA SOLUÇÃO DE 216 MG/ML) IV, 6/6 H — COMPLETAR COM SF 0,9% ATÉ 7,5 ML FINAIS (20 MG/ML), INFUNDIR EM PELO MENOS 20 MIN"
       ]
      },
      "12 kg, 12 m": {
-      "cartao": "Dose: 300 – 600 mg | Volume: 3,2 – 6,3 mL | Frequência: 6/6 h | Se 8/8 h: 400 – 800 mg por dose (4,2 – 8,4 mL) | Total/dia (6/6 h): 1.200 – 2.400 mg",
+      "cartao": "Dose: 300 – 600 mg | Aspirar: 1,3889 – 2,7778 mL | IV · menor dose: 300 mg, completar com SF 0,9% até 15 mL finais (20 mg/mL), infundir em pelo menos 20 min | IV · maior dose: 600 mg, completar com SF 0,9% até 30 mL finais (20 mg/mL), infundir em pelo menos 20 min | Frequência: 6/6 h | Total/dia: 1.200 – 2.400 mg",
       "conduta": [
-       "CEFOTAXIMA 300 MG (3,2 ML DA SOLUÇÃO DE 95 MG/ML) IV, 6/6 H",
-       "CEFOTAXIMA 600 MG (6,3 ML DA SOLUÇÃO DE 95 MG/ML) IV, 6/6 H"
+       "CEFOTAXIMA 300 MG (1,3889 ML DA SOLUÇÃO DE 216 MG/ML) IV, 6/6 H — COMPLETAR COM SF 0,9% ATÉ 15 ML FINAIS (20 MG/ML), INFUNDIR EM PELO MENOS 20 MIN",
+       "CEFOTAXIMA 600 MG (2,7778 ML DA SOLUÇÃO DE 216 MG/ML) IV, 6/6 H — COMPLETAR COM SF 0,9% ATÉ 30 ML FINAIS (20 MG/ML), INFUNDIR EM PELO MENOS 20 MIN"
       ]
      },
      "20 kg, 72 m": {
-      "cartao": "Dose: 500 – 1.000 mg | Volume: 5,3 – 10,5 mL | Frequência: 6/6 h | Se 8/8 h: 667 – 1.333 mg por dose (7 – 14 mL) | Total/dia (6/6 h): 2.000 – 4.000 mg",
+      "cartao": "Dose: 500 – 1.000 mg | Aspirar: 2,3148 – 4,6296 mL | IV · menor dose: 500 mg, completar com SF 0,9% até 25 mL finais (20 mg/mL), infundir em pelo menos 20 min | IV · maior dose: 1.000 mg, completar com SF 0,9% até 50 mL finais (20 mg/mL), infundir em pelo menos 20 min | Frequência: 6/6 h | Total/dia: 2.000 – 4.000 mg",
       "conduta": [
-       "CEFOTAXIMA 500 MG (5,3 ML DA SOLUÇÃO DE 95 MG/ML) IV, 6/6 H",
-       "CEFOTAXIMA 1.000 MG (10,5 ML DA SOLUÇÃO DE 95 MG/ML) IV, 6/6 H"
+       "CEFOTAXIMA 500 MG (2,3148 ML DA SOLUÇÃO DE 216 MG/ML) IV, 6/6 H — COMPLETAR COM SF 0,9% ATÉ 25 ML FINAIS (20 MG/ML), INFUNDIR EM PELO MENOS 20 MIN",
+       "CEFOTAXIMA 1.000 MG (4,6296 ML DA SOLUÇÃO DE 216 MG/ML) IV, 6/6 H — COMPLETAR COM SF 0,9% ATÉ 50 ML FINAIS (20 MG/ML), INFUNDIR EM PELO MENOS 20 MIN"
       ]
      },
      "40 kg, 144 m": {
-      "cartao": "Dose: 1.000 – 2.000 mg | Volume: 10,5 – 21,1 mL | Frequência: 6/6 h | Se 8/8 h: 1.333 – 2.000 mg por dose (14 – 21,1 mL) | Total/dia (6/6 h): 4.000 – 8.000 mg",
+      "cartao": "Dose: 1.000 – 2.000 mg | Aspirar: 4,6296 – 9,2593 mL | IV · menor dose: 1.000 mg, completar com SF 0,9% até 50 mL finais (20 mg/mL), infundir em pelo menos 20 min | IV · maior dose: 2.000 mg, Preparo com 2 frascos de 1.000 mg. Aspirar só o volume calculado. completar com SF 0,9% até 100 mL finais (20 mg/mL), infundir em pelo menos 20 min | Frequência: 6/6 h | Total/dia: 4.000 – 8.000 mg",
       "conduta": [
-       "CEFOTAXIMA 1.000 MG (10,5 ML DA SOLUÇÃO DE 95 MG/ML) IV, 6/6 H",
-       "CEFOTAXIMA 2.000 MG (21,1 ML DA SOLUÇÃO DE 95 MG/ML) IV, 6/6 H"
+       "CEFOTAXIMA 1.000 MG (4,6296 ML DA SOLUÇÃO DE 216 MG/ML) IV, 6/6 H — COMPLETAR COM SF 0,9% ATÉ 50 ML FINAIS (20 MG/ML), INFUNDIR EM PELO MENOS 20 MIN",
+       "CEFOTAXIMA 2.000 MG (9,2593 ML DA SOLUÇÃO DE 216 MG/ML) IV, 6/6 H — PREPARO COM 2 FRASCOS DE 1.000 MG. ASPIRAR SÓ O VOLUME CALCULADO. COMPLETAR COM SF 0,9% ATÉ 100 ML FINAIS (20 MG/ML), INFUNDIR EM PELO MENOS 20 MIN"
       ]
      },
      "41 kg, 150 m": {
-      "cartao": "Dose: 1.025 – 2.000 mg | Volume: 10,8 – 21,1 mL | Frequência: 6/6 h | Se 8/8 h: 1.367 – 2.000 mg por dose (14,4 – 21,1 mL) | Total/dia (6/6 h): 4.100 – 8.000 mg",
+      "cartao": "Dose: 1.025 – 2.000 mg | Aspirar: 4,7454 – 9,2593 mL | IV · menor dose: 1.025 mg, Preparo com 2 frascos de 1.000 mg. Aspirar só o volume calculado. completar com SF 0,9% até 51,25 mL finais (20 mg/mL), infundir em pelo menos 20 min | IV · maior dose: 2.000 mg, Preparo com 2 frascos de 1.000 mg. Aspirar só o volume calculado. completar com SF 0,9% até 100 mL finais (20 mg/mL), infundir em pelo menos 20 min | Frequência: 6/6 h | Total/dia: 4.100 – 8.000 mg",
       "conduta": [
-       "CEFOTAXIMA 1.025 MG (10,8 ML DA SOLUÇÃO DE 95 MG/ML) IV, 6/6 H",
-       "CEFOTAXIMA 2.000 MG (21,1 ML DA SOLUÇÃO DE 95 MG/ML) IV, 6/6 H"
+       "CEFOTAXIMA 1.025 MG (4,7454 ML DA SOLUÇÃO DE 216 MG/ML) IV, 6/6 H — PREPARO COM 2 FRASCOS DE 1.000 MG. ASPIRAR SÓ O VOLUME CALCULADO. COMPLETAR COM SF 0,9% ATÉ 51,25 ML FINAIS (20 MG/ML), INFUNDIR EM PELO MENOS 20 MIN",
+       "CEFOTAXIMA 2.000 MG (9,2593 ML DA SOLUÇÃO DE 216 MG/ML) IV, 6/6 H — PREPARO COM 2 FRASCOS DE 1.000 MG. ASPIRAR SÓ O VOLUME CALCULADO. COMPLETAR COM SF 0,9% ATÉ 100 ML FINAIS (20 MG/ML), INFUNDIR EM PELO MENOS 20 MIN"
       ]
      },
      "70 kg, 180 m": {
-      "cartao": "Dose: 1.750 – 2.000 mg | Volume: 18,4 – 21,1 mL | Frequência: 6/6 h | Se 8/8 h: 2.000 mg por dose (21,1 mL) | Total/dia (6/6 h): 7.000 – 8.000 mg",
-      "conduta": [
-       "CEFOTAXIMA 1.750 MG (18,4 ML DA SOLUÇÃO DE 95 MG/ML) IV, 6/6 H",
-       "CEFOTAXIMA 2.000 MG (21,1 ML DA SOLUÇÃO DE 95 MG/ML) IV, 6/6 H"
-      ]
+      "cartao": "Apresentação: Cetazima a partir de 50 kg ou dos 13 anos. Conferir a posologia de adulto conforme foco e gravidade. Manter o perfil pediátrico e individualizar.",
+      "conduta": []
      },
      "150 kg, 200 m": {
-      "cartao": "Dose: 2.000 mg | Volume: 21,1 mL | Frequência: 6/6 h | Se 8/8 h: 2.000 mg por dose (21,1 mL) | Total/dia (6/6 h): 8.000 mg",
-      "conduta": [
-       "CEFOTAXIMA 2.000 MG (21,1 ML DA SOLUÇÃO DE 95 MG/ML) IV, 6/6 H"
-      ]
+      "cartao": "Apresentação: Cetazima a partir de 50 kg ou dos 13 anos. Conferir a posologia de adulto conforme foco e gravidade. Manter o perfil pediátrico e individualizar.",
+      "conduta": []
      },
      "20 kg, sem idade": {
-      "cartao": "Dose: 500 – 1.000 mg | Volume: 5,3 – 10,5 mL | Frequência: 6/6 h | Se 8/8 h: 667 – 1.333 mg por dose (7 – 14 mL) | Total/dia (6/6 h): 2.000 – 4.000 mg",
+      "cartao": "Dose: 500 – 1.000 mg | Aspirar: 2,3148 – 4,6296 mL | IV · menor dose: 500 mg, completar com SF 0,9% até 25 mL finais (20 mg/mL), infundir em pelo menos 20 min | IV · maior dose: 1.000 mg, completar com SF 0,9% até 50 mL finais (20 mg/mL), infundir em pelo menos 20 min | Frequência: 6/6 h | Total/dia: 2.000 – 4.000 mg",
       "conduta": []
      }
     }
@@ -579,72 +567,72 @@
     "Máximo de 10 mg/min e de 5 mg/mL. Mínimo de 60 min por dose, 75 min para 750 mg. Nunca em bólus",
     "Abaixo de 3 meses: só 10 mg/kg (informe a idade)"
    ],
-   "apres": "Novamicin 500 mg + 10 mL de água para injetáveis (≈ 50 mg/mL). Diluir antes de infundir",
+   "apres": "Novamicin 500 mg com 10 mL de água para injetáveis. Concentração nominal de 50 mg/mL, conferir volume final da marca e diluir antes de infundir",
    "aps": [
     {
      "3 kg, 0 m": {
-      "cartao": "Dose: 30 mg | Volume: 0,6 mL | Frequência: 6/6 h",
+      "cartao": "Apresentação: Fora da faixa deste esquema.",
       "conduta": []
      },
      "3 kg, 1 m": {
-      "cartao": "Dose: 30 mg | Volume: 0,6 mL | Frequência: 6/6 h",
+      "cartao": "Dose: 30 mg | Aspirar: 0,6 mL | Esquema usual: 30 mg, completar com SF 0,9% até 6 mL finais (5 mg/mL), infundir em pelo menos 60 min, máximo de 10 mg/min, acompanhar AUC e função renal | Frequência: 6/6 h",
       "conduta": [
-       "VANCOMICINA 30 MG (0,6 ML DA SOLUÇÃO DE 50 MG/ML) IV, 6/6 H — DILUIR A NO MÁXIMO 5 MG/ML E INFUNDIR EM PELO MENOS 60 MIN"
+       "VANCOMICINA 30 MG (0,6 ML DA SOLUÇÃO DE 50 MG/ML) IV, 6/6 H — ESQUEMA USUAL, COMPLETAR COM SF 0,9% ATÉ 6 ML FINAIS (5 MG/ML), INFUNDIR EM PELO MENOS 60 MIN, MÁXIMO DE 10 MG/MIN, ACOMPANHAR AUC E FUNÇÃO RENAL"
       ]
      },
      "5 kg, 2.9 m": {
-      "cartao": "Dose: 50 mg | Volume: 1 mL | Frequência: 6/6 h",
+      "cartao": "Dose: 50 mg | Aspirar: 1 mL | Esquema usual: 50 mg, completar com SF 0,9% até 10 mL finais (5 mg/mL), infundir em pelo menos 60 min, máximo de 10 mg/min, acompanhar AUC e função renal | Frequência: 6/6 h",
       "conduta": [
-       "VANCOMICINA 50 MG (1 ML DA SOLUÇÃO DE 50 MG/ML) IV, 6/6 H — DILUIR A NO MÁXIMO 5 MG/ML E INFUNDIR EM PELO MENOS 60 MIN"
+       "VANCOMICINA 50 MG (1 ML DA SOLUÇÃO DE 50 MG/ML) IV, 6/6 H — ESQUEMA USUAL, COMPLETAR COM SF 0,9% ATÉ 10 ML FINAIS (5 MG/ML), INFUNDIR EM PELO MENOS 60 MIN, MÁXIMO DE 10 MG/MIN, ACOMPANHAR AUC E FUNÇÃO RENAL"
       ]
      },
      "5 kg, 3 m": {
-      "cartao": "Dose: 50 – 75 mg | Volume: 1 – 1,5 mL | Frequência: 6/6 h",
+      "cartao": "Dose: 50 – 75 mg | Aspirar: 1 – 1,5 mL | Esquema usual: 50 mg, completar com SF 0,9% até 10 mL finais (5 mg/mL), infundir em pelo menos 60 min, máximo de 10 mg/min, acompanhar AUC e função renal | MRSA invasivo a partir de 3 meses: 75 mg, completar com SF 0,9% até 15 mL finais (5 mg/mL), infundir em pelo menos 60 min, máximo de 10 mg/min, acompanhar AUC e função renal | Frequência: 6/6 h",
       "conduta": [
-       "VANCOMICINA 50 MG (1 ML DA SOLUÇÃO DE 50 MG/ML) IV, 6/6 H — DILUIR A NO MÁXIMO 5 MG/ML E INFUNDIR EM PELO MENOS 60 MIN",
-       "VANCOMICINA 75 MG (1,5 ML DA SOLUÇÃO DE 50 MG/ML) IV, 6/6 H — DILUIR A NO MÁXIMO 5 MG/ML E INFUNDIR EM PELO MENOS 60 MIN"
+       "VANCOMICINA 50 MG (1 ML DA SOLUÇÃO DE 50 MG/ML) IV, 6/6 H — ESQUEMA USUAL, COMPLETAR COM SF 0,9% ATÉ 10 ML FINAIS (5 MG/ML), INFUNDIR EM PELO MENOS 60 MIN, MÁXIMO DE 10 MG/MIN, ACOMPANHAR AUC E FUNÇÃO RENAL",
+       "VANCOMICINA 75 MG (1,5 ML DA SOLUÇÃO DE 50 MG/ML) IV, 6/6 H — MRSA INVASIVO A PARTIR DE 3 MESES, COMPLETAR COM SF 0,9% ATÉ 15 ML FINAIS (5 MG/ML), INFUNDIR EM PELO MENOS 60 MIN, MÁXIMO DE 10 MG/MIN, ACOMPANHAR AUC E FUNÇÃO RENAL"
       ]
      },
      "40 kg, sem idade": {
-      "cartao": "Dose: 400 – 600 mg | Volume: 8 – 12 mL | Frequência: 6/6 h",
+      "cartao": "Dose: 400 – 600 mg | Aspirar: 8 – 12 mL | Esquema usual: 400 mg, completar com SF 0,9% até 80 mL finais (5 mg/mL), infundir em pelo menos 60 min, máximo de 10 mg/min, acompanhar AUC e função renal | MRSA invasivo a partir de 3 meses: 600 mg, Preparo com 2 frascos de 500 mg. Aspirar só o volume calculado. completar com SF 0,9% até 120 mL finais (5 mg/mL), infundir em pelo menos 60 min, máximo de 10 mg/min, acompanhar AUC e função renal | Frequência: 6/6 h",
       "conduta": []
      },
      "12 kg, 12 m": {
-      "cartao": "Dose: 120 – 180 mg | Volume: 2,4 – 3,6 mL | Frequência: 6/6 h",
+      "cartao": "Dose: 120 – 180 mg | Aspirar: 2,4 – 3,6 mL | Esquema usual: 120 mg, completar com SF 0,9% até 24 mL finais (5 mg/mL), infundir em pelo menos 60 min, máximo de 10 mg/min, acompanhar AUC e função renal | MRSA invasivo a partir de 3 meses: 180 mg, completar com SF 0,9% até 36 mL finais (5 mg/mL), infundir em pelo menos 60 min, máximo de 10 mg/min, acompanhar AUC e função renal | Frequência: 6/6 h",
       "conduta": [
-       "VANCOMICINA 120 MG (2,4 ML DA SOLUÇÃO DE 50 MG/ML) IV, 6/6 H — DILUIR A NO MÁXIMO 5 MG/ML E INFUNDIR EM PELO MENOS 60 MIN",
-       "VANCOMICINA 180 MG (3,6 ML DA SOLUÇÃO DE 50 MG/ML) IV, 6/6 H — DILUIR A NO MÁXIMO 5 MG/ML E INFUNDIR EM PELO MENOS 60 MIN"
+       "VANCOMICINA 120 MG (2,4 ML DA SOLUÇÃO DE 50 MG/ML) IV, 6/6 H — ESQUEMA USUAL, COMPLETAR COM SF 0,9% ATÉ 24 ML FINAIS (5 MG/ML), INFUNDIR EM PELO MENOS 60 MIN, MÁXIMO DE 10 MG/MIN, ACOMPANHAR AUC E FUNÇÃO RENAL",
+       "VANCOMICINA 180 MG (3,6 ML DA SOLUÇÃO DE 50 MG/ML) IV, 6/6 H — MRSA INVASIVO A PARTIR DE 3 MESES, COMPLETAR COM SF 0,9% ATÉ 36 ML FINAIS (5 MG/ML), INFUNDIR EM PELO MENOS 60 MIN, MÁXIMO DE 10 MG/MIN, ACOMPANHAR AUC E FUNÇÃO RENAL"
       ]
      },
      "20 kg, 72 m": {
-      "cartao": "Dose: 200 – 300 mg | Volume: 4 – 6 mL | Frequência: 6/6 h",
+      "cartao": "Dose: 200 – 300 mg | Aspirar: 4 – 6 mL | Esquema usual: 200 mg, completar com SF 0,9% até 40 mL finais (5 mg/mL), infundir em pelo menos 60 min, máximo de 10 mg/min, acompanhar AUC e função renal | MRSA invasivo a partir de 3 meses: 300 mg, completar com SF 0,9% até 60 mL finais (5 mg/mL), infundir em pelo menos 60 min, máximo de 10 mg/min, acompanhar AUC e função renal | Frequência: 6/6 h",
       "conduta": [
-       "VANCOMICINA 200 MG (4 ML DA SOLUÇÃO DE 50 MG/ML) IV, 6/6 H — DILUIR A NO MÁXIMO 5 MG/ML E INFUNDIR EM PELO MENOS 60 MIN",
-       "VANCOMICINA 300 MG (6 ML DA SOLUÇÃO DE 50 MG/ML) IV, 6/6 H — DILUIR A NO MÁXIMO 5 MG/ML E INFUNDIR EM PELO MENOS 60 MIN"
+       "VANCOMICINA 200 MG (4 ML DA SOLUÇÃO DE 50 MG/ML) IV, 6/6 H — ESQUEMA USUAL, COMPLETAR COM SF 0,9% ATÉ 40 ML FINAIS (5 MG/ML), INFUNDIR EM PELO MENOS 60 MIN, MÁXIMO DE 10 MG/MIN, ACOMPANHAR AUC E FUNÇÃO RENAL",
+       "VANCOMICINA 300 MG (6 ML DA SOLUÇÃO DE 50 MG/ML) IV, 6/6 H — MRSA INVASIVO A PARTIR DE 3 MESES, COMPLETAR COM SF 0,9% ATÉ 60 ML FINAIS (5 MG/ML), INFUNDIR EM PELO MENOS 60 MIN, MÁXIMO DE 10 MG/MIN, ACOMPANHAR AUC E FUNÇÃO RENAL"
       ]
      },
      "50 kg, 144 m": {
-      "cartao": "Dose: 500 – 750 mg | Volume: 10 – 15 mL | Frequência: 6/6 h",
+      "cartao": "Dose: 500 – 750 mg | Aspirar: 10 – 15 mL | Esquema usual: 500 mg, completar com SF 0,9% até 100 mL finais (5 mg/mL), infundir em pelo menos 60 min, máximo de 10 mg/min, acompanhar AUC e função renal | MRSA invasivo a partir de 3 meses: 750 mg, Preparo com 2 frascos de 500 mg. Aspirar só o volume calculado. completar com SF 0,9% até 150 mL finais (5 mg/mL), infundir em pelo menos 75 min, máximo de 10 mg/min, acompanhar AUC e função renal | Frequência: 6/6 h",
       "conduta": [
-       "VANCOMICINA 500 MG (10 ML DA SOLUÇÃO DE 50 MG/ML) IV, 6/6 H — DILUIR A NO MÁXIMO 5 MG/ML E INFUNDIR EM PELO MENOS 60 MIN",
-       "VANCOMICINA 750 MG (15 ML DA SOLUÇÃO DE 50 MG/ML) IV, 6/6 H — DILUIR A NO MÁXIMO 5 MG/ML E INFUNDIR EM PELO MENOS 75 MIN"
+       "VANCOMICINA 500 MG (10 ML DA SOLUÇÃO DE 50 MG/ML) IV, 6/6 H — ESQUEMA USUAL, COMPLETAR COM SF 0,9% ATÉ 100 ML FINAIS (5 MG/ML), INFUNDIR EM PELO MENOS 60 MIN, MÁXIMO DE 10 MG/MIN, ACOMPANHAR AUC E FUNÇÃO RENAL",
+       "VANCOMICINA 750 MG (15 ML DA SOLUÇÃO DE 50 MG/ML) IV, 6/6 H — MRSA INVASIVO A PARTIR DE 3 MESES, PREPARO COM 2 FRASCOS DE 500 MG. ASPIRAR SÓ O VOLUME CALCULADO. COMPLETAR COM SF 0,9% ATÉ 150 ML FINAIS (5 MG/ML), INFUNDIR EM PELO MENOS 75 MIN, MÁXIMO DE 10 MG/MIN, ACOMPANHAR AUC E FUNÇÃO RENAL"
       ]
      },
      "51 kg, 150 m": {
-      "cartao": "Dose: 510 – 750 mg | Volume: 10,2 – 15 mL | Frequência: 6/6 h",
+      "cartao": "Dose: 510 – 750 mg | Aspirar: 10,2 – 15 mL | Esquema usual: 510 mg, Preparo com 2 frascos de 500 mg. Aspirar só o volume calculado. completar com SF 0,9% até 102 mL finais (5 mg/mL), infundir em pelo menos 60 min, máximo de 10 mg/min, acompanhar AUC e função renal | MRSA invasivo a partir de 3 meses: 750 mg, Preparo com 2 frascos de 500 mg. Aspirar só o volume calculado. completar com SF 0,9% até 150 mL finais (5 mg/mL), infundir em pelo menos 75 min, máximo de 10 mg/min, acompanhar AUC e função renal | Frequência: 6/6 h",
       "conduta": [
-       "VANCOMICINA 510 MG (10,2 ML DA SOLUÇÃO DE 50 MG/ML) IV, 6/6 H — DILUIR A NO MÁXIMO 5 MG/ML E INFUNDIR EM PELO MENOS 60 MIN",
-       "VANCOMICINA 750 MG (15 ML DA SOLUÇÃO DE 50 MG/ML) IV, 6/6 H — DILUIR A NO MÁXIMO 5 MG/ML E INFUNDIR EM PELO MENOS 75 MIN"
+       "VANCOMICINA 510 MG (10,2 ML DA SOLUÇÃO DE 50 MG/ML) IV, 6/6 H — ESQUEMA USUAL, PREPARO COM 2 FRASCOS DE 500 MG. ASPIRAR SÓ O VOLUME CALCULADO. COMPLETAR COM SF 0,9% ATÉ 102 ML FINAIS (5 MG/ML), INFUNDIR EM PELO MENOS 60 MIN, MÁXIMO DE 10 MG/MIN, ACOMPANHAR AUC E FUNÇÃO RENAL",
+       "VANCOMICINA 750 MG (15 ML DA SOLUÇÃO DE 50 MG/ML) IV, 6/6 H — MRSA INVASIVO A PARTIR DE 3 MESES, PREPARO COM 2 FRASCOS DE 500 MG. ASPIRAR SÓ O VOLUME CALCULADO. COMPLETAR COM SF 0,9% ATÉ 150 ML FINAIS (5 MG/ML), INFUNDIR EM PELO MENOS 75 MIN, MÁXIMO DE 10 MG/MIN, ACOMPANHAR AUC E FUNÇÃO RENAL"
       ]
      },
      "150 kg, 200 m": {
-      "cartao": "Dose: 750 mg | Volume: 15 mL | Frequência: 6/6 h",
+      "cartao": "Dose: 750 mg | Aspirar: 15 mL | MRSA invasivo a partir de 3 meses: 750 mg, Preparo com 2 frascos de 500 mg. Aspirar só o volume calculado. completar com SF 0,9% até 150 mL finais (5 mg/mL), infundir em pelo menos 75 min, máximo de 10 mg/min, acompanhar AUC e função renal | Frequência: 6/6 h",
       "conduta": [
-       "VANCOMICINA 750 MG (15 ML DA SOLUÇÃO DE 50 MG/ML) IV, 6/6 H — DILUIR A NO MÁXIMO 5 MG/ML E INFUNDIR EM PELO MENOS 75 MIN"
+       "VANCOMICINA 750 MG (15 ML DA SOLUÇÃO DE 50 MG/ML) IV, 6/6 H — MRSA INVASIVO A PARTIR DE 3 MESES, PREPARO COM 2 FRASCOS DE 500 MG. ASPIRAR SÓ O VOLUME CALCULADO. COMPLETAR COM SF 0,9% ATÉ 150 ML FINAIS (5 MG/ML), INFUNDIR EM PELO MENOS 75 MIN, MÁXIMO DE 10 MG/MIN, ACOMPANHAR AUC E FUNÇÃO RENAL"
       ]
      },
      "20 kg, sem idade": {
-      "cartao": "Dose: 200 – 300 mg | Volume: 4 – 6 mL | Frequência: 6/6 h",
+      "cartao": "Dose: 200 – 300 mg | Aspirar: 4 – 6 mL | Esquema usual: 200 mg, completar com SF 0,9% até 40 mL finais (5 mg/mL), infundir em pelo menos 60 min, máximo de 10 mg/min, acompanhar AUC e função renal | MRSA invasivo a partir de 3 meses: 300 mg, completar com SF 0,9% até 60 mL finais (5 mg/mL), infundir em pelo menos 60 min, máximo de 10 mg/min, acompanhar AUC e função renal | Frequência: 6/6 h",
       "conduta": []
      }
     }
@@ -659,52 +647,47 @@
    "aps": [
     {
      "5 kg, 2 m": {
-      "cartao": "Dose: 50 – 100 mg | Volume: 1 – 2 mL | Frequência: 8/8 h",
+      "cartao": "Apresentação: Fora da faixa deste esquema.",
       "conduta": []
      },
      "5 kg, 3 m": {
-      "cartao": "Dose: 50 – 100 mg | Volume: 1 – 2 mL | Frequência: 8/8 h",
+      "cartao": "Dose: 50 – 100 mg | Aspirar: 1 – 2 mL | IV · menor dose: 50 mg, completar com SF 0,9% até 5 mL finais (10 mg/mL), infundir em pelo menos 30 min, ver função renal e uso de valproato | IV · maior dose: 100 mg, completar com SF 0,9% até 10 mL finais (10 mg/mL), infundir em pelo menos 30 min, ver função renal e uso de valproato | Frequência: 8/8 h",
       "conduta": [
-       "MEROPENEM 50 MG (1 ML DA SOLUÇÃO DE 50 MG/ML) IV, 8/8 H",
-       "MEROPENEM 100 MG (2 ML DA SOLUÇÃO DE 50 MG/ML) IV, 8/8 H"
+       "MEROPENEM 50 MG (1 ML DA SOLUÇÃO DE 50 MG/ML) IV, 8/8 H — COMPLETAR COM SF 0,9% ATÉ 5 ML FINAIS (10 MG/ML), INFUNDIR EM PELO MENOS 30 MIN, VER FUNÇÃO RENAL E USO DE VALPROATO",
+       "MEROPENEM 100 MG (2 ML DA SOLUÇÃO DE 50 MG/ML) IV, 8/8 H — COMPLETAR COM SF 0,9% ATÉ 10 ML FINAIS (10 MG/ML), INFUNDIR EM PELO MENOS 30 MIN, VER FUNÇÃO RENAL E USO DE VALPROATO"
       ]
      },
      "12 kg, 12 m": {
-      "cartao": "Dose: 120 – 240 mg | Volume: 2,4 – 4,8 mL | Frequência: 8/8 h",
+      "cartao": "Dose: 120 – 240 mg | Aspirar: 2,4 – 4,8 mL | IV · menor dose: 120 mg, completar com SF 0,9% até 12 mL finais (10 mg/mL), infundir em pelo menos 30 min, ver função renal e uso de valproato | IV · maior dose: 240 mg, completar com SF 0,9% até 24 mL finais (10 mg/mL), infundir em pelo menos 30 min, ver função renal e uso de valproato | Frequência: 8/8 h",
       "conduta": [
-       "MEROPENEM 120 MG (2,4 ML DA SOLUÇÃO DE 50 MG/ML) IV, 8/8 H",
-       "MEROPENEM 240 MG (4,8 ML DA SOLUÇÃO DE 50 MG/ML) IV, 8/8 H"
+       "MEROPENEM 120 MG (2,4 ML DA SOLUÇÃO DE 50 MG/ML) IV, 8/8 H — COMPLETAR COM SF 0,9% ATÉ 12 ML FINAIS (10 MG/ML), INFUNDIR EM PELO MENOS 30 MIN, VER FUNÇÃO RENAL E USO DE VALPROATO",
+       "MEROPENEM 240 MG (4,8 ML DA SOLUÇÃO DE 50 MG/ML) IV, 8/8 H — COMPLETAR COM SF 0,9% ATÉ 24 ML FINAIS (10 MG/ML), INFUNDIR EM PELO MENOS 30 MIN, VER FUNÇÃO RENAL E USO DE VALPROATO"
       ]
      },
      "20 kg, 72 m": {
-      "cartao": "Dose: 200 – 400 mg | Volume: 4 – 8 mL | Frequência: 8/8 h",
+      "cartao": "Dose: 200 – 400 mg | Aspirar: 4 – 8 mL | IV · menor dose: 200 mg, completar com SF 0,9% até 20 mL finais (10 mg/mL), infundir em pelo menos 30 min, ver função renal e uso de valproato | IV · maior dose: 400 mg, completar com SF 0,9% até 40 mL finais (10 mg/mL), infundir em pelo menos 30 min, ver função renal e uso de valproato | Frequência: 8/8 h",
       "conduta": [
-       "MEROPENEM 200 MG (4 ML DA SOLUÇÃO DE 50 MG/ML) IV, 8/8 H",
-       "MEROPENEM 400 MG (8 ML DA SOLUÇÃO DE 50 MG/ML) IV, 8/8 H"
+       "MEROPENEM 200 MG (4 ML DA SOLUÇÃO DE 50 MG/ML) IV, 8/8 H — COMPLETAR COM SF 0,9% ATÉ 20 ML FINAIS (10 MG/ML), INFUNDIR EM PELO MENOS 30 MIN, VER FUNÇÃO RENAL E USO DE VALPROATO",
+       "MEROPENEM 400 MG (8 ML DA SOLUÇÃO DE 50 MG/ML) IV, 8/8 H — COMPLETAR COM SF 0,9% ATÉ 40 ML FINAIS (10 MG/ML), INFUNDIR EM PELO MENOS 30 MIN, VER FUNÇÃO RENAL E USO DE VALPROATO"
       ]
      },
      "50 kg, 144 m": {
-      "cartao": "Dose: 500 – 1.000 mg | Volume: 10 – 20 mL | Frequência: 8/8 h",
+      "cartao": "Dose: 500 – 1.000 mg | Aspirar: 10 – 20 mL | IV · menor dose: 500 mg, completar com SF 0,9% até 50 mL finais (10 mg/mL), infundir em pelo menos 30 min, ver função renal e uso de valproato | IV · maior dose: 1.000 mg, Preparo com 2 frascos de 500 mg ou 1 frasco de 1.000 mg. Aspirar só o volume calculado. completar com SF 0,9% até 100 mL finais (10 mg/mL), infundir em pelo menos 30 min, ver função renal e uso de valproato | Frequência: 8/8 h",
       "conduta": [
-       "MEROPENEM 500 MG (10 ML DA SOLUÇÃO DE 50 MG/ML) IV, 8/8 H",
-       "MEROPENEM 1.000 MG (20 ML DA SOLUÇÃO DE 50 MG/ML) IV, 8/8 H"
+       "MEROPENEM 500 MG (10 ML DA SOLUÇÃO DE 50 MG/ML) IV, 8/8 H — COMPLETAR COM SF 0,9% ATÉ 50 ML FINAIS (10 MG/ML), INFUNDIR EM PELO MENOS 30 MIN, VER FUNÇÃO RENAL E USO DE VALPROATO",
+       "MEROPENEM 1.000 MG (20 ML DA SOLUÇÃO DE 50 MG/ML) IV, 8/8 H — PREPARO COM 2 FRASCOS DE 500 MG OU 1 FRASCO DE 1.000 MG. ASPIRAR SÓ O VOLUME CALCULADO. COMPLETAR COM SF 0,9% ATÉ 100 ML FINAIS (10 MG/ML), INFUNDIR EM PELO MENOS 30 MIN, VER FUNÇÃO RENAL E USO DE VALPROATO"
       ]
      },
      "51 kg, 150 m": {
-      "cartao": "Dose: 510 – 1.000 mg | Volume: 10,2 – 20 mL | Frequência: 8/8 h",
-      "conduta": [
-       "MEROPENEM 510 MG (10,2 ML DA SOLUÇÃO DE 50 MG/ML) IV, 8/8 H",
-       "MEROPENEM 1.000 MG (20 ML DA SOLUÇÃO DE 50 MG/ML) IV, 8/8 H"
-      ]
+      "cartao": "Apresentação: Meronem acima de 50 kg ou a partir dos 13 anos. Conferir a posologia de adulto para a indicação e função renal. Manter o perfil pediátrico e individualizar.",
+      "conduta": []
      },
      "150 kg, 200 m": {
-      "cartao": "Dose: 1.000 mg | Volume: 20 mL | Frequência: 8/8 h",
-      "conduta": [
-       "MEROPENEM 1.000 MG (20 ML DA SOLUÇÃO DE 50 MG/ML) IV, 8/8 H"
-      ]
+      "cartao": "Apresentação: Meronem acima de 50 kg ou a partir dos 13 anos. Conferir a posologia de adulto para a indicação e função renal. Manter o perfil pediátrico e individualizar.",
+      "conduta": []
      },
      "20 kg, sem idade": {
-      "cartao": "Dose: 200 – 400 mg | Volume: 4 – 8 mL | Frequência: 8/8 h",
+      "cartao": "Dose: 200 – 400 mg | Aspirar: 4 – 8 mL | IV · menor dose: 200 mg, completar com SF 0,9% até 20 mL finais (10 mg/mL), infundir em pelo menos 30 min, ver função renal e uso de valproato | IV · maior dose: 400 mg, completar com SF 0,9% até 40 mL finais (10 mg/mL), infundir em pelo menos 30 min, ver função renal e uso de valproato | Frequência: 8/8 h",
       "conduta": []
      }
     }
@@ -719,53 +702,53 @@
    "aps": [
     {
      "5 kg, 2 m": {
-      "cartao": "Dose: 200 mg | Volume: 4 mL | Frequência: 8/8 h",
+      "cartao": "Apresentação: Fora da faixa deste esquema.",
       "conduta": []
      },
      "5 kg, 3 m": {
-      "cartao": "Dose: 200 mg | Volume: 4 mL | Frequência: 8/8 h",
+      "cartao": "Dose: 200 mg | Aspirar: 4 mL | Preparo IV: 200 mg, completar com SF 0,9% até 20 mL finais (10 mg/mL), infundir em pelo menos 30 min, ver função renal e uso de valproato | Frequência: 8/8 h",
       "conduta": [
-       "MEROPENEM 200 MG (4 ML DA SOLUÇÃO DE 50 MG/ML) IV, 8/8 H"
+       "MEROPENEM 200 MG (4 ML DA SOLUÇÃO DE 50 MG/ML) IV, 8/8 H — COMPLETAR COM SF 0,9% ATÉ 20 ML FINAIS (10 MG/ML), INFUNDIR EM PELO MENOS 30 MIN, VER FUNÇÃO RENAL E USO DE VALPROATO"
       ]
      },
      "12 kg, 12 m": {
-      "cartao": "Dose: 480 mg | Volume: 9,6 mL | Frequência: 8/8 h",
+      "cartao": "Dose: 480 mg | Aspirar: 9,6 mL | Preparo IV: 480 mg, completar com SF 0,9% até 48 mL finais (10 mg/mL), infundir em pelo menos 30 min, ver função renal e uso de valproato | Frequência: 8/8 h",
       "conduta": [
-       "MEROPENEM 480 MG (9,6 ML DA SOLUÇÃO DE 50 MG/ML) IV, 8/8 H"
+       "MEROPENEM 480 MG (9,6 ML DA SOLUÇÃO DE 50 MG/ML) IV, 8/8 H — COMPLETAR COM SF 0,9% ATÉ 48 ML FINAIS (10 MG/ML), INFUNDIR EM PELO MENOS 30 MIN, VER FUNÇÃO RENAL E USO DE VALPROATO"
       ]
      },
      "20 kg, 72 m": {
-      "cartao": "Dose: 800 mg | Volume: 16 mL | Frequência: 8/8 h",
+      "cartao": "Dose: 800 mg | Aspirar: 16 mL | Preparo IV: 800 mg, Preparo com 2 frascos de 500 mg ou 1 frasco de 1.000 mg. Aspirar só o volume calculado. completar com SF 0,9% até 80 mL finais (10 mg/mL), infundir em pelo menos 30 min, ver função renal e uso de valproato | Frequência: 8/8 h",
       "conduta": [
-       "MEROPENEM 800 MG (16 ML DA SOLUÇÃO DE 50 MG/ML) IV, 8/8 H"
+       "MEROPENEM 800 MG (16 ML DA SOLUÇÃO DE 50 MG/ML) IV, 8/8 H — PREPARO COM 2 FRASCOS DE 500 MG OU 1 FRASCO DE 1.000 MG. ASPIRAR SÓ O VOLUME CALCULADO. COMPLETAR COM SF 0,9% ATÉ 80 ML FINAIS (10 MG/ML), INFUNDIR EM PELO MENOS 30 MIN, VER FUNÇÃO RENAL E USO DE VALPROATO"
       ]
      },
      "50 kg, 144 m": {
-      "cartao": "Dose: 2.000 mg | Volume: 40 mL | Frequência: 8/8 h",
+      "cartao": "Dose: 2.000 mg | Aspirar: 40 mL | Preparo IV: 2.000 mg, Preparo com 4 frascos de 500 mg ou 2 frascos de 1.000 mg. Aspirar só o volume calculado. completar com SF 0,9% até 200 mL finais (10 mg/mL), infundir em pelo menos 30 min, ver função renal e uso de valproato | Frequência: 8/8 h",
       "conduta": [
-       "MEROPENEM 2.000 MG (40 ML DA SOLUÇÃO DE 50 MG/ML) IV, 8/8 H"
+       "MEROPENEM 2.000 MG (40 ML DA SOLUÇÃO DE 50 MG/ML) IV, 8/8 H — PREPARO COM 4 FRASCOS DE 500 MG OU 2 FRASCOS DE 1.000 MG. ASPIRAR SÓ O VOLUME CALCULADO. COMPLETAR COM SF 0,9% ATÉ 200 ML FINAIS (10 MG/ML), INFUNDIR EM PELO MENOS 30 MIN, VER FUNÇÃO RENAL E USO DE VALPROATO"
       ]
      },
      "51 kg, 150 m": {
-      "cartao": "Dose: 2.000 mg | Volume: 40 mL | Frequência: 8/8 h",
+      "cartao": "Dose: 2.000 mg | Aspirar: 40 mL | Preparo IV: 2.000 mg, Preparo com 4 frascos de 500 mg ou 2 frascos de 1.000 mg. Aspirar só o volume calculado. completar com SF 0,9% até 200 mL finais (10 mg/mL), infundir em pelo menos 30 min, ver função renal e uso de valproato | Frequência: 8/8 h",
       "conduta": [
-       "MEROPENEM 2.000 MG (40 ML DA SOLUÇÃO DE 50 MG/ML) IV, 8/8 H"
+       "MEROPENEM 2.000 MG (40 ML DA SOLUÇÃO DE 50 MG/ML) IV, 8/8 H — PREPARO COM 4 FRASCOS DE 500 MG OU 2 FRASCOS DE 1.000 MG. ASPIRAR SÓ O VOLUME CALCULADO. COMPLETAR COM SF 0,9% ATÉ 200 ML FINAIS (10 MG/ML), INFUNDIR EM PELO MENOS 30 MIN, VER FUNÇÃO RENAL E USO DE VALPROATO"
       ]
      },
      "70 kg, 180 m": {
-      "cartao": "Dose: 2.000 mg | Volume: 40 mL | Frequência: 8/8 h",
+      "cartao": "Dose: 2.000 mg | Aspirar: 40 mL | Preparo IV: 2.000 mg, Preparo com 4 frascos de 500 mg ou 2 frascos de 1.000 mg. Aspirar só o volume calculado. completar com SF 0,9% até 200 mL finais (10 mg/mL), infundir em pelo menos 30 min, ver função renal e uso de valproato | Frequência: 8/8 h",
       "conduta": [
-       "MEROPENEM 2.000 MG (40 ML DA SOLUÇÃO DE 50 MG/ML) IV, 8/8 H"
+       "MEROPENEM 2.000 MG (40 ML DA SOLUÇÃO DE 50 MG/ML) IV, 8/8 H — PREPARO COM 4 FRASCOS DE 500 MG OU 2 FRASCOS DE 1.000 MG. ASPIRAR SÓ O VOLUME CALCULADO. COMPLETAR COM SF 0,9% ATÉ 200 ML FINAIS (10 MG/ML), INFUNDIR EM PELO MENOS 30 MIN, VER FUNÇÃO RENAL E USO DE VALPROATO"
       ]
      },
      "150 kg, 200 m": {
-      "cartao": "Dose: 2.000 mg | Volume: 40 mL | Frequência: 8/8 h",
+      "cartao": "Dose: 2.000 mg | Aspirar: 40 mL | Preparo IV: 2.000 mg, Preparo com 4 frascos de 500 mg ou 2 frascos de 1.000 mg. Aspirar só o volume calculado. completar com SF 0,9% até 200 mL finais (10 mg/mL), infundir em pelo menos 30 min, ver função renal e uso de valproato | Frequência: 8/8 h",
       "conduta": [
-       "MEROPENEM 2.000 MG (40 ML DA SOLUÇÃO DE 50 MG/ML) IV, 8/8 H"
+       "MEROPENEM 2.000 MG (40 ML DA SOLUÇÃO DE 50 MG/ML) IV, 8/8 H — PREPARO COM 4 FRASCOS DE 500 MG OU 2 FRASCOS DE 1.000 MG. ASPIRAR SÓ O VOLUME CALCULADO. COMPLETAR COM SF 0,9% ATÉ 200 ML FINAIS (10 MG/ML), INFUNDIR EM PELO MENOS 30 MIN, VER FUNÇÃO RENAL E USO DE VALPROATO"
       ]
      },
      "20 kg, sem idade": {
-      "cartao": "Dose: 800 mg | Volume: 16 mL | Frequência: 8/8 h",
+      "cartao": "Dose: 800 mg | Aspirar: 16 mL | Preparo IV: 800 mg, Preparo com 2 frascos de 500 mg ou 1 frasco de 1.000 mg. Aspirar só o volume calculado. completar com SF 0,9% até 80 mL finais (10 mg/mL), infundir em pelo menos 30 min, ver função renal e uso de valproato | Frequência: 8/8 h",
       "conduta": []
      }
     }
@@ -782,47 +765,41 @@
    "aps": [
     {
      "11 kg, 23 m": {
-      "cartao": "Dose: 1.100 mg | Volume: 6,3 mL | Frequência: 8/8 h",
+      "cartao": "Apresentação: Fora da faixa deste esquema.",
       "conduta": []
      },
      "11 kg, 24 m": {
-      "cartao": "Dose: 1.100 mg | Volume: 6,3 mL | Frequência: 8/8 h",
+      "cartao": "Dose: 1.100 mg | Aspirar: 6,325 mL | Preparo IV: 1.100 mg, completar com SF 0,9% até 27,5 mL finais (40 mg/mL), infundir em pelo menos 30 min, dose e concentração em piperacilina, esquema abdominal | Frequência: 8/8 h",
       "conduta": [
-       "PIPERACILINA + TAZOBACTAM (DOSE EM PIPERACILINA) 1.100 MG (6,3 ML DA SOLUÇÃO DO FRASCO DE 4,5 G RECONSTITUÍDO COM 20 ML) IV, 8/8 H"
+       "PIPERACILINA + TAZOBACTAM (DOSE EM PIPERACILINA) 1.100 MG (6,325 ML DO TAZOCIN 4,5 G RECONSTITUÍDO COM 20 ML, CERCA DE 23 ML FINAIS) IV, 8/8 H — COMPLETAR COM SF 0,9% ATÉ 27,5 ML FINAIS (40 MG/ML), INFUNDIR EM PELO MENOS 30 MIN, DOSE E CONCENTRAÇÃO EM PIPERACILINA, ESQUEMA ABDOMINAL"
       ]
      },
      "20 kg, 72 m": {
-      "cartao": "Dose: 2.000 mg | Volume: 11,5 mL | Frequência: 8/8 h",
+      "cartao": "Dose: 2.000 mg | Aspirar: 11,5 mL | Preparo IV: 2.000 mg, completar com SF 0,9% até 50 mL finais (40 mg/mL), infundir em pelo menos 30 min, dose e concentração em piperacilina, esquema abdominal | Frequência: 8/8 h",
       "conduta": [
-       "PIPERACILINA + TAZOBACTAM (DOSE EM PIPERACILINA) 2.000 MG (11,5 ML DA SOLUÇÃO DO FRASCO DE 4,5 G RECONSTITUÍDO COM 20 ML) IV, 8/8 H"
+       "PIPERACILINA + TAZOBACTAM (DOSE EM PIPERACILINA) 2.000 MG (11,5 ML DO TAZOCIN 4,5 G RECONSTITUÍDO COM 20 ML, CERCA DE 23 ML FINAIS) IV, 8/8 H — COMPLETAR COM SF 0,9% ATÉ 50 ML FINAIS (40 MG/ML), INFUNDIR EM PELO MENOS 30 MIN, DOSE E CONCENTRAÇÃO EM PIPERACILINA, ESQUEMA ABDOMINAL"
       ]
      },
      "40 kg, 144 m": {
-      "cartao": "Dose: 4.000 mg | Volume: 23 mL | Frequência: 8/8 h",
+      "cartao": "Dose: 4.000 mg | Aspirar: 23 mL | Preparo IV: 4.000 mg, completar com SF 0,9% até 100 mL finais (40 mg/mL), infundir em pelo menos 30 min, dose e concentração em piperacilina, esquema abdominal | Frequência: 8/8 h",
       "conduta": [
-       "PIPERACILINA + TAZOBACTAM (DOSE EM PIPERACILINA) 4.000 MG (23 ML DA SOLUÇÃO DO FRASCO DE 4,5 G RECONSTITUÍDO COM 20 ML) IV, 8/8 H"
+       "PIPERACILINA + TAZOBACTAM (DOSE EM PIPERACILINA) 4.000 MG (23 ML DO TAZOCIN 4,5 G RECONSTITUÍDO COM 20 ML, CERCA DE 23 ML FINAIS) IV, 8/8 H — COMPLETAR COM SF 0,9% ATÉ 100 ML FINAIS (40 MG/ML), INFUNDIR EM PELO MENOS 30 MIN, DOSE E CONCENTRAÇÃO EM PIPERACILINA, ESQUEMA ABDOMINAL"
       ]
      },
      "41 kg, 150 m": {
-      "cartao": "Dose: 4.000 mg | Volume: 23 mL | Frequência: 8/8 h",
-      "conduta": [
-       "PIPERACILINA + TAZOBACTAM (DOSE EM PIPERACILINA) 4.000 MG (23 ML DA SOLUÇÃO DO FRASCO DE 4,5 G RECONSTITUÍDO COM 20 ML) IV, 8/8 H"
-      ]
+      "cartao": "Apresentação: Tazocin acima de 40 kg ou a partir dos 13 anos. Confirmar a posologia de adulto, o intervalo e a função renal. Manter o perfil pediátrico e individualizar.",
+      "conduta": []
      },
      "70 kg, 180 m": {
-      "cartao": "Dose: 4.000 mg | Volume: 23 mL | Frequência: 8/8 h",
-      "conduta": [
-       "PIPERACILINA + TAZOBACTAM (DOSE EM PIPERACILINA) 4.000 MG (23 ML DA SOLUÇÃO DO FRASCO DE 4,5 G RECONSTITUÍDO COM 20 ML) IV, 8/8 H"
-      ]
+      "cartao": "Apresentação: Tazocin acima de 40 kg ou a partir dos 13 anos. Confirmar a posologia de adulto, o intervalo e a função renal. Manter o perfil pediátrico e individualizar.",
+      "conduta": []
      },
      "150 kg, 200 m": {
-      "cartao": "Dose: 4.000 mg | Volume: 23 mL | Frequência: 8/8 h",
-      "conduta": [
-       "PIPERACILINA + TAZOBACTAM (DOSE EM PIPERACILINA) 4.000 MG (23 ML DA SOLUÇÃO DO FRASCO DE 4,5 G RECONSTITUÍDO COM 20 ML) IV, 8/8 H"
-      ]
+      "cartao": "Apresentação: Tazocin acima de 40 kg ou a partir dos 13 anos. Confirmar a posologia de adulto, o intervalo e a função renal. Manter o perfil pediátrico e individualizar.",
+      "conduta": []
      },
      "20 kg, sem idade": {
-      "cartao": "Dose: 2.000 mg | Volume: 11,5 mL | Frequência: 8/8 h",
+      "cartao": "Dose: 2.000 mg | Aspirar: 11,5 mL | Preparo IV: 2.000 mg, completar com SF 0,9% até 50 mL finais (40 mg/mL), infundir em pelo menos 30 min, dose e concentração em piperacilina, esquema abdominal | Frequência: 8/8 h",
       "conduta": []
      }
     }
@@ -833,72 +810,68 @@
    "via": "IV",
    "idadeMin": 1,
    "tags": [
-    "Dose escrita como a soma: 150 mg = 100 mg de ampicilina + 50 mg de sulbactam",
-    "Menores de 1 ano: 150 mg/kg/dia (bula); 300 mg/kg/dia só a partir de 1 ano",
-    "Recém-nascido: conta à parte (na 1ª semana de vida, 75 mg/kg/dia de 12/12 h)"
+    "Dose da soma de ampicilina e sulbactam. Não calcular só pela ampicilina",
+    "150 mg/kg/dia na bula brasileira. A opção de 300 mg/kg/dia segue a americana, idade ≥ 1 ano e peso < 40 kg"
    ],
    "apres": "Frasco 1,5 g + 3,2 mL ou 3 g + 6,4 mL de AD (≈ 375 mg/mL da soma)",
    "aps": [
     {
      "3 kg, 0 m": {
-      "cartao": "Dose: 113 mg | Volume: 0,3 mL | Frequência: 6/6 h | Se 8/8 h: 150 mg por dose (0,4 mL) | Total/dia (6/6 h): 450 mg",
+      "cartao": "Apresentação: Fora da faixa deste esquema.",
       "conduta": []
      },
      "3 kg, 1 m": {
-      "cartao": "Dose: 113 mg | Volume: 0,3 mL | Frequência: 6/6 h | Se 8/8 h: 150 mg por dose (0,4 mL) | Total/dia (6/6 h): 450 mg",
+      "cartao": "Dose: 112,5 mg | Aspirar: 0,3 mL | Bula brasileira · soma: 112,5 mg, completar com SF 0,9% até 3,75 mL finais (30 mg/mL), infundir em pelo menos 30 min | Frequência: 6/6 h | Total/dia: 450 mg",
       "conduta": [
-       "AMPICILINA + SULBACTAM 113 MG (0,3 ML DA SOLUÇÃO DE 375 MG/ML) IV, 6/6 H"
+       "AMPICILINA + SULBACTAM (DOSE TOTAL DA ASSOCIAÇÃO) 112,5 MG (0,3 ML DA SOLUÇÃO DE 375 MG/ML) IV, 6/6 H — BULA BRASILEIRA · SOMA, COMPLETAR COM SF 0,9% ATÉ 3,75 ML FINAIS (30 MG/ML), INFUNDIR EM PELO MENOS 30 MIN"
       ]
      },
      "8 kg, 11.9 m": {
-      "cartao": "Dose: 300 mg | Volume: 0,8 mL | Frequência: 6/6 h | Se 8/8 h: 400 mg por dose (1,1 mL) | Total/dia (6/6 h): 1.200 mg",
+      "cartao": "Dose: 300 mg | Aspirar: 0,8 mL | Bula brasileira · soma: 300 mg, completar com SF 0,9% até 10 mL finais (30 mg/mL), infundir em pelo menos 30 min | Frequência: 6/6 h | Total/dia: 1.200 mg",
       "conduta": [
-       "AMPICILINA + SULBACTAM 300 MG (0,8 ML DA SOLUÇÃO DE 375 MG/ML) IV, 6/6 H"
+       "AMPICILINA + SULBACTAM (DOSE TOTAL DA ASSOCIAÇÃO) 300 MG (0,8 ML DA SOLUÇÃO DE 375 MG/ML) IV, 6/6 H — BULA BRASILEIRA · SOMA, COMPLETAR COM SF 0,9% ATÉ 10 ML FINAIS (30 MG/ML), INFUNDIR EM PELO MENOS 30 MIN"
       ]
      },
      "8 kg, 12 m": {
-      "cartao": "Dose: 300 – 600 mg | Volume: 0,8 – 1,6 mL | Frequência: 6/6 h | Se 8/8 h: 400 – 800 mg por dose (1,1 – 2,1 mL) | Total/dia (6/6 h): 1.200 – 2.400 mg",
+      "cartao": "Dose: 300 – 600 mg | Aspirar: 0,8 – 1,6 mL | Bula brasileira · soma: 300 mg, completar com SF 0,9% até 10 mL finais (30 mg/mL), infundir em pelo menos 30 min | Bula americana · soma, idade ≥ 1 ano e peso < 40 kg: 600 mg, completar com SF 0,9% até 20 mL finais (30 mg/mL), infundir em pelo menos 30 min | Frequência: 6/6 h | Total/dia: 1.200 – 2.400 mg",
       "conduta": [
-       "AMPICILINA + SULBACTAM 300 MG (0,8 ML DA SOLUÇÃO DE 375 MG/ML) IV, 6/6 H",
-       "AMPICILINA + SULBACTAM 600 MG (1,6 ML DA SOLUÇÃO DE 375 MG/ML) IV, 6/6 H"
+       "AMPICILINA + SULBACTAM (DOSE TOTAL DA ASSOCIAÇÃO) 300 MG (0,8 ML DA SOLUÇÃO DE 375 MG/ML) IV, 6/6 H — BULA BRASILEIRA · SOMA, COMPLETAR COM SF 0,9% ATÉ 10 ML FINAIS (30 MG/ML), INFUNDIR EM PELO MENOS 30 MIN",
+       "AMPICILINA + SULBACTAM (DOSE TOTAL DA ASSOCIAÇÃO) 600 MG (1,6 ML DA SOLUÇÃO DE 375 MG/ML) IV, 6/6 H — BULA AMERICANA · SOMA, IDADE ≥ 1 ANO E PESO < 40 KG, COMPLETAR COM SF 0,9% ATÉ 20 ML FINAIS (30 MG/ML), INFUNDIR EM PELO MENOS 30 MIN"
       ]
      },
      "20 kg, 72 m": {
-      "cartao": "Dose: 750 – 1.500 mg | Volume: 2 – 4 mL | Frequência: 6/6 h | Se 8/8 h: 1.000 – 2.000 mg por dose (2,7 – 5,3 mL) | Total/dia (6/6 h): 3.000 – 6.000 mg",
+      "cartao": "Dose: 750 – 1.500 mg | Aspirar: 2 – 4 mL | Bula brasileira · soma: 750 mg, completar com SF 0,9% até 25 mL finais (30 mg/mL), infundir em pelo menos 30 min | Bula americana · soma, idade ≥ 1 ano e peso < 40 kg: 1.500 mg, completar com SF 0,9% até 50 mL finais (30 mg/mL), infundir em pelo menos 30 min | Frequência: 6/6 h | Total/dia: 3.000 – 6.000 mg",
       "conduta": [
-       "AMPICILINA + SULBACTAM 750 MG (2 ML DA SOLUÇÃO DE 375 MG/ML) IV, 6/6 H",
-       "AMPICILINA + SULBACTAM 1.500 MG (4 ML DA SOLUÇÃO DE 375 MG/ML) IV, 6/6 H"
+       "AMPICILINA + SULBACTAM (DOSE TOTAL DA ASSOCIAÇÃO) 750 MG (2 ML DA SOLUÇÃO DE 375 MG/ML) IV, 6/6 H — BULA BRASILEIRA · SOMA, COMPLETAR COM SF 0,9% ATÉ 25 ML FINAIS (30 MG/ML), INFUNDIR EM PELO MENOS 30 MIN",
+       "AMPICILINA + SULBACTAM (DOSE TOTAL DA ASSOCIAÇÃO) 1.500 MG (4 ML DA SOLUÇÃO DE 375 MG/ML) IV, 6/6 H — BULA AMERICANA · SOMA, IDADE ≥ 1 ANO E PESO < 40 KG, COMPLETAR COM SF 0,9% ATÉ 50 ML FINAIS (30 MG/ML), INFUNDIR EM PELO MENOS 30 MIN"
       ]
      },
      "40 kg, 144 m": {
-      "cartao": "Dose: 1.500 – 3.000 mg | Volume: 4 – 8 mL | Frequência: 6/6 h | Se 8/8 h: 2.000 – 3.000 mg por dose (5,3 – 8 mL) | Total/dia (6/6 h): 6.000 – 12.000 mg",
+      "cartao": "Dose: 1.500 mg | Aspirar: 4 mL | Bula brasileira · soma: 1.500 mg, completar com SF 0,9% até 50 mL finais (30 mg/mL), infundir em pelo menos 30 min | Frequência: 6/6 h | Total/dia: 6.000 mg",
       "conduta": [
-       "AMPICILINA + SULBACTAM 1.500 MG (4 ML DA SOLUÇÃO DE 375 MG/ML) IV, 6/6 H",
-       "AMPICILINA + SULBACTAM 3.000 MG (8 ML DA SOLUÇÃO DE 375 MG/ML) IV, 6/6 H"
+       "AMPICILINA + SULBACTAM (DOSE TOTAL DA ASSOCIAÇÃO) 1.500 MG (4 ML DA SOLUÇÃO DE 375 MG/ML) IV, 6/6 H — BULA BRASILEIRA · SOMA, COMPLETAR COM SF 0,9% ATÉ 50 ML FINAIS (30 MG/ML), INFUNDIR EM PELO MENOS 30 MIN"
       ]
      },
      "41 kg, 150 m": {
-      "cartao": "Dose: 1.538 – 3.000 mg | Volume: 4,1 – 8 mL | Frequência: 6/6 h | Se 8/8 h: 2.050 – 3.000 mg por dose (5,5 – 8 mL) | Total/dia (6/6 h): 6.150 – 12.000 mg",
+      "cartao": "Dose: 1.537,5 mg | Aspirar: 4,1 mL | Bula brasileira · soma: 1.537,5 mg, Preparo com 2 frascos de 1.500 mg ou 1 frasco de 3.000 mg. Aspirar só o volume calculado. completar com SF 0,9% até 51,25 mL finais (30 mg/mL), infundir em pelo menos 30 min | Frequência: 6/6 h | Total/dia: 6.150 mg",
       "conduta": [
-       "AMPICILINA + SULBACTAM 1.538 MG (4,1 ML DA SOLUÇÃO DE 375 MG/ML) IV, 6/6 H",
-       "AMPICILINA + SULBACTAM 3.000 MG (8 ML DA SOLUÇÃO DE 375 MG/ML) IV, 6/6 H"
+       "AMPICILINA + SULBACTAM (DOSE TOTAL DA ASSOCIAÇÃO) 1.537,5 MG (4,1 ML DA SOLUÇÃO DE 375 MG/ML) IV, 6/6 H — BULA BRASILEIRA · SOMA, PREPARO COM 2 FRASCOS DE 1.500 MG OU 1 FRASCO DE 3.000 MG. ASPIRAR SÓ O VOLUME CALCULADO. COMPLETAR COM SF 0,9% ATÉ 51,25 ML FINAIS (30 MG/ML), INFUNDIR EM PELO MENOS 30 MIN"
       ]
      },
      "70 kg, 180 m": {
-      "cartao": "Dose: 2.625 – 3.000 mg | Volume: 7 – 8 mL | Frequência: 6/6 h | Se 8/8 h: 3.000 mg por dose (8 mL) | Total/dia (6/6 h): 10.500 – 12.000 mg",
+      "cartao": "Dose: 2.625 mg | Aspirar: 7 mL | Bula brasileira · soma: 2.625 mg, Preparo com 2 frascos de 1.500 mg ou 1 frasco de 3.000 mg. Aspirar só o volume calculado. completar com SF 0,9% até 87,5 mL finais (30 mg/mL), infundir em pelo menos 30 min | Frequência: 6/6 h | Total/dia: 10.500 mg",
       "conduta": [
-       "AMPICILINA + SULBACTAM 2.625 MG (7 ML DA SOLUÇÃO DE 375 MG/ML) IV, 6/6 H",
-       "AMPICILINA + SULBACTAM 3.000 MG (8 ML DA SOLUÇÃO DE 375 MG/ML) IV, 6/6 H"
+       "AMPICILINA + SULBACTAM (DOSE TOTAL DA ASSOCIAÇÃO) 2.625 MG (7 ML DA SOLUÇÃO DE 375 MG/ML) IV, 6/6 H — BULA BRASILEIRA · SOMA, PREPARO COM 2 FRASCOS DE 1.500 MG OU 1 FRASCO DE 3.000 MG. ASPIRAR SÓ O VOLUME CALCULADO. COMPLETAR COM SF 0,9% ATÉ 87,5 ML FINAIS (30 MG/ML), INFUNDIR EM PELO MENOS 30 MIN"
       ]
      },
      "150 kg, 200 m": {
-      "cartao": "Dose: 3.000 mg | Volume: 8 mL | Frequência: 6/6 h | Se 8/8 h: 3.000 mg por dose (8 mL) | Total/dia (6/6 h): 12.000 mg",
+      "cartao": "Dose: 3.000 mg | Aspirar: 8 mL | Bula brasileira · soma: 3.000 mg, Preparo com 2 frascos de 1.500 mg ou 1 frasco de 3.000 mg. Aspirar só o volume calculado. completar com SF 0,9% até 100 mL finais (30 mg/mL), infundir em pelo menos 30 min | Frequência: 6/6 h | Total/dia: 12.000 mg",
       "conduta": [
-       "AMPICILINA + SULBACTAM 3.000 MG (8 ML DA SOLUÇÃO DE 375 MG/ML) IV, 6/6 H"
+       "AMPICILINA + SULBACTAM (DOSE TOTAL DA ASSOCIAÇÃO) 3.000 MG (8 ML DA SOLUÇÃO DE 375 MG/ML) IV, 6/6 H — BULA BRASILEIRA · SOMA, PREPARO COM 2 FRASCOS DE 1.500 MG OU 1 FRASCO DE 3.000 MG. ASPIRAR SÓ O VOLUME CALCULADO. COMPLETAR COM SF 0,9% ATÉ 100 ML FINAIS (30 MG/ML), INFUNDIR EM PELO MENOS 30 MIN"
       ]
      },
      "20 kg, sem idade": {
-      "cartao": "Dose: 750 – 1.500 mg | Volume: 2 – 4 mL | Frequência: 6/6 h | Se 8/8 h: 1.000 – 2.000 mg por dose (2,7 – 5,3 mL) | Total/dia (6/6 h): 3.000 – 6.000 mg",
+      "cartao": "Dose: 750 – 1.500 mg | Aspirar: 2 – 4 mL | Bula brasileira · soma: 750 mg, completar com SF 0,9% até 25 mL finais (30 mg/mL), infundir em pelo menos 30 min | Bula americana · soma, idade ≥ 1 ano e peso < 40 kg: 1.500 mg, completar com SF 0,9% até 50 mL finais (30 mg/mL), infundir em pelo menos 30 min | Frequência: 6/6 h | Total/dia: 3.000 – 6.000 mg",
       "conduta": []
      }
     }
@@ -907,7 +880,7 @@
   "Amicacina": {
    "cat": "Antibióticos IV/IM",
    "via": "IV / IM",
-   "idadeMin": null,
+   "idadeMin": 1,
    "tags": [
     "Confira a ampola (50 ou 250 mg/mL); abaixo de 10 kg, usar a de 50 mg/mL"
    ],
@@ -915,104 +888,84 @@
    "aps": [
     {
      "3 kg, 0 m": {
-      "cartao": "Dose: 22,5 mg | Volume: 0,09 mL | Frequência: 12/12 h | Se 8/8 h: 15 mg por dose (0,06 mL) | Total/dia (12/12 h): 45 mg",
-      "conduta": [
-       "AMICACINA 22,5 MG (0,09 ML DA SOLUÇÃO DE 250 MG/ML) IV, 12/12 H",
-       "AMICACINA 22,5 MG (0,09 ML DA SOLUÇÃO DE 250 MG/ML) IM, 12/12 H"
-      ]
+      "cartao": "Apresentação: Fora da faixa deste esquema.",
+      "conduta": []
      },
      "12 kg, 12 m": {
-      "cartao": "Dose: 90 mg | Volume: 0,36 mL | Frequência: 12/12 h | Se 8/8 h: 60 mg por dose (0,24 mL) | Total/dia (12/12 h): 180 mg",
+      "cartao": "Dose: 90 mg | Aspirar: 0,36 mL | IM · 90 mg: sem diluição, conferir volume máximo por sítio | Preparo IV: 90 mg, completar com SF 0,9% até 18 mL finais (5 mg/mL), infundir em pelo menos 60 min, confirmar função renal e nível sérico | Frequência: 12/12 h | Se 8/8 h: 60 mg por dose (0,24 mL), se IV completar com SF 0,9% até 12 mL finais, infundir em 60 min | Total/dia (12/12 h): 180 mg",
       "conduta": [
-       "AMICACINA 90 MG (0,36 ML DA SOLUÇÃO DE 250 MG/ML) IV, 12/12 H",
-       "AMICACINA 90 MG (0,36 ML DA SOLUÇÃO DE 250 MG/ML) IM, 12/12 H"
+       "AMICACINA 90 MG (0,36 ML DA SOLUÇÃO DE 250 MG/ML) IV, 12/12 H — COMPLETAR COM SF 0,9% ATÉ 18 ML FINAIS (5 MG/ML), INFUNDIR EM PELO MENOS 60 MIN, CONFIRMAR FUNÇÃO RENAL E NÍVEL SÉRICO",
+       "AMICACINA 90 MG (0,36 ML DA SOLUÇÃO DE 250 MG/ML) IM, 12/12 H — SEM DILUIÇÃO, CONFERIR VOLUME MÁXIMO POR SÍTIO"
       ]
      },
      "20 kg, 72 m": {
-      "cartao": "Dose: 150 mg | Volume: 0,6 mL | Frequência: 12/12 h | Se 8/8 h: 100 mg por dose (0,4 mL) | Total/dia (12/12 h): 300 mg",
+      "cartao": "Dose: 150 mg | Aspirar: 0,6 mL | IM · 150 mg: sem diluição, conferir volume máximo por sítio | Preparo IV: 150 mg, completar com SF 0,9% até 30 mL finais (5 mg/mL), infundir em pelo menos 60 min, confirmar função renal e nível sérico | Frequência: 12/12 h | Se 8/8 h: 100 mg por dose (0,4 mL), se IV completar com SF 0,9% até 20 mL finais, infundir em 60 min | Total/dia (12/12 h): 300 mg",
       "conduta": [
-       "AMICACINA 150 MG (0,6 ML DA SOLUÇÃO DE 250 MG/ML) IV, 12/12 H",
-       "AMICACINA 150 MG (0,6 ML DA SOLUÇÃO DE 250 MG/ML) IM, 12/12 H"
+       "AMICACINA 150 MG (0,6 ML DA SOLUÇÃO DE 250 MG/ML) IV, 12/12 H — COMPLETAR COM SF 0,9% ATÉ 30 ML FINAIS (5 MG/ML), INFUNDIR EM PELO MENOS 60 MIN, CONFIRMAR FUNÇÃO RENAL E NÍVEL SÉRICO",
+       "AMICACINA 150 MG (0,6 ML DA SOLUÇÃO DE 250 MG/ML) IM, 12/12 H — SEM DILUIÇÃO, CONFERIR VOLUME MÁXIMO POR SÍTIO"
       ]
      },
      "100 kg, 180 m": {
-      "cartao": "Dose: 750 mg | Volume: 3 mL | Frequência: 12/12 h | Se 8/8 h: 500 mg por dose (2 mL) | Total/dia (12/12 h): 1.500 mg",
+      "cartao": "Dose: 750 mg | Aspirar: 3 mL | Preparo IV: 750 mg, Preparo com 2 ampolas de 500 mg. Aspirar só o volume calculado. completar com SF 0,9% até 150 mL finais (5 mg/mL), infundir em pelo menos 60 min, confirmar função renal e nível sérico | Frequência: 12/12 h | Se 8/8 h: 500 mg por dose (2 mL), se IV completar com SF 0,9% até 100 mL finais, infundir em 60 min | Total/dia (12/12 h): 1.500 mg",
       "conduta": [
-       "AMICACINA 750 MG (3 ML DA SOLUÇÃO DE 250 MG/ML) IV, 12/12 H",
-       "AMICACINA 750 MG (3 ML DA SOLUÇÃO DE 250 MG/ML) IM, 12/12 H"
+       "AMICACINA 750 MG (3 ML DA SOLUÇÃO DE 250 MG/ML) IV, 12/12 H — PREPARO COM 2 AMPOLAS DE 500 MG. ASPIRAR SÓ O VOLUME CALCULADO. COMPLETAR COM SF 0,9% ATÉ 150 ML FINAIS (5 MG/ML), INFUNDIR EM PELO MENOS 60 MIN, CONFIRMAR FUNÇÃO RENAL E NÍVEL SÉRICO"
       ]
      },
      "101 kg, 200 m": {
-      "cartao": "Dose: 750 mg | Volume: 3 mL | Frequência: 12/12 h | Se 8/8 h: 500 mg por dose (2 mL) | Total/dia (12/12 h): 1.500 mg",
+      "cartao": "Dose: 750 mg | Aspirar: 3 mL | Preparo IV: 750 mg, Preparo com 2 ampolas de 500 mg. Aspirar só o volume calculado. completar com SF 0,9% até 150 mL finais (5 mg/mL), infundir em pelo menos 60 min, confirmar função renal e nível sérico | Frequência: 12/12 h | Se 8/8 h: 500 mg por dose (2 mL), se IV completar com SF 0,9% até 100 mL finais, infundir em 60 min | Total/dia (12/12 h): 1.500 mg",
       "conduta": [
-       "AMICACINA 750 MG (3 ML DA SOLUÇÃO DE 250 MG/ML) IV, 12/12 H",
-       "AMICACINA 750 MG (3 ML DA SOLUÇÃO DE 250 MG/ML) IM, 12/12 H"
+       "AMICACINA 750 MG (3 ML DA SOLUÇÃO DE 250 MG/ML) IV, 12/12 H — PREPARO COM 2 AMPOLAS DE 500 MG. ASPIRAR SÓ O VOLUME CALCULADO. COMPLETAR COM SF 0,9% ATÉ 150 ML FINAIS (5 MG/ML), INFUNDIR EM PELO MENOS 60 MIN, CONFIRMAR FUNÇÃO RENAL E NÍVEL SÉRICO"
       ]
      },
      "150 kg, 200 m": {
-      "cartao": "Dose: 750 mg | Volume: 3 mL | Frequência: 12/12 h | Se 8/8 h: 500 mg por dose (2 mL) | Total/dia (12/12 h): 1.500 mg",
+      "cartao": "Dose: 750 mg | Aspirar: 3 mL | Preparo IV: 750 mg, Preparo com 2 ampolas de 500 mg. Aspirar só o volume calculado. completar com SF 0,9% até 150 mL finais (5 mg/mL), infundir em pelo menos 60 min, confirmar função renal e nível sérico | Frequência: 12/12 h | Se 8/8 h: 500 mg por dose (2 mL), se IV completar com SF 0,9% até 100 mL finais, infundir em 60 min | Total/dia (12/12 h): 1.500 mg",
       "conduta": [
-       "AMICACINA 750 MG (3 ML DA SOLUÇÃO DE 250 MG/ML) IV, 12/12 H",
-       "AMICACINA 750 MG (3 ML DA SOLUÇÃO DE 250 MG/ML) IM, 12/12 H"
+       "AMICACINA 750 MG (3 ML DA SOLUÇÃO DE 250 MG/ML) IV, 12/12 H — PREPARO COM 2 AMPOLAS DE 500 MG. ASPIRAR SÓ O VOLUME CALCULADO. COMPLETAR COM SF 0,9% ATÉ 150 ML FINAIS (5 MG/ML), INFUNDIR EM PELO MENOS 60 MIN, CONFIRMAR FUNÇÃO RENAL E NÍVEL SÉRICO"
       ]
      },
      "20 kg, sem idade": {
-      "cartao": "Dose: 150 mg | Volume: 0,6 mL | Frequência: 12/12 h | Se 8/8 h: 100 mg por dose (0,4 mL) | Total/dia (12/12 h): 300 mg",
-      "conduta": [
-       "AMICACINA 150 MG (0,6 ML DA SOLUÇÃO DE 250 MG/ML) IV, 12/12 H",
-       "AMICACINA 150 MG (0,6 ML DA SOLUÇÃO DE 250 MG/ML) IM, 12/12 H"
-      ]
+      "cartao": "Dose: 150 mg | Aspirar: 0,6 mL | IM · 150 mg: sem diluição, conferir volume máximo por sítio | Preparo IV: 150 mg, completar com SF 0,9% até 30 mL finais (5 mg/mL), infundir em pelo menos 60 min, confirmar função renal e nível sérico | Frequência: 12/12 h | Se 8/8 h: 100 mg por dose (0,4 mL), se IV completar com SF 0,9% até 20 mL finais, infundir em 60 min | Total/dia (12/12 h): 300 mg",
+      "conduta": []
      }
     },
     {
      "3 kg, 0 m": {
-      "cartao": "Dose: 22,5 mg | Volume: 0,45 mL | Frequência: 12/12 h | Se 8/8 h: 15 mg por dose (0,3 mL) | Total/dia (12/12 h): 45 mg",
-      "conduta": [
-       "AMICACINA 22,5 MG (0,45 ML DA SOLUÇÃO DE 50 MG/ML) IV, 12/12 H",
-       "AMICACINA 22,5 MG (0,45 ML DA SOLUÇÃO DE 50 MG/ML) IM, 12/12 H"
-      ]
+      "cartao": "Apresentação: Fora da faixa deste esquema.",
+      "conduta": []
      },
      "12 kg, 12 m": {
-      "cartao": "Dose: 90 mg | Volume: 1,8 mL | Frequência: 12/12 h | Se 8/8 h: 60 mg por dose (1,2 mL) | Total/dia (12/12 h): 180 mg",
+      "cartao": "Dose: 90 mg | Aspirar: 1,8 mL | Preparo IV: 90 mg, completar com SF 0,9% até 18 mL finais (5 mg/mL), infundir em pelo menos 60 min, confirmar função renal e nível sérico | Frequência: 12/12 h | Se 8/8 h: 60 mg por dose (1,2 mL), se IV completar com SF 0,9% até 12 mL finais, infundir em 60 min | Total/dia (12/12 h): 180 mg",
       "conduta": [
-       "AMICACINA 90 MG (1,8 ML DA SOLUÇÃO DE 50 MG/ML) IV, 12/12 H",
-       "AMICACINA 90 MG (1,8 ML DA SOLUÇÃO DE 50 MG/ML) IM, 12/12 H"
+       "AMICACINA 90 MG (1,8 ML DA SOLUÇÃO DE 50 MG/ML) IV, 12/12 H — COMPLETAR COM SF 0,9% ATÉ 18 ML FINAIS (5 MG/ML), INFUNDIR EM PELO MENOS 60 MIN, CONFIRMAR FUNÇÃO RENAL E NÍVEL SÉRICO"
       ]
      },
      "20 kg, 72 m": {
-      "cartao": "Dose: 150 mg | Volume: 3 mL | Frequência: 12/12 h | Se 8/8 h: 100 mg por dose (2 mL) | Total/dia (12/12 h): 300 mg",
+      "cartao": "Dose: 150 mg | Aspirar: 3 mL | Preparo IV: 150 mg, Preparo com 2 ampolas de 100 mg. Aspirar só o volume calculado. completar com SF 0,9% até 30 mL finais (5 mg/mL), infundir em pelo menos 60 min, confirmar função renal e nível sérico | Frequência: 12/12 h | Se 8/8 h: 100 mg por dose (2 mL), se IV completar com SF 0,9% até 20 mL finais, infundir em 60 min | Total/dia (12/12 h): 300 mg",
       "conduta": [
-       "AMICACINA 150 MG (3 ML DA SOLUÇÃO DE 50 MG/ML) IV, 12/12 H",
-       "AMICACINA 150 MG (3 ML DA SOLUÇÃO DE 50 MG/ML) IM, 12/12 H"
+       "AMICACINA 150 MG (3 ML DA SOLUÇÃO DE 50 MG/ML) IV, 12/12 H — PREPARO COM 2 AMPOLAS DE 100 MG. ASPIRAR SÓ O VOLUME CALCULADO. COMPLETAR COM SF 0,9% ATÉ 30 ML FINAIS (5 MG/ML), INFUNDIR EM PELO MENOS 60 MIN, CONFIRMAR FUNÇÃO RENAL E NÍVEL SÉRICO"
       ]
      },
      "100 kg, 180 m": {
-      "cartao": "Dose: 750 mg | Volume: 15 mL | Frequência: 12/12 h | Se 8/8 h: 500 mg por dose (10 mL) | Total/dia (12/12 h): 1.500 mg",
+      "cartao": "Dose: 750 mg | Aspirar: 15 mL | Preparo IV: 750 mg, Preparo com 8 ampolas de 100 mg. Aspirar só o volume calculado. completar com SF 0,9% até 150 mL finais (5 mg/mL), infundir em pelo menos 60 min, confirmar função renal e nível sérico | Frequência: 12/12 h | Se 8/8 h: 500 mg por dose (10 mL), se IV completar com SF 0,9% até 100 mL finais, infundir em 60 min | Total/dia (12/12 h): 1.500 mg",
       "conduta": [
-       "AMICACINA 750 MG (15 ML DA SOLUÇÃO DE 50 MG/ML) IV, 12/12 H",
-       "AMICACINA 750 MG (15 ML DA SOLUÇÃO DE 50 MG/ML) IM, 12/12 H"
+       "AMICACINA 750 MG (15 ML DA SOLUÇÃO DE 50 MG/ML) IV, 12/12 H — PREPARO COM 8 AMPOLAS DE 100 MG. ASPIRAR SÓ O VOLUME CALCULADO. COMPLETAR COM SF 0,9% ATÉ 150 ML FINAIS (5 MG/ML), INFUNDIR EM PELO MENOS 60 MIN, CONFIRMAR FUNÇÃO RENAL E NÍVEL SÉRICO"
       ]
      },
      "101 kg, 200 m": {
-      "cartao": "Dose: 750 mg | Volume: 15 mL | Frequência: 12/12 h | Se 8/8 h: 500 mg por dose (10 mL) | Total/dia (12/12 h): 1.500 mg",
+      "cartao": "Dose: 750 mg | Aspirar: 15 mL | Preparo IV: 750 mg, Preparo com 8 ampolas de 100 mg. Aspirar só o volume calculado. completar com SF 0,9% até 150 mL finais (5 mg/mL), infundir em pelo menos 60 min, confirmar função renal e nível sérico | Frequência: 12/12 h | Se 8/8 h: 500 mg por dose (10 mL), se IV completar com SF 0,9% até 100 mL finais, infundir em 60 min | Total/dia (12/12 h): 1.500 mg",
       "conduta": [
-       "AMICACINA 750 MG (15 ML DA SOLUÇÃO DE 50 MG/ML) IV, 12/12 H",
-       "AMICACINA 750 MG (15 ML DA SOLUÇÃO DE 50 MG/ML) IM, 12/12 H"
+       "AMICACINA 750 MG (15 ML DA SOLUÇÃO DE 50 MG/ML) IV, 12/12 H — PREPARO COM 8 AMPOLAS DE 100 MG. ASPIRAR SÓ O VOLUME CALCULADO. COMPLETAR COM SF 0,9% ATÉ 150 ML FINAIS (5 MG/ML), INFUNDIR EM PELO MENOS 60 MIN, CONFIRMAR FUNÇÃO RENAL E NÍVEL SÉRICO"
       ]
      },
      "150 kg, 200 m": {
-      "cartao": "Dose: 750 mg | Volume: 15 mL | Frequência: 12/12 h | Se 8/8 h: 500 mg por dose (10 mL) | Total/dia (12/12 h): 1.500 mg",
+      "cartao": "Dose: 750 mg | Aspirar: 15 mL | Preparo IV: 750 mg, Preparo com 8 ampolas de 100 mg. Aspirar só o volume calculado. completar com SF 0,9% até 150 mL finais (5 mg/mL), infundir em pelo menos 60 min, confirmar função renal e nível sérico | Frequência: 12/12 h | Se 8/8 h: 500 mg por dose (10 mL), se IV completar com SF 0,9% até 100 mL finais, infundir em 60 min | Total/dia (12/12 h): 1.500 mg",
       "conduta": [
-       "AMICACINA 750 MG (15 ML DA SOLUÇÃO DE 50 MG/ML) IV, 12/12 H",
-       "AMICACINA 750 MG (15 ML DA SOLUÇÃO DE 50 MG/ML) IM, 12/12 H"
+       "AMICACINA 750 MG (15 ML DA SOLUÇÃO DE 50 MG/ML) IV, 12/12 H — PREPARO COM 8 AMPOLAS DE 100 MG. ASPIRAR SÓ O VOLUME CALCULADO. COMPLETAR COM SF 0,9% ATÉ 150 ML FINAIS (5 MG/ML), INFUNDIR EM PELO MENOS 60 MIN, CONFIRMAR FUNÇÃO RENAL E NÍVEL SÉRICO"
       ]
      },
      "20 kg, sem idade": {
-      "cartao": "Dose: 150 mg | Volume: 3 mL | Frequência: 12/12 h | Se 8/8 h: 100 mg por dose (2 mL) | Total/dia (12/12 h): 300 mg",
-      "conduta": [
-       "AMICACINA 150 MG (3 ML DA SOLUÇÃO DE 50 MG/ML) IV, 12/12 H",
-       "AMICACINA 150 MG (3 ML DA SOLUÇÃO DE 50 MG/ML) IM, 12/12 H"
-      ]
+      "cartao": "Dose: 150 mg | Aspirar: 3 mL | Preparo IV: 150 mg, Preparo com 2 ampolas de 100 mg. Aspirar só o volume calculado. completar com SF 0,9% até 30 mL finais (5 mg/mL), infundir em pelo menos 60 min, confirmar função renal e nível sérico | Frequência: 12/12 h | Se 8/8 h: 100 mg por dose (2 mL), se IV completar com SF 0,9% até 20 mL finais, infundir em 60 min | Total/dia (12/12 h): 300 mg",
+      "conduta": []
      }
     }
    ]
@@ -1020,7 +973,7 @@
   "Metronidazol injetável": {
    "cat": "Antibióticos IV/IM",
    "via": "IV",
-   "idadeMin": null,
+   "idadeMin": 4,
    "tags": [
     "A partir de 12 anos a bula dá 500 mg (1 bolsa) de 8/8 h sem falar em peso; o cartão mantém 7,5 mg/kg até o teto de 500 mg",
     "Menores de 4 meses: esquema próprio, com dose de ataque (ver observação)"
@@ -1029,64 +982,60 @@
    "aps": [
     {
      "3 kg, 0 m": {
-      "cartao": "Dose: 22,5 mg | Volume: 4,5 mL | Frequência: 8/8 h",
-      "conduta": [
-       "METRONIDAZOL 22,5 MG (4,5 ML DA SOLUÇÃO DE 5 MG/ML) IV, 8/8 H — INFUNDIR EM 20 A 60 MIN"
-      ]
+      "cartao": "Apresentação: Fora da faixa deste esquema.",
+      "conduta": []
      },
      "12 kg, 12 m": {
       "cartao": "Dose: 90 mg | Volume: 18 mL | Frequência: 8/8 h",
       "conduta": [
-       "METRONIDAZOL 90 MG (18 ML DA SOLUÇÃO DE 5 MG/ML) IV, 8/8 H — INFUNDIR EM 20 A 60 MIN"
+       "METRONIDAZOL 90 MG (18 ML DA SOLUÇÃO DE 5 MG/ML) IV, 8/8 H — BOLSA DE 5 MG/ML PRONTA, INFUNDIR EM 30 MIN, SEM EXCEDER 5 ML/MIN. DESCARTAR A SOBRA"
       ]
      },
      "20 kg, 72 m": {
       "cartao": "Dose: 150 mg | Volume: 30 mL | Frequência: 8/8 h",
       "conduta": [
-       "METRONIDAZOL 150 MG (30 ML DA SOLUÇÃO DE 5 MG/ML) IV, 8/8 H — INFUNDIR EM 20 A 60 MIN"
+       "METRONIDAZOL 150 MG (30 ML DA SOLUÇÃO DE 5 MG/ML) IV, 8/8 H — BOLSA DE 5 MG/ML PRONTA, INFUNDIR EM 30 MIN, SEM EXCEDER 5 ML/MIN. DESCARTAR A SOBRA"
       ]
      },
      "40 kg, 143.9 m": {
       "cartao": "Dose: 300 mg | Volume: 60 mL | Frequência: 8/8 h",
       "conduta": [
-       "METRONIDAZOL 300 MG (60 ML DA SOLUÇÃO DE 5 MG/ML) IV, 8/8 H — INFUNDIR EM 20 A 60 MIN"
+       "METRONIDAZOL 300 MG (60 ML DA SOLUÇÃO DE 5 MG/ML) IV, 8/8 H — BOLSA DE 5 MG/ML PRONTA, INFUNDIR EM 30 MIN, SEM EXCEDER 5 ML/MIN. DESCARTAR A SOBRA"
       ]
      },
      "40 kg, 144 m": {
       "cartao": "Dose: 300 mg | Volume: 60 mL | Frequência: 8/8 h",
       "conduta": [
-       "METRONIDAZOL 300 MG (60 ML DA SOLUÇÃO DE 5 MG/ML) IV, 8/8 H — INFUNDIR EM 20 A 60 MIN"
+       "METRONIDAZOL 300 MG (60 ML DA SOLUÇÃO DE 5 MG/ML) IV, 8/8 H — BOLSA DE 5 MG/ML PRONTA, INFUNDIR EM 30 MIN, SEM EXCEDER 5 ML/MIN. DESCARTAR A SOBRA"
       ]
      },
      "66 kg, 100 m": {
       "cartao": "Dose: 495 mg | Volume: 99 mL | Frequência: 8/8 h",
       "conduta": [
-       "METRONIDAZOL 495 MG (99 ML DA SOLUÇÃO DE 5 MG/ML) IV, 8/8 H — INFUNDIR EM 20 A 60 MIN"
+       "METRONIDAZOL 495 MG (99 ML DA SOLUÇÃO DE 5 MG/ML) IV, 8/8 H — BOLSA DE 5 MG/ML PRONTA, INFUNDIR EM 30 MIN, SEM EXCEDER 5 ML/MIN. DESCARTAR A SOBRA"
       ]
      },
      "67 kg, 100 m": {
       "cartao": "Dose: 500 mg | Volume: 100 mL | Frequência: 8/8 h",
       "conduta": [
-       "METRONIDAZOL 500 MG (100 ML DA SOLUÇÃO DE 5 MG/ML) IV, 8/8 H — INFUNDIR EM 20 A 60 MIN"
+       "METRONIDAZOL 500 MG (100 ML DA SOLUÇÃO DE 5 MG/ML) IV, 8/8 H — BOLSA DE 5 MG/ML PRONTA, INFUNDIR EM 30 MIN, SEM EXCEDER 5 ML/MIN. DESCARTAR A SOBRA"
       ]
      },
      "150 kg, 100 m": {
       "cartao": "Dose: 500 mg | Volume: 100 mL | Frequência: 8/8 h",
       "conduta": [
-       "METRONIDAZOL 500 MG (100 ML DA SOLUÇÃO DE 5 MG/ML) IV, 8/8 H — INFUNDIR EM 20 A 60 MIN"
+       "METRONIDAZOL 500 MG (100 ML DA SOLUÇÃO DE 5 MG/ML) IV, 8/8 H — BOLSA DE 5 MG/ML PRONTA, INFUNDIR EM 30 MIN, SEM EXCEDER 5 ML/MIN. DESCARTAR A SOBRA"
       ]
      },
      "150 kg, 200 m": {
       "cartao": "Dose: 500 mg | Volume: 100 mL | Frequência: 8/8 h",
       "conduta": [
-       "METRONIDAZOL 500 MG (100 ML DA SOLUÇÃO DE 5 MG/ML) IV, 8/8 H — INFUNDIR EM 20 A 60 MIN"
+       "METRONIDAZOL 500 MG (100 ML DA SOLUÇÃO DE 5 MG/ML) IV, 8/8 H — BOLSA DE 5 MG/ML PRONTA, INFUNDIR EM 30 MIN, SEM EXCEDER 5 ML/MIN. DESCARTAR A SOBRA"
       ]
      },
      "20 kg, sem idade": {
       "cartao": "Dose: 150 mg | Volume: 30 mL | Frequência: 8/8 h",
-      "conduta": [
-       "METRONIDAZOL 150 MG (30 ML DA SOLUÇÃO DE 5 MG/ML) IV, 8/8 H — INFUNDIR EM 20 A 60 MIN"
-      ]
+      "conduta": []
      }
     }
    ]
@@ -1094,73 +1043,69 @@
   "Aciclovir injetável": {
    "cat": "Antibióticos IV/IM",
    "via": "IV",
-   "idadeMin": null,
+   "idadeMin": 3,
    "tags": [
-    "Menores de 12 anos: 10 a 20 mg/kg; a partir de 12 anos: 5 a 10 mg/kg (informe a idade)",
-    "Infundir em 1 hora, diluído a no máximo 5 mg/mL",
-    "Manter hidratado (risco de lesão renal); no obeso, calcular pelo peso ideal"
+    "Antes dos 3 meses, seguir o protocolo específico de herpes neonatal",
+    "Doses por peso distintas da bula brasileira, confirmar protocolo e peso de dosagem em obesidade",
+    "Infusão de pelo menos 1 h a no máximo 5 mg/mL. Hidratar e ajustar pela função renal"
    ],
    "apres": "Frasco 250 mg + 10 mL de AD ou SF (25 mg/mL)",
    "aps": [
     {
      "3 kg, 0 m": {
-      "cartao": "Dose: 30 – 60 mg | Volume: 1,2 – 2,4 mL | Frequência: 8/8 h",
-      "conduta": [
-       "ACICLOVIR 30 MG (1,2 ML DA SOLUÇÃO DE 25 MG/ML) IV, 8/8 H — DILUIR A NO MÁXIMO 5 MG/ML E INFUNDIR EM 1 HORA",
-       "ACICLOVIR 60 MG (2,4 ML DA SOLUÇÃO DE 25 MG/ML) IV, 8/8 H — DILUIR A NO MÁXIMO 5 MG/ML E INFUNDIR EM 1 HORA"
-      ]
+      "cartao": "Apresentação: Fora da faixa deste esquema.",
+      "conduta": []
      },
      "12 kg, 12 m": {
-      "cartao": "Dose: 120 – 240 mg | Volume: 4,8 – 9,6 mL | Frequência: 8/8 h",
+      "cartao": "Dose: 120 – 180 mg | Aspirar: 4,8 – 7,2 mL | HSV mucocutâneo em imunossuprimido: 120 mg, completar com SF 0,9% até 24 mL finais (5 mg/mL), infundir em pelo menos 60 min, hidratar e confirmar função renal | Encefalite por HSV: 180 mg, completar com SF 0,9% até 36 mL finais (5 mg/mL), infundir em pelo menos 60 min, hidratar e confirmar função renal | Frequência: 8/8 h",
       "conduta": [
-       "ACICLOVIR 120 MG (4,8 ML DA SOLUÇÃO DE 25 MG/ML) IV, 8/8 H — DILUIR A NO MÁXIMO 5 MG/ML E INFUNDIR EM 1 HORA",
-       "ACICLOVIR 240 MG (9,6 ML DA SOLUÇÃO DE 25 MG/ML) IV, 8/8 H — DILUIR A NO MÁXIMO 5 MG/ML E INFUNDIR EM 1 HORA"
+       "ACICLOVIR 120 MG (4,8 ML DA SOLUÇÃO DE 25 MG/ML) IV, 8/8 H — HSV MUCOCUTÂNEO EM IMUNOSSUPRIMIDO, COMPLETAR COM SF 0,9% ATÉ 24 ML FINAIS (5 MG/ML), INFUNDIR EM PELO MENOS 60 MIN, HIDRATAR E CONFIRMAR FUNÇÃO RENAL",
+       "ACICLOVIR 180 MG (7,2 ML DA SOLUÇÃO DE 25 MG/ML) IV, 8/8 H — ENCEFALITE POR HSV, COMPLETAR COM SF 0,9% ATÉ 36 ML FINAIS (5 MG/ML), INFUNDIR EM PELO MENOS 60 MIN, HIDRATAR E CONFIRMAR FUNÇÃO RENAL"
       ]
      },
      "20 kg, 72 m": {
-      "cartao": "Dose: 200 – 400 mg | Volume: 8 – 16 mL | Frequência: 8/8 h",
+      "cartao": "Dose: 200 – 300 mg | Aspirar: 8 – 12 mL | HSV mucocutâneo em imunossuprimido: 200 mg, completar com SF 0,9% até 40 mL finais (5 mg/mL), infundir em pelo menos 60 min, hidratar e confirmar função renal | Encefalite por HSV: 300 mg, Preparo com 2 frascos de 250 mg. Aspirar só o volume calculado. completar com SF 0,9% até 60 mL finais (5 mg/mL), infundir em pelo menos 60 min, hidratar e confirmar função renal | Frequência: 8/8 h",
       "conduta": [
-       "ACICLOVIR 200 MG (8 ML DA SOLUÇÃO DE 25 MG/ML) IV, 8/8 H — DILUIR A NO MÁXIMO 5 MG/ML E INFUNDIR EM 1 HORA",
-       "ACICLOVIR 400 MG (16 ML DA SOLUÇÃO DE 25 MG/ML) IV, 8/8 H — DILUIR A NO MÁXIMO 5 MG/ML E INFUNDIR EM 1 HORA"
+       "ACICLOVIR 200 MG (8 ML DA SOLUÇÃO DE 25 MG/ML) IV, 8/8 H — HSV MUCOCUTÂNEO EM IMUNOSSUPRIMIDO, COMPLETAR COM SF 0,9% ATÉ 40 ML FINAIS (5 MG/ML), INFUNDIR EM PELO MENOS 60 MIN, HIDRATAR E CONFIRMAR FUNÇÃO RENAL",
+       "ACICLOVIR 300 MG (12 ML DA SOLUÇÃO DE 25 MG/ML) IV, 8/8 H — ENCEFALITE POR HSV, PREPARO COM 2 FRASCOS DE 250 MG. ASPIRAR SÓ O VOLUME CALCULADO. COMPLETAR COM SF 0,9% ATÉ 60 ML FINAIS (5 MG/ML), INFUNDIR EM PELO MENOS 60 MIN, HIDRATAR E CONFIRMAR FUNÇÃO RENAL"
       ]
      },
      "40 kg, 143.9 m": {
-      "cartao": "Dose: 400 – 800 mg | Volume: 16 – 32 mL | Frequência: 8/8 h",
+      "cartao": "Dose: 400 – 600 mg | Aspirar: 16 – 24 mL | HSV mucocutâneo em imunossuprimido: 400 mg, Preparo com 2 frascos de 250 mg. Aspirar só o volume calculado. completar com SF 0,9% até 80 mL finais (5 mg/mL), infundir em pelo menos 60 min, hidratar e confirmar função renal | Encefalite por HSV: 600 mg, Preparo com 3 frascos de 250 mg. Aspirar só o volume calculado. completar com SF 0,9% até 120 mL finais (5 mg/mL), infundir em pelo menos 60 min, hidratar e confirmar função renal | Frequência: 8/8 h",
       "conduta": [
-       "ACICLOVIR 400 MG (16 ML DA SOLUÇÃO DE 25 MG/ML) IV, 8/8 H — DILUIR A NO MÁXIMO 5 MG/ML E INFUNDIR EM 1 HORA",
-       "ACICLOVIR 800 MG (32 ML DA SOLUÇÃO DE 25 MG/ML) IV, 8/8 H — DILUIR A NO MÁXIMO 5 MG/ML E INFUNDIR EM 1 HORA"
+       "ACICLOVIR 400 MG (16 ML DA SOLUÇÃO DE 25 MG/ML) IV, 8/8 H — HSV MUCOCUTÂNEO EM IMUNOSSUPRIMIDO, PREPARO COM 2 FRASCOS DE 250 MG. ASPIRAR SÓ O VOLUME CALCULADO. COMPLETAR COM SF 0,9% ATÉ 80 ML FINAIS (5 MG/ML), INFUNDIR EM PELO MENOS 60 MIN, HIDRATAR E CONFIRMAR FUNÇÃO RENAL",
+       "ACICLOVIR 600 MG (24 ML DA SOLUÇÃO DE 25 MG/ML) IV, 8/8 H — ENCEFALITE POR HSV, PREPARO COM 3 FRASCOS DE 250 MG. ASPIRAR SÓ O VOLUME CALCULADO. COMPLETAR COM SF 0,9% ATÉ 120 ML FINAIS (5 MG/ML), INFUNDIR EM PELO MENOS 60 MIN, HIDRATAR E CONFIRMAR FUNÇÃO RENAL"
       ]
      },
      "40 kg, 144 m": {
-      "cartao": "Dose: 200 – 400 mg | Volume: 8 – 16 mL | Frequência: 8/8 h",
+      "cartao": "Dose: 200 – 400 mg | Aspirar: 8 – 16 mL | HSV mucocutâneo em imunossuprimido: 200 mg, completar com SF 0,9% até 40 mL finais (5 mg/mL), infundir em pelo menos 60 min, hidratar e confirmar função renal | Encefalite por HSV: 400 mg, Preparo com 2 frascos de 250 mg. Aspirar só o volume calculado. completar com SF 0,9% até 80 mL finais (5 mg/mL), infundir em pelo menos 60 min, hidratar e confirmar função renal | Frequência: 8/8 h",
       "conduta": [
-       "ACICLOVIR 200 MG (8 ML DA SOLUÇÃO DE 25 MG/ML) IV, 8/8 H — DILUIR A NO MÁXIMO 5 MG/ML E INFUNDIR EM 1 HORA",
-       "ACICLOVIR 400 MG (16 ML DA SOLUÇÃO DE 25 MG/ML) IV, 8/8 H — DILUIR A NO MÁXIMO 5 MG/ML E INFUNDIR EM 1 HORA"
+       "ACICLOVIR 200 MG (8 ML DA SOLUÇÃO DE 25 MG/ML) IV, 8/8 H — HSV MUCOCUTÂNEO EM IMUNOSSUPRIMIDO, COMPLETAR COM SF 0,9% ATÉ 40 ML FINAIS (5 MG/ML), INFUNDIR EM PELO MENOS 60 MIN, HIDRATAR E CONFIRMAR FUNÇÃO RENAL",
+       "ACICLOVIR 400 MG (16 ML DA SOLUÇÃO DE 25 MG/ML) IV, 8/8 H — ENCEFALITE POR HSV, PREPARO COM 2 FRASCOS DE 250 MG. ASPIRAR SÓ O VOLUME CALCULADO. COMPLETAR COM SF 0,9% ATÉ 80 ML FINAIS (5 MG/ML), INFUNDIR EM PELO MENOS 60 MIN, HIDRATAR E CONFIRMAR FUNÇÃO RENAL"
       ]
      },
      "60 kg, 180 m": {
-      "cartao": "Dose: 300 – 600 mg | Volume: 12 – 24 mL | Frequência: 8/8 h",
+      "cartao": "Dose: 300 – 600 mg | Aspirar: 12 – 24 mL | HSV mucocutâneo em imunossuprimido: 300 mg, Preparo com 2 frascos de 250 mg. Aspirar só o volume calculado. completar com SF 0,9% até 60 mL finais (5 mg/mL), infundir em pelo menos 60 min, hidratar e confirmar função renal | Encefalite por HSV: 600 mg, Preparo com 3 frascos de 250 mg. Aspirar só o volume calculado. completar com SF 0,9% até 120 mL finais (5 mg/mL), infundir em pelo menos 60 min, hidratar e confirmar função renal | Frequência: 8/8 h",
       "conduta": [
-       "ACICLOVIR 300 MG (12 ML DA SOLUÇÃO DE 25 MG/ML) IV, 8/8 H — DILUIR A NO MÁXIMO 5 MG/ML E INFUNDIR EM 1 HORA",
-       "ACICLOVIR 600 MG (24 ML DA SOLUÇÃO DE 25 MG/ML) IV, 8/8 H — DILUIR A NO MÁXIMO 5 MG/ML E INFUNDIR EM 1 HORA"
+       "ACICLOVIR 300 MG (12 ML DA SOLUÇÃO DE 25 MG/ML) IV, 8/8 H — HSV MUCOCUTÂNEO EM IMUNOSSUPRIMIDO, PREPARO COM 2 FRASCOS DE 250 MG. ASPIRAR SÓ O VOLUME CALCULADO. COMPLETAR COM SF 0,9% ATÉ 60 ML FINAIS (5 MG/ML), INFUNDIR EM PELO MENOS 60 MIN, HIDRATAR E CONFIRMAR FUNÇÃO RENAL",
+       "ACICLOVIR 600 MG (24 ML DA SOLUÇÃO DE 25 MG/ML) IV, 8/8 H — ENCEFALITE POR HSV, PREPARO COM 3 FRASCOS DE 250 MG. ASPIRAR SÓ O VOLUME CALCULADO. COMPLETAR COM SF 0,9% ATÉ 120 ML FINAIS (5 MG/ML), INFUNDIR EM PELO MENOS 60 MIN, HIDRATAR E CONFIRMAR FUNÇÃO RENAL"
       ]
      },
      "150 kg, 100 m": {
-      "cartao": "Dose: 1.500 – 3.000 mg | Volume: 60 – 120 mL | Frequência: 8/8 h",
+      "cartao": "Dose: 1.000 mg | Aspirar: 40 mL | HSV mucocutâneo em imunossuprimido ou Encefalite por HSV · teto atingido, conferir: 1.000 mg, Preparo com 4 frascos de 250 mg. Aspirar só o volume calculado. completar com SF 0,9% até 200 mL finais (5 mg/mL), infundir em pelo menos 60 min, hidratar e confirmar função renal | Frequência: 8/8 h",
       "conduta": [
-       "ACICLOVIR 1.500 MG (60 ML DA SOLUÇÃO DE 25 MG/ML) IV, 8/8 H — DILUIR A NO MÁXIMO 5 MG/ML E INFUNDIR EM 1 HORA",
-       "ACICLOVIR 3.000 MG (120 ML DA SOLUÇÃO DE 25 MG/ML) IV, 8/8 H — DILUIR A NO MÁXIMO 5 MG/ML E INFUNDIR EM 1 HORA"
+       "ACICLOVIR 1.000 MG (40 ML DA SOLUÇÃO DE 25 MG/ML) IV, 8/8 H — HSV MUCOCUTÂNEO EM IMUNOSSUPRIMIDO OU ENCEFALITE POR HSV · TETO ATINGIDO, CONFERIR, PREPARO COM 4 FRASCOS DE 250 MG. ASPIRAR SÓ O VOLUME CALCULADO. COMPLETAR COM SF 0,9% ATÉ 200 ML FINAIS (5 MG/ML), INFUNDIR EM PELO MENOS 60 MIN, HIDRATAR E CONFIRMAR FUNÇÃO RENAL"
       ]
      },
      "150 kg, 200 m": {
-      "cartao": "Dose: 750 – 1.500 mg | Volume: 30 – 60 mL | Frequência: 8/8 h",
+      "cartao": "Dose: 750 – 1.000 mg | Aspirar: 30 – 40 mL | HSV mucocutâneo em imunossuprimido: 750 mg, Preparo com 3 frascos de 250 mg. Aspirar só o volume calculado. completar com SF 0,9% até 150 mL finais (5 mg/mL), infundir em pelo menos 60 min, hidratar e confirmar função renal | Encefalite por HSV: 1.000 mg, Preparo com 4 frascos de 250 mg. Aspirar só o volume calculado. completar com SF 0,9% até 200 mL finais (5 mg/mL), infundir em pelo menos 60 min, hidratar e confirmar função renal | Frequência: 8/8 h",
       "conduta": [
-       "ACICLOVIR 750 MG (30 ML DA SOLUÇÃO DE 25 MG/ML) IV, 8/8 H — DILUIR A NO MÁXIMO 5 MG/ML E INFUNDIR EM 1 HORA",
-       "ACICLOVIR 1.500 MG (60 ML DA SOLUÇÃO DE 25 MG/ML) IV, 8/8 H — DILUIR A NO MÁXIMO 5 MG/ML E INFUNDIR EM 1 HORA"
+       "ACICLOVIR 750 MG (30 ML DA SOLUÇÃO DE 25 MG/ML) IV, 8/8 H — HSV MUCOCUTÂNEO EM IMUNOSSUPRIMIDO, PREPARO COM 3 FRASCOS DE 250 MG. ASPIRAR SÓ O VOLUME CALCULADO. COMPLETAR COM SF 0,9% ATÉ 150 ML FINAIS (5 MG/ML), INFUNDIR EM PELO MENOS 60 MIN, HIDRATAR E CONFIRMAR FUNÇÃO RENAL",
+       "ACICLOVIR 1.000 MG (40 ML DA SOLUÇÃO DE 25 MG/ML) IV, 8/8 H — ENCEFALITE POR HSV, PREPARO COM 4 FRASCOS DE 250 MG. ASPIRAR SÓ O VOLUME CALCULADO. COMPLETAR COM SF 0,9% ATÉ 200 ML FINAIS (5 MG/ML), INFUNDIR EM PELO MENOS 60 MIN, HIDRATAR E CONFIRMAR FUNÇÃO RENAL"
       ]
      },
      "20 kg, sem idade": {
-      "cartao": "Dose: 100 – 400 mg | Volume: 4 – 16 mL | Frequência: 8/8 h",
+      "cartao": "Dose: 200 – 300 mg | Aspirar: 8 – 12 mL | HSV mucocutâneo em imunossuprimido: 200 mg, completar com SF 0,9% até 40 mL finais (5 mg/mL), infundir em pelo menos 60 min, hidratar e confirmar função renal | Encefalite por HSV: 300 mg, Preparo com 2 frascos de 250 mg. Aspirar só o volume calculado. completar com SF 0,9% até 60 mL finais (5 mg/mL), infundir em pelo menos 60 min, hidratar e confirmar função renal | Frequência: 8/8 h",
       "conduta": []
      }
     }

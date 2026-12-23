@@ -7,10 +7,8 @@
    "sus": "o injetável não consta na RENAME 2024 (só as formas oftálmicas, no Básico); compra hospitalar.",
    "apres": "Ampola 80 mg/2 mL (40 mg/mL); existem ampolas de 80 e 140 mg/mL: conferir o rótulo",
    "fx": [
-    "Dose única diária: 5–7 mg/kg (Hartford: 7 mg/kg), em 60 min",
-    "Intervalo inicial pela depuração de creatinina (protocolo de Hartford, descrito para 7 mg/kg): ≥ 60 mL/min: a cada 24 h; 40–59: a cada 36 h; 20–39: a cada 48 h; depois, pelo nível sérico",
-    "Esquema convencional (bula): 3–5 mg/kg/dia, divididos a cada 8 h",
-    "Sinergia na endocardite: 1 mg/kg a cada 8 h"
+    "Intervalo estendido · HC-UFTM: 5–7 mg/kg IV a cada 24 h com função renal normal, teto de 240 mg/dia nesse protocolo",
+    "Convencional · bula: 3 mg/kg/dia, até 5 mg/kg/dia em infecções de risco de vida. Fracionar a cada 8 h e reduzir a dose assim que possível"
    ],
    "tags": [
     "No obeso, digitar o peso ajustado"
@@ -18,7 +16,7 @@
    "aps": [
     {
      "linhas": [
-      "GENTAMICINA 340 MG (8,5 ML DA SOLUÇÃO DE 40 MG/ML; 5 MG/KG) + SF 0,9% [100 ML] EV EM 60 MIN, A CADA 24 H SE DEPURAÇÃO ≥ 60 ML/MIN (36 H SE 40–59; 48 H SE 20–39)"
+      "GENTAMICINA 70 MG (1,75 ML DE 40 MG/ML, 1 MG/KG) + 200 ML DE SF 0,9% EV EM 60 MIN, ESQUEMA CONVENCIONAL A CADA 8 H SE FUNÇÃO RENAL NORMAL. NÃO SOMAR AO ESQUEMA ESTENDIDO. REVER PESO DE DOSAGEM E MONITORAR NÍVEIS"
      ],
      "rx": null
     }
@@ -39,7 +37,7 @@
    "aps": [
     {
      "linhas": [
-      "AMICACINA 1.050 MG (4,2 ML DA SOLUÇÃO DE 250 MG/ML; 15 MG/KG) + SF 0,9% 200 ML EV EM 60 MIN, 1X/DIA (SE DEPURAÇÃO ≥ 50 ML/MIN)"
+      "AMICACINA 1.050 MG (4,2 ML DE 250 MG/ML, 15 MG/KG) COMPLETAR COM SF 0,9% ATÉ 210 ML FINAIS, EV EM 60 MIN, 1X/DIA SE DEPURAÇÃO ≥ 50 ML/MIN E ESQUEMA DIÁRIO INDICADO. REVER PESO DE DOSAGEM E NÍVEIS"
      ],
      "rx": null
     }
@@ -52,14 +50,14 @@
    "apres": "Frasco-ampola 1 g (pó)",
    "fx": [
     "Infecção moderada a grave: 1–2 g a cada 8 h (bula: 500 mg–1 g a cada 6–8 h; limite de 6 g/dia, raramente até 12 g/dia)",
-    "Profilaxia cirúrgica: 2 g IV até 60 min antes da incisão (3 g se ≥ 120 kg); repetir a cada 4 h de cirurgia ou se o sangramento passar de 1.500 mL"
+    "Profilaxia cirúrgica: 2 g IV até 60 min antes da incisão (3 g se ≥ 120 kg); repetir a cada 4 h de cirurgia ou reavaliar antes se perda sanguínea importante"
    ],
    "tags": [],
    "aps": [
     {
      "linhas": [
       "CEFAZOLINA 1 G (1 FR) + AD 10 ML EV LENTO EM 3–5 MIN",
-      "CEFAZOLINA 2 G (2 FR) + SF 0,9% 100 ML EV EM 30 MIN"
+      "CEFAZOLINA 2 G (2 FR DE 1 G COM 10 ML DE ÁGUA PARA INJETÁVEIS CADA) + SF 0,9% 100 ML EV EM 30 MIN"
      ],
      "rx": null
     }
@@ -79,7 +77,7 @@
     {
      "linhas": [
       "CEFALOTINA 1 G (1 FR) + AD 10 ML EV LENTO EM 3–5 MIN",
-      "CEFALOTINA 2 G (2 FR) + SF 0,9% 100 ML EV EM 30 MIN"
+      "CEFALOTINA 2 G (2 FR DE 1 G COM 10 ML DE ÁGUA PARA INJETÁVEIS CADA) + SF 0,9% 200 ML EV EM 30 MIN"
      ],
      "rx": null
     }
@@ -99,8 +97,8 @@
    "aps": [
     {
      "linhas": [
-      "AMPICILINA 1 G (1 FR DE 1 G) + SF 0,9% 100 ML EV EM 30 MIN",
-      "AMPICILINA 2 G (2 FR DE 1 G) + SF 0,9% 100 ML EV EM 30 MIN"
+      "AMPICILINA 1 G (CILINON, 1 FR DE 1 G COM 3 ML DE ÁGUA PARA INJETÁVEIS CADA) + SF 0,9% 100 ML EV EM 30 MIN",
+      "AMPICILINA 2 G (CILINON, 2 FR DE 1 G COM 3 ML DE ÁGUA PARA INJETÁVEIS CADA) + SF 0,9% 100 ML EV EM 30 MIN"
      ],
      "rx": null
     }
@@ -110,19 +108,19 @@
    "cat": "Antibióticos injetáveis",
    "via": "IV",
    "sus": "consta na RENAME 2024 (componentes Básico e Estratégico).",
-   "apres": "Frasco-ampola 5.000.000 UI (pó)",
+   "apres": "Frasco-ampola 5.000.000 unidades internacionais (pó)",
    "fx": [
-    "Neurossífilis: 18–24 milhões UI/dia: 3–4 milhões UI a cada 4 h, por 14 dias",
-    "Leptospirose grave: 1,5 milhão UI a cada 6 h, por pelo menos 7 dias",
-    "Erisipela e celulite graves: 2–4 milhões UI a cada 4–6 h"
+    "Neurossífilis: 18–24 milhões unidades internacionais/dia: 3–4 milhões unidades internacionais a cada 4 h, por 14 dias",
+    "Leptospirose grave: 1,5 milhão unidades internacionais a cada 6 h, por pelo menos 7 dias",
+    "Erisipela e celulite graves: 2–4 milhões unidades internacionais a cada 4–6 h"
    ],
    "tags": [],
    "aps": [
     {
      "linhas": [
-      "PENICILINA CRISTALINA 4.000.000 UI + SF 0,9% 100 ML EV EM 30–60 MIN, DE 4/4 H",
-      "PENICILINA CRISTALINA 3.000.000 UI + SF 0,9% 100 ML EV EM 30–60 MIN, DE 4/4 H",
-      "PENICILINA CRISTALINA 1.500.000 UI + SF 0,9% 100 ML EV EM 30–60 MIN, DE 6/6 H"
+      "PENICILINA CRISTALINA 4.000.000 UNIDADES INTERNACIONAIS (ARICILINA 9,6 ML DO FRASCO DE 5 MILHÕES DE UNIDADES INTERNACIONAIS RECONSTITUÍDO COM 10 ML DE ÁGUA PARA INJETÁVEIS, VOLUME FINAL 12 ML), COMPLETAR COM SF 0,9% ATÉ 80 ML, EV EM 30–60 MIN, DE 4/4 H",
+      "PENICILINA CRISTALINA 3.000.000 UNIDADES INTERNACIONAIS (ARICILINA 7,2 ML DO FRASCO DE 5 MILHÕES DE UNIDADES INTERNACIONAIS RECONSTITUÍDO COM 10 ML DE ÁGUA PARA INJETÁVEIS, VOLUME FINAL 12 ML), COMPLETAR COM SF 0,9% ATÉ 60 ML, EV EM 30–60 MIN, DE 4/4 H",
+      "PENICILINA CRISTALINA 1.500.000 UNIDADES INTERNACIONAIS (ARICILINA 3,6 ML DO FRASCO DE 5 MILHÕES DE UNIDADES INTERNACIONAIS RECONSTITUÍDO COM 10 ML DE ÁGUA PARA INJETÁVEIS, VOLUME FINAL 12 ML), COMPLETAR COM SF 0,9% ATÉ 30 ML, EV EM 30–60 MIN, DE 6/6 H PARA LEPTOSPIROSE GRAVE"
      ],
      "rx": null
     }
@@ -143,8 +141,8 @@
    "aps": [
     {
      "linhas": [
-      "ACICLOVIR 700 MG (28 ML DA SOLUÇÃO DE 25 MG/ML = 3 FR; 10 MG/KG) + SF 0,9% 250 ML EV EM 60 MIN, DE 8/8 H",
-      "ACICLOVIR 350 MG (14 ML DA SOLUÇÃO DE 25 MG/ML = 2 FR; 5 MG/KG) + SF 0,9% 100 ML EV EM 60 MIN, DE 8/8 H"
+      "ACICLOVIR 700 MG (28 ML DE 25 MG/ML, 10 MG/KG) PREPARO COM 3 FRASCOS DE 250 MG. ASPIRAR SÓ A DOSE INDICADA E COMPLETAR COM SF 0,9% ATÉ 200 ML FINAIS, EV EM 60 MIN A CADA 8 H PARA ENCEFALITE HERPÉTICA OU ZÓSTER EM IMUNOSSUPRIMIDO. CONFIRMAR PESO DE DOSAGEM E FUNÇÃO RENAL, MANTER HIDRATAÇÃO",
+      "ACICLOVIR 350 MG (14 ML DE 25 MG/ML, 5 MG/KG) PREPARO COM 2 FRASCOS DE 250 MG. ASPIRAR SÓ A DOSE INDICADA E COMPLETAR COM SF 0,9% ATÉ 100 ML FINAIS, EV EM 60 MIN A CADA 8 H PARA HERPES SIMPLES GRAVE SEM ENCEFALITE. CONFIRMAR PESO DE DOSAGEM E FUNÇÃO RENAL, MANTER HIDRATAÇÃO"
      ],
      "rx": null
     }
@@ -156,8 +154,9 @@
    "sus": "o injetável não consta na RENAME 2024; compra hospitalar.",
    "apres": "Bolsa 500 mg/100 mL (5 mg/mL); também 750 mg/150 mL",
    "fx": [
-    "Dose: 500 mg 1 vez ao dia",
-    "Pneumonia e infecção grave: 750 mg 1 vez ao dia"
+    "Bula Eurofarma · conforme foco: 500 mg a cada 24 h, em pelo menos 60 min",
+    "Pneumonia comunitária · esquema IDSA: 750 mg a cada 24 h, em pelo menos 90 min. Não usar como monoterapia na pneumonia grave",
+    "Pielonefrite · bula Eurofarma consultada: 250 mg a cada 24 h por 10 dias. Confirmar esquema do serviço, suscetibilidade e possibilidade de curso mais curto"
    ],
    "tags": [],
    "aps": [
@@ -176,16 +175,15 @@
    "sus": "consta na RENAME 2024 (componente Estratégico); no hospital geral, compra hospitalar.",
    "apres": "Bolsa ou frasco 200 mg/100 mL (2 mg/mL)",
    "fx": [
-    "Candidemia (IDSA): ataque de 800 mg (12 mg/kg); depois 400 mg (6 mg/kg) 1 vez ao dia",
-    "Candidíase esofágica: 200–400 mg 1 vez ao dia"
+    "Candidemia · alternativa IDSA: Ataque de 800 mg (referência por peso de 12 mg/kg), depois 400 mg/dia (6 mg/kg). Conferir dose individual e sensibilidade",
+    "Candidíase esofágica sem via oral: 400 mg IV ao dia. Migrar para VO ao tolerar, duração total de 14–21 dias"
    ],
    "tags": [],
    "aps": [
     {
      "linhas": [
-      "FLUCONAZOL 800 MG (4 BOLSAS DE 100 ML) EV EM 4 H (ATAQUE)",
-      "FLUCONAZOL 400 MG (2 BOLSAS DE 100 ML) EV EM 2 H",
-      "FLUCONAZOL 200 MG (1 BOLSA DE 100 ML) EV EM 60 MIN"
+      "FLUCONAZOL 800 MG (4 BOLSAS DE 200 MG EM 100 ML) EV EM 4 H, ATAQUE NA CANDIDEMIA SOMENTE SE INDICADO APÓS AVALIAÇÃO DE GRAVIDADE, SENSIBILIDADE E PESO",
+      "FLUCONAZOL 400 MG (2 BOLSAS DE 200 MG EM 100 ML) EV EM 2 H A CADA 24 H SE FUNÇÃO RENAL PRESERVADA, MANUTENÇÃO DE CANDIDEMIA OU ESOFAGITE"
      ],
      "rx": null
     }
@@ -223,9 +221,9 @@
    "aps": [
     {
      "linhas": [
-      "SUGAMADEX 1.120 MG (11,2 ML; 16 MG/KG) EV EM BÓLUS (10 S)",
-      "SUGAMADEX 280 MG (2,8 ML; 4 MG/KG) EV EM BÓLUS (10 S)",
-      "SUGAMADEX 140 MG (1,4 ML; 2 MG/KG) EV EM BÓLUS (10 S)"
+      "SUGAMADEX 1.120 MG (11,2 ML DE 100 MG/ML, 16 MG/KG) EV EM BÓLUS ÚNICO EM ATÉ 10 S, APENAS REVERSÃO IMEDIATA APÓS ROCURÔNIO 1,2 MG/KG HÁ 3 MIN",
+      "SUGAMADEX 280 MG (2,8 ML DE 100 MG/ML, 4 MG/KG) EV EM BÓLUS ÚNICO EM ATÉ 10 S, BLOQUEIO PROFUNDO COM 1–2 RESPOSTAS PÓS-TETÂNICAS",
+      "SUGAMADEX 140 MG (1,4 ML DE 100 MG/ML, 2 MG/KG) EV EM BÓLUS ÚNICO EM ATÉ 10 S, BLOQUEIO MODERADO COM RETORNO DE T2"
      ],
      "rx": null
     }
@@ -238,14 +236,14 @@
    "apres": "Ampola 10 mg/mL (1 mL)",
    "fx": [
     "Dose: 10 mg para 70 kg (0,14 mg/kg) IV, IM ou SC, a cada 3–6 h",
-    "Máx.: 20 mg por dose e 160 mg/dia"
+    "Máx.: sem tolerância a opioides, 20 mg/dose e 160 mg/dia"
    ],
    "tags": [],
    "aps": [
     {
      "linhas": [
-      "NALBUFINA 10 MG (1 AMP) EV LENTO",
-      "NALBUFINA 10 MG (1 AMP) IM"
+      "NALBUFINA 10 MG (1 ML) EV SEM DILUIR EM 5 MIN PARA ADULTO DE 70 KG, MONITORAR VENTILAÇÃO",
+      "NALBUFINA 10 MG (1 ML) IM PARA ADULTO DE 70 KG"
      ],
      "rx": null
     }
@@ -258,7 +256,7 @@
    "apres": "Ampola 50 mg/mL (2 mL = 100 mg)",
    "fx": [
     "IM ou SC: 25–150 mg por dose",
-    "IV lenta: 25–100 mg, diluída",
+    "IV lenta: 25–100 mg, diluir em SF 0,9% a no máximo 10 mg/mL, em 4–5 min",
     "Intervalo e máx.: a cada 3–4 h; máx. 500 mg/dia"
    ],
    "tags": [],
@@ -267,7 +265,7 @@
      "linhas": [
       "PETIDINA 50 MG (1 ML = 1/2 AMP) IM",
       "PETIDINA 100 MG (1 AMP DE 2 ML) IM",
-      "PETIDINA 50 MG (1 ML = 1/2 AMP) + SF 0,9% 9 ML EV LENTO EM 2–3 MIN"
+      "PETIDINA 50 MG (1 ML = 1/2 AMP) + SF 0,9% 9 ML EV LENTO EM 5 MIN"
      ],
      "rx": null
     }
@@ -283,7 +281,7 @@
    "aps": [
     {
      "linhas": [
-      "LEVETIRACETAM 4.200 MG (42 ML; 60 MG/KG) + SF 0,9% 100 ML EV EM 10–15 MIN"
+      "LEVETIRACETAM 4.200 MG (42 ML DA SOLUÇÃO DE 100 MG/ML), COMPLETAR COM SF 0,9% ATÉ 280 ML FINAIS (ATÉ 15 MG/ML). INFUNDIR IV EM 15 MIN OU MAIS. FORA DE BULA, CONFERIR VOLUME E PROTOCOLO DE ESTADO DE MAL"
      ],
      "rx": null
     }
@@ -296,7 +294,7 @@
    "apres": "Ampola 0,5 mg/mL (1 mL)",
    "fx": [
     "Dose: 0,25 mg (0,5 mL) SC; a bula admite até 0,5 mg (1 mL)",
-    "Repetir: após 15–30 min, se necessário; máx. 0,5 mg em 4 h"
+    "Repetir: Se resposta insuficiente, mais 0,25 mg SC uma vez após 15–30 min (rótulo americano). Teto 0,5 mg em 4 h. Bula brasileira até 4 aplicações/dia"
    ],
    "tags": [],
    "aps": [
@@ -315,7 +313,7 @@
    "apres": "Frasco 1 mg (pó) + seringa com 1 mL de diluente",
    "fx": [
     "Hipoglicemia grave sem acesso venoso: 1 mg IM ou SC, dose única",
-    "Intoxicação por betabloqueador ou bloqueador de canal de cálcio (fora de bula): 3–5 mg IV em 3–5 min (até 10 mg); se houver resposta, infusão de 2–5 mg/h (há referências com 5–10 mg/h)"
+    "Intoxicação por betabloqueador com instabilidade, fora de bula: Protocolo de Québec. 5 mg IV em 5 min, repetir apenas uma vez em 5–10 min se necessário, máximo de 10 mg de ataque. Se eficaz, 5–10 mg/h conforme a dose total que produziu resposta"
    ],
    "tags": [],
    "aps": [
@@ -384,8 +382,9 @@
    "sus": "não consta na RENAME 2024.",
    "apres": "Comprimido revestido 500 mg",
    "fx": [
-    "Tricomoníase, vaginose e giardíase: 2 g (4 comprimidos) em dose única",
-    "Amebíase intestinal: 2 g 1 vez ao dia por 2–3 dias"
+    "Tricomoníase ou giardíase: 2 g (4 comprimidos) em dose única",
+    "Vaginose bacteriana: 2 g ao dia por 2 dias como alternativa, conforme CDC e bula. O PCDT prioriza metronidazol",
+    "Amebíase intestinal: 2 g ao dia por 2–3 dias conforme bula. Avaliar agente luminal complementar"
    ],
    "tags": [],
    "aps": [
@@ -396,7 +395,8 @@
       "ctrl": "",
       "uso": "",
       "opc": [
-       "2 g em dose única => Tomar 4 comprimidos (2 g) por via oral em dose única, após a refeição. Não ingerir bebida alcoólica por 3 dias."
+       "Tricomoníase ou giardíase · 2 g uma vez => Tomar 4 comprimidos (2 g) por via oral em dose única após refeição. Não consumir álcool por 3 dias após a dose.",
+       "Vaginose · 2 g por dia por 2 dias => Tomar 4 comprimidos (2 g) por via oral uma vez ao dia após refeição por 2 dias. Não consumir álcool durante o tratamento nem por 3 dias após a última dose."
       ]
      }
     }
@@ -411,7 +411,7 @@
     "Candidíase vaginal: 200 mg a cada 12 h por 1 dia",
     "Pitiríase versicolor: 200 mg 1 vez ao dia por 7 dias",
     "Tinha do corpo e crural: 100 mg 1 vez ao dia por 15 dias",
-    "Esporotricose cutânea: 100–200 mg/dia por 3 a 6 meses"
+    "Esporotricose cutânea: Forma localizada, 100–200 mg VO após refeição uma vez ao dia. Em média 4 meses, manter até 1 mês após cicatrização completa conforme MS. A bula indica 3 a 6 meses"
    ],
    "tags": [],
    "aps": [
@@ -437,7 +437,7 @@
    "apres": "Comprimido 10 mg; suspensão oral 1 mg/mL",
    "fx": [
     "Dose: 10 mg até 3 vezes ao dia, 15–30 min antes das refeições",
-    "Máx.: 30 mg/dia (EMA; a bula brasileira admite até 40 mg/dia), pelo menor tempo possível, em geral até 7 dias"
+    "Máx.: 30 mg/dia (limite da EMA, com peso a partir de 35 kg), pelo menor tempo possível, em geral até 7 dias"
    ],
    "tags": [],
    "aps": [
@@ -460,14 +460,16 @@
    "cat": "Náusea, vômito e vertigem",
    "via": "VO",
    "sus": "não consta na RENAME 2024.",
-   "apres": "Comprimido 10 mg",
+   "apres": "Comprimido de 10 mg. Vertix solução 5 mg/mL, 20 gotas/mL",
    "fx": [
-    "Dose: 10 mg à noite",
-    "Maiores de 65 anos: 5 mg à noite (gotas de 5 mg/mL; nem todo comprimido pode ser partido)"
+    "Vertix · início no adulto: 10 mg VO ao deitar. Reavaliar tolerância, indicação e duração antes de qualquer ajuste",
+    "Enxaqueca · Sibelium, Irlanda: Início com 10 mg à noite aos 18–64 anos e 5 mg a partir dos 65. Para 5 mg, se usado o gotejador Vertix 5 mg/mL, 1 mL = 20 gotas. Não presumir que o comprimido possa ser partido",
+    "Enxaqueca · reavaliação: Suspender se não houver melhora em 2 meses. Se houver resposta e precisar manter, a bula irlandesa orienta 5 dias de uso e 2 dias seguidos de pausa por semana, com interrupção após 6 meses"
    ],
    "tags": [],
    "aps": [
     {
+     "conferir": "Confirme indicação e contraindicações antes de usar 10 mg",
      "linhas": [],
      "rx": {
       "nome": "Dicloridrato de flunarizina 10 mg, comprimido",
@@ -486,18 +488,22 @@
    "sus": "não consta na RENAME 2024.",
    "apres": "Comprimido 10 mg; solução oral 1 mg/mL",
    "fx": [
-    "Dose: 10 mg 1 vez ao dia"
+    "ClCr ≥ 50 mL/min: 10 mg VO 1 vez ao dia, 1 comprimido de 10 mg ou 10 mL da solução de 1 mg/mL",
+    "ClCr 30–49 mL/min: 5 mg uma vez ao dia (5 mL da solução)",
+    "ClCr 10–29 mL/min: 5 mg a cada 48 h (5 mL da solução)",
+    "ClCr < 10 mL/min: Contraindicada"
    ],
    "tags": [],
    "aps": [
     {
+     "conferir": "Confirmar ClCr e dose",
      "linhas": [],
      "rx": {
       "nome": "Dicloridrato de cetirizina 10 mg, comprimido",
       "ctrl": "",
       "uso": "",
       "opc": [
-       "1x/dia por 7 dias => Tomar 1 comprimido por via oral 1 vez ao dia por 7 dias."
+       "ClCr ≥ 50 mL/min · 1x/dia por 7 dias => Tomar 1 comprimido por via oral 1 vez ao dia por 7 dias."
       ]
      }
     }
@@ -507,22 +513,37 @@
    "cat": "Gastrointestinal",
    "via": "VO",
    "sus": "não consta na RENAME 2024.",
-   "apres": "Comprimido 450 mg + 50 mg (500 mg); também 900 mg + 100 mg (1.000 mg)",
+   "apres": "Comprimido 500 mg (450 + 50 mg) | Comprimido 1.000 mg (900 + 100 mg)",
    "fx": [
-    "Crise hemorroidária: 6 comprimidos de 500 mg ao dia por 4 dias; depois 4 ao dia por 3 dias",
-    "Doença venosa crônica: 2 comprimidos de 500 mg ao dia (ou 1 de 1.000 mg)"
+    "Crise hemorroidária: 3.000 mg/dia por 4 dias, depois 2.000 mg/dia por 3 dias. São 6 depois 4 comprimidos de 500 mg ou 3 depois 2 de 1.000 mg",
+    "Após a fase aguda: A bula descreve 1.000 mg/dia por pelo menos 3 meses ou conforme prescrição. Individualizar após reavaliação",
+    "Doença venosa crônica: 500 mg de manhã e à noite ou 1.000 mg de manhã, por pelo menos 6 meses ou conforme prescrição"
    ],
    "tags": [],
    "aps": [
     {
+     "conferir": "Selecione crise aguda ou doença venosa crônica",
      "linhas": [],
      "rx": {
       "nome": "Diosmina 450 mg + hesperidina 50 mg, comprimido revestido",
       "ctrl": "",
       "uso": "",
       "opc": [
-       "Crise hemorroidária (7 dias) => Tomar 3 comprimidos por via oral de 12 em 12 horas, junto das refeições, por 4 dias; depois, 2 comprimidos de 12 em 12 horas por mais 3 dias.",
-       "Doença venosa: 12/12 h por 30 dias => Tomar 1 comprimido por via oral de 12 em 12 horas, junto das refeições, por 30 dias."
+       "Crise hemorroidária · 7 dias => Tomar 3 comprimidos por via oral de 12 em 12 horas com alimento por 4 dias. Depois, 2 comprimidos de 12 em 12 horas por mais 3 dias. Retornar para reavaliação.",
+       "Doença venosa crônica => Tomar 1 comprimido por via oral de manhã e 1 à noite, com alimento, até reavaliação em 30 dias."
+      ]
+     }
+    },
+    {
+     "conferir": "Selecione crise aguda ou doença venosa crônica",
+     "linhas": [],
+     "rx": {
+      "nome": "Diosmina 900 mg + hesperidina 100 mg, comprimido revestido",
+      "ctrl": "",
+      "uso": "",
+      "opc": [
+       "Crise hemorroidária · 7 dias => Tomar 1 comprimido por via oral com alimento 3 vezes ao dia por 4 dias. Depois, 1 comprimido 2 vezes ao dia por mais 3 dias. Retornar para reavaliação.",
+       "Doença venosa crônica => Tomar 1 comprimido por via oral pela manhã, com alimento, até reavaliação em 30 dias."
       ]
      }
     }
@@ -532,21 +553,47 @@
    "cat": "Gastrointestinal",
    "via": "Retal",
    "sus": "não consta na RENAME 2024.",
-   "apres": "Pomada retal 50 mg/g + 10 mg/g, com aplicador; também em supositório",
+   "apres": "Pomada · 30 g, uso externo | Pomada · 3 g, dose individual | Supositório · 100 + 27 mg",
    "fx": [
-    "Pomada: aplicar 2 a 3 vezes ao dia, após evacuar e fazer a higiene",
-    "Supositório: 1 supositório 2 a 3 vezes ao dia; após a melhora, 1 vez ao dia"
+    "Externa: 2 cm da pomada de 30 g ou o conteúdo da bisnaga de 3 g. Massagear 2–3×/dia",
+    "Interna: Após evacuar, aplicar profundamente a pomada da bisnaga de 3 g com aplicador ou introduzir 1 supositório. Repetir 2–3×/dia até melhora"
    ],
    "tags": [],
    "aps": [
     {
+     "conferir": "Confira o local e a apresentação",
      "linhas": [],
      "rx": {
-      "nome": "Policresuleno 50 mg/g + cloridrato de cinchocaína 10 mg/g, pomada retal",
+      "nome": "Policresuleno 50 mg/g + cloridrato de cinchocaína 10 mg/g, pomada retal, bisnaga de 30 g",
       "ctrl": "",
       "uso": "RETAL",
       "opc": [
-       "2 a 3 vezes ao dia por 7 dias => Aplicar a pomada na região anal, com o aplicador, 2 a 3 vezes ao dia, após evacuar e fazer a higiene, por 7 dias."
+       "Externa · 2 vezes ao dia => Aplicar cerca de 2 cm de pomada na região anal externa, massageando 2 vezes ao dia. Após melhora, reduzir para 1 vez ao dia ao deitar até resolução. Se persistir por 7 dias, retornar para reavaliação."
+      ]
+     }
+    },
+    {
+     "conferir": "Confira o local e a apresentação",
+     "linhas": [],
+     "rx": {
+      "nome": "Policresuleno 50 mg/g + cloridrato de cinchocaína 10 mg/g, pomada retal, bisnaga de 3 g",
+      "ctrl": "",
+      "uso": "RETAL",
+      "opc": [
+       "Externa · 2 vezes ao dia => Aplicar o conteúdo de 1 bisnaga na região anal externa, massageando 2 vezes ao dia. Após melhora, reduzir para 1 vez ao dia ao deitar até resolução. Se persistir por 7 dias, retornar para reavaliação.",
+       "Interna · 2 vezes ao dia => Após evacuação, introduzir a pomada de 1 bisnaga por via retal com o aplicador 2 vezes ao dia. Após melhora, reduzir para 1 vez ao dia ao deitar até resolução. Se persistir por 7 dias, retornar para reavaliação."
+      ]
+     }
+    },
+    {
+     "conferir": "Confira o local e a apresentação",
+     "linhas": [],
+     "rx": {
+      "nome": "Policresuleno 100 mg + cloridrato de cinchocaína 27 mg, supositório",
+      "ctrl": "",
+      "uso": "RETAL",
+      "opc": [
+       "Interna · 2 vezes ao dia => Após evacuação, introduzir 1 supositório por via retal 2 vezes ao dia. Após melhora, reduzir para 1 vez ao dia ao deitar até resolução. Se persistir por 7 dias, retornar para reavaliação."
       ]
      }
     }
@@ -558,20 +605,21 @@
    "sus": "não consta na RENAME 2024.",
    "apres": "Cápsula 100 mg",
    "fx": [
-    "Dose: 100 mg a cada 8 h, até cessar a diarreia; máx. 7 dias e 400 mg/dia"
+    "Se indicação individual: 100 mg VO inicialmente. Depois 100 mg a cada 8 h, de preferência antes das refeições. Suspender quando cessar a diarreia. Máximo de 7 dias e 400 mg em 24 h incluindo a dose inicial"
    ],
    "tags": [],
    "aps": [
     {
+     "conferir": "Confirmar indicação excepcional e hidratação",
      "linhas": [
-      "RACECADOTRILA 100 MG (1 CÁPS) VO"
+      "RACECADOTRILA 100 MG (1 CÁPSULA) VO SE INDICAÇÃO EXCEPCIONAL, SEM DOSE INICIAL ANTERIOR. MANTER REIDRATAÇÃO"
      ],
      "rx": {
       "nome": "Racecadotrila 100 mg, cápsula",
       "ctrl": "",
       "uso": "",
       "opc": [
-       "8/8 h até cessar a diarreia (máx. 7 dias) => Tomar 1 cápsula por via oral de 8 em 8 horas, até cessar a diarreia, por no máximo 7 dias."
+       "8/8 h até cessar, no máximo 7 dias => Tomar 1 cápsula por via oral de 8 em 8 horas, de preferência antes das refeições. Contar a partir da última dose recebida. Não exceder 4 cápsulas em 24 horas. Suspender ao cessar a diarreia, no máximo 7 dias. Manter reidratação. Se inchaço de língua ou rosto, dificuldade para respirar, sangue ou febre, suspender e procurar urgência."
       ]
      }
     }
@@ -588,13 +636,14 @@
    "tags": [],
    "aps": [
     {
+     "conferir": "Confirme indicação individual, imunocompetência e ausência de cateter central",
      "linhas": [],
      "rx": {
       "nome": "Saccharomyces boulardii 200 mg, cápsula",
       "ctrl": "",
       "uso": "",
       "opc": [
-       "12/12 h por 5 dias => Tomar 1 cápsula por via oral de 12 em 12 horas por 5 dias."
+       "12/12 h por 3 dias => Tomar 1 cápsula por via oral de 12 em 12 horas por 3 dias."
       ]
      }
     }
@@ -606,11 +655,13 @@
    "sus": "não consta na RENAME 2024.",
    "apres": "Cápsula mole 200 mg",
    "fx": [
-    "Dose: 200 mg, 2 a 3 vezes ao dia, antes das refeições"
+    "Adulto: 200 mg VO 2–3×/dia antes das refeições",
+    "Máximo: 600 mg/dia (3 cápsulas)"
    ],
    "tags": [],
    "aps": [
     {
+     "conferir": "Confirme frequência e duração",
      "linhas": [
       "TRIMEBUTINA 200 MG (1 CÁPS) VO"
      ],
@@ -619,8 +670,8 @@
       "ctrl": "",
       "uso": "",
       "opc": [
-       "8/8 h antes das refeições, por 7 dias => Tomar 1 cápsula por via oral de 8 em 8 horas, antes das refeições, por 7 dias.",
-       "12/12 h antes das refeições, por 7 dias => Tomar 1 cápsula por via oral de 12 em 12 horas, antes das refeições, por 7 dias."
+       "8/8 h antes das refeições, por 7 dias => Engolir 1 cápsula inteira por via oral de 8 em 8 horas, antes das refeições, por 7 dias.",
+       "12/12 h antes das refeições, por 7 dias => Engolir 1 cápsula inteira por via oral de 12 em 12 horas, antes das refeições, por 7 dias."
       ]
      }
     }
@@ -632,10 +683,11 @@
    "sus": "não consta na RENAME 2024.",
    "apres": "Comprimido revestido 20 mg | Comprimido revestido 10 mg",
    "fx": [
-    "Depressão e ansiedade: 20 mg, 1 vez ao dia, pela manhã",
-    "Pânico: começar com 10 mg/dia; alvo de 40 mg/dia",
-    "TOC: começar com 20 mg/dia; alvo de 40 mg/dia",
-    "Ajuste: aumentos de 10 mg por semana; máx. 50 mg/dia (60 mg só no TOC); 40 mg em idosos; na insuficiência renal grave ou hepática, 20 mg/dia"
+    "Depressão, TAG, fobia social ou TEPT: 20 mg ao dia, máximo de 50 mg/dia",
+    "Pânico: 10 mg/dia, alvo de 40 mg/dia e máximo de 50 mg/dia segundo a bula brasileira de Aropax",
+    "TOC: 20 mg/dia, alvo de 40 mg/dia e máximo de 60 mg/dia",
+    "Ajuste: Aumentos de 10 mg com pelo menos 1 semana entre eles. Idosos, máximo 40 mg/dia",
+    "ClCr <30 mL/min ou insuficiência hepática: Bula recomenda 20 mg/dia, manter aumentos na parte baixa da faixa. Individualizar o início conforme a indicação"
    ],
    "tags": [],
    "aps": [
@@ -646,7 +698,7 @@
       "ctrl": "c1",
       "uso": "",
       "opc": [
-       "20 mg pela manhã => Tomar 1 comprimido por via oral pela manhã, até a reavaliação. Não interromper por conta própria."
+       "20 mg pela manhã => Tomar 1 comprimido por via oral pela manhã com alimento, até a reavaliação. Não interromper por conta própria."
       ]
      }
     },
@@ -657,7 +709,7 @@
       "ctrl": "c1",
       "uso": "",
       "opc": [
-       "10 mg por 7 dias, depois 20 mg => Tomar 1 comprimido (10 mg) por via oral pela manhã por 7 dias; depois, 2 comprimidos (20 mg) pela manhã, até a reavaliação. Não interromper por conta própria."
+       "10 mg por 7 dias, depois 20 mg => Tomar 1 comprimido (10 mg) por via oral pela manhã com alimento por 7 dias; depois, 2 comprimidos (20 mg) pela manhã, até a reavaliação. Não interromper por conta própria."
       ]
      }
     }
@@ -669,13 +721,15 @@
    "sus": "não consta na RENAME 2024.",
    "apres": "Cápsulas de liberação retardada de 30 e 60 mg",
    "fx": [
-    "Dose: 60 mg, 1 vez ao dia",
-    "Início: 30 mg/dia por 1 semana (2 semanas em idosos), para reduzir a náusea",
-    "Máx.: 120 mg/dia"
+    "Depressão e ansiedade generalizada: 60 mg 1 vez ao dia. Pode-se iniciar com 30 mg/dia por 7 dias por tolerabilidade. Em TAG no idoso, iniciar com 30 mg/dia por 2 semanas",
+    "Dor neuropática diabética: 60 mg 1 vez ao dia",
+    "Fibromialgia, dor lombar e de joelho: Alvo 60 mg/dia. Pode-se iniciar com 30 mg/dia por 1 semana",
+    "Limite: 120 mg/dia estudados em depressão e TAG. Não usar como meta para dor. Acima de 60 mg/dia, sem ganho adicional demonstrado e com maior risco de efeitos adversos"
    ],
    "tags": [],
    "aps": [
     {
+     "conferir": "Confirme indicação, idade e função renal",
      "linhas": [],
      "rx": {
       "nome": "Cloridrato de duloxetina 30 mg, cápsula de liberação retardada",
@@ -683,6 +737,7 @@
       "uso": "",
       "opc": [
        "30 mg por 7 dias, depois 60 mg => Tomar 1 cápsula (30 mg) por via oral 1 vez ao dia por 7 dias; depois, 2 cápsulas (60 mg) 1 vez ao dia, até a reavaliação. Engolir a cápsula inteira. Não interromper por conta própria.",
+       "TAG em idoso · 30 mg por 14 dias, depois 60 mg => Tomar 1 cápsula (30 mg) por via oral 1 vez ao dia por 14 dias; depois, 2 cápsulas (60 mg) 1 vez ao dia, até a reavaliação. Engolir a cápsula inteira. Não interromper por conta própria.",
        "30 mg 1x/dia => Tomar 1 cápsula por via oral 1 vez ao dia, até a reavaliação. Engolir a cápsula inteira. Não interromper por conta própria."
       ]
      }
@@ -693,10 +748,10 @@
    "cat": "Psiquiatria",
    "via": "VO",
    "sus": "não consta na RENAME 2024.",
-   "apres": "Comprimidos orodispersíveis de 15, 30 e 45 mg; revestidos de 30 e 45 mg",
+   "apres": "Orodispersíveis de 15, 30 ou 45 mg. Revestidos de 30 ou 45 mg. O modelo usa apenas SolTab 15 mg.",
    "fx": [
-    "Dose inicial: 15 mg à noite",
-    "Ajuste: 15–45 mg/dia, à noite; reavaliar em 2–4 semanas antes de aumentar"
+    "Início: 15 ou 30 mg VO à noite",
+    "Dose efetiva: 15–45 mg/dia, máximo de 45 mg/dia. Reavaliar em 2–4 semanas. Sem resposta após mais 2–4 semanas na dose adequada, rever o tratamento"
    ],
    "tags": [],
    "aps": [
@@ -718,23 +773,37 @@
    "cat": "Psiquiatria",
    "via": "VO",
    "sus": "consta na RENAME 2024 (componente Estratégico, programa de tabagismo).",
-   "apres": "Comprimidos de liberação prolongada: 150 mg (12/12 h) e 150 ou 300 mg (XL, 1 vez ao dia)",
+   "apres": "Depressão · XL de 24 h, 150 ou 300 mg | Tabagismo · SR de 12 h, 150 mg",
    "fx": [
-    "Depressão (XL, de 24 h): 150 mg pela manhã; se necessário, 300 mg pela manhã",
-    "Tabagismo (comprimido de 12 h): 150 mg pela manhã por 3 dias; depois 150 mg 2 vezes ao dia, com intervalo mínimo de 8 h, por 12 semanas (PCDT; a bula pede pelo menos 7 semanas); marcar a parada do cigarro para a 2ª semana",
-    "Máx.: 300 mg/dia"
+    "Depressão · XL de 24 h: 150 mg pela manhã. Se necessário, 300 mg pela manhã. Máximo 300 mg/dia, intervalo mínimo de 24 h. Na cirrose grave, se imprescindível, não exceder 150 mg em dias alternados",
+    "Tabagismo · SR: 150 mg de manhã do 1º ao 3º dia. Do 4º ao 84º dia, 150 mg pela manhã e 150 mg após 8 h. Máximo 150 mg por tomada e 300 mg/dia. Não usar XL neste esquema",
+    "Seguimento · tabagismo: Parada planejada na 2ª semana. A bula orienta ao menos 7 semanas e reconsiderar se não houver progresso até a 7ª. O PCDT prevê 12 semanas no total",
+    "Tabagismo · idosos, doença renal ou hepática crônica: PCDT recomenda 150 mg pela manhã. Reavaliar necessidade de intervalo ainda maior conforme a função e a bula"
    ],
    "tags": [],
    "aps": [
     {
+     "conferir": "Confirme indicação e intervalo da formulação",
      "linhas": [],
      "rx": {
-      "nome": "Cloridrato de bupropiona 150 mg, comprimido de liberação prolongada",
+      "nome": "Cloridrato de bupropiona 150 mg, comprimido de liberação prolongada XL de 24 horas",
       "ctrl": "c1",
       "uso": "",
       "opc": [
-       "150 mg pela manhã => Tomar 1 comprimido por via oral pela manhã, até a reavaliação. Engolir inteiro, sem partir nem mastigar.",
-       "Tabagismo: 150 mg por 3 dias, depois 2x/dia => Tomar 1 comprimido por via oral pela manhã por 3 dias; depois, 1 comprimido pela manhã e 1 à tarde (pelo menos 8 horas depois), por 12 semanas. Engolir inteiro, sem partir nem mastigar. Parar de fumar na 2ª semana de tratamento. [usar o comprimido de liberação em 12 horas, não o XL de 24 horas]"
+       "Início · 150 mg XL pela manhã => Tomar 1 comprimido inteiro por via oral pela manhã, a cada 24 horas, até a reavaliação. Não partir, mastigar ou triturar. Não associar a outra bupropiona."
+      ]
+     }
+    },
+    {
+     "conferir": "Confirme indicação e intervalo da formulação",
+     "linhas": [],
+     "rx": {
+      "nome": "Cloridrato de bupropiona 150 mg, comprimido de liberação prolongada de 12 horas (SR, não XL)",
+      "ctrl": "c1",
+      "uso": "",
+      "opc": [
+       "Tabagismo · 1 vez ao dia, depois 2 => Dias 1 a 3, tomar 1 comprimido inteiro por via oral pela manhã. Dias 4 a 84, tomar 1 pela manhã e 1 à tarde, pelo menos 8 horas depois. Evitar após as 16 h. Marcar a parada do cigarro para a segunda semana. Não partir, mastigar ou triturar. Não associar a outra bupropiona.",
+       "Tabagismo · esquema reduzido => Tomar 1 comprimido inteiro por via oral pela manhã após o desjejum a cada 24 horas, até a reavaliação. Não partir, mastigar ou triturar. Não associar a outra bupropiona."
       ]
      }
     }
@@ -746,13 +815,14 @@
    "sus": "não consta na RENAME 2024.",
    "apres": "Comprimidos de 10, 15, 20 e 30 mg",
    "fx": [
-    "Esquizofrenia: 10–15 mg, 1 vez ao dia; faixa de 10–30 mg/dia",
-    "Mania: 15 mg, 1 vez ao dia; até 30 mg/dia",
-    "Ajuste: aumentos com intervalo mínimo de 2 semanas"
+    "Esquizofrenia: 10–15 mg VO 1 vez ao dia. Intervalo de pelo menos 2 semanas antes de aumentar. Acima de 15 mg não houve ganho adicional demonstrado. Máximo 30 mg/dia",
+    "Mania bipolar I: 15 mg 1 vez ao dia isoladamente ou com lítio ou valproato. Até 30 mg/dia conforme resposta",
+    "Interações: Com inibidor potente de CYP3A4 ou de CYP2D6, reduzir para metade e individualizar. Indutores fortes de CYP3A4 podem exigir dobrar a dose, respeitando o teto. Rever também ao retirar o agente. Associações múltiplas exigem ajuste especializado"
    ],
    "tags": [],
    "aps": [
     {
+     "conferir": "Confira indicação, dose e interações",
      "linhas": [],
      "rx": {
       "nome": "Aripiprazol 10 mg, comprimido",
@@ -772,96 +842,96 @@
    "via": "VO",
    "idadeMin": 3,
    "tags": [],
-   "apres": "Suspensão 250 mg/5 mL (50 mg/mL) | Comprimido 250 mg (≥ 6 anos) | Comprimido 500 mg (≥ 6 anos)",
+   "apres": "Suspensão 250 mg/5 mL (50 mg/mL) | Comprimido 250 mg (≥ 6 anos) | Comprimido 500 mg · sem dose pediátrica automática",
    "aps": [
     {
      "5 kg, 2 m": {
-      "cartao": "Dose: 75 mg | Volume: 1,5 mL | Frequência: 12/12 h | Total/dia: 150 mg",
-      "receita": "1) Axetilcefuroxima 250 mg/5 mL, suspensão oral — 30 mL no total //    Dar 1,5 mL por via oral de 12 em 12 horas, junto das refeições, por 10 dias. //    [ATENÇÃO: abaixo da idade mínima (3 meses)]"
+      "cartao": "Apresentação: Fora da faixa deste esquema.",
+      "receita": "1) Axetilcefuroxima 250 mg/5 mL, suspensão oral //    [apresentação fora da faixa deste esquema ou somente para referência] //    [ATENÇÃO: abaixo da idade mínima (3 meses)]"
      },
      "5 kg, 3 m": {
       "cartao": "Dose: 75 mg | Volume: 1,5 mL | Frequência: 12/12 h | Total/dia: 150 mg",
-      "receita": "1) Axetilcefuroxima 250 mg/5 mL, suspensão oral — 30 mL no total //    Dar 1,5 mL por via oral de 12 em 12 horas, junto das refeições, por 10 dias."
+      "receita": "1) Axetilcefuroxima 250 mg/5 mL, suspensão oral — 21 mL no total //    Dar 1,5 mL por via oral de 12 em 12 horas, junto das refeições, por 7 dias."
      },
      "14 kg, 36 m": {
       "cartao": "Dose: 210 mg | Volume: 4,2 mL | Frequência: 12/12 h | Total/dia: 420 mg",
-      "receita": "1) Axetilcefuroxima 250 mg/5 mL, suspensão oral — 80 mL no total //    Dar 4 mL por via oral de 12 em 12 horas, junto das refeições, por 10 dias."
+      "receita": "1) Axetilcefuroxima 250 mg/5 mL, suspensão oral — 58,8 mL no total //    Dar 4,2 mL por via oral de 12 em 12 horas, junto das refeições, por 7 dias."
      },
      "20 kg, 71 m": {
-      "cartao": "Dose: 300 mg | Volume: 6 mL | Frequência: 12/12 h | Total/dia: 600 mg",
-      "receita": "1) Axetilcefuroxima 250 mg/5 mL, suspensão oral — 120 mL no total //    Dar 6 mL por via oral de 12 em 12 horas, junto das refeições, por 10 dias."
+      "cartao": "Dose: 250 mg | Volume: 5 mL | Frequência: 12/12 h | Total/dia: 500 mg",
+      "receita": "1) Axetilcefuroxima 250 mg/5 mL, suspensão oral — 70 mL no total //    Dar 5 mL por via oral de 12 em 12 horas, junto das refeições, por 7 dias."
      },
      "20 kg, 72 m": {
-      "cartao": "Dose: 300 mg | Volume: 6 mL | Frequência: 12/12 h | Total/dia: 600 mg",
-      "receita": "1) Axetilcefuroxima 250 mg/5 mL, suspensão oral — 120 mL no total //    Dar 6 mL por via oral de 12 em 12 horas, junto das refeições, por 10 dias."
+      "cartao": "Dose: 250 mg | Volume: 5 mL | Frequência: 12/12 h | Total/dia: 500 mg",
+      "receita": "1) Axetilcefuroxima 250 mg/5 mL, suspensão oral — 70 mL no total //    Dar 5 mL por via oral de 12 em 12 horas, junto das refeições, por 7 dias."
      },
      "40 kg, 130 m": {
-      "cartao": "Dose: 500 mg | Volume: 10 mL | Frequência: 12/12 h | Total/dia: 1.000 mg",
-      "receita": "1) Axetilcefuroxima 250 mg/5 mL, suspensão oral — 200 mL no total //    Dar 10 mL por via oral de 12 em 12 horas, junto das refeições, por 10 dias."
+      "cartao": "Dose: 250 mg | Volume: 5 mL | Frequência: 12/12 h | Total/dia: 500 mg",
+      "receita": "1) Axetilcefuroxima 250 mg/5 mL, suspensão oral — 70 mL no total //    Dar 5 mL por via oral de 12 em 12 horas, junto das refeições, por 7 dias."
      },
      "14 kg, sem idade": {
-      "cartao": "Dose: 210 mg | Volume: 4,2 mL | Frequência: 12/12 h | Total/dia: 420 mg",
-      "receita": "1) Axetilcefuroxima 250 mg/5 mL, suspensão oral — 80 mL no total //    Dar 4 mL por via oral de 12 em 12 horas, junto das refeições, por 10 dias."
+      "cartao": "Idade: Informe a idade para calcular.",
+      "receita": "1) Axetilcefuroxima 250 mg/5 mL, suspensão oral //    [informe a idade para conferir o esquema]"
      }
     },
     {
      "5 kg, 2 m": {
-      "cartao": "Dose: 75 mg | Unidades: não se ajusta a este peso — usar forma líquida | Frequência: 12/12 h | Total/dia: 150 mg",
-      "receita": "1) Axetilcefuroxima 250 mg, comprimido //    [esta apresentação não se ajusta a 5 kg — escolher forma líquida] //    [ATENÇÃO: abaixo da idade mínima (6 anos)]"
+      "cartao": "Apresentação: Fora da faixa deste esquema.",
+      "receita": "1) Axetilcefuroxima 250 mg, comprimido //    [apresentação fora da faixa deste esquema ou somente para referência] //    [ATENÇÃO: abaixo da idade mínima (6 anos)]"
      },
      "5 kg, 3 m": {
-      "cartao": "Dose: 75 mg | Unidades: não se ajusta a este peso — usar forma líquida | Frequência: 12/12 h | Total/dia: 150 mg",
-      "receita": "1) Axetilcefuroxima 250 mg, comprimido //    [esta apresentação não se ajusta a 5 kg — escolher forma líquida] //    [ATENÇÃO: abaixo da idade mínima (6 anos)]"
+      "cartao": "Apresentação: Fora da faixa deste esquema.",
+      "receita": "1) Axetilcefuroxima 250 mg, comprimido //    [apresentação fora da faixa deste esquema ou somente para referência] //    [ATENÇÃO: abaixo da idade mínima (6 anos)]"
      },
      "14 kg, 36 m": {
-      "cartao": "Dose: 210 mg | Unidades: não se ajusta a este peso — usar forma líquida | Frequência: 12/12 h | Total/dia: 420 mg",
-      "receita": "1) Axetilcefuroxima 250 mg, comprimido //    [esta apresentação não se ajusta a 14 kg — escolher forma líquida] //    [ATENÇÃO: abaixo da idade mínima (6 anos)]"
+      "cartao": "Apresentação: Fora da faixa deste esquema.",
+      "receita": "1) Axetilcefuroxima 250 mg, comprimido //    [apresentação fora da faixa deste esquema ou somente para referência] //    [ATENÇÃO: abaixo da idade mínima (6 anos)]"
      },
      "20 kg, 71 m": {
-      "cartao": "Dose: 300 mg | Unidades: não se ajusta a este peso — usar forma líquida | Frequência: 12/12 h | Total/dia: 600 mg",
-      "receita": "1) Axetilcefuroxima 250 mg, comprimido //    [esta apresentação não se ajusta a 20 kg — escolher forma líquida] //    [ATENÇÃO: abaixo da idade mínima (6 anos)]"
+      "cartao": "Apresentação: Fora da faixa deste esquema.",
+      "receita": "1) Axetilcefuroxima 250 mg, comprimido //    [apresentação fora da faixa deste esquema ou somente para referência] //    [ATENÇÃO: abaixo da idade mínima (6 anos)]"
      },
      "20 kg, 72 m": {
-      "cartao": "Dose: 300 mg | Unidades: não se ajusta a este peso — usar forma líquida | Frequência: 12/12 h | Total/dia: 600 mg",
-      "receita": "1) Axetilcefuroxima 250 mg, comprimido //    [esta apresentação não se ajusta a 20 kg — escolher forma líquida]"
+      "cartao": "Dose: 250 mg | Unidades: 1 comprimido (250 mg) | Frequência: 12/12 h | Total/dia: 500 mg",
+      "receita": "1) Axetilcefuroxima 250 mg, comprimido — 20 comprimidos //    Tomar 1 comprimido por via oral de 12 em 12 horas, junto das refeições, por 10 dias."
      },
      "40 kg, 130 m": {
-      "cartao": "Dose: 500 mg | Unidades: 2 comprimidos (500 mg) | Frequência: 12/12 h | Total/dia: 1.000 mg",
-      "receita": "1) Axetilcefuroxima 250 mg, comprimido — 40 comprimidos //    Tomar 2 comprimidos por via oral de 12 em 12 horas, junto das refeições, por 10 dias."
+      "cartao": "Dose: 250 mg | Unidades: 1 comprimido (250 mg) | Frequência: 12/12 h | Total/dia: 500 mg",
+      "receita": "1) Axetilcefuroxima 250 mg, comprimido — 20 comprimidos //    Tomar 1 comprimido por via oral de 12 em 12 horas, junto das refeições, por 10 dias."
      },
      "14 kg, sem idade": {
-      "cartao": "Dose: 210 mg | Unidades: não se ajusta a este peso — usar forma líquida | Frequência: 12/12 h | Total/dia: 420 mg",
-      "receita": "1) Axetilcefuroxima 250 mg, comprimido //    [esta apresentação não se ajusta a 14 kg — escolher forma líquida]"
+      "cartao": "Idade: Informe a idade para calcular.",
+      "receita": "1) Axetilcefuroxima 250 mg, comprimido //    [informe a idade para conferir o esquema]"
      }
     },
     {
      "5 kg, 2 m": {
-      "cartao": "Dose: 75 mg | Unidades: não se ajusta a este peso — usar forma líquida | Frequência: 12/12 h | Total/dia: 150 mg",
-      "receita": "1) Axetilcefuroxima 500 mg, comprimido //    [esta apresentação não se ajusta a 5 kg — escolher forma líquida] //    [ATENÇÃO: abaixo da idade mínima (6 anos)]"
+      "cartao": "Referência: A dose pediátrica em comprimidos de Zinnat não ultrapassa 250 mg por vez. Não partir o de 500 mg. Usar outra apresentação.",
+      "receita": "1) Axetilcefuroxima 500 mg, comprimido //    [apresentação fora da faixa deste esquema ou somente para referência] //    [ATENÇÃO: abaixo da idade mínima (6 anos)]"
      },
      "5 kg, 3 m": {
-      "cartao": "Dose: 75 mg | Unidades: não se ajusta a este peso — usar forma líquida | Frequência: 12/12 h | Total/dia: 150 mg",
-      "receita": "1) Axetilcefuroxima 500 mg, comprimido //    [esta apresentação não se ajusta a 5 kg — escolher forma líquida] //    [ATENÇÃO: abaixo da idade mínima (6 anos)]"
+      "cartao": "Referência: A dose pediátrica em comprimidos de Zinnat não ultrapassa 250 mg por vez. Não partir o de 500 mg. Usar outra apresentação.",
+      "receita": "1) Axetilcefuroxima 500 mg, comprimido //    [apresentação fora da faixa deste esquema ou somente para referência] //    [ATENÇÃO: abaixo da idade mínima (6 anos)]"
      },
      "14 kg, 36 m": {
-      "cartao": "Dose: 210 mg | Unidades: não se ajusta a este peso — usar forma líquida | Frequência: 12/12 h | Total/dia: 420 mg",
-      "receita": "1) Axetilcefuroxima 500 mg, comprimido //    [esta apresentação não se ajusta a 14 kg — escolher forma líquida] //    [ATENÇÃO: abaixo da idade mínima (6 anos)]"
+      "cartao": "Referência: A dose pediátrica em comprimidos de Zinnat não ultrapassa 250 mg por vez. Não partir o de 500 mg. Usar outra apresentação.",
+      "receita": "1) Axetilcefuroxima 500 mg, comprimido //    [apresentação fora da faixa deste esquema ou somente para referência] //    [ATENÇÃO: abaixo da idade mínima (6 anos)]"
      },
      "20 kg, 71 m": {
-      "cartao": "Dose: 300 mg | Unidades: não se ajusta a este peso — usar forma líquida | Frequência: 12/12 h | Total/dia: 600 mg",
-      "receita": "1) Axetilcefuroxima 500 mg, comprimido //    [esta apresentação não se ajusta a 20 kg — escolher forma líquida] //    [ATENÇÃO: abaixo da idade mínima (6 anos)]"
+      "cartao": "Referência: A dose pediátrica em comprimidos de Zinnat não ultrapassa 250 mg por vez. Não partir o de 500 mg. Usar outra apresentação.",
+      "receita": "1) Axetilcefuroxima 500 mg, comprimido //    [apresentação fora da faixa deste esquema ou somente para referência] //    [ATENÇÃO: abaixo da idade mínima (6 anos)]"
      },
      "20 kg, 72 m": {
-      "cartao": "Dose: 300 mg | Unidades: não se ajusta a este peso — usar forma líquida | Frequência: 12/12 h | Total/dia: 600 mg",
-      "receita": "1) Axetilcefuroxima 500 mg, comprimido //    [esta apresentação não se ajusta a 20 kg — escolher forma líquida]"
+      "cartao": "Referência: A dose pediátrica em comprimidos de Zinnat não ultrapassa 250 mg por vez. Não partir o de 500 mg. Usar outra apresentação.",
+      "receita": "1) Axetilcefuroxima 500 mg, comprimido //    [apresentação fora da faixa deste esquema ou somente para referência]"
      },
      "40 kg, 130 m": {
-      "cartao": "Dose: 500 mg | Unidades: 1 comprimido (500 mg) | Frequência: 12/12 h | Total/dia: 1.000 mg",
-      "receita": "1) Axetilcefuroxima 500 mg, comprimido — 20 comprimidos //    Tomar 1 comprimido por via oral de 12 em 12 horas, junto das refeições, por 10 dias."
+      "cartao": "Referência: A dose pediátrica em comprimidos de Zinnat não ultrapassa 250 mg por vez. Não partir o de 500 mg. Usar outra apresentação.",
+      "receita": "1) Axetilcefuroxima 500 mg, comprimido //    [apresentação fora da faixa deste esquema ou somente para referência]"
      },
      "14 kg, sem idade": {
-      "cartao": "Dose: 210 mg | Unidades: não se ajusta a este peso — usar forma líquida | Frequência: 12/12 h | Total/dia: 420 mg",
-      "receita": "1) Axetilcefuroxima 500 mg, comprimido //    [esta apresentação não se ajusta a 14 kg — escolher forma líquida]"
+      "cartao": "Referência: A dose pediátrica em comprimidos de Zinnat não ultrapassa 250 mg por vez. Não partir o de 500 mg. Usar outra apresentação.",
+      "receita": "1) Axetilcefuroxima 500 mg, comprimido //    [apresentação fora da faixa deste esquema ou somente para referência]"
      }
     }
    ]
@@ -869,14 +939,14 @@
   "Cefadroxila": {
    "cat": "Antibióticos VO",
    "via": "VO",
-   "idadeMin": null,
+   "idadeMin": 1,
    "tags": [],
    "apres": "Suspensão 250 mg/5 mL (50 mg/mL) | Suspensão 500 mg/5 mL (100 mg/mL) | Cápsula 500 mg",
    "aps": [
     {
      "14 kg, 36 m": {
       "cartao": "Dose: 175 – 350 mg | Volume: 3,5 – 7 mL | Frequência: 12/12 h | Total/dia: 350 – 700 mg",
-      "receita": "1) Cefadroxila 250 mg/5 mL, suspensão oral — 80 mL no total //    Dar 4 mL por via oral de 12 em 12 horas por 10 dias."
+      "receita": "1) Cefadroxila 250 mg/5 mL, suspensão oral — 84 mL no total //    Dar 4,2 mL por via oral de 12 em 12 horas por 10 dias."
      },
      "30 kg, 100 m": {
       "cartao": "Dose: 375 – 750 mg | Volume: 7,5 – 15 mL | Frequência: 12/12 h | Total/dia: 750 – 1.500 mg",
@@ -884,59 +954,59 @@
      },
      "48 kg, 150 m": {
       "cartao": "Dose: 600 – 1.000 mg | Volume: 12 – 20 mL | Frequência: 12/12 h | Total/dia: 1.200 – 2.000 mg",
-      "receita": "1) Cefadroxila 250 mg/5 mL, suspensão oral — 290 mL no total //    Dar 14,5 mL por via oral de 12 em 12 horas por 10 dias."
+      "receita": "1) Cefadroxila 250 mg/5 mL, suspensão oral — 288 mL no total //    Dar 14,4 mL por via oral de 12 em 12 horas por 10 dias."
      },
      "50 kg, 150 m": {
       "cartao": "Dose: 625 – 1.000 mg | Volume: 12,5 – 20 mL | Frequência: 12/12 h | Total/dia: 1.250 – 2.000 mg",
       "receita": "1) Cefadroxila 250 mg/5 mL, suspensão oral — 300 mL no total //    Dar 15 mL por via oral de 12 em 12 horas por 10 dias."
      },
      "14 kg, sem idade": {
-      "cartao": "Dose: 175 – 350 mg | Volume: 3,5 – 7 mL | Frequência: 12/12 h | Total/dia: 350 – 700 mg",
-      "receita": "1) Cefadroxila 250 mg/5 mL, suspensão oral — 80 mL no total //    Dar 4 mL por via oral de 12 em 12 horas por 10 dias."
+      "cartao": "Idade: Informe a idade para calcular.",
+      "receita": "1) Cefadroxila 250 mg/5 mL, suspensão oral //    [informe a idade para conferir o esquema]"
      }
     },
     {
      "14 kg, 36 m": {
-      "cartao": "Dose: 175 – 350 mg | Volume: 1,8 – 3,5 mL | Frequência: 12/12 h | Total/dia: 350 – 700 mg",
-      "receita": "1) Cefadroxila 500 mg/5 mL, suspensão oral — 40 mL no total //    Dar 2 mL por via oral de 12 em 12 horas por 10 dias."
+      "cartao": "Dose: 175 – 350 mg | Volume: 1,75 – 3,5 mL | Frequência: 12/12 h | Total/dia: 350 – 700 mg",
+      "receita": "1) Cefadroxila 500 mg/5 mL, suspensão oral — 42 mL no total //    Dar 2,1 mL por via oral de 12 em 12 horas por 10 dias."
      },
      "30 kg, 100 m": {
-      "cartao": "Dose: 375 – 750 mg | Volume: 3,8 – 7,5 mL | Frequência: 12/12 h | Total/dia: 750 – 1.500 mg",
+      "cartao": "Dose: 375 – 750 mg | Volume: 3,75 – 7,5 mL | Frequência: 12/12 h | Total/dia: 750 – 1.500 mg",
       "receita": "1) Cefadroxila 500 mg/5 mL, suspensão oral — 90 mL no total //    Dar 4,5 mL por via oral de 12 em 12 horas por 10 dias."
      },
      "48 kg, 150 m": {
       "cartao": "Dose: 600 – 1.000 mg | Volume: 6 – 10 mL | Frequência: 12/12 h | Total/dia: 1.200 – 2.000 mg",
-      "receita": "1) Cefadroxila 500 mg/5 mL, suspensão oral — 140 mL no total //    Dar 7 mL por via oral de 12 em 12 horas por 10 dias."
+      "receita": "1) Cefadroxila 500 mg/5 mL, suspensão oral — 144 mL no total //    Dar 7,2 mL por via oral de 12 em 12 horas por 10 dias."
      },
      "50 kg, 150 m": {
-      "cartao": "Dose: 625 – 1.000 mg | Volume: 6,3 – 10 mL | Frequência: 12/12 h | Total/dia: 1.250 – 2.000 mg",
+      "cartao": "Dose: 625 – 1.000 mg | Volume: 6,25 – 10 mL | Frequência: 12/12 h | Total/dia: 1.250 – 2.000 mg",
       "receita": "1) Cefadroxila 500 mg/5 mL, suspensão oral — 150 mL no total //    Dar 7,5 mL por via oral de 12 em 12 horas por 10 dias."
      },
      "14 kg, sem idade": {
-      "cartao": "Dose: 175 – 350 mg | Volume: 1,8 – 3,5 mL | Frequência: 12/12 h | Total/dia: 350 – 700 mg",
-      "receita": "1) Cefadroxila 500 mg/5 mL, suspensão oral — 40 mL no total //    Dar 2 mL por via oral de 12 em 12 horas por 10 dias."
+      "cartao": "Idade: Informe a idade para calcular.",
+      "receita": "1) Cefadroxila 500 mg/5 mL, suspensão oral //    [informe a idade para conferir o esquema]"
      }
     },
     {
      "14 kg, 36 m": {
-      "cartao": "Dose: 175 – 350 mg | Unidades: não se ajusta a este peso — usar forma líquida | Frequência: 12/12 h | Total/dia: 350 – 700 mg",
-      "receita": "1) Cefadroxila 500 mg, cápsula //    [esta apresentação não se ajusta a 14 kg — escolher forma líquida]"
+      "cartao": "Dose: 175 – 350 mg | Unidades: Sem unidade inteira para o alvo selecionado. Conferir forma líquida. | Frequência: 12/12 h | Total/dia: 350 – 700 mg",
+      "receita": "1) Cefadroxila 500 mg, cápsula //    [a unidade inteira não atende ao alvo selecionado. Conferir forma líquida]"
      },
      "30 kg, 100 m": {
-      "cartao": "Dose: 375 – 750 mg | Unidades: 1 cápsula (500 mg) | Frequência: 12/12 h | Total/dia: 750 – 1.500 mg",
-      "receita": "1) Cefadroxila 500 mg, cápsula — 20 cápsulas //    Tomar 1 cápsula por via oral de 12 em 12 horas por 10 dias."
+      "cartao": "Dose: 375 – 750 mg | Unidades: Sem unidade inteira para o alvo selecionado. Conferir forma líquida. | Frequência: 12/12 h | Total/dia: 750 – 1.500 mg",
+      "receita": "1) Cefadroxila 500 mg, cápsula //    [a unidade inteira não atende ao alvo selecionado. Conferir forma líquida]"
      },
      "48 kg, 150 m": {
-      "cartao": "Dose: 600 – 1.000 mg | Unidades: não se ajusta a este peso — usar forma líquida | Frequência: 12/12 h | Total/dia: 1.200 – 2.000 mg",
-      "receita": "1) Cefadroxila 500 mg, cápsula //    [esta apresentação não se ajusta a 48 kg — escolher forma líquida]"
+      "cartao": "Dose: 600 – 1.000 mg | Unidades: Sem unidade inteira para o alvo selecionado. Conferir forma líquida. | Frequência: 12/12 h | Total/dia: 1.200 – 2.000 mg",
+      "receita": "1) Cefadroxila 500 mg, cápsula //    [a unidade inteira não atende ao alvo selecionado. Conferir forma líquida]"
      },
      "50 kg, 150 m": {
-      "cartao": "Dose: 625 – 1.000 mg | Unidades: 2 cápsulas (1.000 mg) | Frequência: 12/12 h | Total/dia: 1.250 – 2.000 mg",
-      "receita": "1) Cefadroxila 500 mg, cápsula — 40 cápsulas //    Tomar 2 cápsulas por via oral de 12 em 12 horas por 10 dias."
+      "cartao": "Dose: 625 – 1.000 mg | Unidades: Sem unidade inteira para o alvo selecionado. Conferir forma líquida. | Frequência: 12/12 h | Total/dia: 1.250 – 2.000 mg",
+      "receita": "1) Cefadroxila 500 mg, cápsula //    [a unidade inteira não atende ao alvo selecionado. Conferir forma líquida]"
      },
      "14 kg, sem idade": {
-      "cartao": "Dose: 175 – 350 mg | Unidades: não se ajusta a este peso — usar forma líquida | Frequência: 12/12 h | Total/dia: 350 – 700 mg",
-      "receita": "1) Cefadroxila 500 mg, cápsula //    [esta apresentação não se ajusta a 14 kg — escolher forma líquida]"
+      "cartao": "Idade: Informe a idade para calcular.",
+      "receita": "1) Cefadroxila 500 mg, cápsula //    [informe a idade para conferir o esquema]"
      }
     }
    ]
@@ -950,8 +1020,8 @@
    "aps": [
     {
      "20 kg, 5 m": {
-      "cartao": "Dose: 2 mL (1 mg) | Frequência: 1x/dia",
-      "receita": "1) Desloratadina 0,5 mg/mL, xarope //    Dar 2 mL por via oral 1 vez ao dia por 5 dias. //    [ATENÇÃO: abaixo da idade mínima (6 meses)]"
+      "cartao": "Apresentação: Fora da faixa deste esquema.",
+      "receita": "1) Desloratadina 0,5 mg/mL, xarope //    [apresentação fora da faixa deste esquema ou somente para referência] //    [ATENÇÃO: abaixo da idade mínima (6 meses)]"
      },
      "20 kg, 6 m": {
       "cartao": "Dose: 2 mL (1 mg) | Frequência: 1x/dia",
@@ -982,46 +1052,46 @@
       "receita": "1) Desloratadina 0,5 mg/mL, xarope //    Dar 10 mL por via oral 1 vez ao dia por 5 dias."
      },
      "20 kg, sem idade": {
-      "cartao": "6–11 meses: 2 mL (1 mg) | 1–5 anos: 2,5 mL (1,25 mg) | 6–11 anos: 5 mL (2,5 mg) | ≥ 12 anos: 10 mL (5 mg) | Frequência: 1x/dia",
-      "receita": "1) Desloratadina 0,5 mg/mL, xarope //    Dar [2 mL se 6–11 meses | 2,5 mL se 1–5 anos | 5 mL se 6–11 anos | 10 mL se ≥ 12 anos] por via oral 1 vez ao dia por 5 dias."
+      "cartao": "Idade: Informe a idade para calcular.",
+      "receita": "1) Desloratadina 0,5 mg/mL, xarope //    [informe a idade para conferir o esquema]"
      }
     },
     {
      "20 kg, 5 m": {
-      "cartao": "Dose: usar o xarope (1 mg) | Frequência: 1x/dia",
-      "receita": "1) Desloratadina 5 mg, comprimido //    [usar o xarope em < 12 anos] //    [ATENÇÃO: abaixo da idade mínima (6 meses)]"
+      "cartao": "Apresentação: Fora da faixa deste esquema.",
+      "receita": "1) Desloratadina 5 mg, comprimido //    [apresentação fora da faixa deste esquema ou somente para referência] //    [ATENÇÃO: abaixo da idade mínima (12 anos)]"
      },
      "20 kg, 6 m": {
-      "cartao": "Dose: usar o xarope (1 mg) | Frequência: 1x/dia",
-      "receita": "1) Desloratadina 5 mg, comprimido //    [usar o xarope em < 12 anos]"
+      "cartao": "Apresentação: Fora da faixa deste esquema.",
+      "receita": "1) Desloratadina 5 mg, comprimido //    [apresentação fora da faixa deste esquema ou somente para referência] //    [ATENÇÃO: abaixo da idade mínima (12 anos)]"
      },
      "20 kg, 11 m": {
-      "cartao": "Dose: usar o xarope (1 mg) | Frequência: 1x/dia",
-      "receita": "1) Desloratadina 5 mg, comprimido //    [usar o xarope em < 12 anos]"
+      "cartao": "Apresentação: Fora da faixa deste esquema.",
+      "receita": "1) Desloratadina 5 mg, comprimido //    [apresentação fora da faixa deste esquema ou somente para referência] //    [ATENÇÃO: abaixo da idade mínima (12 anos)]"
      },
      "20 kg, 12 m": {
-      "cartao": "Dose: usar o xarope (1,25 mg) | Frequência: 1x/dia",
-      "receita": "1) Desloratadina 5 mg, comprimido //    [usar o xarope em < 12 anos]"
+      "cartao": "Apresentação: Fora da faixa deste esquema.",
+      "receita": "1) Desloratadina 5 mg, comprimido //    [apresentação fora da faixa deste esquema ou somente para referência] //    [ATENÇÃO: abaixo da idade mínima (12 anos)]"
      },
      "20 kg, 71 m": {
-      "cartao": "Dose: usar o xarope (1,25 mg) | Frequência: 1x/dia",
-      "receita": "1) Desloratadina 5 mg, comprimido //    [usar o xarope em < 12 anos]"
+      "cartao": "Apresentação: Fora da faixa deste esquema.",
+      "receita": "1) Desloratadina 5 mg, comprimido //    [apresentação fora da faixa deste esquema ou somente para referência] //    [ATENÇÃO: abaixo da idade mínima (12 anos)]"
      },
      "20 kg, 72 m": {
-      "cartao": "Dose: usar o xarope (2,5 mg) | Frequência: 1x/dia",
-      "receita": "1) Desloratadina 5 mg, comprimido //    [usar o xarope em < 12 anos]"
+      "cartao": "Apresentação: Fora da faixa deste esquema.",
+      "receita": "1) Desloratadina 5 mg, comprimido //    [apresentação fora da faixa deste esquema ou somente para referência] //    [ATENÇÃO: abaixo da idade mínima (12 anos)]"
      },
      "20 kg, 143 m": {
-      "cartao": "Dose: usar o xarope (2,5 mg) | Frequência: 1x/dia",
-      "receita": "1) Desloratadina 5 mg, comprimido //    [usar o xarope em < 12 anos]"
+      "cartao": "Apresentação: Fora da faixa deste esquema.",
+      "receita": "1) Desloratadina 5 mg, comprimido //    [apresentação fora da faixa deste esquema ou somente para referência] //    [ATENÇÃO: abaixo da idade mínima (12 anos)]"
      },
      "20 kg, 144 m": {
       "cartao": "Dose: 1 comprimido (5 mg) | Frequência: 1x/dia",
       "receita": "1) Desloratadina 5 mg, comprimido //    Tomar 1 comprimido por via oral 1 vez ao dia por 5 dias."
      },
      "20 kg, sem idade": {
-      "cartao": "6–11 meses: usar o xarope (1 mg) | 1–5 anos: usar o xarope (1,25 mg) | 6–11 anos: usar o xarope (2,5 mg) | ≥ 12 anos: 1 comprimido (5 mg) | Frequência: 1x/dia",
-      "receita": "1) Desloratadina 5 mg, comprimido //    [1 comprimido 1 vez ao dia se ≥ 12 anos; abaixo disso, usar o xarope]"
+      "cartao": "Idade: Informe a idade para calcular.",
+      "receita": "1) Desloratadina 5 mg, comprimido //    [informe a idade para conferir o esquema]"
      }
     }
    ]
@@ -1031,12 +1101,12 @@
    "via": "VO",
    "idadeMin": 24,
    "tags": [],
-   "apres": "Solução oral 1 mg/mL | Comprimido 10 mg (≥ 12 anos)",
+   "apres": "Solução oral 1 mg/mL | Comprimido 10 mg (acima de 12 anos)",
    "aps": [
     {
      "20 kg, 23 m": {
-      "cartao": "Dose: 2,5 mL (2,5 mg) | Frequência: 12/12 h",
-      "receita": "1) Dicloridrato de cetirizina 1 mg/mL, solução oral //    Dar 2,5 mL por via oral de 12 em 12 horas por 5 dias. //    [ATENÇÃO: abaixo da idade mínima (2 anos)]"
+      "cartao": "Apresentação: Fora da faixa deste esquema.",
+      "receita": "1) Dicloridrato de cetirizina 1 mg/mL, solução oral //    [apresentação fora da faixa deste esquema ou somente para referência] //    [ATENÇÃO: abaixo da idade mínima (2 anos)]"
      },
      "20 kg, 24 m": {
       "cartao": "Dose: 2,5 mL (2,5 mg) | Frequência: 12/12 h",
@@ -1059,38 +1129,38 @@
       "receita": "1) Dicloridrato de cetirizina 1 mg/mL, solução oral //    Dar 10 mL por via oral 1 vez ao dia por 5 dias."
      },
      "20 kg, sem idade": {
-      "cartao": "2–5 anos: 2,5 mL (2,5 mg), 12/12 h | 6–11 anos: 5 mL (5 mg), 12/12 h | ≥ 12 anos: 10 mL (10 mg), 1x/dia",
-      "receita": "1) Dicloridrato de cetirizina 1 mg/mL, solução oral //    Dar [2,5 mL de 12 em 12 horas se 2–5 anos | 5 mL de 12 em 12 horas se 6–11 anos | 10 mL 1 vez ao dia se ≥ 12 anos] por 5 dias."
+      "cartao": "Idade: Informe a idade para calcular.",
+      "receita": "1) Dicloridrato de cetirizina 1 mg/mL, solução oral //    [informe a idade para conferir o esquema]"
      }
     },
     {
      "20 kg, 23 m": {
-      "cartao": "Dose: usar a solução (2,5 mg) | Frequência: 12/12 h",
-      "receita": "1) Dicloridrato de cetirizina 10 mg, comprimido //    [usar a solução oral em < 12 anos] //    [ATENÇÃO: abaixo da idade mínima (2 anos)]"
+      "cartao": "Apresentação: Fora da faixa deste esquema.",
+      "receita": "1) Dicloridrato de cetirizina 10 mg, comprimido //    [apresentação fora da faixa deste esquema ou somente para referência] //    [ATENÇÃO: abaixo da idade mínima (13 anos)]"
      },
      "20 kg, 24 m": {
-      "cartao": "Dose: usar a solução (2,5 mg) | Frequência: 12/12 h",
-      "receita": "1) Dicloridrato de cetirizina 10 mg, comprimido //    [usar a solução oral em < 12 anos]"
+      "cartao": "Apresentação: Fora da faixa deste esquema.",
+      "receita": "1) Dicloridrato de cetirizina 10 mg, comprimido //    [apresentação fora da faixa deste esquema ou somente para referência] //    [ATENÇÃO: abaixo da idade mínima (13 anos)]"
      },
      "20 kg, 71 m": {
-      "cartao": "Dose: usar a solução (2,5 mg) | Frequência: 12/12 h",
-      "receita": "1) Dicloridrato de cetirizina 10 mg, comprimido //    [usar a solução oral em < 12 anos]"
+      "cartao": "Apresentação: Fora da faixa deste esquema.",
+      "receita": "1) Dicloridrato de cetirizina 10 mg, comprimido //    [apresentação fora da faixa deste esquema ou somente para referência] //    [ATENÇÃO: abaixo da idade mínima (13 anos)]"
      },
      "20 kg, 72 m": {
-      "cartao": "Dose: usar a solução (5 mg) | Frequência: 12/12 h",
-      "receita": "1) Dicloridrato de cetirizina 10 mg, comprimido //    [usar a solução oral em < 12 anos]"
+      "cartao": "Apresentação: Fora da faixa deste esquema.",
+      "receita": "1) Dicloridrato de cetirizina 10 mg, comprimido //    [apresentação fora da faixa deste esquema ou somente para referência] //    [ATENÇÃO: abaixo da idade mínima (13 anos)]"
      },
      "20 kg, 143 m": {
-      "cartao": "Dose: usar a solução (5 mg) | Frequência: 12/12 h",
-      "receita": "1) Dicloridrato de cetirizina 10 mg, comprimido //    [usar a solução oral em < 12 anos]"
+      "cartao": "Apresentação: Fora da faixa deste esquema.",
+      "receita": "1) Dicloridrato de cetirizina 10 mg, comprimido //    [apresentação fora da faixa deste esquema ou somente para referência] //    [ATENÇÃO: abaixo da idade mínima (13 anos)]"
      },
      "20 kg, 144 m": {
-      "cartao": "Dose: 1 comprimido (10 mg) | Frequência: 1x/dia",
-      "receita": "1) Dicloridrato de cetirizina 10 mg, comprimido //    Tomar 1 comprimido por via oral 1 vez ao dia por 5 dias."
+      "cartao": "Apresentação: Fora da faixa deste esquema.",
+      "receita": "1) Dicloridrato de cetirizina 10 mg, comprimido //    [apresentação fora da faixa deste esquema ou somente para referência] //    [ATENÇÃO: abaixo da idade mínima (13 anos)]"
      },
      "20 kg, sem idade": {
-      "cartao": "2–5 anos: usar a solução (2,5 mg), 12/12 h | 6–11 anos: usar a solução (5 mg), 12/12 h | ≥ 12 anos: 1 comprimido (10 mg), 1x/dia",
-      "receita": "1) Dicloridrato de cetirizina 10 mg, comprimido //    [1 comprimido 1 vez ao dia se ≥ 12 anos; abaixo disso, usar a solução]"
+      "cartao": "Idade: Informe a idade para calcular.",
+      "receita": "1) Dicloridrato de cetirizina 10 mg, comprimido //    [informe a idade para conferir o esquema]"
      }
     }
    ]
@@ -1098,44 +1168,44 @@
   "Domperidona": {
    "cat": "Antieméticos",
    "via": "VO",
-   "idadeMin": null,
+   "idadeMin": 144,
    "tags": [
-    "Menor de 12 anos com menos de 35 kg: fora de bula"
+    "A partir de 12 anos e 35 kg"
    ],
    "apres": "Suspensão oral 1 mg/mL",
    "aps": [
     {
      "14 kg, 36 m": {
-      "cartao": "Dose: não usar: sem dose de bula em < 12 anos com menos de 35 kg",
-      "receita": "1) Domperidona 1 mg/mL, suspensão oral //    [sem dose de bula em < 12 anos com menos de 35 kg]"
+      "cartao": "Apresentação: Fora da faixa deste esquema.",
+      "receita": "1) Domperidona 1 mg/mL, suspensão oral //    [apresentação fora da faixa deste esquema ou somente para referência] //    [ATENÇÃO: abaixo da idade mínima (12 anos)] //    [ATENÇÃO: abaixo do peso mínimo (35 kg)]"
      },
      "14 kg, sem idade": {
-      "cartao": "≥ 12 anos: 3,5 mg (3,5 mL) | < 12 anos: sem dose de bula (menos de 35 kg) | Frequência: até 8/8 h, 15–30 min antes das refeições",
-      "receita": "1) Domperidona 1 mg/mL, suspensão oral //    [informe a idade: abaixo de 12 anos com menos de 35 kg não há dose de bula]"
+      "cartao": "Apresentação: Fora da faixa deste esquema.",
+      "receita": "1) Domperidona 1 mg/mL, suspensão oral //    [apresentação fora da faixa deste esquema ou somente para referência] //    [ATENÇÃO: abaixo do peso mínimo (35 kg)]"
      },
      "30 kg, 150 m": {
-      "cartao": "Dose: 7,5 mg (7,5 mL) | Frequência: até 8/8 h, 15–30 min antes das refeições",
-      "receita": "1) Domperidona 1 mg/mL, suspensão oral //    Dar 7,5 mL por via oral de 8 em 8 horas, 15 a 30 minutos antes das refeições, se náuseas ou vômitos, por até 3 dias."
+      "cartao": "Apresentação: Fora da faixa deste esquema.",
+      "receita": "1) Domperidona 1 mg/mL, suspensão oral //    [apresentação fora da faixa deste esquema ou somente para referência] //    [ATENÇÃO: abaixo do peso mínimo (35 kg)]"
      },
      "34.9 kg, 143 m": {
-      "cartao": "Dose: não usar: sem dose de bula em < 12 anos com menos de 35 kg",
-      "receita": "1) Domperidona 1 mg/mL, suspensão oral //    [sem dose de bula em < 12 anos com menos de 35 kg]"
+      "cartao": "Apresentação: Fora da faixa deste esquema.",
+      "receita": "1) Domperidona 1 mg/mL, suspensão oral //    [apresentação fora da faixa deste esquema ou somente para referência] //    [ATENÇÃO: abaixo da idade mínima (12 anos)] //    [ATENÇÃO: abaixo do peso mínimo (35 kg)]"
      },
      "34.9 kg, 144 m": {
-      "cartao": "Dose: 8,7 mg (8,7 mL) | Frequência: até 8/8 h, 15–30 min antes das refeições",
-      "receita": "1) Domperidona 1 mg/mL, suspensão oral //    Dar 8,7 mL por via oral de 8 em 8 horas, 15 a 30 minutos antes das refeições, se náuseas ou vômitos, por até 3 dias."
+      "cartao": "Apresentação: Fora da faixa deste esquema.",
+      "receita": "1) Domperidona 1 mg/mL, suspensão oral //    [apresentação fora da faixa deste esquema ou somente para referência] //    [ATENÇÃO: abaixo do peso mínimo (35 kg)]"
      },
      "35 kg, 100 m": {
-      "cartao": "Dose: 10 mg (10 mL) | Frequência: até 8/8 h, 15–30 min antes das refeições",
-      "receita": "1) Domperidona 1 mg/mL, suspensão oral //    Dar 10 mL por via oral de 8 em 8 horas, 15 a 30 minutos antes das refeições, se náuseas ou vômitos, por até 3 dias."
+      "cartao": "Apresentação: Fora da faixa deste esquema.",
+      "receita": "1) Domperidona 1 mg/mL, suspensão oral //    [apresentação fora da faixa deste esquema ou somente para referência] //    [ATENÇÃO: abaixo da idade mínima (12 anos)]"
      },
      "40 kg, 144 m": {
-      "cartao": "Dose: 10 mg (10 mL) | Frequência: até 8/8 h, 15–30 min antes das refeições",
+      "cartao": "Dose: 10 mg (10 mL) | Frequência: até 8/8 h, 15–30 min antes das refeições, máximo de 30 mg/dia por até 7 dias",
       "receita": "1) Domperidona 1 mg/mL, suspensão oral //    Dar 10 mL por via oral de 8 em 8 horas, 15 a 30 minutos antes das refeições, se náuseas ou vômitos, por até 3 dias."
      },
      "50 kg, sem idade": {
-      "cartao": "Dose: 10 mg (10 mL) | Frequência: até 8/8 h, 15–30 min antes das refeições",
-      "receita": "1) Domperidona 1 mg/mL, suspensão oral //    Dar 10 mL por via oral de 8 em 8 horas, 15 a 30 minutos antes das refeições, se náuseas ou vômitos, por até 3 dias."
+      "cartao": "Dose: não usar neste cartão antes de 12 anos ou abaixo de 35 kg",
+      "receita": "1) Domperidona 1 mg/mL, suspensão oral //    [exige idade de 12 anos ou mais e peso mínimo de 35 kg]"
      }
     }
    ]
@@ -1143,38 +1213,34 @@
   "Budesonida nebulização — crupe": {
    "cat": "Inalatórios",
    "via": "Inalatória",
-   "idadeMin": null,
+   "idadeMin": 3,
    "tags": [
-    "Crupe: fora de bula no Brasil"
+    "Crupe · a partir de 3 meses"
    ],
    "apres": "Suspensão para nebulização 0,5 mg/mL (flaconete 2 mL = 1 mg) | Suspensão para nebulização 0,25 mg/mL (flaconete 2 mL = 0,5 mg)",
    "aps": [
     {
      "14 kg, 36 m": {
-      "cartao": "Dose: 2 mg (4 mL da suspensão de 0,5 mg/mL) | Frequência: dose única",
+      "cartao": "Dose: 2 mg (4 mL da suspensão de 0,5 mg/mL) | Frequência: dose inicial total",
       "conduta": [
-       "BUDESONIDA NEBULIZAÇÃO 2 MG (4 ML DA SUSPENSÃO DE 0,5 MG/ML) INALATÓRIA, DOSE ÚNICA"
+       "BUDESONIDA NEBULIZAÇÃO 2 MG (4 ML DA SUSPENSÃO DE 0,5 MG/ML) INALATÓRIA, DOSE INICIAL TOTAL"
       ]
      },
      "14 kg, sem idade": {
-      "cartao": "Dose: 2 mg (4 mL da suspensão de 0,5 mg/mL) | Frequência: dose única",
-      "conduta": [
-       "BUDESONIDA NEBULIZAÇÃO 2 MG (4 ML DA SUSPENSÃO DE 0,5 MG/ML) INALATÓRIA, DOSE ÚNICA"
-      ]
+      "cartao": "Dose: 2 mg (4 mL da suspensão de 0,5 mg/mL) | Frequência: dose inicial total",
+      "conduta": []
      }
     },
     {
      "14 kg, 36 m": {
-      "cartao": "Dose: 2 mg (8 mL da suspensão de 0,25 mg/mL) | Frequência: dose única",
+      "cartao": "Dose: 1 mg (4 mL da suspensão de 0,25 mg/mL) | Frequência: repetir 1 vez após 30 min, total de 2 mg em duas nebulizações",
       "conduta": [
-       "BUDESONIDA NEBULIZAÇÃO 2 MG (8 ML DA SUSPENSÃO DE 0,25 MG/ML) INALATÓRIA, DOSE ÚNICA — EM DUAS NEBULIZAÇÕES DE 4 ML, COM 30 MIN DE INTERVALO"
+       "BUDESONIDA NEBULIZAÇÃO 1 MG (4 ML DA SUSPENSÃO DE 0,25 MG/ML) INALATÓRIA, REPETIR 1 VEZ APÓS 30 MIN, TOTAL DE 2 MG EM DUAS NEBULIZAÇÕES — USAR DOIS FLACONETES DE 2 ML POR NEBULIZAÇÃO"
       ]
      },
      "14 kg, sem idade": {
-      "cartao": "Dose: 2 mg (8 mL da suspensão de 0,25 mg/mL) | Frequência: dose única",
-      "conduta": [
-       "BUDESONIDA NEBULIZAÇÃO 2 MG (8 ML DA SUSPENSÃO DE 0,25 MG/ML) INALATÓRIA, DOSE ÚNICA — EM DUAS NEBULIZAÇÕES DE 4 ML, COM 30 MIN DE INTERVALO"
-      ]
+      "cartao": "Dose: 1 mg (4 mL da suspensão de 0,25 mg/mL) | Frequência: repetir 1 vez após 30 min, total de 2 mg em duas nebulizações",
+      "conduta": []
      }
     }
    ]
@@ -1191,31 +1257,27 @@
    "aps": [
     {
      "15 kg, 48 m": {
-      "cartao": "Dose: 600 – 900 mg | Volume: 6 – 9 mL | Frequência: dose única",
+      "cartao": "Dose: 900 mg | Volume: 9 mL da ampola, antes de diluir | Preparo · 900 mg: completar com SF 0,9% até 60 mL finais (até 15 mg/mL). Infundir IV em 15 min ou mais | Frequência: ataque IV único em 15 min",
       "conduta": [
-       "LEVETIRACETAM 600 MG (6 ML DA SOLUÇÃO DE 100 MG/ML) IV, DOSE ÚNICA — DILUIR EM SF 0,9% (BULA: ATÉ 15 MG/ML) E INFUNDIR EM 5 A 15 MIN",
-       "LEVETIRACETAM 900 MG (9 ML DA SOLUÇÃO DE 100 MG/ML) IV, DOSE ÚNICA — DILUIR EM SF 0,9% (BULA: ATÉ 15 MG/ML) E INFUNDIR EM 5 A 15 MIN"
+       "LEVETIRACETAM 900 MG (9 ML DA SOLUÇÃO DE 100 MG/ML), COMPLETAR COM SF 0,9% ATÉ 60 ML FINAIS (ATÉ 15 MG/ML). INFUNDIR IV EM 15 MIN OU MAIS. FORA DE BULA, CONFERIR VOLUME E PROTOCOLO DE ESTADO DE MAL"
       ]
      },
      "75 kg, 170 m": {
-      "cartao": "Dose: 3.000 – 4.500 mg | Volume: 30 – 45 mL | Frequência: dose única",
+      "cartao": "Dose: 4.500 mg | Volume: 45 mL da ampola, antes de diluir | Preparo · 4.500 mg: completar com SF 0,9% até 300 mL finais (até 15 mg/mL). Infundir IV em 15 min ou mais | Frequência: ataque IV único em 15 min",
       "conduta": [
-       "LEVETIRACETAM 3.000 MG (30 ML DA SOLUÇÃO DE 100 MG/ML) IV, DOSE ÚNICA — DILUIR EM SF 0,9% (BULA: ATÉ 15 MG/ML) E INFUNDIR EM 5 A 15 MIN",
-       "LEVETIRACETAM 4.500 MG (45 ML DA SOLUÇÃO DE 100 MG/ML) IV, DOSE ÚNICA — DILUIR EM SF 0,9% (BULA: ATÉ 15 MG/ML) E INFUNDIR EM 5 A 15 MIN"
+       "LEVETIRACETAM 4.500 MG (45 ML DA SOLUÇÃO DE 100 MG/ML), COMPLETAR COM SF 0,9% ATÉ 300 ML FINAIS (ATÉ 15 MG/ML). INFUNDIR IV EM 15 MIN OU MAIS. FORA DE BULA, CONFERIR VOLUME E PROTOCOLO DE ESTADO DE MAL"
       ]
      },
      "100 kg, 170 m": {
-      "cartao": "Dose: 4.000 – 4.500 mg | Volume: 40 – 45 mL | Frequência: dose única",
+      "cartao": "Dose: 4.500 mg | Volume: 45 mL da ampola, antes de diluir | Preparo · 4.500 mg: completar com SF 0,9% até 300 mL finais (até 15 mg/mL). Infundir IV em 15 min ou mais | Frequência: ataque IV único em 15 min",
       "conduta": [
-       "LEVETIRACETAM 4.000 MG (40 ML DA SOLUÇÃO DE 100 MG/ML) IV, DOSE ÚNICA — DILUIR EM SF 0,9% (BULA: ATÉ 15 MG/ML) E INFUNDIR EM 5 A 15 MIN",
-       "LEVETIRACETAM 4.500 MG (45 ML DA SOLUÇÃO DE 100 MG/ML) IV, DOSE ÚNICA — DILUIR EM SF 0,9% (BULA: ATÉ 15 MG/ML) E INFUNDIR EM 5 A 15 MIN"
+       "LEVETIRACETAM 4.500 MG (45 ML DA SOLUÇÃO DE 100 MG/ML), COMPLETAR COM SF 0,9% ATÉ 300 ML FINAIS (ATÉ 15 MG/ML). INFUNDIR IV EM 15 MIN OU MAIS. FORA DE BULA, CONFERIR VOLUME E PROTOCOLO DE ESTADO DE MAL"
       ]
      },
      "15 kg, sem idade": {
-      "cartao": "Dose: 600 – 900 mg | Volume: 6 – 9 mL | Frequência: dose única",
+      "cartao": "Dose: 900 mg | Volume: 9 mL da ampola, antes de diluir | Preparo · 900 mg: completar com SF 0,9% até 60 mL finais (até 15 mg/mL). Infundir IV em 15 min ou mais | Frequência: ataque IV único em 15 min",
       "conduta": [
-       "LEVETIRACETAM 600 MG (6 ML DA SOLUÇÃO DE 100 MG/ML) IV, DOSE ÚNICA — DILUIR EM SF 0,9% (BULA: ATÉ 15 MG/ML) E INFUNDIR EM 5 A 15 MIN",
-       "LEVETIRACETAM 900 MG (9 ML DA SOLUÇÃO DE 100 MG/ML) IV, DOSE ÚNICA — DILUIR EM SF 0,9% (BULA: ATÉ 15 MG/ML) E INFUNDIR EM 5 A 15 MIN"
+       "LEVETIRACETAM 900 MG (9 ML DA SOLUÇÃO DE 100 MG/ML), COMPLETAR COM SF 0,9% ATÉ 60 ML FINAIS (ATÉ 15 MG/ML). INFUNDIR IV EM 15 MIN OU MAIS. FORA DE BULA, CONFERIR VOLUME E PROTOCOLO DE ESTADO DE MAL"
       ]
      }
     }
@@ -1230,42 +1292,42 @@
    "aps": [
     {
      "10 kg, 11 m": {
-      "cartao": "Dose: 75 mg | Volume: 3,8 mL | Frequência: 12/12 h por 3 dias",
-      "receita": "1) Nitazoxanida 20 mg/mL, pó para suspensão oral //    Dar 3,5 mL por via oral de 12 em 12 horas, junto das refeições, por 3 dias. //    [ATENÇÃO: abaixo da idade mínima (1 ano)]"
+      "cartao": "Apresentação: Fora da faixa deste esquema.",
+      "receita": "1) Nitazoxanida 20 mg/mL, pó para suspensão oral //    [apresentação fora da faixa deste esquema ou somente para referência] //    [ATENÇÃO: abaixo da idade mínima (1 ano)]"
      },
      "14 kg, 36 m": {
-      "cartao": "Dose: 105 mg | Volume: 5,3 mL | Frequência: 12/12 h por 3 dias",
-      "receita": "1) Nitazoxanida 20 mg/mL, pó para suspensão oral //    Dar 5 mL por via oral de 12 em 12 horas, junto das refeições, por 3 dias."
+      "cartao": "Dose: 105 mg | Volume: 5,25 mL | Frequência: 12/12 h por 3 dias",
+      "receita": "1) Nitazoxanida 20 mg/mL, pó para suspensão oral //    Dar 5,2 mL por via oral de 12 em 12 horas, junto das refeições, por 3 dias."
      },
      "50 kg, 143 m": {
-      "cartao": "Dose: 375 mg | Volume: 18,8 mL | Frequência: 12/12 h por 3 dias",
-      "receita": "1) Nitazoxanida 20 mg/mL, pó para suspensão oral //    Dar 18,5 mL por via oral de 12 em 12 horas, junto das refeições, por 3 dias."
+      "cartao": "Dose: 375 mg | Volume: 18,75 mL | Frequência: 12/12 h por 3 dias",
+      "receita": "1) Nitazoxanida 20 mg/mL, pó para suspensão oral //    Dar 18,7 mL por via oral de 12 em 12 horas, junto das refeições, por 3 dias."
      },
      "50 kg, 144 m": {
-      "cartao": "Dose: 375 mg | Volume: 18,8 mL | Frequência: 12/12 h por 3 dias",
-      "receita": "1) Nitazoxanida 20 mg/mL, pó para suspensão oral //    Dar 18,5 mL por via oral de 12 em 12 horas, junto das refeições, por 3 dias."
+      "cartao": "Dose: 375 mg | Volume: 18,75 mL | Frequência: 12/12 h por 3 dias",
+      "receita": "1) Nitazoxanida 20 mg/mL, pó para suspensão oral //    Dar 18,7 mL por via oral de 12 em 12 horas, junto das refeições, por 3 dias."
      },
      "80 kg, 170 m": {
       "cartao": "Dose: 500 mg | Volume: 25 mL | Frequência: 12/12 h por 3 dias",
       "receita": "1) Nitazoxanida 20 mg/mL, pó para suspensão oral //    Dar 25 mL por via oral de 12 em 12 horas, junto das refeições, por 3 dias."
      },
      "50 kg, sem idade": {
-      "cartao": "Dose: 375 mg | Volume: 18,8 mL | Frequência: 12/12 h por 3 dias",
-      "receita": "1) Nitazoxanida 20 mg/mL, pó para suspensão oral //    Dar 18,5 mL por via oral de 12 em 12 horas, junto das refeições, por 3 dias."
+      "cartao": "Idade: Informe a idade para calcular.",
+      "receita": "1) Nitazoxanida 20 mg/mL, pó para suspensão oral //    [informe a idade para conferir o esquema]"
      }
     },
     {
      "10 kg, 11 m": {
-      "cartao": "Dose: não usar: comprimido só a partir de 12 anos (usar a suspensão)",
-      "receita": "1) Nitazoxanida 500 mg, comprimido revestido //    [usar a suspensão em < 12 anos] //    [ATENÇÃO: abaixo da idade mínima (12 anos)]"
+      "cartao": "Apresentação: Fora da faixa deste esquema.",
+      "receita": "1) Nitazoxanida 500 mg, comprimido revestido //    [apresentação fora da faixa deste esquema ou somente para referência] //    [ATENÇÃO: abaixo da idade mínima (12 anos)]"
      },
      "14 kg, 36 m": {
-      "cartao": "Dose: não usar: comprimido só a partir de 12 anos (usar a suspensão)",
-      "receita": "1) Nitazoxanida 500 mg, comprimido revestido //    [usar a suspensão em < 12 anos] //    [ATENÇÃO: abaixo da idade mínima (12 anos)]"
+      "cartao": "Apresentação: Fora da faixa deste esquema.",
+      "receita": "1) Nitazoxanida 500 mg, comprimido revestido //    [apresentação fora da faixa deste esquema ou somente para referência] //    [ATENÇÃO: abaixo da idade mínima (12 anos)]"
      },
      "50 kg, 143 m": {
-      "cartao": "Dose: não usar: comprimido só a partir de 12 anos (usar a suspensão)",
-      "receita": "1) Nitazoxanida 500 mg, comprimido revestido //    [usar a suspensão em < 12 anos] //    [ATENÇÃO: abaixo da idade mínima (12 anos)]"
+      "cartao": "Apresentação: Fora da faixa deste esquema.",
+      "receita": "1) Nitazoxanida 500 mg, comprimido revestido //    [apresentação fora da faixa deste esquema ou somente para referência] //    [ATENÇÃO: abaixo da idade mínima (12 anos)]"
      },
      "50 kg, 144 m": {
       "cartao": "Dose: 1 comprimido (500 mg) | Frequência: 12/12 h por 3 dias",
@@ -1276,8 +1338,8 @@
       "receita": "1) Nitazoxanida 500 mg, comprimido revestido //    Tomar 1 comprimido por via oral de 12 em 12 horas, junto das refeições, por 3 dias."
      },
      "50 kg, sem idade": {
-      "cartao": "≥ 12 anos: 1 comprimido (500 mg) | < 12 anos: usar a suspensão | Frequência: 12/12 h por 3 dias",
-      "receita": "1) Nitazoxanida 500 mg, comprimido revestido //    [1 comprimido de 12 em 12 horas por 3 dias se ≥ 12 anos; abaixo disso, usar a suspensão]"
+      "cartao": "Idade: Informe a idade para calcular.",
+      "receita": "1) Nitazoxanida 500 mg, comprimido revestido //    [informe a idade para conferir o esquema]"
      }
     }
    ]
@@ -1293,16 +1355,16 @@
    "aps": [
     {
      "8 kg, 11 m": {
-      "cartao": "Dose: 100 mg (5 mL da suspensão ou 1 comprimido de 100 mg) | Frequência: 12/12 h por 3 dias",
-      "receita": "1) Mebendazol 20 mg/mL, suspensão oral //    Dar 5 mL por via oral de 12 em 12 horas por 3 dias. //    [ATENÇÃO: abaixo da idade mínima (1 ano)]"
+      "cartao": "Apresentação: Fora da faixa deste esquema.",
+      "receita": "1) Mebendazol 20 mg/mL, suspensão oral //    [apresentação fora da faixa deste esquema ou somente para referência] //    [ATENÇÃO: abaixo da idade mínima (1 ano)]"
      },
      "14 kg, 36 m": {
       "cartao": "Dose: 100 mg (5 mL da suspensão ou 1 comprimido de 100 mg) | Frequência: 12/12 h por 3 dias",
       "receita": "1) Mebendazol 20 mg/mL, suspensão oral //    Dar 5 mL por via oral de 12 em 12 horas por 3 dias."
      },
      "14 kg, sem idade": {
-      "cartao": "Dose: 100 mg (5 mL da suspensão ou 1 comprimido de 100 mg) | Frequência: 12/12 h por 3 dias",
-      "receita": "1) Mebendazol 20 mg/mL, suspensão oral //    Dar 5 mL por via oral de 12 em 12 horas por 3 dias."
+      "cartao": "Idade: Informe a idade para calcular.",
+      "receita": "1) Mebendazol 20 mg/mL, suspensão oral //    [informe a idade para conferir o esquema]"
      }
     }
    ]
@@ -1316,56 +1378,56 @@
    "aps": [
     {
      "5 kg, 2 m": {
-      "cartao": "Dose: 1 sachê de 10 mg | Frequência: 8/8 h, até cessar a diarreia (máx. 7 dias)",
-      "receita": "1) Racecadotrila, granulado (sachê) //    Dar 1 sachê de 10 mg por via oral de 8 em 8 horas, misturado em um pouco de água ou alimento, até cessar a diarreia (no máximo 7 dias). Manter o soro de reidratação oral. //    [ATENÇÃO: abaixo da idade mínima (3 meses)]"
+      "cartao": "Apresentação: Fora da faixa deste esquema.",
+      "receita": "1) Racecadotrila em sachês //    [apresentação fora da faixa deste esquema ou somente para referência] //    [ATENÇÃO: abaixo da idade mínima (3 meses)]"
      },
      "8.99 kg, 12 m": {
-      "cartao": "Dose: 1 sachê de 10 mg | Frequência: 8/8 h, até cessar a diarreia (máx. 7 dias)",
-      "receita": "1) Racecadotrila, granulado (sachê) //    Dar 1 sachê de 10 mg por via oral de 8 em 8 horas, misturado em um pouco de água ou alimento, até cessar a diarreia (no máximo 7 dias). Manter o soro de reidratação oral."
+      "cartao": "Prioridade: Reidratação. O MS orienta não usar antidiarreicos no manejo de rotina. | Se indicação específica: 1 sachê de 10 mg por tomada (10 mg) | Frequência: 8/8 h. Total de 30 mg/dia. Até cessar, máximo 7 dias",
+      "receita": "1) Racecadotrila em sachês //    [Confirmar exceção, hidratação e ausência de sinais de alarme]"
      },
      "9 kg, 12 m": {
-      "cartao": "Dose: 2 sachês de 10 mg | Frequência: 8/8 h, até cessar a diarreia (máx. 7 dias)",
-      "receita": "1) Racecadotrila, granulado (sachê) //    Dar 2 sachês de 10 mg por via oral de 8 em 8 horas, misturado em um pouco de água ou alimento, até cessar a diarreia (no máximo 7 dias). Manter o soro de reidratação oral."
+      "cartao": "Apresentação: A faixa de sachês somaria 60 mg/dia e ultrapassaria o limite aproximado de 6 mg/kg/dia (54 mg). Não gerar dose.",
+      "receita": "1) Racecadotrila em sachês //    [A faixa de sachês somaria 60 mg/dia e ultrapassaria o limite aproximado de 6 mg/kg/dia (54 mg). Não gerar dose.]"
      },
      "13.99 kg, 60 m": {
-      "cartao": "Dose: 2 sachês de 10 mg | Frequência: 8/8 h, até cessar a diarreia (máx. 7 dias)",
-      "receita": "1) Racecadotrila, granulado (sachê) //    Dar 2 sachês de 10 mg por via oral de 8 em 8 horas, misturado em um pouco de água ou alimento, até cessar a diarreia (no máximo 7 dias). Manter o soro de reidratação oral."
+      "cartao": "Apresentação: A tabela não cobre esta combinação de peso, idade e apresentação sem extrapolação. Priorizar reidratação.",
+      "receita": "1) Racecadotrila em sachês //    [A tabela não cobre esta combinação de peso, idade e apresentação sem extrapolação. Priorizar reidratação.]"
      },
      "14 kg, 60 m": {
-      "cartao": "Dose: 1 sachê de 30 mg | Frequência: 8/8 h, até cessar a diarreia (máx. 7 dias)",
-      "receita": "1) Racecadotrila, granulado (sachê) //    Dar 1 sachê de 30 mg por via oral de 8 em 8 horas, misturado em um pouco de água ou alimento, até cessar a diarreia (no máximo 7 dias). Manter o soro de reidratação oral."
+      "cartao": "Apresentação: A faixa de sachês somaria 90 mg/dia e ultrapassaria o limite aproximado de 6 mg/kg/dia (84 mg). Não gerar dose.",
+      "receita": "1) Racecadotrila em sachês //    [A faixa de sachês somaria 90 mg/dia e ultrapassaria o limite aproximado de 6 mg/kg/dia (84 mg). Não gerar dose.]"
      },
      "14 kg, 30 m": {
-      "cartao": "Dose: 2 sachês de 10 mg | Atenção: o sachê de 30 mg é contraindicado em < 3 anos | Frequência: 8/8 h, até cessar a diarreia (máx. 7 dias)",
-      "receita": "1) Racecadotrila, granulado (sachê) //    Dar 2 sachês de 10 mg por via oral de 8 em 8 horas, misturado em um pouco de água ou alimento, até cessar a diarreia (no máximo 7 dias). Manter o soro de reidratação oral."
+      "cartao": "Apresentação: A tabela não cobre esta combinação de peso, idade e apresentação sem extrapolação. Priorizar reidratação.",
+      "receita": "1) Racecadotrila em sachês //    [A tabela não cobre esta combinação de peso, idade e apresentação sem extrapolação. Priorizar reidratação.]"
      },
      "14 kg, 35 m": {
-      "cartao": "Dose: 2 sachês de 10 mg | Atenção: o sachê de 30 mg é contraindicado em < 3 anos | Frequência: 8/8 h, até cessar a diarreia (máx. 7 dias)",
-      "receita": "1) Racecadotrila, granulado (sachê) //    Dar 2 sachês de 10 mg por via oral de 8 em 8 horas, misturado em um pouco de água ou alimento, até cessar a diarreia (no máximo 7 dias). Manter o soro de reidratação oral."
+      "cartao": "Apresentação: A tabela não cobre esta combinação de peso, idade e apresentação sem extrapolação. Priorizar reidratação.",
+      "receita": "1) Racecadotrila em sachês //    [A tabela não cobre esta combinação de peso, idade e apresentação sem extrapolação. Priorizar reidratação.]"
      },
      "14 kg, 36 m": {
-      "cartao": "Dose: 1 sachê de 30 mg | Frequência: 8/8 h, até cessar a diarreia (máx. 7 dias)",
-      "receita": "1) Racecadotrila, granulado (sachê) //    Dar 1 sachê de 30 mg por via oral de 8 em 8 horas, misturado em um pouco de água ou alimento, até cessar a diarreia (no máximo 7 dias). Manter o soro de reidratação oral."
+      "cartao": "Apresentação: A faixa de sachês somaria 90 mg/dia e ultrapassaria o limite aproximado de 6 mg/kg/dia (84 mg). Não gerar dose.",
+      "receita": "1) Racecadotrila em sachês //    [A faixa de sachês somaria 90 mg/dia e ultrapassaria o limite aproximado de 6 mg/kg/dia (84 mg). Não gerar dose.]"
      },
      "27 kg, 100 m": {
-      "cartao": "Dose: 1 sachê de 30 mg | Frequência: 8/8 h, até cessar a diarreia (máx. 7 dias)",
-      "receita": "1) Racecadotrila, granulado (sachê) //    Dar 1 sachê de 30 mg por via oral de 8 em 8 horas, misturado em um pouco de água ou alimento, até cessar a diarreia (no máximo 7 dias). Manter o soro de reidratação oral."
+      "cartao": "Prioridade: Reidratação. O MS orienta não usar antidiarreicos no manejo de rotina. | Se indicação específica: 1 sachê de 30 mg por tomada (30 mg) | Frequência: 8/8 h. Total de 90 mg/dia. Até cessar, máximo 7 dias",
+      "receita": "1) Racecadotrila em sachês //    [Confirmar exceção, hidratação e ausência de sinais de alarme]"
      },
      "27.01 kg, 100 m": {
-      "cartao": "Dose: 2 sachês de 30 mg | Frequência: 8/8 h, até cessar a diarreia (máx. 7 dias)",
-      "receita": "1) Racecadotrila, granulado (sachê) //    Dar 2 sachês de 30 mg por via oral de 8 em 8 horas, misturado em um pouco de água ou alimento, até cessar a diarreia (no máximo 7 dias). Manter o soro de reidratação oral."
+      "cartao": "Apresentação: A faixa de sachês somaria 180 mg/dia e ultrapassaria o limite aproximado de 6 mg/kg/dia (162,06 mg). Não gerar dose.",
+      "receita": "1) Racecadotrila em sachês //    [A faixa de sachês somaria 180 mg/dia e ultrapassaria o limite aproximado de 6 mg/kg/dia (162,06 mg). Não gerar dose.]"
      },
      "13.99 kg, sem idade": {
-      "cartao": "Dose: 2 sachês de 10 mg | Frequência: 8/8 h, até cessar a diarreia (máx. 7 dias)",
-      "receita": "1) Racecadotrila, granulado (sachê) //    Dar 2 sachês de 10 mg por via oral de 8 em 8 horas, misturado em um pouco de água ou alimento, até cessar a diarreia (no máximo 7 dias). Manter o soro de reidratação oral."
+      "cartao": "Idade: Informe a idade para calcular.",
+      "receita": "1) Racecadotrila em sachês //    [informe a idade para conferir o esquema]"
      },
      "14 kg, sem idade": {
-      "cartao": "≥ 3 anos: 1 sachê de 30 mg | < 3 anos: 2 sachês de 10 mg | Atenção: o sachê de 30 mg é contraindicado em < 3 anos | Frequência: 8/8 h, até cessar a diarreia (máx. 7 dias)",
-      "receita": "1) Racecadotrila, granulado (sachê) //    Dar [1 sachê de 30 mg se ≥ 3 anos | 2 sachês de 10 mg se < 3 anos] por via oral de 8 em 8 horas, misturado em um pouco de água ou alimento, até cessar a diarreia (no máximo 7 dias). Manter o soro de reidratação oral."
+      "cartao": "Idade: Informe a idade para calcular.",
+      "receita": "1) Racecadotrila em sachês //    [informe a idade para conferir o esquema]"
      },
      "30 kg, sem idade": {
-      "cartao": "≥ 3 anos: 2 sachês de 30 mg | < 3 anos: 2 sachês de 10 mg | Atenção: o sachê de 30 mg é contraindicado em < 3 anos | Frequência: 8/8 h, até cessar a diarreia (máx. 7 dias)",
-      "receita": "1) Racecadotrila, granulado (sachê) //    Dar [2 sachês de 30 mg se ≥ 3 anos | 2 sachês de 10 mg se < 3 anos] por via oral de 8 em 8 horas, misturado em um pouco de água ou alimento, até cessar a diarreia (no máximo 7 dias). Manter o soro de reidratação oral."
+      "cartao": "Idade: Informe a idade para calcular.",
+      "receita": "1) Racecadotrila em sachês //    [informe a idade para conferir o esquema]"
      }
     }
    ]
@@ -1379,24 +1441,24 @@
    "aps": [
     {
      "20 kg, 11 m": {
-      "cartao": "Dose: 10 gotas (5 mg) | Frequência: 8/8 h",
-      "receita": "1) Butilbrometo de escopolamina 10 mg/mL, solução oral (gotas) //    Dar 10 gotas por via oral de 8 em 8 horas, se cólica, por até 3 dias."
+      "cartao": "Apresentação: Em lactentes a dose fixa pode divergir da dose por peso. Avaliar a causa e individualizar antes de prescrever.",
+      "receita": "1) Butilbrometo de escopolamina 10 mg/mL, solução oral (gotas) //    [Em lactentes a dose fixa pode divergir da dose por peso. Avaliar a causa e individualizar antes de prescrever.]"
      },
      "20 kg, 12 m": {
-      "cartao": "Dose: 10–20 gotas (5–10 mg) | Frequência: 8/8 h",
-      "receita": "1) Butilbrometo de escopolamina 10 mg/mL, solução oral (gotas) //    Dar 10 gotas por via oral de 8 em 8 horas, se cólica, por até 3 dias."
+      "cartao": "Dose: 20 gotas (10 mg) de butilbrometo simples 10 mg/mL | Frequência: 8/8 h se necessário",
+      "receita": "1) Butilbrometo de escopolamina 10 mg/mL, solução oral (gotas) //    [Confirmar causa da dor, sem diarreia]"
      },
      "20 kg, 83 m": {
-      "cartao": "Dose: 10–20 gotas (5–10 mg) | Frequência: 8/8 h",
-      "receita": "1) Butilbrometo de escopolamina 10 mg/mL, solução oral (gotas) //    Dar 10 gotas por via oral de 8 em 8 horas, se cólica, por até 3 dias."
+      "cartao": "Dose: 20 gotas (10 mg) de butilbrometo simples 10 mg/mL | Frequência: 8/8 h se necessário",
+      "receita": "1) Butilbrometo de escopolamina 10 mg/mL, solução oral (gotas) //    [Confirmar causa da dor, sem diarreia]"
      },
      "20 kg, 84 m": {
-      "cartao": "Dose: 20–40 gotas (10–20 mg) | Frequência: 3 a 5x/dia",
-      "receita": "1) Butilbrometo de escopolamina 10 mg/mL, solução oral (gotas) //    Dar 20 gotas por via oral de 8 em 8 horas, se cólica, por até 3 dias."
+      "cartao": "Dose: 20 gotas (10 mg) de butilbrometo simples 10 mg/mL | Frequência: 8/8 h se necessário",
+      "receita": "1) Butilbrometo de escopolamina 10 mg/mL, solução oral (gotas) //    [Confirmar causa da dor, sem diarreia]"
      },
      "20 kg, sem idade": {
-      "cartao": "Lactentes: 10 gotas (5 mg), 8/8 h | 1–6 anos: 10–20 gotas (5–10 mg), 8/8 h | > 6 anos: 20–40 gotas (10–20 mg), 3 a 5x/dia",
-      "receita": "1) Butilbrometo de escopolamina 10 mg/mL, solução oral (gotas) //    Dar [10 gotas se até 6 anos | 20 gotas se > 6 anos] por via oral de 8 em 8 horas, se cólica, por até 3 dias."
+      "cartao": "Idade: Informe a idade para calcular.",
+      "receita": "1) Butilbrometo de escopolamina 10 mg/mL, solução oral (gotas) //    [informe a idade para conferir o esquema]"
      }
     }
    ]
@@ -1404,32 +1466,76 @@
   "Simeticona": {
    "cat": "Outros",
    "via": "VO",
-   "idadeMin": null,
+   "idadeMin": 1,
    "tags": [
     "Gotas por mL variam com a marca: conferir"
    ],
-   "apres": "Gotas 75 mg/mL (Luftal: 25 gotas/mL; Flagass: 30 gotas/mL; Mylicon: 11 a 12 gotas/mL)",
+   "apres": "Luftal 75 mg/mL · 25 gotas/mL | Flagass 75 mg/mL · 30 gotas/mL | Mylicon 75 mg/mL · 11 a 12 gotas/mL",
    "aps": [
     {
      "20 kg, 23 m": {
-      "cartao": "Dose: 3–5 gotas (Luftal, 25 gotas/mL) | Flagass: 4–6 gotas (30 gotas/mL) | Mylicon: 2–3 gotas (11 a 12 gotas/mL) | Frequência: 3x/dia",
-      "receita": "1) Simeticona 75 mg/mL, emulsão oral (gotas) //    Dar 4 gotas por via oral 3 vezes ao dia, após as mamadas ou refeições, se gases. [doses para 25 gotas/mL (Luftal); Flagass: 5 gotas; Mylicon: 2 gotas]"
+      "cartao": "Dose: 4 gotas (Luftal 75 mg/mL · 25 gotas/mL) | Frequência: Se necessário, intervalo mínimo de 6 h | Faixas de bula: Até 2 anos, até 5 por dose e 25/dia. De 2 a 12, 5–10 por dose e até 60/dia. Acima de 12, 13–41 por dose e até 164/dia. Respeitar 6 h mesmo se isso resultar em menos gotas.",
+      "receita": "1) Simeticona 75 mg/mL, gotas (Luftal, 25 gotas/mL) //    [Confirmar marca e gotas por mL do frasco]"
      },
      "20 kg, 24 m": {
-      "cartao": "Dose: 5–10 gotas (Luftal, 25 gotas/mL) | Flagass: 6–12 gotas (30 gotas/mL) | Mylicon: 3–5 gotas (11 a 12 gotas/mL) | Frequência: 3x/dia",
-      "receita": "1) Simeticona 75 mg/mL, emulsão oral (gotas) //    Dar 8 gotas por via oral 3 vezes ao dia, após as mamadas ou refeições, se gases. [doses para 25 gotas/mL (Luftal); Flagass: 9 gotas; Mylicon: 4 gotas]"
+      "cartao": "Dose: 5 gotas (Luftal 75 mg/mL · 25 gotas/mL) | Frequência: Se necessário, intervalo mínimo de 6 h | Faixas de bula: Até 2 anos, até 5 por dose e 25/dia. De 2 a 12, 5–10 por dose e até 60/dia. Acima de 12, 13–41 por dose e até 164/dia. Respeitar 6 h mesmo se isso resultar em menos gotas.",
+      "receita": "1) Simeticona 75 mg/mL, gotas (Luftal, 25 gotas/mL) //    [Confirmar marca e gotas por mL do frasco]"
      },
      "20 kg, 144 m": {
-      "cartao": "Dose: 5–10 gotas (Luftal, 25 gotas/mL) | Flagass: 6–12 gotas (30 gotas/mL) | Mylicon: 3–5 gotas (11 a 12 gotas/mL) | Frequência: 3x/dia",
-      "receita": "1) Simeticona 75 mg/mL, emulsão oral (gotas) //    Dar 8 gotas por via oral 3 vezes ao dia, após as mamadas ou refeições, se gases. [doses para 25 gotas/mL (Luftal); Flagass: 9 gotas; Mylicon: 4 gotas]"
+      "cartao": "Dose: 8 gotas (Luftal 75 mg/mL · 25 gotas/mL) | Frequência: Se necessário, intervalo mínimo de 6 h | Faixas de bula: Até 2 anos, até 5 por dose e 25/dia. De 2 a 12, 5–10 por dose e até 60/dia. Acima de 12, 13–41 por dose e até 164/dia. Respeitar 6 h mesmo se isso resultar em menos gotas.",
+      "receita": "1) Simeticona 75 mg/mL, gotas (Luftal, 25 gotas/mL) //    [Confirmar marca e gotas por mL do frasco]"
      },
      "20 kg, 145 m": {
-      "cartao": "Dose: 13 gotas (Luftal, 25 gotas/mL) | Flagass: 16 gotas (30 gotas/mL) | Mylicon: 7 gotas (11 a 12 gotas/mL) | Frequência: 3x/dia",
-      "receita": "1) Simeticona 75 mg/mL, emulsão oral (gotas) //    Dar 13 gotas por via oral 3 vezes ao dia, após as mamadas ou refeições, se gases. [doses para 25 gotas/mL (Luftal); Flagass: 16 gotas; Mylicon: 7 gotas]"
+      "cartao": "Dose: 8 gotas (Luftal 75 mg/mL · 25 gotas/mL) | Frequência: Se necessário, intervalo mínimo de 6 h | Faixas de bula: Até 2 anos, até 5 por dose e 25/dia. De 2 a 12, 5–10 por dose e até 60/dia. Acima de 12, 13–41 por dose e até 164/dia. Respeitar 6 h mesmo se isso resultar em menos gotas.",
+      "receita": "1) Simeticona 75 mg/mL, gotas (Luftal, 25 gotas/mL) //    [Confirmar marca e gotas por mL do frasco]"
      },
      "20 kg, sem idade": {
-      "cartao": "Lactentes: 3–5 gotas (Luftal) | Até 12 anos: 5–10 gotas (Luftal) | > 12 anos: 13 gotas (Luftal) | Flagass (30 gotas/mL): 4–6 | 6–12 | 16 gotas (lactente | até 12 anos | > 12 anos) | Mylicon (11 a 12 gotas/mL): 2–3 | 3–5 | 7 gotas (lactente | até 12 anos | > 12 anos) | Frequência: 3x/dia",
-      "receita": "1) Simeticona 75 mg/mL, emulsão oral (gotas) //    Dar [4 gotas se lactente | 8 gotas se até 12 anos | 13 gotas se > 12 anos] por via oral 3 vezes ao dia, após as mamadas ou refeições, se gases. [doses para 25 gotas/mL (Luftal); Flagass: 5 | 9 | 16 gotas; Mylicon: 2 | 4 | 7 gotas]"
+      "cartao": "Idade: Informe a idade para calcular.",
+      "receita": "1) Simeticona 75 mg/mL, gotas (Luftal, 25 gotas/mL) //    [informe a idade para conferir o esquema]"
+     }
+    },
+    {
+     "20 kg, 23 m": {
+      "cartao": "Dose: 5 gotas (Flagass 75 mg/mL · 30 gotas/mL) | Frequência: 3 vezes ao dia | Faixas de bula: Lactentes, 4–6 por dose. Até 12 anos, 6–12. Acima de 12 anos, 16.",
+      "receita": "1) Simeticona 75 mg/mL, gotas (Flagass, 30 gotas/mL) //    [Confirmar marca e gotas por mL do frasco]"
+     },
+     "20 kg, 24 m": {
+      "cartao": "Dose: 9 gotas (Flagass 75 mg/mL · 30 gotas/mL) | Frequência: 3 vezes ao dia | Faixas de bula: Lactentes, 4–6 por dose. Até 12 anos, 6–12. Acima de 12 anos, 16.",
+      "receita": "1) Simeticona 75 mg/mL, gotas (Flagass, 30 gotas/mL) //    [Confirmar marca e gotas por mL do frasco]"
+     },
+     "20 kg, 144 m": {
+      "cartao": "Dose: 9 gotas (Flagass 75 mg/mL · 30 gotas/mL) | Frequência: 3 vezes ao dia | Faixas de bula: Lactentes, 4–6 por dose. Até 12 anos, 6–12. Acima de 12 anos, 16.",
+      "receita": "1) Simeticona 75 mg/mL, gotas (Flagass, 30 gotas/mL) //    [Confirmar marca e gotas por mL do frasco]"
+     },
+     "20 kg, 145 m": {
+      "cartao": "Dose: 9 gotas (Flagass 75 mg/mL · 30 gotas/mL) | Frequência: 3 vezes ao dia | Faixas de bula: Lactentes, 4–6 por dose. Até 12 anos, 6–12. Acima de 12 anos, 16.",
+      "receita": "1) Simeticona 75 mg/mL, gotas (Flagass, 30 gotas/mL) //    [Confirmar marca e gotas por mL do frasco]"
+     },
+     "20 kg, sem idade": {
+      "cartao": "Idade: Informe a idade para calcular.",
+      "receita": "1) Simeticona 75 mg/mL, gotas (Flagass, 30 gotas/mL) //    [informe a idade para conferir o esquema]"
+     }
+    },
+    {
+     "20 kg, 23 m": {
+      "cartao": "Dose: 2 gotas (Mylicon 75 mg/mL · 11 a 12 gotas/mL) | Frequência: 3 vezes ao dia | Faixas de bula: Até 2 anos, 2–3 por dose. De 2 a 12 anos, 3–5. Acima de 12 anos, 7.",
+      "receita": "1) Simeticona 75 mg/mL, gotas (Mylicon, 11 a 12 gotas/mL) //    [Confirmar marca e gotas por mL do frasco]"
+     },
+     "20 kg, 24 m": {
+      "cartao": "Dose: 3 gotas (Mylicon 75 mg/mL · 11 a 12 gotas/mL) | Frequência: 3 vezes ao dia | Faixas de bula: Até 2 anos, 2–3 por dose. De 2 a 12 anos, 3–5. Acima de 12 anos, 7.",
+      "receita": "1) Simeticona 75 mg/mL, gotas (Mylicon, 11 a 12 gotas/mL) //    [Confirmar marca e gotas por mL do frasco]"
+     },
+     "20 kg, 144 m": {
+      "cartao": "Dose: 4 gotas (Mylicon 75 mg/mL · 11 a 12 gotas/mL) | Frequência: 3 vezes ao dia | Faixas de bula: Até 2 anos, 2–3 por dose. De 2 a 12 anos, 3–5. Acima de 12 anos, 7.",
+      "receita": "1) Simeticona 75 mg/mL, gotas (Mylicon, 11 a 12 gotas/mL) //    [Confirmar marca e gotas por mL do frasco]"
+     },
+     "20 kg, 145 m": {
+      "cartao": "Dose: 4 gotas (Mylicon 75 mg/mL · 11 a 12 gotas/mL) | Frequência: 3 vezes ao dia | Faixas de bula: Até 2 anos, 2–3 por dose. De 2 a 12 anos, 3–5. Acima de 12 anos, 7.",
+      "receita": "1) Simeticona 75 mg/mL, gotas (Mylicon, 11 a 12 gotas/mL) //    [Confirmar marca e gotas por mL do frasco]"
+     },
+     "20 kg, sem idade": {
+      "cartao": "Idade: Informe a idade para calcular.",
+      "receita": "1) Simeticona 75 mg/mL, gotas (Mylicon, 11 a 12 gotas/mL) //    [informe a idade para conferir o esquema]"
      }
     }
    ]

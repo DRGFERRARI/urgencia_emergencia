@@ -7,18 +7,15 @@
    "sus": "as gotas não constam na RENAME 2024 (só o aerossol de 100 mcg/dose, no Especializado; protocolos de asma e de DPOC).",
    "apres": "Solução para nebulização (gotas) 5 mg/mL: 20 gotas por mL, 0,25 mg por gota",
    "fx": [
-    "Bula: 2 gotas (0,5 mg) por dose, em 3–4 mL de SF; nos casos graves, em hospital, até 5 gotas (1,25 mg) por dose; total de até 8 gotas (2 mg) por dia; repetir só após 4 h",
-    "Prática de pronto-socorro (SBPT 2012): 10 a 20 gotas (2,5–5 mg) diluídas em SF, a cada 20 min, 3 doses na 1ª hora"
+    "Bula da solução 5 mg/mL: 2 gotas (0,5 mg). Se grave em ambiente hospitalar, até 5 gotas (1,25 mg). Completar com SF 0,9% até 3–4 mL. Intervalo mínimo de 4 h, até 8 gotas por dia sob supervisão",
+    "Asma: Não recomendado pela GINA 2026. Preferir salbutamol"
    ],
    "tags": [
-    "Dose de protocolo, acima da bula"
+    "Sem prescrição automática"
    ],
    "aps": [
     {
-     "linhas": [
-      "FENOTEROL 1,25 MG (5 GOTAS) + SF 0,9% 3 ML EM NEBULIZAÇÃO (MÁXIMO POR DOSE NA BULA; A BULA LIMITA O TOTAL A 8 GOTAS POR DIA, COM INTERVALO MÍNIMO DE 4 H)",
-      "FENOTEROL 2,5 MG (10 GOTAS) + SF 0,9% 3 ML EM NEBULIZAÇÃO A CADA 20 MIN NA 1ª HORA (DOSE DE PROTOCOLO, ACIMA DA BULA)"
-     ],
+     "linhas": [],
      "rx": null
     }
    ]
@@ -36,9 +33,10 @@
    "tags": [],
    "aps": [
     {
+     "conferir": "Confirmar dispositivo, concentração e indicação",
      "linhas": [],
      "rx": {
-      "nome": "Xinafoato de salmeterol 25 mcg + propionato de fluticasona 125 mcg por dose, aerossol oral — 1 frasco",
+      "nome": "Salmeterol (como xinafoato) 25 mcg + propionato de fluticasona 125 mcg por dose, aerossol oral — 1 frasco",
       "ctrl": "",
       "uso": "INALATÓRIO",
       "opc": [
@@ -47,9 +45,10 @@
      }
     },
     {
+     "conferir": "Confirmar dispositivo, concentração e indicação",
      "linhas": [],
      "rx": {
-      "nome": "Xinafoato de salmeterol 25 mcg + propionato de fluticasona 50 mcg por dose, aerossol oral — 1 frasco",
+      "nome": "Salmeterol (como xinafoato) 25 mcg + propionato de fluticasona 50 mcg por dose, aerossol oral — 1 frasco",
       "ctrl": "",
       "uso": "INALATÓRIO",
       "opc": [
@@ -58,9 +57,10 @@
      }
     },
     {
+     "conferir": "Confirmar dispositivo, concentração e indicação",
      "linhas": [],
      "rx": {
-      "nome": "Xinafoato de salmeterol 25 mcg + propionato de fluticasona 250 mcg por dose, aerossol oral — 1 frasco",
+      "nome": "Salmeterol (como xinafoato) 25 mcg + propionato de fluticasona 250 mcg por dose, aerossol oral — 1 frasco",
       "ctrl": "",
       "uso": "INALATÓRIO",
       "opc": [
@@ -69,9 +69,10 @@
      }
     },
     {
+     "conferir": "Confirmar dispositivo, concentração e indicação",
      "linhas": [],
      "rx": {
-      "nome": "Xinafoato de salmeterol 50 mcg + propionato de fluticasona 250 mcg por dose, pó para inalação — 1 inalador com 60 doses",
+      "nome": "Salmeterol (como xinafoato) 50 mcg + propionato de fluticasona 250 mcg por dose, pó para inalação — 1 inalador com 60 doses",
       "ctrl": "",
       "uso": "INALATÓRIO",
       "opc": [
@@ -85,23 +86,53 @@
    "cat": "Respiratório (alta)",
    "via": "Inalatória",
    "sus": "não consta na RENAME 2024.",
-   "apres": "Aerossol de 6 + 100 mcg por jato (120 doses); há também pó para inalação e a concentração de 6 + 200 mcg",
-   "fx": [
-    "Manutenção (6 + 100 mcg): 1–2 jatos de 12/12 h; máx. 4 por dia",
-    "Manutenção e alívio (6 + 100 mcg): 1 jato de 12/12 h e mais 1 se houver sintomas, podendo repetir depois de alguns minutos; máx. 8 por dia, somando tudo",
-    "DPOC (6 + 100 mcg): 2 jatos de 12/12 h"
-   ],
+   "apres": "Aerossol 6 + 100 mcg · Fostair 100/6 | Aerossol 6 + 200 mcg · Fostair 200/6",
+   "fx": [],
    "tags": [],
    "aps": [
     {
+     "faixas": [
+      [
+       "Asma · manutenção",
+       "1–2 jatos de 12/12 h. Máximo de 4 por dia"
+      ],
+      [
+       "Asma · manutenção e alívio",
+       "1 jato de 12/12 h e 1 extra se sintomas. Repetir 1 após alguns minutos se persistirem. Máximo de 8 jatos ao dia incluindo manutenção"
+      ],
+      [
+       "DPOC",
+       "2 jatos de 12/12 h. Máximo de 4 ao dia"
+      ]
+     ],
+     "conferir": "Confirmar potência do aerossol e plano de alívio",
      "linhas": [],
      "rx": {
-      "nome": "Fumarato de formoterol 6 mcg + dipropionato de beclometasona 100 mcg por dose, aerossol oral — 1 frasco",
+      "nome": "Fumarato de formoterol 6 mcg + dipropionato de beclometasona 100 mcg por dose, aerossol para inalação oral",
       "ctrl": "",
       "uso": "INALATÓRIO",
       "opc": [
-       "1 jato 12/12 h + alívio => Aplicar 1 jato de 12 em 12 horas, todos os dias, e mais 1 jato se houver falta de ar ou chiado; se não melhorar em alguns minutos, aplicar mais 1 jato (no máximo 8 jatos por dia, somando tudo). Se precisar de mais, procurar atendimento. Enxaguar a boca após o uso. Uso contínuo.",
-       "2 jatos 12/12 h => Aplicar 2 jatos de 12 em 12 horas, todos os dias. Enxaguar a boca após o uso. Uso contínuo."
+       "Asma · 1 de 12/12 h e alívio => Inalar 1 jato a cada 12 horas e 1 jato extra se falta de ar ou chiado. Se não melhorar em alguns minutos, repetir 1 jato. Não exceder 8 jatos ao dia, incluindo os fixos. Se houver piora rápida ou alívio insuficiente, procurar urgência imediatamente, sem aguardar o máximo. Enxaguar a boca e cuspir após o uso.",
+       "Asma · 1 de 12/12 h fixo => Inalar 1 jato a cada 12 horas. Enxaguar a boca e cuspir. Manter até reavaliação. Não usar doses extras neste esquema. Seguir o plano de alívio separado.",
+       "Asma ou DPOC · 2 de 12/12 h fixos => Inalar 2 jatos a cada 12 horas, um por vez. Máximo de 4 por dia. Enxaguar a boca e cuspir. Manter até reavaliação. Não usar doses extras neste esquema. Seguir o plano de alívio separado."
+      ]
+     }
+    },
+    {
+     "faixas": [
+      [
+       "Asma · somente manutenção",
+       "2 jatos de 12/12 h. Máximo de 4 por dia. Não usar para alívio nem aplicar este esquema à DPOC"
+      ]
+     ],
+     "conferir": "Confirmar potência do aerossol e plano de alívio",
+     "linhas": [],
+     "rx": {
+      "nome": "Fumarato de formoterol 6 mcg + dipropionato de beclometasona 200 mcg por dose, aerossol para inalação oral",
+      "ctrl": "",
+      "uso": "INALATÓRIO",
+      "opc": [
+       "Asma · 2 jatos de 12/12 h, sem resgate => Inalar 2 jatos a cada 12 horas, um por vez. Máximo de 4 por dia. Enxaguar a boca e cuspir. Manter até reavaliação. Não usar doses extras neste esquema. Seguir o plano de alívio separado."
       ]
      }
     }
@@ -113,12 +144,14 @@
    "sus": "não consta na RENAME 2024.",
    "apres": "Pó (Ellipta) 100 + 25 mcg/dose | Pó (Ellipta) 200 + 25 mcg/dose (só asma)",
    "fx": [
-    "Asma: 1 inalação de 100 + 25 mcg 1 vez ao dia; na asma grave, 200 + 25 mcg 1 vez ao dia",
-    "DPOC: 1 inalação de 100 + 25 mcg 1 vez ao dia (a de 200 + 25 mcg não é indicada)"
+    "Asma: 1 inalação ao dia de 100 + 25 mcg ou 200 + 25 mcg segundo necessidade de corticoide. Nunca mais de 1 ao dia",
+    "DPOC: Somente 100 + 25 mcg, 1 inalação ao dia. Não utilizar 200 + 25 mcg",
+    "Insuficiência hepática moderada ou grave: Máximo de 100 + 25 mcg por dia"
    ],
    "tags": [],
    "aps": [
     {
+     "conferir": "Verificar asma ou DPOC e função hepática",
      "linhas": [],
      "rx": {
       "nome": "Furoato de fluticasona 100 mcg + trifenatato de vilanterol 25 mcg por dose, pó para inalação — 1 inalador com 30 doses",
@@ -130,6 +163,7 @@
      }
     },
     {
+     "conferir": "Verificar asma ou DPOC e função hepática",
      "linhas": [],
      "rx": {
       "nome": "Furoato de fluticasona 200 mcg + trifenatato de vilanterol 25 mcg por dose, pó para inalação — 1 inalador com 30 doses",
@@ -222,6 +256,7 @@
    "tags": [],
    "aps": [
     {
+     "conferir": "Confirmar indicação de terapia tripla e suspender duplicações",
      "linhas": [],
      "rx": {
       "nome": "Furoato de fluticasona 100 mcg + brometo de umeclidínio 62,5 mcg + trifenatato de vilanterol 25 mcg por dose, pó para inalação — 1 inalador com 30 doses",
@@ -240,7 +275,7 @@
    "sus": "não consta na RENAME 2024.",
    "apres": "Propionato 50 mcg/jato | Furoato 27,5 mcg/jato",
    "fx": [
-    "Propionato 50 mcg/jato (a partir de 12 anos): 2 jatos em cada narina 1 vez ao dia, pela manhã; se preciso, de 12/12 h (máx. 4 jatos em cada narina por dia)",
+    "Propionato 50 mcg/jato (acima de 12 anos): 2 jatos em cada narina 1 vez ao dia, pela manhã; se preciso, de 12/12 h (máx. 4 jatos em cada narina por dia)",
     "Propionato, de 4 a 11 anos: 1 jato em cada narina 1 vez ao dia, pela manhã; se preciso, de 12/12 h (máx. 2 jatos em cada narina por dia)",
     "Furoato 27,5 mcg/jato (a partir de 12 anos): 2 jatos em cada narina 1 vez ao dia; depois do controle, 1 jato",
     "Furoato, de 2 a 11 anos: 1 jato em cada narina 1 vez ao dia; sem resposta, 2 jatos"
@@ -279,13 +314,15 @@
    "sus": "não consta na RENAME 2024.",
    "apres": "Suspensão nasal de 50 mcg por jato (60 ou 120 doses)",
    "fx": [
-    "Rinite alérgica (a partir de 12 anos): 2 jatos em cada narina 1 vez ao dia; depois do controle, 1 jato; máx. 4 jatos em cada narina por dia",
-    "Rinite alérgica (de 2 a 11 anos): 1 jato em cada narina 1 vez ao dia",
-    "Rinossinusite aguda e pólipos: 2 jatos em cada narina de 12/12 h; nos pólipos, depois do controle, 2 jatos em cada narina 1 vez ao dia"
+    "Rinite · a partir de 12 anos: 2 jatos de 50 mcg por narina 1 vez ao dia (200 mcg/dia). Após controle, 1 por narina. Máximo de 4 por narina/dia (400 mcg/dia)",
+    "Rinite · 2 a 11 anos: 1 jato por narina 1 vez ao dia (100 mcg/dia)",
+    "Rinossinusite aguda em adulto: 2 jatos por narina de 12/12 h (400 mcg/dia). Reavaliar se não melhorar",
+    "Pólipos em adulto: 2 jatos por narina de 12/12 h, reduzir após controle para 2 por narina 1 vez ao dia"
    ],
    "tags": [],
    "aps": [
     {
+     "conferir": "Confirmar indicação e frequência",
      "linhas": [],
      "rx": {
       "nome": "Furoato de mometasona 50 mcg/dose, suspensão nasal — 1 frasco",
@@ -306,13 +343,14 @@
    "sus": "não consta na RENAME 2024.",
    "apres": "Pastilha 3 mg | Colutório 1,5 mg/mL | Spray 1,5 mg/mL",
    "fx": [
-    "Pastilha 3 mg (a partir de 6 anos): dissolver 1 pastilha na boca, 2 ou mais vezes ao dia; máx. 10 por dia",
-    "Colutório 1,5 mg/mL: bochechar ou gargarejar 15 mL, puro ou diluído em um pouco de água, 2 a 3 ou mais vezes ao dia, sem engolir",
-    "Spray 1,5 mg/mL (a partir de 6 anos): 2–6 jatos por dia, divididos, nas áreas inflamadas da boca e da garganta; máx. 10 jatos por dia"
+    "Pastilha 3 mg: Dissolver 1 pastilha na boca, 2 ou mais vezes ao dia até alívio, máximo 10 pastilhas/dia (30 mg)",
+    "Colutório 1,5 mg/mL: Medir 15 mL por bochecho ou gargarejo, puro ou diluído em um pouco de água, 2 a 3 ou mais vezes ao dia até alívio. Cuspir. Máximo 10 bochechos/dia",
+    "Spray 1,5 mg/mL: 2–6 jatos (nebulizações) no total por dia nas áreas inflamadas até alívio. Máximo de 10 nebulizações no dia"
    ],
    "tags": [],
    "aps": [
     {
+     "conferir": "Escolha uma única apresentação de uso bucofaríngeo",
      "linhas": [],
      "rx": {
       "nome": "Cloridrato de benzidamina 3 mg, pastilha",
@@ -324,24 +362,26 @@
      }
     },
     {
+     "conferir": "Escolha uma única apresentação de uso bucofaríngeo",
      "linhas": [],
      "rx": {
       "nome": "Cloridrato de benzidamina 1,5 mg/mL, colutório — 1 frasco",
       "ctrl": "",
       "uso": "TÓPICO",
       "opc": [
-       "Gargarejo 3x/dia => Bochechar ou gargarejar 15 mL (1 colher de sopa), puro ou diluído em um pouco de água, 3 vezes ao dia, e cuspir; não engolir. Usar enquanto houver dor; sem melhora em poucos dias, retornar."
+       "Gargarejo 3×/dia => Medir 15 mL no copo dosador. Bochechar ou gargarejar com o produto puro ou diluído em um pouco de água, 3 vezes ao dia até alívio. Cuspir sem engolir. Não ultrapassar 10 bochechos por dia. Se não melhorar, retornar."
       ]
      }
     },
     {
+     "conferir": "Escolha uma única apresentação de uso bucofaríngeo",
      "linhas": [],
      "rx": {
       "nome": "Cloridrato de benzidamina 1,5 mg/mL, spray para a boca e a garganta — 1 frasco de 30 mL",
       "ctrl": "",
       "uso": "TÓPICO",
       "opc": [
-       "2 jatos 3x/dia => Aplicar 2 jatos nas áreas inflamadas da boca ou da garganta 3 vezes ao dia, enquanto houver dor (no máximo 10 jatos por dia)."
+       "2 jatos 3×/dia · 6 no dia => Aplicar 2 jatos nas áreas inflamadas da boca ou da garganta 3 vezes ao dia, até alívio. São 6 jatos por dia neste esquema. Não engolir. Não ultrapassar 10 jatos por dia."
       ]
      }
     }
@@ -353,19 +393,21 @@
    "sus": "não consta na RENAME 2024.",
    "apres": "Acetonida de triancinolona 1 mg/g em pasta para uso bucal (bisnaga de 10 g)",
    "fx": [
-    "Dose: pequena quantidade sobre a lesão, sem esfregar, até formar uma película, à noite, antes de dormir; nos casos mais intensos, 2 a 3 vezes ao dia, depois das refeições; sem melhora em 7 dias, reavaliar"
+    "Uso bucal · adulto: Cerca de 6 mm de pasta na lesão, apenas o suficiente para formar uma película fina. Sem esfregar, à noite antes de dormir",
+    "Sintomas mais intensos: 2–3 aplicações ao dia, preferencialmente após as refeições. Reavaliar se não houver melhora significativa em 7 dias"
    ],
    "tags": [],
    "aps": [
     {
+     "conferir": "Exclua infecção e selecione a frequência",
      "linhas": [],
      "rx": {
       "nome": "Acetonida de triancinolona 1 mg/g, pasta para uso bucal",
       "ctrl": "",
       "uso": "TÓPICO",
       "opc": [
-       "À noite por até 7 dias => Aplicar pequena quantidade sobre a lesão da boca, sem esfregar, à noite, antes de dormir, por até 7 dias.",
-       "3x/dia por até 7 dias => Aplicar pequena quantidade sobre a lesão da boca, sem esfregar, 3 vezes ao dia, depois das refeições, por até 7 dias."
+       "À noite por até 7 dias => Aplicar pequena quantidade (cerca de 6 mm) sobre a lesão da boca, sem esfregar, à noite, antes de dormir, por até 7 dias.",
+       "3x/dia por até 7 dias => Aplicar pequena quantidade (cerca de 6 mm) sobre a lesão da boca, sem esfregar, 3 vezes ao dia, depois das refeições, por até 7 dias."
       ]
      }
     }
@@ -377,19 +419,22 @@
    "sus": "não consta na RENAME 2024.",
    "apres": "Creme 1% (10 mg/g)",
    "fx": [
-    "Dose: aplicar fina camada 2 a 3 vezes ao dia",
-    "Duração: micoses de pele, 3–4 semanas; pitiríase versicolor, 1–3 semanas"
+    "Creme 10 mg/g: Camada fina 2–3×/dia. Cerca de 0,5 cm de creme por 25 cm²",
+    "Duração: Dermatomicoses 3–4 semanas, pitiríase versicolor 1–3 semanas e candidíase genital externa 1–2 semanas. Conforme a indicação, manter por 2 semanas após desaparecerem os sintomas"
    ],
    "tags": [],
    "aps": [
     {
+     "conferir": "Confirme a localização e a indicação para uso externo",
      "linhas": [],
      "rx": {
       "nome": "Clotrimazol 10 mg/g, creme",
       "ctrl": "",
       "uso": "TÓPICO",
       "opc": [
-       "2x/dia por 3 semanas => Aplicar fina camada na área afetada, com a pele limpa e seca, 2 vezes ao dia por 3 semanas."
+       "Dermatomicose · 4 semanas => Aplicar uma camada fina na pele afetada, após limpeza e secagem, 2 vezes ao dia por 4 semanas. Completar o tempo orientado e retornar se persistirem sintomas.",
+       "Pitiríase versicolor · 3 semanas => Aplicar uma camada fina na pele afetada, após limpeza e secagem, 2 vezes ao dia por 3 semanas. Completar o tempo orientado e retornar se persistirem sintomas.",
+       "Candidíase externa · 2 semanas => Aplicar uma camada fina na região genital externa, sem introduzir na vagina, após limpeza e secagem, 2 vezes ao dia por 2 semanas. Completar o tempo orientado e retornar se persistirem sintomas."
       ]
      }
     }
@@ -406,14 +451,15 @@
    "tags": [],
    "aps": [
     {
+     "conferir": "Confira indicação da associação e duração",
      "linhas": [],
      "rx": {
       "nome": "Cetoconazol 20 mg/g + dipropionato de betametasona 0,64 mg/g, creme",
       "ctrl": "",
       "uso": "TÓPICO",
       "opc": [
-       "1x/dia por 7 dias => Aplicar fina camada na área afetada 1 vez ao dia por 7 dias. Não aplicar no rosto.",
-       "1x/dia por 14 dias => Aplicar fina camada na área afetada 1 vez ao dia por 14 dias. Não aplicar no rosto."
+       "1×/dia por 7 dias => Aplicar uma camada fina na área indicada 1 vez ao dia por até 7 dias. Não usar no rosto, sob curativo fechado ou mais de 45 g por semana. Não prolongar além de 2 semanas.",
+       "1×/dia por 14 dias => Aplicar uma camada fina na área indicada 1 vez ao dia por até 14 dias. Não usar no rosto, sob curativo fechado ou mais de 45 g por semana. Não prolongar além de 2 semanas."
       ]
      }
     }
@@ -423,20 +469,21 @@
    "cat": "Pele e tópicos",
    "via": "Tópica",
    "sus": "não consta na RENAME 2024.",
-   "apres": "Betametasona 0,5 mg/g (como valerato) + gentamicina 1 mg/g (como sulfato) + tolnaftato 10 mg/g + clioquinol 10 mg/g, creme ou pomada",
+   "apres": "Por grama de creme ou pomada, valerato de betametasona 0,61 mg (0,5 mg de base), sulfato de gentamicina 1,62 mg (1 mg de base), tolnaftato 10 mg e clioquinol 10 mg.",
    "fx": [
-    "Dose: aplicar fina camada de 12/12 h ou de 8/8 h (não passar de 3 aplicações ao dia)"
+    "Frequência: Camada fina 2–3×/dia (de 12/12 ou 8/8 h). Máximo 3 aplicações/dia. Modelo inicial até revisão em 7 dias"
    ],
    "tags": [],
    "aps": [
     {
+     "conferir": "Confirme infecção secundária e indicação da associação",
      "linhas": [],
      "rx": {
       "nome": "Betametasona 0,5 mg/g (como valerato) + gentamicina 1 mg/g (como sulfato) + tolnaftato 10 mg/g + clioquinol 10 mg/g, creme",
       "ctrl": "atm",
       "uso": "TÓPICO",
       "opc": [
-       "12/12 h por 7 dias => Aplicar fina camada na área afetada de 12 em 12 horas por 7 dias. Não aplicar no rosto."
+       "12/12 h · reavaliar em 7 dias => Aplicar camada fina na região indicada de 12 em 12 horas até reavaliação em 7 dias. Não aplicar no rosto nem sob curativo fechado."
       ]
      }
     }
@@ -446,21 +493,23 @@
    "cat": "Pele e tópicos",
    "via": "Tópica",
    "sus": "constam na RENAME 2024 o creme e a solução capilar (Especializado; protocolo de psoríase).",
-   "apres": "Propionato de clobetasol 0,05% (0,5 mg/g), creme ou pomada; há solução capilar",
+   "apres": "Propionato de clobetasol 0,05% (0,5 mg/g), creme ou pomada",
    "fx": [
-    "Dose: aplicar 1 a 2 vezes ao dia, por até 4 semanas; máx. 50 g por semana (creme: máx. 7 g por dia); depois, espaçar ou trocar por corticoide menos potente"
+    "Psorex: Fina camada 1–2×/dia. Máximo de 50 g por semana. Para o creme, respeitar também 7 g/dia",
+    "Duração: Bula brasileira até 4 semanas. AAFP limita corticoides de potência muito alta a 3 semanas. Modelos de 14 dias com reavaliação e redução após controle"
    ],
    "tags": [],
    "aps": [
     {
+     "conferir": "Confirme indicação de corticoide de potência muito alta e extensão da área",
      "linhas": [],
      "rx": {
       "nome": "Propionato de clobetasol 0,5 mg/g, creme",
       "ctrl": "",
       "uso": "TÓPICO",
       "opc": [
-       "1x/dia por 14 dias => Aplicar fina camada na área afetada 1 vez ao dia por 14 dias. Não aplicar no rosto, em dobras nem em pele infectada.",
-       "2x/dia por 14 dias => Aplicar fina camada na área afetada 2 vezes ao dia por 14 dias. Não aplicar no rosto, em dobras nem em pele infectada."
+       "1×/dia por até 14 dias => Aplicar uma camada fina na área indicada 1 vez ao dia por até 14 dias, reduzindo após controle conforme orientação. Não ultrapassar 7 g de creme por dia nem 50 g por semana. Evitar rosto, dobras, pele infectada e curativo fechado. Retornar para reavaliação.",
+       "2×/dia por até 14 dias => Aplicar uma camada fina na área indicada 2 vezes ao dia por até 14 dias, reduzindo após controle conforme orientação. Não ultrapassar 7 g de creme por dia nem 50 g por semana. Evitar rosto, dobras, pele infectada e curativo fechado. Retornar para reavaliação."
       ]
      }
     }
@@ -477,6 +526,7 @@
    "tags": [],
    "aps": [
     {
+     "conferir": "Escolha a duração inicial e reavalie",
      "linhas": [],
      "rx": {
       "nome": "Furoato de mometasona 1 mg/g, creme",
@@ -494,14 +544,15 @@
    "cat": "Pele e tópicos",
    "via": "Tópica",
    "sus": "não consta na RENAME 2024.",
-   "apres": "Creme, pomada ou gel creme 0,05% (0,5 mg/g)",
+   "apres": "Desonida 0,5 mg/g, creme, pomada ou gel-creme. Conferir excipientes.",
    "fx": [
-    "Adultos: aplicar 1 a 3 vezes ao dia",
-    "Crianças: 1 vez ao dia"
+    "Adulto: Camada fina 1–3×/dia. Reduzir com a melhora. Modelo inicial de até 7 dias",
+    "Crianças: Na bula consultada, 1×/dia. Ver cartão pediátrico antes de prescrever"
    ],
    "tags": [],
    "aps": [
     {
+     "conferir": "Confira apresentação e frequência",
      "linhas": [],
      "rx": {
       "nome": "Desonida 0,5 mg/g, creme",
@@ -519,42 +570,46 @@
    "cat": "Pele e tópicos",
    "via": "Tópica",
    "sus": "não consta na RENAME 2024.",
-   "apres": "Pomada 0,6 U/g | Pomada 1,2 U/g | Pomada 0,6 U/g + cloranfenicol 1%",
+   "apres": "Pomada 0,6 unidade/g | Pomada 1,2 unidades/g | Pomada 0,6 unidade/g + cloranfenicol 1%",
    "fx": [
-    "Dose: camada de cerca de 2 mm sobre a lesão, 1 vez ao dia (2 vezes, se preciso), com curativo"
+    "Colagenase isolada: Kollagenase 0,6 unidade/g ou Iruxol Mono 1,2 unidades/g. Aplicar cerca de 2 mm em contato com tecido desvitalizado 1×/dia. Se necessário, 2×/dia",
+    "Com antibiótico: Colagenase 0,6 unidade/g + cloranfenicol 10 mg/g. Mesma técnica apenas se houver indicação do antibiótico. Não dobrar a espessura"
    ],
    "tags": [],
    "aps": [
     {
+     "conferir": "Confira a potência e se há indicação de cloranfenicol",
      "linhas": [],
      "rx": {
-      "nome": "Colagenase 0,6 U/g, pomada",
+      "nome": "Colagenase 0,6 unidade/g, pomada",
       "ctrl": "",
       "uso": "TÓPICO",
       "opc": [
-       "1x/dia => Depois de limpar a ferida com soro fisiológico, aplicar camada de cerca de 2 mm sobre a área com tecido desvitalizado e cobrir com gaze, 1 vez ao dia, até a ferida ficar limpa. Se não melhorar em 14 dias, retornar para reavaliação."
+       "1x/dia => Depois de limpar a ferida com soro fisiológico, aplicar camada de cerca de 2 mm sobre a área com tecido desvitalizado e cobrir com gaze, 1 vez ao dia, até a ferida ficar limpa. Se não melhorar em 14 dias, suspender e retornar para reavaliação."
       ]
      }
     },
     {
+     "conferir": "Confira a potência e se há indicação de cloranfenicol",
      "linhas": [],
      "rx": {
-      "nome": "Colagenase 1,2 U/g, pomada",
+      "nome": "Colagenase 1,2 unidades/g, pomada",
       "ctrl": "",
       "uso": "TÓPICO",
       "opc": [
-       "1x/dia => Depois de limpar a ferida com soro fisiológico, aplicar camada de cerca de 2 mm sobre a área com tecido desvitalizado e cobrir com gaze, 1 vez ao dia, até a ferida ficar limpa. Se não melhorar em 14 dias, retornar para reavaliação."
+       "1x/dia => Depois de limpar a ferida com soro fisiológico, aplicar camada de cerca de 2 mm sobre a área com tecido desvitalizado e cobrir com gaze, 1 vez ao dia, até a ferida ficar limpa. Se não melhorar em 14 dias, suspender e retornar para reavaliação."
       ]
      }
     },
     {
+     "conferir": "Confira a potência e se há indicação de cloranfenicol",
      "linhas": [],
      "rx": {
-      "nome": "Colagenase 0,6 U/g + cloranfenicol 10 mg/g, pomada",
+      "nome": "Colagenase 0,6 unidade/g + cloranfenicol 10 mg/g, pomada",
       "ctrl": "atm",
       "uso": "TÓPICO",
       "opc": [
-       "1x/dia => Depois de limpar a ferida com soro fisiológico, aplicar camada de cerca de 2 mm sobre a área com tecido desvitalizado e cobrir com gaze, 1 vez ao dia, até a ferida ficar limpa. Se não melhorar em 14 dias, retornar para reavaliação."
+       "1x/dia => Depois de limpar a ferida com soro fisiológico, aplicar camada de cerca de 2 mm sobre a área com tecido desvitalizado e cobrir com gaze, 1 vez ao dia, até a ferida ficar limpa. Se não melhorar em 14 dias, suspender e retornar para reavaliação."
       ]
      }
     }
@@ -564,21 +619,62 @@
    "cat": "Pele e tópicos",
    "via": "Tópica",
    "sus": "não consta na RENAME 2024.",
-   "apres": "Gel ou pomada de 3 mg/g e de 5 mg/g",
+   "apres": "Gel 5 mg/g | Gel 3 mg/g | Pomada 5 mg/g | Pomada 3 mg/g",
    "fx": [
-    "Dose: aplicar sobre a área 3 a 4 vezes ao dia ou mais, espalhando com suavidade",
-    "Duração: em geral 10 dias nas lesões (hematomas) e 1 a 2 semanas na inflamação de veias"
+    "Gel ou pomada: 3 ou 5 mg/g. Aplicar uma camada e espalhar delicadamente 3–4×/dia. A bula admite mais aplicações conforme avaliação",
+    "Duração usual: 10 dias nos hematomas e 1–2 semanas na inflamação venosa superficial avaliada"
    ],
    "tags": [],
    "aps": [
     {
+     "conferir": "Confirme a apresentação e se é hematoma ou flebite já avaliada",
      "linhas": [],
      "rx": {
       "nome": "Polissulfato de mucopolissacarídeo 5 mg/g, gel",
       "ctrl": "",
       "uso": "TÓPICO",
       "opc": [
-       "3x/dia por 7 dias => Aplicar sobre a área afetada 3 vezes ao dia, espalhando com suavidade, por 7 dias. Não aplicar em feridas abertas."
+       "Hematoma · 10 dias => Aplicar sobre a área indicada, na pele íntegra, 3 vezes ao dia por 10 dias, espalhando suavemente. Evitar olhos e mucosas. Retornar se houver piora.",
+       "Flebite superficial avaliada · 7 dias => Aplicar sobre a área indicada, na pele íntegra, 3 vezes ao dia por 7 dias, espalhando suavemente. Evitar olhos e mucosas. Retornar se houver piora."
+      ]
+     }
+    },
+    {
+     "conferir": "Confirme a apresentação e se é hematoma ou flebite já avaliada",
+     "linhas": [],
+     "rx": {
+      "nome": "Polissulfato de mucopolissacarídeo 3 mg/g, gel",
+      "ctrl": "",
+      "uso": "TÓPICO",
+      "opc": [
+       "Hematoma · 10 dias => Aplicar sobre a área indicada, na pele íntegra, 3 vezes ao dia por 10 dias, espalhando suavemente. Evitar olhos e mucosas. Retornar se houver piora.",
+       "Flebite superficial avaliada · 7 dias => Aplicar sobre a área indicada, na pele íntegra, 3 vezes ao dia por 7 dias, espalhando suavemente. Evitar olhos e mucosas. Retornar se houver piora."
+      ]
+     }
+    },
+    {
+     "conferir": "Confirme a apresentação e se é hematoma ou flebite já avaliada",
+     "linhas": [],
+     "rx": {
+      "nome": "Polissulfato de mucopolissacarídeo 5 mg/g, pomada",
+      "ctrl": "",
+      "uso": "TÓPICO",
+      "opc": [
+       "Hematoma · 10 dias => Aplicar sobre a área indicada, na pele íntegra, 3 vezes ao dia por 10 dias, espalhando suavemente. Evitar olhos e mucosas. Retornar se houver piora.",
+       "Flebite superficial avaliada · 7 dias => Aplicar sobre a área indicada, na pele íntegra, 3 vezes ao dia por 7 dias, espalhando suavemente. Evitar olhos e mucosas. Retornar se houver piora."
+      ]
+     }
+    },
+    {
+     "conferir": "Confirme a apresentação e se é hematoma ou flebite já avaliada",
+     "linhas": [],
+     "rx": {
+      "nome": "Polissulfato de mucopolissacarídeo 3 mg/g, pomada",
+      "ctrl": "",
+      "uso": "TÓPICO",
+      "opc": [
+       "Hematoma · 10 dias => Aplicar sobre a área indicada, na pele íntegra, 3 vezes ao dia por 10 dias, espalhando suavemente. Evitar olhos e mucosas. Retornar se houver piora.",
+       "Flebite superficial avaliada · 7 dias => Aplicar sobre a área indicada, na pele íntegra, 3 vezes ao dia por 7 dias, espalhando suavemente. Evitar olhos e mucosas. Retornar se houver piora."
       ]
      }
     }
@@ -588,16 +684,17 @@
    "cat": "Pele e tópicos",
    "via": "Tópica",
    "sus": "não consta na RENAME 2024.",
-   "apres": "Creme: ácido fusídico 20 mg/g + valerato de betametasona 1 mg/g",
+   "apres": "Creme: ácido fusídico 20 mg/g + valerato de betametasona 1,214 mg/g (equivale a 1 mg/g de betametasona)",
    "fx": [
-    "Dose: aplicar fina camada 2 a 3 vezes ao dia, por até 2 semanas"
+    "Indicação selecionada: Aplicar camada fina 2–3×/dia. Cada ciclo deve durar no máximo 2 semanas"
    ],
    "tags": [],
    "aps": [
     {
+     "conferir": "Confirme indicação de antibiótico associado ao corticoide",
      "linhas": [],
      "rx": {
-      "nome": "Ácido fusídico 20 mg/g + valerato de betametasona 1 mg/g, creme",
+      "nome": "Ácido fusídico 20 mg/g + valerato de betametasona 1,214 mg/g (equivale a 1 mg/g de betametasona), creme",
       "ctrl": "atm",
       "uso": "TÓPICO",
       "opc": [
@@ -613,7 +710,7 @@
    "sus": "não consta na RENAME 2024.",
    "apres": "Creme de 25 mg/g + 25 mg/g (bisnaga de 5 g, com curativos oclusivos)",
    "fx": [
-    "Pele (adulto): camada espessa, cerca de 1,5–2 g por 10 cm², sob curativo oclusivo, por no mínimo 1 h (máx. 5 h)",
+    "Pele (adulto): pequeno procedimento, 2 g sob oclusão por 1–5 h. Grandes áreas em ambiente hospitalar, 1,5–2 g/10 cm² por 2–5 h",
     "Mucosa genital (adulto): 5–10 g por 5–10 min, sem oclusão",
     "Crianças: cerca de 1 g por 10 cm², por 1 h; até 2 meses, máx. 1 g em 10 cm² (não passar de 1 h); de 3 a 11 meses, máx. 2 g em 20 cm²; de 1 a 5 anos, máx. 10 g em 100 cm²; de 6 a 11 anos, máx. 20 g em 200 cm²"
    ],
@@ -628,7 +725,7 @@
       "ctrl": "",
       "uso": "TÓPICO",
       "opc": [
-       "1 h antes do procedimento (adulto) => Aplicar camada espessa do creme (cerca de 2 g, pouco menos da metade da bisnaga, para cada área de 3 x 3 cm) sobre a pele do local indicado, sem espalhar, e cobrir com o curativo oclusivo 1 hora antes do procedimento. Não aplicar em pele ferida."
+       "1 h antes do procedimento (adulto) => Aplicar camada espessa do creme (cerca de 2 g para o pequeno procedimento) sobre a pele do local indicado, sem espalhar, e cobrir com o curativo oclusivo 1 hora antes do procedimento. Não aplicar em pele ferida."
       ]
      }
     }
@@ -638,20 +735,20 @@
    "cat": "Urinário e ginecológico",
    "via": "Vaginal",
    "sus": "o creme vaginal não consta na RENAME 2024 (no componente Básico há miconazol creme vaginal).",
-   "apres": "Creme vaginal de 25.000 UI/g (bisnaga de 60 g, com 14 aplicadores de 4 g = 100.000 UI)",
+   "apres": "Creme vaginal de 25.000 unidades internacionais/g (bisnaga de 60 g, com 14 aplicadores de 4 g = 100.000 unidades internacionais)",
    "fx": [
-    "Dose: 1 aplicador cheio (100.000 UI) à noite, ao deitar, por 14 dias"
+    "Nistatina 25.000 unidades internacionais/g: Aplicar 1 aplicador de 4 g (100.000 unidades internacionais) por via vaginal 1 vez ao dia, à noite, por 14 dias. Verificar o volume do aplicador da marca"
    ],
    "tags": [],
    "aps": [
     {
      "linhas": [],
      "rx": {
-      "nome": "Nistatina 25.000 UI/g, creme vaginal — com aplicadores",
+      "nome": "Nistatina 25.000 unidades internacionais/g, creme vaginal — com aplicadores",
       "ctrl": "",
       "uso": "VAGINAL",
       "opc": [
-       "À noite por 14 dias => Aplicar 1 aplicador cheio por via vaginal à noite, ao deitar, por 14 dias."
+       "À noite por 14 dias => Aplicar 1 aplicador cheio (4 g, equivalentes a 100.000 unidades internacionais) por via vaginal à noite, ao deitar, por 14 dias."
       ]
      }
     }
@@ -663,35 +760,38 @@
    "sus": "não consta na RENAME 2024.",
    "apres": "Creme vaginal 1% (10 mg/g) | Creme vaginal 2% (20 mg/g) | Comprimido vaginal 500 mg",
    "fx": [
-    "Creme 1% (10 mg/g): 1 aplicador à noite, ao deitar, por 6 dias",
-    "Creme 2% (20 mg/g): 1 aplicador à noite, ao deitar, por 3 dias",
-    "Comprimido ou cápsula vaginal de 500 mg: dose única, à noite"
+    "Creme 1%: 1 aplicador de 5 g (50 mg) por via vaginal à noite por 6 dias consecutivos",
+    "Creme 2%: 1 aplicador de 5 g (100 mg) à noite por 3 dias consecutivos",
+    "Comprimido ou cápsula vaginal: 500 mg por via vaginal, dose única à noite"
    ],
    "tags": [],
    "aps": [
     {
+     "conferir": "Confirme quadro não complicado, ausência de gestação e apresentação",
      "linhas": [],
      "rx": {
       "nome": "Clotrimazol 10 mg/g, creme vaginal — com 6 aplicadores",
       "ctrl": "",
       "uso": "VAGINAL",
       "opc": [
-       "À noite por 6 dias => Aplicar 1 aplicador cheio por via vaginal à noite, ao deitar, por 6 dias."
+       "À noite por 6 dias => Aplicar 1 aplicador cheio (5 g, equivalentes a 50 mg) por via vaginal à noite por 6 dias consecutivos."
       ]
      }
     },
     {
+     "conferir": "Confirme quadro não complicado, ausência de gestação e apresentação",
      "linhas": [],
      "rx": {
       "nome": "Clotrimazol 20 mg/g, creme vaginal — com 3 aplicadores",
       "ctrl": "",
       "uso": "VAGINAL",
       "opc": [
-       "À noite por 3 dias => Aplicar 1 aplicador cheio por via vaginal à noite, ao deitar, por 3 dias."
+       "À noite por 3 dias => Aplicar 1 aplicador cheio (5 g, equivalentes a 100 mg) por via vaginal à noite por 3 dias consecutivos."
       ]
      }
     },
     {
+     "conferir": "Confirme quadro não complicado, ausência de gestação e apresentação",
      "linhas": [],
      "rx": {
       "nome": "Clotrimazol 500 mg, comprimido vaginal — com aplicador",
@@ -710,23 +810,25 @@
    "sus": "não consta na RENAME 2024.",
    "apres": "Creme vaginal 2% (20 mg/g) | Óvulo 600 mg",
    "fx": [
-    "Creme vaginal 2% (20 mg/g): 1 aplicador cheio (5 g) à noite, ao deitar, por 7 dias seguidos",
-    "Óvulo de 600 mg: 1 óvulo à noite, ao deitar, em dose única"
+    "Creme 2%: 1 aplicador de 5 g (100 mg) por via vaginal à noite durante 7 dias consecutivos",
+    "Óvulo vaginal 600 mg: 1 óvulo à noite em dose única. Uso exclusivamente intravaginal"
    ],
    "tags": [],
    "aps": [
     {
+     "conferir": "Confirme ausência de gestação e apresentação",
      "linhas": [],
      "rx": {
       "nome": "Nitrato de fenticonazol 20 mg/g, creme vaginal — com 7 aplicadores",
       "ctrl": "",
       "uso": "VAGINAL",
       "opc": [
-       "À noite por 7 dias => Aplicar 1 aplicador cheio por via vaginal à noite, ao deitar, por 7 dias seguidos."
+       "À noite por 7 dias => Aplicar 1 aplicador cheio (5 g, equivalentes a 100 mg) por via vaginal à noite, ao deitar, por 7 dias seguidos."
       ]
      }
     },
     {
+     "conferir": "Confirme ausência de gestação e apresentação",
      "linhas": [],
      "rx": {
       "nome": "Nitrato de fenticonazol 600 mg, óvulo vaginal — com aplicador",
@@ -743,16 +845,16 @@
    "cat": "Olhos",
    "via": "Oftálmica",
    "sus": "não consta na RENAME 2024.",
-   "apres": "Solução oftálmica 0,5% (5 mg/mL)",
+   "apres": "Solução oftálmica 0,5% · cloridrato de moxifloxacino 5,45 mg/mL, equivalente a 5 mg/mL de moxifloxacino",
    "fx": [
-    "Dose (a partir de 1 ano): 1 gota no olho afetado 3 vezes ao dia, por 7 dias"
+    "Adulto: 1 gota no olho afetado 3×/dia durante 7 dias"
    ],
    "tags": [],
    "aps": [
     {
      "linhas": [],
      "rx": {
-      "nome": "Cloridrato de moxifloxacino 5 mg/mL, solução oftálmica",
+      "nome": "Cloridrato de moxifloxacino 5,45 mg/mL (equivale a 5 mg/mL de moxifloxacino), solução oftálmica",
       "ctrl": "atm",
       "uso": "OFTÁLMICO",
       "opc": [
@@ -768,7 +870,9 @@
    "sus": "não consta na RENAME 2024.",
    "apres": "Suspensão oftálmica de tobramicina 3 mg/mL + dexametasona 1 mg/mL (5 mL); há pomada oftálmica",
    "fx": [
-    "Dose: 1–2 gotas a cada 4–6 h; nas primeiras 24–48 h, até de 2/2 h; reduzir conforme a melhora"
+    "Suspensão · com indicação oftalmológica: 1–2 gotas no saco conjuntival de 4/4 a 6/6 h. Se indicado, 1–2 gotas de 2/2 h apenas nas primeiras 24–48 h",
+    "Limite inicial: No máximo 20 mL na primeira prescrição. Não repetir sem reexame. Reduzir gradualmente conforme melhora",
+    "Duração: Individualizar o prazo e a redução após exame oftalmológico. Sem esquema automático de 7 dias"
    ],
    "tags": [
     "Corticoide ocular: só com diagnóstico firmado"
@@ -776,14 +880,7 @@
    "aps": [
     {
      "linhas": [],
-     "rx": {
-      "nome": "Tobramicina 3 mg/mL + dexametasona 1 mg/mL, suspensão oftálmica",
-      "ctrl": "atm",
-      "uso": "OFTÁLMICO",
-      "opc": [
-       "1 gota 6/6 h por 7 dias => Agitar o frasco e pingar 1 gota no olho afetado de 6 em 6 horas por 7 dias. Não usar lentes de contato durante o tratamento."
-      ]
-     }
+     "rx": null
     }
    ]
   },
@@ -791,16 +888,17 @@
    "cat": "Olhos",
    "via": "Oftálmica",
    "sus": "não consta na RENAME 2024.",
-   "apres": "Solução oftálmica de 0,25 mg/mL (5 mL)",
+   "apres": "Cetotifeno 0,25 mg/mL (fumarato de cetotifeno 0,345 mg/mL), solução oftálmica",
    "fx": [
-    "Dose (a partir de 3 anos): 1 gota em cada olho 2 vezes ao dia, pela manhã e à noite; máx. 4 vezes ao dia"
+    "Adulto: 1 gota em cada olho 2×/dia, de manhã e à noite",
+    "Máximo: 1 gota por olho até 4×/dia, apenas se indicado"
    ],
    "tags": [],
    "aps": [
     {
      "linhas": [],
      "rx": {
-      "nome": "Fumarato de cetotifeno 0,25 mg/mL, solução oftálmica",
+      "nome": "Fumarato de cetotifeno 0,345 mg/mL (equivale a 0,25 mg/mL de cetotifeno), solução oftálmica",
       "ctrl": "",
       "uso": "OFTÁLMICO",
       "opc": [

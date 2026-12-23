@@ -3,50 +3,50 @@
  "ped": {
   "Fenobarbital oral": {
    "ind": "",
-   "obs": "Manutenção da epilepsia. Bula: crianças 3 a 4 mg/kg/dia, em dose única ou fracionada (adultos, 2 a 3 mg/kg/dia); avaliar o efeito e ajustar a dose só depois de 15 dias. PCDT: iniciar com 50 mg/dia e subir 50 mg/dia por semana, em dose única diária, até 300 mg/dia. A receita sai com 3 mg/kg/dia, limitada a 100 mg/dia: acima de cerca de 33 kg a receita fica abaixo da faixa do cartão (que é a da criança, maior que a do adulto) e, acima de 50 kg, abaixo também da faixa do adulto da bula; é dose de início, para subir conforme a resposta. As gotas são diluídas em água: 1 gota = 1 mg; contêm álcool. No uso prolongado das gotas em crianças, a bula manda associar vitamina D (1.200 a 2.000 UI/dia) para prevenir raquitismo. Contraindicado na porfiria, na insuficiência respiratória grave e na insuficiência hepática ou renal grave; a bula também contraindica em meninas e mulheres em idade fértil. A interrupção abrupta pode desencadear crises e estado de mal: retirar aos poucos. Reações cutâneas graves (Stevens-Johnson, necrólise epidérmica tóxica, DRESS) foram relatadas: suspender se surgir erupção. Reduz o efeito do anticoncepcional hormonal. O comprimido só entra na receita quando fica a até 25% da dose escolhida; fora disso, usar as gotas.",
-   "fonte": "Bula Gardenal (cópia em agregador); Ministério da Saúde, PCDT de Epilepsia (Portaria Conjunta nº 17/2018, com alteração de 2021); RENAME 2024 (solução oral de 40 mg/mL e comprimido de 100 mg, componente Básico).",
-   "nv": "Se há PCDT de Epilepsia posterior ao de 2018/2021; o teto de 100 mg/dia na receita é escolha deste aplicativo (entre a dose inicial do PCDT e a faixa de adulto da bula).",
+   "obs": "Manutenção pediátrica da epilepsia. Gardenal gotas, 3–4 mg/kg/dia em uma ou mais tomadas. O modelo à noite usa a extremidade inferior da faixa em gotas inteiras, limitado a 300 mg/dia pelo PCDT. O esquema de início do PCDT é diferente, 50 mg/dia com aumento semanal de 50 mg. A bula orienta reavaliar ajuste apenas após 15 dias. Não iniciar nem escalar pelo modelo de manutenção. Confirmar 40 gotas/mL e 1 mg por gota. Diluir em água. Sedação e depressão respiratória, sobretudo com outros depressores. Não retirar abruptamente. Conferir interações e contracepção. Acima de 100 kg, o teto de 300 mg por dia fica abaixo de 3 mg/kg/dia. Individualizar.",
+   "fonte": "Bula Gardenal. Cristália, Fenocris comprimido. PCDT de epilepsia.",
+   "nv": "",
    "apresPai": "",
    "kg": false,
    "marcas": "Gardenal | Fenocris",
    "obsAp": " | ",
    "regra": [
     "3–4 mg/kg/dia ÷ 1 · máx. 300 mg/dia / 3–4 mg/kg/dia ÷ 1 · máx. 300 mg/dia / 3–4 mg/kg/dia ÷ 1 · máx. 300 mg/dia",
-    "3–4 mg/kg/dia ÷ 1 · máx. 300 mg/dia / 3–4 mg/kg/dia ÷ 1 · máx. 300 mg/dia / 3–4 mg/kg/dia ÷ 1 · máx. 300 mg/dia"
+    " /  / "
    ]
   },
   "Ácido valproico / valproato de sódio": {
    "ind": "",
-   "obs": "Manutenção da epilepsia. Bula: iniciar com 10 a 15 mg/kg/dia (15 nas crises de ausência), em pelo menos 2 tomadas, e aumentar 5 a 10 mg/kg/dia por semana até a resposta; máximo de 60 mg/kg/dia. PCDT: iniciar com 250 mg/dia e subir 250 mg/dia a cada 3 dias, até 3.000 mg/dia, em 2 tomadas, após a alimentação (a receita segue a dose inicial por kg da bula, que em peso alto passa dos 250 mg/dia do PCDT). A bula do Depakene contraindica o uso abaixo de 10 anos: em criança menor, o uso segue o PCDT e o especialista, fora de bula. O cartão mostra a faixa inteira (10 a 60 mg/kg/dia); a receita sai com a dose inicial. Abaixo de 2 anos o risco de hepatotoxicidade fatal é consideravelmente maior. Contraindicado na doença hepática, nos distúrbios do ciclo da ureia, na porfiria, na deficiência primária de carnitina e na síndrome de Alpers-Huttenlocher (ou na suspeita dela abaixo de 2 anos). Não associar a carbapenêmicos (meropenem, imipenem, ertapenem): reduzem muito o nível do valproato. Pode causar trombocitopenia e hiperamonemia. Dor abdominal, vômitos e falta de apetite podem ser pancreatite. Em meninas, adolescentes e mulheres em idade fértil, só se não houver alternativa e com especialista. Não suspender de uma vez. O comprimido ou a cápsula só entra na receita quando fica a até 25% da dose escolhida; fora disso, usar a forma líquida.",
-   "fonte": "Bula Depakene (Abbott, cópia em agregador); Ministério da Saúde, PCDT de Epilepsia (Portaria Conjunta nº 17/2018, com alteração de 2021); RENAME 2024 (xarope e solução de 50 mg/mL e cápsula de 250 mg, componente Básico); registros e tabela de preços da Anvisa (nomes comerciais).",
-   "nv": "Se há PCDT de Epilepsia posterior ao de 2018/2021; dose em menores de 10 anos (fora da bula brasileira).",
+   "obs": "Epilepsia. O cálculo segue a bula Depakene em equivalentes de ácido valproico, início de 10 a 15 mg/kg/dia, 15 mg/kg/dia em ausência. Aumentos semanais de 5–10 mg/kg/dia se indicado. Máximo de 60 mg/kg/dia, limitado ainda a 3 g/dia pelo PCDT. O PCDT parte de 250 mg/dia em 2 tomadas e aumenta 250 mg/dia a cada 3 dias. A receita usa o alvo por peso da bula, sem fazer a escalada. Abaixo de 10 anos, individualizar com especialista. Em menores de 2 anos o risco hepático é maior. Evitar em meninas e adolescentes com potencial de engravidar salvo ausência de opção eficaz, com avaliação especializada e prevenção de gravidez. Contraindicações incluem hepatopatia, distúrbios do ciclo da ureia e doença mitocondrial por POLG. Rever hemograma e fígado. Riscos de pancreatite e hiperamonemia. Evitar carbapenêmicos. Lamotrigina exige esquema próprio. Não suspender abruptamente. No xarope, o modelo de início usa a medida de 0,1 mL mais próxima dentro da faixa inicial. Confirmar a graduação disponível.",
+   "fonte": "Abbott, Depakene. MS, PCDT de epilepsia.",
+   "nv": "",
    "apresPai": "",
    "kg": false,
    "marcas": "Depakene | Epilenil | Lavie",
    "obsAp": " | ",
    "regra": [
-    "10–60 mg/kg/dia ÷ 2 · máx. 3.000 mg/dia / 10–60 mg/kg/dia ÷ 2 · máx. 3.000 mg/dia / 10–60 mg/kg/dia ÷ 2 · máx. 3.000 mg/dia",
-    "10–60 mg/kg/dia ÷ 2 · máx. 3.000 mg/dia / 10–60 mg/kg/dia ÷ 2 · máx. 3.000 mg/dia / 10–60 mg/kg/dia ÷ 2 · máx. 3.000 mg/dia"
+    "15 mg/kg/dia ÷ 2 · máx. 3.000 mg/dia / 15 mg/kg/dia ÷ 2 · máx. 3.000 mg/dia / 15 mg/kg/dia ÷ 2 · máx. 3.000 mg/dia",
+    "15 mg/kg/dia ÷ 2 · máx. 3.000 mg/dia / 15 mg/kg/dia ÷ 2 · máx. 3.000 mg/dia / 15 mg/kg/dia ÷ 2 · máx. 3.000 mg/dia"
    ]
   },
   "Carbamazepina": {
    "ind": "",
-   "obs": "Manutenção da epilepsia focal; em geral não funciona nas crises de ausência e mioclônicas e pode piorá-las. Bula: iniciar com 20 a 60 mg/dia até 4 anos e com 100 mg/dia acima de 4 anos, subindo 100 mg por semana; manutenção de 10 a 20 mg/kg/dia, em tomadas divididas; máximo de 35 mg/kg/dia até 6 anos e de 1.000 mg/dia de 6 a 15 anos. PCDT: abaixo de 6 anos, iniciar com 5 a 10 mg/kg/dia e aumentar 5 a 10 mg/kg/dia por semana, até 35 mg/kg/dia; de 6 a 12 anos, iniciar com 100 mg/dia e aumentar 100 mg/dia por semana, até 600 a 1.000 mg/dia; adultos, iniciar com 200 mg/dia; sem ser a de liberação lenta, dar em 3 a 4 tomadas, após a alimentação. O cartão mostra de 5 a 20 mg/kg/dia; a receita sai com a dose inicial: 5 mg/kg/dia, limitada a 60 mg/dia abaixo de 4 anos (teto da bula), a 100 mg/dia de 4 a 11 anos (ou sem idade informada) e a 200 mg/dia a partir de 12 anos. Contraindicada no bloqueio atrioventricular, em quem já teve depressão da medula óssea ou porfiria hepática, na alergia a antidepressivos tricíclicos e junto com inibidores da MAO. A suspensão é contraindicada antes de 4 semanas de vida; agitar o frasco. Reação cutânea grave (Stevens-Johnson, necrólise epidérmica tóxica): evitar em portadores de HLA-B*1502 ou HLA-A*3101; suspender se surgir erupção. Agranulocitose e anemia aplástica já foram associadas ao uso. Reduz o efeito do anticoncepcional hormonal. Pode causar hiponatremia. Não suspender de uma vez. Comprimidos (200 e 400 mg; o de liberação prolongada vai de 12 em 12 horas): ver o cartão do adulto.",
-   "fonte": "Bula Tegretol (Novartis: cópia em agregador e versão para o profissional de 11/2025, comprimidos); Ministério da Saúde, PCDT de Epilepsia (Portaria Conjunta nº 17/2018, com alteração de 2021); RENAME 2024 (suspensão de 20 mg/mL, componente Básico).",
-   "nv": "Se há PCDT de Epilepsia posterior ao de 2018/2021; a bula para o profissional foi lida por ferramenta que transcreve o PDF e cobre só os comprimidos; o limite de 12 anos para a dose inicial de 200 mg/dia é leitura deste aplicativo do PCDT (que fala em 6 a 12 anos e em adultos).",
+   "obs": "Início na epilepsia focal. A bula usa 20–60 mg ao dia até 4 anos e 100 mg/dia acima de 4 anos. O PCDT indica 5–10 mg/kg/dia em menores de 6 anos e 100 mg/dia de 6 a 12 anos. Até 4 anos o atalho usa 5 mg/kg/dia dentro da faixa de bula. A partir de 5 anos, 100 mg/dia. Suspensão convencional em 4 tomadas, uma das frequências do PCDT. Conferir graduação da seringa. Manutenção usual de 10–20 mg/kg/dia, sem escalada automática. Pode agravar ausências e mioclonias. Monitorar sódio, hemograma e função hepática. Erupção exige avaliação imediata. Interage com contraceptivos e outros anticonvulsivantes.",
+   "fonte": "Carbamazepina Hipolabor, suspensão oral. MS, PCDT de epilepsia.",
+   "nv": "",
    "apresPai": "Suspensão oral 20 mg/mL (2%)",
    "kg": false,
    "marcas": "Tegretol | Uni-Carbamaz",
    "obsAp": "",
    "regra": [
-    "5–20 mg/kg/dia ÷ 3 · máx. 1.000 mg/dia / 5–20 mg/kg/dia ÷ 3 · máx. 1.000 mg/dia / 5–20 mg/kg/dia ÷ 3 · máx. 1.000 mg/dia"
+    " /  / "
    ]
   },
   "Levetiracetam": {
    "ind": "",
-   "obs": "Bula, como adjuvante: de 1 a menos de 6 meses, iniciar com 7 mg/kg de 12 em 12 horas e subir no máximo 7 mg/kg por tomada a cada 2 semanas, até 21 mg/kg de 12 em 12 horas; de 6 meses a 17 anos com menos de 50 kg, iniciar com 10 mg/kg de 12 em 12 horas e subir no máximo 10 mg/kg por tomada a cada 2 semanas, até 30 mg/kg de 12 em 12 horas; a partir de 50 kg, dose de adulto (iniciar com 500 mg de 12 em 12 horas, até 3.000 mg/dia). Em monoterapia a bula só indica a partir de 16 anos. A partir de 50 kg o cartão mostra a faixa do adulto (500 a 1.500 mg de 12 em 12 horas). A receita sai com a dose inicial. Pode causar irritabilidade, agressividade e outras mudanças de comportamento; a bula também alerta para ideação suicida. Sem idade informada, o cartão e a receita usam a dose de 6 meses em diante. Ajustar a dose na insuficiência renal. Não suspender de uma vez.",
-   "fonte": "Bula Keppra (UCB, cópia em agregador); Ministério da Saúde, PCDT de Epilepsia (Portaria Conjunta nº 17/2018, com alteração de 2021); RENAME 2024 (solução oral de 100 mg/mL, componente Especializado).",
-   "nv": "Se há PCDT de Epilepsia posterior ao de 2018/2021.",
+   "obs": "Terapia adjuvante em crises focais. De 1 a menos de 6 meses, 7–21 mg/kg por dose. A partir de 6 meses e abaixo de 50 kg, 10–30 mg/kg por dose. A partir de 50 kg, 500–1.500 mg por dose conforme bula. Sempre de 12/12 h. A receita usa a dose inicial. A referência em mg/kg é exata, a medida em mL requer conferência. A tabela brasileira exemplifica 0,35 mL aos 5 kg em lactentes abaixo de 6 meses. Há seringas orais específicas de 1 mL graduadas a cada 0,05 mL na referência europeia. Conferir a apresentação disponível. Não estimar entre marcas. Titular conforme tolerância, em geral a cada 2 semanas. Para outros tipos de crise conferir idade e indicação. Ajustar na insuficiência renal e monitorar alterações de comportamento.",
+   "fonte": "Keppra solução oral. PCDT de epilepsia.",
+   "nv": "",
    "apresPai": "Solução oral 100 mg/mL",
    "kg": false,
    "marcas": "Keppra | Etira",
@@ -57,22 +57,22 @@
   },
   "Oxcarbazepina": {
    "ind": "",
-   "obs": "Bula: em crianças (acima de 1 mês), iniciar com 8 a 10 mg/kg/dia em 2 tomadas e aumentar aos poucos; manutenção usual de 30 a 46 mg/kg/dia; máximo de 60 mg/kg/dia. No adulto a manutenção fica entre 600 e 2.400 mg/dia. O cartão mostra de 8 a 46 mg/kg/dia; a receita sai com a dose inicial, limitada a 600 mg/dia (5 mL de 12 em 12 horas), que é a dose inicial do adulto. Reações cutâneas graves (Stevens-Johnson) foram relatadas, mais em pessoas de ascendência asiática: suspender se surgir erupção. Pode causar hiponatremia. Quem é alérgico à carbamazepina tem cerca de 25% de chance de reagir também à oxcarbazepina. Reduz o efeito do anticoncepcional hormonal. Na doença renal, iniciar com metade da dose. Agitar o frasco. Não suspender de uma vez.",
-   "fonte": "Bula Trileptal (Novartis, cópia em agregador). Não consta na RENAME 2024.",
-   "nv": "A bula foi lida em cópia de agregador, na versão para o paciente.",
+   "obs": "Trileptal suspensão. Iniciar 8–10 mg/kg/dia em duas tomadas. Manutenção alvo usual de 30–46 mg/kg/dia, com aumentos de até 10 mg/kg/dia por semana. Teto pediátrico de bula 60 mg/kg/dia. Neste cartão, limite conservador de 600 mg/dia no início e 2.400 mg/dia na manutenção. O campo de volume é para início. O modelo ajusta a medida a 0,1 mL dentro de 8–10 mg/kg/dia, respeitando o teto e a graduação. Sem aproximação adequada, individualizar. Conferir resposta e sódio. Reduzir dose inicial se ClCr abaixo de 30 mL/min. Confirmar seringa, agitar bem e usar a graduação em mL. Atenção a reações cutâneas e hipersensibilidade cruzada com carbamazepina.",
+   "fonte": "Trileptal, bula profissional.",
+   "nv": "",
    "apresPai": "Suspensão oral 60 mg/mL",
    "kg": false,
    "marcas": "Trileptal | Oxcarb",
    "obsAp": "",
    "regra": [
-    "8–46 mg/kg/dia ÷ 2 · máx. 2.400 mg/dia / 8–46 mg/kg/dia ÷ 2 · máx. 2.400 mg/dia / 8–46 mg/kg/dia ÷ 2 · máx. 2.400 mg/dia"
+    "8 mg/kg/dia ÷ 2 · máx. 600 mg/dia / 8 mg/kg/dia ÷ 2 · máx. 600 mg/dia / 8 mg/kg/dia ÷ 2 · máx. 600 mg/dia"
    ]
   },
   "Aciclovir — varicela": {
    "ind": "",
-   "obs": "Varicela sem comprometimento imunológico: 20 mg/kg por dose, 4 vezes ao dia, por 5 dias, com no máximo 800 mg por dose (acima de 40 kg, dose de adulto: 800 mg 4 vezes ao dia); o rótulo americano não estabelece a segurança abaixo de 2 anos. A bula brasileira do aciclovir oral é para maiores de 6 anos e não traz a varicela entre as indicações: nessa indicação e abaixo dessa idade o uso é fora de bula. Ministério da Saúde: o aciclovir oral não é indicado para quem não tem risco de agravamento, «exceto para aquelas com idade inferior a 12 anos, portadoras de doença dermatológica crônica, pessoas com pneumopatias crônicas», em uso prolongado de ácido acetilsalicílico ou de corticoide (inalado, oral ou venoso); a frase é ambígua quanto à idade. O Guia escreve 20 mg/kg por dose 5 vezes ao dia, com máximo de 800 mg/dia, o que difere do rótulo. Abaixo de 2 anos o aciclovir oral não tem segurança estabelecida (rótulo americano). Recém-nascido, imunodeprimido ou caso grave: aciclovir venoso. Manter boa hidratação; reduzir a dose na insuficiência renal. Suspensão: só HPMix (frascos de 60 e 125 mL); o Zovirax oral é comprimido de 200 mg.",
-   "fonte": "Rótulo americano do aciclovir suspensão oral (DailyMed); Ministério da Saúde, Guia de Vigilância em Saúde (capítulo de varicela e herpes-zóster); bula aciclovir comprimidos (Sandoz, profissional); tabela de preços da Anvisa (apresentações). Na RENAME 2024 consta só o comprimido de 200 mg (componente Básico).",
-   "nv": "Bula brasileira da suspensão de 40 mg/mL (não aberta); recomendação americana de origem da frase do Guia (Academia Americana de Pediatria: maiores de 12 anos, pelo que se conhece; não aberta); o Guia foi lido na 6ª edição revisada (2024).",
+   "obs": "Não usar de rotina na criança saudável com varicela típica. Considerar em pessoas com maior risco, como maiores de 12 anos ou com doença cutânea ou pulmonar crônica, idealmente nas primeiras 24 h das lesões. Este cálculo adota a bula americana a partir de 2 anos, 20 mg/kg 4 vezes ao dia, máximo de 800 mg por tomada, por 5 dias. O guia do MS descreve 5 tomadas com máximo de 800 mg ao dia, incompatível com o esquema calculado. Não combinar. HPMix e comprimidos brasileiros consultados indicam uso acima de 6 anos e não incluem varicela. Doença grave ou imunossupressão exige avaliação urgente para tratamento IV. Hidratar e ajustar na insuficiência renal.",
+   "fonte": "DailyMed, aciclovir suspensão. CDC. MS. Bulas HPMix, Zovirax e aciclovir 400 mg.",
+   "nv": "Esquema da bula americana, fora da indicação das bulas brasileiras consultadas. O guia do MS difere na frequência e no teto. Confirmar indicação e protocolo antes de prescrever.",
    "apresPai": "",
    "kg": false,
    "marcas": "HPMix | Zovirax",
@@ -85,23 +85,23 @@
   },
   "Aciclovir — gengivoestomatite herpética": {
    "ind": "",
-   "obs": "Gengivoestomatite herpética primária: 15 mg/kg por dose, 5 vezes ao dia, por 7 dias, começando nas primeiras 72 horas (ensaio em crianças de 1 a 6 anos: encurtou as lesões orais, a febre e a dificuldade para comer e beber). O teto de 200 mg por dose vem da bula brasileira (dose de adulto no herpes simples e estudos em crianças com gengivoestomatite, idade média de 2 anos, com 200 mg 5 vezes ao dia por 5 a 7 dias): acima de 13 kg a criança recebe menos de 15 mg/kg por dose. A bula brasileira é para maiores de 6 anos: abaixo disso o uso é fora de bula. Garantir hidratação e analgesia; reduzir a dose na insuficiência renal. Imunodeprimido ou caso grave: aciclovir venoso. Suspensão: só HPMix (frascos de 60 e 125 mL); o Zovirax oral é comprimido de 200 mg.",
-   "fonte": "Amir e cols., BMJ 1997 (doi:10.1136/bmj.314.7097.1800; resumo no PubMed); bula aciclovir comprimidos (Sandoz, profissional); tabela de preços da Anvisa (apresentações). Na RENAME 2024 consta só o comprimido de 200 mg (componente Básico).",
-   "nv": "Texto integral do ensaio (só o resumo); se o ensaio usou teto por dose (o resumo não cita); bula brasileira da suspensão de 40 mg/mL (não aberta).",
+   "obs": "Hidratação e analgesia são prioritárias. Em imunocompetente, considerar nas primeiras 72 h se dor intensa ou desidratação. Esquema da emergência de Perth, 10 mg/kg por tomada, máximo de 400 mg, 5 vezes ao dia por 7 dias. Reavaliar lesões e ingestão. A diretriz de Melbourne mantém até cessarem as novas lesões. O guia ChAMP de Perth limita a 200 mg por dose durante 5–7 dias. O estudo de Amir usou outro regime, 15 mg/kg por tomada. Não combinar os esquemas. Bula brasileira da suspensão de 40 mg/mL e dos comprimidos acima de 6 anos. Rever função renal. Se imunossupressão, gravidade ou via oral inviável, avaliar tratamento IV no hospital.",
+   "fonte": "Perth Children’s Hospital. Royal Children’s Hospital. Amir, BMJ. HPMix e Zovirax.",
+   "nv": "Confirmar a opção pela diretriz da emergência de Perth. O guia ChAMP usa teto menor. Antes dos 6 anos o uso fica fora da faixa etária das bulas brasileiras consultadas.",
    "apresPai": "",
    "kg": false,
    "marcas": "HPMix | Zovirax",
    "obsAp": " | ",
    "regra": [
-    "75 mg/kg/dia ÷ 5 · máx. 200 mg/dose / 75 mg/kg/dia ÷ 5 · máx. 200 mg/dose / 75 mg/kg/dia ÷ 5 · máx. 200 mg/dose",
-    "75 mg/kg/dia ÷ 5 · máx. 200 mg/dose / 75 mg/kg/dia ÷ 5 · máx. 200 mg/dose / 75 mg/kg/dia ÷ 5 · máx. 200 mg/dose"
+    "50 mg/kg/dia ÷ 5 · máx. 400 mg/dose / 50 mg/kg/dia ÷ 5 · máx. 400 mg/dose / 50 mg/kg/dia ÷ 5 · máx. 400 mg/dose",
+    "50 mg/kg/dia ÷ 5 · máx. 400 mg/dose / 50 mg/kg/dia ÷ 5 · máx. 400 mg/dose / 50 mg/kg/dia ÷ 5 · máx. 400 mg/dose"
    ]
   },
   "Secnidazol": {
    "ind": "",
-   "obs": "Giardíase e amebíase intestinal: 30 mg/kg em dose única (1 mL/kg da suspensão), no máximo 2 g, em uma das refeições, de preferência à noite. Amebíase hepática: 30 mg/kg/dia por 5 a 7 dias. Preparar a suspensão na hora (água até a marca, agitar por 1 minuto) e desprezar a sobra. Acima de 30 kg a dose passa de um frasco: usar dois frascos ou o comprimido de 1.000 mg (2 g a partir de cerca de 67 kg). Contraindicado na alergia a imidazólicos, na suspeita de gravidez, no primeiro trimestre da gestação e na amamentação (lembrar na adolescente). A suspensão só existe como genérico (EMS); o Secnidal é comprimido de 1.000 mg. Evitar álcool e medicamentos com álcool (efeito antabuse).",
-   "fonte": "Bula Secnidazol EMS (cópia em agregador); tabela de preços da Anvisa (apresentações). Não consta na RENAME 2024.",
-   "nv": "Idade mínima (a cópia da bula não traz); uso do comprimido de 1.000 mg em crianças.",
+   "obs": "Giardíase ou amebíase intestinal, 30 mg/kg de secnidazol em tomada única, máximo de 2 g. Utilizar somente a suspensão de 30 mg/mL. Reconstituir cada frasco até a marca, agitar por 1 minuto e administrar em seguida após refeição. Descartar sobras. Se o volume exceder um frasco, conferir a quantidade total necessária. Não substituir por comprimidos de uso adulto. A dose única não trata a forma hepática. Na amebíase invasiva, avaliar complemento luminal. Evitar álcool durante e por 4 dias após, inclusive em medicamentos. Contraindicado no primeiro trimestre, suspeita de gravidez ou amamentação. Usar o copo-medida fornecido, conforme a bula consultada. Sem marca compatível, individualizar com a farmácia. Conferir a disponibilidade da apresentação.",
+   "fonte": "EMS, suspensão de secnidazol. MS, Guia de bolso. SES-SP.",
+   "nv": "Bula pediátrica consultada sem idade mínima explícita. Abaixo de 2 anos o cálculo fica suspenso por precaução, não por contraindicação de bula.",
    "apresPai": "Pó para suspensão oral 30 mg/mL (frascos de 15 e de 30 mL)",
    "kg": false,
    "marcas": "",
