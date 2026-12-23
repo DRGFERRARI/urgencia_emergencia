@@ -35,12 +35,12 @@
 
 ### Task 2: Compartilhamento entre colegas
 
-**Files:** index.html, guia-rapido.pdf, tests/ajuda.test.js
+**Files:** index.html, guia-rapido.pdf, compartilhar.png, tests/ajuda.test.js
 **Interfaces:** painel Compartilhar, link oficial, QR local, guia, Web Share e WhatsApp.
 
-- [ ] Cobrir link privado de teste, permissões negadas, cancelamento e ausência das APIs. Confirmar que `node tests/ajuda.test.js compartilhar` falha.
-- [ ] Implementar painel com conteúdo fixo, QR incorporado, guia aprovado e seleção manual do link.
-- [ ] Repetir os testes nos dois motores, decodificar o QR renderizado e comparar o PDF com o original. Registrar o commit.
+- [x] Cobrir link privado de teste, permissões negadas, cancelamento e ausência das APIs. Confirmar que `node tests/ajuda.test.js compartilhar` falha.
+- [x] Implementar painel com conteúdo fixo, QR incorporado, guia aprovado e seleção manual do link.
+- [x] Repetir os testes nos dois motores, decodificar o QR renderizado e comparar o PDF com o original. Registrar o commit.
 
 ### Task 3: Página de ajuda e integração
 

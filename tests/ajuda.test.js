@@ -167,4 +167,96 @@ caso("tutorial","busca pendente e texto editado",{w:1280},async(p,ok,igual)=>{
   ok(/dipirona/i.test(await p.innerText("#lista")),"busca perdida");
   igual(new URL(p.url()).hash,"");
 });
+const publico="https://doseeconduta.com.br/";
+const simularSistema=()=>{
+  window.saidas=[];
+  const grava=(chave,dado)=>window.saidas.push([chave,dado]);
+  Object.defineProperties(navigator,{
+    clipboard:{value:{writeText:async t=>grava("link",t)}},
+    share:{value:async d=>grava("sistema",d)},
+    canShare:{value:d=>!!d.url}
+  });
+};
+caso("compartilhar","privacidade com uma ficha preenchida",{w:390,h:780,cor:"dark",iniciar:simularSistema,sufixo:"?origem=TESTE-PRIVADO"},async(p,ok,igual)=>{
+  ok(await p.isVisible("#compartilhar"),"atalho ausente");
+  await p.fill("#peso","27,83");await p.fill("#idade","9");
+  await p.click("#modoFicha");await p.fill("#f-subj","FICHA-APENAS-NESTA-ABA");
+  const antes=await estado(p);
+  await p.click("#compartilhar");await aberto(p);
+  igual(new URL(p.url()).hash,"#compartilhar");
+  igual(await p.inputValue("#linkPublico"),publico);
+  igual(await p.evaluate(()=>window.saidas),[],"não contatar ninguém automaticamente");
+  ok(!/FICHA-APENAS|27[.,]83|TESTE-PRIVADO/.test(await p.locator("#central").evaluate(d=>d.outerHTML)),"vazamento no conteúdo");
+  const whatsapp=new URL(await p.getAttribute("#compartilharWhats","href"));
+  igual(whatsapp.origin,"https://wa.me");
+  igual([...whatsapp.searchParams.keys()],["text"]);
+  const msg=whatsapp.searchParams.get("text");
+  ok(msg.includes(publico)&&msg.includes("Como usar"),"convite sem link ou instrução");
+  ok(!/FICHA-APENAS|27[.,]83|TESTE-PRIVADO|#compartilhar/i.test(msg),"vazamento no convite");
+  igual(await p.getAttribute("#compartilharWhats","target"),"_blank");
+  ok((await p.getAttribute("#compartilharWhats","rel")).includes("noreferrer"),"referrer");
+  await p.click("#copiarLink");await p.click("#compartilharSistema");
+  const saidas=await p.evaluate(()=>window.saidas);
+  igual(saidas,[["link",publico],["sistema",{title:"Dose e Conduta",text:msg.replace(publico,"").trim(),url:publico}]]);
+  ok(!/enviado|entregue/i.test(await p.innerText("#estadoCompartilhar")),"falsa confirmação");
+  await p.click("#abrirQR");ok(await p.isVisible("#qrSite"),"QR invisível");
+  ok((await p.getAttribute("#qrSite","src")).startsWith("data:image/png;base64,"),"QR depende de terceiro");
+  ok(await p.locator("#qrSite").evaluate(i=>i.naturalWidth>=222),"resolução do QR");
+  const opaco=await p.evaluate(()=>getComputedStyle($("central"),"::backdrop").backgroundColor);
+  ok(/^rgb\(/.test(opaco),"dados visíveis atrás do QR");
+  const link=await p.locator("#guiaRapido").evaluate(a=>a.href);
+  igual(link,publico+"guia-rapido.pdf","destino do guia");
+  await dimensoes(p,igual);await p.click("#fecharCentral");await fechado(p);
+  igual(await estado(p),antes,"ficha alterada");
+  igual(await p.evaluate(()=>document.activeElement.id),"compartilhar");
+});
+caso("compartilhar","acesso por link, dispositivo sem APIs",{w:320,h:568,sufixo:"#compartilhar",iniciar:()=>{
+  for(const n of ["share","canShare","clipboard"])Object.defineProperty(navigator,n,{value:undefined});
+}},async(p,ok,igual)=>{
+  ok(await p.isVisible("#central[open]"),"painel do link");
+  ok(!await p.isVisible("#compartilharSistema"),"opção incompatível");
+  await p.click("#copiarLink");
+  ok(/manual|selecione|selecionado/i.test(await p.innerText("#estadoCompartilhar")),"sem instrução manual");
+  igual(await p.locator("#linkPublico").evaluate(i=>i.value.slice(i.selectionStart,i.selectionEnd)),publico);
+  await p.click("#abrirQR");await dimensoes(p,igual);
+  await p.click("#abrirQR");ok(!await p.isVisible("#qrSite"),"QR não recolheu");
+  if(url.startsWith("file:"))ok(/internet|conexão/i.test(await p.innerText("#central")),"PDF externo sem aviso offline");
+  await p.keyboard.press("Escape");await fechado(p);
+  igual(new URL(p.url()).hash,"");ok(!await p.isVisible("#boasVindas"),"convite duplicado");
+});
+caso("compartilhar","cancelamento e permissão negada",{w:1200,iniciar:()=>{
+  window.tentativa=0;
+  Object.defineProperties(navigator,{
+    share:{value:async()=>{throw new DOMException("teste",++window.tentativa===1?"AbortError":"NotAllowedError")}},
+    canShare:{value:()=>true},
+    clipboard:{value:{writeText:async()=>{throw new DOMException("teste","NotAllowedError")}}}
+  });
+}},async(p,ok,igual)=>{
+  ok(await p.isVisible("#compartilhar"),"atalho");
+  await p.click("#compartilhar");await p.click("#compartilharSistema");
+  ok(/cancelado/i.test(await p.innerText("#estadoCompartilhar")),"cancelamento");
+  await p.click("#compartilharSistema");
+  ok(/copi|outra opção/i.test(await p.innerText("#estadoCompartilhar")),"rejeição do sistema");
+  await p.click("#copiarLink");
+  ok(!/link copiado/i.test(await p.innerText("#estadoCompartilhar")),"falsa confirmação");
+  igual(await p.locator("#linkPublico").evaluate(i=>i.value.slice(i.selectionStart,i.selectionEnd)),publico);
+  await p.goBack();await fechado(p);igual(new URL(p.url()).hash,"");
+});
+caso("compartilhar","prévia pública e cópia sem Web Share compatível",{w:360,h:658,iniciar:()=>{
+  window.teste=[];
+  Object.defineProperties(navigator,{
+    share:{value:async()=>{throw Error("não abrir")}},canShare:{value:()=>false},
+    clipboard:{value:{writeText:async v=>window.teste.push(v)}}
+  });
+}},async(p,ok,igual)=>{
+  const meta=await p.evaluate(()=>Object.fromEntries([...document.querySelectorAll('meta[property^="og:"]')].map(t=>[t.getAttribute("property"),t.content])));
+  igual(meta["og:url"],publico,"URL da prévia");
+  igual(meta["og:image"],publico+"compartilhar.png");
+  igual(meta["og:title"],"Dose e Conduta");
+  ok(meta["og:description"].includes("plantão"),"descrição da prévia");
+  await p.click("#compartilhar");ok(!await p.isVisible("#compartilharSistema"),"conteúdo não aceito");
+  await p.click("#copiarLink");igual(await p.evaluate(()=>window.teste),[publico]);
+  igual(await p.innerText("#estadoCompartilhar"),"Link copiado.");
+  await dimensoes(p,igual);
+});
 rodar().catch(e=>{console.error(e.message);process.exitCode=1;});
