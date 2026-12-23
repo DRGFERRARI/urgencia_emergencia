@@ -82,7 +82,7 @@
   },
   "Formoterol + budesonida 6 + 100 mcg": {
    "ind": "",
-   "obs": "Somente para o Turbuhaler de formoterol + budesonida 6/100. Não usar para cápsulas nem spray. Exige inspiração rápida e forte. Conferir técnica e alergia a proteína do leite. Enxaguar a boca e cuspir. O exemplo da receita é de dose fixa, com alívio separado definido no plano. Não misturar esquemas. Em piora rápida, dificuldade para falar ou alívio insuficiente, procurar urgência sem aguardar o limite diário.",
+   "obs": "Somente para o Turbuhaler de formoterol + budesonida 6/100. Não usar para cápsulas nem spray. Exige inspiração rápida e forte. Conferir técnica e alergia à proteína do leite. A lactose do Turbuhaler pode conter resíduos dessa proteína. Enxaguar a boca e cuspir. O exemplo da receita é de dose fixa, com alívio separado definido no plano. Não misturar esquemas. Em piora rápida, dificuldade para falar ou alívio insuficiente, procurar urgência sem aguardar o limite diário.",
    "fonte": "Symbicort Turbuhaler, bula profissional. GINA 2026 e PCDT de Asma 2026.",
    "nv": "A bula e a GINA divergem na idade e concentração para manutenção e alívio. Nas crianças pequenas, usar apenas com indicação individual, confirmando técnica e dispositivo.",
    "apresPai": "Turbuhaler multidose, 6 + 100 mcg nominais (4,5 + 80 mcg liberados)",

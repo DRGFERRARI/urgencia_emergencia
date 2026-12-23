@@ -3,7 +3,7 @@
  "ped": {
   "Adrenalina — infusão contínua": {
    "ind": "",
-   "obs": "Somente a ampola de 1 mg/mL. Não usar a de 0,1 mg/mL para estes preparos. Choque séptico pediátrico. A SSC 2026 não estabelece preferência entre adrenalina e noradrenalina. Se necessário, começar por via periférica calibrosa com solução diluída enquanto se providencia acesso central. Vigiar extravasamento. As seringas centrais de 50 mL seguem Birmingham, com mudança de concentração aos 5 kg e acima de 20 kg. A faixa de 0,05–0,5 mcg/kg/min é a usada aqui, não um teto universal. Confirmar o padrão da unidade. Monitorar PA, FC e perfusão. Não misturar com bicarbonato.",
+   "obs": "Somente a ampola de 1 mg/mL. Não usar a de 0,1 mg/mL para estes preparos. Choque séptico pediátrico. A SSC 2026 não estabelece preferência entre adrenalina e noradrenalina. Se necessário, começar por via periférica calibrosa com solução diluída enquanto se providencia acesso central. Vigiar extravasamento. As seringas centrais de 50 mL seguem Birmingham, com mudança de concentração aos 5 kg e acima de 20 kg. A faixa de 0,05–0,5 mcg/kg/min é a usada aqui, não um teto universal. Confirmar o padrão da unidade. Monitorar PA, FC e perfusão. Não misturar com bicarbonato. Em acesso periférico, preferir veia proximal e evitar mãos e articulações. Em extravasamento, parar a infusão naquele acesso, não lavar, garantir outra via para o suporte e acionar o protocolo local imediatamente.",
    "fonte": "SSC pediátrica 2026, HC-UFMG, Birmingham Children’s Hospital 2023 e Efrinalin.",
    "nv": "",
    "apresPai": "Ampola de 1 mL com 1 mg de adrenalina (epinefrina), 1 mg/mL (1:1.000)",
@@ -17,7 +17,7 @@
   },
   "Noradrenalina": {
    "ind": "",
-   "obs": "Usar norepinefrina base. 2 mg de hemitartarato equivalem a 1 mg de base por mL. Uso pediátrico fora da bula consultada. Usar SG 5%, proteger da luz e retirar gradualmente. Choque séptico pediátrico. A SSC 2026 não estabelece preferência entre adrenalina e noradrenalina. Se necessário, começar por via periférica calibrosa com solução diluída enquanto se providencia acesso central. Vigiar extravasamento. As seringas centrais de 50 mL seguem Birmingham, com mudança de concentração aos 5 kg e acima de 20 kg. A faixa de 0,05–0,5 mcg/kg/min é a usada aqui, não um teto universal. Confirmar o padrão da unidade. Monitorar PA, FC e perfusão. Não misturar com bicarbonato.",
+   "obs": "Usar norepinefrina base. 2 mg de hemitartarato equivalem a 1 mg de base por mL. Uso pediátrico fora da bula consultada. Usar SG 5%, proteger da luz e retirar gradualmente. Choque séptico pediátrico. A SSC 2026 não estabelece preferência entre adrenalina e noradrenalina. Se necessário, começar por via periférica calibrosa com solução diluída enquanto se providencia acesso central. Vigiar extravasamento. As seringas centrais de 50 mL seguem Birmingham, com mudança de concentração aos 5 kg e acima de 20 kg. A faixa de 0,05–0,5 mcg/kg/min é a usada aqui, não um teto universal. Confirmar o padrão da unidade. Monitorar PA, FC e perfusão. Não misturar com bicarbonato. Em acesso periférico, preferir veia proximal e evitar mãos e articulações. Em extravasamento, parar a infusão naquele acesso, não lavar, garantir outra via para o suporte e acionar o protocolo local imediatamente.",
    "fonte": "SSC pediátrica 2026, HC-UFMG, Birmingham Children’s Hospital 2023 e norepinefrina Hipolabor.",
    "nv": "",
    "apresPai": "Ampola de 4 mL com 4 mg de noradrenalina (norepinefrina) base (1 mg/mL; 8 mg de hemitartarato)",

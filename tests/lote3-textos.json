@@ -52,7 +52,7 @@
   },
   "Neostigmina": {
    "ind": "Reversão de bloqueador neuromuscular não despolarizante quando não há sugamadex; pseudo-obstrução colônica aguda (síndrome de Ogilvie) que não cede com medidas clínicas.",
-   "obs": "Na reversão, a bula brasileira cita 1–5 mg e atropina 0,4–1,2 mg. A dose depende da recuperação neuromuscular, usar monitor quantitativo e suporte ventilatório. A linha por peso exemplifica 0,04 mg/kg. Para Ogilvie, excluir obstrução mecânica, perfuração e contraindicações. Risco de bradicardia e broncoespasmo. A atropina deve estar disponível para resgate.",
+   "obs": "Na reversão, a bula brasileira cita 1–5 mg e atropina 0,4–1,2 mg. A dose depende da recuperação neuromuscular, usar monitor quantitativo e suporte ventilatório. A linha por peso exemplifica 0,04 mg/kg. Para Ogilvie, excluir obstrução mecânica, perfuração e contraindicações. Risco de bradicardia e broncoespasmo. A atropina deve estar disponível para resgate. A bula contraindica obstrução mecânica intestinal ou urinária e associação a bloqueadores despolarizantes como suxametônio.",
    "fonte": "Normastig, bula de neostigmina Nivagen, SES-DF e ASCRS.",
    "nv": "",
    "apresPai": "Ampola 0,5 mg/mL (1 mL)",
@@ -267,7 +267,7 @@
   },
   "Cetamina": {
    "ind": "",
-   "obs": "Não intercambiar os produtos. Para indução com escetamina, o cálculo usa 0,5–1 mg/kg IV ou a parte inferior da faixa IM de 2–4 mg/kg da ficha europeia. A bula brasileira de Ketamin traz doses diferentes. Para procedimento com a racêmica, o RCH orienta, se preciso após 10 min, 0,25–0,5 mg/kg IV (total até 4,5 mg/kg, reavaliar alternativa se ultrapassar 2,5 mg/kg) ou uma repetição de 2 mg/kg IM (total até 6 mg/kg). Não repetir a dose inicial inteira. Exigir monitorização e suporte de via aérea. Cautela especial abaixo de 12 meses. Risco de apneia e laringoespasmo. Neste modelo IV, a solução de 50 mg/mL é diluída a 10 mg/mL com SF 0,9%. Pela via IM o cálculo considera 50 mg/mL sem diluir. Rotular e verificar a via antes de administrar. Para uso IM, conferir massa muscular, idade, volume por sítio e protocolo do serviço. O site retém linhas IM acima de 1 mL antes dos 3 anos, 1,5 mL dos 3 aos 11 anos e 2 mL dos 12 aos 17 anos. São limites de triagem do modelo, não máximos universais. Não dividir ou trocar a via automaticamente.",
+   "obs": "Não intercambiar os produtos. Para indução com escetamina, o cálculo usa 0,5–1 mg/kg IV ou a parte inferior da faixa IM de 2–4 mg/kg da ficha europeia. A bula brasileira de Ketamin traz doses diferentes. Para procedimento com a racêmica, o RCH orienta, se preciso após 10 min, 0,25–0,5 mg/kg IV (total até 4,5 mg/kg, reavaliar alternativa se ultrapassar 2,5 mg/kg) ou uma repetição de 2 mg/kg IM (total até 6 mg/kg). Não repetir a dose inicial inteira. Exigir monitorização e suporte de via aérea. Cautela especial abaixo de 12 meses. Risco de apneia e laringoespasmo. Neste modelo IV, a solução de 50 mg/mL é diluída a 10 mg/mL com SF 0,9%. Pela via IM o cálculo considera 50 mg/mL sem diluir. Rotular e verificar a via antes de administrar. Para uso IM, conferir massa muscular, idade, volume por sítio e protocolo do serviço. O site retém linhas IM acima de 1 mL antes dos 3 anos, 1,5 mL dos 3 aos 11 anos e 2 mL dos 12 aos 17 anos. São limites de triagem do modelo, não máximos universais. Não dividir ou trocar a via automaticamente. Para escetamina, a bula brasileira de Ketamin contraindica porfiria. A ficha europeia consultada contraindica também na pré-eclâmpsia e eclâmpsia. Conferir a formulação.",
    "fonte": "Ketamin, HPRA · escetamina em mg/kg, SES-DF 2025 e RCH · cetamina racêmica.",
    "nv": "",
    "apresPai": "",
@@ -349,7 +349,7 @@
   },
   "Adenosina": {
    "ind": "",
-   "obs": "TSV regular com pulso. Na instabilidade, não atrasar cardioversão sincronizada. Se QRS largo, considerar apenas em ritmo regular monomórfico com avaliação especializada. Em acesso central, individualizar. Monitorar ECG. Se dose < 0,6 mg, diluir 1 mL da ampola de 3 mg/mL em 2 mL de SF 0,9% (3 mL a 1 mg/mL). O volume abaixo é o da solução indicada no cálculo. Se ≥ 0,6 mg, usar a ampola a 3 mg/mL.",
+   "obs": "TSV regular com pulso. Na instabilidade, não atrasar cardioversão sincronizada. Se QRS largo, considerar apenas em ritmo regular monomórfico com avaliação especializada. Em acesso central, individualizar. Monitorar ECG. Se dose < 0,6 mg, diluir 1 mL da ampola de 3 mg/mL em 2 mL de SF 0,9% (3 mL a 1 mg/mL). O volume abaixo é o da solução indicada no cálculo. Se ≥ 0,6 mg, usar a ampola a 3 mg/mL. Cafeína e teofilina antagonizam o efeito. Revisar também dipiridamol e carbamazepina antes de repetir.",
    "fonte": "PALS 2025. LowE · uso adulto em bula. SES-DF 2025 · preparo pediátrico.",
    "nv": "",
    "apresPai": "Ampola 6 mg/2 mL (3 mg/mL)",
@@ -402,7 +402,7 @@
   },
   "Gluconato de cálcio 10%": {
    "ind": "",
-   "obs": "Cálculo exclusivo para hipercalemia com alterações no ECG conforme RCH. 0,68 mL/kg, máximo de 30 mL da solução a 10%, aproximadamente 0,15 mmol/kg de cálcio. IV ou IO em emergência. Não aplicar essa conta a PCR de rotina, hipocalcemia ou intoxicação. Para hipocalcemia sintomática em crianças a bula Fresenius Kabi cita 2–5 mL IV lentamente e traz esquema próprio para lactentes. Em via periférica fora da emergência diluir conforme apresentação e protocolo. Monitorar bradicardia e extravasamento. Não misturar com bicarbonato, fosfato ou ceftriaxona. Não usar este esquema se suspeita de intoxicação por digoxina.",
+   "obs": "Cálculo exclusivo para hipercalemia com alterações no ECG conforme RCH. 0,68 mL/kg, máximo de 30 mL da solução a 10%, aproximadamente 0,15 mmol/kg de cálcio. IV ou IO em emergência. Não aplicar essa conta a PCR de rotina, hipocalcemia ou intoxicação. Para hipocalcemia sintomática em crianças a bula Fresenius Kabi cita 2–5 mL IV lentamente e traz esquema próprio para lactentes. Em via periférica fora da emergência diluir conforme apresentação e protocolo. Monitorar bradicardia e extravasamento. Não misturar com bicarbonato, fosfato ou ceftriaxona. Não usar este esquema se suspeita de intoxicação por digoxina. A lesão por extravasamento pode evoluir para necrose.",
    "fonte": "RCH, hipercalemia. Fresenius Kabi e SES-DF 2025.",
    "nv": "",
    "apresPai": "Gluconato 10% (100 mg/mL do sal). Conferir o teor de cálcio elementar",
@@ -428,7 +428,7 @@
   },
   "Furosemida": {
    "ind": "",
-   "obs": "Furosemida IV direta sem diluir. Abaixo de 15 anos, reservar a via parenteral a situações de risco de vida. 1 mg/kg até 20 mg no dia, incluindo as doses anteriores. Limitar a 0,5 mg/kg/min e a 4 mg/min ou 2,5 mg/min se creatinina > 5 mg/dL. A partir de 15 anos a bula permite dose inicial de 20–40 mg. O cartão mantém o limite inferior de 20 mg. Reavaliar diurese e eletrólitos. Risco de hipovolemia e ototoxicidade.",
+   "obs": "Furosemida IV direta sem diluir. Abaixo de 15 anos, reservar a via parenteral a situações de risco de vida. 1 mg/kg até 20 mg no dia, incluindo as doses anteriores. Limitar a 0,5 mg/kg/min e a 4 mg/min ou 2,5 mg/min se creatinina > 5 mg/dL. A partir de 15 anos a bula permite dose inicial de 20–40 mg. O cartão mantém o limite inferior de 20 mg. Reavaliar diurese e eletrólitos. Risco de hipovolemia e ototoxicidade. A bula contraindica hipovolemia, desidratação e hipocalemia ou hiponatremia graves. Conferir volemia e eletrólitos.",
    "fonte": "Furosemida Hipolabor e SES-DF 2025.",
    "nv": "",
    "apresPai": "Ampola 20 mg/2 mL (10 mg/mL)",
@@ -441,7 +441,7 @@
   },
   "Carvão ativado": {
    "ind": "",
-   "obs": "Somente em dose potencialmente tóxica de agente adsorvível e se o benefício superar o risco de aspiração. Não usar de rotina. Evitar em rebaixamento sem via aérea protegida, obstrução ou íleo, corrosivos e hidrocarbonetos com risco de aspiração. Uma sonda não protege a via aérea. Formulações de liberação prolongada ou ingestão maciça podem ter outra janela, decidir com o CIATox. Verificar formulação pronta versus pó e o volume tolerado.",
+   "obs": "Somente em dose potencialmente tóxica de agente adsorvível e se o benefício superar o risco de aspiração. Não usar de rotina. Evitar em rebaixamento sem via aérea protegida, obstrução ou íleo, corrosivos e hidrocarbonetos com risco de aspiração. Uma sonda não protege a via aérea. Formulações de liberação prolongada ou ingestão maciça podem ter outra janela, decidir com o CIATox. Verificar formulação pronta versus pó e o volume tolerado. O carvão não é eficaz para ferro, lítio ou etanol.",
    "fonte": "Centre antipoison du Québec e Ministério da Saúde, intoxicações por agrotóxicos.",
    "nv": "",
    "apresPai": "Pó para suspensão, cerca de 5 mL de água por grama conforme centro de Québec. Conferir a formulação",

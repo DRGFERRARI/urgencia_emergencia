@@ -96,8 +96,67 @@ grupo("catalogo",()=>{
     });
   }
   verificar(TOPICOS.length===13&&TOPICOS.every(t=>FONTES_TOPICOS[t[0]]?.every(k=>!!FONTES_CLINICAS[k])),"fontes dos atalhos");
-  verificar(aps===732&&codigos.size===510&&refs===16&&confirmacao>180,"cobertura",[aps,codigos.size,refs,confirmacao]);
+  verificar(aps===733&&codigos.size===510&&refs===17&&confirmacao>180,"cobertura",[aps,codigos.size,refs,confirmacao]);
   resultadoClinico.totais={cartoes:codigos.size,aps,urls:fontes.size,semSaida,confirmacao};
+});
+grupo("reperfusao",()=>{
+  const ps=(c,w)=>linhasPS(apresentacao(c),w,0);
+  const medir=(l="")=>{
+    const r=/^ALTEPLASE ([\d,]+) MG \(([\d,]+) ML A 1 MG\/ML\) EV/.exec(l);
+    const h=/BIC A ([\d,]+) ML\/H/.exec(l);
+    return r?[numeroBR(r[1]),numeroBR(r[2]),h?numeroBR(h[1]):null]:[];
+  };
+  const aprox=(x,y)=>Number.isFinite(x)&&Math.abs(x-y)<1e-7;
+  casoClinico("adu",70,899);
+  for(const c of ["A040","A041","A042","A047"])verificar(!ps(c,null).length,c,"sem peso");
+  for(let gr=300;gr<=1200;gr++){
+    const w=gr/10,iam=ps("A040",w),tep=ps("A041",w),avc=ps("A047",w);
+    // Frações decimais com numerador inteiro. O saldo arredondado deve completar o total no AVC.
+    const p=gr>=650?50:gr*3/40, q=gr>=650?35:gr/20;
+    const te=gr>=650?100:gr*3/20, total=Math.min(900,Math.floor((gr*9+5)/10)), bolus=Math.min(90,Math.floor((gr*9+50)/100));
+    for(const [nome,lista,doses,dur,limite] of [
+      ["IAM",iam,[15,p,q],[0,0.5,1],100],["TEP",tep,[10,te-10],[0,2],100],["AVC",avc,[bolus/10,(total-bolus)/10],[0,1],90]
+    ]){
+      const med=lista.map(medir);
+      const certo=lista.length===doses.length&&med.every(([d,v,h],j)=>aprox(d,doses[j])&&aprox(v,d)&&(j?aprox(h*dur[j],d)&&lista[j].includes("POR "+(dur[j]===2?"2 H":dur[j]*60+" MIN")):h===null&&lista[j].includes("BÓLUS")));
+      verificar(certo&&med.reduce((s,r)=>s+r[0],0)<=limite+1e-7,"alteplase "+nome,[w,doses,med]);
+    }
+    const normal=ps("A042",w);
+    verificar(normal.length===1&&normal[0].includes("INTEGRAL"),"TNK antes de 75",[w,normal]);
+  }
+  casoClinico("adu",70,900);
+  for(let gr=300;gr<=1200;gr++) {
+    const w=gr/10, tnk=ps("A042",w),dose=30+[600,700,800,900].filter(x=>x<=gr).length*5;
+    for(let idx=0;idx<2;idx++){
+      const l=tnk[idx]||"",m=/TENECTEPLASE ([\d,]+) MG \(([\d,]+) ML\) A 5 MG\/ML EV EM BÓLUS ÚNICO EM 5–10 S/.exec(l);
+      verificar(tnk.length===2&&m&&numeroBR(m[1])===dose/(idx+1)&&numeroBR(m[2])*5===numeroBR(m[1])&&l.includes(idx?"MEIA DOSE":"INTEGRAL"),"TNK a partir de 75",[w,idx,l]);
+    }
+  }
+  casoClinico("adu",75,null);
+  verificar(!ps("A042",75).length,"TNK","sem idade");
+});
+grupo("criticos",()=>{
+  casoClinico("adu",70,480);
+  const ps=(c,k=0)=>linhasPS(apresentacao(c,k),70,k);
+  verificar(!ps("A070").length&&/30 g de pó e 27 g de resina/.test(apresentacao("A070").apres),"resina","pó e ativo");
+  const [ins]=ps("A063");
+  verificar(/10 UNIDADES \(0,1 ML DE 100 UNIDADES\/ML\).*50% 50 ML \(25 G\).*5–15 MIN.*10% A 50 ML\/H POR 5 H.*6 H/.test(ins),"hipercalemia",ins);
+  for(const [k,pct] of [[0,50],[1,10]]){
+    const x=ps("A068",k);
+    verificar(x.length===4,"magnésio",x.length);
+    x.forEach((l,i)=>{
+      const r=/MAGNÉSIO (\d+)% (\d+) ML \((\d+) G\)/.exec(l),g=[2,4,5,2][i];
+      verificar(r&&+r[1]===pct&&+r[2]*pct/100===g&&+r[3]===g&&l.includes(["20 MIN","10 MIN","50 ML/H","10 MIN"][i]),"massa de magnésio e tempo",[k,i,l]);
+    });
+    const [vol,sf,vaz]=x[2].match(/(\d+) ML \(5 G\) \+ SF 0,9% (\d+) ML EV EM BIC A (\d+) ML\/H/).slice(1).map(Number);
+    verificar(vol+sf===250&&5*vaz/(vol+sf)===1,"magnésio na bomba",[k,x[2]]);
+  }
+  const orais=apresentacao("A132").rx.opc;
+  verificar(orais.length===2&&[15,30].every((n,j)=>orais[j][1].includes(n+" mL por via oral 1 vez ao dia")),"lactulose",orais);
+  for(const c of ["P093","A051","P137","A271","P138","A268"]){
+    const m=apresentacao(c);
+    verificar(m.restricaoBula&&/gesta|gravidez/i.test(m.restricaoBula),"alerta de bula",c);
+  }
 });
 grupo("transicao",()=>{
   for(const [codigo,kgFinal,primeiroAcima,mesFinal,ap] of [
@@ -224,6 +283,34 @@ grupo("insulina",()=>{
   verificar(!linhasPS(m,78,0).length&&!correcaoSC.conf,"reaproveitou verificação após mudança do caso");
   limparPaciente();
   verificar(!Object.keys(correcaoSC).length,"novo caso herdou insulina");
+});
+grupo("gotejadores",()=>{
+  casoClinico("adu",70,480);
+  const ch=k=>chaveRx(ADULTO[119],k);
+  for (const k of [0,1,2]){
+    const m=apresentacao("A120",k),ps=linhasPS(m,70,k);
+    if(k===1) {
+      verificar(!m.rx?.nome&&!ps.length&&m.somenteReferencia&&/21 gotas/.test(m.apres),"21 gotas/mL",ps);
+      continue;
+    }
+    verificar(ps.length===1&&!ps[0].includes("53 GOTAS")&&ps[0].includes(k===2?"50 GOTAS":"1 CP"),"conduta unitária",ps);
+    selecionados[ch(k)]=true;
+    for(const w of [null,30,49.9,50,59,59.9,59.99,60,60.01,61,70,90,100,300]){
+      const erros=[],rx=partesReceita(w,480,erros).map(p=>p.texto).join("\n");
+      const d=k===2?50*4/20:10,ok=w!==null&&3*d<=Math.min(30,w*0.5);
+      verificar(ok?(!erros.length&&rx.includes(k===2?"50 gotas (10 mg)":"1 comprimido")&&rx.includes(k===2?"10 minutos":"30 minutos")&&rx.includes("3 doses em 24 horas")&&(!k||rx.includes("20 gotas/mL"))):erros.length>0&&!rx.includes("Tomar "),"limite de 0,5 mg/kg/dia",[w,k,erros,rx]);
+    }
+    delete selecionados[ch(k)];
+  }
+  for(const codigo of ["A102","A110"]){
+    const m0=ADULTO[+codigo.slice(1)-1];
+    (m0.aps||[m0]).forEach((_,j)=>{
+      const m=apresentacao(codigo,j),c=chaveRx(m0,j);
+      if(!m.rx?.nome)return;
+      opSel[c]=0;
+      verificar(/50 kg/.test(motivoReceita(m,false,49.9,480,c))&&!motivoReceita(m,false,50,480,c),"baixo peso",c);
+    });
+  }
 });
 grupo("seringa",()=>{
   casoClinico("ped",20,72);

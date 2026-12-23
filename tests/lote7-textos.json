@@ -12,7 +12,7 @@
   },
   "Cefotaxima": {
    "ind": "Meningite bacteriana, sepse, pneumonia e infecção intra-abdominal por germe sensível; alternativa à ceftriaxona.",
-   "obs": "Para a marca Cetazima, 1 g com 4 mL de água para injetáveis ou 500 mg com 2 mL. IV direta em 3–5 min, nunca em bólus rápido pelo risco de arritmia. Infusão curta de 2 g em 40 mL por 20 min. IM profunda, até 4 mL por local. Acima de 2 g/dia preferir IV, acima de 4 g/dia IV obrigatória. Na bula consultada, reduzir manutenção à metade se depuração < 10 mL/min. Não misturar com aminoglicosídeo nem bicarbonato. Para sepse, o HC-UFTM inclui esquema hospitalar de 2 g a cada 8 h. Conferir o foco e a suscetibilidade.",
+   "obs": "Para a marca Cetazima, 1 g com 4 mL de água para injetáveis ou 500 mg com 2 mL. IV direta em 3–5 min, nunca em bólus rápido pelo risco de arritmia. Infusão curta de 2 g em 40 mL por 20 min. IM profunda, até 4 mL por local. Acima de 2 g/dia preferir IV, acima de 4 g/dia IV obrigatória. Na bula consultada, reduzir manutenção à metade se depuração < 10 mL/min. Não misturar com aminoglicosídeo nem bicarbonato. Para sepse, o HC-UFTM inclui esquema hospitalar de 2 g a cada 8 h. Conferir o foco e a suscetibilidade. A bula de Cetazima contraindica o uso na hipersensibilidade a cefalosporinas ou penicilinas. Conferir o tipo de reação e o produto.",
    "fonte": "Bula profissional Cetazima, Fresenius Kabi. HC-UFTM.",
    "nv": "",
    "apresPai": "Cetazima 1 g ou 500 mg, pó e diluente",
@@ -42,7 +42,7 @@
   },
   "Ertapenem": {
    "ind": "Infecção intra-abdominal complicada, infecção urinária complicada e pielonefrite, pé diabético e pele complicada, pneumonia comunitária, infecção pélvica aguda.",
-   "obs": "Especificar o produto. Para o genérico Haller IV, reconstituir 1 g com 10 mL de água para injetáveis ou SF. Retirar 10 mL de uma bolsa de 50 mL de SF antes de transferir a solução para ela. Infundir em pelo menos 30 min. Não usar solução com glicose. IM profunda apenas com diluente compatível, 3,2 mL de lidocaína 1% sem vasoconstritor neste esquema, nunca IV. Excluir alergia e contraindicações à lidocaína. Ajustar na insuficiência renal e hemodiálise. O rótulo americano prevê até 14 dias IV ou 7 dias IM. Evitar com valproato. Considerar risco de convulsão. Não cobre Pseudomonas.",
+   "obs": "Especificar o produto. Para o genérico Haller IV, reconstituir 1 g com 10 mL de água para injetáveis ou SF. Retirar 10 mL de uma bolsa de 50 mL de SF antes de transferir a solução para ela. Infundir em pelo menos 30 min. Não usar solução com glicose. IM profunda apenas com diluente compatível, 3,2 mL de lidocaína 1% sem vasoconstritor neste esquema, nunca IV. Não usar o preparo IM com lidocaína em choque, bloqueio cardíaco grave ou alergia a anestésicos locais do tipo amida. Ajustar na insuficiência renal e hemodiálise. O rótulo americano prevê até 14 dias IV ou 7 dias IM. Evitar com valproato. Considerar risco de convulsão. Não cobre Pseudomonas.",
    "fonte": "Ertapeném Haller, bula profissional. SES-DF. INVANZ, DailyMed.",
    "nv": "",
    "apresPai": "Frasco-ampola 1 g (pó)",
@@ -92,7 +92,7 @@
   },
   "Sulfametoxazol + trimetoprima injetável": {
    "ind": "Pneumocistose moderada a grave; infecção urinária grave e shigelose por germe sensível, quando não há via oral.",
-   "obs": "Bac-Sulfitrin IV. Em SG 5%, usar 5 mL em 125 mL, 10 mL em 250 mL ou 15 mL em 500 mL conforme bula, em geral em 30–60 min e nunca acima de 90 min. Usar em até 6 h. Restrição hídrica, 5 mL em 75 mL e usar em até 2 h. Não injetar sem diluir, não misturar e descartar se turvar ou cristalizar. Depuração 15–30 mL/min, metade do padrão. Abaixo de 15 mL/min, bula desaconselha. Na pneumocistose e diálise, individualizar com infectologia. Monitorar potássio, creatinina e hemograma.",
+   "obs": "Bac-Sulfitrin IV. Em SG 5%, usar 5 mL em 125 mL, 10 mL em 250 mL ou 15 mL em 500 mL conforme bula, em geral em 30–60 min e nunca acima de 90 min. Usar em até 6 h. Restrição hídrica, 5 mL em 75 mL e usar em até 2 h. Não injetar sem diluir, não misturar e descartar se turvar ou cristalizar. Depuração 15–30 mL/min, metade do padrão. Abaixo de 15 mL/min, bula desaconselha. Na pneumocistose e diálise, individualizar com infectologia. Monitorar potássio, creatinina e hemograma. Contraindicado em alergia a sulfonamidas ou trimetoprima, lesão hepática grave, insuficiência renal grave sem monitorização regular da concentração plasmática e com dofetilida.",
    "fonte": "Bac-Sulfitrin, bula profissional. Ministério da Saúde, PCDT HIV módulo 2. NIH. DailyMed.",
    "nv": "Preparo e limite de dose dependem da indicação, função renal e volume tolerável. Sem linha automática para evitar extrapolar esquemas.",
    "apresPai": "Ampola de 5 mL com 400 mg + 80 mg (80 mg/mL + 16 mg/mL)",

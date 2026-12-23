@@ -1168,3 +1168,36 @@ caso("preparo","levetiracetam em lactente, volume e graduação da seringa",asyn
   await p.fill("#peso","6");ok(!await p.isChecked(".medidaOral input")&&!/35 MG/i.test(await p.inputValue("#rxTexto")),"trouxe confirmação anterior");
   await p.fill("#peso","5");ok(!await p.isChecked(".medidaOral input"),"reutilizou confirmação");
 },390);
+
+caso("reperfusao","tenecteplase, escolher o esquema aos 75 anos e redefinir se mudar peso ou idade",async({p,ok,abrir,botao,ficha})=>{
+  const nome="Tenecteplase — IAM com supra",seletor="#det select.ps",linha="#det .pslinha";
+  await abrir(nome,"adu",85,900);
+  ok(await p.inputValue(seletor)==="-1"&&await botao("+ Conduta").isDisabled()&&!await p.isVisible(linha),"pré-seleção no limiar");
+  await p.selectOption(seletor,"1");
+  ok(/22,5 MG \(4,5 ML\).*MEIA DOSE/.test(await p.innerText(linha)),await p.innerText(linha));
+  await p.fill("#peso","90");ok(await p.inputValue(seletor)==="-1"&&await botao("+ Conduta").isDisabled(),"mudou peso");
+  await p.selectOption(seletor,"0");ok(/50 MG \(10 ML\).*INTEGRAL/.test(await p.innerText(linha)),"dose total");
+  await p.evaluate(()=>editarPerfil());await p.fill("#anosCaso","901");ok(await p.inputValue(seletor)==="-1"&&await botao("+ Conduta").isDisabled(),"mudou idade");
+  await p.evaluate(()=>editarPerfil());await p.fill("#anosCaso","899");ok(!await p.locator(seletor).count()&&/50 MG/.test(await p.innerText(linha)),"antes do corte");
+  await p.evaluate(()=>editarPerfil());await p.fill("#anosCaso","900");await p.selectOption(seletor,"1");await botao("+ Conduta").click();
+  await ficha();await p.fill("#f-busca-med","Tenecteplase");
+  ok(!await p.locator("#f-res button").filter({hasText:/INTEGRAL|MEIA DOSE/i}).count()&&/Conferir protocolo/.test(await p.innerText("#f-res")),"atalho da Ficha");
+  ok(await p.evaluate(()=>ficha.planos.length===1&&ficha.planos[0].linha.includes("25 MG (5 ML)")),"não registrou a escolha");
+},390);
+
+caso("reperfusao","troca de fibrinolítico, repetição de bólus e continuidade da infusão",async({p,ok,abrir,botao,ficha})=>{
+  const iam="Alteplase — IAM com supra",tnk="Tenecteplase — IAM com supra";
+  await abrir(iam,"adu",70,600);await botao("+ Conduta").click();
+  await abrir(tnk,"adu",70,600);await botao("+ Conduta").click();
+  ok(await p.isVisible("#conflitoEsquema")&&await p.evaluate(()=>ficha.planos.length===1),"duas drogas simultâneas");
+  await p.getByRole("button",{name:"Cancelar"}).click();
+  await ficha();await p.locator("[data-acao=realizado]").first().click();await p.click("#confirmarAcao");
+  for(const n of [iam,tnk,"Estreptoquinase — IAM com supra","Alteplase — TEP","Alteplase — AVC isquêmico"]){
+    await abrir(n,"adu",70,600);await botao("+ Conduta").click();
+    ok(await p.isVisible("#conflitoEsquema")&&/Já consta administração/.test(await p.innerText("#conflitoEsquema")),n);
+    await p.getByRole("button",{name:"Cancelar"}).click();
+    ok(await p.evaluate(()=>!ficha.planos.length&&ficha.eventos.length===1),"inserção duplicada");
+  }
+  await abrir(iam,"adu",70,600);await p.selectOption("#det select.ps","1");await botao("+ Conduta").click();
+  ok(!await p.locator("dialog").count()&&await p.evaluate(()=>ficha.planos.length===1&&ficha.planos[0].etapa.n===2&&!validarPlano(ficha.planos[0])),"etapa seguinte");
+});
