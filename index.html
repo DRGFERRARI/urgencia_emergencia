@@ -889,12 +889,19 @@ const vancoDose = (w, a, b, max) => { let d = Math.ceil(a * w / 250 - 1e-9) * 25
 const vancoKg = (d, w, a, max) => { const k = d / w;
   return k >= a - 1e-9 ? fmt(k) + " mg/kg" : fmt(Math.floor(k * 10) / 10) + " mg/kg: " + (d >= max ? "teto de " + fmt(max) + " mg por dose" : "abaixo de " + a + " mg/kg pelo arredondamento a 250 mg"); };
 /* Sulfato ferroso em gotas: 25 mg de ferro elementar por mL e 25 gotas por mL (bula FURP), ou seja, 1 gota = 1 mg de ferro.
-   ferroGt(a) ou ferroGt(a, b): a dose (ou a faixa) em mg de ferro e em gotas, arredondada à gota. */
-const ferroGt = (a, b) => { const x = Math.max(1, Math.round(a)), y = b == null ? x : Math.max(1, Math.round(b));
-  return x === y ? x + " mg = " + x + " gota" + (x > 1 ? "s" : "") : x + " a " + y + " mg = " + x + " a " + y + " gotas"; };
-/* Macrogol 3350: envelopes de 7 g (6,5625 g de macrogol) para 0,4 g/kg/dia, de 1 a 4 (4 de 7 g = 2 de 14 g, o teto da bula).
-   Devolve 0 quando 1 envelope passaria de 0,8 g/kg/dia (abaixo de 8,2 kg): não há dose segura com esta apresentação. */
-const macrogolEnv = w => 6.5625 / w > 0.8 ? 0 : Math.min(4, Math.max(1, Math.round(0.4 * w / 6.5625)));
+   Interseção das faixas terapêuticas do PCDT e da tabela etária FURP, em gotas inteiras. */
+function ferroTratamento(w,i) {
+  if(!w || i==null)return {erro:"Informar peso e idade para conferir a dose."};
+  if(i<1||i>=144)return {erro:"Individualizar o esquema no recém-nascido ou adolescente. Sem extrapolar a receita infantil."};
+  if(3*w>60)return {erro:"O teto pediátrico de 60 mg/dia fica abaixo de 3 mg/kg/dia neste peso. Individualizar a reposição."};
+  const [a,b]=i<7?[3,15]:i<12?[10,30]:i===12?[20,30]:i<48?[20,40]:i<84?[30,60]:i<132?[40,80]:[40,60];
+  const lo=Math.max(a,Math.ceil(3*w-1e-8)),hi=Math.min(60,b,Math.floor(6*w+1e-8));
+  if(i>=132||lo>hi)return {erro:"A faixa por kg, a idade e a tabela FURP não definem uma dose comum segura. Rever individualmente."};
+  return {lo,hi};
+}
+/* Menor número inteiro da apresentação confirmada que atende à manutenção
+   de 0,4–0,8 g/kg/dia e ao esquema inicial de bula de 1–2 envelopes. */
+const macrogolEnv=w=>[1,2].find(n=>n*13.125>=.4*w-1e-9 && n*13.125<=.8*w+1e-9)||0;
 /* ---------- Infusão contínua na Pediatria (lote 9) ----------
    infPed({ un, ini: [a, b], faixa: [a, b] (opcional), sol, ps, pre, pos }) devolve { fn, psInf }.
    `sol` (objeto ou função do peso) = { prep: texto do preparo, ps: o mesmo para a linha de conduta, conc: concentração na unidade de massa de `un` por mL, vol: volume preparado em mL }.
@@ -967,7 +974,21 @@ const D7 = [[7, "7 dias"], [10, "10 dias — faringite estreptocócica, 12/12 h"
 const tetoDipirona = w => w < 9 ? 125 : w < 16 ? 250 : w < 24 ? 375 : w < 31 ? 500 : w < 46 ? 750 : w < 54 ? 875 : 1000;
 
 /* Racecadotrila em sachês, pelas faixas de peso da bula; o sachê de 30 mg é contraindicado em menores de 3 anos. */
-const doseRace = (w, i) => w < 9 ? "1 sachê de 10 mg" : w < 14 || (i != null && i < 36) ? "2 sachês de 10 mg" : w <= 27 ? "1 sachê de 30 mg" : "2 sachês de 30 mg";
+function granuladoRace(w,i) {
+  if(i==null||w==null)return {erro:"Informar idade e peso."};
+  if(i<3||i>=180)return {erro:"Fora da faixa do modelo pediátrico de 3 meses a 14 anos. Não extrapolar a cápsula de adulto."};
+  if((w>13&&w<14)||(i<36&&w>=14))return {erro:"A tabela não cobre esta combinação de peso, idade e apresentação sem extrapolação. Priorizar reidratação."};
+  const mg=w<9?10:w<=13?20:w<=27?30:60;
+  if(mg*3>6*w+1e-9)return {erro:"A faixa de sachês somaria "+(3*mg)+" mg/dia e ultrapassaria o limite aproximado de 6 mg/kg/dia ("+fmtPeso(6*w)+" mg). Não gerar dose."};
+  return {mg, texto:mg===10?"1 sachê de 10 mg":mg===20?"2 sachês de 10 mg":mg===30?"1 sachê de 30 mg":"2 sachês de 30 mg"};
+}
+const doseRace = (w,i)=>granuladoRace(w,i).texto || "[conferir apresentação, idade, peso e teto diário]";
+function gotasBuscopan(w,i) {
+  if(i==null||i<12||!w)return null;
+  if(i>=84)return 20;
+  const g=Math.min(20,Math.floor(w+1e-9));
+  return g>=10&&g*.5>=w*.3-1e-9?g:null;
+}
 /* Lamotrigina na Pediatria (bula Lamictal dispersível, Tabela 3): [regime, mg/kg/dia nas semanas 1 e 2, nas semanas 3 e 4, [manutenção mín., máx. em mg/kg/dia, teto em mg/dia], tomadas,
    teto das semanas 1–2 e 3–4 = dose do adulto na mesma fase (mg/dia)]. O comprimido não pode ser partido: a dose arredonda para baixo, para comprimidos inteiros de 5 mg por tomada. */
 function inicioCarbamazepina(w,i) {
@@ -2070,59 +2091,56 @@ const MEDS = [
     },
     psOral:(w,i)=>{const r=tratamentoInfluenzaPed(w,i);return r.erro?[]:["Oseltamivir "+r.dose+" VO de 12/12 h por 5 dias"+(r.volume?". Usar "+r.volume+" por tomada da mistura de 75 mg em 5 mL de água (15 mg/mL), desprezar sobra":"")];},
     rx:{nome:"Fosfato de oseltamivir, cápsula",txt:(w,i)=>{const r=tratamentoInfluenzaPed(w,i);return r.erro?"["+r.erro+"]":r.modo;}} },
-  { cat: "Outros", nome: "Lactulose", via: "VO", apres: "Xarope 667 mg/mL",
+  { cat: "Outros", nome: "Lactulose", exigirIdade: true, via: "VO", condicaoPed:(w,i)=>i!=null&&i<8?"Lactente até 7 meses. Verificar causas orgânicas e individualizar. Não aplicar a dose fixa de 5 mL sem revisão pelo peso.":"", apres: "Xarope 667 mg/mL",
     fn: (w, i) => {
       const fx = [["< 1 ano", "5 mL/dia"], ["1–5 anos", "5–10 mL/dia"], ["6–12 anos", "10–15 mL/dia"], ["> 12 anos", "15–30 mL/dia"]];
       if (i == null) return fx;
-      return [["Dose", fx[i < 12 ? 0 : i < 72 ? 1 : i < 144 ? 2 : 3][1]], ["Frequência", "1x/dia (ou em 2 tomadas)"]];
+      return [["Dose", fx[i < 12 ? 0 : i < 72 ? 1 : i < 156 ? 2 : 3][1]], ["Frequência", "total diário, em 1 ou 2 tomadas. No modelo uma vez ao dia"]];
     },
-    obs: "Constipação: dose de bula por idade, ajustada até obter fezes pastosas. Pode causar flatulência e cólicas.",
-    fonte: "Bula Duphalac (Abbott, profissional); RENAME 2024.",
+    obs: "Xarope de 667 mg/mL. A bula cita 5 mL/dia nos lactentes. Na diretriz internacional de 2026, 1 a 7 meses têm faixa específica de 350–700 mg/kg/dia. Nessa faixa não automatizar. A SBP considera lactulose alternativa ao PEG e descreve 1–3 mL/kg/dia. O modelo segue as faixas etárias de bula, começando no limite inferior. Não somar os esquemas. Contraindicada na obstrução intestinal e em intolerâncias aos açúcares da formulação. Pode causar cólicas e flatulência.",
+    fonte: "Duphalac e Lactulona. SBP, constipação. ESPGHAN e NASPGHAN, 2026.",
     rx: { nome: "Lactulose 667 mg/mL, xarope",
-      txt: (w, i) => "Dar " + (i == null ? "[5 mL se < 6 anos | 10 mL se 6–12 anos | 15 mL se > 12 anos]" : i < 72 ? "5 mL" : i < 144 ? "10 mL" : "15 mL") +
-        " por via oral 1 vez ao dia. Ajustar a dose até obter fezes pastosas." } },
-  { cat: "Outros", nome: "Sulfato ferroso gotas", via: "VO", apres: "Solução oral com 25 mg de ferro elementar por mL (125 mg/mL de sulfato ferroso; 1 gota = 1 mg de ferro)",
-    obs: "As doses são em ferro elementar. Tratamento da anemia ferropriva: 3 a 6 mg/kg/dia, em dose única ou fracionada, por 3 a 6 meses; hemograma em 30 a 45 dias (a hemoglobina deve subir 1 g/dL ou mais). O Ministério da Saúde limita a 60 mg/dia na criança (PCDT de 2014): acima de 20 kg o teto deixa a dose abaixo de 3 mg/kg/dia; a partir de 12 anos, usar a dose de adulto (comprimido de 40 mg de ferro, ver o modo Adulto). Profilaxia (SBP 2026 e Ministério da Saúde): a termo e com peso adequado, 10 a 12,5 mg/dia em dois ciclos de 3 meses, iniciados aos 6 e aos 12 meses, com 3 meses de pausa entre eles (quem recebe leite de vaca pode precisar começar aos 4 meses); prematuro ou baixo peso, 2 mg/kg/dia (peso ao nascer de 1.500 a 2.500 g), 3 mg/kg/dia (1.000 a 1.500 g) ou 4 mg/kg/dia (menos de 1.000 g) do 30º dia até 12 meses, e 1 mg/kg/dia dos 12 aos 24 meses. Diluir em água ou suco e dar com canudo ou colher no fundo da boca (mancha os dentes); absorve melhor com o estômago vazio, mas pode ser dado com alimento se houver náusea. Fezes escuras são esperadas. Separar 2 horas de outros medicamentos. A intoxicação por ferro pode ser fatal: guardar fora do alcance. Outros sais (ferripolimaltose: Noripurum, Endofer) têm outra concentração: calcular pelo ferro elementar.",
-    fonte: "SBP, Recomendações para o tratamento e prevenção da deficiência de ferro e anemia ferropriva em lactentes (2026); Ministério da Saúde, Caderno dos Programas Nacionais de Suplementação de Micronutrientes (2022); bula FURP-Sulfato Ferroso (cópia em agregador); SES-SP, memento do sulfato ferroso; RENAME 2024.",
-    nv: "Gotas por mL de outros fabricantes (a conta usa 25 gotas/mL, da bula FURP: conferir no frasco); teto de 60 mg/dia lido em memento da SES-SP e no PCDT de 2014 por transcrição automática do PDF, sem conferência visual.",
+      txt: (w, i) => "Dar " + (i == null ? "[5 mL se < 6 anos | 10 mL se 6–12 anos | 15 mL se > 12 anos]" : i < 72 ? "5 mL" : i < 156 ? "10 mL" : "15 mL") +
+        " por via oral 1 vez ao dia. Se as fezes ficarem líquidas ou não houver melhora, solicitar reavaliação." } },
+  { cat: "Outros", nome: "Sulfato ferroso gotas", semPS: true, exigirIdade: true, via: "VO", apres: "FURP 25 mg/mL de ferro elementar. 25 gotas/mL na vertical. Confirmar 1 mg de ferro por gota.",
+    obs: "FURP solução com 124,45 mg/mL de sulfato ferroso heptaidratado, equivalentes a 25 mg/mL de ferro elementar. Usar apenas gotejador de 1 mg de ferro por gota. Outros produtos podem diferir. Não somar tratamento e prevenção. Para tratar, 3–6 mg/kg/dia, até 60 mg/dia pelo PCDT. O cálculo respeita também a faixa terapêutica por idade da bula. Para prevenir, adotam-se SBP e PNSF 2026, que diferem da tabela profilática do fabricante. Não duplicar com NutriSUS. Considerar a oferta da fórmula infantil. Em uso de leite de vaca, avaliar antecipação aos 4 meses conforme MS. Diluir em água. Fezes escuras são esperadas. A intoxicação pode ser fatal. Manter fora do alcance das crianças.",
+    fonte: "FURP-Sulfato Ferroso. MS, PCDT de anemia por deficiência de ferro e PNSF 2026. SBP 2026.",
+
     rx: {},
     aps: [
-      { rot: "Tratamento da anemia (3–6 mg/kg/dia)",
-        fn: (w, i) => { const a = Math.min(3 * w, 60), b = Math.min(6 * w, 60), teto = 6 * w > 60 ? " (teto de 60 mg/dia)" : "";
-          return [["Dose (3–6 mg/kg/dia)", ferroGt(a, b) + " por dia" + teto],
-                  ["Frequência", "1x/dia (ou em 2 tomadas), por 3 a 6 meses"]]
-            .concat(adol(i) ? [["A partir de 12 anos", "usar a dose de adulto (comprimido de 40 mg de ferro): ver Sulfato ferroso no modo Adulto"]] : []); },
-        rx: { nome: "Sulfato ferroso 125 mg/mL (25 mg/mL de ferro elementar), solução oral (gotas)",
-          txt: (w, i) => { const n = Math.round(Math.min(3 * w, 60));
-            return "Dar " + n + " gotas" + (n >= 25 ? " (cerca de " + fmt(n / 25) + " mL)" : "") + " por via oral 1 vez ao dia, diluídas em água ou suco, de preferência com o estômago vazio, por 3 meses. [conferir no frasco: 1 gota = 1 mg de ferro; hemograma em 30 a 45 dias]" +
-              (adol(i) ? " [a partir de 12 anos: preferir a dose de adulto, em comprimido]" : ""); } } },
-      { rot: "Profilaxia (até 24 meses)",
-        fn: (w, i) => {
-          const termo = ["A termo, peso adequado", "10 a 12,5 mg/dia = 10 a 12 gotas, 1x/dia, em ciclos de 3 meses aos 6 e aos 12 meses"];
-          const alto = i == null && w > 15 ? "sem idade informada e peso acima do esperado até 24 meses: informe a idade" : "";   /* sem isso, 60 kg sem idade daria 120 a 240 gotas; com idade, vale o peso atual */
-          const prem1 = ["Prematuro ou baixo peso, até 12 meses (2–4 mg/kg/dia)", alto || ferroGt(2 * w, 4 * w) + " por dia, conforme o peso ao nascer"];
-          const prem2 = ["Prematuro ou baixo peso, 12–24 meses (1 mg/kg/dia)", alto || ferroGt(w) + " por dia"];
-          if (i == null) return [termo, prem1, prem2];
-          if (i >= 24) return [["Dose", "a profilaxia vai até 24 meses"]];
-          if (i < 1) return [["Dose", "prematuro ou baixo peso: iniciar aos 30 dias de vida; a termo: aos 6 meses"]];
-          if (i < 6) return [["A termo, peso adequado", "iniciar aos 6 meses"], prem1];
-          return i < 12 ? [termo, prem1] : [termo, prem2];
-        },
-        rx: { nome: "Sulfato ferroso 125 mg/mL (25 mg/mL de ferro elementar), solução oral (gotas)",
-          txt: (w, i) => i != null && i >= 24 ? "[a profilaxia com ferro vai até 24 meses]" : i != null && i < 6 ? "[a termo: iniciar aos 6 meses; prematuro ou baixo peso: dose por kg, ver o cartão]" :
-            "Dar 10 gotas por via oral 1 vez ao dia, diluídas em água ou suco, por 3 meses. [conferir no frasco: 1 gota = 1 mg de ferro; criança a termo: ciclos aos 6 e aos 12 meses]" } },
+      { rot: "Tratamento · anemia ferropriva confirmada",
+        condicaoPed:(w,i)=>ferroTratamento(w,i).erro||"",
+        fn:(w,i)=>{
+          const {lo,hi,erro}=ferroTratamento(w,i);
+          if(erro)return [["Conferir",erro]];
+          return [["Ferro elementar por dia",(lo===hi?lo:lo+" a "+hi)+" mg (1 gota por mg). VO 1×/dia ou fracionado"],
+                  ["Início do modelo",lo+" gotas = "+lo+" mg/dia ("+valorDose(lo/25)+" mL). Teto de 60 mg/dia"],
+                  ["Controle","Hemograma em 30–45 dias. Espera-se aumento de Hb ≥1 g/dL. Rever se resposta insuficiente. Em geral 3–6 meses, até corrigir Hb e estoques"]]; },
+        escolhaRx:"Confirme anemia ferropriva e gotejador de 1 mg de ferro por gota",
+        rx: { nome:"Sulfato ferroso, solução oral 25 mg/mL de ferro elementar (1 mg/gota)",alvos:[[1,"Tratamento · anemia confirmada e 1 mg de ferro/gota"]],
+          txt:(w,i)=>{const {lo:n,erro}=ferroTratamento(w,i);return erro?"["+erro+"]":"Com o frasco na vertical, dar "+n+" gotas ("+n+" mg de ferro) diluídas em água por via oral 1 vez ao dia, de preferência em jejum. Reavaliar com hemograma em 30 a 45 dias para ajustar e definir a duração. Não somar ao ferro da prevenção. Manter fora do alcance de crianças.";} } },
+      { rot: "Prevenção · a termo, peso adequado",
+        condicaoPed:(w,i)=>i<6||i>=24?"PNSF de rotina dos 6 aos 23 meses. Individualizar fora desse período.":i>21?"Restam menos de 3 meses antes de completar 24 meses. Conferir o histórico dos ciclos e individualizar.":"",
+        fn:()=>[["PNSF e SBP","10–12,5 mg de ferro por dia. Com 1 mg/gota, 10–12 gotas inteiras 1×/dia"],
+                ["Ciclos","2 ciclos de 3 meses com 3 meses de intervalo. Inícios preferenciais aos 6 e 12 meses. Conferir o ciclo anterior antes de prescrever."]],
+        escolhaRx:"Confirme termo, peso adequado ao nascer, ciclo devido, sem outra suplementação e 1 mg/gota",
+        rx: { nome:"Sulfato ferroso, solução oral 25 mg/mL de ferro elementar (1 mg/gota)",alvos:[[1,"Ciclo devido · nascido a termo, peso adequado, sem NutriSUS, 1 mg/gota"]],
+          txt:()=>"Dar 10 gotas (10 mg de ferro) por via oral 1 vez ao dia, diluídas em água, por 3 meses. Manter o frasco na vertical. Não repetir o ciclo sem reavaliação. Guardar fora do alcance das crianças." } },
+      { rot:"Prevenção · prematuridade ou baixo peso ao nascer",
+        somenteReferencia:"Dos 30 dias até completar 12 meses, escolher pelo peso ao nascer e calcular pelo peso atual. Abaixo de 1.000 g, 4 mg/kg/dia. De 1.000 a menos de 1.500 g, 3 mg/kg/dia. Acima de 1.500 g até 2.500 g, 2 mg/kg/dia. Em 1.500 g exatos há sobreposição na tabela da SBP. Confirmar o protocolo de seguimento, inclusive no prematuro acima de 2.500 g. Dos 12 aos 23 meses, 1 mg/kg/dia continuamente. Descontar a oferta de ferro da fórmula conforme avaliação. Sem receita automática.",
+        fn:()=>[],rx:{nome:"Sulfato ferroso · individualizar pelo peso ao nascer e pela dieta",txt:()=>"[conferir peso ao nascer, aporte e protocolo de seguimento]"} }
     ] },
-  { cat: "Outros", nome: "Macrogol 3350", via: "VO", idadeMin: 84, apres: "Pó para solução oral com eletrólitos: envelope de 14 g (13,125 g de macrogol) ou de 7 g (6,56 g)",
-    fn: (w, i) => { const g = v => fmt(Math.round(v * 10) / 10) + " g", faixa = (a, b) => (g(a) === g(b) ? g(a) : g(a) + " a " + g(b)) + "/dia";
-      const man = Math.min(0.4 * w, 26.25), n = macrogolEnv(w), td = adol(i) ? 105 : 78.75;   /* teto da desimpactação: 8 envelopes de 14 g a partir de 12 anos; 12 de 7 g antes */
-      return [["Manutenção (0,4 g/kg/dia)", g(man) + "/dia" + (n ? " ≈ " + n + " envelope" + (n > 1 ? "s" : "") + " de 7 g" + (n % 2 ? "" : " (ou " + n / 2 + " de 14 g)") : ": menos de 1 envelope de 7 g (peso baixo para esta apresentação)") + (0.4 * w > 26.25 ? " (teto da bula)" : "")],
-              ["Faixa de ajuste (0,2–0,8 g/kg/dia)", faixa(Math.min(0.2 * w, 26.25), Math.min(0.8 * w, 26.25)) + ", em 1 ou 2 tomadas; bula: até 2 envelopes de 14 g/dia"],
-              ["Desimpactação (1–1,5 g/kg/dia, no máximo 6 dias)", faixa(Math.min(w, td), Math.min(1.5 * w, td)) + (1.5 * w > td ? (adol(i) ? " (teto de 8 envelopes de 14 g/dia)" : " (teto de 12 envelopes de 7 g/dia antes dos 12 anos)") : "")]]; },
-    obs: "Laxante osmótico para a constipação funcional. A bula brasileira (Muvinlax) vale a partir de 7 anos e traz 1 a 2 envelopes de 14 g por dia; as doses por kg e a desimpactação vêm da diretriz ESPGHAN/NASPGHAN de 2014, citada em revisão de 2023, e a desimpactação está fora da bula. Dissolver cada envelope de 14 g em 125 mL de água (o de 7 g em cerca de 60 mL) e tomar na hora; o efeito leva 1 a 2 dias. Ajustar a dose até obter fezes pastosas todos os dias. Contraindicado na obstrução ou perfuração intestinal, na doença inflamatória intestinal grave em atividade, na colite tóxica e na dor abdominal sem causa definida. Desimpactação: a diretriz usa 1–1,5 g/kg/dia por no máximo 6 dias; parar assim que desimpactar. Os tetos por dia vêm das bulas europeias, que têm esquema próprio: de 5 a 11 anos, 4, 6, 8, 10 e 12 envelopes de 7 g em dias seguidos (teto de 12 = 78,75 g de macrogol), divididos ao longo de 12 horas, podendo ir até o 7º dia; a partir de 12 anos, 8 envelopes de 14 g por dia, tomados em 6 horas, em geral por até 3 dias. A bula pediátrica (5 a 11 anos) não recomenda a desimpactação na criança com doença cardíaca ou renal; a partir de 12 anos, no cardiopata, não passar de 2 envelopes de 14 g por hora.",
-    fonte: "Bula Muvinlax (Libbs, cópia em agregador); de Geus e cols., Paediatr Drugs 2023;25:343 (revisão do tratamento da constipação funcional); bulas europeias Movicol e Movicol Paediatric Plain (SmPC). Não consta na RENAME 2024.",
-    nv: "Bula do envelope de 7 g (volume de água e idade mínima: usados os do envelope de 14 g, em proporção); sem idade informada, a desimpactação usa o teto de menores de 12 anos; texto original da diretriz ESPGHAN/NASPGHAN.",
-    rx: { nome: "Macrogol 3350 com eletrólitos, pó para solução oral — envelope de 7 g",
-      txt: w => { const n = macrogolEnv(w); if (!n) return "[peso baixo para o envelope de 7 g: até 8,2 kg, 1 envelope passa de 0,8 g/kg/dia]"; return "Dissolver " + n + " envelope" + (n > 1 ? "s" : "") + " de 7 g em água (cerca de 60 mL para cada envelope) e tomar por via oral 1 vez ao dia, logo após o preparo. Ajustar a dose até obter fezes pastosas todos os dias. [2 envelopes de 7 g = 1 de 14 g]"; } } },
+  { cat: "Outros", nome: "Macrogol 3350", escolhaRx: "Confirmar manutenção, não desimpactação", kg: true, exigirIdade: true, via: "VO", idadeMin: 84, apres: "Muvinlax com eletrólitos, envelope de 14 g contendo 13,125 g de macrogol 3350",
+    condicaoPed:w=>w&&!macrogolEnv(w)?"Nenhum esquema inicial de 1–2 envelopes inteiros de 14 g cabe na faixa de manutenção adotada neste peso. Individualizar a formulação.":"",
+    fn:w=>{
+      const n=macrogolEnv(w);
+      return [["Dose","1 envelope de 14 g (13,125 g de PEG) dissolvido em 125 mL de água"],["Frequência",n===2?"12/12 h · manutenção":"1x/dia · manutenção"],["Total diário",valorDose(13.125*n)+" g de PEG ("+fmtPeso(13.125*n/w)+" g/kg/dia)"]];
+    },
+    obs: "Constipação funcional. A indicação da bula começa aos 7 anos. Excluir obstrução antes de tratar. Em manutenção a SBP cita 0,2–0,8 g/kg/dia e a diretriz internacional de 2026, 0,4–0,8 g/kg/dia. O modelo exige que 1 ou 2 envelopes inteiros por dia atendam a ambas. Ajustar com pediatria. Para desimpactação, a SBP cita 1–1,5 g/kg/dia de PEG por 3 dias ou até esvaziar. A referência internacional limita a 6 dias. Confirmar fecaloma e supervisionar, sem converter automaticamente em envelopes. Não usar preparo de cólon de adulto.",
+    fonte: "Libbs, Muvinlax de 14 g. SBP. ESPGHAN e NASPGHAN, 2026.",
+    nv: "Não confirmei a bula brasileira do envelope de 7 g. Não aplicar a ele o volume do envelope de 14 g nem extrapolar por proporção.",
+    rx: { nome:"Macrogol 3350 com eletrólitos, envelope de 14 g (13,125 g de macrogol)", alvos:[[1,"Manutenção com a formulação confirmada de 14 g"]],
+      txt:w=>"Dissolver todo o conteúdo de 1 envelope de 14 g em 125 mL de água. Mexer e tomar em seguida por via oral "+(macrogolEnv(w)===2?"de 12 em 12 horas":"1 vez ao dia")+". Manter até reavaliação. Não usar este esquema para preparo de exame." } },
   /* ---------- Lote 10 (21/12/2026): aciclovir oral e secnidazol ---------- */
   { cat: "Outros", nome: "Aciclovir — varicela", exigirIdade: true, oralAtb: true, precisa: true, estrita: true, via: "VO", idadeMin: 24,
     modo: "dia", min: 80, max: 80, div: 4, maxDose: 800, freq: "6/6 h por 5 dias",
@@ -2200,43 +2218,34 @@ const MEDS = [
     fonte: "Pantelmin, bula profissional. Necamin 100 mg. CDC.",
     rx: { nome: "Mebendazol 20 mg/mL, suspensão oral",
       txt: () => "Dar 5 mL por via oral de 12 em 12 horas por 3 dias." } },
-  { cat: "Outros", nome: "Racecadotrila", via: "VO", apres: "Granulado em sachês de 10 mg e de 30 mg", idadeMin: 3,
-    fn: (w, i) => {
-      const fr = ["Frequência", "8/8 h, até cessar a diarreia (máx. 7 dias)"], av = ["Atenção", "o sachê de 30 mg é contraindicado em < 3 anos"];
-      if (w < 14) return [["Dose", doseRace(w, i)], fr];
-      if (i == null) return [["≥ 3 anos", doseRace(w, 36)], ["< 3 anos", "2 sachês de 10 mg"], av, fr];
-      return i < 36 ? [["Dose", "2 sachês de 10 mg"], av, fr] : [["Dose", doseRace(w, i)], fr];
-    },
-    obs: "Diarreia aguda, sempre junto da reidratação oral: 1,5 mg/kg por tomada, 3 vezes ao dia, pelas faixas de peso da bula (menos de 9 kg, 1 sachê de 10 mg; 9 a 13 kg, 2 sachês de 10 mg; 14 a 27 kg, 1 sachê de 30 mg; mais de 27 kg, 2 sachês de 30 mg). O sachê de 10 mg é para 3 a 35 meses; o de 30 mg é contraindicado em menores de 3 anos, e por isso o menor de 3 anos com 14 kg ou mais fica com 2 sachês de 10 mg: é escolha deste app, porque a bula não traz faixa para esse caso, e a dose fica abaixo de 1,5 mg/kg. Com 14 kg ou mais e sem a idade digitada, o cartão e a receita mostram as duas opções. Antissecretor: não reduz a motilidade. Misturar o granulado em água ou em um pouco de alimento. Não usar na diarreia com sangue ou febre alta nem na diarreia por antibiótico.",
-    fonte: "Bula Tiorfan granulado (cópia em farmácia). Não consta na RENAME 2024.",
-    rx: { nome: "Racecadotrila, granulado (sachê)",
-      txt: (w, i) => "Dar " + (i == null && w >= 14 ? "[" + doseRace(w, 36) + " se ≥ 3 anos | 2 sachês de 10 mg se < 3 anos]" : doseRace(w, i)) + " por via oral de 8 em 8 horas, misturado em um pouco de água ou alimento, até cessar a diarreia (no máximo 7 dias). Manter o soro de reidratação oral." } },
-  { cat: "Outros", nome: "Escopolamina gotas", via: "VO", apres: "Butilbrometo de escopolamina 10 mg/mL (20 gotas/mL; 0,5 mg/gota)",
-    fn: (w, i) => {
-      const fx = [["Lactentes", "10 gotas (5 mg)", "8/8 h"], ["1–6 anos", "10–20 gotas (5–10 mg)", "8/8 h"], ["> 6 anos", "20–40 gotas (10–20 mg)", "3 a 5x/dia"]];
-      if (i == null) return fx.map(f => [f[0], f[1] + ", " + f[2]]);
-      const f = fx[i < 12 ? 0 : i < 84 ? 1 : 2];
-      return [["Dose", f[1]], ["Frequência", f[2]]];
-    },
-    obs: "Cólica abdominal. Dose de bula por idade. Não usar na dor abdominal a esclarecer nem na criança com diarreia aguda ou persistente. Contraindicada em megacólon, estenose mecânica do trato gastrointestinal, íleo paralítico ou obstrutivo e miastenia grave; cautela no glaucoma de ângulo fechado. A forma composta (com dipirona) tem outra concentração: esta dose vale só para a escopolamina simples.",
-    fonte: "Bula Buscopan gotas e Buscopan Pediátrico (2021). Não consta na RENAME 2024.",
+  { cat: "Outros", nome: "Racecadotrila", nv: "Não é tratamento de rotina do plano do Ministério da Saúde. Se a faixa de sachês conflitar com o teto ou a idade, reavaliar, sem fracionar por aproximação.", escolhaRx: "Confirmar exceção, hidratação e ausência de sinais de alarme", semPS: true, kg: true, exigirIdade: true, via: "VO", apres: "Granulado em sachês de 10 mg e de 30 mg", idadeMin: 3,
+    condicaoPed:(w,i)=>granuladoRace(w,i).erro||"",
+    fn:(w,i)=>{const a=granuladoRace(w,i);return [["Prioridade","Reidratação. O MS orienta não usar antidiarreicos no manejo de rotina."],["Se indicação específica",a.texto+" por tomada ("+a.mg+" mg)"],["Frequência","8/8 h. Total de "+(a.mg*3)+" mg/dia. Até cessar, máximo 7 dias"]];},
+    obs: "O Ministério da Saúde orienta não usar antidiarreicos nas doenças diarreicas agudas. Priorizar reidratação e alimentação. A SBP descreve racecadotrila como adjuvante possível, 1,5 mg/kg por tomada de 8/8 h. Se houver indicação individual, seguir a tabela de peso da bula, nunca acima de cerca de 6 mg/kg/dia. Até 7 dias ou até cessar a diarreia, o que vier primeiro. Não usar o sachê de 10 mg antes de 3 meses nem o de 30 mg antes de 3 anos. Evitar se sangue ou pus nas fezes, febre, diarreia após antibiótico, alteração renal ou hepática. IECA aumentam o risco de angioedema.",
+    fonte: "Tiorfan, bula profissional. Ministério da Saúde, manejo da diarreia. SBP 2023.",
+    rx: { nome:"Racecadotrila em sachês", alvos:[[1,"Adjuvante excepcional após avaliação, manter reidratação"]],
+      txt:(w,i)=>"Dar "+doseRace(w,i)+" por via oral de 8 em 8 horas, misturado em um pouco de água ou alimento. Parar quando a diarreia cessar, no máximo 7 dias. Manter soro de reidratação oral. Se piora, inchaço no rosto ou dificuldade para respirar, suspender e procurar urgência." } },
+  { cat: "Outros", nome: "Escopolamina gotas", nv: "A bula dá alternativas por idade e por peso. Sem dose automática no lactente ou quando não houver interseção entre as faixas.", escolhaRx: "Confirmar causa da dor, sem diarreia", kg: true, exigirIdade: true, via: "VO", apres: "Butilbrometo de escopolamina 10 mg/mL (20 gotas/mL; 0,5 mg/gota)",
+    condicaoPed:(w,i)=>i<12?"Em lactentes a dose fixa pode divergir da dose por peso. Avaliar a causa e individualizar antes de prescrever.":!gotasBuscopan(w,i)?"Não há dose inteira que atenda às faixas etária e de peso. Individualizar.":"",
+    fn:(w,i)=>{const g=gotasBuscopan(w,i);return [["Dose",g+" gotas ("+fmtPeso(g*.5)+" mg) de butilbrometo simples 10 mg/mL"],["Frequência","8/8 h se necessário"]];},
+    obs: "Cólica abdominal. Dose de bula por idade. Não usar na dor abdominal a esclarecer nem na criança com diarreia aguda ou persistente. Contraindicada em megacólon, estenose mecânica do trato gastrointestinal, íleo paralítico ou obstrutivo e miastenia grave; cautela no glaucoma de ângulo fechado. A forma composta (com dipirona) tem outra concentração: esta dose vale só para a escopolamina simples. De 1 a 6 anos, só sugerir 10–20 gotas por tomada quando também respeitados 0,3–0,5 mg/kg/dose de 8/8 h. Acima de 6 anos a bula indica 20–40 gotas, 3 a 5 vezes ao dia. O modelo usa 20 de 8/8 h. Em lactentes, não transpor automaticamente as 10 gotas da tabela etária para pesos extremos.",
+    fonte: "Buscopan simples em gotas, fabricante.",
     rx: { nome: "Butilbrometo de escopolamina 10 mg/mL, solução oral (gotas)",
-      txt: (w, i) => "Dar " + (i == null ? "[10 gotas se até 6 anos | 20 gotas se > 6 anos]" : i < 84 ? "10 gotas" : "20 gotas") + " por via oral de 8 em 8 horas, se cólica, por até 3 dias." } },
-  { cat: "Outros", nome: "Simeticona", via: "VO", apres: "Gotas 75 mg/mL (Luftal: 25 gotas/mL; Flagass: 30 gotas/mL; Mylicon: 11 a 12 gotas/mL)",
+      alvos:[[1,"Cólica sem diarreia ou sinal de alarme"]], txt:(w,i)=>"Dar "+gotasBuscopan(w,i)+" gotas da solução simples de 10 mg/mL por via oral de 8 em 8 horas, se cólica, por até 3 dias. Não usar o produto com dipirona no lugar deste. Procurar reavaliação se a dor persistir ou piorar." } },
+  { cat: "Outros", nome: "Simeticona", escolhaRx: "Confirmar marca e gotas por mL do frasco", exigirIdade: true, via: "VO",
     /* a dose em gotas muda com a marca: [marca, gotas/mL, lactente (até 2 anos), até 12 anos, acima de 12 anos, gotas da receita por faixa] */
-    fn: (w, i) => {
-      const M = [["Luftal", "25 gotas/mL", "3–5", "5–10", "13"], ["Flagass", "30 gotas/mL", "4–6", "6–12", "16"], ["Mylicon", "11 a 12 gotas/mL", "2–3", "3–5", "7"]];
-      if (i == null) return [["Lactentes", "3–5 gotas (Luftal)"], ["Até 12 anos", "5–10 gotas (Luftal)"], ["> 12 anos", "13 gotas (Luftal)"]]
-        .concat(M.slice(1).map(x => [x[0] + " (" + x[1] + ")", x[2] + " | " + x[3] + " | " + x[4] + " gotas (lactente | até 12 anos | > 12 anos)"])).concat([["Frequência", "3x/dia"]]);
-      const k = i < 24 ? 2 : i <= 144 ? 3 : 4;
-      return [["Dose", M[0][k] + " gotas (Luftal, " + M[0][1] + ")"]].concat(M.slice(1).map(x => [x[0], x[k] + " gotas (" + x[1] + ")"])).concat([["Frequência", "3x/dia"]]);
-    },
+    idadeMin:1,
+    fn:(w,i,m)=>[["Dose",m.g(i)+" gotas ("+m.rot+")"],["Frequência",m.intervalo],["Faixas de bula",m.faixasGotas]],
     tags: ["Gotas por mL variam com a marca: conferir"],
-    obs: "Excesso de gases. Doses de bula por idade, 3 vezes ao dia; o número de gotas muda com a marca: Luftal (25 gotas/mL), lactentes 3 a 5, até 12 anos 5 a 10, acima de 12 anos 13 gotas; Flagass (30 gotas/mL), 4 a 6, 6 a 12 e 16 gotas (máximo de 200 gotas, 500 mg, por dia); Mylicon (11 a 12 gotas/mL), até 2 anos 2 a 3, de 2 a 12 anos 3 a 5 e acima de 12 anos 7 gotas. Na receita: Luftal 4, 8 ou 13 gotas; Flagass 5, 9 ou 16; Mylicon 2, 4 ou 7. Não é absorvida. Na cólica do lactente, ensaio controlado e revisão Cochrane não mostraram benefício sobre placebo.",
-    fonte: "Bula Luftal gotas (2019, cópia em farmácia); bula Flagass gotas (Aché, cópia em agregador); bula Mylicon (Janssen-Cilag, cópia em farmácia); Metcalf et al., Pediatrics 1994; revisão Cochrane 2016 (cólica do lactente). Não consta na RENAME 2024.",
-    nv: "Datas das bulas do Flagass e do Mylicon (cópias sem data de aprovação).",
-    rx: { nome: "Simeticona 75 mg/mL, emulsão oral (gotas)",
-      txt: (w, i) => "Dar " + (i == null ? "[4 gotas se lactente | 8 gotas se até 12 anos | 13 gotas se > 12 anos]" : i < 24 ? "4 gotas" : i <= 144 ? "8 gotas" : "13 gotas") + " por via oral 3 vezes ao dia, após as mamadas ou refeições, se gases. [doses para 25 gotas/mL (Luftal); " + (i == null ? "Flagass: 5 | 9 | 16 gotas; Mylicon: 2 | 4 | 7 gotas" : "Flagass: " + (i < 24 ? 5 : i <= 144 ? 9 : 16) + " gotas; Mylicon: " + (i < 24 ? 2 : i <= 144 ? 4 : 7) + " gotas") + "]" } },
+    obs: "Mesmo teor de 75 mg/mL não significa o mesmo número de gotas. Agitar e usar o gotejador original. Abaixo de 2 anos, conferir a idade mínima do produto. No Luftal, aos 2 anos usar a dose comum às duas faixas, 5 gotas. Para Mylicon, aos 2 anos usar 3 gotas. Não diagnosticar cólica do lactente só pelo choro. Revisão Cochrane não demonstrou benefício da simeticona na cólica do lactente. Não usar se suspeita de obstrução, perfuração, dor intensa, persistente ou distensão grave.",
+    fonte: "Luftal, Flagass, Mylicon. Cochrane, cólica do lactente.",
+
+    rx: {alvos:[[1,"Gotejador e apresentação conferidos"]],txt:(w,i,m)=>"Agitar e dar "+m.g(i)+" gotas por via oral "+m.escrito+" se gases. Usar apenas o conta-gotas da apresentação indicada. Não trocar a marca mantendo o número de gotas."},
+    aps:[
+      {rot:"Luftal 75 mg/mL · 25 gotas/mL", g:i=>i<24?4:i<36?5:i<156?8:13, intervalo:"Se necessário, intervalo mínimo de 6 h", escrito:"de 6 em 6 horas", faixasGotas:"Até 2 anos, até 5 por dose e 25/dia. De 2 a 12, 5–10 por dose e até 60/dia. Acima de 12, 13–41 por dose e até 164/dia. Respeitar 6 h mesmo se isso resultar em menos gotas.",rx:{nome:"Simeticona 75 mg/mL, gotas (Luftal, 25 gotas/mL)"}},
+      {rot:"Flagass 75 mg/mL · 30 gotas/mL",g:i=>i<24?5:i<156?9:16, intervalo:"3 vezes ao dia", escrito:"3 vezes ao dia",faixasGotas:"Lactentes, 4–6 por dose. Até 12 anos, 6–12. Acima de 12 anos, 16.",rx:{nome:"Simeticona 75 mg/mL, gotas (Flagass, 30 gotas/mL)"}},
+      {rot:"Mylicon 75 mg/mL · 11 a 12 gotas/mL",g:i=>i<24?2:i<36?3:i<156?4:7, intervalo:"3 vezes ao dia", escrito:"3 vezes ao dia",faixasGotas:"Até 2 anos, 2–3 por dose. De 2 a 12 anos, 3–5. Acima de 12 anos, 7.",rx:{nome:"Simeticona 75 mg/mL, gotas (Mylicon, 11 a 12 gotas/mL)"}}
+    ] },
 
   /* ---------- Olhos, ouvidos e pele (lote 5, 20/12/2026): itens com idade mínima de bula ---------- */
   /* ---------- Lote 10 (21/12/2026): anticonvulsivantes de manutenção (receita de controle especial) ---------- */
@@ -3274,55 +3283,61 @@ const ADULTO_PS = [
         rx: { nome: "Dimenidrinato 50 mg + piridoxina 10 mg, comprimido", opc: [["A cada 4 h se necessário", "Tomar 1 comprimido por via oral a cada 4 horas, somente se náuseas ou tontura, até 6 comprimidos em 24 horas."]] } },
       { via: "IM", rot: "Ampola IM: dimenidrinato 50 mg + piridoxina 50 mg por mL (1 mL)", ps: ["Dimenidrinato 50 mg + piridoxina 50 mg (1 amp) IM"] },
     ] },
-  { cat: "Náusea, vômito e vertigem", nome: "Betaistina", via: "VO", apres: "Comprimidos de 16 e 24 mg",
-    sus: SUS_N, fonte: "bulas Betaserc e Labirin (cópias).",
-    ind: "Vertigem de origem vestibular (doença de Ménière e síndromes vertiginosas periféricas).",
-    fx: [["Dose", "24–48 mg/dia: 16 mg a cada 8 h, ou 24 mg a cada 12 h"]],
-    obs: "Contraindicada no feocromocitoma. Cautela em asma e úlcera péptica. Tomar com alimento.",
-    rx: { nome: "Dicloridrato de betaistina 24 mg, comprimido", opc: [["12/12 h por 15 dias", "Tomar 1 comprimido por via oral de 12 em 12 horas, após as refeições, por 15 dias."]] } },
-  { cat: "Náusea, vômito e vertigem", nome: "Meclizina", via: "VO", apres: "Comprimidos de 25 e 50 mg",
-    sus: SUS_N, fonte: "bula Meclin (cópia).",
+  { cat: "Náusea, vômito e vertigem", nome: "Betaistina", escolhaRx: "Confirme a apresentação e a dose de manutenção", via: "VO", apres: "Comprimidos de 16 e 24 mg",
+    sus: SUS_N, fonte: "Betaserc, bula profissional.",
+    ind: "Vertigem vestibular e síndrome de Ménière. Tratamento de manutenção.",
+    fx: [["Adulto","24–48 mg/dia VO, em 2 ou 3 tomadas ajustadas à resposta"],["Betaserc 16 mg","½ a 1 comprimido de 8/8 h, se divisível em doses iguais"],["Betaserc 24 mg","1 comprimido de 12/12 h"]],
+    obs: "Contraindicada no feocromocitoma. Cautela em asma e úlcera péptica. Tomar com alimento. A resposta pode levar semanas. Reavaliar a manutenção. Não usar como resgate de crise aguda.",
+    aps: [
+      { rot: "Comprimido divisível 16 mg", rx: { nome: "Dicloridrato de betaistina 16 mg, comprimido divisível", opc: [["meio comprimido (8 mg) de 8/8 h · reavaliar","Tomar meio comprimido (8 mg) por via oral de 8 em 8 horas, com alimento, até reavaliação em 15 dias."],["1 comprimido (16 mg) de 8/8 h · reavaliar","Tomar 1 comprimido (16 mg) por via oral de 8 em 8 horas, com alimento, até reavaliação em 15 dias."]] } },
+      { rot: "Comprimido 24 mg", rx: { nome: "Dicloridrato de betaistina 24 mg, comprimido", opc: [["24 mg de 12/12 h · reavaliar","Tomar 1 comprimido por via oral de 12 em 12 horas, com alimento, até reavaliação em 15 dias."]] } },
+    ] },
+  { cat: "Náusea, vômito e vertigem", nome: "Meclizina", escolhaRx: "Selecione cinetose ou vertigem vestibular", via: "VO", apres: "Meclozina (meclizina) 25 e 50 mg, comprimidos",
+    sus: SUS_N, fonte: "Meclin, bula profissional. AAO-HNS, VPPB.",
     ind: "Vertigem e náusea de origem vestibular; cinetose.",
-    fx: [["Dose", "25–100 mg/dia, em doses divididas"]],
-    obs: "Sedação e efeitos anticolinérgicos. Usar por poucos dias.",
-    ps: ["Meclizina 25 mg (1 cp) VO"],
-    rx: { nome: "Cloridrato de meclizina 25 mg, comprimido", opc: [["8/8 h se tontura, por 5 dias", "Tomar 1 comprimido por via oral de 8 em 8 horas, se tontura, por até 5 dias."]] } },
+    fx: [["Cinetose","25–50 mg VO 1 h antes da viagem. Se necessário, repetir somente após 24 h"],["Vertigem vestibular","25–100 mg/dia VO, fracionados conforme necessidade. Máximo 100 mg/dia nesta indicação"]],
+    obs: "Pode causar sedação e efeitos anticolinérgicos. Evitar álcool, dirigir, uso prolongado e uso em idosos com delirium ou demência. Não partir o Meclin de 50 mg. Na VPPB, priorizar reposicionamento e evitar supressor vestibular de rotina.",
+    ps: ["Dicloridrato de meclozina 25 mg VO (1 comprimido), dose única para sintoma vestibular"],
+    rx: { nome: "Dicloridrato de meclozina 25 mg, comprimido", opc: [["Cinetose · 25 mg","Tomar 1 comprimido por via oral 1 hora antes da viagem. Se necessário, repetir somente após 24 horas."],["Vertigem vestibular · 25 mg de 8/8 h se necessário","Tomar 1 comprimido por via oral de 8 em 8 horas se vertigem, por até 3 dias. Máximo de 3 comprimidos por dia neste esquema. Não dirigir nem ingerir álcool."]] } },
 
   /* ---------- Gastrointestinal ---------- */
-  { cat: "Gastrointestinal", nome: "Omeprazol oral", via: "VO", apres: "Cápsulas de 20 e 40 mg",
-    sus: "a cápsula de 20 mg consta na RENAME 2024 (Básico).", fonte: "bula de omeprazol (cópia).",
-    ind: "Dispepsia, doença do refluxo, úlcera péptica, gastroproteção em uso de anti-inflamatório.",
-    fx: [["Dose", "20 mg 1 vez ao dia, em jejum; 40 mg/dia na esofagite ou úlcera"]],
-    obs: "Tomar 30 minutos antes do café da manhã, sem abrir a cápsula.",
-    ps: ["Omeprazol 20 mg (1 cáps) VO", "Omeprazol 40 mg (2 cáps de 20 mg) VO"],
-    rx: { nome: "Omeprazol 20 mg, cápsula", opc: [["1x/dia por 14 dias", "Tomar 1 cápsula por via oral em jejum, 30 minutos antes do café da manhã, por 14 dias."], ["1x/dia por 28 dias", "Tomar 1 cápsula por via oral em jejum, 30 minutos antes do café da manhã, por 28 dias."]] } },
+  { cat: "Gastrointestinal", nome: "Omeprazol oral", escolhaRx: "Escolha a indicação e reavalie a cicatrização", via: "VO", apres: "Cápsulas de 20 e 40 mg",
+    sus: "a cápsula de 20 mg consta na RENAME 2024 (Básico).", fonte: "Omeprazol Prati-Donaduzzi, bula profissional. FBG, DRGE. SmPC de omeprazol 40 mg e MHRA.",
+    ind: "Úlcera péptica e esofagite de refluxo. Confirmar necessidade de investigação e pesquisa de H. pylori.",
+    fx: [["Úlcera duodenal","20 mg VO 1×/dia por 2–4 semanas"],["Úlcera gástrica ou esofagite de refluxo","20 mg VO 1×/dia por 4–8 semanas"],["Casos selecionados · SmPC britânico","40 mg/dia na esofagite grave por 8 semanas ou na úlcera de resposta insuficiente após reavaliação. Não duplicar de rotina"]],
+    obs: "Tomar antes da primeira refeição. Engolir a cápsula inteira conforme a bula. Na disfunção hepática, 10–20 mg/dia podem bastar. Evitar associação com clopidogrel. Se H. pylori positivo, o IBP isolado não erradica a infecção.",
+    ps: ["Omeprazol 20 mg (1 cápsula) VO antes da primeira refeição"],
+    rx: { nome: "Omeprazol 20 mg, cápsula", opc: [["Úlcera duodenal · 14 dias", "Tomar 1 cápsula por via oral em jejum, 30 minutos antes do café da manhã, por 14 dias e retornar para reavaliação."], ["Úlcera gástrica ou refluxo · 28 dias", "Tomar 1 cápsula por via oral em jejum, 30 minutos antes do café da manhã, por 28 dias e retornar para reavaliação."]] } },
   { cat: "Gastrointestinal", nome: "Pantoprazol", via: "VO / IV",
-    sus: SUS_N, fonte: "bula Pantozol (cópia).",
-    ind: "Mesmas do omeprazol; hemorragia digestiva alta (injetável).",
-    fx: [["Oral", "20–40 mg 1 vez ao dia, pela manhã"], ["Injetável", "40 mg IV 1 vez ao dia"], ["Hemorragia digestiva alta", "80 mg IV em bólus; depois 8 mg/h por 72 h"]],
-    obs: "Injetável: reconstituir cada frasco com 10 mL de SF 0,9% e dar em pelo menos 2 min, ou diluir em 100 mL e correr em 15 min; não misturar com outros medicamentos. Máx. 40 mg/dia em idosos e 20 mg/dia na insuficiência hepática grave. Menos interação com clopidogrel que o omeprazol.",
+    sus: SUS_N, fonte: "Pantozol 40 mg e Pantozol EV, bula profissional. FBG. ESGE 2026.",
+    ind: "Úlcera gastroduodenal ou esofagite de refluxo moderada a grave. EV se a via oral não for possível.",
+    fx: [["VO","40 mg 1×/dia. Úlcera duodenal por 2–4 semanas. Gástrica ou esofagite por 4–8 semanas"],["EV","40 mg 1×/dia. Reconstituir com os 10 mL de SF 0,9% fornecidos (4 mg/mL). Direto em ≥2 min ou diluir em 100 mL de SF 0,9%, SG 5% ou SG 10% e infundir em 15 min. Não misturar. Voltar à via oral assim que possível"],["Hepatopatia grave · Pantozol","Comprimido de 40 mg em dias alternados. EV reduzir a 20 mg/dia (5 mL da solução reconstituída). Não usar o esquema diário padrão"]],
+    obs: "Hepatopatia grave exige ajuste específico à via e monitorização de enzimas hepáticas. Suspender se houver elevação. No uso habitual, não exceder 40 mg/dia em idosos ou na insuficiência renal. Para HDA de alto risco, ver o cartão Pantoprazol injetável com ataque e manutenção pós-hemostasia. Não somar os esquemas.",
     aps: [
-      { rot: "Frasco-ampola 40 mg (pó)", ps: ["Pantoprazol 40 mg (1 fr-amp) + SF 0,9% 10 mL EV em pelo menos 2 min", "Pantoprazol 40 mg (1 fr-amp) + SF 0,9% 100 mL EV em 15 min", "Pantoprazol 80 mg (2 fr-amp) + SF 0,9% 100 mL EV em 15 min"] },
-      { rot: "Comprimido 40 mg", ps: ["Pantoprazol 40 mg (1 cp) VO"],
-        rx: { nome: "Pantoprazol sódico 40 mg, comprimido", opc: [["1x/dia por 14 dias", "Tomar 1 comprimido por via oral 1 vez ao dia, antes do café da manhã, por 14 dias."]] } },
+      { rot: "Frasco-ampola 40 mg + diluente 10 mL", via: "IV", ps: ["Pantoprazol 40 mg (1 frasco reconstituído com 10 mL de SF 0,9% do produto) EV em 3 min", "Pantoprazol 40 mg (1 frasco reconstituído em 10 mL de SF 0,9% do produto) + 100 mL de SF 0,9% EV em 15 min"] },
+      { rot: "Comprimido 40 mg", via: "VO", ps: ["Pantoprazol 40 mg (1 comprimido) VO"],
+        escolhaRx: "Confira a função hepática e selecione a indicação",
+        rx: { nome: "Pantoprazol sódico 40 mg, comprimido gastrorresistente", opc: [["Úlcera duodenal · 14 dias","Tomar 1 comprimido inteiro por via oral antes do café da manhã por 14 dias e reavaliar."],["Úlcera gástrica ou esofagite moderada a grave · 28 dias","Tomar 1 comprimido inteiro por via oral antes do café da manhã por 28 dias e reavaliar."],["Hepatopatia grave · dias alternados, 14 dias","Tomar 1 comprimido inteiro por via oral em dias alternados (um dia sim, um dia não) antes do café da manhã, por 14 dias. Retornar para controle clínico e das enzimas hepáticas."]] } }
     ] },
-  { cat: "Gastrointestinal", nome: "Hidróxido de alumínio + hidróxido de magnésio", via: "VO", apres: "Suspensão oral (com ou sem simeticona)",
-    sus: "a associação não consta na RENAME 2024 (o hidróxido de alumínio isolado consta no Básico).", fonte: "bulas Mylanta Plus e genérico (cópias).",
+  { cat: "Gastrointestinal", nome: "Hidróxido de alumínio + hidróxido de magnésio", escolhaRx: "Confira a composição e a função renal", via: "VO", apres: "Suspensões orais com simeticona. Confirmar a fórmula no rótulo.",
+    sus: "a associação não consta na RENAME 2024 (o hidróxido de alumínio isolado consta no Básico).", fonte: "Mylanta Plus e Simeco Plus, bulas profissionais.",
     ind: "Alívio de azia, queimação e dispepsia.",
-    fx: [["Dose", "10–20 mL, 1 hora após as refeições e ao deitar; até 4 vezes ao dia"]],
-    obs: "Contraindicado na insuficiência renal (acúmulo de magnésio e alumínio). Não usar por mais de 2 semanas. Reduz a absorção de vários fármacos: separar por 2 a 4 horas.",
-    ps: ["Hidróxido de alumínio + magnésio 10 mL VO"],
-    rx: { nome: "Hidróxido de alumínio + hidróxido de magnésio, suspensão oral", opc: [["10 mL após as refeições e ao deitar", "Tomar 10 mL por via oral 1 hora após as refeições e ao deitar, se azia ou queimação."]] } },
-  { cat: "Gastrointestinal", nome: "Simeticona", via: "VO",
-    sus: SUS_N, fonte: "bulas Luftal, Flagass e Mylicon (cópias).",
-    ind: "Excesso de gases e distensão abdominal.",
-    fx: [["Gotas 75 mg/mL", "3 vezes ao dia; o número de gotas muda com a marca: Luftal (25 gotas/mL), 13 gotas; Flagass (30 gotas/mL), 16 gotas; Mylicon (11 a 12 gotas/mL), 7 gotas"], ["Cápsula 125 mg", "1 cápsula até 4 vezes ao dia"], ["Máx.", "500 mg/dia"]],
-    obs: "Não é absorvida; sem contraindicações relevantes além de obstrução ou perfuração intestinal.",
+    fx: [["Mylanta Plus · por mL","80 mg de gel seco (equivalente a 61,2 mg de hidróxido de alumínio), 80 mg de hidróxido de magnésio e 6 mg de simeticona"],["Mylanta Plus","10–20 mL entre as refeições e ao deitar. Máximo de 60 mL em 24 h. Não manter a dose máxima além de 2 semanas"],["Simeco Plus · por 5 mL","600 mg de hidróxido de alumínio em gel coloidal, 300 mg de hidróxido de magnésio e 35 mg de simeticona"],["Simeco Plus","5–10 mL 1 h e 3 h após as refeições e ao deitar, até 7 tomadas (70 mL/dia). Não manter dose máxima por mais de 14 dias sem supervisão. Descartar 14 dias após abrir"]],
+    obs: "Agitar o frasco e usar medida graduada em mL. Mylanta Plus é contraindicado na disfunção renal e Simeco Plus na insuficiência renal grave. Pode reduzir a absorção de outros medicamentos. Conferir o intervalo específico, sobretudo com quinolonas, levotiroxina e tetraciclinas.",
     aps: [
-      { rot: "Gotas 75 mg/mL", ps: ["Simeticona 13 gotas VO (Luftal; Flagass: 16 gotas; Mylicon: 7 gotas)"],
-        rx: { nome: "Simeticona 75 mg/mL, emulsão oral (gotas)", opc: [["13 gotas 3x/dia (Luftal)", "Tomar 13 gotas por via oral 3 vezes ao dia, após as refeições. [dose do Luftal (25 gotas/mL); Flagass: 16 gotas; Mylicon: 7 gotas]"], ["16 gotas 3x/dia (Flagass)", "Tomar 16 gotas por via oral 3 vezes ao dia, após as refeições. [dose do Flagass (30 gotas/mL); Luftal: 13 gotas; Mylicon: 7 gotas]"]] } },
-      { rot: "Cápsula gelatinosa 125 mg", ps: ["Simeticona 125 mg (1 cáps) VO"],
-        rx: { nome: "Simeticona 125 mg, cápsula gelatinosa", opc: [["3x/dia após as refeições", "Tomar 1 cápsula por via oral 3 vezes ao dia, após as refeições."]] } },
+      { rot: "Mylanta Plus · 80 + 80 + 6 mg/mL", ps: ["Mylanta Plus · 80 + 80 + 6 mg/mL — agitar e dar 10 mL VO"], rx: { nome: "Hidróxido de alumínio gel seco 80 mg/mL + hidróxido de magnésio 80 mg/mL + simeticona 6 mg/mL (Mylanta Plus), suspensão oral", opc: [["10 mL entre as refeições e ao deitar","Agitar e tomar 10 mL por via oral entre as refeições e ao deitar, se azia, até 4 vezes ao dia por até 7 dias. Não ultrapassar 40 mL por dia neste esquema."]] } },
+      { rot: "Simeco Plus · 600 + 300 + 35 mg/5 mL", ps: ["Simeco Plus · 600 + 300 + 35 mg/5 mL — agitar e dar 5 mL VO"], rx: { nome: "Hidróxido de alumínio 600 mg + hidróxido de magnésio 300 mg + simeticona 35 mg por 5 mL (Simeco Plus), suspensão oral", opc: [["5 mL por tomada","Agitar e tomar 5 mL por via oral 1 hora e 3 horas após as refeições e ao deitar por até 7 dias. Máximo de 7 tomadas por dia (35 mL neste esquema). Descartar 14 dias após abrir."]] } },
+    ] },
+  { cat: "Gastrointestinal", nome: "Simeticona", escolhaRx: "Confirmar conta-gotas ou cápsula", via: "VO",
+    sus: SUS_N, fonte: "Luftal e Gel Caps, Flagass e Mylicon. Simeticona EMS.",
+    ind: "Excesso de gases e distensão abdominal.",
+    fx: [["Luftal 75 mg/mL · 25 gotas/mL","13–41 gotas, intervalo de 6 h se preciso. Máximo de 164 gotas/dia pelo rótulo consultado"],["Flagass 75 mg/mL · 30 gotas/mL","16 gotas, 3 vezes/dia"],["Mylicon 75 mg/mL · 11 a 12 gotas/mL","7 gotas, 3 vezes/dia"],["Cápsula de 125 mg","1 a cada 6 h se preciso. Máximo de 4 em 24 h (500 mg)"]],
+    obs: "Usar o gotejador original. Agitar a emulsão. Não somar apresentações nem converter gota por gota. Não usar se dor abdominal grave ou persistente, massa palpável, distensão grave, suspeita de obstrução ou perfuração.",
+    aps: [
+      {rot:"Luftal 75 mg/mL · 25 gotas/mL", ps:["Simeticona 75 mg/mL (Luftal, 25 gotas/mL), 13 gotas VO"],rx:{nome:"Simeticona 75 mg/mL, gotas (Luftal, 25 gotas/mL)",opc:[["13 gotas se necessário","Agitar e tomar 13 gotas por via oral de 6 em 6 horas, se necessário. Usar somente o conta-gotas da apresentação indicada."]]}},
+      {rot:"Cápsula gelatinosa de 125 mg",ps:["Simeticona 125 mg (1 cápsula) VO"],rx:{nome:"Simeticona 125 mg, cápsula gelatinosa",opc:[["1 cápsula se necessário","Tomar 1 cápsula por via oral de 6 em 6 horas se necessário. Máximo de 4 cápsulas em 24 horas."]]}},
+      {rot:"Flagass 75 mg/mL · 30 gotas/mL",ps:["Simeticona 75 mg/mL (Flagass, 30 gotas/mL), 16 gotas VO"],rx:{nome:"Simeticona 75 mg/mL, gotas (Flagass, 30 gotas/mL)",opc:[["16 gotas 3 vezes ao dia","Agitar e tomar 16 gotas por via oral 3 vezes ao dia se necessário. Usar somente o conta-gotas da apresentação indicada."]]}},
+      {rot:"Mylicon 75 mg/mL · 11 a 12 gotas/mL",ps:["Simeticona 75 mg/mL (Mylicon, 11 a 12 gotas/mL), 7 gotas VO"],rx:{nome:"Simeticona 75 mg/mL, gotas (Mylicon, 11 a 12 gotas/mL)",opc:[["7 gotas 3 vezes ao dia","Agitar e tomar 7 gotas por via oral 3 vezes ao dia se necessário. Usar somente o conta-gotas da apresentação indicada."]]}}
     ] },
   { cat: "Gastrointestinal", nome: "Escopolamina oral", via: "VO",
     sus: SUS_N, fonte: "bulas Buscopan e Buscopan Composto (cópias).",
@@ -3339,61 +3354,62 @@ const ADULTO_PS = [
       { rot: "Simples: gotas 10 mg/mL", ps: ["Escopolamina 20 mg (40 gotas) VO"],
         rx: { nome: "Butilbrometo de escopolamina 10 mg/mL, solução oral (gotas)", opc: [["40 gotas de 8/8 h se cólica", "Tomar 40 gotas (20 mg) por via oral de 8 em 8 horas, se cólica."]] } },
     ] },
-  { cat: "Gastrointestinal", nome: "Loperamida", via: "VO", apres: "Comprimido 2 mg",
-    sus: SUS_N, fonte: "bula Imosec (cópia).",
-    ind: "Diarreia aguda aquosa, sem febre nem sangue.",
+  { cat: "Gastrointestinal", nome: "Loperamida", escolhaRx: "Confirmar adulto imunocompetente, sem febre nem sangue", via: "VO", apres: "Comprimido 2 mg",
+    sus: SUS_N, fonte: "Imosec, bula profissional. Ministério da Saúde. IDSA. CDC Yellow Book.",
+    ind: "Uso selecionado na diarreia aquosa aguda de adulto imunocompetente já hidratado. Não faz parte do plano rotineiro do Ministério da Saúde.",
     fx: [["Dose", "4 mg de início; depois 2 mg após cada evacuação líquida"], ["Máx.", "16 mg/dia; por no máximo 48 h"]],
-    obs: "Contraindicada na diarreia com sangue ou febre alta, na colite pseudomembranosa, na retocolite ativa e quando se quer evitar inibir o peristaltismo. Risco de megacólon tóxico.",
-    ps: ["Loperamida 4 mg (2 cp de 2 mg) VO"],
-    rx: { nome: "Cloridrato de loperamida 2 mg, comprimido", opc: [["Após cada evacuação líquida", "Tomar 2 comprimidos por via oral agora e 1 comprimido após cada evacuação líquida. Não passar de 8 comprimidos por dia nem de 2 dias de uso."]] } },
+    obs: "Contraindicada na diarreia com sangue ou febre alta, na colite pseudomembranosa, na retocolite ativa e quando se quer evitar inibir o peristaltismo. Risco de megacólon tóxico. Na suspeita de diarreia infecciosa invasiva, febre, desidratação não corrigida, distensão ou após antibióticos, não usar. O MS orienta não usar antidiarreicos no manejo das doenças diarreicas agudas. IDSA admite uso nos casos adultos selecionados. Suspender ao normalizar, se constipação, distensão ou sem resposta em 48 h.",
+    ps: ["Loperamida 4 mg VO (2 comprimidos de 2 mg) somente se ainda não recebeu a dose inicial e se adulto imunocompetente hidratado, com diarreia aquosa sem febre ou sangue. Contabilizar no máximo de 16 mg em 24 h"],
+    rx: { nome: "Cloridrato de loperamida 2 mg, comprimido", opc: [["Sem dose inicial no serviço","Tomar 2 comprimidos por via oral agora e 1 após cada nova evacuação líquida. No máximo 8 comprimidos em 24 horas, contando os iniciais. Manter a reidratação. Parar ao normalizar ou se prisão de ventre. Se febre, sangue, distensão ou piora, suspender e procurar atendimento. Não ultrapassar 48 horas."],["Após receber 4 mg no serviço","Já recebeu a dose inicial de 4 mg. Não repetir essa dose. Tomar 1 comprimido por via oral após cada nova evacuação líquida. Máximo de 8 comprimidos em 24 horas, incluindo os 2 já tomados. Manter a reidratação. Parar ao normalizar ou se prisão de ventre. Suspender e procurar atendimento se febre, sangue, distensão ou piora. Não ultrapassar 48 horas."]] } },
   { cat: "Gastrointestinal", nome: "Sais de reidratação oral", via: "VO", apres: "Envelope de pó (em geral para 1 litro; há marcas para 250 e 500 mL)",
     sus: SUS_B, fonte: "bulas Hidraplex e Rehidrat (cópias).",
     ind: "Diarreia e vômitos com desidratação leve ou para preveni-la.",
     fx: [["Dose", "à vontade após cada evacuação ou vômito, em pequenos goles"]],
     obs: "Usar o volume indicado para a apresentação. Exemplos por envelope, Rehidrat 50 em 250 mL, Rehidrat 90 de 13,95 g em 500 mL e Hidraplex de 27,9 g em 1 L; usar água filtrada ou fervida e desprezar após 24 horas.",
     rx: { nome: "Sais para reidratação oral, envelope — 6 envelopes", opc: [["Após cada evacuação", "Dissolver 1 envelope no volume de água filtrada ou fervida e já fria indicado na embalagem. Não adicionar açúcar ou sal. Tomar à vontade, em pequenos goles, após cada evacuação ou vômito. Desprezar a solução após 24 horas."]] } },
-  { cat: "Gastrointestinal", nome: "Lactulose", via: "VO", apres: "Xarope 667 mg/mL",
-    sus: SUS_B, fonte: "bula Lactulona (cópia).",
+  { cat: "Gastrointestinal", nome: "Lactulose", escolhaRx: "Confirme o tratamento de constipação", via: "VO", apres: "Xarope 667 mg/mL",
+    sus: SUS_B, fonte: "Lactulona e Duphalac. AASLD e EASL, encefalopatia hepática. ACG 2026.",
     ind: "Constipação; encefalopatia hepática.",
-    fx: [["Constipação", "15–30 mL/dia, em 1 ou 2 tomadas"], ["Encefalopatia hepática", "iniciar com 60 mL/dia, em doses divididas; até 150 mL/dia nos casos graves, ajustando para 2–3 evacuações pastosas por dia"]],
-    obs: "Flatulência e cólicas. Contraindicada na obstrução intestinal, na galactosemia e na intolerância a lactose, galactose ou frutose. Cautela em diabéticos.",
+    fx: [["Constipação","15–30 mL ao dia, em 1 ou 2 tomadas. Modelos de receita apenas para esta indicação"],["Encefalopatia hepática · bula brasileira","60 mL ao dia em doses divididas, até 150 mL ao dia em casos graves, titular à resposta"],["Encefalopatia manifesta · protocolo hospitalar AASLD/EASL","Após avaliar proteção da via aérea, 25 mL de 1/1 a 2/2 h até obter ao menos duas evacuações amolecidas. Depois titular para 2–3 ao dia. Não somar ao esquema de bula"]],
+    obs: "Flatulência e cólicas. Contraindicada na obstrução intestinal, na galactosemia e na intolerância a lactose, galactose ou frutose. Cautela em diabéticos. Na encefalopatia, tratar o precipitante e monitorar estado mental, hidratação e eletrólitos. Não administrar VO se houver risco de aspiração. Evitar diarreia excessiva.",
     ps: ["Lactulose 30 mL VO"],
     rx: { nome: "Lactulose 667 mg/mL, xarope", opc: [["15 mL 1x/dia", "Tomar 15 mL por via oral 1 vez ao dia. Ajustar a dose até obter fezes pastosas."], ["15 mL 12/12 h", "Tomar 15 mL por via oral de 12 em 12 horas. Ajustar a dose até obter fezes pastosas."]] } },
   { cat: "Gastrointestinal", nome: "Macrogol 3350", via: "VO", apres: "Pó para solução oral com eletrólitos: envelope de 14 g (13,125 g de macrogol 3350)",
-    sus: SUS_N, fonte: "bula Muvinlax (Libbs, cópia em agregador).",
+    sus: SUS_N, fonte: "Libbs, Muvinlax 14 g, bula profissional.",
     ind: "Constipação intestinal funcional; preparo intestinal para exames e cirurgias.",
-    fx: [["Constipação", "1 a 2 envelopes de 14 g por dia, cada um dissolvido em cerca de 125 mL de água; o efeito leva 1 a 2 dias"],
-         ["Preparo intestinal", "8 envelopes em 1 litro de água; tomar 250 mL a cada 10 a 15 min até o efluente sair claro ou até completar 4 litros (cerca de 3 a 4 horas)"]],
-    obs: "Laxante osmótico: retém água nas fezes e não irrita o intestino. Tomar logo depois de dissolver. Contraindicado na obstrução ou perfuração do trato digestivo, na doença inflamatória intestinal grave em atividade, na colite tóxica e na dor abdominal sem causa definida. Em excesso causa diarreia, que cede ao suspender. Cada envelope tem 0,19 g de sódio.",
+    fx: [["Constipação","Iniciar com 1 ou 2 envelopes de 14 g por dia. Cada envelope contém 13,125 g de macrogol e deve ser dissolvido em 125 mL de água para uso imediato. Efeito em 1–2 dias"],["Preparo intestinal em adulto · sob supervisão","8 envelopes de 14 g em cada litro de água. Tomar 250 mL a cada 10–15 min até o efluente ficar claro, sem sólidos, ou até 4 litros no total. Seguir orientação do serviço"]],
+    obs: "Laxante osmótico: retém água nas fezes e não irrita o intestino. Tomar logo depois de dissolver. Contraindicado na obstrução ou perfuração do trato digestivo, na doença inflamatória intestinal grave em atividade, na colite tóxica e na dor abdominal sem causa definida. Em excesso causa diarreia, que cede ao suspender. Cada envelope tem 0,19 g de sódio. As receitas são para constipação, não para preparo de exame. O esquema de preparo exige avaliação clínica, vigilância e orientação do serviço quanto a jejum, hidratação e horário.",
     rx: { nome: "Macrogol 3350 com eletrólitos, pó para solução oral — envelope de 14 g", opc: [
       ["1 envelope 1x/dia", "Dissolver 1 envelope em meio copo de água (125 mL) e tomar por via oral 1 vez ao dia, logo após o preparo. Ajustar a dose até obter fezes pastosas."],
       ["1 envelope 12/12 h", "Dissolver 1 envelope em meio copo de água (125 mL) e tomar por via oral de 12 em 12 horas, logo após o preparo. Ajustar a dose até obter fezes pastosas."]] } },
   { cat: "Gastrointestinal", nome: "Bisacodil", via: "VO", apres: "Comprimido revestido 5 mg",
-    sus: SUS_N, fonte: "bula Dulcolax (cópia).",
+    sus: SUS_N, fonte: "Dulcolax, bula profissional.",
     ind: "Constipação ocasional.",
-    fx: [["Dose", "5–10 mg à noite"]],
+    fx: [["Constipação","Iniciar com 5 mg à noite. Se preciso, até 10 mg em dose única diária. Uso de curta duração. Engolir inteiro com água"]],
     obs: "Efeito em 6–12 h. Não mastigar nem tomar com leite, antiácido ou inibidor de bomba de prótons. Contraindicado no abdome agudo, na obstrução intestinal e na desidratação grave.",
-    rx: { nome: "Bisacodil 5 mg, comprimido revestido", opc: [["1 a 2 comprimidos à noite", "Tomar 1 a 2 comprimidos por via oral à noite, se intestino preso. Uso por poucos dias."]] } },
-  { cat: "Gastrointestinal", nome: "Óleo mineral", via: "VO", apres: "Óleo mineral puro, frasco",
-    sus: SUS_B, fonte: "bula Nujol (cópia).",
+    rx: { nome: "Bisacodil 5 mg, comprimido revestido", opc: [["5 mg à noite","Tomar 1 comprimido inteiro de 5 mg por via oral à noite, com água, se necessário por poucos dias. Não tomar junto com leite, antiácido ou inibidor de bomba de prótons. Não partir nem mastigar."],["10 mg à noite se necessário","Tomar 2 comprimidos inteiros de 5 mg por via oral à noite com água. Não passar de 2 por dia. Usar por poucos dias. Não tomar junto com leite, antiácido ou inibidor de bomba de prótons."]] } },
+  { cat: "Gastrointestinal", nome: "Óleo mineral", escolhaRx: "Excluir risco de aspiração", idosoManual: true, checarIdade: true, via: "VO", apres: "Óleo mineral puro, frasco",
+    sus: SUS_B, fonte: "Nujol, folheto. Natulab, óleo mineral, rotulagem.",
     ind: "Constipação e fecaloma (amolecimento das fezes).",
     fx: [["Dose", "15 mL à noite e 15 mL ao despertar; pode subir para 30 mL à noite + 15 mL pela manhã"]],
-    obs: "Risco de pneumonia lipoídica por aspiração: a bula contraindica em acamados, na disfagia, na gravidez e com náusea, vômito ou dor abdominal a esclarecer, e não recomenda em idosos. Reduz a absorção de vitaminas lipossolúveis.",
-    ps: ["Óleo mineral 30 mL VO"],
-    rx: { nome: "Óleo mineral, frasco", opc: [["15 mL à noite e ao despertar", "Tomar 15 mL (1 colher de sopa) por via oral à noite e 15 mL ao despertar."]] } },
-  { cat: "Gastrointestinal", nome: "Enema de fosfato de sódio", via: "Retal", apres: "Frasco de 130 mL (fosfato monobásico + dibásico)",
-    sus: SUS_N, fonte: "bulas Phosfoenema e Fleet Enema (cópias).",
+    obs: "Risco de pneumonia lipoídica por aspiração: a bula contraindica em acamados, na disfagia, na gravidez e com náusea, vômito ou dor abdominal a esclarecer, e não recomenda em idosos. Reduz a absorção de vitaminas lipossolúveis. Evitar também em refluxo gastroesofágico e sangramento retal. Não tomar com alimentos nem na posição deitada. Medir em mL. Uso breve.",
+    ps: ["Óleo mineral 15 mL VO somente com deglutição preservada, paciente sentado e sem risco de aspiração"],
+    rx: { nome: "Óleo mineral, frasco", opc: [["15 mL à noite e ao despertar","Tomar 15 mL por via oral à noite e 15 mL ao despertar, sentado, longe das refeições. Não tomar deitado. Medir com copo dosador. Não exceder uma semana sem reavaliação."]] } },
+  { cat: "Gastrointestinal", nome: "Enema de fosfato de sódio", idosoManual: true, checarIdade: true, via: "Retal",
+    sus: SUS_N, fonte: "Phosfoenema e Fleet Enema, bulas profissionais. FDA, monografia de laxantes M007.",
     ind: "Constipação e fecaloma; preparo de reto.",
-    fx: [["Dose", "100 mL por via retal, dose única em 24 h (o frasco de 130 mL contém mais que a dose)"]],
-    obs: "Contraindicado na insuficiência renal, na insuficiência cardíaca, na obstrução ou perfuração intestinal, no megacólon, na doença inflamatória intestinal ativa, na ascite, na desidratação, com náusea, vômito ou dor abdominal a esclarecer e em menores de 12 anos. Risco de distúrbio hidroeletrolítico em idosos.",
-    ps: ["Enema de fosfato de sódio 100 mL via retal, dose única"] },
-  { cat: "Gastrointestinal", nome: "Supositório de glicerina", via: "Retal", apres: "Supositório adulto",
-    sus: SUS_B, fonte: "bulas de supositório de glicerina (cópias, pouco detalhadas).", nv: "número máximo de aplicações por dia.",
+    obs: "Só via retal. Não usar na insuficiência renal ou hepática, insuficiência cardíaca, desidratação, obstrução ou perfuração intestinal, megacólon, colite ativa, ascite ou dor abdominal não esclarecida. Risco de hiperfosfatemia, hipocalcemia, lesão renal e arritmias, especialmente no idoso. Rever função renal e eletrólitos. Não combinar enemas. Não forçar o aplicador. Parar se houver resistência, dor ou sangramento. Sem evacuação, reavaliar imediatamente em vez de repetir.",
+    aps: [
+      { rot:"Phosfoenema · frasco de 130 mL, dose de 100 mL", fx:[["Concentração","Fosfatos de sódio monobásico 160 e dibásico 60 mg/mL"],["Dose retal · adulto","100 mL uma única vez em 24 h. Não administrar todo o conteúdo do frasco de 130 mL"]], ps:["Phosfoenema (frasco de 130 mL), administrar somente 100 mL por via retal em dose única. Não repetir em 24 h"] },
+      { rot:"Fleet Enema · frasco de 133 mL, dose de 118 mL", fx:[["Concentração","Fosfatos de sódio monobásico 160 e dibásico 60 mg/mL"],["Dose retal · adulto","118 mL em dose única. Não usar outro enema em 24 h. O frasco contém 133 mL"]], ps:["Fleet Enema (frasco de 133 mL), administrar 118 mL por via retal em dose única. Não repetir em 24 h"] }
+    ] },
+  { cat: "Gastrointestinal", nome: "Supositório de glicerina", via: "Retal", apres: "Supositório adulto de 2,92 g com 2,68 g de glicerol na apresentação Pfizer",
+    sus: SUS_B, fonte: "Supositório de Glicerina Pfizer, bula do paciente.",
     ind: "Constipação com fezes no reto.",
-    fx: [["Dose", "1 supositório por via retal, quando necessário"]],
+    fx: [["Dose retal","1 supositório adulto se necessário, uma vez ao dia no modelo. Não repetir sem avaliação"]],
     obs: "Não usar com dor abdominal a esclarecer, náusea ou vômito.",
     ps: ["Supositório de glicerina (1 un) via retal"],
-    rx: { nome: "Glicerina, supositório adulto", uso: "RETAL", opc: [["1 supositório se necessário", "Aplicar 1 supositório por via retal, se intestino preso."]] } },
+    rx: { nome: "Glicerina, supositório adulto", uso: "RETAL", opc: [["1 supositório se necessário", "Introduzir 1 supositório adulto por via retal se necessário, no máximo 1 ao dia. Se não houver melhora, procurar reavaliação."]] } },
 
   /* ---------- Anti-infecciosos orais ---------- */
   { cat: "Anti-infecciosos orais", nome: "Amoxicilina", via: "VO",
@@ -3947,69 +3963,64 @@ const ADULTO_PS = [
     ps: ["Lidocaína gel 2% 10 mL via uretral"] },
 
   /* ---------- Urinário e ginecológico ---------- */
-  { cat: "Urinário e ginecológico", nome: "Fenazopiridina", via: "VO", apres: "Drágeas de 100 e 200 mg",
-    sus: SUS_N, fonte: "bula Pyridium (cópia).",
+  { cat: "Urinário e ginecológico", nome: "Fenazopiridina", escolhaRx: "Confirme função renal e duração máxima de 2 dias", via: "VO", apres: "Drágeas de 100 e 200 mg",
+    sus: SUS_N, fonte: "Pyridium, bula profissional.",
     ind: "Alívio da disúria na cistite, associada ao antibiótico.",
-    fx: [["Dose", "200 mg a cada 8 h, após as refeições, por no máximo 2 dias"]],
-    obs: "Colore a urina de laranja-avermelhado (mancha roupas e lentes de contato). Contraindicada na insuficiência renal e na doença hepática grave. Risco de hemólise na deficiência de G6PD. Não trata a infecção.",
-    ps: ["Fenazopiridina 200 mg (1 drágea) VO"],
-    rx: { nome: "Cloridrato de fenazopiridina 200 mg, drágea", opc: [["8/8 h por 2 dias", "Tomar 1 drágea por via oral de 8 em 8 horas, após as refeições, por 2 dias. A urina fica alaranjada."]] } },
-  { cat: "Urinário e ginecológico", nome: "Tansulosina", via: "VO", apres: "Cápsula de liberação prolongada 0,4 mg",
-    sus: SUS_N, fonte: "diretriz EAU de urolitíase (terapia expulsiva); bula de tansulosina (cópia).", nv: "prazo máximo de 4 semanas na terapia expulsiva.",
-    ind: "Terapia expulsiva do cálculo ureteral distal de 5–10 mm (fora de bula; recomendada pela EAU); sintomas de hiperplasia prostática e após retenção urinária aguda.",
-    fx: [["Dose", "0,4 mg 1 vez ao dia"], ["Cálculo ureteral", "até a eliminação (em geral, até 4 semanas)"]],
-    obs: "Hipotensão postural, sobretudo no início: tomar sempre após a mesma refeição (bula: após o café da manhã). Ejaculação retrógrada. Avisar o oftalmologista antes de cirurgia de catarata.",
-    rx: { nome: "Cloridrato de tansulosina 0,4 mg, cápsula de liberação prolongada", opc: [["1x/dia por 28 dias", "Tomar 1 cápsula por via oral 1 vez ao dia, após o café da manhã, por até 28 dias ou até eliminar o cálculo. Não abrir nem mastigar a cápsula."], ["1x/dia, uso contínuo", "Tomar 1 cápsula por via oral 1 vez ao dia, após o café da manhã. Uso contínuo."]] } },
+    fx: [["Disúria","200 mg VO de 8/8 h após alimentação. 1 drágea de 200 mg ou 2 de 100 mg, inteiras"],["Limite ao associar ao antibiótico","600 mg/dia, no máximo por 2 dias. Reavaliar se persistir"]],
+    obs: "Colore a urina de laranja-avermelhado (mancha roupas e lentes de contato). Contraindicada na insuficiência renal e na doença hepática grave. Risco de hemólise na deficiência de G6PD. Não trata a infecção. Pode interferir em exames urinários. Se icterícia ou pele amarelada, suspender e reavaliar.",
+    ps: ["Cloridrato de fenazopiridina 200 mg (1 drágea de 200 mg) VO após alimentação"],
+    rx: { nome: "Cloridrato de fenazopiridina 200 mg, drágea", opc: [["8/8 h por 2 dias", "Tomar 1 drágea inteira por via oral de 8 em 8 horas, após as refeições, por no máximo 2 dias. A urina fica alaranjada."]] } },
+  { cat: "Urinário e ginecológico", nome: "Tansulosina", escolhaRx: "Confirme perfil, indicação e forma de liberação prolongada", via: "VO", apres: "Liberação prolongada, 0,4 mg. Cápsula ou comprimido revestido.",
+    sus: SUS_N, fonte: "Tansulosina Eurofarma e Secotex. EAU, Urolitíase. Furyk et al., ensaio clínico com 28 dias.",
+    ind: "Sintomas de hiperplasia prostática benigna. Terapia expulsiva de cálculo ureteral distal de 5–10 mm, fora de bula, em paciente informado e sem indicação de remoção imediata.",
+    fx: [["Cápsula · Eurofarma","0,4 mg VO 1×/dia após o café da manhã, inteira"],["Comprimido · Secotex","0,4 mg VO 1×/dia, inteiro, independentemente da alimentação"],["Litíase distal","EAU admite alfabloqueador fora de bula. Modelo por até 28 dias, como no ensaio clínico, com seguimento e suspensão após expulsão ou complicação. Não é um prazo universal"]],
+    obs: "Modelos para homens adultos, conforme as apresentações consultadas. Evitar em antecedente de hipotensão ortostática, hepatopatia grave ou uso de inibidor potente da CYP3A4. Cautela com quedas e síncope. Informar antes de cirurgia de catarata. Na litíase, infecção, dor refratária ou piora renal exigem interromper a conduta conservadora e reavaliar com urgência.",
+    aps: [
+      { rot: "Cápsula 0,4 mg", rx: { nome: "Cloridrato de tansulosina 0,4 mg, cápsula de liberação prolongada", opc: [["Cálculo distal · até 28 dias, fora de bula","Tomar 1 cápsula inteira por via oral 1 vez ao dia após o café da manhã até eliminar o cálculo, por no máximo 28 dias neste esquema. Manter acompanhamento. Suspender e procurar urgência se febre, dor persistente ou diminuição da urina."],["Sintomas de HPB","Tomar 1 cápsula inteira por via oral 1 vez ao dia após o café da manhã. Uso contínuo com reavaliação."]] } },
+      { rot: "Comprimido revestido 0,4 mg", rx: { nome: "Cloridrato de tansulosina 0,4 mg, comprimido revestido de liberação prolongada", opc: [["Cálculo distal · até 28 dias, fora de bula","Tomar 1 comprimido inteiro por via oral 1 vez ao dia até eliminar o cálculo, por no máximo 28 dias neste esquema. Manter acompanhamento. Suspender e procurar urgência se febre, dor persistente ou diminuição da urina."],["Sintomas de HPB","Tomar 1 comprimido inteiro por via oral 1 vez ao dia. Uso contínuo com reavaliação."]] } },
+    ] },
   { cat: "Urinário e ginecológico", nome: "Miconazol vaginal", via: "Vaginal", apres: "Nitrato de miconazol 2% (20 mg/g), creme vaginal com aplicadores",
-    sus: SUS_B, fonte: "PCDT de IST 2022 (Ministério da Saúde).",
-    ind: "Candidíase vulvovaginal.",
-    fx: [["Dose", "1 aplicador cheio à noite, ao deitar, por 7 dias (protocolo do Ministério da Saúde; a bula do genérico traz 14 dias)"]],
-    obs: "Pode ser usado na gestação. Enfraquece preservativos e diafragmas de látex. Manter o tratamento durante a menstruação.",
-    rx: { nome: "Nitrato de miconazol 20 mg/g, creme vaginal — com aplicadores", uso: "VAGINAL", opc: [["À noite por 7 dias", "Aplicar 1 aplicador cheio por via vaginal à noite, ao deitar, por 7 dias."]] } },
-  { cat: "Urinário e ginecológico", nome: "Metronidazol vaginal", via: "Vaginal", apres: "Metronidazol 100 mg/g, gel (geleia) vaginal com aplicadores",
-    sus: SUS_B, fonte: "PCDT de IST 2022; IN Anvisa 360/2025 (retenção de receita).",
+    sus: SUS_B, fonte: "MS, PCDT IST. Guia da Anvisa para APS. Miconazol Blau e CDC.",
+    ind: "Candidíase vulvovaginal não complicada. Avaliar situações especiais.",
+    fx: [["MS e Anvisa","Creme vaginal a 2%. Aplicar 5 g (100 mg, 1 aplicador) à noite por 7 dias"],["Bula Blau","Mesma dose de 5 g ao dia, mas por 14 dias. Não somar cursos. Candidíase complicada ou recorrente exige outro plano"]],
+    obs: "O modelo segue o PCDT brasileiro. Na gestação, avaliar clinicamente e preferir azol tópico por 7 dias. Evitar contato com látex. Em uso de varfarina, risco de aumento da anticoagulação. Manter durante a menstruação conforme a bula do produto.",
+    rx: { nome: "Nitrato de miconazol 20 mg/g, creme vaginal — com aplicadores", uso: "VAGINAL", opc: [["À noite por 7 dias", "Aplicar 1 aplicador cheio (5 g, equivalentes a 100 mg) por via vaginal à noite, ao deitar, por 7 dias."]] } },
+  { cat: "Urinário e ginecológico", nome: "Metronidazol vaginal", escolhaRx: "Confirme vaginose bacteriana e gel brasileiro de 100 mg/g", via: "Vaginal", apres: "Metronidazol 100 mg/g, gel (geleia) vaginal com aplicadores",
+    sus: SUS_B, fonte: "MS, PCDT IST. Guia Anvisa APS. Flagyl Ginecológico, bula profissional. IN 360/2025.",
     ind: "Vaginose bacteriana.",
-    fx: [["Dose", "1 aplicador cheio à noite, ao deitar, por 5 dias"]],
-    obs: "Não ingerir álcool durante o tratamento e por 24 horas depois. A tricomoníase exige tratamento oral, também do parceiro.",
-    rx: { nome: "Metronidazol 100 mg/g, gel vaginal — com aplicadores", uso: "VAGINAL", ctrl: "atm", opc: [["À noite por 5 dias", "Aplicar 1 aplicador cheio por via vaginal à noite, ao deitar, por 5 dias. Não ingerir bebida alcoólica durante o tratamento."]] } },
-  { cat: "Urinário e ginecológico", nome: "Levonorgestrel", via: "VO", apres: "Comprimido 1,5 mg (dose única) ou 2 comprimidos de 0,75 mg",
-    sus: SUS_B, fonte: "PCDT de IST 2022; bula Postinor Uno (cópia).",
-    ind: "Anticoncepção de emergência, até 5 dias (120 h) após a relação desprotegida, pelo Ministério da Saúde (a bula limita a 72 h) — quanto antes, mais eficaz.",
-    fx: [["Dose", "1,5 mg em dose única"]],
-    obs: "Se vomitar em até 4 horas, repetir a dose. Contraindicado na gravidez confirmada ou suspeita e no sangramento genital sem causa definida. Não interrompe gestação já estabelecida. Menos eficaz com indutores enzimáticos (carbamazepina, fenitoína, rifampicina). Na violência sexual, associar as profilaxias de IST e HIV.",
-    ps: ["Levonorgestrel 1,5 mg (1 cp de 1,5 mg ou 2 cp de 0,75 mg) VO em dose única"],
-    rx: { nome: "Levonorgestrel 1,5 mg, comprimido", opc: [["Dose única", "Tomar 1 comprimido por via oral em dose única, o mais cedo possível. Se vomitar em até 4 horas, repetir a dose."]] } },
+    fx: [["Vaginose bacteriana · MS","100 mg/g (10%). Aplicar 1 aplicador de 5 g (500 mg) por via vaginal à noite por 5 dias"]],
+    obs: "Esquema para vaginose conforme o PCDT, fora da indicação da bula consultada de Flagyl Ginecológico. O gel brasileiro a 100 mg/g é diferente do gel a 0,75%. Não usar o esquema de 5 dias para tricomoníase. O PCDT orienta tratamento oral e manejo das parcerias nessa infecção. Evitar álcool durante e por ≥24 h depois conforme a bula.",
+    rx: { nome: "Metronidazol 100 mg/g, gel vaginal — com aplicadores", uso: "VAGINAL", ctrl: "atm", opc: [["À noite por 5 dias", "Aplicar 1 aplicador cheio de 5 g (500 mg) por via vaginal à noite, ao deitar, por 5 dias. Não ingerir bebida alcoólica durante o tratamento e por pelo menos 24 horas após a última aplicação."]] } },
+  { cat: "Urinário e ginecológico", nome: "Levonorgestrel", escolhaRx: "Confira intervalo desde a relação, apresentação e uso de indutores nas últimas 4 semanas", via: "VO", apres: "Comprimido 1,5 mg (dose única) ou 2 comprimidos de 0,75 mg",
+    sus: SUS_B, fonte: "Postinor Uno, Diad. MS, PCDT IST e Nota Técnica de 2025. OMS e CDC. MHRA, indutores enzimáticos.",
+    ind: "Anticoncepção de emergência após relação desprotegida. Administrar o quanto antes. Não interrompe gravidez instalada nem protege de IST.",
+    fx: [["MS","1,5 mg VO de uma vez. 1 comprimido de 1,5 mg ou 2 de 0,75 mg juntos. Eficácia diminui com a demora"],["Janela","Postinor Uno e Diad 1,5 mg até 72 h. MS e OMS admitem até 120 h. Após 72 h é uso fora dessas bulas. Avaliar DIU de cobre se elegível"],["Vômito","Repetir a dose se vômito dentro de 4 h nas bulas brasileiras de 1,5 mg consultadas. O CDC considera 3 h e a OMS, 2 h. Conferir o produto"]],
+    obs: "Postinor Uno é contraindicado em gravidez confirmada ou suspeita e sangramento genital anormal ou inexplicado. Rever indutores enzimáticos nas últimas 4 semanas, p.ex. rifampicina, carbamazepina, fenitoína e barbitúricos. Preferir DIU de cobre se elegível. Individualizar alternativa, sem duplicar por conta própria. Após levonorgestrel pode retomar o método regular imediatamente, com barreira por 7 dias. Testar gravidez se não sangrar em 3 semanas. Em violência sexual, atendimento imediato com avaliação de profilaxias.",
+    aps: [
+      { rot: "Comprimido 1,5 mg", ps: ["Levonorgestrel 1,5 mg (1 comprimido de 1,5 mg) VO agora, em dose única, após excluir uso recente de indutor enzimático"], rx: { nome: "Levonorgestrel 1,5 mg, comprimido", opc: [["1 comprimido · dose única","Tomar 1 comprimido por via oral em dose única, imediatamente. Para Postinor Uno ou Diad 1,5 mg, repetir a dose se vomitar dentro de 4 horas. Se persistirem os vômitos, procurar atendimento."]] } },
+      { rot: "Comprimidos 0,75 mg", ps: ["Levonorgestrel 1,5 mg (2 comprimidos de 0,75 mg juntos) VO agora, em dose única, após excluir uso recente de indutor enzimático"], rx: { nome: "Levonorgestrel 0,75 mg, 2 comprimidos", opc: [["2 comprimidos juntos · dose única conforme MS","Tomar 2 comprimidos juntos (total 1,5 mg) por via oral em dose única, imediatamente. Procurar orientação imediata se vomitar para avaliar a necessidade de nova dose."]] } },
+    ] },
 
   /* ---------- Cardiovascular oral ---------- */
   /* Lote 8 (21/12/2026): ferro e ácido fólico ficam nesta classe por falta de outra (uma classe a mais não cabe no cabeçalho). */
-  { cat: "Urinário e ginecológico", nome: "Sulfato ferroso", via: "VO", apres: "Comprimido revestido com 40 mg de ferro elementar; solução oral com 25 mg de ferro por mL (1 gota = 1 mg)",
-    sus: SUS_B, fonte: "bulas FURP-Sulfato Ferroso e Vitafer (cópias); Ministério da Saúde, Caderno dos Programas Nacionais de Suplementação de Micronutrientes (2022); Iolascon e cols., HemaSphere 2024 (doi:10.1002/hem3.108); Conitec, relatório 813/2023; SES-SP, memento do sulfato ferroso.",
-    nv: "PCDT de anemia por deficiência de ferro no original (a dose de 120 mg/dia foi lida no memento da SES-SP); dose única diária de 80 mg é leitura da recomendação internacional, que não fixa os mg.",
+  { cat: "Urinário e ginecológico", nome: "Sulfato ferroso", escolhaRx: "Selecione tratamento ou profilaxia e confira a idade", idosoManual: true, checarIdade: true, via: "VO", apres: "Comprimido de 40 mg de ferro elementar. FURP solução oral de 25 mg/mL de ferro, 1 mg por gota.",
+    sus: SUS_B, fonte: "PCDT MS 2014. PNSF 2026. FURP. BSG, manejo da anemia ferropriva em adultos. Bulas Synthroid e Cipro.",
+
     ind: "Anemia ferropriva e deficiência de ferro; profilaxia na gestação e no pós-parto.",
-    fx: [["Tratamento, dose única", "80 mg de ferro (2 comprimidos) 1 vez ao dia; se não tolerar, a mesma dose em dias alternados"],
-         ["Tratamento, esquema tradicional", "100 a 200 mg de ferro por dia em 2 ou 3 tomadas: 1 comprimido de 8/8 h (120 mg/dia)"],
-         ["Gestante e puérpera (profilaxia)", "40 mg de ferro (1 comprimido) 1 vez ao dia, da confirmação da gravidez até o 3º mês após o parto ou aborto"]],
-    obs: "As doses são em ferro elementar. Tomar de preferência com o estômago vazio; se houver náusea ou azia, junto de alimento (absorve menos). Não partir nem mastigar o comprimido. Fezes escuras são esperadas; náusea, constipação e diarreia são comuns e melhoram com dose única ou em dias alternados. Separar 2 horas de outros medicamentos: antiácidos e omeprazol reduzem a absorção, e o ferro reduz a de tetraciclinas e ciprofloxacino e atrapalha a ação da levotiroxina. Associar vitamina C não é recomendado de rotina. Resposta: a hemoglobina sobe cerca de 2 g/dL em 4 semanas (menos de 1 g/dL com boa adesão pede investigação); manter por pelo menos 3 meses depois de normalizar, para repor os estoques. Tratar a causa da perda de ferro. Contraindicado na hemocromatose e nas anemias que não são por falta de ferro. A intoxicação em crianças pode ser fatal: guardar fora do alcance.",
-    rx: { nome: "Sulfato ferroso, comprimido revestido com 40 mg de ferro elementar", opc: [
-      ["2 comp 1x/dia", "Tomar 2 comprimidos por via oral 1 vez ao dia, de preferência com o estômago vazio e com 2 horas de intervalo de outros medicamentos. As fezes ficam escuras. Uso contínuo até a reavaliação com hemograma."],
-      ["2 comp em dias alternados", "Tomar 2 comprimidos por via oral 1 vez ao dia, em dias alternados (um dia sim, um dia não), de preferência com o estômago vazio e com 2 horas de intervalo de outros medicamentos. As fezes ficam escuras. Uso contínuo até a reavaliação com hemograma."],
-      ["1 comp 8/8 h", "Tomar 1 comprimido por via oral de 8 em 8 horas, com 2 horas de intervalo de outros medicamentos. As fezes ficam escuras. Uso contínuo até a reavaliação com hemograma."],
-      ["Gestante ou puérpera: 1 comp 1x/dia", "Tomar 1 comprimido por via oral 1 vez ao dia, até o terceiro mês após o parto. As fezes ficam escuras."]] } },
-  { cat: "Urinário e ginecológico", nome: "Ácido fólico", via: "VO",
-    sus: SUS_B, fonte: "bula Endofolin (Marjan, cópia em agregador); Ministério da Saúde, Caderno dos Programas Nacionais de Suplementação de Micronutrientes (2022); RENAME 2024 (comprimido de 5 mg e solução oral de 0,2 mg/mL).",
-    nv: "Dose na anemia megaloblástica por falta de folato (não está na bula lida); gotas por mL e venda da solução oral (na tabela de preços da Anvisa só aparece em embalagem hospitalar; os nomes comerciais listados são do comprimido).",
+    fx: [["Adulto · tratamento pelo PCDT","120 mg de ferro/dia VO (3 comprimidos de 40 mg/dia)"],["Alternativa · BSG","50–100 mg de ferro em dose única diária. Com comprimidos de 40 mg, 2 juntos = 80 mg. Considerar dias alternados se intolerância"],["Idoso","O PCDT descreve 15 mg/dia. Individualizar e selecionar forma que permita a dose. Não fracionar o comprimido revestido"],["Gestação · anemia confirmada","PCDT 60–200 mg/dia de ferro com 400 mcg/dia de ácido fólico. A bula do comprimido FURP prevê 80–120 mg/dia na gestação. Individualizar com pré-natal"],["Gestação e pós-parto · profilaxia","40 mg/dia da confirmação ao fim da gravidez, e até o 3º mês após parto ou aborto, conforme PNSF"]],
+    obs: "Sempre em ferro elementar. Investigar causa. Contraindicado na sobrecarga de ferro e na anemia sem deficiência de ferro. Engolir inteiro, de preferência em jejum. Se intolerância, individualizar. Separar de outros fármacos por pelo menos 2 h e conferir intervalos maiores. Separar ≥4 h da levotiroxina. Usar Cipro 1–2 h antes ou ≥4 h após o ferro. Fezes escuras são esperadas. Hb em até 4 semanas. Após normalizar, a BSG orienta cerca de mais 3 meses e o PCDT, 6 meses. Acompanhar estoques. Intoxicação por ferro pode ser fatal na criança.",
+    rx: { nome: "Sulfato ferroso, comprimido revestido com 40 mg de ferro elementar", opc: [["Tratamento · PCDT, 120 mg/dia","Tomar 1 comprimido por via oral a cada 8 horas. Engolir inteiro com água, de preferência em jejum. Separar de outros medicamentos por pelo menos 2 horas e da levotiroxina por pelo menos 4 horas. Repetir hemograma em até 4 semanas e retornar para ajuste. Guardar fora do alcance das crianças."],["Tratamento · dose única de 80 mg/dia","Tomar 2 comprimidos juntos por via oral 1 vez ao dia. Engolir inteiro com água, de preferência em jejum. Separar de outros medicamentos por pelo menos 2 horas e da levotiroxina por pelo menos 4 horas. Repetir hemograma em até 4 semanas e retornar para ajuste. Guardar fora do alcance das crianças."],["Intolerância · 80 mg em dias alternados","Tomar 2 comprimidos juntos por via oral em dias alternados (um dia sim, um dia não). Engolir inteiro com água, de preferência em jejum. Separar de outros medicamentos por pelo menos 2 horas e da levotiroxina por pelo menos 4 horas. Repetir hemograma em até 4 semanas e retornar para ajuste. Guardar fora do alcance das crianças."],["Prevenção · gestante, pós-parto ou pós-aborto","Tomar 1 comprimido inteiro por via oral 1 vez ao dia, da confirmação da gravidez até o terceiro mês após o parto ou aborto. Separar de levotiroxina por pelo menos 4 horas. Guardar fora do alcance das crianças."]] } },
+  { cat: "Urinário e ginecológico", nome: "Ácido fólico", escolhaRx: "Selecione a indicação e confira mg, mL e frequência", via: "VO",
+    sus: SUS_B, fonte: "PNSF 2026 e Guia do Pré-natal RS. Endofolin, Folacin e Afolic Infantil. SES-SP. NHS SPS, ácido fólico no uso de metotrexato.",
+
     ind: "Prevenção de defeitos do tubo neural (antes da concepção e no início da gestação); suplementação na diálise e no uso de metotrexato.",
-    fx: [["Gestação de risco habitual", "0,4 mg/dia (2 mL da solução de 0,2 mg/mL), de pelo menos 30 dias antes da concepção até a 12ª semana"],
-         ["Risco de defeito do tubo neural", "5 mg/dia (1 comprimido), no mesmo período"],
-         ["Diálise", "5 mg/dia por 8 a 12 semanas"],
-         ["Com metotrexato", "5 mg 1 vez por semana (ou 2 mg/dia)"],
-         ["Máx.", "15 mg/dia"]],
-    obs: "Risco aumentado de defeito do tubo neural (dose de 5 mg): história pessoal, de gestação anterior ou familiar, uso de ácido valproico ou carbamazepina, diabetes antes da gestação e doenças que reduzem a absorção do folato. Contraindicado na anemia perniciosa: corrige o hemograma e mascara a falta de vitamina B12; na anemia macrocítica, dosar a B12 antes. Cautela em tumores dependentes de folato. Engolir o comprimido inteiro.",
+    fx: [["Risco habitual · PNSF","0,4 mg (400 mcg) ao dia VO = 2 mL da solução 0,2 mg/mL. Iniciar pelo menos 30 dias antes da concepção e manter até a 12ª semana"],["Alto risco de defeito do tubo neural","4–5 mg/dia no mesmo período. Modelo de 5 mg. Embora a bula de Endofolin descreva 5 mg na prevenção, o PNSF indica 0,4 mg no risco habitual"],["Diálise · Endofolin","5 mg/dia por 8–12 semanas, conforme nefrologia"],["Metotrexato semanal em reumatologia","5 mg de ácido fólico 1 vez por semana, em dia diferente do metotrexato"],["Deficiência de folato · SES-SP","Até 1 mg/dia na anemia megaloblástica por deficiência de folato. Confirmar diagnóstico, apresentação e protocolo antes de prescrever"],["Limite de bula de Endofolin","15 mg/dia. Não é a dose de rotina"]],
+    obs: "Alto risco inclui defeito do tubo neural prévio ou na família, uso de certos anticonvulsivantes e má absorção. Revisar a medicação antes de engravidar. Excluir deficiência de B12 antes de tratar macrocitose. Endofolin é contraindicado na anemia perniciosa e em hepatopatia grave com coagulopatia. Não substituir ácido folínico em protocolos de resgate. Para 0,2 mg/mL medir em mL com seringa oral. Folacin e Afolic Infantil têm gotejadores diferentes.",
     aps: [
       { rot: "Comprimido 5 mg",
-        rx: { nome: "Ácido fólico 5 mg, comprimido", opc: [["1 comp 1x/dia", "Tomar 1 comprimido por via oral 1 vez ao dia."], ["1 comp 1x/semana (metotrexato)", "Tomar 1 comprimido por via oral 1 vez por semana, em dia diferente do metotrexato."]] } },
+        rx: { nome: "Ácido fólico 5 mg, comprimido", opc: [["Alto risco de defeito do tubo neural · 5 mg/dia","Tomar 1 comprimido inteiro por via oral 1 vez ao dia a partir de pelo menos 30 dias antes da concepção até a 12ª semana de gestação."],["Diálise · 5 mg/dia, reavaliar após 8 semanas","Tomar 1 comprimido inteiro por via oral 1 vez ao dia por 8 semanas e reavaliar com a nefrologia."],["Metotrexato semanal · 5 mg uma vez por semana","Tomar 1 comprimido inteiro por via oral apenas 1 vez por semana, em dia diferente do metotrexato, durante o tratamento."]] } },
       { rot: "Solução oral 0,2 mg/mL",
-        rx: { nome: "Ácido fólico 0,2 mg/mL, solução oral", opc: [["2 mL 1x/dia (0,4 mg)", "Tomar 2 mL por via oral 1 vez ao dia, até a 12ª semana de gestação."]] } },
+        rx: { nome: "Ácido fólico 0,2 mg/mL, solução oral", opc: [["Risco habitual · 0,4 mg/dia","Medir 2 mL (0,4 mg) com seringa oral. Tomar por via oral 1 vez ao dia, desde pelo menos 30 dias antes da concepção até a 12ª semana de gestação."]] } },
     ] },
   { cat: "Cardiovascular oral", nome: "Clonidina", via: "VO", apres: "Comprimidos de 0,100 e 0,150 mg",
     sus: SUS_N, fonte: "SBC, diretrizes de hipertensão 2025 e 2020. Atensina.",
@@ -4675,11 +4686,11 @@ const ADULTO_PS = [
     obs: "Prolonga o QT, com relato de arritmia ventricular e morte súbita, sobretudo acima de 30 mg/dia e em maiores de 60 anos. Contraindicada com QT longo, cardiopatia relevante, distúrbio eletrolítico, insuficiência hepática moderada a grave e junto de inibidores potentes do CYP3A4 (claritromicina, eritromicina, cetoconazol, itraconazol) ou de outras drogas que prolongam o QT. Contraindicada também no prolactinoma e na hemorragia, obstrução ou perfuração gastrointestinal. Causa menos reação extrapiramidal que metoclopramida e bromoprida.",
     ps: ["Domperidona 10 mg (1 cp) VO"],
     rx: { nome: "Domperidona 10 mg, comprimido", opc: [["8/8 h antes das refeições, por até 5 dias", "Tomar 1 comprimido por via oral de 8 em 8 horas, 15 a 30 minutos antes das refeições, se náuseas ou vômitos, por até 5 dias."]] } },
-  { cat: "Náusea, vômito e vertigem", nome: "Flunarizina", via: "VO", apres: "Comprimido 10 mg",
-    sus: SUS_N, fonte: "bula Vertix (Aché); bula Sibelium (cópia antiga).",
-    ind: "Vertigem de origem vestibular (sintomático, por tempo curto); profilaxia de enxaqueca.",
-    fx: [["Dose", "10 mg à noite"], ["Maiores de 65 anos", "5 mg à noite (gotas de 5 mg/mL; nem todo comprimido pode ser partido)"]],
-    obs: "Sonolência e ganho de peso. Com uso prolongado causa parkinsonismo e depressão, sobretudo em idosos: contraindicada na doença de Parkinson, em antecedente de sintomas extrapiramidais e na depressão. Reavaliar em 1 a 2 meses e suspender se não houver resposta. Não trata a crise aguda; na vertigem posicional paroxística benigna, o tratamento é a manobra de reposição, e o supressor vestibular atrasa a compensação.",
+  { cat: "Náusea, vômito e vertigem", nome: "Flunarizina", escolhaRx: "Confirme indicação e contraindicações antes de usar 10 mg", idadeMaxAdulto: 779, checarIdade: true, via: "VO", apres: "Comprimido de 10 mg. Vertix solução 5 mg/mL, 20 gotas/mL",
+    sus: SUS_N, fonte: "Vertix, bula profissional brasileira. HPRA, Sibelium para profilaxia de enxaqueca. AAO-HNS.",
+    ind: "Profilaxia da enxaqueca e vertigem vestibular. Não alivia a crise de enxaqueca.",
+    fx: [["Vertix · início no adulto","10 mg VO ao deitar. Reavaliar tolerância, indicação e duração antes de qualquer ajuste"],["Enxaqueca · Sibelium, Irlanda","Início com 10 mg à noite aos 18–64 anos e 5 mg a partir dos 65. Para 5 mg, se usado o gotejador Vertix 5 mg/mL, 1 mL = 20 gotas. Não presumir que o comprimido possa ser partido"],["Enxaqueca · reavaliação","Suspender se não houver melhora em 2 meses. Se houver resposta e precisar manter, a bula irlandesa orienta 5 dias de uso e 2 dias seguidos de pausa por semana, com interrupção após 6 meses"]],
+    obs: "Evitar em parkinsonismo, sintomas extrapiramidais, depressão atual ou antecedente de depressão recorrente. Suspender se surgirem sintomas motores ou depressivos. Sonolência e ganho de peso. Na VPPB, dar preferência à manobra de reposição.",
     rx: { nome: "Dicloridrato de flunarizina 10 mg, comprimido", opc: [["1 comprimido à noite por 30 dias", "Tomar 1 comprimido por via oral à noite, ao deitar, por 30 dias."]] } },
   { cat: "Alergia", nome: "Cetirizina", escolhaRx: "Confirmar ClCr e dose", via: "VO", apres: "Comprimido 10 mg; solução oral 1 mg/mL",
     sus: SUS_N, fonte: "Zyrtec solução e comprimidos, bula profissional.",
@@ -4687,38 +4698,45 @@ const ADULTO_PS = [
     fx: [["ClCr ≥ 50 mL/min","10 mg VO 1 vez ao dia, 1 comprimido de 10 mg ou 10 mL da solução de 1 mg/mL"],["ClCr 30–49 mL/min","5 mg uma vez ao dia (5 mL da solução)"],["ClCr 10–29 mL/min","5 mg a cada 48 h (5 mL da solução)"],["ClCr < 10 mL/min","Contraindicada"]],
     obs: "Pode causar sonolência. Se necessário ajustar pela função renal, utilizar a solução apropriada. O modelo com comprimido de 10 mg não contempla o ajuste.",
     rx: { nome: "Dicloridrato de cetirizina 10 mg, comprimido", opc: [["ClCr ≥ 50 mL/min · 1x/dia por 7 dias", "Tomar 1 comprimido por via oral 1 vez ao dia por 7 dias."]] } },
-  { cat: "Gastrointestinal", nome: "Diosmina + hesperidina", via: "VO", apres: "Comprimido 450 mg + 50 mg (500 mg); também 900 mg + 100 mg (1.000 mg)",
-    sus: SUS_N, fonte: "bula Daflon (Servier, 2019).",
+  { cat: "Gastrointestinal", nome: "Diosmina + hesperidina", escolhaRx: "Selecione crise aguda ou doença venosa crônica", via: "VO", apres: "Comprimido 450 mg + 50 mg (500 mg); também 900 mg + 100 mg (1.000 mg)",
+    sus: SUS_N, fonte: "Daflon 500 e 1.000 mg, bula profissional.",
     ind: "Crise hemorroidária; sintomas da doença venosa crônica.",
-    fx: [["Crise hemorroidária", "6 comprimidos de 500 mg ao dia por 4 dias; depois 4 ao dia por 3 dias"], ["Doença venosa crônica", "2 comprimidos de 500 mg ao dia (ou 1 de 1.000 mg)"]],
-    obs: "Tomar junto das refeições. Associar fibras, líquidos e banho de assento morno. Sangramento retal em maiores de 45 anos ou com sinais de alarme pede investigação.",
-    rx: { nome: "Diosmina 450 mg + hesperidina 50 mg, comprimido revestido", opc: [["Crise hemorroidária (7 dias)", "Tomar 3 comprimidos por via oral de 12 em 12 horas, junto das refeições, por 4 dias; depois, 2 comprimidos de 12 em 12 horas por mais 3 dias."], ["Doença venosa: 12/12 h por 30 dias", "Tomar 1 comprimido por via oral de 12 em 12 horas, junto das refeições, por 30 dias."]] } },
-  { cat: "Gastrointestinal", nome: "Policresuleno + cinchocaína", via: "Retal", apres: "Pomada retal 50 mg/g + 10 mg/g, com aplicador; também em supositório",
-    sus: SUS_N, fonte: "bula profissional Proctyl (Takeda, 2025).",
+    fx: [["Crise hemorroidária","3.000 mg/dia por 4 dias, depois 2.000 mg/dia por 3 dias. São 6 depois 4 comprimidos de 500 mg ou 3 depois 2 de 1.000 mg"],["Após a fase aguda","A bula descreve 1.000 mg/dia por pelo menos 3 meses ou conforme prescrição. Individualizar após reavaliação"],["Doença venosa crônica","500 mg de manhã e à noite ou 1.000 mg de manhã, por pelo menos 6 meses ou conforme prescrição"]],
+    obs: "Tomar com as refeições. Investigar sangramento retal e sinais de alarme. Reavaliar em 7 dias na crise, antes de decidir se é indicado manter. A posologia pós-hemorroidectomia é diferente.",
+    aps: [
+      { rot: "Comprimido 500 mg (450 + 50 mg)", rx: { nome: "Diosmina 450 mg + hesperidina 50 mg, comprimido revestido", opc: [["Crise hemorroidária · 7 dias","Tomar 3 comprimidos por via oral de 12 em 12 horas com alimento por 4 dias. Depois, 2 comprimidos de 12 em 12 horas por mais 3 dias. Retornar para reavaliação."],["Doença venosa crônica","Tomar 1 comprimido por via oral de manhã e 1 à noite, com alimento, até reavaliação em 30 dias."]] } },
+      { rot: "Comprimido 1.000 mg (900 + 100 mg)", rx: { nome: "Diosmina 900 mg + hesperidina 100 mg, comprimido revestido", opc: [["Crise hemorroidária · 7 dias","Tomar 1 comprimido por via oral com alimento 3 vezes ao dia por 4 dias. Depois, 1 comprimido 2 vezes ao dia por mais 3 dias. Retornar para reavaliação."],["Doença venosa crônica","Tomar 1 comprimido por via oral pela manhã, com alimento, até reavaliação em 30 dias."]] } },
+    ] },
+  { cat: "Gastrointestinal", nome: "Policresuleno + cinchocaína", escolhaRx: "Confira o local e a apresentação", via: "Retal", apres: "Pomada 50 + 10 mg/g em bisnagas de 30 ou 3 g. Supositório 100 + 27 mg.",
+    sus: SUS_N, fonte: "Proctyl, bula profissional.",
     ind: "Hemorroidas, fissura anal e prurido anal.",
-    fx: [["Pomada", "aplicar 2 a 3 vezes ao dia, após evacuar e fazer a higiene"], ["Supositório", "1 supositório 2 a 3 vezes ao dia; após a melhora, 1 vez ao dia"]],
-    obs: "Uso por tempo curto: reavaliar se passar de 7 dias. Após a melhora, 1 vez ao dia. Ardor local no início. Associar fibras, líquidos e banho de assento morno.",
-    rx: { nome: "Policresuleno 50 mg/g + cloridrato de cinchocaína 10 mg/g, pomada retal", uso: "RETAL", opc: [["2 a 3 vezes ao dia por 7 dias", "Aplicar a pomada na região anal, com o aplicador, 2 a 3 vezes ao dia, após evacuar e fazer a higiene, por 7 dias."]] } },
-  { cat: "Gastrointestinal", nome: "Racecadotrila", via: "VO", apres: "Cápsula 100 mg",
-    sus: SUS_N, fonte: "bula Tiorfan (cópia em farmácia).",
+    fx: [["Externa","2 cm da pomada de 30 g ou o conteúdo da bisnaga de 3 g. Massagear 2–3×/dia"],["Interna","Após evacuar, aplicar profundamente a pomada da bisnaga de 3 g com aplicador ou introduzir 1 supositório. Repetir 2–3×/dia até melhora"]],
+    obs: "Após melhorar, reduzir para 1 aplicação diária, de preferência ao deitar, até resolução. Reavaliar se persistir por 7 dias ou antes se piora ou sangramento. Pode haver ardor local.",
+    aps: [
+      { rot: "Pomada · 30 g, uso externo", rx: { nome: "Policresuleno 50 mg/g + cloridrato de cinchocaína 10 mg/g, pomada retal, bisnaga de 30 g", uso: "RETAL", opc: [["Externa · 2 vezes ao dia","Aplicar cerca de 2 cm de pomada na região anal externa, massageando 2 vezes ao dia. Após melhora, reduzir para 1 vez ao dia ao deitar até resolução. Se persistir por 7 dias, retornar para reavaliação."]] } },
+      { rot: "Pomada · 3 g, dose individual", rx: { nome: "Policresuleno 50 mg/g + cloridrato de cinchocaína 10 mg/g, pomada retal, bisnaga de 3 g", uso: "RETAL", opc: [["Externa · 2 vezes ao dia","Aplicar o conteúdo de 1 bisnaga na região anal externa, massageando 2 vezes ao dia. Após melhora, reduzir para 1 vez ao dia ao deitar até resolução. Se persistir por 7 dias, retornar para reavaliação."],["Interna · 2 vezes ao dia","Após evacuação, introduzir a pomada de 1 bisnaga por via retal com o aplicador 2 vezes ao dia. Após melhora, reduzir para 1 vez ao dia ao deitar até resolução. Se persistir por 7 dias, retornar para reavaliação."]] } },
+      { rot: "Supositório · 100 + 27 mg", rx: { nome: "Policresuleno 100 mg + cloridrato de cinchocaína 27 mg, supositório", uso: "RETAL", opc: [["Interna · 2 vezes ao dia","Após evacuação, introduzir 1 supositório por via retal 2 vezes ao dia. Após melhora, reduzir para 1 vez ao dia ao deitar até resolução. Se persistir por 7 dias, retornar para reavaliação."]] } },
+    ] },
+  { cat: "Gastrointestinal", nome: "Racecadotrila", escolhaRx: "Confirmar indicação excepcional e hidratação", via: "VO", apres: "Cápsula 100 mg",
+    sus: SUS_N, fonte: "Tiorfan cápsulas. Ministério da Saúde. SBP, 2023.",
     ind: "Diarreia aguda, junto da reidratação.",
-    fx: [["Dose", "100 mg a cada 8 h, até cessar a diarreia; máx. 7 dias e 400 mg/dia"]],
-    obs: "Antissecretor: não reduz a motilidade intestinal. Não substitui a reidratação. Não usar na diarreia com sangue ou febre alta. Angioedema: cautela em quem usa inibidor da ECA.",
-    ps: ["Racecadotrila 100 mg (1 cáps) VO"],
-    rx: { nome: "Racecadotrila 100 mg, cápsula", opc: [["8/8 h até cessar a diarreia (máx. 7 dias)", "Tomar 1 cápsula por via oral de 8 em 8 horas, até cessar a diarreia, por no máximo 7 dias."]] } },
+    fx: [["Se indicação individual","100 mg VO inicialmente. Depois 100 mg a cada 8 h, de preferência antes das refeições. Suspender quando cessar a diarreia. Máximo de 7 dias e 400 mg em 24 h incluindo a dose inicial"]],
+    obs: "Antissecretor: não reduz a motilidade intestinal. Não substitui a reidratação. Não usar na diarreia com sangue ou febre alta. Angioedema: cautela em quem usa inibidor da ECA. Não usar rotineiramente segundo o plano do MS. Evitar se diarreia após antibiótico ou suspeita de invasão. Rever uso de IECA. Interromper imediatamente e avaliar na suspeita de angioedema.",
+    ps: ["Racecadotrila 100 mg (1 cápsula) VO se indicação excepcional, sem dose inicial anterior. Manter reidratação"],
+    rx: { nome: "Racecadotrila 100 mg, cápsula", opc: [["8/8 h até cessar, no máximo 7 dias","Tomar 1 cápsula por via oral de 8 em 8 horas, de preferência antes das refeições. Contar a partir da última dose recebida. Não exceder 4 cápsulas em 24 horas. Suspender ao cessar a diarreia, no máximo 7 dias. Manter reidratação. Se inchaço de língua ou rosto, dificuldade para respirar, sangue ou febre, suspender e procurar urgência."]] } },
   { cat: "Gastrointestinal", nome: "Saccharomyces boulardii", via: "VO", apres: "Cápsula ou sachê de 200 mg; também cápsula de 100 mg",
     sus: SUS_N, fonte: "bula Floratil (Merck).",
     ind: "Diarreia aguda e diarreia associada a antibiótico (adjuvante).",
     fx: [["Dose", "200 mg a cada 12 h"]],
     obs: "Adjuvante: não substitui a reidratação. Não usar em portadores de cateter venoso central (relato de fungemia; bula); evitar também em imunocomprometidos e doentes críticos. Em geral, 2–3 dias bastam. Se persistir, reavaliar. Não tomar com líquidos quentes, gelados ou bebida alcoólica; antifúngicos orais reduzem a ação.",
     rx: { nome: "Saccharomyces boulardii 200 mg, cápsula", opc: [["12/12 h por 3 dias", "Tomar 1 cápsula por via oral de 12 em 12 horas por 3 dias."]] } },
-  { cat: "Gastrointestinal", nome: "Trimebutina", via: "VO", apres: "Cápsula mole 200 mg",
-    sus: SUS_N, fonte: "bula profissional Trimeb (Eurofarma, 2025).",
+  { cat: "Gastrointestinal", nome: "Trimebutina", escolhaRx: "Confirme frequência e duração", via: "VO", apres: "Cápsula mole 200 mg",
+    sus: SUS_N, fonte: "Digedrat, bula profissional.",
     ind: "Dor e cólica abdominal funcional, síndrome do intestino irritável, dispepsia funcional.",
-    fx: [["Dose", "200 mg, 2 a 3 vezes ao dia, antes das refeições"]],
-    obs: "Regulador da motilidade, bem tolerado. Não usar na dor abdominal a esclarecer. Contraindicada em menores de 12 anos; evitar no 1º trimestre da gestação.",
+    fx: [["Adulto","200 mg VO 2–3×/dia antes das refeições"],["Máximo","600 mg/dia (3 cápsulas)"]],
+    obs: "Engolir inteira com líquido, sem abrir ou mastigar. Não usar na dor abdominal a esclarecer. Evitar no 1º trimestre da gestação. Individualizar a duração e reavaliar se persistirem sintomas.",
     ps: ["Trimebutina 200 mg (1 cáps) VO"],
-    rx: { nome: "Maleato de trimebutina 200 mg, cápsula mole", opc: [["8/8 h antes das refeições, por 7 dias", "Tomar 1 cápsula por via oral de 8 em 8 horas, antes das refeições, por 7 dias."], ["12/12 h antes das refeições, por 7 dias", "Tomar 1 cápsula por via oral de 12 em 12 horas, antes das refeições, por 7 dias."]] } },
+    rx: { nome: "Maleato de trimebutina 200 mg, cápsula mole", opc: [["8/8 h antes das refeições, por 7 dias", "Engolir 1 cápsula inteira por via oral de 8 em 8 horas, antes das refeições, por 7 dias."], ["12/12 h antes das refeições, por 7 dias", "Engolir 1 cápsula inteira por via oral de 12 em 12 horas, antes das refeições, por 7 dias."]] } },
 
   { cat: "Psiquiatria", nome: "Paroxetina", via: "VO",
     sus: SUS_N, fonte: "Aropax. Pondera. NICE, depressão em adultos. AGS Beers 2023.",
@@ -5005,28 +5023,28 @@ const ADULTO_PS = [
     rx: { nome: "Lidocaína 25 mg/g + prilocaína 25 mg/g, creme — 1 bisnaga de 5 g", uso: "TÓPICO", opc: [["1 h antes do procedimento (adulto)", "Aplicar camada espessa do creme (cerca de 2 g para o pequeno procedimento) sobre a pele do local indicado, sem espalhar, e cobrir com o curativo oclusivo 1 hora antes do procedimento. Não aplicar em pele ferida."]] } },
 
   { cat: "Urinário e ginecológico", nome: "Nistatina vaginal", via: "Vaginal", apres: "Creme vaginal de 25.000 UI/g (bisnaga de 60 g, com 14 aplicadores de 4 g = 100.000 UI)",
-    sus: "o creme vaginal não consta na RENAME 2024 (no componente Básico há miconazol creme vaginal).", fonte: "bula Neo Mistatin creme vaginal (cópia); PCDT de IST 2022 (Ministério da Saúde), Quadro 33.",
-    ind: "Candidíase vulvovaginal (primeira opção no PCDT, ao lado do miconazol).",
-    fx: [["Dose", "1 aplicador cheio (100.000 UI) à noite, ao deitar, por 14 dias"]],
-    obs: "Pode ser usada na gestação; na gestante, introduzir o aplicador com cuidado, sem pressionar o colo (bula). Tratamento mais longo que o dos azóis. Manter durante a menstruação (bula). Pode enfraquecer preservativos de látex.",
-    rx: { nome: "Nistatina 25.000 UI/g, creme vaginal — com aplicadores", uso: "VAGINAL", opc: [["À noite por 14 dias", "Aplicar 1 aplicador cheio por via vaginal à noite, ao deitar, por 14 dias."]] } },
-  { cat: "Urinário e ginecológico", nome: "Clotrimazol vaginal", via: "Vaginal",
-    sus: SUS_N, fonte: "bulas Gino-Canesten 1 comprimido e Gino-Canesten 3 creme (Bayer) e clotrimazol creme vaginal 1% (EMS), cópias; diretriz de IST do CDC (2021).",
+    sus: "o creme vaginal não consta na RENAME 2024 (no componente Básico há miconazol creme vaginal).", fonte: "Albistin, bula profissional. MS, PCDT IST. CDC, candidíase vulvovaginal.",
+    ind: "Candidíase vulvovaginal não complicada.",
+    fx: [["Nistatina 25.000 UI/g","Aplicar 4 g (100.000 UI) por via vaginal 1 vez ao dia, à noite, por 14 dias. Verificar o volume do aplicador da marca"]],
+    obs: "Na gestação, discutir escolha com pré-natal. O CDC prioriza azol tópico por 7 dias. Se indicada nistatina, evitar pressão do aplicador sobre o colo. Manter durante a menstruação. Pode danificar preservativos e diafragmas de látex.",
+    rx: { nome: "Nistatina 25.000 UI/g, creme vaginal — com aplicadores", uso: "VAGINAL", opc: [["À noite por 14 dias", "Aplicar 1 aplicador cheio (4 g, equivalentes a 100.000 UI) por via vaginal à noite, ao deitar, por 14 dias."]] } },
+  { cat: "Urinário e ginecológico", nome: "Clotrimazol vaginal", escolhaRx: "Confirme quadro não complicado, ausência de gestação e apresentação", via: "Vaginal",
+    sus: SUS_N, fonte: "Gino-Canesten, bula profissional. CDC, candidíase vulvovaginal.",
     ind: "Candidíase vulvovaginal.",
-    fx: [["Creme 1% (10 mg/g)", "1 aplicador à noite, ao deitar, por 6 dias"], ["Creme 2% (20 mg/g)", "1 aplicador à noite, ao deitar, por 3 dias"], ["Comprimido ou cápsula vaginal de 500 mg", "dose única, à noite"]],
-    obs: "Enfraquece preservativos e diafragmas de látex. Não fazer o tratamento durante a menstruação: concluir antes do início (bula). Gestação: a bula brasileira manda usar o comprimido ou a cápsula de 500 mg, inseridos sem aplicador, sempre com orientação médica (no 1º trimestre, só se o médico indicar); o CDC prefere 7 dias de azol tópico.",
+    fx: [["Creme 1%","1 aplicador de 5 g (50 mg) por via vaginal à noite por 6 dias consecutivos"],["Creme 2%","1 aplicador de 5 g (100 mg) à noite por 3 dias consecutivos"],["Comprimido ou cápsula vaginal","500 mg por via vaginal, dose única à noite"]],
+    obs: "Na gestação, o CDC recomenda azol tópico por 7 dias. A bula brasileira orienta comprimido ou cápsula sem aplicador sob avaliação médica. Os esquemas curtos deste cartão são para não gestantes. Pode enfraquecer látex. Concluir antes da menstruação.",
     aps: [
-      { rot: "Creme vaginal 1% (10 mg/g)", rx: { nome: "Clotrimazol 10 mg/g, creme vaginal — com 6 aplicadores", uso: "VAGINAL", opc: [["À noite por 6 dias", "Aplicar 1 aplicador cheio por via vaginal à noite, ao deitar, por 6 dias."]] } },
-      { rot: "Creme vaginal 2% (20 mg/g)", rx: { nome: "Clotrimazol 20 mg/g, creme vaginal — com 3 aplicadores", uso: "VAGINAL", opc: [["À noite por 3 dias", "Aplicar 1 aplicador cheio por via vaginal à noite, ao deitar, por 3 dias."]] } },
+      { rot: "Creme vaginal 1% (10 mg/g)", rx: { nome: "Clotrimazol 10 mg/g, creme vaginal — com 6 aplicadores", uso: "VAGINAL", opc: [["À noite por 6 dias", "Aplicar 1 aplicador cheio (5 g, equivalentes a 50 mg) por via vaginal à noite por 6 dias consecutivos."]] } },
+      { rot: "Creme vaginal 2% (20 mg/g)", rx: { nome: "Clotrimazol 20 mg/g, creme vaginal — com 3 aplicadores", uso: "VAGINAL", opc: [["À noite por 3 dias", "Aplicar 1 aplicador cheio (5 g, equivalentes a 100 mg) por via vaginal à noite por 3 dias consecutivos."]] } },
       { rot: "Comprimido vaginal 500 mg", rx: { nome: "Clotrimazol 500 mg, comprimido vaginal — com aplicador", uso: "VAGINAL", opc: [["Dose única à noite", "Introduzir 1 comprimido por via vaginal à noite, ao deitar, em dose única."]] } },
     ] },
-  { cat: "Urinário e ginecológico", nome: "Fenticonazol", via: "Vaginal",
-    sus: SUS_N, fonte: "bulas Fentizol creme vaginal e óvulo (Aché, cópias).",
+  { cat: "Urinário e ginecológico", nome: "Fenticonazol", escolhaRx: "Confirme ausência de gestação e apresentação", via: "Vaginal",
+    sus: SUS_N, fonte: "Fentizol creme e óvulo, bulas profissionais. PCDT IST, MS.",
     ind: "Candidíase vulvovaginal.",
-    fx: [["Creme vaginal 2% (20 mg/g)", "1 aplicador cheio (5 g) à noite, ao deitar, por 7 dias seguidos"], ["Óvulo de 600 mg", "1 óvulo à noite, ao deitar, em dose única"]],
-    obs: "Pode danificar preservativos e diafragmas de látex. Não recomendado na gestação (bula); se o médico indicar, a gestante só usa o aplicador com orientação médica. Não usar durante a menstruação. Contraindicado em crianças (bula).",
+    fx: [["Creme 2%","1 aplicador de 5 g (100 mg) por via vaginal à noite durante 7 dias consecutivos"],["Óvulo vaginal 600 mg","1 óvulo à noite em dose única. Uso exclusivamente intravaginal"]],
+    obs: "Não recomendado na gestação. Pode danificar preservativos e diafragmas de látex. Para candidíase não complicada, o PCDT recomenda tratar apenas parcerias sintomáticas, embora a bula sugira avaliar o tratamento da parceria.",
     aps: [
-      { rot: "Creme vaginal 2% (20 mg/g)", rx: { nome: "Nitrato de fenticonazol 20 mg/g, creme vaginal — com 7 aplicadores", uso: "VAGINAL", opc: [["À noite por 7 dias", "Aplicar 1 aplicador cheio por via vaginal à noite, ao deitar, por 7 dias seguidos."]] } },
+      { rot: "Creme vaginal 2% (20 mg/g)", rx: { nome: "Nitrato de fenticonazol 20 mg/g, creme vaginal — com 7 aplicadores", uso: "VAGINAL", opc: [["À noite por 7 dias", "Aplicar 1 aplicador cheio (5 g, equivalentes a 100 mg) por via vaginal à noite, ao deitar, por 7 dias seguidos."]] } },
       { rot: "Óvulo 600 mg", rx: { nome: "Nitrato de fenticonazol 600 mg, óvulo vaginal — com aplicador", uso: "VAGINAL", opc: [["Dose única à noite", "Introduzir 1 óvulo por via vaginal à noite, ao deitar, em dose única."]] } },
     ] },
 
@@ -5726,6 +5744,15 @@ function impedimento(m, ped, w, i) {
     (c.perfil && c.perfil !== (ped ? "ped" : "adu") ? "perfil " + nomePerfil(c.perfil) + " ativo. Confira o perfil acima ou use Novo" : "");
 }
 const paresEvitarRx=[
+  ["A:Levonorgestrel","A:Rifampicina — contato de meningite","Possível redução de eficácia do levonorgestrel por indutor enzimático. Rever contracepção de emergência imediatamente"],
+  ["A:Levonorgestrel","A:Fenitoína — manutenção","Possível redução de eficácia do levonorgestrel por indutor enzimático. Rever contracepção de emergência imediatamente"],
+  ["A:Levonorgestrel","A:Fenobarbital oral","Possível redução de eficácia do levonorgestrel por indutor enzimático. Rever contracepção de emergência imediatamente"],
+  ["A:Levonorgestrel","A:Carbamazepina","Possível redução de eficácia do levonorgestrel por indutor enzimático. Rever contracepção de emergência imediatamente"],
+  ["A:Tansulosina","A:Itraconazol","Inibidor potente da CYP3A4 com tansulosina. Associação contraindicada na bula consultada"],
+  ["A:Tansulosina","A:Claritromicina","Inibidor potente da CYP3A4 com tansulosina. Associação contraindicada na bula consultada"],
+  ["A:Omeprazol oral","A:Pantoprazol","Dois inibidores da bomba de prótons. Rever a duplicidade e manter apenas um"],
+  ["Escopolamina gotas","Racecadotrila","Buscopan não deve ser usado em criança com diarreia aguda ou persistente"],
+  ["A:Loperamida","A:Racecadotrila","Dois antidiarreicos na mesma receita. Rever indicação, hidratação e sinais de alarme"],
   ["A:Acetilcisteína","A:Levodropropizina","Não associar antitussígeno e acetilcisteína pelo risco de retenção de secreções"],
   ["A:Hidroxizina","A:Levofloxacino","Hidroxizina com levofloxacino. Risco de prolongamento do QT. Rever a associação"],
   ["A:Hidroxizina","A:Ciprofloxacino","Hidroxizina com ciprofloxacino. Risco de prolongamento do QT. Rever a associação"],
@@ -5790,7 +5817,7 @@ function conflitoReceita(ch) {
     return "Há dois anti-inflamatórios sistêmicos. Escolha somente um";
   const dipirona=k=>["A:Dipirona oral","A:Orfenadrina + dipirona + cafeína","A:Dipirona + isometepteno + cafeína"].includes(k.split("|")[0]) || (k.startsWith("A:Escopolamina oral")&&Number(k.split("|")[1]??apSel["A:Escopolamina oral"]??0)<2);
   if(dipirona(ch)&&itens.filter(dipirona).length>1)return "Há dipirona em mais de um item. Escolha apenas um";
-  if(["A:Beclometasona inalatória","A:Budesonida inalatória","A:Salmeterol + fluticasona","A:Budesonida nasal","A:Fluticasona nasal","A:Acetilcisteína","A:Levodropropizina","A:Fexofenadina","A:Dexclorfeniramina + betametasona","A:Sumatriptano","A:Ibuprofeno","A:Cetoprofeno","A:Paracetamol","A:Bupropiona","A:Digoxina","A:Zolpidem","A:Trazodona","A:Clonazepam","A:Fluoxetina","A:Escitalopram","A:Paroxetina","A:Haloperidol oral","A:Risperidona","A:Clorpromazina oral","A:Levomepromazina"].includes(id)
+  if(["A:Betaistina","A:Hidróxido de alumínio + hidróxido de magnésio","A:Ácido fólico","A:Diosmina + hesperidina","A:Policresuleno + cinchocaína","A:Tansulosina","A:Levonorgestrel","A:Clotrimazol vaginal","A:Fenticonazol","A:Simeticona","A:Beclometasona inalatória","A:Budesonida inalatória","A:Salmeterol + fluticasona","A:Budesonida nasal","A:Fluticasona nasal","A:Acetilcisteína","A:Levodropropizina","A:Fexofenadina","A:Dexclorfeniramina + betametasona","A:Sumatriptano","A:Ibuprofeno","A:Cetoprofeno","A:Paracetamol","A:Bupropiona","A:Digoxina","A:Zolpidem","A:Trazodona","A:Clonazepam","A:Fluoxetina","A:Escitalopram","A:Paroxetina","A:Haloperidol oral","A:Risperidona","A:Clorpromazina oral","A:Levomepromazina"].includes(id)
     &&itens.some(k=>k!==ch&&k.split("|")[0]===id))
     return "Há duas apresentações de "+id.slice(2)+". Mantenha uma só no modelo para evitar duplicidade de dose";
   if(((id==="A:Sinvastatina"&&(ativos.has("A:Amiodarona oral")||ativos.has("A:Anlodipino")))||(["A:Amiodarona oral","A:Anlodipino"].includes(id)&&ativos.has("A:Sinvastatina")))&&opSel["A:Sinvastatina"]===1) return "Com amiodarona ou anlodipino, a sinvastatina deve ser limitada a 20 mg/dia. Reavalie a opção de 40 mg";
@@ -5820,8 +5847,6 @@ function motivoReceita(m, ped, w, i, ch) {
   if (ped && !w) return "informe o peso para calcular";
   if (m.iver&&ivermectinaOral(w).erro)return ivermectinaOral(w).erro;
   if (!ped && !w && typeof instrucaoRx(m,ch) === "function") return "informe o peso para calcular";
-  if (ped && m.nome==="Macrogol 3350" && /7 g/.test(m.rx.nome))
-    return "confira a bula do envelope de 7 g. Preparo e idade mínima pendentes de confirmação";
   if (ped) {
     const t = itemReceita(m,w,i).texto;
     if (/^(?:dar |tomar |aplicar )?\[/i.test(t) || /\[(?:se <|informe|abaixo|não usar)/i.test(t))
@@ -6242,7 +6267,7 @@ function linhasPSped(m, w, i) {
 }
 /* Texto de referência das apresentações. Para o atendimento usar linhasPSped com validação do caso. */
 function linhasCatalogoPed(m, w, i) {
-  if((m.pesoMax!=null&&w>m.pesoMax)||m.somenteReferencia||m.estimativa||m.nome==="Zinco"&&i>=60)return [];
+  if(m.semPS|| (m.pesoMax!=null&&w>m.pesoMax)||m.somenteReferencia||m.estimativa||m.nome==="Zinco"&&i>=60)return [];
   if (!w || w < 3 || w > 150) return [];
   if (i == null && (m.exigirIdade||m.idadeMin||psPedIdade(m, w))) return [];
   if ((m.idadeMin && i < m.idadeMin) || (m.idadeMax!=null&&i>m.idadeMax) || (m.pesoMin && w < m.pesoMin)) return [];
