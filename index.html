@@ -13478,7 +13478,10 @@ function navegar(muda, antes) {
   if (telaEstreita() && a.a && d.a && a.m === d.m && a.c === d.c && a.q === d.q && a.p === d.p) { gravaNav(d); return; }
   d.n = ++nNav; gravaNav(d, true);
 }
+// Uma única entrada para Voltar e Avançar. O guia decide se o atendimento precisa mudar.
+let tratarHistoricoAjuda;
 window.addEventListener("popstate", ev => {
+  if (tratarHistoricoAjuda?.(ev.state)) return;
   const h=ev.state; if(!h||!h.m)return;
   const e=h.t===atendimento&&navegacaoLocal.get(h.n)||{m:h.m,t:h.t,n:h.n,c:"Todos"};
   const tela = telaNav(estadoNav()), volta = e.n < nNav, outro = e.t !== atendimento;   // passo de outro paciente: só a aba
@@ -13518,21 +13521,21 @@ function cancelarBuscaPendente() {
   clearTimeout(esperaBusca);
   esperaBusca = null;
 }
-function concluirBuscaPendente() {
+function concluirBuscaPendente(registrarPasso=true) {
   if (esperaBusca==null) return;
   cancelarBuscaPendente();
-  aplicarBusca();
+  aplicarBusca(registrarPasso);
 }
 /* A busca vale para todas as classes: ao digitar, a classe aberta dá lugar a "Todos". */
 $("busca").addEventListener("input", () => {
   cancelarBuscaPendente();
   esperaBusca = setTimeout(aplicarBusca,150);
 });
-function aplicarBusca() {
+function aplicarBusca(registrarPasso=true) {
   esperaBusca = null;
   const muda = () => { if ($("busca").value.trim() && catAtual !== "Todos") { catAtual = "Todos"; montarChips(); medirCabecalho(); }
   recomecarLista(); render(); };
-  if (!temBusca && $("busca").value.trim()) navegar(muda, Object.assign(estadoNav(), { q: false })); else muda();
+  if (registrarPasso && !temBusca && $("busca").value.trim()) navegar(muda, Object.assign(estadoNav(), { q: false })); else muda();
 }
 $("idadeUn").addEventListener("change", render);
 render();
@@ -13806,15 +13809,25 @@ gravaNav(estadoNav());
     } catch (_) { empilhou=false; } // Arquivos locais podem ter restrições de navegação.
     exibir(rota,botao);
   }
-  // Impedir que a navegação entre o guia e o aplicativo redesenhe o caso.
-  window.addEventListener("popstate",ev=>{
+  tratarHistoricoAjuda = estado => {
     const rota = lerRota();
-    if (!rota && !janela) return;
-    ev.stopImmediatePropagation();
-    if (!rota) { desmontar(); return; }
-    empilhou = ev.state?.apoio===true;
-    exibir(rota);
-  },true);
+    if (rota) {
+      // Avançar durante a digitação já mudou a entrada do histórico.
+      // Aplicar a busca sem substituir a rota pública pelo estado do caso.
+      if (!janela) {
+        concluirBuscaPendente(false);
+        anterior = {m:modoApp,t:atendimento,n:nNav};
+      }
+      empilhou = estado?.apoio===true;
+      exibir(rota);
+      return true;
+    }
+    if (!janela) return false;
+    desmontar();
+    // No retorno simples, manter o próprio cartão, fontes abertas e edições.
+    // Um salto para outra posição ainda deve navegar no aplicativo.
+    return !estado?.m || (estado.t===atendimento && estado.n===nNav && estado.m===modoApp);
+  };
 
   function abrirAjuda() {
     document.title = "Como usar · "+tituloApp;

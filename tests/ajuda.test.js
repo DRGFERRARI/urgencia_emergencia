@@ -1,5 +1,5 @@
 /* Primeiros passos. Só dados fictícios. Nunca abre WhatsApp nem envia mensagens.
-   node tests/ajuda.test.js [entrada|tutorial|compartilhar|ajuda] */
+   node tests/ajuda.test.js [entrada|tutorial|compartilhar|ajuda|retorno] */
 const {chromium, webkit} = require("playwright");
 const {pathToFileURL} = require("node:url");
 const path = require("node:path");
@@ -396,5 +396,50 @@ caso("entrada","convite sem chamar teclado e acesso por fragmento na mesma aba",
 caso("entrada","foco ao entrar pelo link de compartilhamento",{w:1024,h:768,sufixo:"#compartilhar"},async(p,ok,igual)=>{
   await p.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve()))));
   igual(await p.evaluate(()=>document.activeElement.id),"tituloCentral","âncora sob o painel");
+});
+caso("retorno","não reconstruir cartão nem fechar as fontes consultadas",{w:375,h:667},async(p,ok,igual)=>{
+  await p.fill("#peso","20");await p.fill("#idade","6");await p.fill("#busca","dipirona");
+  await p.locator("#lista button:visible").filter({hasText:"Dipirona oral"}).first().click();
+  await p.locator("#det .referenciaDados summary").first().click();
+  const det=await p.locator("#det").elementHandle();
+  await p.click("#comoUsar");await p.click("#fecharCentral");await fechado(p);
+  ok(await det.evaluate(d=>d===$("det") && d.querySelector(".referenciaDados").open),"cartão recriado ou fontes fechadas");
+  await p.locator("#lista button:visible").filter({hasText:"Dipirona oral"}).first().click();
+  igual(await p.locator("#det").count(),0,"cartão não recolhido no início");
+  await p.click("#compartilharApp");await p.click("#fecharCentral");await fechado(p);
+  igual(await p.locator("#det").count(),0,"reabriu cartão recolhido");
+});
+caso("retorno","manter edição após revisar a conduta",{w:390,h:844},async(p,ok,igual)=>{
+  await p.click("#modoAdu");await p.fill("#peso","70");await p.fill("#busca","dipirona");
+  await p.locator("#lista button:visible").filter({hasText:"Dipirona injetável"}).first().click();
+  await p.locator("#det button").filter({hasText:"+ Conduta"}).first().click();
+  await p.locator("#det .revisarFicha").first().click();
+  await p.click("#editarCampos");await p.fill("#f-subj","EXEMPLO-FICTICIO-DE-EDICAO");
+  ok(!await p.isVisible("#painel.aberto"),"painel já aberto");
+  await p.click("#comoUsar");await p.click("#abrirTutorial");await p.click("#pularTutorial");
+  await p.locator("#buscarAjuda").waitFor();await p.click("#fecharCentral");await fechado(p);
+  ok(!await p.isVisible("#painel.aberto"),"reabriu a revisão sobre a edição em curso");
+  igual(await p.inputValue("#f-subj"),"EXEMPLO-FICTICIO-DE-EDICAO");
+});
+caso("retorno","avançar do navegador durante busca em andamento",{w:1280},async(p,ok,igual)=>{
+  await p.click("#modoAdu");await p.click("#comoUsar");await p.click("#fecharCentral");await fechado(p);
+  await p.evaluate(()=>{
+    $("busca").value="dipirona";
+    $("busca").dispatchEvent(new Event("input",{bubbles:true}));
+    history.forward();
+  });
+  await p.locator("#buscarAjuda").waitFor();
+  await p.waitForTimeout(240); // Supera os 150 ms do atraso da busca.
+  igual(await p.evaluate(()=>history.state),{apoio:true},"busca substituiu a entrada da ajuda");
+  await p.click("#fecharCentral");await fechado(p);
+  igual(await p.inputValue("#busca"),"dipirona");
+  ok(/dipirona/i.test(await p.innerText("#lista")),"busca não aplicada");
+  igual(new URL(p.url()).hash,"");
+});
+caso("retorno","várias posições de uma vez no histórico",{w:390},async(p,ok,igual)=>{
+  await p.click("#modoAdu");await p.click("#modoFicha");await p.click("#comoUsar");await p.click("#abrirTutorial");
+  await p.evaluate(()=>history.go(-3));await fechado(p);
+  igual(await p.evaluate(()=>[history.state.m,modoApp]),["adu","adu"],"não respeitou o destino do histórico");
+  ok(await p.isVisible("#busca"),"permaneceu na ficha");
 });
 rodar().catch(e=>{console.error(e.message);process.exitCode=1;});
