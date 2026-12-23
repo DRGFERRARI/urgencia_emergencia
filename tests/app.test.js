@@ -2806,7 +2806,7 @@ const LOTE5_FIXO = {
   "Mometasona creme": {"ap":["Furoato de mometasona 0,1% (1 mg/g), creme ou pomada"],"rx":["Furoato de mometasona 1 mg/g, creme"],"tags":[],"marcas":["Topison"]}
 };
 const LOTE5_TOPICOS = [
-  ["Óxido de zinco + vitaminas A e D pomada","Proteção da pele na área das fraldas. Hipoglós tradicional contém 150 mg/g de óxido de zinco, 5.000 UI/g de palmitato de retinol e 900 UI/g de colecalciferol. Contém lanolina e óleo de amendoim. Não trata infecção.","TÓPICO","A cada troca de fralda, aplicar uma camada generosa sobre a pele limpa, cobrindo toda a região das fraldas.",["Hipoglós"]],
+  ["Óxido de zinco + vitaminas A e D pomada","Proteção da pele na área das fraldas. Hipoglós tradicional contém 150 mg/g de óxido de zinco, 5.000 unidades internacionais/g de palmitato de retinol e 900 unidades internacionais/g de colecalciferol. Contém lanolina e óleo de amendoim. Não trata infecção.","TÓPICO","A cada troca de fralda, aplicar uma camada generosa sobre a pele limpa, cobrindo toda a região das fraldas.",["Hipoglós"]],
   ["Dexpantenol 5% pomada","Prevenção e tratamento da dermatite de fraldas. Dexprotenol 50 mg/g sem limite de idade na bula. Contém lanolina e óleo de amêndoas. Confira os componentes da apresentação.","TÓPICO","Limpar a pele e aplicar uma camada da pomada na região das fraldas a cada troca.",["Bepantriz","Cicatenol","Depantex"]],
   ["Mupirocina 2% pomada","Impetigo leve, localizado e não bolhoso. Guia do HC-FMUSP, 3×/dia por 5 dias. A bula limita a 10 dias. Não usar dentro do nariz, nos olhos ou em ferida extensa. Se lesões numerosas ou sintomas sistêmicos, reavaliar a indicação de tratamento oral.","TÓPICO","Aplicar camada fina nas lesões de impetigo, após limpeza, 3 vezes ao dia por 5 dias. Lavar as mãos após aplicar. Retornar se piora ou se não melhorar.",["Bactroban","Bacrocin"]]
 ];
@@ -3158,7 +3158,7 @@ async function testeLote5(browser) {
   }, { L: LOTE5, EXATO: LOTE5_EXATO, FIXO: LOTE5_FIXO, OBS: LOTE5_OBS, TOPF: LOTE5_TOPICOS, IDADE: LOTE5_IDADE, VIA: LOTE5_VIA, DEGRAUS: LOTE5_DEGRAUS });
   checa("lote 5: " + LOTE5_EXATO.length + " cenários de regressão (cartão, título e texto da receita; limites de idade e casos sem idade)", r.bula.length === 0 && r.nBula === 107, r.nBula + " linhas; " + r.bula.slice(0, 4).join(" || "));
   checa("lote 5: apresentação, título da receita, avisos, nomes comerciais, frases dos cuidados e tópicos iguais aos dados da revisão; a concentração do título está na apresentação", r.fixo.length === 0, r.fixo.slice(0, 6).join(" || "));
-  checa("lote 5: os itens ficam na ordem revisada (bloco antes da sedação, classe nova no fim) e os tópicos depois dos seus vizinhos", r.ordem === " / true / true / Permetrina 5% loção; Permetrina 1% loção; Nistatina + óxido de zinco pomada (100.000 UI/g + 200 mg/g); Óxido de zinco + vitaminas A e D pomada; Dexpantenol 5% pomada; Miconazol creme 2%; Neomicina + bacitracina pomada; Mupirocina 2% pomada; Sulfadiazina de prata 1% creme; Hidrocortisona 1% creme; Dexametasona 0,1% creme; Cloreto de sódio 0,9% — lavagem nasal; Cloreto de sódio 0,9% — inalação", r.ordem);
+  checa("lote 5: os itens ficam na ordem revisada (bloco antes da sedação, classe nova no fim) e os tópicos depois dos seus vizinhos", r.ordem === " / true / true / Permetrina 5% loção; Permetrina 1% loção; Nistatina + óxido de zinco pomada (100.000 unidades internacionais/g + 200 mg/g); Óxido de zinco + vitaminas A e D pomada; Dexpantenol 5% pomada; Miconazol creme 2%; Neomicina + bacitracina pomada; Mupirocina 2% pomada; Sulfadiazina de prata 1% creme; Hidrocortisona 1% creme; Dexametasona 0,1% creme; Cloreto de sódio 0,9% — lavagem nasal; Cloreto de sódio 0,9% — inalação", r.ordem);
   checa("lote 5: idade mínima do modelo em cada item e apresentação, com aviso na receita abaixo dela e só abaixo dela", r.idade.length === 0 && r.nAviso === 22, r.nAviso + " avisos; " + r.idade.slice(0, 4).join(" || "));
   checa("lote 5: classe, via e via de uso da receita iguais à lista escrita à mão", r.via.length === 0, r.via.join(", "));
   checa("lote 5: o cartão e a receita só mudam nas idades da lista de degraus", r.degraus.length === 0, r.degraus.slice(0, 6).join(" || "));
@@ -3200,7 +3200,7 @@ async function testeLote5(browser) {
   await page.locator("#chips .chip", { hasText: "Todos" }).click();
   await page.fill("#busca", "hipoglos"); await page.waitForTimeout(250);
   const top = await page.locator("#det .card").innerText();
-  checa("óxido de zinco e vitaminas A e D com a marca, os teores e a advertência dos excipientes", /Óxido de zinco \+ vitaminas A e D pomada.*Proteção da pele na área das fraldas.*150 mg\/g.*5\.000 UI\/g.*900 UI\/g.*lanolina e óleo de amendoim/.test(top)&&/Nomes comerciais: Hipoglós/.test(top),top.slice(-390));
+  checa("óxido de zinco e vitaminas A e D com a marca, os teores e a advertência dos excipientes", /Óxido de zinco \+ vitaminas A e D pomada.*Proteção da pele na área das fraldas.*150 mg\/g.*5\.000 unidades internacionais\/g.*900 unidades internacionais\/g.*lanolina e óleo de amendoim/.test(top)&&/Nomes comerciais: Hipoglós/.test(top),top.slice(-390));
   checa("lote 5 sem erro de JavaScript", erros.length === 0, erros.join(" | "));
   await page.close();
 }

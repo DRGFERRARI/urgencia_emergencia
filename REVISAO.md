@@ -1,3 +1,13 @@
+# Dose e Conduta · revisão de 23 de dezembro de 2026
+
+**Versão 2026.12.23-r1**. A revisão documental abrangeu 510 cartões de medicamentos, sendo 358 de adulto e 152 de pediatria. O catálogo passou de 701 para 733 apresentações. Os 13 atalhos pediátricos de uso local são adicionais.
+
+[Consultar o registro por etapa e por cartão](docs/revisao-clinica-2026-12-23.md). Em cada cartão do [Dose e Conduta](https://doseeconduta.com.br/), abra **Fontes e critérios da dose** para consultar o código, as referências e as ressalvas.
+
+A revisão teve assistência de IA e não passou por validação clínica independente. Antes de prescrever, conferir indicação, características do paciente, formulação, bula vigente e protocolo local. Registros anteriores abaixo preservam o histórico e podem incluir doses ou recursos já alterados.
+
+---
+
 # Revisão das doses — 08/12/2026
 
 Registro do que foi conferido, corrigido e do que ficou sem confirmação na calculadora (`index.html`).

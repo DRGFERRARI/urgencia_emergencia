@@ -1269,3 +1269,17 @@ caso("reperfusao","troca de fibrinolítico, repetição de bólus e continuidade
   await abrir(iam,"adu",70,600);await p.selectOption("#det select.ps","1");await botao("+ Conduta").click();
   ok(!await p.locator("dialog").count()&&await p.evaluate(()=>ficha.planos.length===1&&ficha.planos[0].etapa.n===2&&!validarPlano(ficha.planos[0])),"etapa seguinte");
 });
+
+caso("topicos","concentração por extenso no atalho, na receita e na volta da Ficha",async({p,ok,ficha})=>{
+  await p.click("#modoPed");await p.fill("#idade","3");await p.fill("#peso","15");
+  await p.locator("#chips .chip",{hasText:"Tópicos"}).click();
+  const nist=p.locator('#det li[data-topico^="Nistatina"]');
+  ok(/100\.000 unidades internacionais\/g/.test(await nist.innerText()),"concentração na pomada");
+  ok(!/\bUI?\b/.test(await p.locator("#det .ref").innerText()),"abreviação nos atalhos");
+  ok(/Dermodex/.test(await nist.innerText())&&await nist.locator("details a").count()>0,"busca por marca ou fontes perdidas");
+  await nist.locator("button").click();
+  const r=await p.inputValue("#rxTexto");
+  ok(/100\.000 unidades internacionais\/g/i.test(r)&&!/\bUI?\b/.test(r)&&/fraldas/i.test(r),"concentração na receita");
+  await ficha();await p.click("#modoPed");await p.fill("#busca","Dermodex");
+  ok(await nist.isVisible()&&/Na receita/i.test(await nist.locator("button").innerText()),"identificação na volta");
+});
