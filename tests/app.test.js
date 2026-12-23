@@ -208,8 +208,9 @@ async function testeReceitaAdulto(browser) {
   checa("trocar a apresentação exibida não mexe no que já está na receita", r2 === r1 && (await card.locator(".btn", { hasText: "+ Receita" }).count()) === 1 && /Na receita: Comprimido 20 mg/.test(await card.innerText()), JSON.stringify(r2));
   await card.locator(".btn", { hasText: "+ Receita" }).click();
   const r2b = await page.inputValue("#rxTexto");
-  checa("cada apresentação marcada vira um item da receita", r2b.indexOf("1) Prednisona 20 mg, comprimido") >= 0 && r2b.indexOf("2) Prednisona 5 mg, comprimido\n   Tomar 8 comprimidos (40 mg)") >= 0, JSON.stringify(r2b));
+  checa("dois esquemas completos de prednisona impedem copiar doses em dobro", /1\) Prednisona 20 mg/.test(r2b) && /2\) Prednisona 5 mg/.test(r2b) && !/Tomar/.test(r2b) && (r2b.match(/duplicidade de dose/g)||[]).length===2 && await page.isDisabled("#copiarRx"),JSON.stringify(r2b));
   await card.locator(".btn", { hasText: "✓ Na receita" }).click();
+  checa("retirar a apresentação alternativa libera a dose original", (await page.inputValue("#rxTexto"))===r1 && !(await page.isDisabled("#copiarRx")));
   const r3 = await page.evaluate(() => {
     const m = ADULTO.filter(x => x.nome === "Captopril")[0];
     m.rx = { nome: "Antibiótico de teste 500 mg", txt: "Tomar 1 comprimido de 8 em 8 horas por 7 dias.", ctrl: "atm" };

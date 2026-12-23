@@ -42,8 +42,8 @@
   },
   "Nimodipino": {
    "ind": "Hemorragia subaracnóidea por aneurisma: prevenção de isquemia cerebral tardia.",
-   "obs": "Iniciar precocemente, dentro de 96 h da HSA. Confirmar disponibilidade e apresentação. Na sonda gástrica, só usar formulação enteral compatível. Para a solução de 6 mg/mL (Nymalize), 60 mg = 10 mL. Usar seringa enteral e lavar a sonda com 10 mL de SF 0,9%. Administrar 1 h antes ou 2 h após alimentação. Nunca injetar formulações orais. Monitorar PA e perfusão cerebral. O esquema enteral de 21 dias difere da sequência de tratamento da bula brasileira de Nimovas.",
-   "fonte": "AHA/ASA 2023, HSA aneurismática. Nymalize, rótulo americano. Nimovas, bula brasileira.",
+   "obs": "Iniciar precocemente, dentro de 96 h da HSA. Confirmar disponibilidade e apresentação. Na sonda gástrica, só usar formulação enteral compatível. Para a solução de 6 mg/mL (Nymalize), 60 mg = 10 mL. Usar seringa enteral e lavar a sonda com 10 mL de SF 0,9%. Administrar 1 h antes ou 2 h após alimentação. Nunca injetar formulações orais. Monitorar PA e perfusão cerebral. Esquema de neurointensivismo, não intercambiável entre bulas. A diretriz europeia de 2026 recomenda via oral. A referência de 60 mg a cada 4 h por 21 dias consta da bula americana de Nymalize. A bula brasileira antiga de Nimovas descreve uma sequência após infusão. A de Miocardil indica 30 mg 3 vezes ao dia, sem detalhar um regime próprio para a HSA. Confirmar produto e protocolo de HSA aneurismática com a equipe. Não somar os esquemas.",
+   "fonte": "ESO/EANS/ESMINT 2026, AHA/ASA 2023, SESA-ES e bulas de Nymalize, Nimovas e Miocardil.",
    "nv": "",
    "apresPai": "Comprimido 30 mg para uso oral",
    "kg": false,
@@ -112,7 +112,7 @@
   },
   "Metoprolol succinato": {
    "ind": "Insuficiência cardíaca com fração de ejeção reduzida, hipertensão, angina e controle de frequência.",
-   "obs": "Só iniciar na insuficiência cardíaca fora da descompensação. Só o comprimido de 25 mg pode ser partido em doses iguais; nos de 50 e 100 mg o sulco não divide a dose. Não mastigar nem triturar. Contraindicado na bradicardia, no bloqueio AV avançado e no choque. Não confundir com o tartarato, de ação curta. Betabloqueadores são contraindicados na FA pré-excitada. Não usar o esquema de manutenção para instabilidade aguda.",
+   "obs": "Só iniciar na insuficiência cardíaca fora da descompensação. Só o comprimido de 25 mg pode ser partido em doses iguais; nos de 50 e 100 mg o sulco não divide a dose. Não mastigar nem triturar. Contraindicado na bradicardia, no bloqueio AV avançado e no choque. Não confundir com o tartarato, de ação curta. Betabloqueadores são contraindicados na FA pré-excitada. Não usar o esquema de manutenção para instabilidade aguda. No succinato Medley de 25 mg, guardar a metade restante na embalagem original e usar em até 2 dias.",
    "fonte": "Selozok, bula brasileira. MS, PCDT de ICFEr. SBC, hipertensão e FA de 2025.",
    "nv": "",
    "apresPai": "Comprimidos de liberação prolongada de 25, 50 e 100 mg",
@@ -152,7 +152,7 @@
   },
   "Espironolactona": {
    "ind": "Insuficiência cardíaca com fração de ejeção reduzida; ascite da cirrose; hipertensão resistente.",
-   "obs": "Risco de hipercalemia, sobretudo com IECA, BRA, reposição de K ou trimetoprima. Não combinar com outros poupadores de K. Controlar K e creatinina no início, uma semana após introdução ou aumento e mensalmente nos primeiros 3 meses. Com hipercalemia reavaliar imediatamente. Na IC, a bula orienta interromper se K >5 mEq/L. A diretriz americana indica suspender se não for possível manter K <5,5 mEq/L. Não usar o limite de seguimento como autorização para iniciar. Na ascite monitorar peso, PA, Na, K e função renal. Não extrapolar a dose de ascite ao tratamento da IC.",
+   "obs": "Risco de hipercalemia, sobretudo com IECA, BRA, reposição de K ou trimetoprima. Não combinar com outros poupadores de K. Controlar K e creatinina no início, uma semana após introdução ou aumento e mensalmente nos primeiros 3 meses. Com hipercalemia reavaliar imediatamente. Na IC, a bula orienta interromper se K >5 mEq/L. A diretriz americana indica suspender se não for possível manter K <5,5 mEq/L. Não usar o limite de seguimento como autorização para iniciar. Na ascite monitorar peso, PA, Na, K e função renal. Não extrapolar a dose de ascite ao tratamento da IC. A bula contraindica hipercalemia, lesão renal aguda, disfunção renal importante, anúria, doença de Addison e associação a eplerenona. Na gestação, evitar e reservar a decisão para avaliação especializada do benefício e risco fetal.",
    "fonte": "Aldactone. MS, PCDT de ICFEr. AHA/ACC/HFSA 2022. BSG/BASL, ascite. SBC, hipertensão 2025.",
    "nv": "",
    "apresPai": "Comprimidos de 25, 50 e 100 mg",
@@ -222,7 +222,7 @@
   },
   "Hidralazina oral": {
    "ind": "Insuficiência cardíaca com fração de ejeção reduzida em quem não pode usar IECA nem BRA (com nitrato); hipertensão resistente.",
-   "obs": "Não partir, abrir ou mastigar a drágea. Na hipertensão, evitar ultrapassar 100 mg/dia sem avaliação da capacidade de acetilação ou em mulheres, conforme restrição de bula. Individualizar dose ou intervalo se ClCr <30 mL/min ou doença hepática. Pode causar hipotensão, taquicardia reflexa, retenção de líquido, angina, síndrome semelhante ao lúpus e vasculite. Contraindicada em lúpus idiopático, dissecção de aorta e certas obstruções cardíacas. Não transpor a dose oral ao tratamento IV de emergência.",
+   "obs": "Não partir, abrir ou mastigar a drágea. Na hipertensão, evitar ultrapassar 100 mg/dia sem avaliação da capacidade de acetilação ou em mulheres, conforme restrição de bula. Individualizar dose ou intervalo se ClCr <30 mL/min ou doença hepática. Pode causar hipotensão, taquicardia reflexa, retenção de líquido, angina, síndrome semelhante ao lúpus e vasculite. Contraindicada em lúpus idiopático, dissecção de aorta e certas obstruções cardíacas. Não transpor a dose oral ao tratamento IV de emergência. A bula contraindica lúpus sistêmico idiopático, taquicardia grave, IC de alto débito ou por obstrução mecânica, cor pulmonale e aneurisma dissecante de aorta.",
    "fonte": "Apresolina, bula profissional. MS, PCDT de ICFEr. SBC, hipertensão 2025.",
    "nv": "",
    "apresPai": "Comprimidos revestidos (drágeas) de 25 e 50 mg",

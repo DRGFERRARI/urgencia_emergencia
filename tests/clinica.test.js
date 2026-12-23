@@ -99,6 +99,45 @@ grupo("catalogo",()=>{
   verificar(aps===733&&codigos.size===510&&refs===17&&confirmacao>180,"cobertura",[aps,codigos.size,refs,confirmacao]);
   resultadoClinico.totais={cartoes:codigos.size,aps,urls:fontes.size,semSaida,confirmacao};
 });
+grupo("mesmaDose",()=>{
+  let n=0;
+  for(const [modo,w,i,amostras] of [
+    ["adu",70,480,[
+      ["A029",0,"A101",0],["A029",0,"A031",1],["A031",1,"A113",0],["A129",1,"A116",1],["A101",1,"A129",0],
+      ["A031",0,"A129",3],["A102",0,"A110",0],["A030",0,"A103",0],["A103",0,"A109",0],
+      ["A032",0,"A119",0],["A033",0,"A120",2],["A034",0,"A121",0],["A060",0,"A172",1],
+      ["A138",0,"A139",0],["A151",0,"A170",0],["A029",0,"A031",0,false],["A029",0,"A129",2,false],
+      ["A029",0,"A032",0,false],["A101",0,"A102",0,false]
+    ]],
+    ["ped",16,48,[["P001",0,"P002",0],["P004",0,"P071",0],["P049",0,"P050",0],["P051",0,"P052",0],
+      ["P006",0,"P008",0],["P062",0,"P063",0],["P001",0,"P049",0,false]]]
+  ]){
+    for(const [a,k,b,h,duplicado=true] of amostras){
+      for(const inverter of [false,true]){
+        casoClinico(modo,w,i);
+        const selecionar=(codigo,ap)=>{
+          const m=apresentacao(codigo,ap);
+          const linha=(modo==="adu"?linhasPS(m,w,ap):linhasPSped(m,w,i))[0];
+          if(!linha)return null;
+          return origemPlano(m,modo,ap,linha);
+        };
+        const um=selecionar(a,k),dois=selecionar(b,h);
+        if(!um||!dois){verificar(false,"linha ausente",[a,k,!!um,b,h,!!dois]);continue;}
+        const [x,y]=inverter?[dois,um]:[um,dois];
+        const p=addConduta(x.linha,x), q=addConduta(y.linha,y);
+        const d=$("conflitoEsquema");
+        verificar(p&&(duplicado?(!q&&!!d&&ficha.planos.length===1&&ficha.cd===x.linha):q&&!d&&ficha.planos.length===2),x.id+" e "+y.id,[p,q,!!d,ficha.cd]);
+        d?.close();d?.remove();
+        if(duplicado){
+          ficha.planos.push(y);
+          verificar(!!validarPlano(x)&&!!validarPlano(y),x.id+" e "+y.id+" recuperar plano");
+        }
+        n++;
+      }
+    }
+  }
+  resultadoClinico.totais={ordensTestadas:n};
+});
 grupo("reperfusao",()=>{
   const ps=(c,w)=>linhasPS(apresentacao(c),w,0);
   const medir=(l="")=>{
@@ -157,6 +196,46 @@ grupo("criticos",()=>{
     const m=apresentacao(c);
     verificar(m.restricaoBula&&/gesta|gravidez/i.test(m.restricaoBula),"alerta de bula",c);
   }
+});
+grupo("duplicidade",()=>{
+  casoClinico("adu",70,480);
+  const chs=new Map([...ADULTO,...MEDS].map(m=>[chave(m),m]));
+  let pares=0,excecoes=0;
+  function testar(ch1,ch2,bloqueia,gera=false){
+    selecionados[ch1]=true;
+    verificar(!conflitoReceita(ch1),ch1+" isolado");
+    selecionados[ch2]=true;
+    const a=conflitoReceita(ch1), b=conflitoReceita(ch2);
+    verificar(bloqueia?!!a&&!!b:!a&&!b,"dupla "+ch1+" e "+ch2,[a,b]);
+    if(gera){
+      opSel[ch1]=opSel[ch2]=0;
+      const falhas=[],rx=partesReceita(70,480,falhas).map(r=>r.texto).join("\n");
+      verificar(bloqueia?falhas.length===2&&!/Tomar |Dissolver /.test(rx):!falhas.length&&/21 dias/.test(rx)&&/22º dia/.test(rx),"saída "+ch1+" e "+ch2,[falhas,rx]);
+      delete opSel[ch1];delete opSel[ch2];
+    }
+    delete selecionados[ch1];
+    verificar(!conflitoReceita(ch2),ch2+" após retirada");
+    delete selecionados[ch2];
+  }
+  for(const [a,b] of paresEvitarRx){
+    verificar(chs.has(a)&&chs.has(b)&&a!==b,"par existente",[a,b]);
+    const key=m=>m.aps&&ehChaveAdulto(chave(m))?chave(m)+"|"+m.aps.findIndex((_,j)=>efetivo(m,j).rx?.nome):chave(m);
+    testar(key(chs.get(a)),key(chs.get(b)),true);
+  }
+  for (const [j,m] of ADULTO.entries()){
+    const op=(m.aps||[]).map((_,i)=>efetivo(m,i).rx?.nome?chaveRx(m,i):"").filter(Boolean);
+    for(let a=0;a<op.length;a++)for(let b=a+1;b<op.length;b++){
+      // As fases da rivaroxabana e as loções de permetrina com indicações distintas podem coexistir.
+      const excecao=[209,224].includes(j+1);
+      if(excecao)excecoes++;else pares++;
+      testar(op[a],op[b],!excecao,[60,119,138,139,150,151,172,224,268,269,272].includes(j+1));
+    }
+  }
+  for(const [x,y] of [[60,172],[138,139]])testar(chaveRx(ADULTO[x-1],0),chaveRx(ADULTO[y-1],0),true,true);
+  casoClinico("ped",18,72);
+  for(const [x,y] of [[6,7],[6,8],[7,8],[15,16],[126,127]])testar(MEDS[x-1].nome,MEDS[y-1].nome,true);
+  verificar(excecoes===2&&pares>80,"cobertura de duplas",[pares,excecoes]);
+  resultadoClinico.totais={pares,excecoes,restricoes:paresEvitarRx.length};
 });
 grupo("transicao",()=>{
   for(const [codigo,kgFinal,primeiroAcima,mesFinal,ap] of [

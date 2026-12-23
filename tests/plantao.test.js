@@ -6,14 +6,21 @@ const url = process.env.URL_TESTE || pathToFileURL(path.resolve(__dirname, "../i
 const casos = [];
 function caso(grupo, nome, teste, width=1366) { casos.push({grupo,nome,teste,width}); }
 async function rodar() {
-  const b = await (process.env.WEBKIT ? webkit : chromium).launch();
+  const motor = process.env.WEBKIT ? webkit : chromium;
+  let b = await motor.launch(), abertas = 0;
   let n = 0, ruins = 0;
   try {
     for (const t of casos.filter(t => !process.argv[2] || t.grupo === process.argv[2])) {
+      // Cada cenário usa um contexto novo. Reinicie o WebKit entre lotes da suíte longa.
+      if (process.env.WEBKIT && abertas && abertas % 24 === 0) {
+        await b.close();
+        b = await motor.launch();
+      }
+      abertas++;
       const p = await b.newPage({viewport:{width:t.width,height:900}}), erros=[];
       p.on("pageerror", e => erros.push(e.message)); p.setDefaultTimeout(2600);
       try {
-        await p.goto(url); await p.waitForFunction(()=>typeof render==="function");
+        await p.goto(url,{timeout:12000}); await p.waitForFunction(()=>typeof render==="function");
         const ok=(c,m)=>{n++; if(!c)throw Error(m||"asserção");};
         const ficha=async()=>p.click("#modoFicha");
         const abrir=async(nome,modo="ped",kg,meses,k=0)=>p.evaluate(([nome,modo,kg,i,k])=>{
@@ -1093,6 +1100,30 @@ caso("consultaPed","quem começa pela Ficha escolhe o perfil, sem inferir idade 
   await p.selectOption("#perfil","adu");await p.fill("#f-busca-med","dipirona");
   ok(await p.locator("#f-res a.irPerfil").isVisible()&&/abaixo de 30 kg/.test(await p.innerText("#f-res"))&&!await p.locator("#f-res button").count(),"peso incompatível");
 },390);
+
+caso("conduta","componentes comuns em dose oral, injetável e combinação fixa",async({p,ok,abrir,botao,ficha})=>{
+  await abrir("Dipirona injetável","adu",70,480);
+  await botao("+ Conduta").click();
+  await abrir("Escopolamina (hioscina)","adu",70,480,1);
+  await botao("+ Conduta").click();
+  ok(await p.isVisible("#conflitoEsquema")&&/duplicação de dipirona/.test(await p.innerText("#conflitoEsquema")),"falta identificar a substância comum");
+  await p.getByRole("button",{name:"Rever plano"}).click();
+  ok((await p.inputValue("#f-cd")).startsWith("DIPIRONA")&&!/ESCOPOLAMINA/.test(await p.inputValue("#f-cd")),"duplicou antiálgico");
+  await abrir("Escopolamina (hioscina)","adu",70,480,0);await botao("+ Conduta").click();
+  ok(!await p.locator("dialog").count()&&await p.evaluate(()=>ficha.planos.length===2&&!pendenciasPlano().length),"forma simples bloqueada");
+  await abrir("Dipirona oral","adu",70,480,1);await botao("+ Receita").click();
+  ok(await p.evaluate(()=>ficha.planos.length===2&&gerarReceita(70,480).includes("Dipirona")),"misturou alta com plano imediato");
+},390);
+caso("conduta","bloqueia sobreposição de dipirona oral com IV na Pediatria",async({p,ok,abrir,botao,ficha})=>{
+  await abrir("Dipirona oral","ped",16,48);
+  await botao("+ Conduta").click();
+  await abrir("Dipirona injetável","ped",16,48);
+  await botao("+ Conduta").click();
+  ok(await p.isVisible("#conflitoEsquema")&&/duplicação de dipirona/.test(await p.innerText("#conflitoEsquema")),"não identificou via alternativa");
+  await p.getByRole("button",{name:"Cancelar"}).click();
+  await ficha();
+  ok(await p.evaluate(()=>ficha.planos.length===1&&!pendenciasPlano().length&&ficha.eventos.length===0),"incluiu ou registrou dose indevida");
+},375);
 
 caso("lactente","chiado no lactente não indica automaticamente tratamento de asma",async({p,ok,abrir,botao})=>{
   for(const nome of ["Salbutamol spray — crise","Salbutamol nebulização","Ipratrópio","Metilprednisolona","Prednisolona / prednisona"]){

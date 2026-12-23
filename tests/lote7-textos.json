@@ -52,7 +52,7 @@
   },
   "Imipenem + cilastatina": {
    "ind": "Infecção grave por germe multirresistente: intra-abdominal complicada, pneumonia, infecção urinária complicada, pele e partes moles, sepse.",
-   "obs": "Aqui, doses expressas em imipenem. Imicil ou Tienam. Conferir sempre a tabela do produto e a função renal. O esquema integral só vale com peso ≥ 70 kg e depuração > 70 mL/min/1,73 m² nessas bulas. Abaixo de 70 kg, reduzir proporcionalmente. Para cada frasco, transferir em duas etapas com 10 mL por vez da bolsa de 100 mL de SF 0,9%. Não infundir a suspensão inicial. Sem lactato. Até 500 mg em 20–30 min, acima disso em 40–60 min. Não indicado em meningite. Vigiar convulsões, sobretudo na disfunção renal e doença do SNC. Evitar associação a valproato e ganciclovir.",
+   "obs": "Aqui, doses expressas em imipenem. Imicil ou Tienam. Conferir sempre a tabela do produto e a função renal. O esquema integral só vale com peso ≥ 70 kg e depuração > 70 mL/min/1,73 m² nessas bulas. Abaixo de 70 kg, reduzir proporcionalmente. Para cada frasco, transferir em duas etapas com 10 mL por vez da bolsa de 100 mL de SF 0,9%. Não infundir a suspensão inicial. Sem lactato. Até 500 mg em 20–30 min, acima disso em 40–60 min. Não indicado em meningite. Vigiar convulsões, sobretudo na disfunção renal e doença do SNC. Evitar associação a valproato e ganciclovir. A bula da ABL também diferencia os intervalos por função renal. Não estender a tabela de um produto a outro.",
    "fonte": "Bulas brasileiras Tienam e Imicil. SES-DF.",
    "nv": "",
    "apresPai": "Frasco-ampola 500 mg + 500 mg (pó)",
