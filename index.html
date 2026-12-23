@@ -771,6 +771,92 @@ ul.ref .alert{margin-top:6px}
 .acoes2 .prazoPed{display:grid;gap:5px;width:100%;min-width:0;grid-template-columns:minmax(0,1fr);font-size:13px}
 .acoes2 .prazoPed select{width:100%;min-width:0}
 .acoes2 .prazoPed .nota{font-weight:400;line-height:1.45}
+/* Acesso rápido. Sem aumentar o cabeçalho fixo ou cobrir avisos do atendimento. */
+.faixaAtendimento,#boasVindas{display:flex;align-items:flex-start;flex-wrap:wrap;gap:8px 14px;margin:0 0 9px}
+.faixaAtendimento #contexto{flex:1 1 290px;margin:0}
+#atalhosAjuda{display:flex;gap:6px;margin-left:auto}
+#atalhosAjuda .btn,.cabCentral .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;min-width:44px;padding:6px 10px;border-color:var(--line);background:var(--card)}
+#atalhosAjuda .btn:hover,.cabCentral .btn:hover{border-color:var(--ink)}
+#atalhosAjuda svg,#central .iconeCentral{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.9;flex:none}
+#boasVindas{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--accent);border-radius:3px;padding:16px;align-items:center;gap:16px 22px}
+#boasVindas>div:first-child{flex:1 1 300px}
+#boasVindas h2,#central h2{font:700 26px/1.12 var(--fc);letter-spacing:0;text-transform:none;margin:0;color:var(--ink)}
+#boasVindas p{margin:6px 0 0;font-size:15px;line-height:1.4;max-width:64ch}
+.acoesInicio{display:flex;gap:8px;flex-wrap:wrap;flex:0 1 auto}
+#boasVindas .btn,#central .btn{min-height:44px;white-space:normal;line-height:1.2;font-size:15px}
+.acoesInicio .btn{flex:1 1 auto}
+@media(max-width:620px){
+  .faixaAtendimento #contexto{flex-basis:140px}
+  #contexto:not([hidden])+#atalhosAjuda .btn{padding:5px}
+  #contexto:not([hidden])+#atalhosAjuda span{display:none}
+  #boasVindas{padding:14px;gap:12px}
+  #boasVindas h2{font-size:23px}
+  .acoesInicio{width:100%}
+  #boasVindas .btn{padding:8px;font-size:14px}
+}
+@media(max-width:360px){.acoesInicio{gap:5px}#boasVindas .btn{flex-basis:110px}}
+/* Central de ajuda. A barra de saída e os controles ficam fora da área de rolagem. */
+html.centralAberta{overflow:hidden}
+#central{color:var(--text);background:var(--card);border:1px solid var(--line);border-top:5px solid var(--accent);border-radius:3px;width:min(560px,95vw);max-width:none;max-height:94vh;max-height:94dvh;padding:0;overflow:hidden;overscroll-behavior:contain;--espaco:24px}
+#central[open]{display:flex;flex-direction:column}
+#central[data-pagina="tutorial"]{height:590px}
+#central[data-pagina="tutorial"] #conteudoCentral{flex:1}
+/* A cor do exemplo acompanha o perfil de treino, sem trocar a aba real. */
+#exemplo[data-perfil="adu"]{--accent:#8fb0ff;--accent-soft:#16233f}
+#exemplo[data-perfil="ped"]{--accent:#3fd6a0;--accent-soft:#0f2e24}
+html[data-tema="claro"] #exemplo[data-perfil="adu"]{--accent:#1747d1;--accent-soft:#e1e8fb}
+html[data-tema="claro"] #exemplo[data-perfil="ped"]{--accent:#00704c;--accent-soft:#d9f0e5}
+#central::backdrop{background:var(--veu)}
+.cabCentral,.rodapeCentral,.marcaCentral,.progressoTutorial,.rotuloExemplo{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.cabCentral,.rodapeCentral{flex:none;padding:10px var(--espaco);gap:10px}
+.cabCentral{border-bottom:1px solid var(--line)}
+.marcaCentral{font:700 16px/1.1 var(--fc);letter-spacing:.045em;text-transform:uppercase}
+.marcaCentral svg{flex:none;width:35px;height:25px}
+#conteudoCentral:focus,#central h2:focus{outline:none}
+#conteudoCentral{min-height:0;overflow:auto;overscroll-behavior:contain;overflow-wrap:anywhere;padding:var(--espaco);scroll-padding:12px}
+#central h2{font-size:30px}
+#central p{margin:8px 0 0;line-height:1.45}
+#central .btn:focus-visible,#central summary:focus-visible,#central a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.rodapeCentral{border-top:1px solid var(--line);padding-block:16px}
+.rodapeCentral .btn{min-width:112px}
+#avancarTutorial{margin-left:auto}
+.progressoTutorial,.rotuloExemplo,.campoExemplo{font:700 13px/1.3 var(--fc);letter-spacing:.055em;text-transform:uppercase}
+.progressoTutorial{margin-bottom:14px;gap:16px;color:var(--accent)}
+#trilha{display:flex;flex:1;gap:4px}
+#trilha span{height:5px;background:var(--line);flex:1}
+#trilha span.atingido{background:var(--accent)}
+#exemplo{margin-top:20px;border:1px solid var(--line);border-radius:3px}
+.rotuloExemplo{background:var(--card-2);padding:9px 14px;color:var(--muted);flex-wrap:wrap}
+.rotuloExemplo span:first-child{color:var(--ink)}
+#ensaio{padding:16px;display:flex;flex-wrap:wrap;align-items:center;gap:9px}
+#ensaio .btn{flex:1 1 auto}
+#ensaio .btn[aria-pressed=true]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+#ensaio .btn svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;vertical-align:middle;margin-right:6px}
+#ensaio p,#ensaio label,.linhaExemplo{flex:1 0 100%;margin:0}
+#ensaio .linhaExemplo{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#ensaio .campoExemplo{display:block;color:var(--muted);margin-bottom:4px}
+#ensaio .valorExemplo{border:1px solid var(--edge);padding:8px 10px;flex:1;border-radius:3px;font:700 20px/1.1 var(--fc)}
+#ensaio strong{font:700 22px/1.15 var(--fc)}
+#respostaExemplo{margin:0 16px 16px;border-left:3px solid var(--accent);padding:6px 0 6px 11px;font-size:15px;line-height:1.4}
+#respostaExemplo:empty{display:none}
+@media(max-width:600px){
+  #central{--espaco:16px;width:calc(100vw - 20px);max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px - env(safe-area-inset-top) - env(safe-area-inset-bottom))}
+  #central h2{font-size:25px}
+  #central .btn{font-size:14px}
+  .cabCentral,.rodapeCentral{padding-block:10px}
+  .marcaCentral{font-size:14px;gap:6px}
+  #ensaio{padding:12px}
+  #respostaExemplo{margin:0 12px 12px}
+  #exemplo{margin-top:14px}
+}
+@media(max-width:360px),(max-height:600px){
+  #central{--espaco:12px}
+  #central h2{font-size:23px}
+  #central p,#respostaExemplo{font-size:14px}
+  .progressoTutorial{margin-bottom:8px}
+  .rodapeCentral,.cabCentral{padding-block:6px}
+}
+@media print{#boasVindas,#atalhosAjuda{display:none}}
 </style>
 </head>
 <body class="ped">
@@ -817,18 +903,35 @@ ul.ref .alert{margin-top:6px}
 <div class="layout">
   <main>
     <div id="avisoOffline" role="status" hidden>Versão local 2026.12.23-r2 · catálogo de 23/12/2026. Esta cópia não recebe atualizações. <a href="https://doseeconduta.com.br/" target="_blank" rel="noopener noreferrer">Conferir versão publicada</a></div>
-    <div id="contexto">
-      <details id="perfilCaso">
-        <summary id="casoAtual">Atendimento</summary>
-        <div class="linha-caso">
-          <label>Perfil<select id="perfil" autocomplete="off"><option value="">Escolher perfil</option><option value="ped">Pediatria</option><option value="adu">Adulto</option></select></label>
-          <label>Idade<input type="text" id="anosCaso" inputmode="decimal" autocomplete="off" placeholder="—"></label>
-          <label>Unidade<select id="unCaso"><option value="a">anos</option><option value="m">meses</option></select></label>
-        </div>
-        <p class="nota">Consultar outra aba mantém este atendimento. Use Novo para trocar de paciente.</p>
-      </details>
-      <button class="btn revisarFicha" type="button" id="revisarAgora" hidden>Revisar ficha</button>
-      <button class="btn" id="retomarRevisao" type="button" hidden>Voltar à revisão</button>
+    <section id="boasVindas" aria-labelledby="tituloBoasVindas" hidden>
+      <div>
+        <h2 id="tituloBoasVindas">Bem-vindo ao Dose e Conduta</h2>
+        <p>Consulte medicamentos, organize a ficha e use escalas no plantão. Pratique com um caso fictício em cerca de 1 minuto.</p>
+      </div>
+      <div class="acoesInicio">
+        <button type="button" class="btn solid" id="conhecer" aria-haspopup="dialog">Conhecer o aplicativo</button>
+        <button type="button" class="btn" id="irDireto">Ir direto ao aplicativo</button>
+      </div>
+    </section>
+    <div class="faixaAtendimento">
+      <div id="contexto">
+        <details id="perfilCaso">
+          <summary id="casoAtual">Atendimento</summary>
+          <div class="linha-caso">
+            <label>Perfil<select id="perfil" autocomplete="off"><option value="">Escolher perfil</option><option value="ped">Pediatria</option><option value="adu">Adulto</option></select></label>
+            <label>Idade<input type="text" id="anosCaso" inputmode="decimal" autocomplete="off" placeholder="—"></label>
+            <label>Unidade<select id="unCaso"><option value="a">anos</option><option value="m">meses</option></select></label>
+          </div>
+          <p class="nota">Consultar outra aba mantém este atendimento. Use Novo para trocar de paciente.</p>
+        </details>
+        <button class="btn revisarFicha" type="button" id="revisarAgora" hidden>Revisar ficha</button>
+        <button class="btn" id="retomarRevisao" type="button" hidden>Voltar à revisão</button>
+      </div>
+      <nav id="atalhosAjuda" aria-label="Ajuda e compartilhamento">
+        <button type="button" class="btn" id="comoUsar" aria-haspopup="dialog" aria-label="Como usar" title="Como usar">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.3 9a2.8 2.8 0 1 1 4.3 2.3Q12 12.4 12 14m0 2v1.6"/></svg><span>Como usar</span>
+        </button>
+      </nav>
     </div>
     <div id="preferenciaFarmacia" class="ferramenta" hidden></div>
     <div id="alertas"></div>
@@ -7378,7 +7481,7 @@ function conferirLinhasRecuperadas(t) {
 const doCatalogo=o=>(o.modo==="ped"?MEDS:ADULTO).find(m=>chave(m)===o.id);
 function abrirOrigem(o) {
   if(o.topico) {
-    clearTimeout(esperaBusca);abrePainel(false);
+    cancelarBuscaPendente();abrePainel(false);
     if(modoApp!=="ped")trocarModo("ped");
     if(filtroFarmacia)filtroFarmacia=false;
     $("busca").value="";catAtual="Tópicos";montarChips();recomecarLista();selItem.ped="__topicos";aberto=true;
@@ -7388,7 +7491,7 @@ function abrirOrigem(o) {
     return;
   }
   const m=doCatalogo(o); if (!m) return;
-  clearTimeout(esperaBusca);
+  cancelarBuscaPendente();
   abrePainel(false);
   if(modoApp!==o.modo) trocarModo(o.modo);
   const q=$("busca").value.trim();
@@ -7817,7 +7920,7 @@ function textoFicha() {
 /* Retorno transitório, sem colocar texto da busca ou do paciente no histórico. */
 let retornoConsulta=null;
 function revisarFicha() {
-  clearTimeout(esperaBusca);
+  cancelarBuscaPendente();
   encerrarCorrecao();
   retornoConsulta={modo:modoApp,cat:catAtual,busca:$("busca").value,id:selItem[modoApp],
     aberto,recolhido,top:window.scrollY,rol:$("rol")?.scrollTop||0};
@@ -12847,7 +12950,7 @@ function limparPaciente() {
   origemRenal=null;
   frascosConfirmados.clear();
   bombaAtual=null;
-  retornoConsulta=null;encerrarCorrecao();navegacaoLocal.clear();clearTimeout(esperaBusca);
+  retornoConsulta=null;encerrarCorrecao();navegacaoLocal.clear();cancelarBuscaPendente();
   document.querySelectorAll("dialog.caso").forEach(d=>d.remove());
   perfilAtivo=""; travasRx=[]; $("perfilCaso").open=false;
   for(const id of ["rxInfo","rxPartes","rxTit0","revisaoRapida"]) $(id).replaceChildren();
@@ -13303,7 +13406,7 @@ window.addEventListener("popstate", ev => {
   const e=h.t===atendimento&&navegacaoLocal.get(h.n)||{m:h.m,t:h.t,n:h.n,c:"Todos"};
   const tela = telaNav(estadoNav()), volta = e.n < nNav, outro = e.t !== atendimento;   // passo de outro paciente: só a aba
   const soPainel = !outro && painelAberto() && !e.p && e.m === modoApp && e.c === catAtual;
-  nNav = e.n; voltando = true; clearTimeout(esperaBusca);
+  nNav = e.n; voltando = true; cancelarBuscaPendente();
   abrePainel(e.p && !outro);
   if (!soPainel) {
     const mesma = e.m === modoApp && e.c === catAtual;   // voltar de um cartão para a lista dele: a lista fica fechada
@@ -13334,16 +13437,351 @@ $("anosCaso").oninput = () => { $("idade").value = $("anosCaso").value; render()
 $("unCaso").onchange = () => { $("idadeUn").value = $("unCaso").value; render(); };
 $("temaM").onclick = () => $("tema").onclick();
 let esperaBusca = null;
+function cancelarBuscaPendente() {
+  clearTimeout(esperaBusca);
+  esperaBusca = null;
+}
+function concluirBuscaPendente() {
+  if (esperaBusca==null) return;
+  cancelarBuscaPendente();
+  aplicarBusca();
+}
 /* A busca vale para todas as classes: ao digitar, a classe aberta dá lugar a "Todos". */
-$("busca").addEventListener("input", () => { clearTimeout(esperaBusca); esperaBusca = setTimeout(() => {
+$("busca").addEventListener("input", () => {
+  cancelarBuscaPendente();
+  esperaBusca = setTimeout(aplicarBusca,150);
+});
+function aplicarBusca() {
+  esperaBusca = null;
   const muda = () => { if ($("busca").value.trim() && catAtual !== "Todos") { catAtual = "Todos"; montarChips(); medirCabecalho(); }
   recomecarLista(); render(); };
-  if (!temBusca && $("busca").value.trim()) navegar(muda, Object.assign(estadoNav(), { q: false })); else muda(); }, 150); });
+  if (!temBusca && $("busca").value.trim()) navegar(muda, Object.assign(estadoNav(), { q: false })); else muda();
+}
 $("idadeUn").addEventListener("change", render);
 render();
 medirCabecalho();
 try { nNav = (window.history.state && window.history.state.n) || 0; } catch (e) {}
 gravaNav(estadoNav());
+</script>
+<!-- Os modelos auxiliares só entram na página enquanto estão em uso. -->
+<template id="modeloCentral">
+  <div class="cabCentral">
+    <span class="marcaCentral"></span>
+    <button type="button" class="btn" id="fecharCentral">Fechar</button>
+  </div>
+  <div id="conteudoCentral" tabindex="-1"></div>
+</template>
+<template id="modeloTutorial">
+  <div class="progressoTutorial">
+    <span id="passoAtual"></span>
+    <div id="trilha" aria-hidden="true"></div>
+  </div>
+  <h2 id="tituloCentral" tabindex="-1"></h2>
+  <p id="instrucao"></p>
+  <section id="exemplo" aria-label="Demonstração interativa">
+    <div class="rotuloExemplo"><span>Caso fictício</span><span id="perfilExemplo"></span></div>
+    <div id="ensaio"></div>
+    <div id="respostaExemplo" role="status"></div>
+  </section>
+</template>
+<template id="controlesTutorial">
+  <div class="rodapeCentral">
+    <button class="btn" id="voltarTutorial" type="button">Anterior</button>
+    <button class="btn solid" id="avancarTutorial" type="button">Próximo</button>
+  </div>
+</template>
+<script>
+/* Ajuda e compartilhamento. Este bloco só usa modelos estáticos. O atendimento
+   continua montado, incluindo campos que o médico tenha editado à mão. */
+(() => {
+  "use strict";
+  const paginas = { tutorial: abrirTutorial };
+  const tituloApp = document.title;
+  const modelo = id => $(id).content.cloneNode(true);
+  const lerRota = () => {
+    const rota = location.hash.slice(1);
+    return Object.prototype.hasOwnProperty.call(paginas,rota) ? rota : "";
+  };
+  let janela, origem, anterior, nivel = 0;
+  const convite = $("boasVindas");
+  function apresentar() {
+    // A única nova preferência persistida é um sinal de primeiro acesso.
+    for (const nome of ["localStorage","sessionStorage"]) {
+      try {
+        const pref = window[nome], chave = "dose.boasVindas.v1";
+        if ([chave,"tema","fixados",CHAVE_FARMACIA].some(k=>pref.getItem(k)!=null)) return false;
+        pref.setItem(chave,"1");
+        break;
+      } catch (_) {}
+    }
+    return true;
+  }
+  function dispensar() {
+    convite.hidden = true;
+    document.removeEventListener("input", dispensar, true);
+    document.removeEventListener("change", dispensar, true);
+    document.removeEventListener("click", aoUsar, true);
+  }
+  function aoUsar(ev) {
+    if (ev.target.closest("header button, #lista, #contexto, #painel, #barra, footer")) dispensar();
+  }
+  function desmontar() {
+    if (!janela) return;
+    janela.close();
+    janela.remove();
+    janela = null;
+    nivel = 0;
+    document.documentElement.classList.remove("centralAberta");
+    document.title = tituloApp;
+    if (origem?.isConnected) origem.focus({preventScroll:true});
+  }
+  function sair() {
+    // Um acesso direto não deve mandar o usuário de volta ao aplicativo que enviou o link.
+    if (nivel > 0) { history.go(-nivel); return; }
+    if (lerRota()) {
+      try { history.replaceState(anterior,"",location.href.split("#")[0]); } catch (_) {}
+    }
+    desmontar();
+  }
+  function exibir(rota, botao) {
+    dispensar();
+    if (!janela) {
+      origem = botao || $("comoUsar");
+      janela = el("dialog");
+      janela.id = "central";
+      janela.setAttribute("aria-labelledby","tituloCentral");
+      janela.addEventListener("cancel",ev=>{ ev.preventDefault(); sair(); });
+      // O atalho de busca e as setas da lista pertencem ao atendimento.
+      janela.addEventListener("keydown", ev=>ev.stopPropagation());
+      document.body.append(janela);
+      document.documentElement.classList.add("centralAberta");
+    }
+    janela.dataset.pagina = rota;
+    janela.replaceChildren(modelo("modeloCentral"));
+    janela.querySelector(".marcaCentral").append(document.querySelector("h1 .logo").cloneNode(true),"Dose e Conduta");
+    $("fecharCentral").onclick = sair;
+    paginas[rota]();
+    if (!janela.open) janela.showModal();
+    $("tituloCentral").focus({preventScroll:true});
+  }
+  function abrir(rota, botao) {
+    if (!janela) {
+      // Finalizar a busca antes de abrir outra entrada no histórico evita um
+      // passo duplicado se o médico tocar em Como usar logo após a digitação.
+      concluirBuscaPendente();
+      anterior = history.state;
+    }
+    try {
+      history.pushState({apoio:nivel+1},"","#"+rota);
+      nivel++;
+    } catch (_) {} // Arquivos locais podem ter restrições de navegação.
+    exibir(rota,botao);
+  }
+  // Impedir que a navegação entre o guia e o aplicativo redesenhe o caso.
+  window.addEventListener("popstate",ev=>{
+    const rota = lerRota();
+    if (!rota && !janela) return;
+    ev.stopImmediatePropagation();
+    if (!rota) { desmontar(); return; }
+    nivel = ev.state?.apoio || 0;
+    exibir(rota);
+  },true);
+
+  function iniciar() {
+    $("conhecer").onclick = () => abrir("tutorial",$("comoUsar"));
+    $("comoUsar").onclick = () => abrir("tutorial",$("comoUsar"));
+    $("irDireto").onclick = () => {
+      dispensar();
+      if (!telaEstreita()) $("peso").focus({preventScroll:true});
+    };
+    const primeira = apresentar(), rota = lerRota();
+    if (primeira || rota) $("peso").removeAttribute("autofocus");
+    if (rota) {
+      anterior = history.state;
+      exibir(rota);
+    } else if (primeira) {
+      convite.hidden = false;
+      document.addEventListener("input", dispensar, true);
+      document.addEventListener("change", dispensar, true);
+      document.addEventListener("click", aoUsar, true);
+    }
+  }
+  /* Cada abertura cria um novo exercício. Sem chamar cálculos, montar ficha,
+     alterar tema/fixados ou usar a área de transferência do atendimento. */
+  function abrirTutorial() {
+    document.title = "Tutorial · "+tituloApp;
+    const fechar = $("fecharCentral");
+    fechar.id = "pularTutorial";
+    fechar.textContent = "Pular tutorial";
+    $("conteudoCentral").append(modelo("modeloTutorial"));
+    janela.append(modelo("controlesTutorial"));
+    const area = $("ensaio"), resposta = $("respostaExemplo");
+    let passo = 0, ped = true, preenchido = false, buscou = false, forma = 0;
+    let destino = "conduta", revisou = false, fixou = false;
+
+    function botao(id,texto,acao,pressionado,icone) {
+      const b = el("button","btn",texto);
+      b.type = "button";
+      b.dataset.acao = id;
+      if (icone) b.prepend($(icone).querySelector("svg").cloneNode(true));
+      if (pressionado!=null) b.setAttribute("aria-pressed",String(pressionado));
+      b.onclick = () => {
+        acao(b);
+        if (resposta.textContent) resposta.scrollIntoView({block:"nearest"});
+      };
+      area.append(b);
+      return b;
+    }
+    function escolher(id) {
+      for (const b of area.querySelectorAll("[aria-pressed]")) b.setAttribute("aria-pressed",String(b.dataset.acao===id));
+    }
+    function linha(...itens) {
+      const l = el("div","linhaExemplo");
+      l.append(...itens);
+      area.append(l);
+      return l;
+    }
+    function perfil() {
+      $("exemplo").dataset.perfil = ped ? "ped" : "adu";
+      $("perfilExemplo").textContent = ped ? "Pediatria" : "Adulto";
+    }
+    function selecionar(pediatria) {
+      if (ped!==pediatria) { preenchido=false; forma=0; }
+      ped = pediatria;
+      perfil();
+      escolher(ped?"ped":"adu");
+      resposta.textContent = ped ? "Pediatria usa o peso e a idade. Confira a unidade da idade." : "O modo Adulto reúne as classes de atendimento geral e emergência.";
+    }
+    function dados() {
+      const campo = (nome,valor) => {
+        const c = el("div","valorExemplo");
+        c.append(el("span","campoExemplo",nome),el("span","",preenchido?valor:"—"));
+        return c;
+      };
+      const valores = linha();
+      function atualizar() {
+        valores.replaceChildren(campo("Peso",ped?"20 kg":"70 kg"),campo(ped?"Idade":"Idade no perfil",ped?"6 anos":"42 anos"));
+      }
+      atualizar();
+      botao("preencher","Preencher exemplo",()=>{
+        preenchido = true;
+        atualizar();
+        resposta.textContent = ped ? "6 anos. Se a idade estiver em meses, troque a unidade no seletor ao lado do valor." : "Toque na faixa do atendimento para informar ou corrigir a idade no modo Adulto.";
+      });
+    }
+    function busca() {
+      const resultado = el("strong","","Dipirona oral");
+      const b = botao("buscar","Buscar “dipirona”",()=>{
+        buscou=true;
+        exibirResultado();
+        resposta.textContent="Escolha a via e a apresentação correspondentes ao produto disponível.";
+      });
+      const lista = linha(resultado,el("span","via vo","VO"));
+      function exibirResultado() {
+        lista.hidden = !buscou;
+        b.textContent = buscou ? "✓ Busca por dipirona" : "Buscar “dipirona”";
+      }
+      exibirResultado();
+    }
+    function cartao() {
+      linha(el("strong","","Dipirona oral"),el("span","via vo","VO"));
+      const rot = el("label"), sel = el("select");
+      sel.id="formaExemplo";
+      for (const nome of (ped?["Gotas","Solução oral"]:["Comprimido","Gotas"])) sel.add(new Option(nome));
+      sel.selectedIndex = forma;
+      sel.onchange = () => {
+        forma=sel.selectedIndex;
+        resposta.textContent = "Apresentação alterada. Confira a concentração e releia a dose, a unidade e os limites.";
+      };
+      rot.append(el("span","campoExemplo","Apresentação"),sel);
+      area.append(rot);
+      botao("fontes","Fontes e critérios da dose",()=>{
+        resposta.textContent="No cartão real, consulte as referências e restrições. Compare com a bula do produto e o protocolo local.";
+      });
+    }
+    function acoes() {
+      const selecionarDestino = id => {
+        destino = id;
+        revisou = false;
+        escolher(destino);
+        resposta.textContent = id==="conduta" ? "A conduta entra no plano da Ficha, para revisão no atendimento." : "A receita reúne os itens de uso domiciliar para revisão antes da alta.";
+      };
+      botao("conduta","+ Conduta",()=>selecionarDestino("conduta"),destino==="conduta");
+      botao("receita","+ Receita",()=>selecionarDestino("receita"),destino==="receita");
+      resposta.textContent = "Alguns cartões oferecem só uma das ações. Outros são apenas para consulta.";
+    }
+    function revisao() {
+      const fichaExemplo=destino==="conduta";
+      const estado=el("span","","");
+      linha(el("strong","",fichaExemplo?"Ficha":"Receita"),estado);
+      const revisar=botao("revisar",fichaExemplo?"Revisar ficha":"Revisar receita",()=>{
+        revisou=true;
+        atualizar();
+        resposta.textContent="Confira paciente, alergias, itens, dose, via e horários. Resolva os alertas antes de copiar.";
+      });
+      const copiar=botao("copiar","Simular cópia",()=>{
+        resposta.textContent="Simulação concluída. Nada foi copiado. No plantão, confira o texto final também no prontuário.";
+      });
+      function atualizar() {
+        revisar.setAttribute("aria-pressed",String(revisou));
+        estado.textContent=revisou?"Em revisão":"1 item fictício";
+        copiar.disabled=!revisou;
+      }
+      atualizar();
+    }
+    function escala() {
+      botao("escala","Buscar “Glasgow”",b=>{
+        b.textContent="Escala de coma de Glasgow";
+        resposta.textContent="Abra a escala e confira cada critério antes de interpretar o resultado ou levá-lo à Ficha.";
+      },null,"modoEsc");
+    }
+    function atalhos() {
+      botao("fixar",fixou?"★ Fixado":"☆ Fixar",b=>{
+        fixou=!fixou;
+        b.textContent=fixou?"★ Fixado":"☆ Fixar";
+        b.setAttribute("aria-pressed",String(fixou));
+        resposta.textContent="A estrela mantém o medicamento em Fixados neste navegador. Toque novamente para retirar.";
+      },fixou);
+      botao("tema","Tema",()=>{resposta.textContent="No computador, use o ícone no topo. No celular, troque o tema no rodapé.";});
+      botao("offline","Offline",()=>{resposta.textContent="Baixe o aplicativo no rodapé enquanto estiver online. A cópia local precisa ser substituída a cada atualização.";});
+      botao("novo","Novo",()=>{resposta.textContent="Guarde o que precisar no prontuário e use Novo para trocar de paciente. Esta demonstração manteve seu atendimento intacto.";});
+      resposta.textContent="As ações deste exemplo são simuladas. Em Como usar, você pode repetir o tutorial.";
+    }
+    const passos = [
+      ["Escolha o atendimento",()=> "Toque em Pediatria ou Adulto para experimentar. Os dados do seu atendimento ficam preservados.",()=>{
+        botao("ped","Pediatria",()=>selecionar(true),ped,"modoPed");
+        botao("adu","Adulto",()=>selecionar(false),!ped,"modoAdu");
+        resposta.textContent="Mudar de aba mantém o paciente. Para iniciar outro atendimento, use Novo.";
+      }],
+      ["Confira peso e idade",()=>ped?"Preencha o exemplo de uma criança de 20 kg e 6 anos. Observe a unidade da idade.":"Preencha o exemplo de um adulto de 70 kg e 42 anos. Confira o perfil do atendimento.",dados],
+      ["Encontre um medicamento",()=> "Busque por nome ou marca, ou navegue por classe. Experimente buscar dipirona.",busca],
+      ["Leia o cartão",()=> "Troque a apresentação. Confira via, dose, volume, limites e alertas. Nos injetáveis, verifique também diluição e velocidade.",cartao],
+      ["Conduta ou receita?",()=> "Experimente os dois botões. O último que você selecionar será usado no próximo passo.",acoes],
+      ["Revise antes de copiar",()=> "Abra a revisão do exemplo e simule a cópia. Os dados da demonstração não vão para o prontuário.",revisao],
+      ["Consulte uma escala",()=> "Em Escalas, busque pelo nome ou pela sigla. Teste com Glasgow.",escala],
+      ["Atalhos para o plantão",()=> "Explore os atalhos. Ao trocar de paciente, lembre-se de usar Novo.",atalhos]
+    ];
+    function mostrarPasso() {
+      const [titulo, instrucao, montar] = passos[passo];
+      $("passoAtual").textContent = "Passo "+(passo+1)+" de "+passos.length;
+      $("trilha").replaceChildren(...passos.map((_,i)=>el("span",i<=passo?"atingido":"")));
+      $("tituloCentral").textContent = titulo;
+      $("instrucao").textContent = instrucao();
+      area.replaceChildren();
+      resposta.textContent = "";
+      perfil();
+      montar();
+      $("voltarTutorial").hidden = passo===0;
+      $("avancarTutorial").textContent = passo===passos.length-1 ? "Concluir" : "Próximo";
+      $("conteudoCentral").scrollTop = 0;
+      if (janela.open) $("tituloCentral").focus({preventScroll:true});
+    }
+    $("avancarTutorial").onclick = () => { if (passo===passos.length-1) sair(); else { passo++; mostrarPasso(); } };
+    $("voltarTutorial").onclick = () => { if (passo>0) { passo--; mostrarPasso(); } };
+    mostrarPasso();
+  }
+  iniciar();
+})();
 </script>
 </body>
 </html>

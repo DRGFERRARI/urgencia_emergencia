@@ -29,9 +29,9 @@
 **Files:** index.html, tests/ajuda.test.js
 **Interfaces:** cartão inicial, botão Como usar, #tutorial, navegação interna e saída.
 
-- [ ] Exercitar primeira visita, dispensa, oito passos, isolamento, atalhos e retorno nos testes. Confirmar falha na versão anterior com `node tests/ajuda.test.js entrada`.
-- [ ] Implementar apresentação opcional, simulações e histórico independente. Garantir saída a qualquer passo.
-- [ ] Conferir `node tests/ajuda.test.js` em Chromium e com `WEBKIT=1`, sem erros. Inspecionar telas. Registrar o commit.
+- [x] Exercitar primeira visita, dispensa, oito passos, isolamento, atalhos e retorno nos testes. Confirmar falha na versão anterior com `node tests/ajuda.test.js entrada`.
+- [x] Implementar apresentação opcional, simulações e histórico independente. Garantir saída a qualquer passo.
+- [x] Conferir `node tests/ajuda.test.js` em Chromium e com `WEBKIT=1`, sem erros. Inspecionar telas. Registrar o commit.
 
 ### Task 2: Compartilhamento entre colegas
 
