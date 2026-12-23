@@ -925,7 +925,43 @@ const infPed = c => {
 /* Adrenalina e noradrenalina em seringa de 50 mL, por faixa de peso (padrão do Birmingham Children's Hospital, 2023): 1, 4 ou 8 mg em 50 mL. */
 const solCatec = (dil, amp) => w => { const mg = w < 5 ? 1 : w <= 20 ? 4 : 8;
   return { prep: mg + " mg (" + mg + " mL da ampola de " + amp + ") + " + (50 - mg) + " mL de " + dil + " = 50 mL (" + mg * 20 + " mcg/mL)", ps: mg + " mg (" + mg + " mL) + " + dil + " " + (50 - mg) + " mL", conc: mg * 20, vol: 50 }; };
-const D7 = [[7, "7 dias"], [10, "10 dias — faringoamigdalite estreptocócica"], [5, "5 dias"]];
+function rifampicinaContato(w,i,hib=false) {
+  if(i==null||i<1||!w)return null;
+  const k=hib?20:10,d=hib&&i>=216?600:Math.min(600,k*w),v=d/20;
+  const tempo=hib?"1 vez ao dia por 4 dias":"de 12 em 12 horas por 2 dias (4 doses)";
+  const via=" por via oral, em jejum, "+tempo+".";
+  const susp="Agitar bem. Dar "+valorDose(v)+" mL ("+valorDose(d)+" mg) da suspensão de 20 mg/mL"+via;
+  return {d,v,k,tempo,susp,adulto:d===600?"Tomar 2 cápsulas de 300 mg (600 mg)"+via:susp};
+}
+function rifampicinaPed(w,i,hib){
+  const x=rifampicinaContato(w,i,hib);
+  if(!x)return [["Idade","Informar idade. Recém-nascido fora do escopo automático."]];
+  return [["Dose",valorDose(x.d)+" mg ("+x.k+" mg/kg, máximo de 600 mg)"],["Volume",valorDose(x.v)+" mL da suspensão de 20 mg/mL"],["Frequência",x.tempo]];
+}
+function tratamentoInfluenzaPed(w,i) {
+  if(i==null||i<1||!w)return {erro:"Confirmar a idade. Recém-nascido fora deste esquema."};
+  if(i<12){
+    const k=i<9?3:3.5,d=k*w;
+    if(d>75)return {erro:"Rever peso e idade. Dose acima de 75 mg por tomada."};
+    const v=Math.round(d/15*100)/100;
+    const dose=valorDose(d)+" mg ("+fmtPeso(k)+" mg/kg)", volume=fmtPeso(v)+" mL";
+    return {dose,volume,modo:"Para cada dose, misturar o conteúdo de 1 cápsula de 75 mg em 5 mL de água potável (15 mg/mL). Com seringa oral graduada, dar imediatamente "+volume+" dessa mistura por via oral a cada 12 horas por 5 dias. Descartar o restante e repetir o preparo a cada tomada."};
+  }
+  const d=w<=15?30:w<=23?45:w<=40?60:75,ap=d===60?"2 cápsulas de 30 mg":"1 cápsula de "+d+" mg";
+  return {dose:d+" mg ("+ap+")",modo:"Tomar "+ap+" por via oral a cada 12 horas por 5 dias."};
+}
+function ivermectinaOral(w) {
+  if(!w||w<15)return {erro:"Peso mínimo de 15 kg"};
+  const n=w<25?0.5:w<36?1:w<51?1.5:w<66?2:w<80?2.5:w/30;
+  if(!Number.isInteger(2*n))return {dose:valorDose(0.2*w)+" mg (200 mcg/kg)",erro:"A dose de "+valorDose(0.2*w)+" mg não corresponde a comprimidos de 6 mg inteiros ou meios. Confirmar apresentação com a farmácia"};
+  return {dose:unidades(n,"comprimido")+" de 6 mg ("+valorDose(n*6)+" mg)"};
+}
+function receitaIvermectina(w,foco) {
+  const r=ivermectinaOral(w);
+  if(r.erro)return "["+r.erro+"]";
+  return "Tomar "+r.dose+" por via oral "+(foco==="sarna"?"com alimento. Repetir a mesma dose após 7 dias.":foco==="piolho"?"com água. Repetir a mesma dose após 9 dias.":"em dose única, com água.");
+}
+const D7 = [[7, "7 dias"], [10, "10 dias — faringite estreptocócica, 12/12 h","estrepto"], [5, "5 dias"], [10,"10 dias — outras indicações"]];
 
 /* Teto de dose única da dipirona por faixa de peso (tabela da bula, em mg). */
 const tetoDipirona = w => w < 9 ? 125 : w < 16 ? 250 : w < 24 ? 375 : w < 31 ? 500 : w < 46 ? 750 : w < 54 ? 875 : 1000;
@@ -995,10 +1031,10 @@ const MEDS = [
     ] },
 
   /* ---------- Antibióticos VO ---------- */
-  { cat: "Antibióticos VO", nome: "Amoxicilina — dose padrão", via: "VO",
+  { cat: "Antibióticos VO", nome: "Amoxicilina — dose padrão", faringe: 50, idadeMin: 2, oralAtb: true, precisa: true, estrita: true, via: "VO",
     modo: "dia", min: 50, max: 50, div: 3, maxDose: 500, freq: "8/8 h",
-    obs: "Bula: 20–50 mg/kg/dia em 3 tomadas. Faringoamigdalite estreptocócica: 10 dias.",
-    fonte: "Bula Amoxil (GSK, 2025); bula amoxicilina 400 mg/5 mL (EMS); RENAME 2024.",
+    obs: "Esquema usual, 50 mg/kg/dia em 3 tomadas com teto de 500 mg por dose. A suspensão de 400 mg/5 mL usa 45 mg/kg/dia em duas tomadas conforme bula EMS. A opção de faringite estreptocócica altera todas as apresentações para 25 mg/kg por dose de 12/12 h, máximo de 500 mg por dose, por 10 dias. Para pneumonia não complicada, a SBP descreve 50 mg/kg/dia e limite maior que o deste cartão. Na otite em menores de 2 anos, usar 10 dias se indicado antibiótico. Conferir peso, indicação e função renal.",
+    fonte: "Amoxil. Amoxicilina EMS. Anvisa, guia APS. SBP. CDC, faringite.",
     rx: { alvo: 50, int: "de 8 em 8 horas", durs: D7 },
     aps: [
       { rot: "Suspensão 250 mg/5 mL (50 mg/mL)", conc: 50, rx: { nome: "Amoxicilina 250 mg/5 mL, suspensão oral" } },
@@ -1007,177 +1043,177 @@ const MEDS = [
         rx: { nome: "Amoxicilina 400 mg/5 mL, suspensão oral", alvo: 45, int: "de 12 em 12 horas" } },
       { rot: "Cápsula 500 mg", forma: "cápsula", mg: 500, rx: { nome: "Amoxicilina 500 mg, cápsula" } },
     ] },
-  { cat: "Antibióticos VO", nome: "Amoxicilina — dose alta", via: "VO",
+  { cat: "Antibióticos VO", nome: "Amoxicilina — dose alta", omaAlta: true, idadeMax: 155, idadeMin: 6, oralAtb: true, precisa: true, estrita: true, via: "VO",
     modo: "dia", min: 80, max: 90, div: 2, maxDia: 4000, freq: "12/12 h",
-    obs: "OMA, sinusite e pneumonia com risco de pneumococo resistente.",
-    fonte: "Bula Amoxil (GSK, 2025).", nv: "Teto de 4 g/dia.",
-    rx: { alvo: 90, int: "de 12 em 12 horas", durs: [[7, "7 dias"], [10, "10 dias"], [5, "5 dias"]] },
+    obs: "Esquema da AAP para otite média aguda de 6 meses até 12 anos, se indicado antibiótico, 80–90 mg/kg/dia em 2 tomadas, até 2 g por dose. Diverge da prática usual da SBP de 40–50 mg/kg/dia e do limite de 500 mg por dose de 8/8 h no guia da Anvisa. Reservar a dose alta para quando o protocolo do serviço a indicar. Em menores de 2 anos ou na doença grave, 10 dias. Sem gravidade, 7 dias dos 2 aos 5 anos e 5–7 dias a partir dos 6. Rever esquema na disfunção renal.",
+    fonte: "AAP, fluxograma de otite. SBP. Anvisa. Bulas Amoxil e EMS.",
+    rx: { alvo: 90, int: "de 12 em 12 horas", durs: [[10,"10 dias · grave ou menor de 2 anos"],[7,"7 dias · não grave a partir de 2 anos"],[5,"5 dias · não grave a partir de 6 anos"]] },
     aps: [
       { rot: "Suspensão 250 mg/5 mL (50 mg/mL)", conc: 50, rx: { nome: "Amoxicilina 250 mg/5 mL, suspensão oral" } },
       { rot: "Suspensão 500 mg/5 mL (100 mg/mL)", conc: 100, rx: { nome: "Amoxicilina 500 mg/5 mL, suspensão oral" } },
       { rot: "Suspensão 400 mg/5 mL (80 mg/mL)", conc: 80, rx: { nome: "Amoxicilina 400 mg/5 mL, suspensão oral" } },
     ] },
-  { cat: "Antibióticos VO", nome: "Amoxicilina + clavulanato", via: "VO", un: "mg de amoxicilina", idadeMin: 2,
+  { cat: "Antibióticos VO", nome: "Amoxicilina + clavulanato", oralAtb: true, precisa: true, estrita: true, via: "VO", un: "mg de amoxicilina", idadeMin: 2,
     modo: "dia", min: 50, max: 50, div: 3, maxDose: 500, freq: "8/8 h",
-    obs: "Dose calculada pela amoxicilina. A posologia muda com a formulação: a 4:1 é de 8/8 h; as 7:1 e a ES são de 12/12 h. Só a ES (600 + 42,9) serve para 90 mg/kg/dia. Tomar no início da refeição.",
+    obs: "Dose calculada pela amoxicilina. A posologia muda com a formulação: a 4:1 é de 8/8 h; as 7:1 e a ES são de 12/12 h. Só a ES (600 + 42,9) serve para 90 mg/kg/dia. Tomar no início da refeição. Doses da associação calculadas pela amoxicilina. Não dobrar o volume de outra concentração para substituir a ES. Nesta revisão, ES limitada a 40 kg conforme população da bula. Rever duração por indicação e função renal. A suspensão BD não é recomendada abaixo de 30 mL/min.",
     fonte: "Bulas Clavulin, Clavulin BD, Clavulin ES e comprimidos (GSK); RENAME 2024.",
-    rx: { alvo: 50, int: "de 8 em 8 horas, no início das refeições", durs: D7 },
+    rx: { alvo: 50, int: "de 8 em 8 horas, no início das refeições", durs: [[7,"7 dias"],[10,"10 dias"],[5,"5 dias"]] },
     aps: [
       { rot: "250 + 62,5 mg/5 mL (50 mg/mL) — 8/8 h", conc: 50,
         porIdade: i => i != null && i < 24 ? [40, 40] : [50, 50],
-        obsAp: "Em < 2 anos a bula não tem dados acima de 40 mg/kg/dia: a dose é limitada a 40 quando a idade é informada.",
+        obsAp: "Em < 2 anos a bula não tem dados acima de 40 mg/kg/dia: o limite deste esquema é 40 mg/kg/dia.",
         rx: { nome: "Amoxicilina + clavulanato de potássio 250 mg + 62,5 mg/5 mL, suspensão oral" } },
       { rot: "400 + 57 mg/5 mL (80 mg/mL) — 12/12 h", conc: 80, min: 45, max: 45, div: 2, maxDose: 875, freq: "12/12 h",
         obsAp: "Bula: 25–45 mg/kg/dia (leve a moderada) e até 70 mg/kg/dia (otite, sinusite, pneumonia); sem dados acima de 45 em < 2 anos.",
         rx: { nome: "Amoxicilina + clavulanato de potássio 400 mg + 57 mg/5 mL, suspensão oral", alvo: 45, int: "de 12 em 12 horas, no início das refeições" } },
       { rot: "200 + 28,5 mg/5 mL (40 mg/mL) — 12/12 h", conc: 40, min: 45, max: 45, div: 2, maxDose: 875, freq: "12/12 h",
         rx: { nome: "Amoxicilina + clavulanato de potássio 200 mg + 28,5 mg/5 mL, suspensão oral", alvo: 45, int: "de 12 em 12 horas, no início das refeições" } },
-      { rot: "ES 600 + 42,9 mg/5 mL (120 mg/mL) — 12/12 h, dose alta", conc: 120, min: 90, max: 90, div: 2, maxDose: 2000, freq: "12/12 h", idadeMin: 3,
+      { rot: "ES 600 + 42,9 mg/5 mL (120 mg/mL) — 12/12 h, dose alta", pesoMax: 40, conc: 120, min: 90, max: 90, div: 2, maxDose: 1800, freq: "12/12 h", idadeMin: 3,
         obsAp: "90 mg/kg/dia por 10 dias, na OMA recorrente ou persistente. A partir de 3 meses; sem experiência acima de 40 kg.",
         rx: { nome: "Amoxicilina + clavulanato de potássio 600 mg + 42,9 mg/5 mL, suspensão oral", alvo: 90, int: "de 12 em 12 horas, no início das refeições", durs: [[10, "10 dias"]] } },
-      { rot: "Comprimido 500 + 125 mg — 8/8 h (≥ 12 anos)", forma: "comprimido", mg: 500, idadeMin: 144,
+      { rot: "Comprimido 500 + 125 mg — 8/8 h (≥ 12 anos)", forma: "comprimido", mg: 500, idadeMin: 144, pesoMin: 40,
         rx: { nome: "Amoxicilina + clavulanato de potássio 500 mg + 125 mg, comprimido" } },
     ] },
-  { cat: "Antibióticos VO", nome: "Cefalexina", via: "VO",
+  { cat: "Antibióticos VO", nome: "Cefalexina", faringe: 40, idadeMin: 1, oralAtb: true, precisa: true, estrita: true, via: "VO",
     modo: "dia", min: 50, max: 100, div: 4, maxDose: 1000, freq: "6/6 h",
-    obs: "Bula: 25–50 mg/kg/dia; dobrar nas infecções graves; otite 75–100 mg/kg/dia. Estreptococo beta-hemolítico: no mínimo 10 dias. Pode ser de 12/12 h na faringite estreptocócica (> 1 ano), na ITU não complicada e nas infecções de pele.",
-    fonte: "Bula Keflex (cópia em agregador); RENAME 2024.", nv: "Teto de 4 g/dia.",
+    obs: "25–50 mg/kg/dia na bula, até o dobro em quadros graves. O cartão parte de 50 mg/kg/dia, até 1 g por dose de 6/6 h e 4 g ao dia. A opção de 10 dias para faringite estreptocócica muda para 20 mg/kg de 12/12 h, máximo de 500 mg/dose. Evitar na hipersensibilidade imediata a penicilinas. A suspensão de 100 mg/mL é medida em mL, não por contagem de gotas. Ajustar pela função renal.",
+    fonte: "Keflex, bula profissional. Anvisa, guia APS. CDC, faringite.",
     rx: { alvo: 50, int: "de 6 em 6 horas", durs: D7 },
     aps: [
       { rot: "Suspensão 250 mg/5 mL (50 mg/mL)", conc: 50, rx: { nome: "Cefalexina 250 mg/5 mL, suspensão oral" } },
       { rot: "Gotas 100 mg/mL (dosar em mL)", conc: 100, rx: { nome: "Cefalexina 100 mg/mL, suspensão oral (gotas)" } },
       { rot: "Cápsula 500 mg", forma: "cápsula", mg: 500, adulto: [1, 40], rx: { nome: "Cefalexina 500 mg, cápsula" } },
     ] },
-  { cat: "Antibióticos VO", nome: "Azitromicina", via: "VO",
-    modo: "dose", min: 10, max: 10, maxDose: 500, freq: "1x/dia por 3 dias", idadeMin: 6,
-    obs: "Dose total de bula: 30 mg/kg (máx. 1.500 mg). Alternativa: 10 mg/kg no 1º dia e 5 mg/kg do 2º ao 5º. Faringoamigdalite estreptocócica (≥ 2 anos, alérgico a penicilina): 12 mg/kg/dia por 5 dias, máx. 500 mg/dia.",
-    fonte: "Bula Zitromax (cópia de 2013); label FDA Zithromax; RENAME 2024.",
+  { cat: "Antibióticos VO", nome: "Azitromicina", regraFaixa: "10 mg/kg por dose · acima de 45 kg, 500 mg · máximo de 1.500 mg neste esquema", estrita: true, precisa: true, oralAtb: true, via: "VO",
+    fixaFaixa: w=>w>45?500:null, modo: "dose", min: 10, max: 10, maxDose: 500, freq: "1x/dia por 3 dias", idadeMin: 6,
+    obs: "Esquema usual de 3 dias, 10 mg/kg uma vez ao dia. Acima de 45 kg usar dose de adulto. Alternativa de 5 dias, 10 mg/kg no 1º dia e 5 mg/kg do 2º ao 5º dia. Para estreptococo em alergia imediata à penicilina, verificar resistência. O CDC adota 12 mg/kg no 1º dia, máximo de 500 mg, depois 6 mg/kg ao dia por 4 dias, máximo de 250 mg ao dia. Não usar a receita usual para essa indicação nem para coqueluche. Atenção a QT prolongado e interações.",
+    fonte: "Bulas Zitromil e Azitromed. Anvisa. CDC. Ministério da Saúde.",
     rx: { alvo: 10, vezes: 1, int: "1 vez ao dia", durs: [[3, "3 dias"]] },
     aps: [
       { rot: "Suspensão 200 mg/5 mL (40 mg/mL)", conc: 40, rx: { nome: "Azitromicina 200 mg/5 mL, suspensão oral" } },
-      { rot: "Comprimido 500 mg", forma: "comprimido", mg: 500, rx: { nome: "Azitromicina 500 mg, comprimido" } },
+      { rot: "Comprimido 500 mg", forma: "comprimido", mg: 500, pesoMin: 45.01, rx: { nome: "Azitromicina 500 mg, comprimido" } },
     ] },
   /* ---------- Lote 8 (21/12/2026): uso domiciliar ---------- */
-  { cat: "Antibióticos VO", nome: "Eritromicina", via: "VO", idadeMin: 1,
-    modo: "dia", min: 30, max: 50, div: 4, maxDose: 500, freq: "6/6 h",
-    obs: "Estolato de eritromicina. Bula: 30–50 mg/kg/dia em doses divididas; na faringoamigdalite estreptocócica, 20–50 mg/kg/dia por no mínimo 10 dias (alternativa no alérgico a penicilina), com tabela de dose diária por peso: até 10 kg, 250 mg; 11–18 kg, 375 mg; 19–25 kg, 500 mg; 26–36 kg, 750 mg; acima de 36 kg, 1.000 mg. Coqueluche: é a 3ª escolha, depois de azitromicina e claritromicina, com 40 mg/kg/dia em 4 tomadas, por 14 dias de 1 a 5 meses e por 7 a 14 dias a partir de 6 meses, máx. 2 g/dia (Ministério da Saúde, 2025). Evitar em menores de 1 mês (risco de estenose hipertrófica do piloro; a bula pede cuidado nos 3 primeiros meses); a nota do Ministério ainda a lista como 3ª escolha nessa idade (40 mg/kg/dia por 14 dias). Contraindicada na doença hepática (hepatite colestática com o estolato). Prolonga o intervalo QT e eleva os níveis de teofilina, carbamazepina, ciclosporina, sinvastatina e digoxina; aumenta o efeito dos anticoagulantes orais; não associar a ergotamina. Agitar antes de usar; pode ser dada com ou sem alimento.",
-    fonte: "Bula Rubromicin (Prati-Donaduzzi, cópia em agregador); Ministério da Saúde, Nota Técnica Conjunta nº 165/2025-DPNI/SVSA (coqueluche); RENAME 2024 (estolato, suspensão de 50 mg/mL).",
-    nv: "Teto de 500 mg por tomada (2 g/dia vem da nota de coqueluche, para 6 meses a 12 anos). A receita usa 40 mg/kg/dia, acima da tabela por peso da bula para a faringoamigdalite.",
-    rx: { alvo: 40, int: "de 6 em 6 horas", durs: [[10, "10 dias — estreptococo"], [14, "14 dias — coqueluche"], [7, "7 dias"]] },
+  { cat: "Antibióticos VO", nome: "Eritromicina", regraFaixa: "Coqueluche · 40 mg/kg/dia ÷ 4 · a partir de 12 anos ou 45 kg, 500 mg por dose", estrita: true, precisa: true, oralAtb: true, via: "VO", idadeMin: 1,
+    fixaFaixa: (w,i)=>i>=144||w>=45?500:null, modo: "dia", min: 40, max: 40, div: 4, maxDose: 500, freq: "6/6 h · coqueluche, 3ª opção",
+    obs: "Estolato de eritromicina. Bula: 30–50 mg/kg/dia em doses divididas; na faringoamigdalite estreptocócica, 20–50 mg/kg/dia por no mínimo 10 dias (alternativa no alérgico a penicilina), com tabela de dose diária por peso: até 10 kg, 250 mg; 11–18 kg, 375 mg; 19–25 kg, 500 mg; 26–36 kg, 750 mg; acima de 36 kg, 1.000 mg. Coqueluche: é a 3ª escolha, depois de azitromicina e claritromicina, com 40 mg/kg/dia em 4 tomadas, por 14 dias de 1 a 5 meses e por 7 a 14 dias a partir de 6 meses, máx. 2 g/dia (Ministério da Saúde, 2025). Evitar em menores de 1 mês (risco de estenose hipertrófica do piloro; a bula pede cuidado nos 3 primeiros meses); a nota do Ministério ainda a lista como 3ª escolha nessa idade (40 mg/kg/dia por 14 dias). Contraindicada na doença hepática (hepatite colestática com o estolato). Prolonga o intervalo QT e eleva os níveis de teofilina, carbamazepina, ciclosporina, sinvastatina e digoxina; aumenta o efeito dos anticoagulantes orais; não associar a ergotamina. Agitar antes de usar; pode ser dada com ou sem alimento. Cálculo e receita exclusivos para coqueluche. A partir de 12 anos ou 45 kg, o Ministério da Saúde usa 2 g/dia em 4 tomadas por 14 dias. Para faringite, consultar a tabela acima e não reutilizar a receita de coqueluche.",
+    fonte: "Eritrex, bula profissional. MS, Nota Técnica Conjunta 165/2025.",
+
+    rx: { alvo: 40, int: "de 6 em 6 horas", durs: [[14,"14 dias · coqueluche, 3ª escolha"]] },
     aps: [
       { rot: "Suspensão 250 mg/5 mL (50 mg/mL)", conc: 50, rx: { nome: "Estolato de eritromicina 250 mg/5 mL, suspensão oral" } },
     ] },
-  { cat: "Antibióticos VO", nome: "Penicilina V", via: "VO", un: "UI", idadeMin: 60,
-    modo: "dia", min: 25000, max: 90000, div: 3, maxDose: 500000, freq: "8/8 h",
-    obs: "Fenoximetilpenicilina potássica. Bula, em menores de 12 anos: 25.000–90.000 UI/kg/dia em 3 a 6 tomadas; nas infecções respiratórias leves a moderadas, 40.000 UI/kg/dia em 2 tomadas por 10 dias. A partir de 12 anos: 200.000–500.000 UI a cada 6 ou 8 horas, por 10 dias na faringoamigdalite, na escarlatina e na erisipela. Prevenção de recorrência da febre reumática: 200.000–500.000 UI de 12/12 h, sem interrupção. A bula contraindica a solução em menores de 5 anos e o comprimido em menores de 12 anos. Contraindicada na alergia a penicilinas; a bula também veta o uso na alergia a cefalosporinas. Interage com anticoncepcional oral, metotrexato e probenecida. Absorve melhor com o estômago vazio. A solução pronta dura 7 dias em temperatura ambiente e o frasco tem 60 mL: para 10 dias, preparar um frasco de cada vez e desprezar a sobra após 7 dias. Não serve para infecção grave.",
+  { cat: "Antibióticos VO", nome: "Penicilina V", regraFaixa: "5 a 11 anos · 25.000–90.000 UI/kg/dia em 3 tomadas neste esquema · a partir de 12 anos, 200.000–500.000 UI por dose de 6/6 ou 8/8 h", estrita: true, precisa: true, oralAtb: true, via: "VO", un: "UI", idadeMin: 60,
+    fixaFaixa: (w,i,m)=>i>=144?(m.mg||400000):null, modo: "dia", min: 25000, max: 90000, div: 3, maxDose: 500000, freq: "8/8 h",
+    obs: "Fenoximetilpenicilina potássica. Bula, em menores de 12 anos: 25.000–90.000 UI/kg/dia em 3 a 6 tomadas; nas infecções respiratórias leves a moderadas, 40.000 UI/kg/dia em 2 tomadas por 10 dias. A partir de 12 anos: 200.000–500.000 UI a cada 6 ou 8 horas, por 10 dias na faringoamigdalite, na escarlatina e na erisipela. Prevenção de recorrência da febre reumática: 200.000–500.000 UI de 12/12 h, sem interrupção. A bula contraindica a solução em menores de 5 anos e o comprimido em menores de 12 anos. Contraindicada na alergia a penicilinas; a bula também veta o uso na alergia a cefalosporinas. Interage com anticoncepcional oral, metotrexato e probenecida. Absorve melhor com o estômago vazio. A solução pronta dura 7 dias em temperatura ambiente e o frasco tem 60 mL: para 10 dias, preparar um frasco de cada vez e desprezar a sobra após 7 dias. Não serve para infecção grave. Para infecção estreptocócica leve a moderada, o atalho de 8/8 h usa até 500.000 UI por dose. Dos 5 aos 11 anos, alvo de 50.000 UI/kg/dia dentro da faixa de bula. A partir de 12 anos, 5 mL da solução ou 1 comprimido por tomada. Confirmar o teor em UI e preparar um frasco por vez.",
     fonte: "Bula Pen-Ve-Oral (Eurofarma, cópia em agregador); RENAME 2024 (pó para solução oral de 80.000 UI/mL, componente Estratégico).",
-    nv: "Dose de 50.000 UI/kg/dia usada na receita (meio da faixa de bula).",
+
     rx: { alvo: 50000, int: "de 8 em 8 horas", durs: [[10, "10 dias"]] },
     aps: [
       { rot: "Solução 400.000 UI/5 mL (80.000 UI/mL)", conc: 80000, rx: { nome: "Fenoximetilpenicilina potássica 80.000 UI/mL, pó para solução oral" } },
       { rot: "Comprimido 500.000 UI (≥ 12 anos)", forma: "comprimido", mg: 500000, idadeMin: 144, semFolga: true, rx: { nome: "Fenoximetilpenicilina potássica 500.000 UI, comprimido" } },
     ] },
-  { cat: "Antibióticos VO", nome: "Sulfametoxazol + trimetoprima", via: "VO", un: "mg de TMP",
-    modo: "dia", min: 6, max: 8, div: 2, maxDose: 160, freq: "12/12 h", idadeMin: 2,
-    obs: "Dose pela trimetoprima. Bula brasileira: 6 mg/kg/dia (até 9 nas graves), que é o padrão da receita. O rótulo americano (FDA) usa 8 mg/kg/dia na infecção urinária e na otite, por 10 dias. Com a suspensão comum: 0,375 mL/kg/dose = 6 mg/kg/dia; 0,5 mL/kg/dose = 8 mg/kg/dia. Contraindicado em < 2 meses.",
-    fonte: "Bula Bactrim (profissional, cópia); label FDA 2025; RENAME 2024.",
-    rx: { alvos: [[6, "6 mg/kg/dia — bula brasileira"], [8, "8 mg/kg/dia — infecção urinária (FDA)"]], int: "de 12 em 12 horas",
-          durs: [[10, "10 dias"], [14, "14 dias"], [7, "7 dias"], [5, "5 dias"], [3, "3 dias"]] },
+  { cat: "Antibióticos VO", nome: "Sulfametoxazol + trimetoprima", regraFaixa: "6 ou 8 mg de TMP/kg/dia ÷ 2 · até 160 mg de TMP por tomada · com 12 anos ou mais o esquema da bula usa 160 mg por dose", alvoTMP: true, precisa: true, estrita: true, oralAtb: true, via: "VO", un: "mg de TMP",
+    fixaFaixa: (w,i,m)=>i>=144&&m.rx.alvo===6?160:null, modo: "dia", min: 6, max: 8, div: 2, maxDose: 160, freq: "12/12 h", idadeMin: 2,
+    obs: "Calcular pelo componente trimetoprima (TMP). A suspensão comum tem 8 mg/mL de TMP e a F tem 16 mg/mL. Alvo brasileiro aproximado de 6 mg/kg/dia, por peso neste cálculo, conferir também a tabela etária da bula. A partir de 12 anos, a posologia habitual da bula é 160 mg de TMP por dose. Esquema americano para ITU ou otite, 8 mg/kg/dia divididos em 2 tomadas por 10 dias. Na ITU, o guia da Anvisa admite 6–12 mg/kg/dia por 5–7 dias em maiores de 2 meses. Verificar urocultura e função renal. Não extrapolar para pneumocistose. A bula brasileira da suspensão comum admite a partir de 6 semanas, mas o cartão exclui menores de 2 meses.",
+    fonte: "Bactrim, bula profissional. Anvisa. DailyMed, suspensão oral.",
+    rx: { alvos: [[6, "6 mg/kg/dia · alvo aproximado da bula, em TMP"], [8, "8 mg/kg/dia · ITU, em TMP"]], int: "de 12 em 12 horas",
+          durs: [[7,"7 dias · ITU, guia Anvisa"],[5,"5 dias · ITU, guia Anvisa"],[10,"10 dias · ITU, bula americana, selecionar alvo de 8 mg/kg/dia"]] },
     aps: [
       { rot: "Suspensão 200 + 40 mg/5 mL (8 mg de TMP/mL)", conc: 8, rx: { nome: "Sulfametoxazol + trimetoprima 200 mg + 40 mg/5 mL, suspensão oral" } },
       { rot: "Suspensão F 400 + 80 mg/5 mL (16 mg de TMP/mL)", conc: 16, idadeMin: 6,
         obsAp: "Concentração dobrada: o volume é a metade do da suspensão comum.",
         rx: { nome: "Sulfametoxazol + trimetoprima 400 mg + 80 mg/5 mL, suspensão oral" } },
-      { rot: "Comprimido 400 + 80 mg", forma: "comprimido", mg: 80, rx: { nome: "Sulfametoxazol + trimetoprima 400 mg + 80 mg, comprimido" } },
+      { rot: "Comprimido 400 + 80 mg", forma: "comprimido", mg: 80, idadeMin: 144, rx: { nome: "Sulfametoxazol + trimetoprima 400 mg + 80 mg, comprimido" } },
     ] },
-  { cat: "Antibióticos VO", nome: "Claritromicina", via: "VO",
+  { cat: "Antibióticos VO", nome: "Claritromicina", maxEstrepto: 250, faringe: 15, estrita: true, precisa: true, oralAtb: true, via: "VO",
     modo: "dia", min: 15, max: 15, div: 2, maxDose: 500, freq: "12/12 h", idadeMin: 6,
-    obs: "7,5 mg/kg duas vezes ao dia, por 5 a 10 dias.",
-    fonte: "Bula Klaricid suspensão (Abbott, profissional); RENAME 2024.",
-    rx: { alvo: 15, int: "de 12 em 12 horas", durs: [[7, "7 dias"], [10, "10 dias"], [5, "5 dias"]] },
+    obs: "Suspensão, 7,5 mg/kg de 12/12 h, por 5 a 10 dias, máximo de 500 mg por dose nas infecções não micobacterianas. Faringite estreptocócica em alergia à penicilina, máximo de 250 mg por dose por 10 dias pelo CDC. Rever função renal, QT, interações e resistência.",
+    fonte: "Abbott, Klaricid suspensão. Klaritril, comprimidos. Anvisa. CDC.",
+    rx: { alvo: 15, int: "de 12 em 12 horas", durs: [[7,"7 dias"],[10,"10 dias · faringite estreptocócica","estrepto"],[5,"5 dias"],[10,"10 dias · outros focos"]] },
     aps: [
-      { rot: "Suspensão 250 mg/5 mL (50 mg/mL)", conc: 50, rx: { nome: "Claritromicina 250 mg/5 mL, suspensão oral" } },
-      { rot: "Suspensão 125 mg/5 mL (25 mg/mL)", conc: 25, rx: { nome: "Claritromicina 125 mg/5 mL, suspensão oral" } },
-      { rot: "Comprimido 250 mg", forma: "comprimido", mg: 250, idadeMin: 144, adulto: [1, 39], obsAp: "Comprimido contraindicado em menores de 12 anos (bula): usar a suspensão. A partir de 12 anos, a bula usa 250 mg de 12 em 12 horas, e 500 mg nas infecções graves.", rx: { nome: "Claritromicina 250 mg, comprimido" } },
-      { rot: "Comprimido 500 mg", forma: "comprimido", mg: 500, idadeMin: 144, obsAp: "Comprimido contraindicado em menores de 12 anos (bula): usar a suspensão. A partir de 12 anos, a bula usa 250 mg de 12 em 12 horas, e 500 mg nas infecções graves.", rx: { nome: "Claritromicina 500 mg, comprimido" } },
+      { rot: "Suspensão 250 mg/5 mL (50 mg/mL)", idadeMax: 155, conc: 50, rx: { nome: "Claritromicina 250 mg/5 mL, suspensão oral" } },
+      { rot: "Suspensão 125 mg/5 mL (25 mg/mL)", idadeMax: 155, conc: 25, rx: { nome: "Claritromicina 125 mg/5 mL, suspensão oral" } },
+      { rot: "Comprimido 250 mg", forma: "comprimido", mg: 250, idadeMin: 144, somenteReferencia: "Verificar a bula específica do comprimido antes do uso em adolescentes. A suspensão tem posologia pediátrica.", obsAp: "A bula de comprimidos de liberação imediata consultada especifica uso adulto. Não substituir por liberação prolongada.", rx: { nome: "Claritromicina 250 mg, comprimido" } },
+      { rot: "Comprimido 500 mg", forma: "comprimido", mg: 500, idadeMin: 144, somenteReferencia: "Verificar a bula específica do comprimido antes do uso em adolescentes. A suspensão tem posologia pediátrica.", obsAp: "A bula de comprimidos de liberação imediata consultada especifica uso adulto. Não substituir por liberação prolongada.", rx: { nome: "Claritromicina 500 mg, comprimido" } },
     ] },
-  { cat: "Antibióticos VO", nome: "Metronidazol — giardíase", via: "VO",
+  { cat: "Antibióticos VO", nome: "Metronidazol — giardíase", oralAtb: true, precisa: true, estrita: true, via: "VO",
     modo: "dia", min: 15, max: 15, div: 3, maxDose: 250, freq: "8/8 h por 5 dias",
-    obs: "A suspensão de benzoilmetronidazol 40 mg/mL contém 25 mg/mL de metronidazol: o volume é calculado com 25 mg/mL. Bula por idade: 1–5 anos 5 mL 2x/dia; 5–10 anos 5 mL 3x/dia, por 5 dias.",
-    fonte: "Bula Flagyl pediátrico (Sanofi, cópia); RENAME 2024.", nv: "Dose de 15 mg/kg/dia e teto por dose.",
-    rx: { alvo: 15, int: "de 8 em 8 horas", durs: [[5, "5 dias"], [7, "7 dias"]] },
+    obs: "A concentração do rótulo é de benzoilmetronidazol. Cada mL equivale a 25 mg de metronidazol. O cálculo segue o cartaz de diarreia do Ministério da Saúde, 15 mg/kg no DIA divididos em 3 doses por 5 dias, se giardíase confirmada. Limite de 250 mg por vez. A bula da suspensão traz esquemas por idade em vez de peso. Não somar os esquemas. Evitar álcool durante e por pelo menos 24 horas após o fim.",
+    fonte: "Flagyl Pediátrico. Bula Teuto. MS, manejo da diarreia. SES-SP.",
+    rx: { alvo: 15, int: "de 8 em 8 horas", durs: [[5,"5 dias"]] },
     aps: [
       { rot: "Suspensão de benzoilmetronidazol 40 mg/mL (= 25 mg/mL de metronidazol)", conc: 25, rx: { nome: "Benzoilmetronidazol 40 mg/mL, suspensão oral" } },
-      { rot: "Comprimido 250 mg", forma: "comprimido", mg: 250, adulto: [1, 40], rx: { nome: "Metronidazol 250 mg, comprimido" } },
+      { rot: "Comprimido 250 mg", forma: "comprimido", mg: 250, idadeMin: 12, rx: { nome: "Metronidazol 250 mg, comprimido" } },
     ] },
-  { cat: "Antibióticos VO", nome: "Metronidazol — amebíase", via: "VO",
+  { cat: "Antibióticos VO", nome: "Metronidazol — amebíase", oralAtb: true, precisa: true, estrita: true, via: "VO",
     modo: "dia", min: 50, max: 50, div: 4, maxDose: 500, freq: "6/6 h",
-    obs: "Bula: 0,5 mL/kg da suspensão por dose, 4 vezes ao dia (= 50 mg/kg/dia de metronidazol), por 5–7 dias na forma intestinal e 7–10 dias na hepática. O volume é calculado com 25 mg/mL de metronidazol.",
-    fonte: "Bula Flagyl pediátrico (Sanofi, cópia); RENAME 2024.", nv: "Teto por dose.",
-    rx: { alvo: 50, int: "de 6 em 6 horas", durs: [[7, "7 dias"], [5, "5 dias"], [10, "10 dias"]] },
+    obs: "Seguidas a concentração e a frequência da bula de Flagyl Pediátrico. Cada 0,5 mL contém 20 mg de benzoilmetronidazol, equivalentes a 12,5 mg de metronidazol. Quatro doses por dia, teto por tomada limitado à dose adulta de 500 mg. Intestinal 5–7 dias e hepática 7–10 dias. O cartaz de diarreia do Ministério da Saúde utiliza outro esquema na disenteria amebiana, 50 mg/kg/dia em 3 tomadas por 10 dias. Não misturar os esquemas. Após tratar doença invasiva por E. histolytica, avaliar agente luminal complementar. Evitar álcool durante e por pelo menos 24 horas após o fim.",
+    fonte: "Bula Flagyl Pediátrico. Bula Teuto. MS, manejo da diarreia. CDC.",
+    rx: { alvo: 50, int: "de 6 em 6 horas", durs: [[7,"Intestinal ou hepática · 7 dias"],[5,"Intestinal · 5 dias"],[10,"Hepática · 10 dias"]] },
     aps: [
       { rot: "Suspensão de benzoilmetronidazol 40 mg/mL (= 25 mg/mL de metronidazol)", conc: 25, rx: { nome: "Benzoilmetronidazol 40 mg/mL, suspensão oral" } },
-      { rot: "Comprimido 250 mg", forma: "comprimido", mg: 250, rx: { nome: "Metronidazol 250 mg, comprimido" } },
-      { rot: "Comprimido 400 mg", forma: "comprimido", mg: 400, rx: { nome: "Metronidazol 400 mg, comprimido" } },
+      { rot: "Comprimido 250 mg", forma: "comprimido", mg: 250, idadeMin: 12, rx: { nome: "Metronidazol 250 mg, comprimido" } },
+      { rot: "Comprimido 400 mg", forma: "comprimido", mg: 400, idadeMin: 144, somenteReferencia: "O comprimido de 400 mg não corresponde à dose de 500 mg do esquema de bula. Escolher apresentação apropriada.", rx: { nome: "Metronidazol 400 mg, comprimido" } },
     ] },
-  { cat: "Antibióticos VO", nome: "Cefuroxima", via: "VO",
-    modo: "dia", min: 30, max: 30, div: 2, maxDose: 500, freq: "12/12 h", idadeMin: 3,
-    obs: "Dose calculada: 15 mg/kg duas vezes ao dia (máx. 500 mg por dose), que a bula indica na otite média, sinusite, pneumonia, infecção urinária e infecção de pele. Na amigdalite e na faringite a bula usa 10 mg/kg duas vezes ao dia (máx. 250 mg por dose). A partir de 3 meses. Dar junto de alimento. Comprimidos: a bula indica a partir de 6 anos, não podem ser partidos nem triturados e, na criança, a bula dos comprimidos limita a 250 mg de 12 em 12 horas (a da suspensão vai a 500 mg de 12 em 12 horas). Opção na alergia não grave à penicilina. Na otite média que falhou com amoxicilina + clavulanato, a opção de diretriz é a ceftriaxona IM por 3 dias.",
+  { cat: "Antibióticos VO", nome: "Cefuroxima", oralAtb: true, precisa: true, estrita: true, via: "VO",
+    modo: "dia", min: 30, max: 30, div: 2, maxDose: 250, freq: "12/12 h", idadeMin: 3,
+    obs: "Otite ou sinusite em suspensão, 15 mg/kg a cada 12 h, máximo de 250 mg por dose pelo guia Anvisa, embora a bula da suspensão admita até 500 mg/dose. Antes dos 2 anos usar 10 dias na otite. Outros focos da bula da suspensão, como pneumonia e infecções de pele, 15 mg/kg a cada 12 h até 500 mg por dose. Para faringite, a bula da suspensão usa outra dose, 10 mg/kg até 250 mg por dose. Comprimidos inteiros, a partir de 6 anos, máximo pediátrico de 250 mg por tomada para otite, pneumonia ou piodermite. Dar junto de alimento. Não trocar mg por mg entre as formas sem revisão.",
     fonte: "Bulas profissionais Zinnat pó para suspensão e Zinnat comprimidos (GSK, 2021). Não consta na RENAME 2024.",
     rx: { alvo: 30, int: "de 12 em 12 horas, junto das refeições", durs: [[10, "10 dias"], [7, "7 dias"], [5, "5 dias"]] },
     aps: [
-      { rot: "Suspensão 250 mg/5 mL (50 mg/mL)", conc: 50, rx: { nome: "Axetilcefuroxima 250 mg/5 mL, suspensão oral" } },
+      { zinnat: true, rot: "Suspensão 250 mg/5 mL (50 mg/mL)", conc: 50, rx: { durs: [[7,"Otite ou sinusite · 7 dias"],[10,"Otite · 10 dias"],[5,"Otite ou sinusite · 5 dias"],[7,"Outros focos da bula · 7 dias","outro"]], nome: "Axetilcefuroxima 250 mg/5 mL, suspensão oral" } },
       { rot: "Comprimido 250 mg (≥ 6 anos)", forma: "comprimido", mg: 250, idadeMin: 72, rx: { nome: "Axetilcefuroxima 250 mg, comprimido" } },
-      { rot: "Comprimido 500 mg (≥ 6 anos)", forma: "comprimido", mg: 500, idadeMin: 72, rx: { nome: "Axetilcefuroxima 500 mg, comprimido" } },
+      { rot: "Comprimido 500 mg · sem dose pediátrica automática", forma: "comprimido", mg: 500, idadeMin: 72, somenteReferencia: "A dose pediátrica em comprimidos de Zinnat não ultrapassa 250 mg por vez. Não partir o de 500 mg. Usar outra apresentação.", rx: { nome: "Axetilcefuroxima 500 mg, comprimido" } },
     ] },
-  { cat: "Antibióticos VO", nome: "Cefadroxila", via: "VO",
+  { cat: "Antibióticos VO", nome: "Cefadroxila", faringe: 30, idadeMin: 1, oralAtb: true, precisa: true, estrita: true, via: "VO",
     modo: "dia", min: 25, max: 50, div: 2, maxDose: 1000, freq: "12/12 h",
-    obs: "25 a 50 mg/kg/dia, divididos de 12 em 12 horas. Faringoamigdalite estreptocócica: 10 dias. Reação cruzada possível na alergia grave a penicilinas. Ajustar na insuficiência renal.",
+    obs: "25 a 50 mg/kg/dia, divididos de 12 em 12 horas. Faringoamigdalite estreptocócica: 10 dias. Reação cruzada possível na alergia grave a penicilinas. Ajustar na insuficiência renal. Na opção para faringite estreptocócica, 30 mg/kg/dia em duas tomadas por 10 dias, máximo de 1 g/dia. Evitar em alergia imediata à penicilina. Confirmar se a suspensão é de 50 ou 100 mg/mL.",
     fonte: "Bula Cefamox (cópia em agregador); bula de cefadroxila (Eurofarma, 2025). Não consta na RENAME 2024.",
-    rx: { alvo: 30, int: "de 12 em 12 horas", durs: [[10, "10 dias"], [7, "7 dias"]] },
+    rx: { alvo: 30, int: "de 12 em 12 horas", durs: [[10,"10 dias"],[7,"7 dias"],[10,"10 dias · faringite estreptocócica","estrepto"]] },
     aps: [
       { rot: "Suspensão 250 mg/5 mL (50 mg/mL)", conc: 50, rx: { nome: "Cefadroxila 250 mg/5 mL, suspensão oral" } },
       { rot: "Suspensão 500 mg/5 mL (100 mg/mL)", conc: 100, rx: { nome: "Cefadroxila 500 mg/5 mL, suspensão oral" } },
       { rot: "Cápsula 500 mg", forma: "cápsula", mg: 500, rx: { nome: "Cefadroxila 500 mg, cápsula" } },
     ] },
   /* ---------- Lote 6 (20/12/2026): antimicrobianos orais ---------- */
-  { cat: "Antibióticos VO", nome: "Cefaclor", via: "VO", idadeMin: 1,
+  { cat: "Antibióticos VO", nome: "Cefaclor", oralAtb: true, precisa: true, estrita: true, via: "VO", idadeMin: 1,
     modo: "dia", min: 20, max: 40, div: 3, maxDia: 1000, freq: "8/8 h",
-    obs: "Cefalosporina de 2ª geração. Bula: 20 mg/kg/dia nas infecções comuns e 40 mg/kg/dia na otite média e nos casos graves, máx. 1 g/dia; a suspensão de 250 mg/5 mL vai de 8 em 8 horas e a de 375 mg/5 mL, de 12 em 12 horas (o rótulo americano só prevê 12/12 h na otite média e na faringite). Tomar 1 hora antes ou 2 horas depois das refeições. Contraindicado em menores de 1 mês. Faringoamigdalite estreptocócica: 10 dias. Reação cruzada possível na alergia grave a penicilinas; reação semelhante à doença do soro é descrita em crianças.",
+    obs: "Cefalosporina de 2ª geração. Bula: 20 mg/kg/dia nas infecções comuns e 40 mg/kg/dia na otite média e nos casos graves, máx. 1 g/dia; a suspensão de 250 mg/5 mL vai de 8 em 8 horas e a de 375 mg/5 mL, de 12 em 12 horas (o rótulo americano só prevê 12/12 h na otite média e na faringite). Tomar 1 hora antes ou 2 horas depois das refeições. Contraindicado em menores de 1 mês. Faringoamigdalite estreptocócica: 10 dias. Reação cruzada possível na alergia grave a penicilinas; reação semelhante à doença do soro é descrita em crianças. Agitar o frasco, medir em mL, conferir a concentração e respeitar o limite diário na receita.",
     fonte: "Bula Ceclor suspensão (EMS Sigma Pharma); rótulo americano do cefaclor suspensão (DailyMed). Não consta na RENAME 2024.",
-    rx: { alvos: [[40, "40 mg/kg/dia — otite e casos graves"], [20, "20 mg/kg/dia — demais infecções"]], naFaixa: true, int: "de 8 em 8 horas", durs: [[10, "10 dias"], [7, "7 dias"]] },
+    rx: { alvos: [[40, "40 mg/kg/dia — otite e casos graves"], [20, "20 mg/kg/dia — demais infecções"]], naFaixa: true, int: "de 8 em 8 horas, 1 hora antes ou 2 horas depois das refeições", durs: [[10, "10 dias"], [7, "7 dias"]] },
     aps: [
       { rot: "Suspensão 250 mg/5 mL (50 mg/mL)", conc: 50, rx: { nome: "Cefaclor 250 mg/5 mL, suspensão oral" } },
-      { rot: "Suspensão 375 mg/5 mL (75 mg/mL)", conc: 75, div: 2, freq: "12/12 h", rx: { nome: "Cefaclor 375 mg/5 mL, suspensão oral", int: "de 12 em 12 horas" } },
+      { rot: "Suspensão 375 mg/5 mL (75 mg/mL)", conc: 75, div: 2, freq: "12/12 h", rx: { nome: "Cefaclor 375 mg/5 mL, suspensão oral", int: "de 12 em 12 horas, 1 hora antes ou 2 horas depois das refeições" } },
     ] },
   { cat: "Antibióticos VO", nome: "Doxiciclina — febre maculosa", via: "VO", apres: "Comprimido solúvel de 100 mg",
-    fn: w => w < 45
-      ? [["Dose", fmt(Math.round(2.2 * w)) + " mg (2,2 mg/kg)"], ["Frequência", "12/12 h"],
-         ["Como dar", "dissolver 1 comprimido solúvel de 100 mg em 50 mL de água (2 mg/mL) e dar " + fmt(arred(1.1 * w)) + " mL; desprezar o resto"],
-         ["Duração", "em geral 7 dias; manter até completar 3 dias sem febre"]]
-      : [["Dose", "100 mg (1 comprimido; peso ≥ 45 kg)"], ["Frequência", "12/12 h"], ["Duração", "em geral 7 dias; manter até completar 3 dias sem febre"]],
+    fn: w => [
+      ["Dose", w<45 ? valorDose(2.2*w)+" mg (2,2 mg/kg)" : "100 mg (1 comprimido, peso ≥ 45 kg)"],
+      ["Frequência", "12/12 h"],
+      ...(w<45 ? [["Preparo · POP Campinas", "Somente comprimido solúvel de 100 mg em 10 mL de água, concentração de 10 mg/mL. Uso fora da bula. Não usar esse volume com outra diluição."],["Volume calculado",valorDose(0.22*w)+" mL. Conferir graduação da seringa antes de administrar."]] : []),
+      ["Duração", "Em geral 7 dias. Manter até pelo menos 3 dias após o fim da febre, com melhora clínica."]],
     tags: ["Suspeita de febre maculosa: começar já, em qualquer idade, sem esperar exame"],
-    obs: "Antimicrobiano de escolha em todo caso suspeito de febre maculosa, em qualquer idade e gravidade (Ministério da Saúde): abaixo de 45 kg, 2,2 mg/kg de 12/12 h; a partir de 45 kg, 100 mg de 12/12 h; o tratamento dura em geral 7 dias e é mantido até 3 dias depois do fim da febre (o que for mais longo). Caso grave (vômitos persistentes, rebaixamento, choque): via endovenosa, em internação. Notificação imediata. A bula contraindica a doxiciclina em menores de 8 anos (dentes e ossos); na febre maculosa o tratamento curto não justifica atrasar a primeira dose. A bula só descreve dissolver o comprimido inteiro em 50 mL de água: dar uma parte é adaptação; medir a água com seringa, mexer bem, aspirar logo e, se possível, dar a primeira dose no serviço. Pode ser dada com alimento ou leite se houver enjoo (a absorção muda pouco); separar de antiácidos e ferro; tomar com bastante água e não deitar logo depois (esofagite).",
-    fonte: "Ministério da Saúde: Nota Técnica de 2022 sobre o tratamento da febre maculosa e Nota Técnica nº 49/2026-CGZHA/DEDT/SVSA/MS; bula Vibramicina (Pfizer, cópia em agregador). RENAME 2024 (componente estratégico).",
-    nv: "Dar uma parte do comprimido dissolvido (a bula só diz que o comprimido solúvel pode ser dissolvido em 50 mL de água; não há estudo da uniformidade da dose assim); os 7 dias lidos como mínimo (a nota do Ministério diz \"rotineiramente por um período de sete dias, devendo ser mantida por três dias após o término da febre\").",
+    obs: "Na suspeita de febre maculosa, notificar e iniciar imediatamente em qualquer idade, sem aguardar exames. A recomendação do Ministério da Saúde difere da restrição de bula para menores de 8 anos. Em caso grave ou absorção oral duvidosa, priorizar doxiciclina IV em internação. A apresentação oral da Pfizer admite dissolver o comprimido inteiro em 50 mL. Para doses fracionadas, este cartão usa exclusivamente o preparo de 10 mg/mL descrito no POP de Campinas, fora da bula. Confirmar forma solúvel, preparo e volume com a farmácia do serviço, sem retardar a primeira dose. Separar de ferro e antiácidos. Ingerir com água e não deitar logo após.",
+    fonte: "MS, Notas 9/2023 e 49/2026. POP Campinas 18, 2025. Bula Vibramicina. CDC.",
+    nv: "O preparo de 10 mg/mL para doses parciais é protocolo municipal e não instrução da bula. Conferir antes de usar.",
     rx: { nome: "Doxiciclina 100 mg, comprimido solúvel", uso: "ORAL",
-      txt: w => (w < 45 ? "Dissolver 1 comprimido em 50 mL de água medidos com a seringa, mexer bem e dar " + fmt(arred(1.1 * w)) + " mL logo em seguida, por via oral, de 12 em 12 horas; desprezar o resto e preparar de novo a cada dose." : "Tomar 1 comprimido por via oral de 12 em 12 horas.") + " Manter por 7 dias e, se a febre demorar a ceder, até completar 3 dias sem febre (para 7 dias, 14 comprimidos). Dar com bastante água; pode ser com alimento ou leite se enjoar; não dar junto com antiácido ou ferro." } },
-  { cat: "Antibióticos VO", nome: "Rifampicina — contato de meningite", via: "VO", apres: "Suspensão 20 mg/mL (fornecida pelo SUS); cápsula 300 mg",
+      txt: w => {
+        const fim=" por via oral, a cada 12 horas, em geral por 7 dias. Manter por pelo menos 3 dias após o fim da febre e reavaliar com o médico.";
+        if(w>=45)return "Tomar 1 comprimido (100 mg)"+fim;
+        const v=Math.round(2.2*w)/10;
+        if(Math.abs(v-0.22*w)>0.011*w+1e-9)return "[conferir volume e seringa com a farmácia. Não atrasar o início do tratamento]";
+        return "Usar apenas comprimido SOLÚVEL. Para cada tomada, dissolver 1 comprimido solúvel de 100 mg em 10 mL de água filtrada (10 mg/mL, preparo de Campinas). Misturar bem e dar imediatamente "+fmtPeso(v)+" mL ("+valorDose(v*10)+" mg) com seringa oral"+fim+" Descartar o restante. Preparar novamente a cada dose.";
+      } } },
+  { cat: "Antibióticos VO", nome: "Rifampicina — contato de meningite", exigirIdade: true, idadeMin: 1, via: "VO", apres: "Suspensão 20 mg/mL (fornecida pelo SUS); cápsula 300 mg",
     rx: { uso: "ORAL" },
     aps: [
-      { rot: "Contato de doença meningocócica (2 dias)",
-        fn: (w, i) => { const k = i != null && i < 1 ? 5 : 10, d = Math.min(600, k * w);
-          return [["Dose", fmt(d) + " mg (" + k + " mg/kg" + (i == null ? "; 5 mg/kg se < 1 mês" : "") + ")"], ["Volume", fmt((d < 100 ? Math.round(d / 2) / 10 : Math.round(d / 10) / 2)) + " mL da suspensão de 20 mg/mL" + (d === 300 ? " (ou 1 cápsula de 300 mg)" : d === 600 ? " (ou 2 cápsulas de 300 mg)" : "")], ["Frequência", "12/12 h, por 2 dias (4 doses)"]]; },
-        rx: { nome: "Rifampicina 20 mg/mL, suspensão oral",
-          txt: (w, i) => { const d = Math.min(600, (i != null && i < 1 ? 5 : 10) * w); return (i == null ? "[dose para 1 mês ou mais; abaixo de 1 mês, metade] " : "") + "Dar " + fmt((d < 100 ? Math.round(d / 2) / 10 : Math.round(d / 10) / 2)) + " mL" + (d === 300 ? " (ou 1 cápsula de 300 mg)" : d === 600 ? " (ou 2 cápsulas de 300 mg)" : "") + " por via oral, em jejum, de 12 em 12 horas por 2 dias (4 doses)."; } } },
-      { rot: "Contato de doença invasiva por H. influenzae b (4 dias)",
-        fn: (w, i) => { const k = i != null && i < 1 ? 10 : 20, d = Math.min(600, k * w);
-          return [["Dose", fmt(d) + " mg (" + k + " mg/kg" + (i == null ? "; 10 mg/kg se < 1 mês" : "") + ")"], ["Volume", fmt((d < 100 ? Math.round(d / 2) / 10 : Math.round(d / 10) / 2)) + " mL da suspensão de 20 mg/mL" + (d === 300 ? " (ou 1 cápsula de 300 mg)" : d === 600 ? " (ou 2 cápsulas de 300 mg)" : "")], ["Frequência", "1x/dia, por 4 dias"]]; },
-        rx: { nome: "Rifampicina 20 mg/mL, suspensão oral",
-          txt: (w, i) => { const d = Math.min(600, (i != null && i < 1 ? 10 : 20) * w); return (i == null ? "[dose para 1 mês ou mais; abaixo de 1 mês, metade] " : "") + "Dar " + fmt((d < 100 ? Math.round(d / 2) / 10 : Math.round(d / 10) / 2)) + " mL" + (d === 300 ? " (ou 1 cápsula de 300 mg)" : d === 600 ? " (ou 2 cápsulas de 300 mg)" : "") + " por via oral, em jejum, 1 vez ao dia por 4 dias."; } } },
+      { rot: "Contato de doença meningocócica (2 dias)", fn:(w,i)=>rifampicinaPed(w,i,false),
+        rx: { nome: "Rifampicina 20 mg/mL, suspensão oral", txt:(w,i)=>rifampicinaContato(w,i)?.susp||"[idade fora do escopo]" } },
+      { rot: "Contato de doença invasiva por H. influenzae b (4 dias)", fn:(w,i)=>rifampicinaPed(w,i,true),
+        rx: { nome: "Rifampicina 20 mg/mL, suspensão oral", txt:(w,i)=>rifampicinaContato(w,i,true)?.susp||"[idade fora do escopo]" } }
     ],
-    obs: "Quimioprofilaxia dos contatos próximos, de preferência nas primeiras 48 horas; a indicação e a lista de contatos são definidas com a vigilância epidemiológica (notificação imediata). Doença meningocócica: 10 mg/kg (máx. 600 mg) de 12/12 h por 2 dias; menores de 1 mês, 5 mg/kg. Haemophilus influenzae b: 20 mg/kg (máx. 600 mg) 1 vez ao dia por 4 dias; menores de 1 mês, 10 mg/kg. Quem chega a 600 mg pode usar 2 cápsulas de 300 mg. Dar em jejum (30 min antes ou 2 horas depois das refeições). A suspensão não é vendida em farmácia: é fornecida pela vigilância (SUS); o Rifaldin só existe em cápsula de 300 mg. Gestante: a nota da SMS-SP não recomenda (usar ceftriaxona); o Guia do Ministério admite o uso, a critério médico. Cora de laranja a urina, as lágrimas e as lentes de contato; reduz o efeito do anticoncepcional hormonal.",
-    fonte: "Guia de Vigilância em Saúde, 6ª ed. revisada (Ministério da Saúde, 2024), Quadros 3 e 11; nota técnica de quimioprofilaxia das meningites da Secretaria Municipal da Saúde de São Paulo (07/11/2024); bula Rifaldin (cópia em agregador); tabela de preços da Anvisa. RENAME 2024 (componente estratégico)." },
+    obs: "Iniciar o quanto antes, idealmente nas primeiras 24 h do início dos sintomas do caso índice. Definir contatos com a vigilância e notificar imediatamente. A nota 154/2024 do MS atualiza o Guia quanto a prazo, contatos e esquemas. Na doença meningocócica, ceftriaxona é a primeira escolha na gestação. Avaliar Hib conforme exposição, imunização e presença de menores de 2 anos ou imunocomprometidos. A rifampicina reduz a eficácia de anticoncepcionais hormonais e interage com vários fármacos. Pode tingir urina e lágrimas de laranja. A Sanofi anunciou a descontinuação do Rifaldin 300 mg. Conferir disponibilidade da apresentação pelo SUS. A partir de 1 mês, meningococo 10 mg/kg de 12/12 h por 2 dias ou Hib 20 mg/kg uma vez ao dia por 4 dias. Máximo de 600 mg por dose. Recém-nascidos exigem esquema neonatal específico. Agitar a suspensão FURP e administrar de preferência 1 hora antes ou 2 horas após refeições. Conferir se o volume é mensurável com seringa oral.",
+    fonte: "MS, Nota Técnica Conjunta 154/2024. Bula FURP. Sanofi." },
   /* ---------- Antibióticos IV / IM ---------- */
   { cat: "Antibióticos IV/IM", nome: "Penicilina benzatina", psFim: "faringite estreptocócica, IM profunda. Nunca IV. Suspensão pronta de 300.000 UI/mL", idadeMin: 1, via: "IM", apres: "Benzetacil 1.200.000 UI em 4 mL, suspensão pronta",
     faixas: [ { ate: 27, inclusivo: true, txt: "600.000 UI" }, { ate: Infinity, txt: "1.200.000 UI" } ], freq: "dose única",
@@ -1233,9 +1269,9 @@ const MEDS = [
       { rot: "Ampola 20 mg/mL", conc: 20 },
       { rot: "Ampola 10 mg/mL", conc: 10 },
     ] },
-  { cat: "Antibióticos IV/IM", nome: "Clindamicina", cuidadoAtb: "nunca em bólus", tempoAtb: 30, concFinal: 10, precisa: true, via: "IV", apres: "Ampola 150 mg/mL (2, 4 ou 6 mL)",
+  { cat: "Antibióticos IV/IM", nome: "Clindamicina", maxDia: 1800, cuidadoAtb: "nunca em bólus", tempoAtb: 30, concFinal: 10, precisa: true, via: "IV", apres: "Ampola 150 mg/mL (2, 4 ou 6 mL)",
     modo: "dia", min: 20, max: 40, div: 3, conc: 150, maxDose: 600, freq: "8/8 h", alt: { div: 4, rot: "6/6 h" }, idadeMin: 1,
-    obs: "20–40 mg/kg/dia em 3 ou 4 doses. Máximo IV usual de 600 mg por dose neste cartão. A UCSF reserva o teto de 900 mg IV para fasciíte necrosante, com esquema específico e abordagem cirúrgica urgente. Diluir a no máximo 18 mg/mL. Infundir em 10–60 min, até 30 mg/min, sem ultrapassar 1.200 mg em 1 h. Nunca em bólus.",
+    obs: "20–40 mg/kg/dia em 3 ou 4 doses. Máximo IV usual de 600 mg por dose neste cartão. A UCSF reserva o teto de 900 mg IV para fasciíte necrosante, com esquema específico e abordagem cirúrgica urgente. Diluir a no máximo 18 mg/mL. Infundir em 10–60 min, até 30 mg/min, sem ultrapassar 1.200 mg em 1 h. Nunca em bólus. Limite conservador deste cálculo de 1.800 mg/dia, alinhado ao guia de atenção primária da Anvisa. Doses hospitalares especiais exigem protocolo próprio.",
     fonte: "Bula Hyclin. SES-DF. UCSF pediátrica." },
   { cat: "Antibióticos IV/IM", nome: "Penicilina cristalina", cuidadoAtb: "conferir marca, potássio e função renal", psSol: "do frasco de Aricilina de 5 milhões de UI reconstituído até 12 mL", maxDose: 4000000, tempoAtb: 30, concFinal: 50000, conc: 416666.6666666667, precisa: true, idadeMin: 1, via: "IV", apres: "Aricilina potássica 5.000.000 UI com 10 mL de água para injetáveis, volume final 12 mL",
     modo: "dia", min: 100000, max: 250000, div: 4, un: "UI", maxDia: 16000000, freq: "6/6 h",
@@ -2029,24 +2065,14 @@ const MEDS = [
     fonte: "NICE NG29 e Ministério da Saúde, Plano C para diarreia." },
 
   /* ---------- Outros ---------- */
-  { cat: "Outros", nome: "Oseltamivir", via: "VO", apres: "Cápsulas de 30, 45 e 75 mg",
-    fn: (w, i) => {
-      const fr = ["Frequência", "12/12 h por 5 dias"];
-      const lact = k => { const d = k * w; return fmt(d) + " mg = " + fmt(d / 15) + " mL da diluição"; };
-      if (i != null && i < 12) return [["Dose (" + (i < 9 ? "3" : "3,5") + " mg/kg)", lact(i < 9 ? 3 : 3.5)], fr];
-      const b = w <= 15 ? "30 mg" : w <= 23 ? "45 mg" : w <= 40 ? "60 mg (2 cáps. de 30 mg)" : "75 mg";
-      if (i == null && w <= 15) return [["≥ 1 ano", b], ["0–8 meses", lact(3)], ["9–11 meses", lact(3.5)], fr];
-      return [["Dose", b], fr];
+  { cat: "Outros", nome: "Oseltamivir", fonte: "MS, manejo de influenza e vigilância integrada. Bula Tamiflu.", obs: "Tratamento de influenza, não profilaxia. Com 1 ano ou mais, até 15 kg usar 30 mg, acima de 15 até 23 kg usar 45 mg, acima de 23 até 40 kg usar 60 mg e acima de 40 kg usar 75 mg por dose. De 1 a 8 meses usar 3 mg/kg e de 9 a 11 meses 3,5 mg/kg por dose conforme Ministério da Saúde, fora da bula de Tamiflu consultada. Conferir graduação da seringa antes de medir, sem transferir volumes para outra concentração. Prematuros e neonatos exigem avaliação específica. Iniciar precocemente na SRAG e síndrome gripal com risco. Rever se disfunção renal.", exigirIdade: true, idadeMin: 1, via: "VO", apres: "Cápsulas de 30, 45 e 75 mg",
+    fn:(w,i)=>{
+      const r=tratamentoInfluenzaPed(w,i);
+      if(r.erro)return [["Conferir",r.erro]];
+      return [["Dose",r.dose],...(r.volume?[["Preparo","Abrir 1 cápsula de 75 mg em 5 mL de água potável (15 mg/mL)"],["Administrar",r.volume+" com seringa oral e desprezar a sobra"]]:[]),["Frequência","12/12 h por 5 dias"]];
     },
-    obs: "≥ 1 ano: até 15 kg 30 mg; 15–23 kg 45 mg; 23–40 kg 60 mg; acima de 40 kg 75 mg. Menores de 1 ano: 3 mg/kg/dose (0–8 meses) ou 3,5 mg/kg/dose (9–11 meses). Diluição: abrir 1 cápsula de 75 mg em 5 mL de água (15 mg/mL) e aspirar o volume indicado. Indicado na SRAG e na síndrome gripal com fator de risco (inclui < 5 anos), de preferência nas primeiras 48 h.",
-    fonte: "Ministério da Saúde, Guia de manejo e tratamento de influenza 2023; RENAME 2024.",
-    rx: { nome: "Fosfato de oseltamivir, cápsula",
-      txt: (w, i) => {
-        if (i != null && i < 12) { const v = fmt(arred((i < 9 ? 3 : 3.5) * w / 15));
-          return "Abrir 1 cápsula de 75 mg e misturar em 5 mL de água. Dar " + v + " mL dessa mistura por via oral de 12 em 12 horas por 5 dias, desprezando o restante a cada dose."; }
-        return "Tomar " + (w <= 15 ? "1 cápsula de 30 mg" : w <= 23 ? "1 cápsula de 45 mg" : w <= 40 ? "2 cápsulas de 30 mg" : "1 cápsula de 75 mg") +
-          " por via oral de 12 em 12 horas por 5 dias." + (i == null && w <= 15 ? " [se < 1 ano, a dose é por kg: informe a idade]" : "");
-      } } },
+    psOral:(w,i)=>{const r=tratamentoInfluenzaPed(w,i);return r.erro?[]:["Oseltamivir "+r.dose+" VO de 12/12 h por 5 dias"+(r.volume?". Usar "+r.volume+" por tomada da mistura de 75 mg em 5 mL de água (15 mg/mL), desprezar sobra":"")];},
+    rx:{nome:"Fosfato de oseltamivir, cápsula",txt:(w,i)=>{const r=tratamentoInfluenzaPed(w,i);return r.erro?"["+r.erro+"]":r.modo;}} },
   { cat: "Outros", nome: "Lactulose", via: "VO", apres: "Xarope 667 mg/mL",
     fn: (w, i) => {
       const fx = [["< 1 ano", "5 mL/dia"], ["1–5 anos", "5–10 mL/dia"], ["6–12 anos", "10–15 mL/dia"], ["> 12 anos", "15–30 mL/dia"]];
@@ -2101,71 +2127,66 @@ const MEDS = [
     rx: { nome: "Macrogol 3350 com eletrólitos, pó para solução oral — envelope de 7 g",
       txt: w => { const n = macrogolEnv(w); if (!n) return "[peso baixo para o envelope de 7 g: até 8,2 kg, 1 envelope passa de 0,8 g/kg/dia]"; return "Dissolver " + n + " envelope" + (n > 1 ? "s" : "") + " de 7 g em água (cerca de 60 mL para cada envelope) e tomar por via oral 1 vez ao dia, logo após o preparo. Ajustar a dose até obter fezes pastosas todos os dias. [2 envelopes de 7 g = 1 de 14 g]"; } } },
   /* ---------- Lote 10 (21/12/2026): aciclovir oral e secnidazol ---------- */
-  { cat: "Outros", nome: "Aciclovir — varicela", via: "VO", idadeMin: 24,
+  { cat: "Outros", nome: "Aciclovir — varicela", exigirIdade: true, oralAtb: true, precisa: true, estrita: true, via: "VO", idadeMin: 24,
     modo: "dia", min: 80, max: 80, div: 4, maxDose: 800, freq: "6/6 h por 5 dias",
     tags: ["Não é rotina na criança saudável: ver indicações", "Começar nas primeiras 24 horas do exantema"],
-    obs: "Varicela sem comprometimento imunológico: 20 mg/kg por dose, 4 vezes ao dia, por 5 dias, com no máximo 800 mg por dose (acima de 40 kg, dose de adulto: 800 mg 4 vezes ao dia); o rótulo americano não estabelece a segurança abaixo de 2 anos. A bula brasileira do aciclovir oral é para maiores de 6 anos e não traz a varicela entre as indicações: nessa indicação e abaixo dessa idade o uso é fora de bula. Ministério da Saúde: o aciclovir oral não é indicado para quem não tem risco de agravamento, «exceto para aquelas com idade inferior a 12 anos, portadoras de doença dermatológica crônica, pessoas com pneumopatias crônicas», em uso prolongado de ácido acetilsalicílico ou de corticoide (inalado, oral ou venoso); a frase é ambígua quanto à idade. O Guia escreve 20 mg/kg por dose 5 vezes ao dia, com máximo de 800 mg/dia, o que difere do rótulo. Abaixo de 2 anos o aciclovir oral não tem segurança estabelecida (rótulo americano). Recém-nascido, imunodeprimido ou caso grave: aciclovir venoso. Manter boa hidratação; reduzir a dose na insuficiência renal. Suspensão: só HPMix (frascos de 60 e 125 mL); o Zovirax oral é comprimido de 200 mg.",
-    fonte: "Rótulo americano do aciclovir suspensão oral (DailyMed); Ministério da Saúde, Guia de Vigilância em Saúde (capítulo de varicela e herpes-zóster); bula aciclovir comprimidos (Sandoz, profissional); tabela de preços da Anvisa (apresentações). Na RENAME 2024 consta só o comprimido de 200 mg (componente Básico).",
-    nv: "Bula brasileira da suspensão de 40 mg/mL (não aberta); recomendação americana de origem da frase do Guia (Academia Americana de Pediatria: maiores de 12 anos, pelo que se conhece; não aberta); o Guia foi lido na 6ª edição revisada (2024).",
+    obs: "Não usar de rotina na criança saudável com varicela típica. Considerar em pessoas com maior risco, como maiores de 12 anos ou com doença cutânea ou pulmonar crônica, idealmente nas primeiras 24 h das lesões. Este cálculo adota a bula americana a partir de 2 anos, 20 mg/kg 4 vezes ao dia, máximo de 800 mg por tomada, por 5 dias. O guia do MS descreve 5 tomadas com máximo de 800 mg ao dia, incompatível com o esquema calculado. Não combinar. HPMix e comprimidos brasileiros consultados indicam uso acima de 6 anos e não incluem varicela. Doença grave ou imunossupressão exige avaliação urgente para tratamento IV. Hidratar e ajustar na insuficiência renal.",
+    fonte: "DailyMed, aciclovir suspensão. CDC. MS. Bulas HPMix, Zovirax e aciclovir 400 mg.",
+    nv: "Esquema da bula americana, fora da indicação das bulas brasileiras consultadas. O guia do MS difere na frequência e no teto. Confirmar indicação e protocolo antes de prescrever.",
     rx: { alvo: 80, int: "de 6 em 6 horas", durs: [[5, "5 dias"]] },
     aps: [
       { rot: "Suspensão 40 mg/mL (200 mg/5 mL)", conc: 40, rx: { nome: "Aciclovir 40 mg/mL, suspensão oral" } },
-      { rot: "Comprimido 200 mg", forma: "comprimido", mg: 200, rx: { nome: "Aciclovir 200 mg, comprimido" } },
-      { rot: "Comprimido 400 mg", forma: "comprimido", mg: 400, rx: { nome: "Aciclovir 400 mg, comprimido" } },
+      { rot: "Comprimido 200 mg", forma: "comprimido", mg: 200, idadeMin: 72, rx: { nome: "Aciclovir 200 mg, comprimido" } },
+      { rot: "Comprimido 400 mg", forma: "comprimido", mg: 400, idadeMin: 72, rx: { nome: "Aciclovir 400 mg, comprimido" } },
     ] },
-  { cat: "Outros", nome: "Aciclovir — gengivoestomatite herpética", via: "VO", idadeMin: 12,
-    modo: "dia", min: 75, max: 75, div: 5, maxDose: 200, freq: "5x/dia por 7 dias",
+  { cat: "Outros", nome: "Aciclovir — gengivoestomatite herpética", exigirIdade: true, oralAtb: true, precisa: true, estrita: true, via: "VO", idadeMin: 12,
+    modo: "dia", min: 50, max: 50, div: 5, maxDose: 400, freq: "5x/dia por 7 dias",
     tags: ["Começar nas primeiras 72 horas"],
-    obs: "Gengivoestomatite herpética primária: 15 mg/kg por dose, 5 vezes ao dia, por 7 dias, começando nas primeiras 72 horas (ensaio em crianças de 1 a 6 anos: encurtou as lesões orais, a febre e a dificuldade para comer e beber). O teto de 200 mg por dose vem da bula brasileira (dose de adulto no herpes simples e estudos em crianças com gengivoestomatite, idade média de 2 anos, com 200 mg 5 vezes ao dia por 5 a 7 dias): acima de 13 kg a criança recebe menos de 15 mg/kg por dose. A bula brasileira é para maiores de 6 anos: abaixo disso o uso é fora de bula. Garantir hidratação e analgesia; reduzir a dose na insuficiência renal. Imunodeprimido ou caso grave: aciclovir venoso. Suspensão: só HPMix (frascos de 60 e 125 mL); o Zovirax oral é comprimido de 200 mg.",
-    fonte: "Amir e cols., BMJ 1997 (doi:10.1136/bmj.314.7097.1800; resumo no PubMed); bula aciclovir comprimidos (Sandoz, profissional); tabela de preços da Anvisa (apresentações). Na RENAME 2024 consta só o comprimido de 200 mg (componente Básico).",
-    nv: "Texto integral do ensaio (só o resumo); se o ensaio usou teto por dose (o resumo não cita); bula brasileira da suspensão de 40 mg/mL (não aberta).",
-    rx: { alvo: 75, int: "5 vezes ao dia (a cada 4 horas, sem a dose da madrugada)", durs: [[7, "7 dias"]] },
+    obs: "Hidratação e analgesia são prioritárias. Em imunocompetente, considerar nas primeiras 72 h se dor intensa ou desidratação. Esquema de Perth, 10 mg/kg por tomada, máximo de 400 mg, 5 vezes ao dia por 7 dias. Reavaliar lesões e ingestão. O estudo de Amir em crianças de 1 a 6 anos usou 15 mg/kg até 200 mg por tomada, com outro limite. Não combinar os esquemas. Bula brasileira da suspensão de 40 mg/mL e dos comprimidos acima de 6 anos. Rever função renal. Se imunossupressão, gravidade ou via oral inviável, avaliar tratamento IV no hospital.",
+    fonte: "Perth Children’s Hospital. Royal Children’s Hospital. Amir, BMJ. HPMix e Zovirax.",
+    nv: "Esquema pediátrico do Perth Children’s Hospital. Abaixo de 6 anos, uso fora da bula brasileira consultada. Confirmar indicação.",
+    rx: { alvo: 50, int: "5 vezes ao dia (a cada 4 horas, sem a dose da madrugada)", durs: [[7, "7 dias"]] },
     aps: [
       { rot: "Suspensão 40 mg/mL (200 mg/5 mL)", conc: 40, rx: { nome: "Aciclovir 40 mg/mL, suspensão oral" } },
-      { rot: "Comprimido 200 mg", forma: "comprimido", mg: 200, rx: { nome: "Aciclovir 200 mg, comprimido" } },
+      { rot: "Comprimido 200 mg", forma: "comprimido", mg: 200, idadeMin: 72, rx: { nome: "Aciclovir 200 mg, comprimido" } },
     ] },
-  { cat: "Outros", nome: "Secnidazol", via: "VO", marcas: [], apres: "Pó para suspensão oral 30 mg/mL (frascos de 15 e de 30 mL)",
+  { cat: "Outros", nome: "Secnidazol", oralAtb: true, precisa: true, estrita: true, idadeMin: 24, via: "VO", marcas: [], apres: "Pó para suspensão oral 30 mg/mL (frascos de 15 e de 30 mL)",
     modo: "dia", min: 30, max: 30, conc: 30, div: 1, maxDose: 2000, freq: "dose única",
     tags: ["Frasco de 15 mL serve até 15 kg; o de 30 mL, até 30 kg"],
-    obs: "Giardíase e amebíase intestinal: 30 mg/kg em dose única (1 mL/kg da suspensão), no máximo 2 g, em uma das refeições, de preferência à noite. Amebíase hepática: 30 mg/kg/dia por 5 a 7 dias. Preparar a suspensão na hora (água até a marca, agitar por 1 minuto) e desprezar a sobra. Acima de 30 kg a dose passa de um frasco: usar dois frascos ou o comprimido de 1.000 mg (2 g a partir de cerca de 67 kg). Contraindicado na alergia a imidazólicos, na suspeita de gravidez, no primeiro trimestre da gestação e na amamentação (lembrar na adolescente). A suspensão só existe como genérico (EMS); o Secnidal é comprimido de 1.000 mg. Evitar álcool e medicamentos com álcool (efeito antabuse).",
-    fonte: "Bula Secnidazol EMS (cópia em agregador); tabela de preços da Anvisa (apresentações). Não consta na RENAME 2024.",
-    nv: "Idade mínima (a cópia da bula não traz); uso do comprimido de 1.000 mg em crianças.",
+    obs: "Giardíase ou amebíase intestinal, 30 mg/kg de secnidazol em tomada única, máximo de 2 g. Utilizar somente a suspensão de 30 mg/mL. Reconstituir cada frasco até a marca, agitar por 1 minuto e administrar em seguida após refeição. Descartar sobras. Se o volume exceder um frasco, conferir a quantidade total necessária. Não substituir por comprimidos de uso adulto. A dose única não trata a forma hepática. Na amebíase invasiva, avaliar complemento luminal. Evitar álcool durante e por 4 dias após, inclusive em medicamentos. Contraindicado no primeiro trimestre, suspeita de gravidez ou amamentação.",
+    fonte: "EMS, suspensão de secnidazol. MS, Guia de bolso. SES-SP.",
+    nv: "Bula pediátrica consultada sem idade mínima explícita. Abaixo de 2 anos o cálculo fica suspenso por precaução, não por contraindicação de bula.",
     rx: { nome: "Secnidazol 30 mg/mL, pó para suspensão oral", alvo: 30, int: "em dose única, à noite, após a refeição" } },
-  { cat: "Outros", nome: "Ivermectina", via: "VO", apres: "Comprimido 6 mg (≈ 200 mcg/kg)", idadeMin: 60,
-    faixas: [ { ate: 15, txt: "Contraindicada (< 15 kg)" }, { ate: 25, txt: "½ comprimido (3 mg)" },
-              { ate: 36, txt: "1 comprimido (6 mg)" }, { ate: 51, txt: "1½ comprimido (9 mg)" },
-              { ate: 66, txt: "2 comprimidos (12 mg)" }, { ate: 80, txt: "2½ comprimidos (15 mg)" },
-              { ate: Infinity, txt: "200 mcg/kg" } ], freq: "dose única",
-    obs: "Contraindicada em < 5 anos ou < 15 kg. A bula diz que em geral não são necessárias outras doses; na escabiose e na pediculose costuma-se repetir em 7 a 14 dias.",
-    fonte: "Bula Revectina (Abbott, profissional); RENAME 2024.", nv: "Repetição na escabiose e se o comprimido é sulcado.",
-    rx: { nome: "Ivermectina 6 mg, comprimido",
-      txt: w => w < 15 ? "[contraindicada em < 15 kg]" :
-        "Tomar " + (w < 25 ? "meio comprimido" : w < 36 ? "1 comprimido" : w < 51 ? "1 comprimido e meio" : w < 66 ? "2 comprimidos" : w < 80 ? "2 comprimidos e meio" : "[200 mcg/kg]") +
-        " por via oral em dose única. [escabiose/pediculose: repetir após 7 a 14 dias]" } },
-  { cat: "Outros", nome: "Albendazol", via: "VO", idadeMin: 12,
+  { cat: "Outros", nome: "Ivermectina", exigirIdade: true, exigirPeso: true, pesoMin: 15, kg: true, iver: true, via: "VO", apres: "Comprimido 6 mg (≈ 200 mcg/kg)", idadeMin: 60,
+    faixas: [{ate:Infinity,txt:"Usar tabela de Revectina até 79 kg. A partir de 80 kg, 200 mcg/kg."}], freq: "dose única da bula · repetição depende da indicação",
+    obs: "Bula de Revectina 6 mg, comprimido com vinco. Contraindicada abaixo de 15 kg ou antes de 5 anos. Para as indicações deste cartão, seguir a tabela da bula até a faixa de 66 a 79 kg. A partir de 80 kg, calcular 200 mcg/kg e confirmar se é possível administrar a dose. Escabiose clássica, CDC orienta 2 doses com alimento separadas por 7–14 dias. Pediculose, alternativa oral com repetição em 9–10 dias. Estrongiloidíase não complicada, CDC admite 1–2 dias, reavaliar cura. Não aplicar à oncocercose nem à hiperinfecção. Evitar na gestação e revisar lactação.",
+    fonte: "Revectina, bula profissional Abbott. CDC, escabiose, pediculose e estrongiloidíase.",
+    rx: { nome:"Ivermectina 6 mg, comprimido", durs:[[1,"Dose única da bula"],[1,"Escabiose · repetir em 7 dias","sarna"],[1,"Pediculose · repetir em 9 dias","piolho"]],
+      txt:(w,i,m)=>receitaIvermectina(w,m.rx.durs[durSel[m.nome]||0]?.[2]) } },
+  { cat: "Outros", nome: "Albendazol", oralAtb: true, exigirIdade: true, via: "VO", idadeMin: 12,
     fn: (w, i, m) => {
       const t = mg => m.mg ? (mg === 400 ? "1 comprimido (400 mg)" : "usar a suspensão (200 mg)") : fmt(mg / m.conc) + " mL (" + mg + " mg)";
-      if (i == null) return [["1–2 anos", t(200)], ["> 2 anos", t(400)], ["Frequência", "dose única"]];
+      if (i == null) return [["12–23 meses", t(200)], ["a partir de 2 anos", t(400)], ["Frequência", "dose única"]];
       return [["Dose", t(i < 24 ? 200 : 400)], ["Frequência", "dose única"]];
     },
-    obs: "Dose única para áscaris, ancilostomídeos, tricuríase e enteróbio. Estrongiloidíase, teníase e H. nana: 400 mg/dia por 3 dias. Giardíase (2–12 anos): 400 mg/dia por 5 dias.",
-    fonte: "Bula Zentel (GSK, cópia); RENAME 2024.",
-    rx: { txt: (w, i, m) => m.mg ? (i != null && i < 24 ? "[1–2 anos: usar a suspensão, 5 mL]" : "Mastigar 1 comprimido em dose única.")
-                                 : "Dar " + (i == null ? "[5 mL se 1–2 anos | 10 mL se > 2 anos]" : i < 24 ? "5 mL" : "10 mL") + " por via oral em dose única." },
+    obs: "Receita para o esquema de dose única de geo-helmintos sensíveis. De 12 a 23 meses, 200 mg apenas se indicado, confirmar bula da suspensão. A OMS usa essa dose em quimioterapia preventiva em área endêmica, embora a suspensão Mebenix seja indicada acima de 2 anos. A partir de 2 anos, 400 mg. Na enterobíase o CDC repete a dose em 2 semanas. Na tricuríase o CDC utiliza 3 dias, em contraste com a dose única da bula. Outros esquemas de bula, 400 mg por dia por 3 dias na estrongiloidíase, teníase e H. nana ou por 5 dias na giardíase dos 2 aos 12 anos.",
+    fonte: "Zentel. Mebenix. LFM. OMS. CDC.",
+    rx: { txt: (w, i, m) => m.mg ? (i != null && i < 24 ? "[12–23 meses: usar a suspensão, 5 mL]" : "Mastigar 1 comprimido em dose única.")
+                                 : "Dar " + (i == null ? "[5 mL se 12–23 meses | 10 mL se a partir de 2 anos]" : i < 24 ? "5 mL" : "10 mL") + " por via oral em dose única." },
     aps: [
       { rot: "Suspensão 40 mg/mL (frasco 10 mL)", conc: 40, rx: { nome: "Albendazol 40 mg/mL, suspensão oral" } },
-      { rot: "Comprimido mastigável 400 mg", forma: "comprimido", mg: 400, rx: { nome: "Albendazol 400 mg, comprimido mastigável" } },
+      { rot: "Comprimido mastigável 400 mg", forma: "comprimido", mg: 400, idadeMin: 24, rx: { nome: "Albendazol 400 mg, comprimido mastigável" } },
     ] },
-  { cat: "Outros", nome: "Nistatina suspensão oral", via: "VO", apres: "100.000 UI/mL",
-    faixas: [ { ate: 10, txt: "1–2 mL" }, { ate: Infinity, txt: "1–6 mL" } ], freq: "4x/dia",
-    obs: "Candidíase oral. Metade da dose em cada lado da boca, após as mamadas ou refeições; manter por 48 h após a melhora. Prematuros e baixo peso: 1 mL.",
-    fonte: "Bulas de nistatina Cristália e EMS; RENAME 2024.",
+  { cat: "Outros", nome: "Nistatina suspensão oral", exigirIdade: true, idadeMin: 1, via: "VO", apres: "100.000 UI/mL",
+    fn:(w,i)=>[["Dose",i<24?"1–2 mL no total (100.000–200.000 UI)":"1–6 mL no total (100.000–600.000 UI)"],["Frequência","4 vezes ao dia. Dividir cada tomada entre os dois lados da boca."]],
+    obs: "Nistatina 100.000 UI/mL para candidíase oral. Agitar antes de usar. Em lactentes, a receita usa 2 mL totais por vez, divididos em 1 mL de cada lado. Prematuros ou baixo peso, a bula descreve 1 mL total por tomada, confirmar com o pediatra e não aplicar a receita padrão. A partir de 2 anos, atalho de 4 mL totais. Manter por pelo menos 48 h após o desaparecimento dos sintomas e reavaliar persistência ou piora.",
+    fonte: "Micostalab. SBP, candidíase oral.",
     rx: { nome: "Nistatina 100.000 UI/mL, suspensão oral",
-      txt: w => "Aplicar " + (w < 10 ? "0,5 a 1 mL" : "2 mL") + " em cada lado da boca 4 vezes ao dia, após as mamadas ou refeições, mantendo por 48 horas após a melhora." } },
-  { cat: "Outros", nome: "Nitazoxanida", via: "VO",
+      txt:(w,i)=>"Aplicar "+(i<24?"2 mL ao todo (1 mL de cada lado da boca)":"4 mL ao todo (2 mL de cada lado da boca)")+" por via oral 4 vezes ao dia após as mamadas ou refeições. Manter o líquido em contato com a mucosa antes de engolir. Continuar por pelo menos 48 horas após a resolução dos sintomas. Se não houver melhora, retornar para reavaliação." } },
+  { cat: "Outros", nome: "Nitazoxanida", exigirIdade: true, oralAtb: true, precisa: true, estrita: true, via: "VO",
     modo: "dose", min: 7.5, max: 7.5, maxDose: 500, freq: "12/12 h por 3 dias", idadeMin: 12,
-    obs: "7,5 mg/kg (0,375 mL/kg da suspensão) de 12 em 12 horas por 3 dias, junto de alimento. A partir de 1 ano; comprimido de 500 mg a partir de 12 anos. Gastroenterite por rotavírus e norovírus, giardíase, amebíase e helmintíases. Contraindicada na doença hepática ou renal (bula). Pode deixar a urina amarelo-esverdeada.",
-    fonte: "Bula profissional Annita pó para suspensão e comprimidos (FQM). Não consta na RENAME 2024.",
+    obs: "7,5 mg/kg (0,375 mL/kg da suspensão) de 12 em 12 horas por 3 dias, junto de alimento. A partir de 1 ano; comprimido de 500 mg a partir de 12 anos. Gastroenterite por rotavírus e norovírus, giardíase, amebíase e helmintíases. Contraindicada na doença hepática ou renal (bula). Pode deixar a urina amarelo-esverdeada. Soltar o pó, adicionar água filtrada ou fervida e fria até a marca, agitar e conferir o nível. Usar seringa oral. Na formulação EMS, conservar o frasco fechado por até 7 dias após preparo. Teto conservador de 500 mg por tomada. O tratamento de rotina da gastroenterite viral é a reidratação. Criptosporidíase no imunodeprimido requer avaliação própria.",
+    fonte: "Nitazoxanida EMS, bula profissional. MS. CDC.",
     rx: { alvo: 7.5, int: "de 12 em 12 horas, junto das refeições", durs: [[3, "3 dias"]] },
     aps: [
       { rot: "Pó para suspensão oral 20 mg/mL", conc: 20, rx: { nome: "Nitazoxanida 20 mg/mL, pó para suspensão oral" } },
@@ -2175,11 +2196,11 @@ const MEDS = [
         rx: { nome: "Nitazoxanida 500 mg, comprimido revestido",
           txt: (w, i) => i == null ? "[1 comprimido de 12 em 12 horas por 3 dias se ≥ 12 anos; abaixo disso, usar a suspensão]" : i < 144 ? "[usar a suspensão em < 12 anos]" : "Tomar 1 comprimido por via oral de 12 em 12 horas, junto das refeições, por 3 dias." } },
     ] },
-  { cat: "Outros", nome: "Mebendazol", via: "VO", apres: "Suspensão 20 mg/mL (100 mg/5 mL); comprimido 100 mg (genéricos e Necamin)", idadeMin: 12,
+  { cat: "Outros", nome: "Mebendazol", oralAtb: true, exigirIdade: true, via: "VO", apres: "Suspensão 20 mg/mL (100 mg/5 mL); comprimido 100 mg (genéricos e Necamin)", idadeMin: 12,
     faixas: [ { ate: Infinity, txt: "100 mg (5 mL da suspensão ou 1 comprimido de 100 mg)" } ], freq: "12/12 h por 3 dias",
     tags: ["O comprimido de Pantelmin é de 500 mg, em dose única: não confundir"],
-    obs: "Infestações por nematódeos (áscaris, tricuríase, ancilostomídeos, oxiúros): 100 mg de 12 em 12 horas por 3 dias, para qualquer peso e idade. Não usar em menores de 1 ano (relato de convulsão); entre 1 e 2 anos, só se o benefício justificar o risco.",
-    fonte: "Bula Pantelmin suspensão (Janssen, 2018); bula Necamin (cópia). Não consta na RENAME 2024.",
+    obs: "Nematódeos sensíveis, 100 mg a cada 12 h por 3 dias. Para oxiúros, o CDC usa esquema diferente, 100 mg uma vez e repetir em 2 semanas. Não combinar os esquemas. Contraindicado antes de 1 ano por risco de convulsão. Entre 1 e 2 anos só se o benefício justificar o risco. Evitar associação com metronidazol por risco de reação cutânea grave. Agitar a suspensão e verificar se o comprimido disponível é de 100 ou 500 mg.",
+    fonte: "Pantelmin, bula profissional. Necamin 100 mg. CDC.",
     rx: { nome: "Mebendazol 20 mg/mL, suspensão oral",
       txt: () => "Dar 5 mL por via oral de 12 em 12 horas por 3 dias." } },
   { cat: "Outros", nome: "Racecadotrila", via: "VO", apres: "Granulado em sachês de 10 mg e de 30 mg", idadeMin: 3,
@@ -3374,10 +3395,10 @@ const ADULTO_PS = [
 
   /* ---------- Anti-infecciosos orais ---------- */
   { cat: "Anti-infecciosos orais", nome: "Amoxicilina", via: "VO",
-    sus: "a cápsula de 500 mg consta na RENAME 2024 (Básico); o comprimido de 875 mg não.", fonte: "bulas Amoxil e Amoxil BD (cópias); Anvisa, Antimicrobianos na prática clínica (guia para a APS); IDSA 2012 (faringite); ATS/IDSA 2019 e SBPT 2018 (pneumonia).",
+    sus: "a cápsula de 500 mg consta na RENAME 2024 (Básico); o comprimido de 875 mg não.", fonte: "Amoxil, EMS. Anvisa. ATS/IDSA. CDC. SBC 2026.",
     ind: "Faringoamigdalite estreptocócica, otite média, sinusite bacteriana, pneumonia comunitária leve, infecção dentária.",
     fx: [["Dose usual", "500 mg a cada 8 h"], ["Pneumonia comunitária", "1 g a cada 8 h"], ["Faringoamigdalite estreptocócica", "500 mg a cada 12 h por 10 dias"]],
-    obs: "Contraindicada na alergia a penicilinas. Exantema frequente na mononucleose. Com depuração de creatinina < 30 mL/min: não usar o comprimido de 875 mg; com a cápsula, 500 mg a cada 12 h (depuração de 10–30).",
+    obs: "Contraindicada na alergia a penicilinas. Exantema frequente na mononucleose. Com depuração de creatinina < 30 mL/min: não usar o comprimido de 875 mg; com a cápsula, 500 mg a cada 12 h (depuração de 10–30). Comprimido de 875 mg a cada 12 h. Para faringite estreptocócica, o atalho usa 500 mg a cada 12 h conforme CDC. A SBC 2026 usa 500 mg a cada 8 h, também por 10 dias. Na pneumonia, reavaliar duração pela estabilidade clínica.",
     aps: [
       { rot: "Cápsula 500 mg", ps: ["Amoxicilina 500 mg (1 cáps) VO"],
         rx: { nome: "Amoxicilina 500 mg, cápsula", ctrl: "atm", opc: [
@@ -3391,7 +3412,7 @@ const ADULTO_PS = [
     sus: "o comprimido de 500 + 125 mg consta na RENAME 2024 (Básico); o de 875 + 125 mg não.", fonte: "bulas Clavulin e Clavulin BD (cópias); guia de antimicrobianos da Anvisa.",
     ind: "Sinusite e otite refratárias, exacerbação de DPOC, pneumonia comunitária com comorbidade, mordeduras, infecção de pele e partes moles, infecção urinária, infecção dentária.",
     fx: [["Dose usual", "500 + 125 mg a cada 8 h, ou 875 + 125 mg a cada 12 h"]],
-    obs: "Tomar no início da refeição. Diarreia frequente. Contraindicada na alergia a penicilinas e em icterícia colestática prévia pelo fármaco. Ajustar na insuficiência renal (não usar 875 mg com depuração < 30 mL/min).",
+    obs: "Tomar no início da refeição. Diarreia frequente. Contraindicada na alergia a penicilinas e em icterícia colestática prévia pelo fármaco. Ajustar na insuficiência renal (não usar 875 mg com depuração < 30 mL/min). Não trocar duas apresentações de menor teor pelo esquema de 875 + 125 mg. Na otite ou sinusite, confirmar indicação bacteriana e duração. Em mordedura, separar profilaxia de tratamento.",
     aps: [
       { rot: "Comprimido 875 + 125 mg", ps: ["Amoxicilina + clavulanato 875 + 125 mg (1 cp) VO"],
         rx: { nome: "Amoxicilina 875 mg + clavulanato de potássio 125 mg, comprimido", ctrl: "atm", opc: [["12/12 h por 7 dias", "Tomar 1 comprimido por via oral de 12 em 12 horas, no início das refeições, por 7 dias."], ["12/12 h por 5 dias", "Tomar 1 comprimido por via oral de 12 em 12 horas, no início das refeições, por 5 dias."]] } },
@@ -3402,36 +3423,36 @@ const ADULTO_PS = [
     sus: SUS_B, fonte: "bula Keflex (cópia); guia de antimicrobianos da Anvisa; IDSA 2014 (pele e partes moles).",
     ind: "Infecção de pele e partes moles (celulite, impetigo, abscesso drenado), infecção urinária baixa, faringoamigdalite.",
     fx: [["Dose usual", "500 mg a cada 6 h"], ["Infecção grave", "1 g a cada 6 h; máx. 4 g/dia"]],
-    obs: "Reação cruzada possível na alergia grave a penicilinas. Ajustar na insuficiência renal.",
+    obs: "Reação cruzada possível na alergia grave a penicilinas. Ajustar na insuficiência renal. Tratar faringite estreptocócica por 10 dias. Não usar esquema de 5 dias para esse foco. Evitar se reação imediata a penicilina. No abscesso, avaliar drenagem e cobertura de MRSA.",
     ps: ["Cefalexina 500 mg (1 cáps) VO"],
     rx: { nome: "Cefalexina 500 mg, cápsula", ctrl: "atm", opc: [["6/6 h por 7 dias", "Tomar 1 cápsula por via oral de 6 em 6 horas por 7 dias."], ["6/6 h por 5 dias", "Tomar 1 cápsula por via oral de 6 em 6 horas por 5 dias."], ["6/6 h por 10 dias", "Tomar 1 cápsula por via oral de 6 em 6 horas por 10 dias."]] } },
   { cat: "Anti-infecciosos orais", nome: "Cefuroxima", via: "VO",
-    sus: SUS_N, fonte: "bula Zinnat (cópia).",
+    sus: SUS_N, fonte: "Zinnat comprimidos, bula profissional GSK. Anvisa, guia APS.",
     ind: "Sinusite, otite, pneumonia comunitária leve, exacerbação de DPOC, infecção urinária (2ª linha).",
-    fx: [["Sinusite, DPOC, pele, infecção urinária (bula)", "250 mg a cada 12 h"], ["Pneumonia (bula)", "500 mg a cada 12 h"]],
-    obs: "Tomar após alimento. Ajustar na insuficiência renal.",
+    fx: [["Bula · sinusite, exacerbação de bronquite crônica e pele","250 mg a cada 12 h"],["Bula · trato urinário","Para ITU baixa a bula de Zinnat consultada usa 125 mg a cada 12 h, em suspensão. Na pielonefrite descreve 250 mg a cada 12 h, confirmar cultura e protocolo"],["Bula · pneumonia","500 mg a cada 12 h"],["Guia Anvisa · alternativa para otite ou sinusite","500 mg a cada 12 h por 5–7 dias, acima da dose de bula para sinusite. Avaliar protocolo e resposta"]],
+    obs: "Ingerir junto ou logo após alimento. Não partir nem triturar. As receitas de comprimidos não se destinam à dose de 125 mg. A bula e o guia da Anvisa diferem para sinusite. Rever função renal, resistência e tratamento de escolha para o foco.",
     aps: [
       { rot: "Comprimido 500 mg (axetilcefuroxima)", rx: { nome: "Axetilcefuroxima 500 mg, comprimido", ctrl: "atm", opc: [["12/12 h por 7 dias", "Tomar 1 comprimido por via oral de 12 em 12 horas, após as refeições, por 7 dias."]] } },
       { rot: "Comprimido 250 mg (axetilcefuroxima)", rx: { nome: "Axetilcefuroxima 250 mg, comprimido", ctrl: "atm", opc: [["12/12 h por 7 dias", "Tomar 1 comprimido por via oral de 12 em 12 horas, após as refeições, por 7 dias."]] } },
     ] },
   { cat: "Anti-infecciosos orais", nome: "Azitromicina", via: "VO", apres: "Comprimido 500 mg",
-    sus: "consta na RENAME 2024 (Básico e Estratégico).", fonte: "bula Zitromax (cópia); PCDT de IST 2022; guia de antimicrobianos da Anvisa; IDSA 2012; ATS/IDSA 2019.",
+    sus: "consta na RENAME 2024 (Básico e Estratégico).", fonte: "Azitromed. SBC 2026. CDC. MS, PCDT de IST.",
     ind: "Pneumonia comunitária (associada a betalactâmico; isolada só sem alternativa, pela alta resistência do pneumococo a macrolídeos no Brasil), faringoamigdalite no alérgico a penicilina, uretrite e cervicite por clamídia, diarreia do viajante.",
     fx: [["Dose usual", "500 mg 1 vez ao dia por 3 dias"], ["Faringoamigdalite no alérgico a penicilina", "500 mg 1 vez ao dia por 5 dias"], ["Clamídia", "1 g em dose única"]],
-    obs: "Prolonga o QT: cautela com outras drogas que prolongam o QT, hipocalemia e cardiopatia. Interage com varfarina e digoxina.",
+    obs: "Prolonga o QT: cautela com outras drogas que prolongam o QT, hipocalemia e cardiopatia. Interage com varfarina e digoxina. O esquema de 5 dias para estreptococo segue a SBC em anafilaxia à penicilina. O CDC usa 500 mg no primeiro dia e depois 250 mg/dia por 4 dias. Considerar resistência local. Para clamídia seguir o PCDT e avaliar coinfecção gonocócica. O esquema de 3 dias não trata coqueluche.",
     ps: ["Azitromicina 500 mg (1 cp) VO", "Azitromicina 1 g (2 cp de 500 mg) VO, dose única"],
-    rx: { nome: "Azitromicina 500 mg, comprimido", ctrl: "atm", opc: [["1x/dia por 3 dias", "Tomar 1 comprimido por via oral 1 vez ao dia por 3 dias."], ["Faringoamigdalite: 1x/dia por 5 dias", "Tomar 1 comprimido por via oral 1 vez ao dia por 5 dias."], ["1 g em dose única", "Tomar 2 comprimidos (1 g) por via oral em dose única."]] } },
+    rx: { nome: "Azitromicina 500 mg, comprimido", ctrl: "atm", opc: [["1x/dia por 3 dias", "Tomar 1 comprimido por via oral 1 vez ao dia por 3 dias."], ["Estreptococo · SBC, 5 dias", "Tomar 1 comprimido por via oral 1 vez ao dia por 5 dias."], ["Clamídia · 1 g em dose única", "Tomar 2 comprimidos (1 g) por via oral em dose única."]] } },
   { cat: "Anti-infecciosos orais", nome: "Claritromicina", via: "VO", apres: "Comprimido 500 mg",
-    sus: SUS_B, fonte: "bula Klaricid (cópia); IV Consenso Brasileiro de H. pylori.",
+    sus: SUS_B, fonte: "Klaritril, comprimidos de liberação imediata. CDC. ACG 2024.",
     ind: "Pneumonia comunitária, sinusite, faringoamigdalite no alérgico a penicilina, erradicação do H. pylori (em associação).",
-    fx: [["Dose usual", "500 mg a cada 12 h por 7 dias"], ["H. pylori", "500 mg a cada 12 h por 14 dias, com amoxicilina 1 g 12/12 h e inibidor de bomba"]],
-    obs: "Prolonga o QT. Inibe CYP3A4: contraindicada com colchicina na disfunção renal, com sinvastatina e com ergotamina; aumenta varfarina e carbamazepina. Ajustar com depuração < 30 mL/min.",
+    fx: [["Liberação imediata","Usual 250 mg de 12/12 h. Em quadros graves, 500 mg de 12/12 h. Em geral 7–14 dias conforme o foco"],["Faringite estreptocócica","250 mg a cada 12 h por 10 dias. Usar a apresentação adequada"],["H. pylori","Se sensível à claritromicina e protocolo compatível, 500 mg de 12/12 h por 14 dias em esquema combinado. Não usar isoladamente"]],
+    obs: "Prolonga o QT. Inibe CYP3A4: contraindicada com colchicina na disfunção renal, com sinvastatina e com ergotamina; aumenta varfarina e carbamazepina. Ajustar com depuração < 30 mL/min. Os modelos de 500 mg não se destinam à faringite. Não partir o comprimido revestido nem substituir por liberação prolongada. No H. pylori, confirmar sensibilidade à claritromicina antes da terapia tripla conforme ACG 2024.",
     rx: { nome: "Claritromicina 500 mg, comprimido", ctrl: "atm", opc: [["12/12 h por 7 dias", "Tomar 1 comprimido por via oral de 12 em 12 horas por 7 dias."], ["12/12 h por 14 dias", "Tomar 1 comprimido por via oral de 12 em 12 horas por 14 dias."]] } },
   { cat: "Anti-infecciosos orais", nome: "Doxiciclina", via: "VO", apres: "Comprimido 100 mg",
-    sus: "consta na RENAME 2024 (Estratégico).", fonte: "PCDT de IST 2022; notas técnicas do Ministério da Saúde sobre febre maculosa (2022 e 2026) e leptospirose (16/2024); bula Vibramicina (cópia).", nv: "uso em gestante com febre maculosa.",
+    sus: "consta na RENAME 2024 (Estratégico).", fonte: "PCDT de IST 2022; notas técnicas do Ministério da Saúde sobre febre maculosa (2022 e 2026) e leptospirose (16/2024); bula Vibramicina (cópia).",
     ind: "Pneumonia comunitária, uretrite e cervicite por clamídia, doença inflamatória pélvica (em associação), febre maculosa, leptospirose, infecção de pele por estafilococo resistente.",
     fx: [["Dose usual", "100 mg a cada 12 h"], ["Clamídia", "100 mg a cada 12 h por 7 dias"], ["Febre maculosa", "100 mg a cada 12 h, até 3 dias após o fim da febre (em geral 7 dias)"], ["Leptospirose leve", "100 mg a cada 12 h por 5–7 dias"]],
-    obs: "Contraindicada na gestação. Tomar com bastante água e não deitar em seguida (esofagite). Fotossensibilidade. Separar de antiácidos, ferro e cálcio. Na leptospirose, o Ministério da Saúde não recomenda em nefropatas e hepatopatas.",
+    obs: "Bula brasileira contraindica na gestação. Na suspeita de febre maculosa, o CDC recomenda doxiciclina inclusive na gestação. Avaliar de imediato risco e benefício com equipe de referência, sem aguardar exames para tratar. Doxiciclina IV em internação se doença grave ou absorção oral comprometida. Na leptospirose, o MS não recomenda em gestantes, nefropatas ou hepatopatas. Tomar com bastante água e não deitar em seguida. Separar de ferro, cálcio e antiácidos. Fotossensibilidade. Completar a duração por foco e reavaliar se a febre persistir.",
     ps: ["Doxiciclina 100 mg (1 cp) VO"],
     rx: { nome: "Doxiciclina 100 mg, comprimido", ctrl: "atm", opc: [["12/12 h por 7 dias", "Tomar 1 comprimido por via oral de 12 em 12 horas por 7 dias, com um copo cheio de água e sem deitar em seguida."], ["12/12 h por 14 dias", "Tomar 1 comprimido por via oral de 12 em 12 horas por 14 dias, com um copo cheio de água e sem deitar em seguida."]] } },
   { cat: "Anti-infecciosos orais", nome: "Ciprofloxacino", via: "VO", apres: "Comprimido 500 mg",
@@ -3455,22 +3476,22 @@ const ADULTO_PS = [
     obs: "Na cistite aguda não complicada a bula indica 400 mg a cada 12 h por 3–7 dias. A EAU recomenda evitar quinolonas. Não aplicar à pielonefrite, ao homem com possível foco prostático ou à gestação. Revisar risco de tendinopatia, doença de aorta, neuropatia, hipoglicemia, miastenia e QT. Uso oral pelo menos uma hora antes ou duas depois das refeições ou leite, separando ferro e antiácidos por duas horas.",
     rx: { nome: "Norfloxacino 400 mg, comprimido", ctrl: "atm", opc: [["12/12 h por 3 dias", "Tomar 1 comprimido por via oral de 12 em 12 horas por 3 dias."]] } },
   { cat: "Anti-infecciosos orais", nome: "Nitrofurantoína", via: "VO", apres: "Cápsula 100 mg (macrocristais)",
-    sus: SUS_B, fonte: "bula Macrodantina (cópia); consenso SBI/Febrasgo/SBU/SBPC-ML 2020; EAU; guia de antimicrobianos da Anvisa.", nv: "tomar com alimento e contraindicação na deficiência de G6PD (não localizados na cópia de bula lida).",
+    sus: SUS_B, fonte: "Bula Macrodantina. Anvisa. EAU, infecções urológicas.",
     ind: "Cistite não complicada (primeira linha).",
     fx: [["Dose", "100 mg a cada 6 h por 5 dias (diretrizes); a bula indica 7–10 dias"]],
-    obs: "Tomar com alimento. Evitar com depuração de creatinina < 60 mL/min; contraindicada em anúria, oligúria e comprometimento renal importante, no fim da gestação (a partir de 38 semanas) e na deficiência de G6PD. Não trata pielonefrite. Urina escurecida.",
+    obs: "Macrocristais, não confundir com monoidratada de 12/12 h. Tomar com alimento. A bula brasileira contraindica com depuração de creatinina abaixo de 60 mL/min/1,73 m², anúria, oligúria, entre 38 e 42 semanas de gestação ou após hepatotoxicidade por nitrofurantoína. A EAU usa limiar diferente, TFG estimada abaixo de 30 mL/min/1,73 m². Respeitar a bula da apresentação. Evitar na deficiência de G6PD por risco de hemólise. Não usar para pielonefrite nem suspeita de prostatite. Pode escurecer a urina.",
     rx: { nome: "Nitrofurantoína 100 mg, cápsula", ctrl: "atm", opc: [["6/6 h por 5 dias", "Tomar 1 cápsula por via oral de 6 em 6 horas, com alimento, por 5 dias."], ["6/6 h por 7 dias", "Tomar 1 cápsula por via oral de 6 em 6 horas, com alimento, por 7 dias."]] } },
   { cat: "Anti-infecciosos orais", nome: "Fosfomicina trometamol", via: "VO", apres: "Envelope de 3 g (granulado)",
-    sus: SUS_N, fonte: "bula Monuril (cópia); consenso SBI/Febrasgo/SBU/SBPC-ML 2020; EAU.",
+    sus: SUS_N, fonte: "Monuril, bula brasileira. Anvisa. EAU.",
     ind: "Cistite não complicada (primeira linha).",
     fx: [["Dose", "3 g em dose única"]],
-    obs: "Dissolver em meio copo de água e tomar à noite, com a bexiga vazia e longe das refeições. Não trata pielonefrite. Contraindicada com depuração < 10 mL/min e em hemodiálise.",
-    rx: { nome: "Fosfomicina trometamol 3 g, envelope", ctrl: "atm", opc: [["Dose única", "Dissolver 1 envelope em meio copo de água e tomar por via oral em dose única, à noite, após urinar e longe das refeições."]] } },
+    obs: "3 g de fosfomicina por envelope, sob a forma de trometamol. Dissolver em 50–75 mL de água e consumir logo após o preparo. Não usar na pielonefrite. Contraindicada em depuração de creatinina menor que 10 mL/min ou hemodiálise. Não repetir o envelope de rotina na cistite não complicada.",
+    rx: { nome: "Fosfomicina trometamol 3 g, envelope", ctrl: "atm", opc: [["Dose única", "Dissolver 1 envelope em 50 a 75 mL de água, mexer e beber imediatamente por via oral em dose única. Preferir à noite, após urinar, de estômago vazio, 2 a 3 horas após comer."]] } },
   { cat: "Anti-infecciosos orais", nome: "Sulfametoxazol + trimetoprima", via: "VO",
-    sus: "o comprimido de 400 + 80 mg consta na RENAME 2024 (Básico); o de 800 + 160 mg não.", fonte: "bula Bactrim (cópia); EAU; guia de antimicrobianos da Anvisa; consenso SBI/Febrasgo/SBU/SBPC-ML 2020.",
-    ind: "Infecção de pele por estafilococo resistente adquirido na comunidade, prostatite; cistite só com sensibilidade conhecida (maior taxa de resistência entre os uropatógenos no Brasil; fora da 1ª e da 2ª linha pela SBI/SBU 2020).",
-    fx: [["Dose usual", "800 + 160 mg a cada 12 h"], ["Cistite", "por 3 dias (homens: 5–7 dias)"], ["Pele e partes moles", "por 5–7 dias"]],
-    obs: "Contraindicado na alergia a sulfas, no fim da gestação e na deficiência de G6PD. Hipercalemia (sobretudo com IECA, BRA ou espironolactona) e aumento do efeito da varfarina. Ajustar com depuração < 30 mL/min.",
+    sus: "o comprimido de 400 + 80 mg consta na RENAME 2024 (Básico); o de 800 + 160 mg não.", fonte: "Bactrim. Anvisa. EAU. IDSA.",
+    ind: "Infecção de pele por estafilococo sensível à associação. Cistite com sensibilidade conhecida ou protocolo local compatível. Prostatite exige avaliação e duração próprias.",
+    fx: [["Dose usual","800 + 160 mg a cada 12 h"],["Cistite","3 dias em mulher não gestante. Em homens, 7 dias pela EAU e 5–7 dias no guia Anvisa, com cultura e exclusão de prostatite"],["Pele e partes moles","Em geral 5–7 dias, reavaliar resposta e drenagem de abscessos"]],
+    obs: "Evitar em alergia às sulfonamidas, deficiência de G6PD, início ou fim da gestação. Monitorar potássio, sobretudo com IECA, BRA ou espironolactona. Potencializa varfarina. Reduzir na depuração de creatinina entre 15 e 30 mL/min. Abaixo de 15 mL/min a bula contraindica. Em homens avaliar acometimento prostático. Os cursos de 3 e 7 dias não abrangem prostatite.",
     aps: [
       { rot: "Comprimido 800 + 160 mg", ps: ["Sulfametoxazol + trimetoprima 800 + 160 mg (1 cp) VO"],
         rx: { nome: "Sulfametoxazol 800 mg + trimetoprima 160 mg, comprimido", ctrl: "atm", opc: [["12/12 h por 3 dias", "Tomar 1 comprimido por via oral de 12 em 12 horas por 3 dias."], ["12/12 h por 7 dias", "Tomar 1 comprimido por via oral de 12 em 12 horas por 7 dias."]] } },
@@ -3478,28 +3499,28 @@ const ADULTO_PS = [
         rx: { nome: "Sulfametoxazol 400 mg + trimetoprima 80 mg, comprimido", ctrl: "atm", opc: [["2 comprimidos de 12/12 h por 3 dias", "Tomar 2 comprimidos por via oral de 12 em 12 horas por 3 dias."], ["2 comprimidos de 12/12 h por 7 dias", "Tomar 2 comprimidos por via oral de 12 em 12 horas por 7 dias."]] } },
     ] },
   { cat: "Anti-infecciosos orais", nome: "Metronidazol", via: "VO",
-    sus: "o comprimido de 250 mg consta na RENAME 2024 (Básico).", fonte: "PCDT de IST 2022; bula Flagyl (cópia); guia de antimicrobianos da Anvisa.",
+    sus: "o comprimido de 250 mg consta na RENAME 2024 (Básico).", fonte: "Bula de metronidazol Teuto. MS, PCDT de IST. CDC.",
     ind: "Vaginose bacteriana, tricomoníase, giardíase, amebíase, infecções por anaeróbios (em associação).",
-    fx: [["Vaginose bacteriana", "500 mg a cada 12 h por 7 dias"], ["Tricomoníase", "2 g em dose única"], ["Anaeróbios", "400–500 mg a cada 8 h por 7 dias"], ["Giardíase", "250 mg a cada 8 h por 5 dias"]],
+    fx: [["Vaginose bacteriana","500 mg de 12/12 h por 7 dias pelo PCDT. A bula também admite 400 mg nessa frequência"],["Tricomoníase","PCDT, 500 mg de 12/12 h por 7 dias ou 2 g em dose única. CDC prefere 7 dias nas mulheres e dose única nos homens. Tratar parcerias"],["Anaeróbios · bula","400 mg de 8/8 h por 7 dias ou conforme o foco"],["Giardíase","250 mg de 8/8 h por 5 dias"],["Amebíase","500 mg de 6/6 h por 5–7 dias na intestinal ou 7–10 dias na hepática. Após tratar a doença invasiva, avaliar agente luminal"]],
     obs: "Não ingerir álcool durante o tratamento e por pelo menos 24 h depois (efeito tipo dissulfiram). Gosto metálico, neuropatia em uso prolongado. Aumenta o efeito da varfarina.",
     aps: [
       { rot: "Comprimido 250 mg", ps: ["Metronidazol 500 mg (2 cp de 250 mg) VO"],
-        rx: { nome: "Metronidazol 250 mg, comprimido", ctrl: "atm", opc: [["Vaginose: 2 comprimidos de 12/12 h por 7 dias", "Tomar 2 comprimidos (500 mg) por via oral de 12 em 12 horas por 7 dias. Não ingerir bebida alcoólica durante o tratamento e até 1 dia depois."], ["2 comprimidos de 8/8 h por 7 dias", "Tomar 2 comprimidos (500 mg) por via oral de 8 em 8 horas por 7 dias. Não ingerir bebida alcoólica durante o tratamento e até 1 dia depois."], ["Tricomoníase: 2 g em dose única", "Tomar 8 comprimidos (2 g) por via oral em dose única. Não ingerir bebida alcoólica por 1 dia."], ["Giardíase: 1 comprimido de 8/8 h por 5 dias", "Tomar 1 comprimido (250 mg) por via oral de 8 em 8 horas por 5 dias. Não ingerir bebida alcoólica durante o tratamento e até 1 dia depois."]] } },
+        rx: { nome: "Metronidazol 250 mg, comprimido", ctrl: "atm", opc: [["Vaginose ou tricomoníase · 2 comprimidos de 12/12 h por 7 dias", "Tomar 2 comprimidos (500 mg) por via oral de 12 em 12 horas por 7 dias. Não ingerir bebida alcoólica durante o tratamento e até 1 dia depois."], ["Amebíase · 500 mg de 6/6 h por 7 dias", "Tomar 2 comprimidos (500 mg) por via oral de 6 em 6 horas por 7 dias. Não ingerir bebida alcoólica durante o tratamento e até 1 dia depois."], ["Tricomoníase: 2 g em dose única", "Tomar 8 comprimidos (2 g) por via oral em dose única. Não ingerir bebida alcoólica por 1 dia."], ["Giardíase: 1 comprimido de 8/8 h por 5 dias", "Tomar 1 comprimido (250 mg) por via oral de 8 em 8 horas por 5 dias. Não ingerir bebida alcoólica durante o tratamento e até 1 dia depois."]] } },
       { rot: "Comprimido 400 mg", ps: ["Metronidazol 400 mg (1 cp) VO"],
-        rx: { nome: "Metronidazol 400 mg, comprimido", ctrl: "atm", opc: [["8/8 h por 7 dias", "Tomar 1 comprimido por via oral de 8 em 8 horas por 7 dias. Não ingerir bebida alcoólica durante o tratamento e até 1 dia depois."], ["12/12 h por 7 dias", "Tomar 1 comprimido por via oral de 12 em 12 horas por 7 dias. Não ingerir bebida alcoólica durante o tratamento e até 1 dia depois."], ["Tricomoníase: 2 g em dose única", "Tomar 5 comprimidos (2 g) por via oral em dose única. Não ingerir bebida alcoólica por 1 dia."]] } },
+        rx: { nome: "Metronidazol 400 mg, comprimido", ctrl: "atm", opc: [["Anaeróbios · 8/8 h por 7 dias", "Tomar 1 comprimido por via oral de 8 em 8 horas após alimento por 7 dias. Não ingerir bebida alcoólica durante o tratamento e até 1 dia depois."], ["Vaginose · bula, 400 mg de 12/12 h por 7 dias", "Tomar 1 comprimido por via oral de 12 em 12 horas por 7 dias. Não ingerir bebida alcoólica durante o tratamento e até 1 dia depois."], ["Tricomoníase: 2 g em dose única", "Tomar 5 comprimidos (2 g) por via oral em dose única. Não ingerir bebida alcoólica por 1 dia."]] } },
     ] },
   { cat: "Anti-infecciosos orais", nome: "Secnidazol", via: "VO", apres: "Comprimido 1.000 mg",
     sus: SUS_N, fonte: "bula Secnidal (cópia).",
     ind: "Giardíase, amebíase intestinal, tricomoníase.",
     fx: [["Dose", "2 g em dose única"]],
-    obs: "Não ingerir álcool por 4 dias. Tomar à noite, com alimento.",
+    obs: "Não ingerir álcool por 4 dias. Tomar à noite, com alimento. Dose única de bula para amebíase intestinal, giardíase e tricomoníase. Não usar esse esquema para amebíase hepática. Na doença invasiva por E. histolytica, avaliar tratamento luminal complementar. Na tricomoníase, o PCDT prioriza metronidazol e tratamento das parcerias. Não partir nem mastigar os comprimidos.",
     rx: { nome: "Secnidazol 1.000 mg, comprimido", opc: [["2 g em dose única", "Tomar 2 comprimidos (2 g) por via oral em dose única, à noite, após a refeição. Não ingerir bebida alcoólica por 4 dias."]] } },
   { cat: "Anti-infecciosos orais", nome: "Clindamicina oral", via: "VO", apres: "Cápsula 300 mg",
-    sus: SUS_B, fonte: "bula Dalacin C (cópia); guia de antimicrobianos da Anvisa.",
+    sus: SUS_B, fonte: "Bula Dalacin C. IDSA, pele e partes moles.",
     ind: "Infecção de pele e partes moles (inclusive estafilococo resistente), infecção dentária e abscesso periamigdaliano no alérgico a penicilina.",
-    fx: [["Dose usual", "300–450 mg a cada 6–8 h"]],
-    obs: "Risco de colite por Clostridioides difficile: orientar retorno se diarreia. Tomar com um copo cheio de água (esofagite).",
-    rx: { nome: "Cloridrato de clindamicina 300 mg, cápsula", ctrl: "atm", opc: [["8/8 h por 7 dias", "Tomar 1 cápsula por via oral de 8 em 8 horas por 7 dias, com um copo cheio de água."], ["6/6 h por 7 dias", "Tomar 1 cápsula por via oral de 6 em 6 horas por 7 dias, com um copo cheio de água."]] } },
+    fx: [["Bula","600–1.800 mg ao dia em 2 a 4 tomadas iguais"],["Pele e partes moles · IDSA","300–450 mg de 6/6 h, máximo de 1.800 mg/dia. Não fracionar a cápsula de 300 mg para obter 450 mg"]],
+    obs: "Risco de colite por Clostridioides difficile: orientar retorno se diarreia. Tomar com um copo cheio de água (esofagite). Aguardar pelo menos 30 min antes de deitar. Confirmar necessidade de drenagem, sensibilidade e duração pelo foco.",
+    rx: { nome: "Cloridrato de clindamicina 300 mg, cápsula", ctrl: "atm", opc: [["8/8 h por 7 dias", "Tomar 1 cápsula por via oral de 8 em 8 horas por 7 dias, com um copo cheio de água. Não se deitar por pelo menos 30 minutos."], ["6/6 h por 7 dias", "Tomar 1 cápsula por via oral de 6 em 6 horas por 7 dias, com um copo cheio de água. Não se deitar por pelo menos 30 minutos."]] } },
   { cat: "Anti-infecciosos orais", nome: "Fluconazol", via: "VO", apres: "Cápsulas de 100 e 150 mg",
     sus: SUS_B, fonte: "Bula Zoltec 150 mg. CDC, candidíase vulvovaginal. IDSA. LactMed.",
     ind: "Candidíase vulvovaginal não complicada fora da gestação. Candidíase orofaríngea moderada a grave.",
@@ -3508,43 +3529,42 @@ const ADULTO_PS = [
     ps: ["Fluconazol 150 mg (1 cáps) VO em dose única para candidíase vulvovaginal não complicada, fora da gestação"],
     rx: { nome: "Fluconazol 150 mg, cápsula", opc: [["Candidíase vaginal: dose única", "Tomar 1 cápsula de 150 mg por via oral em dose única. Se houver possibilidade de gravidez, falar com o médico antes de usar."]] } },
   { cat: "Anti-infecciosos orais", nome: "Aciclovir", via: "VO", apres: "Comprimidos de 200 e 400 mg",
-    sus: "o comprimido de 200 mg consta na RENAME 2024 (Básico); o de 400 mg não.", fonte: "PCDT de IST 2022; bula Zovirax (cópia); CDC (herpes genital).",
+    sus: "o comprimido de 200 mg consta na RENAME 2024 (Básico); o de 400 mg não.", fonte: "MS, PCDT de IST. Bulas Zovirax e aciclovir 400 mg.",
     ind: "Herpes simples labial e genital; herpes-zóster (nas primeiras 72 h).",
-    fx: [["Herpes simples", "400 mg a cada 8 h por 7–10 dias (primeiro episódio) ou 5 dias (recorrência)"], ["Herpes-zóster", "800 mg 5 vezes ao dia por 7 dias"]],
-    obs: "Hidratar bem (cristalúria). Ajustar na insuficiência renal; neurotoxicidade em idosos e renais.",
-    rx: { nome: "Aciclovir 400 mg, comprimido", opc: [["Herpes simples: 8/8 h por 7 dias", "Tomar 1 comprimido por via oral de 8 em 8 horas por 7 dias."], ["Herpes recorrente: 8/8 h por 5 dias", "Tomar 1 comprimido por via oral de 8 em 8 horas por 5 dias."], ["Zóster: 2 comprimidos 5x/dia por 7 dias", "Tomar 2 comprimidos (800 mg) por via oral 5 vezes ao dia (a cada 4 horas, sem a dose da madrugada) por 7 dias."]] } },
+    fx: [["Herpes genital · PCDT","400 mg de 8/8 h por 7–10 dias no primeiro episódio ou por 5 dias na recidiva"],["Herpes simples mucocutâneo · bula","200 mg 5 vezes ao dia durante 5 dias, em intervalos de cerca de 4 h, omitindo a dose noturna"],["Herpes-zóster","800 mg 5 vezes ao dia por 7 dias, omitindo a dose noturna"]],
+    obs: "Hidratar bem (cristalúria). Ajustar na insuficiência renal; neurotoxicidade em idosos e renais. Os modelos de 400 mg de 8/8 h são para herpes genital. Na recidiva, iniciar preferencialmente no pródromo.",
+    rx: { nome: "Aciclovir 400 mg, comprimido", opc: [["Herpes genital · 8/8 h por 7 dias", "Tomar 1 comprimido por via oral de 8 em 8 horas por 7 dias."], ["Herpes genital recorrente · 8/8 h por 5 dias", "Tomar 1 comprimido por via oral de 8 em 8 horas por 5 dias."], ["Zóster: 2 comprimidos 5x/dia por 7 dias", "Tomar 2 comprimidos (800 mg) por via oral 5 vezes ao dia (a cada 4 horas, sem a dose da madrugada) por 7 dias."]] } },
   { cat: "Anti-infecciosos orais", nome: "Valaciclovir", via: "VO", apres: "Comprimido 500 mg",
-    sus: SUS_N, fonte: "bula Valtrex (cópia); CDC (herpes genital).",
+    sus: SUS_N, fonte: "GSK, Valtrex. CDC, herpes genital.",
     ind: "Herpes-zóster; herpes simples labial e genital.",
     fx: [["Herpes-zóster", "1 g a cada 8 h por 7 dias"], ["Herpes genital, primeiro episódio", "1 g a cada 12 h por 7–10 dias (CDC); a bula traz 500 mg a cada 12 h por 5–10 dias"], ["Herpes genital (recorrência)", "500 mg a cada 12 h por 3 dias"], ["Herpes labial", "2 g a cada 12 h por 1 dia"]],
-    obs: "Ajustar na insuficiência renal. Hidratar bem.",
+    obs: "Ajustar na insuficiência renal. Hidratar bem. Doses para função renal preservada. No herpes labial, somente duas doses de 2 g em um dia, com a segunda cerca de 12 h depois e nunca antes de 6 h. Em hemodiálise, ajustar a dose e administrar após a sessão.",
     rx: { nome: "Cloridrato de valaciclovir 500 mg, comprimido", opc: [["Zóster: 1 g de 8/8 h por 7 dias", "Tomar 2 comprimidos (1 g) por via oral de 8 em 8 horas por 7 dias."], ["Herpes genital recorrente: 12/12 h por 3 dias", "Tomar 1 comprimido por via oral de 12 em 12 horas por 3 dias."]] } },
   { cat: "Anti-infecciosos orais", nome: "Oseltamivir", via: "VO", apres: "Cápsula 75 mg",
-    sus: "consta na RENAME 2024 (Estratégico).", fonte: "Guia de manejo e tratamento de influenza 2023 (Ministério da Saúde); bula Tamiflu (cópia).",
+    sus: "consta na RENAME 2024 (Estratégico).", fonte: "MS, vigilância integrada, quadro 12. Bula Tamiflu. CDC.",
     ind: "Síndrome gripal com fator de risco e síndrome respiratória aguda grave, de preferência nas primeiras 48 h.",
-    fx: [["Dose", "75 mg a cada 12 h por 5 dias"], ["Depuração de creatinina 30–60 mL/min", "30 mg a cada 12 h"], ["Depuração 10–30 mL/min", "30 mg 1 vez ao dia"], ["Hemodiálise", "30 mg após cada sessão"]],
-    obs: "Náusea e vômitos (tomar com alimento). Na SRAG, iniciar mesmo após 48 h.",
+    fx: [["Tratamento · ClCr acima de 60 mL/min","75 mg a cada 12 h por 5 dias"],["ClCr acima de 30 até 60 mL/min","30 mg a cada 12 h por 5 dias"],["ClCr acima de 10 até 30 mL/min","30 mg a cada 24 h por 5 dias"],["Hemodiálise intermitente","30 mg após cada sessão durante o curso de 5 dias. A bula admite dose inicial antes da sessão conforme início dos sintomas"],["Diálise peritoneal contínua ambulatorial · MS","Dose única de 30 mg imediatamente após uma troca"]],
+    obs: "Receita padrão apenas para tratamento com depuração de creatinina acima de 60 mL/min. Não usar a cápsula de 75 mg inteira no esquema de 30 mg. Em diálise, confirmar momento da primeira dose e programação com a equipe. Na doença renal terminal sem diálise não há dose recomendada. Tomar com alimento se náuseas. Iniciar na SRAG mesmo após 48 h.",
     ps: ["Oseltamivir 75 mg (1 cáps) VO"],
     rx: { nome: "Fosfato de oseltamivir 75 mg, cápsula", opc: [["12/12 h por 5 dias", "Tomar 1 cápsula por via oral de 12 em 12 horas por 5 dias."]] } },
-  { cat: "Anti-infecciosos orais", nome: "Ivermectina", via: "VO", apres: "Comprimido 6 mg (≈ 200 mcg/kg)", kg: true,
-    sus: SUS_B, fonte: "bula Revectina (cópia).", nv: "tomada em jejum (a bula lida diz apenas “ingerir com água”).",
+  { cat: "Anti-infecciosos orais", nome: "Ivermectina", exigirPeso: true, pesoMin: 15, iver: true, via: "VO", apres: "Comprimido 6 mg (≈ 200 mcg/kg)", kg: true,
+    sus: SUS_B, fonte: "Revectina, bula profissional Abbott. CDC, escabiose, pediculose e estrongiloidíase.",
     ind: "Escabiose, pediculose, estrongiloidíase, ascaridíase.",
-    faixas: [ { ate: 15, txt: "Contraindicada (< 15 kg)" }, { ate: 25, txt: "½ comprimido (3 mg)" }, { ate: 36, txt: "1 comprimido (6 mg)" }, { ate: 51, txt: "1½ comprimido (9 mg)" }, { ate: 66, txt: "2 comprimidos (12 mg)" }, { ate: 80, txt: "2½ comprimidos (15 mg)" }, { ate: 95, txt: "3 comprimidos (18 mg)" }, { ate: 110, txt: "3½ comprimidos (21 mg)" }, { ate: 125, txt: "4 comprimidos (24 mg)" }, { ate: 140, txt: "4½ comprimidos (27 mg)" }, { ate: Infinity, txt: "200 mcg/kg: calcular (meio comprimido para cada 15 kg)" } ],
-    freq: "dose única",
-    obs: "Tomar com água. A bula traz faixas até 79 kg e, acima disso, 200 mcg/kg: as faixas de 80 kg em diante são esse cálculo, em meios comprimidos. Na escabiose e na pediculose costuma-se repetir em 7 a 14 dias. Evitar na gestação e na lactação.",
-    rx: { nome: "Ivermectina 6 mg, comprimido", opc: [["Dose única, pelo peso", w => w < 15 ? "[contraindicada em < 15 kg]" : w >= 140 ? "[acima de 140 kg: calcular 200 mcg/kg]" : "Tomar " + (w < 25 ? "meio comprimido" : w < 36 ? "1 comprimido" : w < 51 ? "1 comprimido e meio" : w < 66 ? "2 comprimidos" : w < 80 ? "2 comprimidos e meio" : w < 95 ? "3 comprimidos" : w < 110 ? "3 comprimidos e meio" : w < 125 ? "4 comprimidos" : "4 comprimidos e meio") + " por via oral em dose única, com água."]] } },
+    faixas: [{ate:Infinity,txt:"Usar tabela de Revectina até 79 kg. A partir de 80 kg, 200 mcg/kg."}], freq: "dose única da bula · repetição depende da indicação",
+    obs: "Bula de Revectina 6 mg, comprimido com vinco. Contraindicada abaixo de 15 kg ou antes de 5 anos. Para as indicações deste cartão, seguir a tabela da bula até a faixa de 66 a 79 kg. A partir de 80 kg, calcular 200 mcg/kg e confirmar se é possível administrar a dose. Escabiose clássica, CDC orienta 2 doses com alimento separadas por 7–14 dias. Pediculose, alternativa oral com repetição em 9–10 dias. Estrongiloidíase não complicada, CDC admite 1–2 dias, reavaliar cura. Não aplicar à oncocercose nem à hiperinfecção. Evitar na gestação e revisar lactação.",
+    rx: { nome:"Ivermectina 6 mg, comprimido", opc:[["Dose única da bula",w=>receitaIvermectina(w)],["Escabiose · repetir em 7 dias",w=>receitaIvermectina(w,"sarna")],["Pediculose · repetir em 9 dias",w=>receitaIvermectina(w,"piolho")]] } },
   { cat: "Anti-infecciosos orais", nome: "Albendazol", via: "VO", apres: "Comprimido mastigável 400 mg",
-    sus: SUS_B, fonte: "bula Zentel (cópia).",
-    ind: "Ascaridíase, ancilostomíase, enterobíase, tricuríase; estrongiloidíase e teníase; giardíase.",
-    fx: [["Dose", "400 mg em dose única"], ["Estrongiloidíase e teníase", "400 mg/dia por 3 dias"], ["Giardíase (fora de bula no adulto)", "400 mg/dia por 5 dias"]],
-    obs: "Contraindicado na gestação.",
-    rx: { nome: "Albendazol 400 mg, comprimido mastigável", opc: [["Dose única", "Mastigar 1 comprimido em dose única."], ["1x/dia por 3 dias", "Mastigar 1 comprimido 1 vez ao dia por 3 dias."]] } },
+    sus: SUS_B, fonte: "Bula Zentel. CDC, parasitoses intestinais.",
+    ind: "Ascaridíase, ancilostomíase, enterobíase, tricuríase, estrongiloidíase ou teníase. Confirmar o agente e a primeira escolha.",
+    fx: [["Ascaridíase ou ancilostomíase","400 mg em dose única"],["Enterobíase · CDC","400 mg uma vez e repetir em 2 semanas"],["Tricuríase · CDC","400 mg ao dia por 3 dias"],["Estrongiloidíase ou teníase · bula","400 mg ao dia por 3 dias. O CDC usa outro esquema de albendazol para estrongiloidíase"]],
+    obs: "Contraindicado na gestação. Na enterobíase, repetir em duas semanas conforme o CDC. Na tricuríase a bula usa dose única, CDC prefere 3 dias. Estrongiloidíase não complicada, preferir ivermectina quando indicada e confirmar cura. O esquema de bula de 5 dias para giardíase é pediátrico. Para estrongiloidíase o CDC reserva como alternativa 400 mg de 12/12 h por 7 dias, diferente do esquema de bula. Não combinar.",
+    rx: { nome: "Albendazol 400 mg, comprimido mastigável", opc: [["Dose única","Mastigar 1 comprimido de 400 mg por via oral em dose única."],["1 vez ao dia por 3 dias","Mastigar 1 comprimido de 400 mg por via oral uma vez ao dia por 3 dias."],["Enterobíase · repetir em 14 dias","Mastigar 1 comprimido de 400 mg por via oral em jejum e repetir a mesma dose após 14 dias."]] } },
   { cat: "Anti-infecciosos orais", nome: "Nistatina oral", via: "VO", apres: "Suspensão oral 100.000 UI/mL",
-    sus: SUS_B, fonte: "bula de nistatina suspensão oral (cópia).",
+    sus: SUS_B, fonte: "Micostalab, bula profissional. IDSA, candidíase.",
     ind: "Candidíase oral.",
     fx: [["Dose", "4–6 mL (400.000–600.000 UI), 4 vezes ao dia, por 7–14 dias"]],
-    obs: "Bochechar pelo maior tempo possível antes de engolir; manter por 48 h após a melhora. Retirar próteses para a aplicação.",
-    rx: { nome: "Nistatina 100.000 UI/mL, suspensão oral", opc: [["5 mL 4x/dia por 10 dias", "Bochechar 5 mL por 1 a 2 minutos e engolir, 4 vezes ao dia, após as refeições, por 10 dias."]] } },
+    obs: "Bochechar pelo maior tempo possível antes de engolir; manter por 48 h após a melhora. Retirar próteses para a aplicação. Reservar para quadro orofaríngeo leve. Se disfagia ou odinofagia com suspeita de acometimento esofágico, avaliar terapia sistêmica.",
+    rx: { nome: "Nistatina 100.000 UI/mL, suspensão oral", opc: [["5 mL 4x/dia por 10 dias", "Bochechar 5 mL por 1 a 2 minutos e engolir, 4 vezes ao dia, após as refeições, por 10 dias. Manter por pelo menos 48 horas após o desaparecimento dos sintomas e retornar se não melhorar."]] } },
 
   /* ---------- Antibióticos injetáveis ---------- */
   { cat: "Antibióticos injetáveis", nome: "Ceftriaxona", via: "IV / IM", apres: "Frascos de 500 mg e 1 g (versões IV e IM)",
@@ -4576,26 +4596,26 @@ const ADULTO_PS = [
     sus: SUS_N, fonte: "bula Cefamox (cópia); bula de cefadroxila (Eurofarma, 2025).",
     ind: "Infecção de pele e partes moles, faringoamigdalite, infecção urinária baixa.",
     fx: [["Pele e faringoamigdalite", "1 g/dia: 500 mg a cada 12 h, ou 1 g 1 vez ao dia"], ["Infecção urinária", "1–2 g/dia, em 1 ou 2 tomadas"]],
-    obs: "Mesmo espectro da cefalexina, com a vantagem de 2 tomadas ao dia. Reação cruzada possível na alergia grave a penicilinas. Ajustar na insuficiência renal.",
+    obs: "Mesmo espectro da cefalexina, com a vantagem de 2 tomadas ao dia. Reação cruzada possível na alergia grave a penicilinas. Ajustar na insuficiência renal. Na faringoamigdalite estreptocócica usar 10 dias. Evitar se alergia imediata à penicilina. Na ITU orientar por cultura e função renal.",
     ps: ["Cefadroxila 500 mg (1 cáps) VO"],
     rx: { nome: "Cefadroxila 500 mg, cápsula", ctrl: "atm", opc: [["12/12 h por 7 dias", "Tomar 1 cápsula por via oral de 12 em 12 horas por 7 dias."], ["12/12 h por 10 dias", "Tomar 1 cápsula por via oral de 12 em 12 horas por 10 dias."]] } },
   { cat: "Anti-infecciosos orais", nome: "Nitazoxanida", via: "VO", apres: "Comprimido revestido 500 mg",
-    sus: SUS_N, fonte: "bula profissional Annita (FQM).",
+    sus: SUS_N, fonte: "Nitazoxanida EMS. Ministério da Saúde. CDC.",
     ind: "Gastroenterite por rotavírus e norovírus; giardíase, amebíase e helmintíases intestinais.",
     fx: [["Dose", "500 mg a cada 12 h por 3 dias, junto de alimento"]],
-    obs: "Contraindicada na doença hepática ou renal (bula). Pode deixar a urina amarelo-esverdeada, sem significado clínico. Náusea e dor abdominal. O comprimido não deve ser partido.",
+    obs: "Contraindicada na doença hepática ou renal (bula). Pode deixar a urina amarelo-esverdeada, sem significado clínico. Náusea e dor abdominal. O comprimido não deve ser partido. Gastroenterite viral tem a reidratação como medida central. A indicação em bula não implica uso rotineiro. Na criptosporidíase em imunodeprimidos, o esquema de 3 dias não se aplica de rotina.",
     rx: { nome: "Nitazoxanida 500 mg, comprimido revestido", opc: [["12/12 h por 3 dias", "Tomar 1 comprimido por via oral de 12 em 12 horas, junto das refeições, por 3 dias."]] } },
   { cat: "Anti-infecciosos orais", nome: "Tinidazol", via: "VO", apres: "Comprimido revestido 500 mg",
     sus: SUS_N, fonte: "bula Pletil (Pfizer).",
     ind: "Tricomoníase, vaginose bacteriana, giardíase e amebíase.",
-    fx: [["Tricomoníase, vaginose e giardíase", "2 g (4 comprimidos) em dose única"], ["Amebíase intestinal", "2 g 1 vez ao dia por 2–3 dias"]],
+    fx: [["Tricomoníase ou giardíase","2 g (4 comprimidos) em dose única"],["Vaginose bacteriana","2 g ao dia por 2 dias como alternativa, conforme CDC e bula. O PCDT prioriza metronidazol"],["Amebíase intestinal","2 g ao dia por 2–3 dias conforme bula. Avaliar agente luminal complementar"]],
     obs: "Não ingerir álcool durante o tratamento e por 3 dias depois (efeito tipo dissulfiram). Gosto metálico. Contraindicado no 1º trimestre da gestação, na lactação, nas discrasias sanguíneas e na doença neurológica orgânica. Na tricomoníase, tratar a parceria. O PCDT de IST trata a tricomoníase com metronidazol; o tinidazol é a alternativa de bula.",
-    rx: { nome: "Tinidazol 500 mg, comprimido revestido", opc: [["2 g em dose única", "Tomar 4 comprimidos (2 g) por via oral em dose única, após a refeição. Não ingerir bebida alcoólica por 3 dias."]] } },
+    rx: { nome: "Tinidazol 500 mg, comprimido revestido", opc: [["Tricomoníase ou giardíase · 2 g uma vez","Tomar 4 comprimidos (2 g) por via oral em dose única após refeição. Não consumir álcool por 3 dias após a dose."],["Vaginose · 2 g por dia por 2 dias","Tomar 4 comprimidos (2 g) por via oral uma vez ao dia após refeição por 2 dias. Não consumir álcool durante o tratamento nem por 3 dias após a última dose."]] } },
   { cat: "Anti-infecciosos orais", nome: "Itraconazol", via: "VO", apres: "Cápsula 100 mg",
-    sus: "consta na RENAME 2024 (componentes Básico e Estratégico).", fonte: "bula profissional Sporanox (Janssen, 2026); PCDT de IST 2022.",
+    sus: "consta na RENAME 2024 (componentes Básico e Estratégico).", fonte: "Sporanox, bula profissional. MS, Nota Técnica 20/2025 sobre esporotricose humana.",
     ind: "Candidíase vulvovaginal (alternativa), pitiríase versicolor, tinha do corpo e crural, esporotricose.",
-    fx: [["Candidíase vaginal", "200 mg a cada 12 h por 1 dia"], ["Pitiríase versicolor", "200 mg 1 vez ao dia por 7 dias"], ["Tinha do corpo e crural", "100 mg 1 vez ao dia por 15 dias"], ["Esporotricose cutânea", "100–200 mg/dia por 3 a 6 meses"]],
-    obs: "Tomar logo após uma refeição (a cápsula precisa de acidez gástrica: omeprazol e antiácidos reduzem a absorção). Inibidor potente do CYP3A4: contraindicado com sinvastatina, lovastatina, domperidona, ergotamina e outros. Contraindicado na insuficiência cardíaca e na gestação. Hepatotoxicidade.",
+    fx: [["Candidíase vaginal", "200 mg a cada 12 h por 1 dia"], ["Pitiríase versicolor", "200 mg 1 vez ao dia por 7 dias"], ["Tinha do corpo e crural", "100 mg 1 vez ao dia por 15 dias"], ["Esporotricose cutânea", "Forma localizada, 100–200 mg VO após refeição uma vez ao dia. Em média 4 meses, manter até 1 mês após cicatrização completa conforme MS. A bula indica 3 a 6 meses"]],
+    obs: "Tomar logo após uma refeição (a cápsula precisa de acidez gástrica: omeprazol e antiácidos reduzem a absorção). Inibidor potente do CYP3A4: contraindicado com sinvastatina, lovastatina, domperidona, ergotamina e outros. Contraindicado na insuficiência cardíaca e na gestação. Hepatotoxicidade. Engolir a cápsula inteira. Não substituir por solução oral sem revisão. Na esporotricose, distinguir doença localizada da disseminada e conferir o fluxo de notificação e acompanhamento.",
     rx: { nome: "Itraconazol 100 mg, cápsula", opc: [["Candidíase vaginal: 2 cápsulas 12/12 h por 1 dia", "Tomar 2 cápsulas (200 mg) por via oral de 12 em 12 horas, logo após as refeições, por 1 dia."], ["Pitiríase versicolor: 2 cápsulas 1x/dia por 7 dias", "Tomar 2 cápsulas (200 mg) por via oral 1 vez ao dia, logo após a refeição, por 7 dias."], ["Tinha: 1 cápsula 1x/dia por 15 dias", "Tomar 1 cápsula por via oral 1 vez ao dia, logo após a refeição, por 15 dias."]] } },
   { cat: "Anti-infecciosos orais", nome: "Linezolida", via: "VO", apres: "Comprimido 600 mg",
     sus: "consta na RENAME 2024 (componente Estratégico).", fonte: "bula Zyvox (cópia); rótulo americano da linezolida (DailyMed).",
@@ -4616,14 +4636,13 @@ const ADULTO_PS = [
       ["400 mg 1x/dia por 7 dias", "Tomar 1 comprimido por via oral 1 vez ao dia por 7 dias. Tomar pelo menos 2 horas antes ou 4 horas depois de antiácidos, ferro ou zinco."],
       ["400 mg 1x/dia por 10 dias", "Tomar 1 comprimido por via oral 1 vez ao dia por 10 dias. Tomar pelo menos 2 horas antes ou 4 horas depois de antiácidos, ferro ou zinco."],
       ["400 mg 1x/dia por 5 dias", "Tomar 1 comprimido por via oral 1 vez ao dia por 5 dias. Tomar pelo menos 2 horas antes ou 4 horas depois de antiácidos, ferro ou zinco."]] } },
-  { cat: "Anti-infecciosos orais", nome: "Rifampicina — contato de meningite", via: "VO", apres: "Cápsula 300 mg",
-    sus: "consta na RENAME 2024 (componentes Básico e Estratégico); na quimioprofilaxia, é fornecida pela vigilância epidemiológica.", fonte: "Guia de Vigilância em Saúde, 6ª ed. revisada (Ministério da Saúde, 2024), Quadros 3 e 11; nota técnica da SMS-SP (07/11/2024); bula Rifaldin (cópia).",
+  { cat: "Anti-infecciosos orais", nome: "Rifampicina — contato de meningite", via: "VO", apres: "Cápsula 300 mg ou suspensão oral 20 mg/mL",
+    sus: "consta na RENAME 2024 (componentes Básico e Estratégico); na quimioprofilaxia, é fornecida pela vigilância epidemiológica.", fonte: "MS, Nota Técnica Conjunta 154/2024. Bulas FURP e Rifaldin.",
     ind: "Quimioprofilaxia dos contatos próximos de doença meningocócica ou de meningite por Haemophilus influenzae tipo b.",
-    fx: [["Doença meningocócica", "600 mg a cada 12 h por 2 dias (4 doses)"], ["Haemophilus influenzae tipo b", "600 mg 1 vez ao dia por 4 dias"], ["Alternativas na doença meningocócica (Guia)", "ceftriaxona 250 mg IM em dose única; ciprofloxacino 500 mg VO em dose única (maiores de 18 anos)"], ["Gestante ou contraindicação à rifampicina, contato de Haemophilus (SMS-SP)", "ceftriaxona 1 g IM ou IV 1 vez ao dia por 2 dias"]],
-    obs: "De preferência nas primeiras 48 horas; a indicação e a lista de contatos são definidas com a vigilância epidemiológica (notificação imediata). No Haemophilus: no domicílio, para os contatos quando há criança menor de 4 anos não vacinada ou com vacinação incompleta, ou criança imunocomprometida; em creche, com 2 ou mais casos em 60 dias (Guia). Na doença meningocócica, profissional de saúde só recebe se fez procedimento invasivo de via aérea sem proteção adequada (intubação, sonda nasogástrica). Tomar em jejum (30 min antes ou 2 horas depois das refeições). Gestante: a nota da SMS-SP não recomenda rifampicina nem ciprofloxacino (usar ceftriaxona); o Guia do Ministério admite a rifampicina, a critério médico. Cora de laranja a urina, as lágrimas e as lentes de contato; reduz o efeito do anticoncepcional hormonal e de muitos outros medicamentos (indutor enzimático).",
-    rx: { nome: "Rifampicina 300 mg, cápsula", ctrl: "atm", opc: [
-      ["600 mg 12/12 h por 2 dias", "Tomar 2 cápsulas (600 mg) por via oral, em jejum, de 12 em 12 horas por 2 dias (4 doses; 8 cápsulas)."],
-      ["600 mg 1x/dia por 4 dias", "Tomar 2 cápsulas (600 mg) por via oral, em jejum, 1 vez ao dia por 4 dias (8 cápsulas)."]] } },
+    fx: [["Doença meningocócica","10 mg/kg por dose, até 600 mg, a cada 12 h por 2 dias (4 doses)"],["Haemophilus influenzae b","A partir de 18 anos, 600 mg uma vez ao dia por 4 dias"],["Alternativas · meningococo","Ceftriaxona 250 mg IM em dose única, preferida na gestação. Ciprofloxacino 500 mg VO em dose única a partir de 18 anos se protocolo e sensibilidade permitirem, evitar na gestação"],["Hib · contraindicação à rifampicina","Ceftriaxona 1 g IM ou IV a cada 24 h por 2 dias"]],
+    obs: "Iniciar o quanto antes, idealmente nas primeiras 24 h do início dos sintomas do caso índice. Definir contatos com a vigilância e notificar imediatamente. A nota 154/2024 do MS atualiza o Guia quanto a prazo, contatos e esquemas. Na doença meningocócica, ceftriaxona é a primeira escolha na gestação. Avaliar Hib conforme exposição, imunização e presença de menores de 2 anos ou imunocomprometidos. A rifampicina reduz a eficácia de anticoncepcionais hormonais e interage com vários fármacos. Pode tingir urina e lágrimas de laranja. A Sanofi anunciou a descontinuação do Rifaldin 300 mg. Conferir disponibilidade da apresentação pelo SUS. Para meningococo, pesar também o adulto. Se abaixo de 60 kg, a receita usa suspensão de 20 mg/mL. Verificar disponibilidade e graduação da seringa. Tomar a cápsula pelo menos 30 min antes ou 2 h após as refeições e a suspensão preferencialmente 1 h antes ou 2 h após.",
+    rx: { tituloPorPeso:(w,op)=>!op&&w&&w<60?"Rifampicina 20 mg/mL, suspensão oral":"Rifampicina 300 mg, cápsula", nome: "Rifampicina 300 mg, cápsula", ctrl: "atm", opc: [["Meningococo · 10 mg/kg, até 600 mg, 12/12 h por 2 dias",w=>rifampicinaContato(w,216).adulto],
+        ["Hib · 600 mg ao dia por 4 dias","Tomar 2 cápsulas de 300 mg (600 mg) por via oral, em jejum, 1 vez ao dia por 4 dias (8 cápsulas)."]] } },
 
   { cat: "Náusea, vômito e vertigem", nome: "Domperidona", exigirPeso: true, pesoMin: 35, via: "VO", apres: "Comprimido 10 mg; suspensão oral 1 mg/mL",
     sus: SUS_N, fonte: "bulas Motilium (Janssen, 2023) e Peridal (Medley); revisão de segurança da EMA (2014).",
@@ -5279,6 +5298,14 @@ function efetivo(m, k) {
   const e = Object.assign({}, m, ap);
   e.apres = ap.rot;
   if (m.rx) e.rx = comAlvo(m.nome, Object.assign({}, m.rx, ap.rx));
+  const curso=e.rx?.durs?.[durSel[m.nome]||0];
+  if(e.alvoTMP)e.min=e.max=e.rx.alvo;
+  if(e.faringe&&curso?.[2]==="estrepto") {
+    const dose=e.faringe;
+    Object.assign(e,{min:dose,max:dose,div:2,maxDose:e.maxEstrepto||500,freq:"12/12 h · faringite estreptocócica",idadeMin:Math.max(e.idadeMin||0,e.faringe===40?12:0)});
+    e.rx={...e.rx,alvo:dose,int:"de 12 em 12 horas"};
+  }
+  if(e.zinnat && curso?.[2]==="outro" && !e.mg)e.maxDose=500;
   return e;
 }
 
@@ -5287,7 +5314,8 @@ function faixaDose(m, w, i) {
   const n = m.modo === "dia" ? m.div : 1;
   let mn = m.min, mx = m.max;
   if (m.porIdade) { const r = m.porIdade(i, w); mn = r[0]; mx = r[1]; }   // o peso entra quando a faixa muda a partir de certo peso (levetiracetam, 50 kg)
-  let a = w * mn / n, b = w * mx / n, cap = Infinity;
+  const fixa = m.fixaFaixa?.(w,i,m);
+  let a = fixa ?? w * mn / n, b = fixa ?? w * mx / n, cap = Infinity;
   if (m.maxDose != null) cap = m.maxDose;
   if (m.maxDia != null && m.modo === "dia") cap = Math.min(cap, m.maxDia / n);
   if (m.teto) cap = Math.min(cap, m.teto(w, i));
@@ -5422,7 +5450,16 @@ function preparoAtbPed(m,d,i,v) {
   return "completar com "+(m.solAtb||"SF 0,9%")+" até "+total+" mL finais ("+valorDose(m.concFinal)+" "+(m.un||"mg")+"/mL), infundir em pelo menos "+t+" min"+(m.cuidadoAtb?", "+m.cuidadoAtb:"");
 }
 function calcular(m, w, i) {
+  if(m.somenteReferencia)return {linhas:[["Referência",m.somenteReferencia]]};
+  if(i==null&&(m.exigirIdade||m.oralAtb&&m.idadeMin))return {linhas:[["Idade","Informe a idade para calcular."]]};
+  if(m.oralAtb&&(m.idadeMin&&i<m.idadeMin||m.pesoMin&&w<m.pesoMin))return {linhas:[["Apresentação","Fora da faixa deste esquema."]]};
+  if(m.pesoMax!=null&&w!=null&&w>m.pesoMax)return {linhas:[["Apresentação","Fora da faixa de peso deste esquema. Conferir outra formulação."]]};
   if(m.idadeMax!=null&&i!=null&&i>m.idadeMax)return {linhas:[["Indicação","Fora da idade deste esquema. Conferir a alternativa em Observações."]]};
+  if(m.iver){
+    const x=ivermectinaOral(w);
+    if(!x.dose||i!=null&&i<60)return {linhas:[["Restrição","Não usar em menores de 5 anos ou abaixo de 15 kg."]]};
+    return {linhas:[["Dose",x.dose],["Frequência",m.freq],...(x.erro?[["Conferir",x.erro]]:[])]};
+  }
   if(m.glicemiaPed){
     const x=glicosePed(m,w);
     return {linhas:[["Dose inicial",x.dose],["Preparo",x.prep],["Administrar",x.final],["Frequência",m.freq]],teto:x.teto};
@@ -5507,6 +5544,7 @@ function calcular(m, w, i) {
 }
 
 function regra(m, i) {
+  if(m.regraFaixa)return m.regraFaixa;
   if(m.glicemiaPed)return "0,2 g/kg · 2 mL/kg a 10%, máximo de 25 g";
   if(m.doseVia)return viasDose(m).map(v=>v+" "+regra(dadosVia(m,v),i)).join(" · ");
   if(m.idadeInducao && i>=m.idadeInducao)return "Individualizar a indução pela idade e condição clínica";
@@ -5600,6 +5638,7 @@ function restricaoPaciente(m, ped, w, i) {
   }
   if (ped && m?.nome==="Zinco" && i!=null && i>=60)
     return "fora da indicação deste cartão para diarreia em menores de 5 anos";
+  if(ped&&m?.pesoMax!=null&&w!=null&&w>m.pesoMax)return "peso acima do limite de "+fmt(m.pesoMax)+" kg desta apresentação. Conferir a formulação";
   if(ped&&m?.idadeMax!=null&&i!=null&&i>m.idadeMax)return "idade acima da faixa deste esquema. Ver indicação e observações do cartão";
   if (ped && m?.idadeMin && i != null && i < m.idadeMin) return "abaixo da idade mínima (" + idadeTxt(m.idadeMin) + ")";
   if (ped && m?.pesoMin && w && w < m.pesoMin) return "abaixo do peso mínimo (" + fmt(m.pesoMin) + " kg)";
@@ -5626,10 +5665,27 @@ function impedimento(m, ped, w, i) {
   return restricaoPaciente(m, ped, w, i) || (m && alertaAlergia(m)) ||
     (c.perfil && c.perfil !== (ped ? "ped" : "adu") ? "perfil " + nomePerfil(c.perfil) + " ativo. Confira o perfil acima ou use Novo" : "");
 }
+const paresEvitarRx=[
+  ["Mebendazol","Metronidazol — giardíase","Evitar mebendazol com metronidazol pelo risco de reação cutânea grave"],
+  ["Mebendazol","Metronidazol — amebíase","Evitar mebendazol com metronidazol pelo risco de reação cutânea grave"],
+  ["Claritromicina","Domperidona","Não associar claritromicina e domperidona pelo risco de arritmia"],
+  ["A:Claritromicina","A:Domperidona","Não associar claritromicina e domperidona pelo risco de arritmia"],
+  ["A:Itraconazol","A:Domperidona","Não associar itraconazol e domperidona pelo risco de arritmia"],
+  ["A:Claritromicina","A:Sinvastatina","Associação de claritromicina e sinvastatina contraindicada pelo risco de rabdomiólise"],
+  ["A:Itraconazol","A:Sinvastatina","Associação de itraconazol e sinvastatina contraindicada pelo risco de rabdomiólise"]
+];
+function conflitoReceita(ch) {
+  if(!ch||!selecionados[ch])return "";
+  const id=ch.split("|")[0],ativos=new Set(Object.keys(selecionados).filter(k=>selecionados[k]).map(k=>k.split("|")[0]));
+  return paresEvitarRx.find(([a,b])=>(id===a||id===b)&&ativos.has(a)&&ativos.has(b))?.[2]||"";
+}
 function motivoReceita(m, ped, w, i, ch) {
+  const par=conflitoReceita(ch);
+  if(par)return par;
   const motivo = impedimento(m,ped,w,i);
   if (motivo && !(ped && !w && motivo.startsWith("informe a idade"))) return motivo;
   if (ped && !w) return "informe o peso para calcular";
+  if (m.iver&&ivermectinaOral(w).erro)return ivermectinaOral(w).erro;
   if (!ped && !w && typeof instrucaoRx(m,ch) === "function") return "informe o peso para calcular";
   if (ped && m.nome==="Macrogol 3350" && /7 g/.test(m.rx.nome))
     return "confira a bula do envelope de 7 g. Preparo e idade mínima pendentes de confirmação";
@@ -6053,13 +6109,15 @@ function linhasPSped(m, w, i) {
 }
 /* Texto de referência das apresentações. Para o atendimento usar linhasPSped com validação do caso. */
 function linhasCatalogoPed(m, w, i) {
-  if(m.somenteReferencia||m.estimativa||m.nome==="Zinco"&&i>=60)return [];
+  if((m.pesoMax!=null&&w>m.pesoMax)||m.somenteReferencia||m.estimativa||m.nome==="Zinco"&&i>=60)return [];
   if (!w || w < 3 || w > 150) return [];
-  if (i == null && psPedIdade(m, w)) return [];
+  if (i == null && (m.exigirIdade||m.idadeMin||psPedIdade(m, w))) return [];
   if ((m.idadeMin && i < m.idadeMin) || (m.idadeMax!=null&&i>m.idadeMax) || (m.pesoMin && w < m.pesoMin)) return [];
+  if(m.psOral)return m.psOral(w,i).map(x=>x.toLocaleUpperCase("pt-BR"));
   if (m.psInf) return m.psInf(w, i).map(x => x.toLocaleUpperCase("pt-BR"));   // infusão contínua: preparo e vazão já prontos
   const nome = m.psNome || m.nome.split(" — ")[0], fim = m.psFim ? " — " + m.psFim : "", out = [];
   let vias = m.vias || m.via.split(" / ");
+  if(m.iver&&ivermectinaOral(w).erro)return [];
   if(m.saba)return salbutamolCrise(m,i).map(([g,t])=>("Salbutamol inalatório na crise "+g.toLowerCase()+", "+t).toLocaleUpperCase("pt-BR"));
   if(m.planoB){
     const p=ondansetronaB(m,w,i);
@@ -6161,6 +6219,12 @@ function volumeReceita(alvo, max, min) {
 function itemReceita(m, w, i) {
   const rx = m.rx;
   if (!w) return { titulo: rx.nome, texto: "[informe o peso para calcular]" };
+  if (m.somenteReferencia||m.pesoMax!=null&&w>m.pesoMax||m.pesoMin&&w<m.pesoMin||i!=null&&(m.idadeMax!=null&&i>m.idadeMax||m.idadeMin&&i<m.idadeMin))
+    return {titulo:rx.nome,texto:"[apresentação fora da faixa deste esquema ou somente para referência]"};
+  if(m.alvoTMP && duracao(m).dias===10 && rx.alvo!==8)return {titulo:rx.nome,texto:"[selecione 8 mg de TMP/kg/dia para o esquema de 10 dias ou reveja a duração]"};
+  if (m.omaAlta && (i==null || i<24&&duracao(m).dias!==10 || i<72&&duracao(m).dias<7))
+    return {titulo:rx.nome,texto:"[otite. Informar idade. Antes dos 2 anos, selecionar 10 dias. Dos 2 aos 5 anos, selecionar 7 ou 10 dias conforme gravidade]"};
+  if ((m.exigirIdade||m.oralAtb&&m.idadeMin)&&i==null) return {titulo:rx.nome,texto:"[informe a idade para conferir o esquema]"};
   if (rx.txt) return { titulo: rx.nome, texto: rx.txt(w, i, m) };
   const f = faixaDose(m, w, i);
   const dose = doseAlvo(m, w, f, i);
@@ -6181,7 +6245,9 @@ function itemReceita(m, w, i) {
     g = Math.max(1, m.inteiras?Math.ceil(f.a/conc*m.gotas-1e-9):1, g);
     return { titulo: rx.nome, texto: "Dar " + g + (g === 1 ? " gota" : " gotas") + cauda };
   }
-  const v = m.estrita ? Math.min(Math.floor(f.b/conc*10+1e-9),Math.max(Math.ceil(f.a/conc*10-1e-9),Math.round(dose/conc*10)))/10 : volumeReceita(dose / conc, Math.min(f.b, tetoAlvo(m, i)) / conc, rx.naFaixa ? f.a / conc : null);   // o teto da dose inicial vale também para o arredondamento
+  const v = m.estrita ? Math.min(Math.floor(Math.min(f.b,tetoAlvo(m,i))/conc*10+1e-9),Math.max(Math.ceil(f.a/conc*10-1e-9),Math.round(dose/conc*10)))/10 : volumeReceita(dose / conc, Math.min(f.b, tetoAlvo(m, i)) / conc, rx.naFaixa ? f.a / conc : null);   // o teto da dose inicial vale também para o arredondamento
+  if(v<=0||m.oralAtb&&(v*conc<dose*0.95-1e-9||v*conc>dose*1.05+1e-9))
+    return {titulo:rx.nome,texto:"[o volume em décimos de mL não representa a dose com precisão suficiente. Selecionar outra concentração ou confirmar com a farmácia]"};
   // O volume por tomada já foi ajustado à seringa. Multiplicar em centésimos
   // de mL e arredondar para cima apenas a quantidade de embalagens inteiras.
   const total = dur.dias && vezes ? Math.round(v * 100) * vezes * dur.dias / 100 : null;
@@ -6272,7 +6338,7 @@ function partesReceita(w, i, bloqueios = []) {
       if (!selecionados[ch]) return;
       const m = efetivo(m0, k), rx = m.rx;
       if (!rx.nome) return;
-      const t = instrucaoRx(m, ch), it = { titulo: rx.nome, texto: typeof t === "function" ? (w ? t(w) : "[informe o peso para calcular]") : t, uso: rx.uso || "ORAL" };
+      const t = instrucaoRx(m, ch), it = { titulo: rx.tituloPorPeso?.(w,opSel[ch]||0)||rx.nome, texto: typeof t === "function" ? (w ? t(w) : "[informe o peso para calcular]") : t, uso: rx.uso || "ORAL" };
       const motivo = motivoReceita(m,false,w,i,ch);
       if (motivo) { it.texto = "[ATENÇÃO: " + motivo + "]"; bloqueios.push("ADULTO · " + m.nome + " — " + motivo); }
       it.subst = semAcento(m0.nome).split(/[^a-z]+/)[0];   // substância, para o limite de 3 por receita de controle especial
