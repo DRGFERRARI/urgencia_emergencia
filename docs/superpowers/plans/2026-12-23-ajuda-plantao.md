@@ -44,9 +44,10 @@
 
 ### Task 3: Página de ajuda e integração
 
-**Files:** index.html, tests/ajuda.test.js
+**Files:** index.html, tests/ajuda.test.js, tests/app.test.js, .gitattributes
 **Interfaces:** #ajuda, atalhos da página para tutorial e compartilhamento, navegação de retorno e versão offline.
 
-- [ ] Cobrir acesso direto, busca, referências, saída por teclado e retorno. Confirmar falha em `node tests/ajuda.test.js ajuda`.
-- [ ] Implementar tópicos pesquisáveis, ajuda contextual, links e rotas de retorno. Atualizar identificação do aplicativo sem alterar a data do catálogo.
-- [ ] Executar toda a suíte de ajuda nos dois motores, inspecionar layout e registrar o commit. Executar também `node tests/app.test.js`, `node tests/plantao.test.js` e `node tests/clinica.test.js` antes da publicação e revisão final.
+- [x] Cobrir acesso direto, busca, referências, saída por teclado e retorno. Confirmar falha em `node tests/ajuda.test.js ajuda`.
+- [x] Implementar tópicos pesquisáveis, ajuda contextual, links e rotas de retorno. Atualizar identificação do aplicativo sem alterar a data do catálogo.
+- [x] Restringir os quatro rótulos em maiúsculas à central e conferir as chaves e os valores das preferências de primeiro acesso e favoritos. Tratar o PDF como binário para preservar seus bytes.
+- [x] Executar toda a suíte de ajuda nos dois motores, inspecionar layout e registrar o commit. Executar também `node tests/app.test.js`, `node tests/plantao.test.js` e `node tests/clinica.test.js` antes da publicação e revisão final.

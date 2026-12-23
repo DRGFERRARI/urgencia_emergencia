@@ -6187,7 +6187,10 @@ async function testeInterface(browser) {
   await page.evaluate(() => document.activeElement.blur()); await page.keyboard.press("/");
   checa("a tecla / leva à busca sem escrever a barra", await page.evaluate(() => document.activeElement.id === "busca" && document.activeElement.value === ""));
   await busca(page, "dipirona"); await page.locator(".fixa").click(); await busca(page, "");
-  checa("a estrela põe o medicamento em Fixados, só pelo nome", (await page.locator(".casa .cel").first().innerText()) === "Dipirona injetável" && (await page.evaluate(() => Object.keys(window.localStorage).sort().join())) === "fixados", await page.locator(".casa").innerText().then(t => t.slice(0, 80)));
+  const preferenciasIniciais = await page.evaluate(() => ({...window.localStorage}));
+  checa("a estrela salva só o nome em Fixados, além do indicador de boas-vindas", (await page.locator(".casa .cel").first().innerText()) === "Dipirona injetável" &&
+    Object.keys(preferenciasIniciais).sort().join() === "dose.boasVindas.v1,fixados" && preferenciasIniciais["dose.boasVindas.v1"] === "1" &&
+    preferenciasIniciais.fixados === JSON.stringify({"A:Dipirona injetável":1}), JSON.stringify(preferenciasIniciais));
   await page.click("#modoFicha");
   checa("computador: a Ficha não ganha barra sobre os botões", !(await page.locator("#barra").isVisible()));
   checa("nova interface no computador sem erro de JavaScript", erros.length === 0, erros.join(" | "));
@@ -6413,7 +6416,9 @@ async function testeIdentidade(browser) {
   checa("identidade: nenhuma dose, unidade ou sigla de caixa mista aparece em maiúsculas, em nenhum cartão, escala ou tela (" + cx.vistos + " cartões)", cx.fora.length === 0 && cx.vistos === 2550 && cx.kq > 100 && cx.sobe > 5000, cx.fora.length + " textos: " + cx.fora.slice(0, 8).join("; "));
   checa("identidade: a linha principal só é gigante quando é número + unidade; texto longo vai em letra menor, em qualquer linha; nenhuma caixa de dose vazia", cx.grande.length === 0, cx.grande.length + ": " + cx.grande.slice(0, 5).join("; "));
   const CAIXA = ["h1", "h2", ".field label", "#rotModo", ".modo .btn", ".modo .btn:first-child", ".modo .btn:last-child", "#novoPac", "#novoM", "#temaM", "#grupos .btn", ".capa .nome", ".casa h2", ".via", ".it .mk",
-    ".line.fx .k", ".dose-cx .line .k", ".dose-cx .line.fx .k", ".bloco .rot", ".cuid .rot", ".card .btn.acao", "#painel h2", "#painel .acoes .btn", "#abrirRx", "#rxExtras .btn", ".rxTit", ".escNivel", ".escAcoes .btn", ".ftopo .btn", ".prompt .btn", ".migalha .btn"];
+    ".line.fx .k", ".dose-cx .line .k", ".dose-cx .line.fx .k", ".bloco .rot", ".cuid .rot", ".card .btn.acao", "#painel h2", "#painel .acoes .btn", "#abrirRx", "#rxExtras .btn", ".rxTit", ".escNivel", ".escAcoes .btn", ".ftopo .btn", ".prompt .btn", ".migalha .btn",
+    // Só rótulos da interface auxiliar. Valores, unidades e textos do caso ficam fora das regras novas.
+    "#central .marcaCentral", "#central .campoExemplo", "#central .progressoTutorial", "#central .rotuloExemplo"];
   checa("identidade: a lista de regras de CSS que põem texto em maiúsculas é a combinada", JSON.stringify(cx.regras) === JSON.stringify(CAIXA.map(x => x + " = uppercase").sort()), JSON.stringify(cx.regras.filter(x => CAIXA.indexOf(x.replace(" = uppercase", "")) < 0)) + " // faltam " + JSON.stringify(CAIXA.filter(x => cx.regras.indexOf(x + " = uppercase") < 0)));
   /* As duas regras, postas à prova com textos que o app pode vir a ter: o que é quantidade, unidade ou sigla nunca sobe a caixa nem fica na parte pequena */
   const regra = await page.evaluate(() => { const k = t => { const e = document.createElement("div"); e.className = "k"; e.textContent = t; rotuloCaixa(e); return e.classList.contains("kq") ? "=" : [].map.call(e.childNodes, n => n.nodeType === 3 ? n.nodeValue.toUpperCase() : "[" + n.textContent + "]").join(""); };

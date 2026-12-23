@@ -178,11 +178,11 @@ const simularSistema=()=>{
   });
 };
 caso("compartilhar","privacidade com uma ficha preenchida",{w:390,h:780,cor:"dark",iniciar:simularSistema,sufixo:"?origem=TESTE-PRIVADO"},async(p,ok,igual)=>{
-  ok(await p.isVisible("#compartilhar"),"atalho ausente");
+  ok(await p.isVisible("#compartilharApp"),"atalho ausente");
   await p.fill("#peso","27,83");await p.fill("#idade","9");
   await p.click("#modoFicha");await p.fill("#f-subj","FICHA-APENAS-NESTA-ABA");
   const antes=await estado(p);
-  await p.click("#compartilhar");await aberto(p);
+  await p.click("#compartilharApp");await aberto(p);
   igual(new URL(p.url()).hash,"#compartilhar");
   igual(await p.inputValue("#linkPublico"),publico);
   igual(await p.evaluate(()=>window.saidas),[],"não contatar ninguém automaticamente");
@@ -208,7 +208,7 @@ caso("compartilhar","privacidade com uma ficha preenchida",{w:390,h:780,cor:"dar
   igual(link,publico+"guia-rapido.pdf","destino do guia");
   await dimensoes(p,igual);await p.click("#fecharCentral");await fechado(p);
   igual(await estado(p),antes,"ficha alterada");
-  igual(await p.evaluate(()=>document.activeElement.id),"compartilhar");
+  igual(await p.evaluate(()=>document.activeElement.id),"compartilharApp");
 });
 caso("compartilhar","acesso por link, dispositivo sem APIs",{w:320,h:568,sufixo:"#compartilhar",iniciar:()=>{
   for(const n of ["share","canShare","clipboard"])Object.defineProperty(navigator,n,{value:undefined});
@@ -232,8 +232,8 @@ caso("compartilhar","cancelamento e permissão negada",{w:1200,iniciar:()=>{
     clipboard:{value:{writeText:async()=>{throw new DOMException("teste","NotAllowedError")}}}
   });
 }},async(p,ok,igual)=>{
-  ok(await p.isVisible("#compartilhar"),"atalho");
-  await p.click("#compartilhar");await p.click("#compartilharSistema");
+  ok(await p.isVisible("#compartilharApp"),"atalho");
+  await p.click("#compartilharApp");await p.click("#compartilharSistema");
   ok(/cancelado/i.test(await p.innerText("#estadoCompartilhar")),"cancelamento");
   await p.click("#compartilharSistema");
   ok(/copi|outra opção/i.test(await p.innerText("#estadoCompartilhar")),"rejeição do sistema");
@@ -254,9 +254,147 @@ caso("compartilhar","prévia pública e cópia sem Web Share compatível",{w:360
   igual(meta["og:image"],publico+"compartilhar.png");
   igual(meta["og:title"],"Dose e Conduta");
   ok(meta["og:description"].includes("plantão"),"descrição da prévia");
-  await p.click("#compartilhar");ok(!await p.isVisible("#compartilharSistema"),"conteúdo não aceito");
+  await p.click("#compartilharApp");ok(!await p.isVisible("#compartilharSistema"),"conteúdo não aceito");
   await p.click("#copiarLink");igual(await p.evaluate(()=>window.teste),[publico]);
   igual(await p.innerText("#estadoCompartilhar"),"Link copiado.");
   await dimensoes(p,igual);
+});
+for(const [w,h,cor] of [[320,568,"light"],[430,865,"dark"],[1366,800,"light"]]){
+  caso("ajuda","acesso direto com busca em "+w,{w,h,cor,sufixo:"#ajuda"},async(p,ok,igual)=>{
+    ok(await p.isVisible("#central[open][data-pagina=ajuda]"),"página por link direto");
+    igual(await p.title(),"Como usar · Dose e Conduta");
+    ok(!await p.isVisible("#boasVindas"),"convite duplicado");
+    const principal=await p.locator("#central").boundingBox();
+    ok(principal.width>=w-2 && principal.height>=h-2,"página não ocupa a tela");
+    const texto=await p.textContent("#central");
+    for(const item of ["Pediatria","Adulto","kg","meses","Escalas","Novo","Fontes e critérios da dose",
+        "+ Conduta","+ Receita","offline","Fixados","tema","510","23/12/2026","validação clínica independente","privacidade"]){
+      ok(texto.toLowerCase().includes(item.toLowerCase()),"tópico "+item);
+    }
+    const versao=await p.getAttribute('meta[name=version]',"content");
+    ok(texto.includes(versao) && !versao.endsWith("23-r2"),"versão não atualizada");
+    igual(await p.getAttribute("#revisoesAjuda","href"),await p.getAttribute('footer a[href*="REVISAO.md"]',"href"));
+    igual(await p.getAttribute("#contatoAjuda","href"),await p.getAttribute("#contato","href"));
+    igual(await p.getAttribute("#guiaRapido","href"),publico+"guia-rapido.pdf");
+    const qtd=await p.locator("#topicosAjuda details").count();
+    ok(qtd>=8,"poucos tópicos");
+    await dimensoes(p,igual);
+    const filtro=p.locator("#buscarAjuda");
+    await filtro.fill("DILUICAO");
+    ok(await p.locator("#limparAjuda").evaluate(b=>{
+      const r=document.createRange();r.selectNodeContents(b);return r.getClientRects().length===1;
+    }),"botão Limpar quebrou a palavra");
+    const achados=await p.locator("#topicosAjuda details:visible").count();
+    ok(achados>0&&achados<qtd,"pesquisa sem acentos");
+    ok(/diluição/i.test(await p.innerText("#topicosAjuda")),"resposta escondida");
+    await filtro.fill("ALGO-INEXISTENTE-EM-AJUDA");
+    ok(await p.isVisible("#ajudaVazia"),"busca vazia");
+    igual(await p.locator("#topicosAjuda details:visible").count(),0);
+    await p.click("#limparAjuda");igual(await filtro.inputValue(),"");
+    igual(await p.locator("#topicosAjuda details:visible").count(),qtd);
+    await p.evaluate(()=>{for(const t of document.querySelectorAll("#topicosAjuda details")) t.open=true;});
+    await dimensoes(p,igual);
+    await p.click("#fecharCentral");await fechado(p);
+    igual(new URL(p.url()).hash,"");igual(await p.title(),"Dose e Conduta");
+    ok(!/ALGO-INEXISTENTE/.test(await p.evaluate(()=>JSON.stringify([history.state,localStorage,sessionStorage]))),"busca persistida");
+    await p.click("#modoAdu");await p.click("#modoEsc");
+    await p.goBack();await p.waitForFunction(()=>modoApp==="adu");
+  });
+}
+caso("ajuda","gesto Voltar e retorno do compartilhamento",{w:375,h:667,cor:"dark"},async(p,ok,igual)=>{
+  await p.fill("#peso","22,75");await p.fill("#idade","60");await p.selectOption("#idadeUn","m");
+  await p.fill("#busca","dipirona");
+  await p.locator("#lista button:visible").filter({hasText:"Dipirona oral"}).first().click();
+  await p.locator("#det select").first().selectOption({index:1});
+  const antes=await estado(p);
+  await p.click("#comoUsar");
+  ok(await p.isVisible("#buscarAjuda"),"ajuda pela página atual");
+  await p.fill("#buscarAjuda","FICHA");const qtd=await p.locator("#topicosAjuda details:visible").count();
+  await p.click("#compartilharAjuda");
+  igual(new URL(p.url()).hash,"#compartilhar");
+  await p.click("#fecharCentral");
+  await p.locator("#buscarAjuda").waitFor();igual(await p.inputValue("#buscarAjuda"),"FICHA","perdeu a pesquisa de ajuda");
+  igual(await p.evaluate(()=>document.activeElement.id),"compartilharAjuda","foco ao sair do compartilhamento");
+  await p.click("#abrirTutorial");await p.click("#avancarTutorial");
+  await p.goBack();await p.locator("#buscarAjuda").waitFor();
+  igual(await p.inputValue("#buscarAjuda"),"FICHA");
+  igual(await p.locator("#topicosAjuda details:visible").count(),qtd);
+  await p.goBack();await fechado(p);
+  igual(await estado(p),antes,"alterou o cartão original");
+  await p.goBack();await p.waitForFunction(()=>!document.querySelector("#det"));
+  igual(await p.inputValue("#busca"),"dipirona","retorno à lista");
+});
+caso("ajuda","teclado e tamanhos de toque",{w:320,h:568},async(p,ok,igual)=>{
+  await p.click("#irDireto");await p.focus("#comoUsar");await p.keyboard.press("Enter");
+  ok(await p.isVisible("#buscarAjuda"),"ajuda pelo teclado");
+  await p.keyboard.press("/");ok(await p.evaluate(()=>!!document.activeElement.closest("#central")),"atalho fora da ajuda");
+  await p.focus("#buscarAjuda");await p.keyboard.type("offline");igual(await p.inputValue("#buscarAjuda"),"offline");
+  for(let i=0;i<10;i++){
+    await p.keyboard.press("Tab");
+    ok(await p.evaluate(()=>!!document.activeElement.closest("#central")||document.activeElement===document.body),"foco saiu para o atendimento");
+  }
+  const pequenos=await p.evaluate(()=>[...document.querySelectorAll("#central button,#central .btn,#central summary,#atalhosAjuda button")]
+    .filter(n=>n.offsetHeight && n.offsetHeight<44).map(n=>[n.textContent.trim(),n.offsetHeight]));
+  igual(pequenos,[],"alvo pequeno");
+  await p.focus("#buscarAjuda");await p.keyboard.press("Escape");
+  ok(await p.isVisible("#buscarAjuda"),"o primeiro Esc fecha sem limpar a busca");
+  igual(await p.inputValue("#buscarAjuda"),"","Esc da pesquisa");
+  await p.keyboard.press("Escape");await fechado(p);igual(await p.evaluate(()=>document.activeElement.id),"comoUsar");
+  await p.keyboard.press("/");igual(await p.evaluate(()=>document.activeElement.id),"busca");
+});
+caso("ajuda","links internos e externos na cópia local",{w:1024,h:740},async(p,ok,igual)=>{
+  if(!url.startsWith("file:"))return;
+  await p.context().setOffline(true);
+  await p.click("#comoUsar");ok(await p.isVisible("#buscarAjuda"),"ajuda offline");
+  ok(/conexão|internet/i.test(await p.innerText("#central")),"limites offline");
+  await p.click("#abrirTutorial");await p.click("#avancarTutorial");
+  await p.click("#pularTutorial");await p.locator("#buscarAjuda").waitFor();
+  await p.click("#fecharCentral");await fechado(p);
+  await p.fill("#peso","20");igual(await p.inputValue("#peso"),"20");
+});
+caso("ajuda","tela larga sem deslocar o alerta de peso",{w:1024,h:720},async(p,ok,igual)=>{
+  await p.click("#irDireto");
+  const y=await p.evaluate(()=>[$("alertas").firstElementChild,$("atalhosAjuda")].map(e=>e.getBoundingClientRect().top));
+  ok(Math.abs(y[0]-y[1])<3,"espaço entre os atalhos e o alerta");
+  await p.fill("#peso","188");
+  ok(await p.isVisible("#alertas .alert.danger"),"alerta encoberto");
+  await dimensoes(p,igual);
+});
+caso("ajuda","paisagem com apenas 320 px de altura",{w:740,h:320,cor:"dark"},async(p,ok,igual)=>{
+  await p.click("#compartilharApp");await p.click("#abrirQR");
+  const noQuadro=await p.evaluate(()=>{
+    const c=$("conteudoCentral").getBoundingClientRect(),q=$("qrSite").getBoundingClientRect();
+    return q.top>=c.top && q.bottom<=c.bottom && q.width>=148;
+  });
+  ok(noQuadro,"QR não cabe inteiro na área visível");
+  await p.click("#fecharCentral");await fechado(p);
+  await p.click("#comoUsar");await p.click("#abrirTutorial");
+  const fim=await p.locator("#avancarTutorial").boundingBox();
+  ok(fim.y+fim.height<=320,"botão fora da tela");
+  await p.click('[data-acao="adu"]');await p.click("#avancarTutorial");
+  igual(await p.textContent("#passoAtual"),"Passo 2 de 8");
+});
+caso("ajuda","sem acesso de escrita no histórico",{w:390,iniciar:()=>{
+  history.pushState=()=>{throw new DOMException("não permitido","SecurityError")};
+}},async(p,ok,igual)=>{
+  await p.fill("#peso","20");await p.click("#comoUsar");await p.fill("#buscarAjuda","offline");
+  await p.click("#abrirTutorial");await p.click("#pularTutorial");
+  ok(await p.isVisible("#buscarAjuda"),"não voltou à ajuda sem histórico");
+  igual(await p.inputValue("#buscarAjuda"),"offline");
+  await p.click("#fecharCentral");await fechado(p);
+  igual(await p.inputValue("#peso"),"20");
+});
+caso("entrada","convite sem chamar teclado e acesso por fragmento na mesma aba",{w:390,h:780},async(p,ok,igual)=>{
+  await p.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve()))));
+  ok(!await p.evaluate(()=>/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)),"campo tomou foco antes da escolha");
+  for(const hash of ["tutorial","ajuda","compartilhar"]){
+    await p.goto(url+"#"+hash,{timeout:20000});
+    await p.waitForFunction(id=>document.querySelector("#central")?.dataset.pagina===id,hash);
+    igual(await p.evaluate(()=>document.activeElement.id),"tituloCentral","foco no link "+hash);
+  }
+});
+caso("entrada","foco ao entrar pelo link de compartilhamento",{w:1024,h:768,sufixo:"#compartilhar"},async(p,ok,igual)=>{
+  await p.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve()))));
+  igual(await p.evaluate(()=>document.activeElement.id),"tituloCentral","âncora sob o painel");
 });
 rodar().catch(e=>{console.error(e.message);process.exitCode=1;});
