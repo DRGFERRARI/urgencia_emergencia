@@ -85,7 +85,8 @@ grupo("catalogo",()=>{
           verificar(!ls.length&&![...card.querySelectorAll("button:enabled")].some(b=>/^\+ (Receita|Conduta)$/.test(b.textContent)),nome+" sem automatismo",ls);
           semSaida++;
         }
-        if(m.escolhaRx && m.rx?.nome) {
+        if(m.somenteReferencia)verificar(!card.querySelector(".acoes2 select"),nome+" sem seletores de receita para consulta");
+        if(!m.somenteReferencia && m.escolhaRx && m.rx?.nome) {
           const op=letra==="P"?m.rx.alvos:m.rx.opc;
           const s=card.querySelector('select[aria-label="Dose na receita"],select[aria-label="Opção da receita"]');
           verificar(op?.length>0 && s?.value==="-1" && !!motivoReceita(m,letra==="P",w,i,ch),nome+" exige escolha",m.nome);
@@ -95,8 +96,9 @@ grupo("catalogo",()=>{
       });
     });
   }
+  verificar(TOPICOS.every(t=>!/\bUI?\b/.test(t.join(" "))),"unidades por extenso nos atalhos");
   verificar(TOPICOS.length===13&&TOPICOS.every(t=>FONTES_TOPICOS[t[0]]?.every(k=>!!FONTES_CLINICAS[k])),"fontes dos atalhos");
-  verificar(aps===733&&codigos.size===510&&refs===17&&confirmacao>180,"cobertura",[aps,codigos.size,refs,confirmacao]);
+  verificar(aps===733&&codigos.size===510&&refs===17&&semSaida===31&&confirmacao===195,"cobertura",[aps,codigos.size,refs,confirmacao]);
   resultadoClinico.totais={cartoes:codigos.size,aps,urls:fontes.size,semSaida,confirmacao};
 });
 grupo("cad",()=>{
@@ -270,6 +272,53 @@ grupo("duplicidade",()=>{
   verificar(excecoes===2&&pares>80,"cobertura de duplas",[pares,excecoes]);
   resultadoClinico.totais={pares,excecoes,restricoes:paresEvitarRx.length};
 });
+grupo("enoxaparina",()=>{
+  // Tabela do fabricante, comprimida por indicação e fase.
+  // Matrizes por célula [dose por kg, intervalo em horas, teto da dose SC, bólus IV].
+  const base=[1,12,Infinity,false], insuf=[1,24,Infinity,false], reduzida=[.75,12,Infinity,false];
+  const tabelas={
+    jovem:{ok:[[1,12,100,true],[1,12,100,false],base],ir:[[1,24,100,true],insuf,insuf]},
+    idoso:{ok:[[.75,12,75,false],[.75,12,75,false],reduzida],ir:[[1,24,100,false],insuf,insuf]}
+  };
+  const cenarios=[['iam','inicio'],['iam','segunda'],['iam','depois'],['tev'],['sca'],['prof']];
+  let bloqueios=0,feitas=0;
+  for(const idade of [216,899,900,901,1140])for(const peso of [30,44.9,57,77.5,99.9,100,100.1,120,150,150.1]){
+    casoClinico("adu",peso,idade);
+    if(idade===1140){
+      verificar(!linhasPS(apresentacao("A038"),peso).length,"entrada de mês com quatro dígitos");
+      $("idadeUn").value="a";$("idade").value="95";render();
+    }
+    verificar(contextoPaciente().i===idade,"conversão de idade "+idade);
+    cenarios.forEach(([indicacao,fase],idx)=>{
+      const prof=indicacao==="prof",m=apresentacao(prof?"A246":"A038");
+      for(const rim of ["ok","ir","rever",""]){
+        const titulo=[indicacao,fase,idade,peso,rim].join("-");
+        Object.assign(opcoesEnox(m),{indicacao,rim,fase,paciente:idPacienteRenal()});
+        const x=esquemaEnox(m,peso),ls=linhasPS(m,peso);
+        if(peso>150||rim==="rever"||!rim){
+          verificar(x.erro&&!ls.length,titulo+" revisão individual",x);
+          bloqueios++;continue;
+        }
+        const [fator,intervalo,teto,bolus]=indicacao==="iam"?
+           tabelas[idade<900?"jovem":"idoso"][rim][idx]:rim==="ir"?insuf:base;
+        const dose=prof?(rim==="ir"?20:40):Math.min(fator*peso,teto);
+        const valor=numeroBR((x.doseTxt||"").replace(" mg SC",""));
+        verificar(Math.abs(valor-dose)<1e-5&&ls.length===1&&ls[0]===x.linha?.toLocaleUpperCase("pt-BR"),titulo+" SC e Ficha",x);
+        verificar((intervalo===24||prof)?/1 vez ao dia/.test(x.linha):/12\/12 h/.test(x.linha),titulo+" intervalo",x);
+        verificar(/30 mg IV/.test(x.linha)===bolus,titulo+" bólus único",x);
+        feitas++;
+      }
+    });
+    const m=apresentacao("A038");
+    Object.assign(opcoesEnox(m),{indicacao:"iam",fase:"",rim:"ok",paciente:idPacienteRenal()});
+    verificar(!linhasPS(m,peso).length,"sem fase "+peso);
+  }
+  for(const [c,t] of [["A038",/bolus|bólus/],["A246",/anticorpos circulantes/]]){
+    const m=apresentacao(c);verificar(t.test(m.obs),c+" ressalva",m.obs);
+    verificar(REVISAO_DA_DOSE[chave(m)][2].some(r=>/Clexane.*2025/.test(FONTES_CLINICAS[r][0])),c+" edição de referência");
+  }
+  resultadoClinico.totais={feitas,bloqueios};
+});
 grupo("transicao",()=>{
   for(const [codigo,kgFinal,primeiroAcima,mesFinal,ap] of [
     ["P023",49.99,50,155,0],["P023",49.99,50,155,2],
@@ -395,6 +444,45 @@ grupo("insulina",()=>{
   verificar(!linhasPS(m,78,0).length&&!correcaoSC.conf,"reaproveitou verificação após mudança do caso");
   limparPaciente();
   verificar(!Object.keys(correcaoSC).length,"novo caso herdou insulina");
+});
+grupo("liquidos",()=>{
+  // Ensaio de consistência. Recalcular a massa a partir do volume que vai ao
+  // texto final, incluindo troca de concentração, alvo, duração e peso decimal.
+  // Os limites abaixo são os do catálogo. O ensaio não define doses clínicas.
+  const faixas=[[1,3,8],[5,4,12],[11,5,15],[23,7,18],[36,8,23],[65,9,35],[75,12,40],[95,16,55],[130,20,61],[146,25,75],[201,30,115]];
+  selecionarPerfil("ped");trocarModo("ped");
+  let geradas=0,suspensas=0;
+  const aps=new Set();
+  for(const m0 of MEDS){
+    for(const k of (m0.aps||[m0]).keys()){
+      apSel[chave(m0)]=k;
+      const o=efetivo(m0,k);
+      if(!o.rx?.nome||o.somenteReferencia||o.mg||o.rx.gotas||o.rx.txt||o.min==null||!o.conc||o.ajusteInicio)continue;
+      for(const h of (o.rx.durs||[null]).keys()){
+        durSel[m0.nome]=h;
+        for(const b of (o.rx.alvos||[null]).keys()){
+          alvoSel[m0.nome]=b;
+          const m=efetivo(m0,k);
+          for(const [i,w1,w2] of faixas){
+            for(let wi=10*w1;wi<10*w2;wi+=7){
+              const w=wi/10;
+              if(restricaoPaciente(m,true,w,i))continue;
+              const t=itemReceita(m,w,i).texto;
+              if(t.startsWith("[")){suspensas++;continue;}
+              const v=t.match(/\bdar (\d+(?:,\d+)?) mL/i),massa=v?numeroBR(v[1])*m.conc:NaN;
+              const f=faixaDose(m,w,i),alvo=doseAlvo(m,w,f,i);
+              verificar(massa>0 && massa<=Math.min(f.b,tetoAlvo(m,i))+1e-8&&
+                (!m.oralAtb||Math.abs(massa-alvo)<=.05*alvo+1e-8),
+                m.nome+" · massa do volume na receita",[k,h,b,w,i,massa,alvo,f.b,t]);
+              geradas++;aps.add(chave(m0)+"/"+k);
+            }
+          }
+        }
+      }
+    }
+  }
+  verificar(geradas>39000&&suspensas>1000,"cobertura dos volumes",[geradas,suspensas]);
+  resultadoClinico.totais={apresentacoes:aps.size,geradas,suspensas};
 });
 grupo("gotejadores",()=>{
   casoClinico("adu",70,480);
@@ -550,5 +638,42 @@ grupo("vazao",()=>{
   }));
   verificar(estado.adulto>1000&&estado.ped>1500&&estado.precisao>100,"cobertura de infusões",estado);
   resultadoClinico.totais=estado;
+});
+grupo("volumes",()=>{
+  const casos=[
+    ["P055",0,12.5,36,/15,625 MG \(5,2083 ML DA AMPOLA DL 3 MG\/ML COM PIRIDOXINA 5 MG\/ML\) IV.*10 ML.*2 MIN/,true],
+    ["P055",0,24,72,/30 MG \(10 ML DA AMPOLA DL 3 MG\/ML COM PIRIDOXINA 5 MG\/ML\) IV/,false],
+    ["P087",0,3.5,2,/0,035 MG \(0,035 ML.*1 MG\/ML\) IM.*SEM DILUIR.*GRADUAÇÃO/,true],
+    ["P088",0,3.5,2,/0,035 MG \(0,35 ML.*0,1 MG\/ML\) IV/,false],
+    ["P097",0,7,10,/0,2333 ML/,true],
+    ["A035",0,70,540,/DIMENIDRINATO 30 MG.*DL.*3 MG\/ML.*10 ML.*EV.*2 MIN/,false],
+    ["A122",1,70,540,/DIMENIDRINATO 50 MG.*PIRIDOXINA 50 MG.*1 ML.*IM PROFUNDA/,false],
+    ["A122",0,70,540,/DIMENIDRINATO 50 MG.*PIRIDOXINA 10 MG.*VO/,false],
+    ["A024",0,45.2,396,/6,78 ML/,false],
+    ["A024",1,45.2,396,/0,904 ML|1,356 ML/,true]
+  ];
+  for(const [cod,ap,w,i,reg,atencao] of casos){
+    const ped=cod.startsWith("P"),modo=ped?"ped":"adu";
+    casoClinico(modo,w,i);
+    const m=apresentacao(cod,ap);
+    const ls=ped?linhasPSped(m,w,i):linhasPS(m,w,ap),l=ls[0]||"";
+    verificar(reg.test(l),cod+" linha",l);
+    verificar(atencao===/VOLUME TEÓRICO|GRADUAÇÃO/.test(l),cod+" preparo",l);
+    if(l){
+      const o=origemPlano(m,modo,ap,l);
+      verificar(addConduta(l,o)&&!validarPlano(o)&&ficha.cd===l,cod+" preservação da linha",ficha.cd);
+    }
+    if(ped){
+      const card=cartao(MEDS[Number(cod.slice(1))-1],w,i,true);
+      verificar(!!card.querySelector(".medidaInjetavel")===atencao,cod+" sinalização",card.querySelector(".res")?.textContent);
+    }
+  }
+  for(const [via,t,resultado] of [
+    ["IV","0,04 mL",true],["IV","2,315 mL",true],["IM","2,315 – 5 mL",true],["SC","0,09 mL",true],["IV","100,05 mL",false],
+    ["IV","0,05 mg/kg/min = 0,045 mL/h",false],["IV","0,0123 mL/kg",false],["VO","0,045 mL",false],["IV","0,1 mL",false],
+    ["IV","0,034 mg (0,34 mL da solução a 0,1 mg/mL)",false]
+  ]){
+    verificar(!!volumeAConferir({via},t)===resultado,"unidades "+via,t);
+  }
 });
 executar();
