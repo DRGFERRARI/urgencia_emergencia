@@ -1004,32 +1004,34 @@ const MEDS = [
     soIM: 12, dipIV: true, pisoBula: w => w >= 9 && w < 16 ? 100 : 0,
     obs: "Via IV só a partir de 1 ano e de 9 kg; em menor de 1 ano ou de 5 a 8 kg, apenas IM. De 5 a 8 kg, no máximo 0,2 mL (100 mg) por dose. Não usar em < 3 meses ou < 5 kg. IV lento (≤ 1 mL/min), diluído; risco de hipotensão. Teto por faixa de peso da bula. IM sem diluir. IV a 50 mg/mL com SF 0,9%, administrar de imediato. Velocidade máxima de 500 mg/min, com monitorização. Não usar por via parenteral em hipotensão ou instabilidade hemodinâmica. Na prescrição os extremos são ajustados para dentro da faixa em passos de 0,01 mL. Usar seringa com graduação adequada.",
     fonte: "SBP, Febre aguda em pediatria (2025). Bula Novalgina injetável. Manual de injetáveis SES-DF 2025." },
-  { cat: "Analgésicos", nome: "Paracetamol", via: "VO", unid: true,
-    modo: "dose", min: 10, max: 15, teto: (w, i) => adol(i) ? 1000 : 467, tetoIdade: true,
-    freq: "4/4 a 6/6 h (máx. 5 doses/dia, sem passar de 4 g/dia)",
-    obs: "Máx. 75 mg/kg/dia, sem passar de 4 g/dia. Em < 12 anos o teto de bula é 35 gotas por dose; a partir de 12 anos o app limita as gotas a 55 por dose (há bula mais nova que admite 70). Existem três concentrações líquidas (200, 100 e 32 mg/mL): cite sempre a concentração na receita. Em < 2 anos ou < 11 kg a bula pede orientação médica.",
-    fonte: "Bula Tylenol gotas (cópia em agregador); RENAME 2024.",
-    nv: "Tabelas das suspensões de 100 e 32 mg/mL e gotas/mL dos genéricos.",
-    rx: { alvo: 12.5, int: "de 6 em 6 horas, se dor ou febre" },
+  { cat: "Analgésicos", nome: "Paracetamol", exigirIdade: true, oralAtb: true, estrita: true, precisa: true, via: "VO", unid: true,
+    modo: "dose", min: 10, max: 15, teto: () => 1000, tetoIdade: true,
+    freq: "Bula, 4/4 a 6/6 h. No modelo, 6/6 h se necessário, até 4 doses em 24 h",
+    obs: "10–15 mg/kg por dose. Não exceder 5 doses, 75 mg/kg ou 4 g em 24 h, respeitar sempre o menor limite. Na receita, até 4 doses. Não somar outras apresentações. Em menores de 2 anos ou abaixo de 11 kg, somente com orientação médica. Neonatos fora deste cálculo. Abaixo de 12 anos, 1 gota/kg até 35 gotas do Tylenol de 200 mg/mL, arredondando sem exceder a faixa superior por kg. A partir de 12 anos, usar só se compatível com 40–70 gotas por tomada e até 280 gotas/dia. O número de gotas por mL varia entre frascos. Agitar as suspensões. Tabela de 100 mg/mL de 3 a 20 kg em passos de 0,1 mL. A de 32 mg/mL abrange 11–43 kg por faixas. Confirmar a graduação do dosador. Fora dos pesos tabelados, conferir outra apresentação. Comprimidos apenas inteiros na faixa por kg.",
+    fonte: "Tylenol gotas, suspensões e comprimidos. Alerta da Anvisa. SBP, 2025.",
+
+    rx: { alvo: 12.5, int: "de 6 em 6 horas, se dor ou febre, no máximo 4 doses em 24 horas. Não associar outro produto com paracetamol" },
     aps: [
-      { rot: "Gotas 200 mg/mL (≈ 15 gotas/mL)", conc: 200, gotas: 15, teto: (w, i) => adol(i) ? 55 * 200 / 15 : 467, rx: { nome: "Paracetamol 200 mg/mL, solução oral (gotas)", gotas: true, alvo: 200 / 15 } },
-      { rot: "Suspensão “bebê” 100 mg/mL (com seringa)", conc: 100, rx: { nome: "Paracetamol 100 mg/mL, suspensão oral" } },
-      { rot: "Suspensão “criança” 32 mg/mL", conc: 32, rx: { nome: "Paracetamol 32 mg/mL, suspensão oral" } },
-      { rot: "Comprimido 500 mg (≥ 12 anos)", forma: "comprimido", mg: 500, idadeMin: 144, adulto: [2, 50], rx: { nome: "Paracetamol 500 mg, comprimido" } },
-      { rot: "Comprimido 750 mg (≥ 12 anos)", forma: "comprimido", mg: 750, idadeMin: 144, adulto: [1, 50], rx: { nome: "Paracetamol 750 mg, comprimido" } },
+      { rot: "Gotas 200 mg/mL · 14–16 gotas/mL", conc: 200, fn: faixaParacetamol,
+        psOral:(w,i)=>{const p=gotasParacetamol(w,i);return p?["Paracetamol "+p.texto+" VO. Não gotejar direto na boca. Conferir doses anteriores"]:[];},
+        rx: { nome: "Paracetamol 200 mg/mL, solução oral com 14–16 gotas/mL", txt:(w,i)=>{const p=gotasParacetamol(w,i);return p?"Dar "+p.g+" gotas por via oral de 6 em 6 horas se dor ou febre, até 4 doses em 24 horas. Só usar o frasco de 14 a 16 gotas por mL. Pingar em uma colher, nunca diretamente na boca. Não combinar com outro produto com paracetamol.":"[conferir outra apresentação para este peso e idade]";} } },
+      { rot: "Suspensão “bebê” 100 mg/mL (com seringa)", conc: 100, pesoMax: 20, psSol: "da suspensão de 100 mg/mL", fixaFaixa:w=>paracetamolSuspensao(w,100), rx: { nome: "Paracetamol 100 mg/mL, suspensão oral com seringa dosadora", int: "de 6 em 6 horas se dor ou febre, até 4 doses em 24 horas. Agitar antes de usar e medir com seringa oral em mL. Não combinar com outro paracetamol" } },
+      { rot: "Suspensão “criança” 32 mg/mL", conc: 32, pesoMin: 3, pesoMax: 43, psSol: "da suspensão de 32 mg/mL", fixaFaixa:w=>paracetamolSuspensao(w,32), rx: { nome: "Paracetamol 32 mg/mL, suspensão oral com dosador", int: "de 6 em 6 horas se dor ou febre, até 4 doses em 24 horas. Agitar antes de usar e medir com dosador em mL. Não combinar com outro paracetamol" } },
+      { rot: "Comprimido 500 mg (≥ 12 anos)", forma: "comprimido", mg: 500, idadeMin: 144, rx: { nome: "Paracetamol 500 mg, comprimido" } },
+      { rot: "Comprimido 750 mg (≥ 12 anos)", forma: "comprimido", mg: 750, idadeMin: 144, rx: { nome: "Paracetamol 750 mg, comprimido" } },
     ] },
-  { cat: "Analgésicos", nome: "Ibuprofeno", via: "VO", unid: true,
-    modo: "dose", min: 5, max: 10, teto: (w, i) => adol(i) ? 400 : 200, tetoIdade: true, freq: "6/6 a 8/8 h", idadeMin: 6,
-    obs: "Em < 12 anos: máx. 200 mg por dose e 800 mg por dia (bula). Evitar na suspeita de dengue, na desidratação, na doença renal e no sangramento. Existe também frasco de gotas a 200 mg/mL (adulto): não confundir.",
-    fonte: "Bula Alivium (cópia em agregador); RENAME 2024.",
-    nv: "Posologia pediátrica dos comprimidos.",
-    rx: { alvo: 10, int: "de 8 em 8 horas, se dor ou febre, após alimentação" },
+  { cat: "Analgésicos", nome: "Ibuprofeno", pesoMin: 5, exigirIdade: true, inteiras: true, precisa: true, oralAtb: true, estrita: true, via: "VO", unid: true,
+    modo: "dose", min: 5, max: 10, teto: () => 200, tetoIdade: true, freq: "6/6 a 8/8 h. No modelo, 8/8 h se necessário, até 3 doses em 24 h", idadeMin: 6,
+    obs: "A partir de 6 meses, 5–10 mg/kg/dose até 40 mg/kg/dia. A SBP orienta acima de 5 kg e a tabela do Alivium começa em 5 kg. Conferir esse limite com pediatria. Agitar, sem diluir. Gotas de 50 ou 100 mg/mL com 10 gotas/mL, respectivamente 5 ou 10 mg por gota. Limite pediátrico de 200 mg por dose e 800 mg/dia nas gotas. Na suspensão de 30 mg/mL, máximo de 7 mL por dose (210 mg). O modelo respeita o teto em mg/kg da SBP mesmo quando a tabela da marca arredonda para cima. Usar seringa compatível. Para o comprimido de 200 mg respeitar também o limite de 1.200 mg/dia. Evitar na suspeita de dengue, desidratação, doença renal ou sangramento. Não confundir com o frasco concentrado de 200 mg/mL.",
+    fonte: "Alivium, Advil 200 mg, Ibufran 300 mg. SBP, 2025.",
+
+    rx: { alvo: 10, int: "de 8 em 8 horas se dor ou febre, após alimentação. Máximo de 3 doses em 24 horas. Não combinar com outro anti-inflamatório" },
     aps: [
-      { rot: "Gotas 50 mg/mL (10 gotas/mL; 5 mg/gota)", conc: 50, gotas: 10, rx: { nome: "Ibuprofeno 50 mg/mL, suspensão oral (gotas)", gotas: true } },
-      { rot: "Gotas 100 mg/mL (10 gotas/mL; 10 mg/gota)", conc: 100, gotas: 10, rx: { nome: "Ibuprofeno 100 mg/mL, suspensão oral (gotas)", gotas: true } },
-      { rot: "Suspensão 30 mg/mL (com seringa)", conc: 30, rx: { nome: "Ibuprofeno 30 mg/mL, suspensão oral" } },
-      { rot: "Comprimido 200 mg (≥ 12 anos)", forma: "comprimido", mg: 200, idadeMin: 144, rx: { nome: "Ibuprofeno 200 mg, comprimido" } },
-      { rot: "Comprimido 300 mg (≥ 12 anos)", forma: "comprimido", mg: 300, idadeMin: 144, adulto: [1, 40], rx: { nome: "Ibuprofeno 300 mg, comprimido" } },
+      { rot: "Gotas 50 mg/mL (10 gotas/mL; 5 mg/gota)", conc: 50, gotas: 10, rx: { nome: "Ibuprofeno 50 mg/mL, suspensão oral (10 gotas/mL)", gotas: true, int: "de 8 em 8 horas se dor ou febre, após alimentação. Agitar o frasco antes de usar. Máximo de 3 doses em 24 horas. Não combinar com outro anti-inflamatório" } },
+      { rot: "Gotas 100 mg/mL (10 gotas/mL; 10 mg/gota)", conc: 100, gotas: 10, rx: { nome: "Ibuprofeno 100 mg/mL, suspensão oral (10 gotas/mL)", gotas: true, int: "de 8 em 8 horas se dor ou febre, após alimentação. Agitar o frasco antes de usar. Máximo de 3 doses em 24 horas. Não combinar com outro anti-inflamatório" } },
+      { rot: "Suspensão 30 mg/mL (com seringa)", conc: 30, teto:()=>210, passoMg: 3, psSol: "da suspensão de 30 mg/mL", rx: { nome: "Ibuprofeno 30 mg/mL, suspensão oral com seringa graduada em mL", int: "de 8 em 8 horas se dor ou febre, após alimentação. Agitar e medir com seringa oral em mL. Máximo de 3 doses em 24 horas. Não combinar com outro anti-inflamatório" } },
+      { rot: "Comprimido 200 mg (≥ 12 anos)", forma: "comprimido", mg: 200, idadeMin: 144, teto:()=>400, freq: "8/8 h se necessário, no máximo 3 doses ou 1.200 mg em 24 h, o menor limite", rx: { nome: "Ibuprofeno 200 mg, comprimido" } },
+      { rot: "Comprimido 300 mg · referência de uso adulto", forma: "comprimido", mg: 300, idadeMin: 144, somenteReferencia: "A bula de Ibufran 300 mg consultada é de uso adulto. Escolher uma apresentação pediátrica.", rx: { nome: "Ibuprofeno 300 mg, comprimido" } },
     ] },
   { cat: "Analgésicos", nome: "Morfina", somenteReferencia: "Morfina IV pediátrica · referência do RCH. Dimorf é contraindicado em menores de 18 anos na bula brasileira. Sem linha automática. Conferir produto e protocolo pediátrico.", precisa: true, via: "IV",
     modo: "dose", min: 0.05, max: 0.1, conc: 1, maxDose: 5, teto: (w, i) => i != null && i <= 12 ? 0.05 * w : Infinity,
@@ -1361,46 +1363,38 @@ const MEDS = [
      },
 
   /* ---------- Anti-histamínicos ---------- */
-  { cat: "Anti-histamínicos", nome: "Dexclorfeniramina", via: "VO", idadeMin: 24,
-    fn: (w, i, m) => {
-      const fx = [["2–6 anos", 0.5], ["6–12 anos", 1], ["> 12 anos", 2]];
-      const txt = mg => m.mg ? (mg === 2 ? "1 comprimido (2 mg)" : mg === 1 ? "meio comprimido (1 mg)" : "usar a solução (0,5 mg)") : fmt(mg / m.conc) + " mL (" + fmt(mg) + " mg)";
-      if (i == null) return fx.map(f => [f[0], txt(f[1])]).concat([["Frequência", "8/8 h"]]);
-      const mg = i < 72 ? 0.5 : i < 144 ? 1 : 2;
-      return [["Dose", txt(mg)], ["Frequência", "8/8 h"]];
+  { cat: "Anti-histamínicos", nome: "Dexclorfeniramina", exigirIdade: true, via: "VO", idadeMin: 24,
+    fn: (w,i,m)=>{
+      const d=i<72?0.5:i<156?1:2;
+      return [["Dose",m.mg?"1 comprimido de 2 mg":fmtPeso(d/m.conc)+" mL ("+fmtPeso(d)+" mg) da solução de 0,4 mg/mL"],["Frequência","8/8 h"]];
     },
-    obs: "Dose fixa de bula por idade. Máx./dia: 3 mg (2–6 anos), 6 mg (6–12 anos), 12 mg (> 12 anos). Sedativo; contraindicada em < 2 anos.",
-    fonte: "Bula Polaramine solução (cópia em agregador); RENAME 2024.",
-    rx: { txt: (w, i, m) => {
-      const d = i == null ? null : i < 72 ? 0.5 : i < 144 ? 1 : 2;
-      const q = m.mg ? (d == null ? "[meio comprimido se 6–12 anos | 1 comprimido se > 12 anos]" : d === 2 ? "1 comprimido" : d === 1 ? "meio comprimido" : "[usar a solução oral em < 6 anos]")
-                     : (d == null ? "[1,25 mL se 2–6 anos | 2,5 mL se 6–12 anos | 5 mL se > 12 anos]" : fmt(d / m.conc) + " mL");
-      return (m.mg ? "Tomar " : "Dar ") + q + " por via oral de 8 em 8 horas por 5 dias.";
-    } },
+    obs: "Polaramine solução, não usar como gotas concentradas. De 2 a 5 anos, 1,25 mL 3 vezes ao dia, máximo de bula de 3 mg/dia. De 6 a 12 anos, 2,5 mL 3 vezes ao dia, máximo de 6 mg/dia. Acima de 12 anos, 5 mL ou 1 comprimido de 2 mg 3–4 vezes ao dia, máximo de 12 mg/dia. Não partir o comprimido revestido. Medir com seringa oral de graduação compatível. Sedativo. Na urticária crônica, preferir anti-histamínico H1 de segunda geração. Não substitui adrenalina IM na anafilaxia.",
+    fonte: "Polaramine e diretriz internacional de urticária, 2026.",
+    rx: { txt:(w,i,m)=>(m.mg?"Tomar 1 comprimido inteiro":"Dar "+(i<72?"1,25":i<156?"2,5":"5")+" mL da solução de 0,4 mg/mL")+" por via oral de 8 em 8 horas por até 5 dias. Pode causar sono. Não associar outro antialérgico sem orientação." },
     aps: [
       { rot: "Solução oral 2 mg/5 mL (0,4 mg/mL)", conc: 0.4, rx: { nome: "Maleato de dexclorfeniramina 2 mg/5 mL, solução oral" } },
-      { rot: "Comprimido 2 mg", forma: "comprimido", mg: 2, rx: { nome: "Maleato de dexclorfeniramina 2 mg, comprimido" } },
+      { rot: "Comprimido revestido de 2 mg (a partir de 13 anos)", idadeMin: 156, forma: "comprimido", mg: 2, rx: { nome: "Maleato de dexclorfeniramina 2 mg, comprimido" } },
     ] },
-  { cat: "Anti-histamínicos", nome: "Loratadina", via: "VO", idadeMin: 24, freq: "1x/dia",
-    obs: "A partir de 2 anos. Não sedativo.",
-    fonte: "Bula Claritin (cópia em agregador); RENAME 2024.",
-    rx: {},
+  { cat: "Anti-histamínicos", nome: "Loratadina", exigirIdade: true, via: "VO", idadeMin: 24, freq: "1x/dia",
+    obs: "De 2 a 12 anos, 5 mg/dia até 30 kg inclusive, 10 mg/dia acima de 30 kg. Acima de 12 anos, 10 mg/dia. A bula brasileira do xarope não explicita o ponto de 30 kg. O resumo britânico inclui 30 kg na faixa de 5 mg. Na hepatopatia grave iniciar com a dose correspondente em dias alternados, fora do modelo diário. Pode causar sonolência.",
+    fonte: "Claritin xarope e comprimido. Clarityn, SmPC britânico.",
+    kg: true,
+    fn:(w,i,m)=>[["Dose",m.mg?"1 comprimido de 10 mg":i<156&&w<=30?"5 mg (5 mL do xarope de 1 mg/mL)":"10 mg (10 mL do xarope de 1 mg/mL)"],["Frequência","1x/dia"]],
+    rx: {txt:(w,i,m)=>(m.mg?"Tomar 1 comprimido":"Dar "+(i<156&&w<=30?"5":"10")+" mL")+" por via oral 1 vez ao dia por 5 dias."},
     aps: [
-      { rot: "Xarope 1 mg/mL", faixas: [ { ate: 30, txt: "5 mg (5 mL)" }, { ate: Infinity, txt: "10 mg (10 mL)" } ],
-        rx: { nome: "Loratadina 1 mg/mL, xarope", txt: w => "Dar " + (w < 30 ? "5 mL" : "10 mL") + " por via oral 1 vez ao dia por 5 dias." } },
-      { rot: "Comprimido 10 mg (> 30 kg ou > 12 anos)", faixas: [ { ate: 30, txt: "usar o xarope (5 mg)" }, { ate: Infinity, txt: "1 comprimido (10 mg)" } ],
-        rx: { nome: "Loratadina 10 mg, comprimido", txt: w => w < 30 ? "[< 30 kg: usar o xarope, 5 mL 1 vez ao dia]" : "Tomar 1 comprimido por via oral 1 vez ao dia por 5 dias." } },
+      { rot:"Xarope 1 mg/mL", conc:1, rx:{nome:"Loratadina 1 mg/mL, xarope"} },
+      { rot:"Comprimido 10 mg (> 30 kg ou > 12 anos)", mg:10, condicaoPed:(w,i)=>i<156&&w<=30?"Até 30 kg e até 12 anos, usar o xarope de 1 mg/mL.":"", rx:{nome:"Loratadina 10 mg, comprimido"} },
     ] },
-  { cat: "Anti-histamínicos", nome: "Hidroxizina", via: "VO",
-    modo: "dia", min: 1, max: 2, div: 3, maxDose: 25, freq: "8/8 h", idadeMin: 6, semFolga: true,
-    obs: "Bula: 0,7 mg/kg 3 vezes ao dia; máx. 2 mg/kg/dia até 40 kg e 100 mg/dia acima de 40 kg; no máximo 10 dias. Sedativo. Não associar a fármacos que prolongam o QT.",
-    fonte: "Bula Hixizine (cópia em agregador). Não consta na RENAME 2024.",
-    rx: { alvo: 2, int: "de 8 em 8 horas", durs: [[5, "5 dias"], [7, "7 dias"], [10, "10 dias"]] },
+  { cat: "Anti-histamínicos", nome: "Hidroxizina", escolhaRx: "Confira QT, medicamentos e duração", exigirIdade: true, via: "VO",
+    modo: "dia", min: 2, max: 2, kg: true, estrita: true, oralAtb: true, fixaFaixa:w=>Math.floor(Math.min(w*2/3,25)*5+1e-9)/5, div: 3, maxDose: 25, freq: "8/8 h", idadeMin: 6, semFolga: true,
+    obs: "Hixizine menciona 0,7 mg/kg por dose de 8/8 h, que somaria 2,1 mg/kg/dia. Prevalece o limite de 2 mg/kg/dia até 40 kg. Acima de 40 kg, teto de bula de 100 mg/dia. O modelo limita a 25 mg por tomada e 75 mg/dia, arredonda o xarope para baixo em 0,1 mL e não fraciona o comprimido. Usar a menor dose efetiva pelo menor tempo, com duração individualizada, especialmente até 6 anos. Não ultrapassar 10 dias neste modelo. Risco de torsades de pointes. Contraindicada em QT longo, bradicardia relevante, hipocalemia ou hipomagnesemia significativas e com fármacos que prolongam QT. Verificar também doença cardiovascular e história familiar de morte súbita. Pode causar sedação importante. Na urticária crônica, preferir anti-histamínico H1 de segunda geração. Não substitui adrenalina IM na anafilaxia.",
+    fonte: "Hixizine, bula profissional. EMA, segurança da hidroxizina. Diretriz internacional de urticária, 2026.",
+    rx: { alvos:[[2,"Conferidos QT, interações, indicação e duração"]], alvo: 2, int: "de 8 em 8 horas", durs: [[5, "5 dias"], [7, "7 dias"], [10, "10 dias"]] },
     aps: [
       { rot: "Xarope 2 mg/mL", conc: 2, rx: { nome: "Cloridrato de hidroxizina 2 mg/mL, solução oral" } },
-      { rot: "Comprimido 25 mg", forma: "comprimido", mg: 25, rx: { nome: "Cloridrato de hidroxizina 25 mg, comprimido" } },
+      { rot: "Comprimido inteiro de 25 mg (a partir de 37,5 kg)", pesoMin: 37.5, forma: "comprimido", mg: 25, rx: { nome: "Cloridrato de hidroxizina 25 mg, comprimido" } },
     ] },
-  { cat: "Anti-histamínicos", nome: "Desloratadina", via: "VO", idadeMin: 6,
+  { cat: "Anti-histamínicos", nome: "Desloratadina", exigirIdade: true, via: "VO", idadeMin: 6,
     fn: (w, i, m) => {
       const fx = [["6–11 meses", 1], ["1–5 anos", 1.25], ["6–11 anos", 2.5], ["≥ 12 anos", 5]];
       const mgTxt = mg => String(mg).replace(".", ",") + " mg";
@@ -1408,7 +1402,7 @@ const MEDS = [
       if (i == null) return fx.map(f => [f[0], txt(f[1])]).concat([["Frequência", "1x/dia"]]);
       return [["Dose", txt(i < 12 ? 1 : i < 72 ? 1.25 : i < 144 ? 2.5 : 5)], ["Frequência", "1x/dia"]];
     },
-    obs: "Dose fixa de bula por idade, 1 vez ao dia. A partir de 6 meses. Pouco sedativa.",
+    obs: "Dose fixa de bula por idade, 1 vez ao dia. A partir de 6 meses. Pouco sedativa. Não confundir xarope de 0,5 mg/mL com solução em gotas mais concentrada. Das idades de 1 a 5 anos, seguir a bula da apresentação, 1,25 mg em 2,5 mL uma vez ao dia.",
     fonte: "Bula profissional de desloratadina xarope e comprimidos (Organon, 2025). Não consta na RENAME 2024.",
     rx: { txt: (w, i, m) => {
       const d = i == null ? null : i < 12 ? 1 : i < 72 ? 1.25 : i < 144 ? 2.5 : 5;
@@ -1417,9 +1411,9 @@ const MEDS = [
     } },
     aps: [
       { rot: "Xarope 0,5 mg/mL", conc: 0.5, rx: { nome: "Desloratadina 0,5 mg/mL, xarope" } },
-      { rot: "Comprimido 5 mg (≥ 12 anos)", forma: "comprimido", mg: 5, rx: { nome: "Desloratadina 5 mg, comprimido" } },
+      { rot: "Comprimido 5 mg (≥ 12 anos)", idadeMin: 144, forma: "comprimido", mg: 5, rx: { nome: "Desloratadina 5 mg, comprimido" } },
     ] },
-  { cat: "Anti-histamínicos", nome: "Cetirizina", via: "VO", idadeMin: 24,
+  { cat: "Anti-histamínicos", nome: "Cetirizina", exigirIdade: true, via: "VO", idadeMin: 24,
     fn: (w, i, m) => {
       const fx = [["2–5 anos", 2.5, "12/12 h"], ["6–11 anos", 5, "12/12 h"], ["≥ 12 anos", 10, "1x/dia"]];
       const txt = mg => m.mg ? (mg === 10 ? "1 comprimido (10 mg)" : "usar a solução (" + fmt(mg) + " mg)") : fmt(mg / m.conc) + " mL (" + fmt(mg) + " mg)";
@@ -1427,8 +1421,8 @@ const MEDS = [
       const f = fx[i < 72 ? 0 : i < 144 ? 1 : 2];
       return [["Dose", txt(f[1])], ["Frequência", f[2]]];
     },
-    obs: "Dose fixa de bula por idade: 2,5 mg de 12/12 h (2–5 anos), 5 mg de 12/12 h (6–11 anos) e 10 mg 1 vez ao dia (≥ 12 anos). Pode causar sonolência. Reduzir a dose na insuficiência renal.",
-    fonte: "Bula profissional Zyrtec solução oral (GSK, 2021) e comprimidos. Não consta na RENAME 2024.",
+    obs: "Zyrtec solução de 1 mg/mL. Aos 2–5 anos, 2,5 mg de 12/12 h. Aos 6–11 anos, 5 mg de 12/12 h. A partir de 12 anos, 10 mg 1 vez ao dia. A bula consultada para o comprimido especifica acima de 12 anos. Pode causar sonolência. Individualizar na insuficiência renal pela depuração, peso e idade. Não aplicar a tabela de adulto à criança.",
+    fonte: "Zyrtec, solução e comprimidos. V Consenso Brasileiro sobre Rinite.",
     rx: { txt: (w, i, m) => {
       const k = i == null ? null : i < 72 ? 0 : i < 144 ? 1 : 2;
       if (m.mg) return k == null ? "[1 comprimido 1 vez ao dia se ≥ 12 anos; abaixo disso, usar a solução]" : k === 2 ? "Tomar 1 comprimido por via oral 1 vez ao dia por 5 dias." : "[usar a solução oral em < 12 anos]";
@@ -1436,7 +1430,7 @@ const MEDS = [
     } },
     aps: [
       { rot: "Solução oral 1 mg/mL", conc: 1, rx: { nome: "Dicloridrato de cetirizina 1 mg/mL, solução oral" } },
-      { rot: "Comprimido 10 mg (≥ 12 anos)", forma: "comprimido", mg: 10, rx: { nome: "Dicloridrato de cetirizina 10 mg, comprimido" } },
+      { rot: "Comprimido 10 mg (acima de 12 anos)", idadeMin: 156, forma: "comprimido", mg: 10, rx: { nome: "Dicloridrato de cetirizina 10 mg, comprimido" } },
     ] },
   { cat: "Anti-histamínicos", nome: "Prometazina", somenteReferencia: "A ampola de Fenergan é de uso adulto na bula brasileira. Em menores de 2 anos a prometazina é contraindicada por risco de depressão respiratória fatal.", via: "IM", apres: "Ampola 25 mg/mL (2 mL = 50 mg por ampola)",
     fn: () => [["Uso pediátrico","Sem esquema automático. A bula brasileira da ampola é de uso adulto."]],
@@ -1444,22 +1438,22 @@ const MEDS = [
     obs: "Não administrar IV, SC ou intra-arterial. Na anafilaxia, não atrasar a adrenalina IM. Não extrapolar a dose da ampola do adulto.",
     fonte: "Bula profissional brasileira Fenergan injetável, Opella." },
 
-  { cat: "Anti-histamínicos", nome: "Dexclorfeniramina + betametasona", via: "VO", idadeMin: 24, tags: ["Contém corticoide: curso curto"],
-    obs: "Dose fixa de bula por idade. Máx./dia do xarope: 10 mL (2–6 anos), 20 mL (6–12 anos), 40 mL (> 12 anos). A bula não fixa duração: usar pelo menor tempo possível e reduzir gradualmente se o uso for prolongado. Contraindicado em < 2 anos, em infecção fúngica sistêmica e com inibidores da MAO. Sedativo.",
-    fonte: "Bula Celestamine (Cosmed, profissional, cópia em agregador). A associação não consta na RENAME 2024.", nv: "Duração do tratamento (a receita usa 5 dias).",
-    rx: {},
+  { cat: "Anti-histamínicos", nome: "Dexclorfeniramina + betametasona", escolhaRx: "Confirmar necessidade de corticoide sistêmico", exigirIdade: true, via: "VO", idadeMin: 24, tags: ["Contém corticoide: curso curto"],
+    obs: "Dose fixa de bula por idade. Máx./dia do xarope: 10 mL (2–6 anos), 20 mL (6–12 anos), 40 mL (> 12 anos). A bula não fixa duração: usar pelo menor tempo possível e reduzir gradualmente se o uso for prolongado. Contraindicado em < 2 anos, em infecção fúngica sistêmica e com inibidores da MAO. Sedativo. Contém betametasona sistêmica. Avaliar indicação, infecção, glicemia e tempo de uso. Não combinar com dexclorfeniramina isolada. Na urticária crônica, preferir anti-histamínico H1 de segunda geração. Não substitui adrenalina IM na anafilaxia.",
+    fonte: "Bula Celestamine (Cosmed, profissional, cópia em agregador). A associação não consta na RENAME 2024.", nv: "A bula não fixa a duração. O exemplo de até 5 dias requer confirmação clínica individual.",
+    rx: { alvos:[[1,"Confirmado corticoide sistêmico por até 5 dias"]] },
     aps: [
-      { rot: "Xarope 2 mg + 0,25 mg/5 mL",
+      { rot: "Xarope 2 mg + 0,25 mg por 5 mL",
         fn: (w, i) => {
           const fx = [["2–6 anos", "1,25–2,5 mL, 3x/dia"], ["6–12 anos", "2,5 mL, 3–4x/dia"], ["> 12 anos", "5–10 mL, 3–4x/dia"]];
-          return i == null ? fx : [["Dose", fx[i < 72 ? 0 : i < 144 ? 1 : 2][1]]];
+          return i == null ? fx : [["Dose", fx[i < 72 ? 0 : i < 156 ? 1 : 2][1]]];
         },
         rx: { nome: "Maleato de dexclorfeniramina + betametasona 2 mg + 0,25 mg/5 mL, xarope",
-          txt: (w, i) => "Dar " + (i == null ? "[1,25 mL se 2–6 anos | 2,5 mL se 6–12 anos | 5 mL se > 12 anos]" : i < 72 ? "1,25 mL" : i < 144 ? "2,5 mL" : "5 mL") + " por via oral de 8 em 8 horas por 5 dias." } },
-      { rot: "Comprimido 2 mg + 0,25 mg (≥ 12 anos; não partir)", idadeMin: 144,
-        fn: (w, i) => [["Dose", i != null && i < 144 ? "contraindicado em < 12 anos: usar o xarope" : "1–2 comprimidos, 3–4x/dia (máx. 8/dia)"]],
+          txt: (w, i) => "Dar " + (i == null ? "[1,25 mL se 2–6 anos | 2,5 mL se 6–12 anos | 5 mL se > 12 anos]" : i < 72 ? "1,25 mL" : i < 156 ? "2,5 mL" : "5 mL") + " por via oral de 8 em 8 horas por até 5 dias conforme reavaliação. Não associar outro antialérgico ou corticoide sem orientação." } },
+      { rot: "Comprimido 2 mg + 0,25 mg (acima de 12 anos, não partir)", idadeMin: 156,
+        fn: (w, i) => [["Dose", i != null && i < 156 ? "não usar o comprimido até 12 anos: usar o xarope" : "1–2 comprimidos, 3–4x/dia (máx. 8/dia)"]],
         rx: { nome: "Maleato de dexclorfeniramina + betametasona 2 mg + 0,25 mg, comprimido",
-          txt: (w, i) => i != null && i < 144 ? "[comprimido contraindicado em < 12 anos: usar o xarope]" : "Tomar 1 comprimido por via oral de 8 em 8 horas por 5 dias." } },
+          txt: (w, i) => i != null && i < 156 ? "[não usar o comprimido até 12 anos: usar o xarope]" : "Tomar 1 comprimido por via oral de 8 em 8 horas por até 5 dias conforme reavaliação. Não associar outro antialérgico ou corticoide sem orientação." } },
     ] },
 
   /* ---------- Antieméticos ---------- */
@@ -1672,36 +1666,31 @@ const MEDS = [
     ] },
 
   /* ---------- Lote 5 (20/12/2026): uso domiciliar — dor, alergia, manutenção da asma, rinite e mucolítico ---------- */
-  { cat: "Analgésicos", nome: "Cetoprofeno gotas", via: "VO", idadeMin: 12, apres: "Solução oral 20 mg/mL (20 gotas/mL; 1 gota = 1 mg)",
-    fn: (w, i) => {
-      const g = Math.min(25, Math.round(w)), kg = g + " gotas (" + g + " mg)";
-      if (i == null) return [["1–6 anos (1 gota/kg)", kg], ["7–11 anos", "25 gotas (25 mg)"], ["≥ 12 anos (dose de adulto)", "50 gotas (50 mg)"], ["Frequência", "a cada 6–8 h"]];
-      return [[i < 144 ? "Dose" : "Dose (de adulto)", i < 84 ? kg : i < 144 ? "25 gotas (25 mg)" : "50 gotas (50 mg)"], ["Frequência", "a cada 6–8 h"]];
+  { cat: "Analgésicos", nome: "Cetoprofeno gotas", nv: "Entre 12 e 17 anos, sem prescrição automática por ausência de dose explícita na bula consultada.", fonte: "Profenid Gotas, bula profissional. SBP, 2025.", obs: "Profenid Gotas, 20 gotas/mL. De 1 a 6 anos, 1 gota/kg. Com peso fracionário, o modelo usa gotas inteiras sem ultrapassar 1 mg/kg. De 7 a 11 anos, 25 gotas por dose. Intervalo de 6 a 8 h. A bula não explicita dose para 12–17 anos, não aplicar a dose adulta automaticamente. Diluir em água filtrada. Evitar em desidratação, disfunção renal, risco de sangramento ou alergia a AINE. Contraindicado na suspeita de dengue. Para febre comum, a SBP lista paracetamol, dipirona e ibuprofeno.", oralAtb: true, exigirIdade: true, idadeMax: 143, via: "VO", idadeMin: 12, apres: "Solução oral 20 mg/mL (20 gotas/mL; 1 gota = 1 mg)",
+    fn:(w,i)=>{
+      const g=i<84?Math.floor(w+1e-9):25;
+      return [["Dose",g+" gotas ("+g+" mg) da solução de 20 mg/mL, diluídas em água"],["Frequência","6/6 a 8/8 h. No modelo, 8/8 h se necessário"]];
     },
-    tags: ["Contraindicado na suspeita de dengue (bula)"],
-    obs: "Dose de bula: acima de 1 ano, 1 gota por kg; de 7 a 11 anos, 25 gotas; adulto, 50 gotas; a cada 6 ou 8 horas (no adulto, máx. 300 mg/dia). De 1 a 6 anos o app limita a dose a 25 gotas, que é a dose fixa da faixa seguinte. A bula não define a dose de 12 a 17 anos: o app usa a de adulto; em adolescente de baixo peso, considerar 25 gotas. Dar diluído em um pouco de água. Contraindicado em menores de 1 ano e na suspeita de dengue, pelo risco de sangramento (bula). Pode mascarar sinais de infecção e atrasar o tratamento (a bula cita pneumonia bacteriana e infecção de pele na varicela): por prudência, evitar na varicela e reavaliar se a febre ou a dor persistirem. Como todo anti-inflamatório: evitar na desidratação e na doença renal, na úlcera ou sangramento digestivo e na asma ou alergia desencadeada por AAS ou anti-inflamatórios; usar pelo menor tempo possível.",
-    fonte: "Bula Profenid Gotas (Sanofi; cópias em agregador e em farmácia, texto aprovado em 2023). Não consta na RENAME 2024.",
-    nv: "Teto de 25 gotas de 1 a 6 anos (regra do app; a bula só traz 1 gota por kg), dose de 12 a 17 anos (a bula só traz a de adulto) e duração (a receita usa até 3 dias).",
-    rx: { nome: "Cetoprofeno 20 mg/mL, solução oral (gotas)",
-      txt: (w, i) => { const g = Math.min(25, Math.round(w));
-        return "Dar " + (i == null ? "[" + g + " gotas se 1–6 anos | 25 gotas se 7–11 anos | 50 gotas se ≥ 12 anos]" : (i < 84 ? g : i < 144 ? 25 : 50) + " gotas") + ", diluídas em um pouco de água, por via oral de 8 em 8 horas, se dor, por até 3 dias."; } } },
-  { cat: "Anti-histamínicos", nome: "Fexofenadina", via: "VO", idadeMin: 6,
-    obs: "Dose fixa de bula: de 6 meses a 2 anos incompletos (ou até 10,5 kg), 15 mg de 12/12 h, só para urticária; de 2 a 11 anos (ou acima de 10,5 kg), 30 mg de 12/12 h, para rinite alérgica ou urticária. O app dá 15 mg sempre que a criança tem menos de 2 anos ou pesa até 10,5 kg. A partir de 12 anos, comprimido de 120 mg (rinite) ou de 180 mg (urticária) 1 vez ao dia. Não sedativa. Não dar com suco de frutas nem com refeição gordurosa; antiácido com alumínio ou magnésio, só com 2 horas de intervalo. Contraindicada abaixo de 2 anos na rinite alérgica e abaixo de 6 meses na urticária; os comprimidos, abaixo de 12 anos (bulas).",
+    tags: ["Não usar na suspeita de dengue"],
+    rx: { nome:"Cetoprofeno 20 mg/mL, solução oral de 1 mg por gota",
+      txt:(w,i)=>"Dar "+(i<84?Math.floor(w+1e-9):25)+" gotas diluídas em um pouco de água por via oral de 8 em 8 horas se necessário. Não associar outro anti-inflamatório. Reavaliar se os sintomas persistirem ou piorarem." } },
+  { cat: "Anti-histamínicos", nome: "Fexofenadina", exigirIdade: true, via: "VO", idadeMin: 6,
+    obs: "Agitar a suspensão. Entre 6 e 23 meses ou até 10,5 kg, 15 mg (2,5 mL) de 12/12 h apenas para urticária. Dos 2 aos 11 anos e acima de 10,5 kg, 30 mg (5 mL) de 12/12 h para rinite ou urticária. Se idade e peso apontam faixas diferentes, o modelo mantém a menor e requer revisão da indicação. Comprimidos a partir de 12 anos, 120 ou 180 mg uma vez/dia para rinite. Para urticária, 180 mg uma vez/dia entre estas formas. Não usar com suco de frutas nem com refeição rica em gordura. Intervalo de 2 h de antiácidos com alumínio ou magnésio.",
     fonte: "Bulas Allegra Pediátrico e Allegra comprimidos (Sanofi; cópias em agregador e em farmácia). Não consta na RENAME 2024.",
-    nv: "Duração (a receita usa 7 dias).",
+    nv: "A duração depende da indicação. A receita exemplifica até 7 dias.",
     rx: {},
     aps: [
-      { rot: "Suspensão oral 6 mg/mL",
+      { rot: "Suspensão oral 6 mg/mL", idadeMax: 143, kg: true,
         fn: (w, i) => i == null ? [["6 meses a < 2 anos (só urticária), ou até 10,5 kg", "15 mg (2,5 mL), 12/12 h"], ["2–11 anos, com mais de 10,5 kg", "30 mg (5 mL), 12/12 h"]]
           : i >= 144 ? [["Dose", "a partir de 12 anos: usar o comprimido"]]
-          : [[i < 24 ? "Dose (nesta idade, só urticária)" : w <= 10.5 ? "Dose (até 10,5 kg)" : "Dose", i < 24 || w <= 10.5 ? "15 mg (2,5 mL)" : "30 mg (5 mL)"], ["Frequência", "12/12 h"]],
+          : [[i < 24 ? "Dose (nesta idade, só urticária)" : w <= 10.5 ? "Dose (até 10,5 kg, somente urticária e rever idade/peso)" : "Dose", i < 24 || w <= 10.5 ? "15 mg (2,5 mL)" : "30 mg (5 mL)"], ["Frequência", "12/12 h"]],
         rx: { nome: "Cloridrato de fexofenadina 6 mg/mL, suspensão oral",
           txt: (w, i) => i != null && i >= 144 ? "[≥ 12 anos: usar o comprimido de 120 ou de 180 mg, 1 vez ao dia]" :
-            "Dar " + (i == null ? "[2,5 mL se 6 meses a < 2 anos ou até 10,5 kg | 5 mL se 2–11 anos com mais de 10,5 kg]" : i < 24 || w <= 10.5 ? "2,5 mL" : "5 mL") + " por via oral de 12 em 12 horas por 7 dias. Agitar o frasco antes de usar." } },
-      { rot: "Comprimido 120 mg (≥ 12 anos)", idadeMin: 144, fn: () => [["Dose", "1 comprimido (120 mg)"], ["Frequência", "1x/dia"]],
-        rx: { nome: "Cloridrato de fexofenadina 120 mg, comprimido", txt: (w, i) => (i == null ? "[só a partir de 12 anos] " : "") + "Tomar 1 comprimido por via oral 1 vez ao dia por 7 dias." } },
-      { rot: "Comprimido 180 mg (≥ 12 anos)", idadeMin: 144, fn: () => [["Dose", "1 comprimido (180 mg)"], ["Frequência", "1x/dia"]],
-        rx: { nome: "Cloridrato de fexofenadina 180 mg, comprimido", txt: (w, i) => (i == null ? "[só a partir de 12 anos] " : "") + "Tomar 1 comprimido por via oral 1 vez ao dia por 7 dias." } },
+            (i<24||w<=10.5?"Para urticária, dar ":"Dar ") + (i == null ? "[2,5 mL se 6 meses a < 2 anos ou até 10,5 kg | 5 mL se 2–11 anos com mais de 10,5 kg]" : i < 24 || w <= 10.5 ? "2,5 mL" : "5 mL") + " por via oral de 12 em 12 horas por até 7 dias. Usar com água, sem suco de frutas. Separar por 2 horas de antiácidos com alumínio ou magnésio. Agitar o frasco antes de usar." } },
+      { rot: "Comprimido 120 mg (rinite, ≥ 12 anos)", idadeMin: 144, fn: () => [["Dose", "1 comprimido (120 mg)"], ["Frequência", "1x/dia"]],
+        rx: { nome: "Cloridrato de fexofenadina 120 mg, comprimido", txt: (w, i) => (i == null ? "[só a partir de 12 anos] " : "") + "Tomar 1 comprimido por via oral 1 vez ao dia por até 7 dias. Usar com água, sem suco de frutas. Separar por 2 horas de antiácidos com alumínio ou magnésio." } },
+      { rot: "Comprimido 180 mg (rinite ou urticária, ≥ 12 anos)", idadeMin: 144, fn: () => [["Dose", "1 comprimido (180 mg)"], ["Frequência", "1x/dia"]],
+        rx: { nome: "Cloridrato de fexofenadina 180 mg, comprimido", txt: (w, i) => (i == null ? "[só a partir de 12 anos] " : "") + "Tomar 1 comprimido por via oral 1 vez ao dia por até 7 dias. Usar com água, sem suco de frutas. Separar por 2 horas de antiácidos com alumínio ou magnésio." } },
     ] },
   { cat: "Respiratório", nome: "Beclometasona spray — manutenção", via: "Inalatória", apres: "Aerossol de 50 mcg por jato (200 doses), com espaçador",
     fn: () => [["Dose inicial", "2 jatos (100 mcg) de 12/12 h"], ["Teto de bula na criança", "8 jatos por dia (400 mcg), em 2 a 4 tomadas"]],
@@ -3087,52 +3076,52 @@ const ADULTO_PS = [
         rx: { nome: "Dipirona 500 mg/mL, solução oral (gotas)", opc: [["40 gotas de 6/6 h", "Tomar 40 gotas (1 g) por via oral de 6 em 6 horas, se dor ou febre."], ["20 gotas de 6/6 h", "Tomar 20 gotas (500 mg) por via oral de 6 em 6 horas, se dor ou febre."]] } },
     ] },
   { cat: "Dor e febre", nome: "Paracetamol", via: "VO",
-    sus: "comprimido de 500 mg e gotas de 200 mg/mL constam na RENAME 2024 (Básico); o de 750 mg não.", fonte: "bulas Tylenol e paracetamol genérico (cópias).",
+    sus: "comprimido de 500 mg e gotas de 200 mg/mL constam na RENAME 2024 (Básico); o de 750 mg não.", fonte: "Tylenol, bula brasileira. Paracetamol Aché. Anvisa.",
     ind: "Dor leve a moderada e febre; primeira escolha na suspeita de dengue e em quem não pode usar anti-inflamatório.",
-    fx: [["Dose", "500 mg a 1 g por dose"], ["Frequência", "a cada 4–6 h; máx. 4 g/dia"]],
-    obs: "Hepatotóxico em superdose. Em etilistas, hepatopatas e desnutridos, usar a menor dose (o limite de 2 g/dia é conduta conservadora; a bula só pede cautela). Conferir outros produtos com paracetamol em uso.",
+    fx: [["Comprimidos de 500 mg","1–2 comprimidos a cada 4–6 h, máximo 8 em 24 h"],["Comprimido de 750 mg","1 por tomada, intervalo de 4–6 h. Máximo de bula 5 em 24 h. A receita limita a 4 em 24 h"],["Gotas · Tylenol 200 mg/mL","40–70 gotas por dose, 4/4 a 6/6 h. Até 280 gotas em 24 h. Usar só com 14–16 gotas/mL. 55 gotas não representam 750 mg exatos"],["Máximo geral","1.000 mg por dose e 4 g em 24 h somando todas as fontes. Reavaliar limites de pessoas de baixo peso ou em risco hepático"]],
+    obs: "Hepatotóxico em superdose. Em etilistas, hepatopatas e desnutridos, usar a menor dose (o limite de 2 g/dia é conduta conservadora; a bula só pede cautela). Conferir outros produtos com paracetamol em uso. Alguns genéricos têm 15 gotas/mL e 13,3 mg por gota. Conferir o frasco antes de contar. Não extrapolar o número de gotas a outros gotejadores.",
     aps: [
       { rot: "Comprimido 750 mg", ps: ["Paracetamol 750 mg (1 cp) VO"],
-        rx: { nome: "Paracetamol 750 mg, comprimido", opc: [["6/6 h se dor ou febre", "Tomar 1 comprimido por via oral de 6 em 6 horas, se dor ou febre. Não passar de 4 comprimidos por dia."]] } },
+        rx: { nome: "Paracetamol 750 mg, comprimido", opc: [["6/6 h se dor ou febre", "Tomar 1 comprimido por via oral de 6 em 6 horas, se dor ou febre. Não passar de 4 comprimidos por dia. Não associar com outro paracetamol."]] } },
       { rot: "Comprimido 500 mg", ps: ["Paracetamol 1 g (2 cp de 500 mg) VO", "Paracetamol 500 mg (1 cp) VO"],
-        rx: { nome: "Paracetamol 500 mg, comprimido", opc: [["1 a 2 comprimidos de 6/6 h", "Tomar 1 a 2 comprimidos por via oral de 6 em 6 horas, se dor ou febre. Não passar de 8 comprimidos por dia."]] } },
-      { rot: "Gotas 200 mg/mL (≈ 15 gotas/mL)", ps: ["Paracetamol 750 mg (55 gotas) VO"],
-        rx: { nome: "Paracetamol 200 mg/mL, solução oral (gotas)", opc: [["55 gotas de 6/6 h", "Tomar 55 gotas (750 mg) por via oral de 6 em 6 horas, se dor ou febre. Não passar de 5 doses por dia."]] } },
+        rx: { nome: "Paracetamol 500 mg, comprimido", opc: [["1 a 2 comprimidos de 6/6 h", "Tomar 1 a 2 comprimidos por via oral de 6 em 6 horas, se dor ou febre. Não passar de 8 comprimidos por dia. Não associar com outro paracetamol."]] } },
+      { rot: "Gotas 200 mg/mL · 14–16 gotas/mL", ps: ["Paracetamol 200 mg/mL, 55 gotas VO apenas no frasco de 14–16 gotas/mL. Conferir total nas últimas 24 h"],
+        rx: { nome: "Paracetamol 200 mg/mL, solução oral com 14–16 gotas/mL", opc: [["55 gotas de 6/6 h", "Tomar 55 gotas por via oral de 6 em 6 horas, se dor ou febre. Não passar de 4 doses em 24 horas. Conferir 14 a 16 gotas por mL. Não gotejar diretamente na boca."]] } },
     ] },
   { cat: "Dor e febre", nome: "Ibuprofeno", via: "VO",
-    sus: "comprimidos de 300 e 600 mg constam na RENAME 2024 (Básico); a cápsula de 400 mg não.", fonte: "bulas Motrin, Buprovil e Advil (cópias).",
+    sus: "comprimidos de 300 e 600 mg constam na RENAME 2024 (Básico); a cápsula de 400 mg não.", fonte: "Ibufran 300 e 600 mg. Advil 400 mg. FDA, AINE na gestação.",
     ind: "Dor leve a moderada, febre, dor inflamatória e dismenorreia.",
-    fx: [["Dose", "400–600 mg por dose"], ["Frequência", "a cada 6–8 h; máx. 2.400 mg/dia (a bula do comprimido de 600 mg admite 3.200 mg/dia)"]],
-    obs: "Tomar após alimento. Evitar na insuficiência renal, úlcera ou sangramento digestivo, uso de anticoagulante, insuficiência cardíaca, doença coronariana, 3º trimestre da gestação, suspeita de dengue e asma por anti-inflamatórios. Menor dose pelo menor tempo; cautela em idosos.",
+    fx: [["Comprimido de 300 mg · Ibufran","1 comprimido 2–3 vezes/dia com as refeições. A bula admite 1 adicional ao deitar e limita a 2.400 mg/dia. No modelo 1 de 8/8 h"],["Cápsula de 400 mg · Advil comum","1 cápsula, repetir se necessário após 4–6 h no mínimo. Máximo de 3 cápsulas (1.200 mg) em 24 h. Não aplicar o teto do comprimido de 600 mg"],["Comprimido de 600 mg · Ibufran","600 mg 3–4 vezes/dia sob prescrição, até 2.400 mg/dia no esquema. Teto absoluto dessa bula de 3.200 mg/dia, não é meta"]],
+    obs: "Tomar após alimento. Evitar na insuficiência renal, úlcera ou sangramento digestivo, uso de anticoagulante, insuficiência cardíaca, doença coronariana, 3º trimestre da gestação, suspeita de dengue e asma por anti-inflamatórios. Menor dose pelo menor tempo; cautela em idosos. Não somar anti-inflamatórios. Na gestação, evitar a partir de 20 semanas e no terceiro trimestre. Entre 20 e 30 semanas, apenas se imprescindível e pelo menor tempo sob supervisão obstétrica, respeitando contraindicações da bula.",
     aps: [
       { rot: "Comprimido 600 mg", ps: ["Ibuprofeno 600 mg (1 cp) VO"],
         rx: { nome: "Ibuprofeno 600 mg, comprimido", opc: [["8/8 h por 5 dias", "Tomar 1 comprimido por via oral de 8 em 8 horas, após as refeições, por 5 dias."], ["8/8 h se dor", "Tomar 1 comprimido por via oral de 8 em 8 horas, após as refeições, se dor."]] } },
       { rot: "Cápsula 400 mg", ps: ["Ibuprofeno 400 mg (1 cáps) VO"],
         rx: { nome: "Ibuprofeno 400 mg, cápsula", opc: [["8/8 h por 5 dias", "Tomar 1 cápsula por via oral de 8 em 8 horas, após as refeições, por 5 dias."]] } },
-      { rot: "Comprimido 300 mg", ps: ["Ibuprofeno 600 mg (2 cp de 300 mg) VO"],
-        rx: { nome: "Ibuprofeno 300 mg, comprimido", opc: [["2 comprimidos de 8/8 h por 5 dias", "Tomar 2 comprimidos (600 mg) por via oral de 8 em 8 horas, após as refeições, por 5 dias."]] } },
+      { rot: "Comprimido 300 mg", ps: ["Ibuprofeno 300 mg (1 cp de 300 mg) VO"],
+        rx: { nome: "Ibuprofeno 300 mg, comprimido", opc: [["300 mg de 8/8 h por até 5 dias", "Tomar 1 comprimido de 300 mg por via oral a cada 8 horas, durante as refeições, por até 5 dias se necessário. Não associar outro anti-inflamatório."]] } },
     ] },
   { cat: "Dor e febre", nome: "Cetoprofeno", via: "IM / VO",
-    sus: SUS_N, fonte: "bula Profenid (cópia).",
+    sus: SUS_N, fonte: "Profenid cápsulas, Entérico e IM. FDA, AINE na gestação.",
     ind: "Dor inflamatória e musculoesquelética, cólica renal, dor pós-traumática.",
-    fx: [["IM", "100 mg a cada 8–12 h; máx. 300 mg/dia"], ["Oral", "100 mg a cada 12 h, ou 50 mg a cada 8 h; máx. 300 mg/dia"]],
-    obs: "Mesmas restrições dos anti-inflamatórios: insuficiência renal, hipovolemia, úlcera ou sangramento digestivo, anticoagulação, insuficiência cardíaca, SCA, 3º trimestre da gestação, suspeita de dengue, asma por AAS. Anticoagulação ou distúrbio de hemostasia contraindicam a via IM. Ampola IM: no glúteo, lenta e profunda, sem misturar na seringa. A forma IV (frasco em pó) está no cartão “Cetoprofeno injetável”.",
+    fx: [["IM · adulto","100 mg em 2 mL, sem diluir. 2–3 vezes ao dia. Aspirar antes, aplicar lenta e profundamente no quadrante superior externo glúteo. Não misturar com outros medicamentos"],["Entérico","100 mg de 12/12 h, inteiro durante ou logo após refeições"],["Cápsula","50 mg de 8/8 h ou 100 mg de 12/12 h, sem mastigar"],["Máximo","300 mg em 24 h somando vias e apresentações. Não somar os esquemas"]],
+    obs: "Mesmas restrições dos anti-inflamatórios: insuficiência renal, hipovolemia, úlcera ou sangramento digestivo, anticoagulação, insuficiência cardíaca, SCA, 3º trimestre da gestação, suspeita de dengue, asma por AAS. Anticoagulação ou distúrbio de hemostasia contraindicam a via IM. Ampola IM: no glúteo, lenta e profunda, sem misturar na seringa. A forma IV (frasco em pó) está no cartão “Cetoprofeno injetável”. Não somar anti-inflamatórios. Na gestação, evitar a partir de 20 semanas e no terceiro trimestre. Entre 20 e 30 semanas, apenas se imprescindível e pelo menor tempo sob supervisão obstétrica, respeitando contraindicações da bula.",
     aps: [
-      { rot: "Ampola IM 100 mg/2 mL", ps: ["Cetoprofeno 100 mg (1 amp) IM profunda"] },
-      { rot: "Comprimido revestido 100 mg", ps: ["Cetoprofeno 100 mg (1 cp) VO"],
-        rx: { nome: "Cetoprofeno 100 mg, comprimido revestido", opc: [["12/12 h por 5 dias", "Tomar 1 comprimido por via oral de 12 em 12 horas, após as refeições, por 5 dias."]] } },
-      { rot: "Cápsula 50 mg", ps: ["Cetoprofeno 100 mg (2 cáps de 50 mg) VO"],
+      { via: "IM", rot: "Ampola IM 100 mg/2 mL", ps: ["Cetoprofeno 100 mg (2 mL da ampola IM de 50 mg/mL), IM lenta e profunda no quadrante superior externo do glúteo, aspirar antes e não misturar na seringa. Não usar IV"] },
+      { via: "VO", rot: "Comprimido entérico 100 mg", ps: ["Cetoprofeno 100 mg (1 cp entérico inteiro) VO"],
+        rx: { nome: "Cetoprofeno 100 mg, comprimido entérico", opc: [["12/12 h por 5 dias", "Tomar 1 comprimido por via oral de 12 em 12 horas, após as refeições, por 5 dias."]] } },
+      { via: "VO", rot: "Cápsula 50 mg", ps: ["Cetoprofeno 100 mg (2 cáps de 50 mg) VO"],
         rx: { nome: "Cetoprofeno 50 mg, cápsula", opc: [["8/8 h por 5 dias", "Tomar 1 cápsula por via oral de 8 em 8 horas, após as refeições, por 5 dias."]] } },
     ] },
   { cat: "Dor e febre", nome: "Diclofenaco", via: "IM / VO",
-    sus: SUS_N, fonte: "bulas Voltaren injetável e comprimidos (cópias).",
+    sus: SUS_N, fonte: "Novartis, Voltaren injetável e comprimidos de 50 mg. FDA, AINE na gestação.",
     ind: "Dor inflamatória e musculoesquelética, cólica renal.",
-    fx: [["IM", "75 mg 1 vez ao dia; por no máximo 2 dias"], ["Oral", "50 mg a cada 8–12 h; máx. 150 mg/dia"]],
-    obs: "Contraindicado na insuficiência cardíaca grave e não recomendado na doença coronariana, na arterial periférica e na hipertensão não controlada, além das restrições gerais dos anti-inflamatórios (rim, úlcera, anticoagulação, gestação, dengue). IM profunda no glúteo; não usar IV.",
+    fx: [["IM · adulto","75 mg em 3 mL 1 vez ao dia, por no máximo 2 dias. Excepcionalmente em caso grave, uma segunda ampola após algumas horas na outra nádega"],["Técnica · Voltaren consultado","IM lenta e profunda no quadrante superior externo do glúteo. Aspirar antes. Interromper se houver sangue ou dor intensa. Não aplicar no braço, não misturar nem aplicar IV"],["Via oral","50 mg de 8/8 a 12/12 h, inteiro antes das refeições"],["Máximo","150 mg/dia somando todas as apresentações. Não sobrepor receita oral à injeção"]],
+    obs: "Contraindicado na insuficiência cardíaca grave e não recomendado na doença coronariana, na arterial periférica e na hipertensão não controlada, além das restrições gerais dos anti-inflamatórios (rim, úlcera, anticoagulação, gestação, dengue). IM profunda no glúteo; não usar IV. Não somar anti-inflamatórios. Na gestação, evitar a partir de 20 semanas e no terceiro trimestre. Entre 20 e 30 semanas, apenas se imprescindível e pelo menor tempo sob supervisão obstétrica, respeitando contraindicações da bula.",
     aps: [
-      { rot: "Ampola 75 mg/3 mL", ps: ["Diclofenaco 75 mg (1 amp) IM profunda (glúteo)"] },
-      { rot: "Comprimido 50 mg", ps: ["Diclofenaco 50 mg (1 cp) VO"],
-        rx: { nome: "Diclofenaco sódico 50 mg, comprimido", opc: [["8/8 h por 5 dias", "Tomar 1 comprimido por via oral de 8 em 8 horas, após as refeições, por 5 dias."]] } },
+      { via: "IM", rot: "Ampola 75 mg/3 mL", ps: ["Diclofenaco sódico 75 mg (3 mL a 25 mg/mL) IM lenta e profunda no quadrante superior externo do glúteo, aspirar antes. Interromper se sangue ou dor intensa. Não usar IV"] },
+      { via: "VO", rot: "Comprimido gastrorresistente 50 mg", ps: ["Diclofenaco 50 mg (1 cp) VO"],
+        rx: { nome: "Diclofenaco sódico 50 mg, comprimido gastrorresistente", opc: [["8/8 h por 5 dias", "Tomar 1 comprimido inteiro por via oral de 8 em 8 horas, antes das refeições, se necessário por até 5 dias. Não ultrapassar 3 comprimidos em 24 horas. Não somar à injeção."]] } },
     ] },
   { cat: "Dor e febre", nome: "Cetorolaco", via: "SL / IV / IM",
     sus: SUS_N, fonte: "bulas Toragesic injetável e sublingual (cópias).",
@@ -3153,27 +3142,27 @@ const ADULTO_PS = [
       { via: "IV / IM", rot: "Frasco-ampola 20 mg (pó) + diluente", ps: ["Tenoxicam 20 mg (1 fr-amp + 2 mL de água para injetáveis) EV direto", "Tenoxicam 20 mg (1 fr-amp + 2 mL de água para injetáveis) IM"] },
       { via: "VO", rot: "Comprimido 20 mg", rx: { nome: "Tenoxicam 20 mg, comprimido", opc: [["1x/dia por 5 dias", "Tomar 1 comprimido por via oral 1 vez ao dia, após a refeição, por 5 dias."]] } },
     ] },
-  { cat: "Dor e febre", nome: "Naproxeno", via: "VO", apres: "Comprimidos de 250 e 500 mg (o naproxeno sódico tem 275 e 550 mg)",
-    sus: "o comprimido de 500 mg consta na RENAME 2024 (Especializado, para artrites).", fonte: "bulas Naprosyn e Flanax (cópias).",
+  { cat: "Dor e febre", nome: "Naproxeno", escolhaRx: "Confirme a indicação e a formulação", via: "VO", apres: "Naproxeno base, comprimidos de 250 e 500 mg. Não trocar mg por mg pelo sal sódico de 275 ou 550 mg",
+    sus: "o comprimido de 500 mg consta na RENAME 2024 (Especializado, para artrites).", fonte: "Naprosyn. DailyMed, naproxeno base. FDA, gestação.",
     ind: "Dor inflamatória, dismenorreia, crise de gota, enxaqueca.",
-    fx: [["Dor aguda", "500 mg; depois 250 mg a cada 6–8 h"], ["Uso habitual", "250–500 mg a cada 12 h"], ["Crise de gota", "750 mg; depois 250 mg a cada 8 h"]],
-    obs: "Restrições gerais dos anti-inflamatórios.",
+    fx: [["Dor aguda, dismenorreia","500 mg, depois 250 mg de 6/6 a 8/8 h se preciso. Limite de 1.250 mg/dia para dor aguda conforme referência americana"],["Artrites","250–500 mg de 12/12 h, até 1 g/dia no esquema usual"],["Crise de gota","750 mg na primeira dose, depois 250 mg de 8/8 h até ceder"],["Enxaqueca · bula Naprosyn","750 mg no início. Se necessário, uma única dose adicional de 250–500 mg ao longo do dia a partir de 30 min. Até 1.250 mg no esquema"]],
+    obs: "Usar a menor dose eficaz pelo menor tempo. Naprosyn não deve ser partido. Para 250 mg usar um comprimido de 250 mg. Evitar em doença renal avançada, úlcera ou sangramento digestivo, anticoagulação ou hipersensibilidade a AINE. Não somar anti-inflamatórios. Na gestação, evitar a partir de 20 semanas e no terceiro trimestre. Entre 20 e 30 semanas, apenas se imprescindível e pelo menor tempo sob supervisão obstétrica, respeitando contraindicações da bula.",
     ps: ["Naproxeno 500 mg (1 cp) VO"],
-    rx: { nome: "Naproxeno 500 mg, comprimido", opc: [["12/12 h por 5 dias", "Tomar 1 comprimido por via oral de 12 em 12 horas, após as refeições, por 5 dias."]] } },
-  { cat: "Dor e febre", nome: "Nimesulida", via: "VO", apres: "Comprimido 100 mg",
-    sus: SUS_N, fonte: "bula Nisulid (cópia).",
-    ind: "Dor aguda inflamatória.",
-    fx: [["Dose", "50–100 mg a cada 12 h, após as refeições; em geral 5 a 10 dias, no máximo 15"]],
-    obs: "Hepatotoxicidade: contraindicada na insuficiência hepática. Contraindicada também na insuficiência renal grave, na insuficiência cardíaca grave e em distúrbio grave de coagulação. Restrições gerais dos anti-inflamatórios. Não usar em menores de 12 anos.",
+    rx: { nome: "Naproxeno 500 mg, comprimido", opc: [["Dor inflamatória · esquema de 12/12 h","Tomar 1 comprimido de 500 mg por via oral de 12 em 12 horas, se necessário por até 5 dias. Não ultrapassar 2 comprimidos em 24 horas nem associar outro anti-inflamatório."]] } },
+  { cat: "Dor e febre", nome: "Nimesulida", escolhaRx: "Confirme segunda linha e segurança hepática", via: "VO", apres: "Comprimido 100 mg",
+    sus: SUS_N, fonte: "Nisulid comprimidos, EMA (nimesulida), FDA (gestação).",
+    ind: "Segunda linha para dor aguda, após avaliação do risco hepático. Não usar para febre isolada.",
+    fx: [["Dose oral","50–100 mg a cada 12 h após refeições. Usar o menor tempo possível"],["Limite adotado · EMA","Máximo de 200 mg em 24 h, até 15 dias. Não usar a exceção de dose alta descrita na bula brasileira"]],
+    obs: "Hepatotoxicidade: contraindicada na insuficiência hepática. Contraindicada também na insuficiência renal grave, na insuficiência cardíaca grave e em distúrbio grave de coagulação. Restrições gerais dos anti-inflamatórios. Não usar em menores de 12 anos. Evitar álcool e fármacos hepatotóxicos. Suspender e avaliar se sintomas hepáticos, alteração de enzimas ou sintomas gripais. Não somar anti-inflamatórios. Na gestação, evitar a partir de 20 semanas e no terceiro trimestre. Entre 20 e 30 semanas, apenas se imprescindível e pelo menor tempo sob supervisão obstétrica, respeitando contraindicações da bula.",
     ps: ["Nimesulida 100 mg (1 cp) VO"],
-    rx: { nome: "Nimesulida 100 mg, comprimido", opc: [["12/12 h por 5 dias", "Tomar 1 comprimido por via oral de 12 em 12 horas, após as refeições, por 5 dias."]] } },
-  { cat: "Dor e febre", nome: "Paracetamol + codeína", via: "VO", apres: "Comprimido 500 mg + 30 mg (existe também 500 mg + 7,5 mg)",
+    rx: { nome: "Nimesulida 100 mg, comprimido", opc: [["100 mg de 12/12 h por até 5 dias","Tomar 1 comprimido por via oral de 12 em 12 horas, após as refeições, se necessário por até 5 dias. Máximo de 2 comprimidos por dia. Não combinar com álcool ou outro anti-inflamatório. Se urina escura, falta de apetite, náuseas ou dor abdominal, suspender e procurar atendimento."]] } },
+  { cat: "Dor e febre", nome: "Paracetamol + codeína", escolhaRx: "Confirme 500 + 30 mg, outros sedativos e paracetamol total", via: "VO", apres: "Comprimido com 500 mg de paracetamol e 30 mg de fosfato de codeína. O de 7,5 mg de fosfato de codeína tem os mesmos 500 mg de paracetamol.",
     sus: "a associação não consta na RENAME 2024 (a codeína isolada consta no Especializado).", fonte: "bula Tylex (cópia); Portaria SVS/MS 344/1998, lista A2, adendo (receita de controle especial).",
     ind: "Dor moderada a intensa sem resposta a analgésico simples.",
-    fx: [["Dose", "1 comprimido de 500 + 30 mg a cada 4 h; na dor intensa, 2 comprimidos a cada 6 h"], ["Máx.", "8 comprimidos por dia (240 mg de codeína e 4 g de paracetamol)"]],
-    obs: "Constipação, náusea, sedação e depressão respiratória; evitar com álcool e outros depressores. Risco de dependência: prescrever por poucos dias. Contraindicado em depressão respiratória, asma aguda, na amamentação e em menores de 12 anos.",
+    fx: [["Tylex · ambas as concentrações","1 comprimido de 4/4 h. Em dor mais intensa no adulto, 2 comprimidos de 6/6 h sob indicação específica"],["Máximo de bula para adultos","8 comprimidos em 24 h. Com 30 mg, 240 mg de fosfato de codeína. Com 7,5 mg, 60 mg. Ambas totalizam 4 g de paracetamol"],["Modelo · 500 + 30 mg","1 comprimido de 6/6 h se dor intensa. Até 4 por dia, 120 mg de fosfato de codeína e 2 g de paracetamol. Não combinar os esquemas"]],
+    obs: "Constipação, náusea, sedação e depressão respiratória; evitar com álcool e outros depressores. Risco de dependência: prescrever por poucos dias. Contraindicado em depressão respiratória, asma aguda, na amamentação e em menores de 12 anos. Contraindicado em metabolizador ultrarrápido de CYP2D6 conhecido. Somar o paracetamol de todas as apresentações. Individualizar em baixo peso, hepatopatia, insuficiência renal, desnutrição ou uso de álcool.",
     ps: ["Paracetamol 500 mg + codeína 30 mg (1 cp) VO"],
-    rx: { nome: "Paracetamol 500 mg + fosfato de codeína 30 mg, comprimido", ctrl: "c1", opc: [["6/6 h se dor, por 3 dias", "Tomar 1 comprimido por via oral de 6 em 6 horas, se dor intensa, por até 3 dias."]] } },
+    rx: { nome: "Paracetamol 500 mg + fosfato de codeína 30 mg, comprimido", ctrl: "c1", opc: [["6/6 h se dor, por 3 dias", "Tomar 1 comprimido por via oral de 6 em 6 horas, se dor intensa, por até 3 dias. Máximo de 4 comprimidos ao dia neste esquema. Não somar outro paracetamol ou codeína. Não dirigir nem consumir álcool. Se respiração lenta ou dificuldade para acordar, procurar emergência imediatamente."]] } },
   { cat: "Dor e febre", nome: "Tramadol oral", via: "VO",
     sus: SUS_N, fonte: "bula Tramal (cópia); Portaria SVS/MS 344/1998, lista A2, adendo (receita de controle especial).",
     ind: "Dor moderada a intensa.",
@@ -3185,51 +3174,51 @@ const ADULTO_PS = [
       { rot: "Gotas 100 mg/mL (40 gotas/mL; 2,5 mg/gota)", ps: ["Tramadol 50 mg (20 gotas) VO"],
         rx: { nome: "Cloridrato de tramadol 100 mg/mL, solução oral (gotas)", ctrl: "c1", opc: [["20 gotas de 6/6 h se dor, por 3 dias", "Tomar 20 gotas (50 mg) por via oral de 6 em 6 horas, se dor intensa, por até 3 dias."]] } },
     ] },
-  { cat: "Dor e febre", nome: "Ciclobenzaprina", via: "VO", apres: "Comprimidos de 5 e 10 mg",
-    sus: SUS_N, fonte: "bula Miosan (cópia).",
+  { cat: "Dor e febre", nome: "Ciclobenzaprina", idosoManual: true, checarIdade: true, escolhaRx: "Conferir idade, contraindicações e sedativos", via: "VO", apres: "Comprimidos de 5 e 10 mg",
+    sus: SUS_N, fonte: "Miosan, bula profissional. DailyMed, ciclobenzaprina de liberação imediata.",
     ind: "Espasmo muscular doloroso (lombalgia, cervicalgia, torcicolo).",
-    fx: [["Dose", "20–40 mg/dia, em 2 a 4 tomadas; máx. 60 mg/dia"], ["Prática comum", "5–10 mg à noite ou a cada 8–12 h, por até 2–3 semanas"]],
-    obs: "Sedação e efeitos anticolinérgicos. Contraindicada com IMAO, no infarto recente, em arritmias, bloqueios, insuficiência cardíaca, hipertireoidismo e glaucoma de ângulo fechado. Evitar em idosos.",
+    fx: [["Miosan · Brasil","20–40 mg/dia em 2–4 tomadas. Teto de bula de 60 mg/dia. No modelo, 10 mg de 12/12 h"],["Liberação imediata · EUA","5 mg de 8/8 h, até 10 mg de 8/8 h conforme resposta. Não somar os esquemas"],["Duração","Uso curto, até 2–3 semanas. Reavaliar antes de prolongar"]],
+    obs: "Sedação e efeitos anticolinérgicos. Evitar em idosos. Contraindicações incluem glaucoma, retenção urinária, IMAO atual ou nos últimos 14 dias, infarto recente, arritmias, distúrbios de condução, insuficiência cardíaca e hipertireoidismo. Conferir risco serotoninérgico, inclusive com tramadol e antidepressivos. Não dirigir, não beber, evitar outros sedativos.",
     ps: ["Ciclobenzaprina 10 mg (1 cp) VO"],
-    rx: { nome: "Cloridrato de ciclobenzaprina 10 mg, comprimido", opc: [["À noite por 7 dias", "Tomar 1 comprimido por via oral à noite, por 7 dias."], ["12/12 h por 7 dias", "Tomar 1 comprimido por via oral de 12 em 12 horas, por 7 dias."]] } },
+    rx: { nome: "Cloridrato de ciclobenzaprina 10 mg, comprimido", opc: [["10 mg de 12/12 h por até 7 dias","Tomar 1 comprimido de 10 mg por via oral de 12 em 12 horas por até 7 dias. Pode dar sono. Não dirigir nem consumir álcool."]] } },
   { cat: "Dor e febre", nome: "Orfenadrina + dipirona + cafeína", via: "VO", apres: "Comprimido 35 mg + 300 mg + 50 mg",
     sus: SUS_N, fonte: "bula Dorflex (cópia).",
     ind: "Dor musculoesquelética com contratura; cefaleia tensional.",
-    fx: [["Dose", "1–2 comprimidos, 3–4 vezes ao dia"]],
-    obs: "Efeitos anticolinérgicos da orfenadrina: evitar em glaucoma, retenção urinária, obstrução intestinal e miastenia. Valem as contraindicações da dipirona.",
-    ps: ["Orfenadrina 35 mg + dipirona 300 mg + cafeína 50 mg (2 cp) VO"],
-    rx: { nome: "Orfenadrina 35 mg + dipirona 300 mg + cafeína 50 mg, comprimido", opc: [["1 comprimido de 8/8 h se dor", "Tomar 1 comprimido por via oral de 8 em 8 horas, se dor."], ["2 comprimidos de 8/8 h se dor", "Tomar 2 comprimidos por via oral de 8 em 8 horas, se dor."]] } },
-  { cat: "Dor e febre", nome: "Colchicina", via: "VO", apres: "Comprimido 0,5 mg",
-    sus: SUS_N, fonte: "bula Colchis (cópia), para a manutenção e o ajuste renal; diretriz ACR 2020, para a dose baixa na crise (1,2 mg + 0,6 mg, adaptada ao comprimido de 0,5 mg).", nv: "texto original da EULAR 2016 (1 mg + 0,5 mg).",
-    ind: "Crise aguda de gota (iniciar o quanto antes).",
-    fx: [["Crise — dose baixa (diretriz; difere da bula)", "1 mg (2 comprimidos); após 1 h, mais 0,5 mg (1 comprimido)"], ["A partir de 12 h depois", "0,5 mg a cada 12 h até resolver"]],
-    obs: "Diarreia e vômitos indicam toxicidade. Insuficiência renal (bula): TFG 30–59, 0,5 mg 1 vez ao dia; TFG 15–29, 0,5 mg a cada 2–3 dias; TFG < 15, contraindicada. Risco de rabdomiólise com estatinas e fibratos. Não usar o esquema antigo de doses a cada 1–2 h até o alívio. Contraindicada na disfunção hepática grave e com inibidores fortes de CYP3A4 ou glicoproteína P (claritromicina, cetoconazol, ciclosporina).",
-    ps: ["Colchicina 1 mg (2 cp de 0,5 mg) VO"],
-    rx: { nome: "Colchicina 0,5 mg, comprimido", opc: [["12/12 h por 5 dias (após a dose inicial)", "A partir de 12 horas após a dose inicial, tomar 1 comprimido por via oral de 12 em 12 horas, por 5 dias. Suspender se houver diarreia."]] } },
+    fx: [["Dose", "1–2 comprimidos, 3–4 vezes ao dia. Máximo de 8 em 24 h"]],
+    obs: "Contraindicações incluem glaucoma, obstrução pilórica ou duodenal, hipertrofia da próstata, obstrução do colo da bexiga, miastenia gravis e contraindicações da dipirona. Atenção à sedação e à carga anticolinérgica. Não duplicar dipirona.",
+    ps: ["Orfenadrina + dipirona + cafeína, 2 comprimidos de 35 + 300 + 50 mg VO. Total de 70 mg de citrato de orfenadrina, 600 mg de dipirona e 100 mg de cafeína"],
+    rx: { nome: "Citrato de orfenadrina 35 mg + dipirona 300 mg + cafeína 50 mg, comprimido", opc: [["1 comprimido de 8/8 h se dor", "Tomar 1 comprimido por via oral de 8 em 8 horas, se dor. Não somar outro produto com dipirona."], ["2 comprimidos de 8/8 h se dor", "Tomar 2 comprimidos por via oral de 8 em 8 horas, se dor. Não somar outro produto com dipirona."]] } },
+  { cat: "Dor e febre", nome: "Colchicina", escolhaRx: "Confirme início em até 12 h, sem dose prévia, rim e interações", via: "VO", apres: "Comprimido 0,5 mg",
+    sus: SUS_N, fonte: "EULAR, recomendações para gota. Colchis e Coxym, posologia brasileira e função renal. DailyMed, interações.",
+    ind: "Crise de gota em adulto, nas primeiras 12 h de sintomas. Conferir doses já tomadas antes de qualquer administração.",
+    fx: [["EULAR · nas primeiras 12 h","1 mg VO (2 comprimidos de 0,5 mg) e mais 0,5 mg VO após 1 hora. Total de 1,5 mg. Sem outras doses no modelo"],["Continuação","Reavaliar sintomas, tolerância, função renal e interações antes de prescrever novas doses. Não duplicar a carga do PS"],["Bula brasileira · ajuste renal","TFGe 30–59 mL/min, 0,5 mg 1 vez/dia. De 15 a 29, 0,5 mg a cada 2–3 dias. Abaixo de 15, contraindicada. Não somar à carga"]],
+    obs: "Não aplicar a carga automaticamente em doença renal ou hepática, idosos frágeis, profilaxia com colchicina ou uso recente. As doses renais de bula não validam a carga da EULAR. Evitar com inibidores da CYP3A4 ou P-gp como claritromicina, itraconazol e ciclosporina, especialmente se disfunção renal ou hepática. Revisar estatinas e fibratos pelo risco de miotoxicidade. Suspender e avaliar de imediato se vômitos, diarreia, dor abdominal ou fraqueza muscular. Não repetir doses horárias até alívio.",
+    ps: ["Colchicina 1 mg (2 cp de 0,5 mg) VO agora e 0,5 mg (1 cp) VO após 1 hora. Total de 1,5 mg. Apenas se início da crise há até 12 h, sem dose prévia, com função renal e hepática preservadas e sem interação"],
+    rx: { nome: "Colchicina 0,5 mg, comprimido", opc: [["Crise recente · iniciar somente se ainda não recebeu colchicina","Nas primeiras 12 horas dos sintomas, se ainda não tomou colchicina para a crise, tomar 2 comprimidos de 0,5 mg por via oral juntos e mais 1 comprimido de 0,5 mg após 1 hora. Total de 3 comprimidos. Não repetir sem reavaliação. Se diarreia, vômitos, dor abdominal ou fraqueza, suspender e procurar atendimento imediato."]] } },
 
   /* ---------- Cefaleia e enxaqueca ---------- */
-  { cat: "Cefaleia e enxaqueca", nome: "Sumatriptano", via: "VO / SC",
-    sus: SUS_N, fonte: "bulas Imigran e Sumax (cópias).",
+  { cat: "Cefaleia e enxaqueca", nome: "Sumatriptano", idadeMaxAdulto: 791, checarIdade: true, escolhaRx: "Confirme dose, risco vascular e triptanos prévios", via: "VO / SC",
+    sus: SUS_N, fonte: "Sumax comprimidos e Sumax injetável, bulas profissionais.",
     ind: "Crise de enxaqueca moderada a intensa.",
     fx: [["Oral", "50–100 mg; se aliviou e a dor voltou, repetir após no mínimo 2 h; máx. 200 mg em 24 h"], ["Subcutâneo", "6 mg; se aliviou e a dor voltou, repetir após no mínimo 1 h; máx. 12 mg em 24 h"], ["Sem alívio com a 1ª dose", "não repetir na mesma crise"]],
-    obs: "Contraindicado em doença coronariana, vasoespasmo, AVC ou AIT prévios, doença arterial periférica, hipertensão não controlada, enxaqueca hemiplégica ou basilar, insuficiência hepática grave, uso de ergotamina ou outro triptano nas últimas 24 h e de IMAO nas últimas 2 semanas.",
+    obs: "Contraindicado em doença coronariana, vasoespasmo, AVC ou AIT prévios, doença arterial periférica, hipertensão não controlada, enxaqueca hemiplégica ou basilar, insuficiência hepática grave, uso de ergotamina ou outro triptano nas últimas 24 h e de IMAO nas últimas 2 semanas. Uso não recomendado acima de 65 anos. Via oral, começar com 50 mg. Alguns requerem 100 mg. Modelo limitado a uma repetição da dose escolhida. Não somar vias ou dosagens. Reavaliar se insuficiência hepática.",
     aps: [
-      { rot: "Comprimido 50 mg", ps: ["Sumatriptano 50 mg (1 cp) VO"],
-        rx: { nome: "Succinato de sumatriptano 50 mg, comprimido", opc: [["Na crise", "Tomar 1 comprimido por via oral no início da crise de enxaqueca. Se a dor melhorar e voltar, pode repetir após 2 horas; se a primeira dose não aliviar, não repetir. Não passar de 4 comprimidos em 24 horas."]] } },
-      { rot: "Comprimido 100 mg", ps: ["Sumatriptano 100 mg (1 cp) VO"],
-        rx: { nome: "Succinato de sumatriptano 100 mg, comprimido", opc: [["Na crise", "Tomar 1 comprimido por via oral no início da crise de enxaqueca. Se a dor melhorar e voltar, pode repetir após 2 horas; se a primeira dose não aliviar, não repetir. Não passar de 2 comprimidos em 24 horas."]] } },
-      { rot: "Seringa SC 6 mg/0,5 mL", ps: ["Sumatriptano 6 mg (1 seringa) SC"] },
+      { via: "VO", rot: "Comprimido 50 mg", ps: ["Sumatriptano 50 mg (1 cp) VO"],
+        rx: { nome: "Sumatriptana (como succinato) 50 mg, comprimido", opc: [["Na crise", "Tomar 1 comprimido por via oral no início da crise de enxaqueca. Se a dor melhorar e voltar, pode repetir 1 comprimido uma única vez após pelo menos 2 horas. Se a primeira dose não aliviar, não repetir. No máximo 2 comprimidos de 50 mg neste esquema em 24 horas. Não associar outro triptano ou ergotamina."]] } },
+      { via: "VO", rot: "Comprimido 100 mg", ps: ["Sumatriptano 100 mg (1 cp) VO"],
+        rx: { nome: "Sumatriptana (como succinato) 100 mg, comprimido", opc: [["Na crise", "Tomar 1 comprimido por via oral no início da crise de enxaqueca. Se a dor melhorar e voltar, pode repetir 1 comprimido uma única vez após pelo menos 2 horas. Se a primeira dose não aliviar, não repetir. No máximo 2 comprimidos de 100 mg em 24 horas. Não associar outro triptano ou ergotamina."]] } },
+      { via: "SC", rot: "Seringa SC 6 mg/0,5 mL", ps: ["Sumatriptana 6 mg (0,5 mL, 1 seringa) somente SC, face externa do braço ou coxa. Não aplicar IV"] },
     ] },
   { cat: "Cefaleia e enxaqueca", nome: "Dipirona + isometepteno + cafeína", via: "VO",
     sus: SUS_N, fonte: "bula Neosaldina (cópia).",
     ind: "Cefaleia tensional e crise leve de enxaqueca.",
     fx: [["Comprimido", "1–2 comprimidos a cada 6 h; máx. 8 por dia"], ["Gotas (30 gotas/mL)", "30–60 gotas a cada 6 h; máx. 240 gotas por dia"]],
-    obs: "O isometepteno é vasoconstritor: contraindicado na crise hipertensiva; cautela na doença coronariana. Valem as contraindicações da dipirona.",
+    obs: "O isometepteno é vasoconstritor: contraindicado na crise hipertensiva; cautela na doença coronariana. Valem as contraindicações da dipirona. Não converter drágeas em gotas. O sal e a quantidade de isometepteno diferem. Somar a dipirona de todos os produtos.",
     aps: [
-      { rot: "Comprimido revestido 300 mg + 30 mg + 30 mg", ps: ["Dipirona 300 mg + isometepteno 30 mg + cafeína 30 mg (2 cp) VO"],
-        rx: { nome: "Dipirona 300 mg + mucato de isometepteno 30 mg + cafeína 30 mg, comprimido revestido", opc: [["1 a 2 comprimidos de 6/6 h se dor", "Tomar 1 a 2 comprimidos por via oral de 6 em 6 horas, se dor de cabeça. Não passar de 8 comprimidos por dia."]] } },
-      { rot: "Gotas 300 mg + 50 mg + 30 mg por mL", ps: ["Dipirona + isometepteno + cafeína 40 gotas VO"],
-        rx: { nome: "Dipirona + isometepteno + cafeína, solução oral (gotas)", opc: [["40 gotas de 6/6 h se dor", "Tomar 40 gotas por via oral de 6 em 6 horas, se dor de cabeça."]] } },
+      { rot: "Comprimido revestido 300 mg + 30 mg + 30 mg", ps: ["Dipirona + mucato de isometepteno + cafeína, 2 drágeas de 300 + 30 + 30 mg VO. Total de 600 + 60 + 60 mg, respectivamente"],
+        rx: { nome: "Dipirona 300 mg + mucato de isometepteno 30 mg + cafeína 30 mg, comprimido revestido", opc: [["1 a 2 comprimidos de 6/6 h se dor", "Tomar 1 a 2 comprimidos por via oral de 6 em 6 horas, se dor de cabeça. Não passar de 8 comprimidos por dia. Não somar outro produto com dipirona."]] } },
+      { rot: "Gotas 300 mg + 50 mg + 30 mg por mL", ps: ["Dipirona + cloridrato de isometepteno + cafeína (300 + 50 + 30 mg/mL, 30 gotas/mL), 40 gotas VO em água"],
+        rx: { nome: "Dipirona + cloridrato de isometepteno + cafeína, solução oral 300 + 50 + 30 mg/mL (30 gotas/mL)", opc: [["40 gotas de 6/6 h se dor", "Tomar 40 gotas em um pouco de água por via oral de 6 em 6 horas, se dor de cabeça. Máximo de 160 gotas em 24 horas neste esquema. Não somar outro produto com dipirona."]] } },
     ] },
   { cat: "Cefaleia e enxaqueca", nome: "Clorpromazina injetável", idosoManual: true, checarIdade: true, via: "IM", apres: "Ampola 25 mg/5 mL (5 mg/mL)",
     sus: SUS_B, fonte: "bulas Amplictil injetável e Longactil (cópias); Protocolo nacional de cefaleias nas unidades de urgência (ABN/SBCe, 2018).",
@@ -3726,36 +3715,39 @@ const ADULTO_PS = [
     obs: "Antileucotrieno. Na asma é menos eficaz que o corticoide inalatório diário, sobretudo para prevenir exacerbações, e não serve para a crise (GINA 2026). Associado a efeitos neuropsiquiátricos graves: agitação, agressividade, pesadelos, insônia, depressão, ideias e atos suicidas; orientar a suspender e procurar o médico. Pode ser tomado com ou sem alimento. De 6 a 14 anos a dose é de 5 mg (comprimido mastigável): ver Pediatria.",
     rx: { nome: "Montelucaste de sódio 10 mg, comprimido revestido", opc: [["1 comp à noite", "Tomar 1 comprimido por via oral 1 vez ao dia, à noite. Não usar para alívio da crise. Uso contínuo até a reavaliação."]] } },
   { cat: "Alergia", nome: "Loratadina", via: "VO", apres: "Comprimido 10 mg",
-    sus: SUS_B, fonte: "bula Claritin (cópia).",
+    sus: SUS_B, fonte: "Claritin, bula profissional. Clarityn, SmPC britânico.",
     ind: "Urticária, rinite alérgica, prurido.",
     fx: [["Dose", "10 mg 1 vez ao dia"]],
-    obs: "Pouco sedativa. Na insuficiência hepática grave ou renal, 10 mg em dias alternados.",
+    obs: "Pode causar sonolência. Na hepatopatia grave, iniciar com 10 mg em dias alternados, fora do modelo diário. Na insuficiência renal isolada, o resumo britânico não exige ajuste. Conferir bula local.",
     ps: ["Loratadina 10 mg (1 cp) VO"],
     rx: { nome: "Loratadina 10 mg, comprimido", opc: [["1x/dia por 7 dias", "Tomar 1 comprimido por via oral 1 vez ao dia por 7 dias."], ["1x/dia por 5 dias", "Tomar 1 comprimido por via oral 1 vez ao dia por 5 dias."]] } },
   { cat: "Alergia", nome: "Desloratadina", via: "VO", apres: "Comprimido 5 mg",
-    sus: SUS_N, fonte: "bula Desalex (cópia).",
+    sus: SUS_N, fonte: "Organon, Desalex xarope e comprimido, bula profissional.",
     ind: "Urticária, rinite alérgica.",
     fx: [["Dose", "5 mg 1 vez ao dia"]],
     obs: "Pouco sedativa.",
     rx: { nome: "Desloratadina 5 mg, comprimido", opc: [["1x/dia por 7 dias", "Tomar 1 comprimido por via oral 1 vez ao dia por 7 dias."]] } },
-  { cat: "Alergia", nome: "Fexofenadina", via: "VO", apres: "Comprimidos de 120 e 180 mg",
-    sus: SUS_N, fonte: "bula Allegra (cópia).",
-    ind: "Rinite alérgica (120 mg) e urticária (180 mg).",
-    fx: [["Dose", "120–180 mg 1 vez ao dia"]],
-    obs: "Não sedativa. Não tomar com suco de frutas nem com antiácido.",
-    rx: { nome: "Cloridrato de fexofenadina 180 mg, comprimido", opc: [["1x/dia por 7 dias", "Tomar 1 comprimido por via oral 1 vez ao dia por 7 dias."]] } },
-  { cat: "Alergia", nome: "Dexclorfeniramina", via: "VO", apres: "Comprimido 2 mg; solução 2 mg/5 mL",
-    sus: SUS_B, fonte: "bula Polaramine (cópia).",
+  { cat: "Alergia", nome: "Fexofenadina", via: "VO",
+    sus: SUS_N, fonte: "Allegra, bula profissional de comprimidos.",
+    ind: "Rinite alérgica ou urticária, conforme apresentação.",
+    fx: [["Rinite alérgica","120 mg ou 180 mg VO, 1 vez/dia"],["Urticária","180 mg VO 1 vez/dia. O esquema de 120 mg uma vez ao dia é para rinite"]],
+    obs: "Tomar com água. Evitar sucos de fruta e alimentos muito gordurosos. Separar por 2 h de antiácidos com alumínio ou magnésio. Não combinar apresentações.",
+    aps: [
+      { rot: "Comprimido 180 mg · rinite ou urticária", rx: { nome: "Cloridrato de fexofenadina 180 mg, comprimido", opc: [["rinite ou urticária · 1 vez/dia","Tomar 1 comprimido por via oral 1 vez ao dia por até 7 dias, com água e sem suco de frutas. Separar por 2 horas de antiácidos com alumínio ou magnésio."]] } },
+      { rot: "Comprimido 120 mg · rinite", rx: { nome: "Cloridrato de fexofenadina 120 mg, comprimido", opc: [["rinite · 1 vez/dia","Tomar 1 comprimido por via oral 1 vez ao dia por até 7 dias, com água e sem suco de frutas. Separar por 2 horas de antiácidos com alumínio ou magnésio."]] } },
+    ] },
+  { cat: "Alergia", nome: "Dexclorfeniramina", idosoManual: true, checarIdade: true, via: "VO", apres: "Comprimido revestido de 2 mg ou solução de 2 mg/5 mL. Não confundir com Repetabs nem com gotas",
+    sus: SUS_B, fonte: "Polaramine. Diretriz internacional de urticária, 2026.",
     ind: "Urticária, prurido, reações alérgicas leves.",
-    fx: [["Dose", "2 mg a cada 6–8 h; máx. 12 mg/dia"]],
-    obs: "Sedativa: orientar a não dirigir. Efeitos anticolinérgicos: evitar em glaucoma de ângulo fechado, retenção urinária e idosos. Contraindicada com IMAO.",
+    fx: [["Dose","2 mg (1 comprimido inteiro ou 5 mL da solução de 0,4 mg/mL) de 6/6 a 8/8 h. Teto de bula de 12 mg/dia. Não somar apresentações"]],
+    obs: "Sedativa: orientar a não dirigir. Efeitos anticolinérgicos: evitar em glaucoma de ângulo fechado, retenção urinária e idosos. Contraindicada com IMAO. Na urticária crônica, preferir anti-histamínico H1 de segunda geração. Não substitui adrenalina IM na anafilaxia.",
     ps: ["Dexclorfeniramina 2 mg (1 cp) VO"],
     rx: { nome: "Maleato de dexclorfeniramina 2 mg, comprimido", opc: [["8/8 h por 5 dias", "Tomar 1 comprimido por via oral de 8 em 8 horas por 5 dias. Pode causar sono."]] } },
-  { cat: "Alergia", nome: "Hidroxizina", via: "VO", apres: "Comprimido 25 mg",
-    sus: SUS_N, fonte: "bula Hixizine (cópia).",
+  { cat: "Alergia", nome: "Hidroxizina", escolhaRx: "Conferir risco de QT e interações", idosoManual: true, checarIdade: true, via: "VO", apres: "Comprimido 25 mg",
+    sus: SUS_N, fonte: "Hixizine, bula profissional. EMA, segurança da hidroxizina. Diretriz internacional de urticária, 2026.",
     ind: "Urticária e prurido intenso.",
     fx: [["Dose", "25 mg a cada 6–8 h; máx. 100 mg/dia"]],
-    obs: "Sedativa. Contraindicada com outras drogas que prolongam o QT (amiodarona, haloperidol, citalopram, macrolídeos, quinolonas, metadona) e no QT longo; cautela na hipocalemia e na bradicardia. Evitar em idosos (máx. 50 mg/dia). Tratamento por no máximo 10 dias.",
+    obs: "Sedativa. Contraindicada com outras drogas que prolongam o QT (amiodarona, haloperidol, citalopram, macrolídeos, quinolonas, metadona) e no QT longo; cautela na hipocalemia e na bradicardia. Evitar em idosos (máx. 50 mg/dia). Tratamento por no máximo 10 dias. Risco de torsades de pointes. Contraindicada em QT longo, bradicardia relevante, hipocalemia ou hipomagnesemia significativas e com fármacos que prolongam QT. Verificar também doença cardiovascular e história familiar de morte súbita. Pode causar sedação importante. Na urticária crônica, preferir anti-histamínico H1 de segunda geração. Não substitui adrenalina IM na anafilaxia.",
     ps: ["Hidroxizina 25 mg (1 cp) VO"],
     rx: { nome: "Cloridrato de hidroxizina 25 mg, comprimido", opc: [["8/8 h por 5 dias", "Tomar 1 comprimido por via oral de 8 em 8 horas por 5 dias. Pode causar sono."], ["À noite por 5 dias", "Tomar 1 comprimido por via oral à noite por 5 dias."]] } },
   { cat: "Alergia", nome: "Prometazina oral", via: "VO", apres: "Comprimido 25 mg",
@@ -4249,24 +4241,24 @@ const ADULTO_PS = [
     ps: ["Pantoprazol 80 mg EV de ataque (2 fr de 40 mg, cada um em 10 mL de SF 0,9%, administrar em 3 min por frasco)","Pantoprazol 80 mg EV em BIC (reconstituir 2 fr de 40 mg com 10 mL de SF 0,9% cada e completar com SF até 100 mL finais, 0,8 mg/mL) a 10 mL/h (8 mg/h), trocar a cada 10 h e encerrar após 72 h, após ataque","Pantoprazol 40 mg (1 fr em 10 mL de SF 0,9%) EV em 3 min de 12/12 h por 72 h, após ataque, em vez da BIC"] },
 
   /* ---------- Lote de 20/12/2026: alergia, enxaqueca, psicotrópicos e anticonvulsivantes ---------- */
-  { cat: "Alergia", nome: "Dexclorfeniramina + betametasona", via: "VO",
-    sus: SUS_N, fonte: "bula Celestamine (cópia).",
+  { cat: "Alergia", nome: "Dexclorfeniramina + betametasona", escolhaRx: "Confirmar indicação de corticoide e duração", via: "VO",
+    sus: SUS_N, fonte: "Celestamine, bula profissional. Diretriz internacional de urticária, 2026.",
     ind: "Urticária, dermatite alérgica ou de contato, rinite alérgica e outras reações alérgicas que pedem corticoide por poucos dias.",
     fx: [["Adultos e maiores de 12 anos", "1–2 comprimidos, ou 5–10 mL do xarope, 3 a 4 vezes ao dia"], ["Máx.", "8 comprimidos ou 40 mL do xarope por dia"]],
-    obs: "Associação de anti-histamínico sedativo com corticoide (betametasona 0,25 mg por comprimido): usar pelo menor tempo possível e reduzir a dose assim que houver melhora. Sedação: orientar a não dirigir. Cautela em diabetes, hipertensão, úlcera péptica, glaucoma e idosos. Contraindicada na infecção fúngica sistêmica e com IMAO. Em crianças, usar a aba Pediatria.",
+    obs: "Associação de anti-histamínico sedativo com corticoide (betametasona 0,25 mg por comprimido): usar pelo menor tempo possível e reduzir a dose assim que houver melhora. Sedação: orientar a não dirigir. Cautela em diabetes, hipertensão, úlcera péptica, glaucoma e idosos. Contraindicada na infecção fúngica sistêmica e com IMAO. Em crianças, usar a aba Pediatria. Contém betametasona sistêmica. Avaliar indicação, infecção, glicemia e tempo de uso. Não combinar com dexclorfeniramina isolada. Na urticária crônica, preferir anti-histamínico H1 de segunda geração. Não substitui adrenalina IM na anafilaxia.",
     aps: [
       { rot: "Comprimido 2 mg + 0,25 mg", ps: ["Dexclorfeniramina 2 mg + betametasona 0,25 mg (1 cp) VO"],
         rx: { nome: "Maleato de dexclorfeniramina 2 mg + betametasona 0,25 mg, comprimido", opc: [["1 cp de 8/8 h por 5 dias", "Tomar 1 comprimido por via oral de 8 em 8 horas por 5 dias. Pode causar sono: não dirigir."], ["1 cp de 12/12 h por 5 dias", "Tomar 1 comprimido por via oral de 12 em 12 horas por 5 dias. Pode causar sono: não dirigir."]] } },
       { rot: "Xarope 2 mg + 0,25 mg por 5 mL",
         rx: { nome: "Maleato de dexclorfeniramina 2 mg/5 mL + betametasona 0,25 mg/5 mL, xarope", opc: [["5 mL de 8/8 h por 5 dias", "Tomar 5 mL por via oral de 8 em 8 horas por 5 dias. Pode causar sono: não dirigir."]] } },
     ] },
-  { cat: "Cefaleia e enxaqueca", nome: "Naratriptana", via: "VO", apres: "Comprimido revestido 2,5 mg",
-    sus: SUS_N, fonte: "bula Naramig (cópia).",
+  { cat: "Cefaleia e enxaqueca", nome: "Naratriptana", idadeMaxAdulto: 791, checarIdade: true, escolhaRx: "Confirme função renal e hepática e risco vascular", via: "VO", apres: "Comprimido revestido 2,5 mg",
+    sus: SUS_N, fonte: "Naramig, bula profissional.",
     ind: "Crise de enxaqueca, com ou sem aura.",
     fx: [["Dose", "2,5 mg no início da crise"], ["Se a dor aliviou e voltou", "repetir 2,5 mg após no mínimo 4 h"], ["Máx.", "5 mg (2 comprimidos) em 24 h"], ["Insuficiência renal ou hepática leve a moderada", "máx. 2,5 mg (1 comprimido) em 24 h"], ["Sem alívio com a 1ª dose", "não repetir na mesma crise"]],
-    obs: "Início de ação mais lento e efeito mais longo que o do sumatriptano, com menos recorrência. Contraindicada em doença coronariana, infarto prévio, vasoespasmo, AVC ou AIT prévios, doença arterial periférica, hipertensão não controlada, insuficiência renal ou hepática grave e com ergotamina ou outro triptano nas últimas 24 h. A bula não recomenda acima de 65 anos. Risco de síndrome serotoninérgica com outros serotoninérgicos.",
+    obs: "Início de ação mais lento e efeito mais longo que o do sumatriptano, com menos recorrência. Contraindicada em doença coronariana, infarto prévio, vasoespasmo, AVC ou AIT prévios, doença arterial periférica, hipertensão não controlada, insuficiência renal ou hepática grave e com ergotamina ou outro triptano nas últimas 24 h. A bula não recomenda acima de 65 anos. Risco de síndrome serotoninérgica com outros serotoninérgicos. Contraindicada se ClCr < 15 mL/min ou Child-Pugh C. Não usar o esquema de repetição na insuficiência renal ou hepática.",
     ps: ["Naratriptana 2,5 mg (1 cp) VO"],
-    rx: { nome: "Cloridrato de naratriptana 2,5 mg, comprimido revestido", opc: [["Na crise", "Tomar 1 comprimido por via oral no início da crise de enxaqueca. Se a dor melhorar e voltar, pode repetir após 4 horas; se a primeira dose não aliviar, não repetir. Não passar de 2 comprimidos em 24 horas."]] } },
+    rx: { nome: "Naratriptana 2,5 mg (como cloridrato), comprimido revestido", opc: [["Função renal e hepática normais · se recorrência","Tomar 1 comprimido por via oral no início da crise de enxaqueca. Se a dor melhorar e voltar, pode repetir 1 comprimido uma única vez após pelo menos 4 horas. Se a primeira dose não aliviar, não repetir. Máximo de 2 em 24 horas. Não associar outro triptano ou ergotamina."],["Disfunção renal ou hepática leve a moderada","Tomar 1 comprimido por via oral no início da crise de enxaqueca. Não repetir em 24 horas. Não associar outro triptano ou ergotamina."]] } },
 
   /* ---------- Neurologia e psiquiatria: ansiolíticos e hipnóticos ---------- */
   { cat: "Psiquiatria", nome: "Alprazolam", escolhaRx: "Confirme indicação e risco de sedação", idosoManual: true, checarIdade: true, via: "VO", apres: "Comprimidos de 0,25, 0,5, 1 e 2 mg",
@@ -4680,12 +4672,12 @@ const ADULTO_PS = [
     fx: [["Dose", "10 mg à noite"], ["Maiores de 65 anos", "5 mg à noite (gotas de 5 mg/mL; nem todo comprimido pode ser partido)"]],
     obs: "Sonolência e ganho de peso. Com uso prolongado causa parkinsonismo e depressão, sobretudo em idosos: contraindicada na doença de Parkinson, em antecedente de sintomas extrapiramidais e na depressão. Reavaliar em 1 a 2 meses e suspender se não houver resposta. Não trata a crise aguda; na vertigem posicional paroxística benigna, o tratamento é a manobra de reposição, e o supressor vestibular atrasa a compensação.",
     rx: { nome: "Dicloridrato de flunarizina 10 mg, comprimido", opc: [["1 comprimido à noite por 30 dias", "Tomar 1 comprimido por via oral à noite, ao deitar, por 30 dias."]] } },
-  { cat: "Alergia", nome: "Cetirizina", via: "VO", apres: "Comprimido 10 mg; solução oral 1 mg/mL",
-    sus: SUS_N, fonte: "bula profissional Zyrtec (GSK, 2025).",
+  { cat: "Alergia", nome: "Cetirizina", escolhaRx: "Confirmar ClCr e dose", via: "VO", apres: "Comprimido 10 mg; solução oral 1 mg/mL",
+    sus: SUS_N, fonte: "Zyrtec solução e comprimidos, bula profissional.",
     ind: "Urticária, rinite alérgica, prurido.",
-    fx: [["Dose", "10 mg 1 vez ao dia"]],
-    obs: "Pode causar sonolência. Depuração de creatinina de 30–49 mL/min: 5 mg/dia; abaixo de 30: 5 mg a cada 2 dias; contraindicada na doença renal terminal (abaixo de 10 mL/min).",
-    rx: { nome: "Dicloridrato de cetirizina 10 mg, comprimido", opc: [["1x/dia por 7 dias", "Tomar 1 comprimido por via oral 1 vez ao dia por 7 dias."]] } },
+    fx: [["ClCr ≥ 50 mL/min","10 mg VO 1 vez ao dia, 1 comprimido de 10 mg ou 10 mL da solução de 1 mg/mL"],["ClCr 30–49 mL/min","5 mg uma vez ao dia (5 mL da solução)"],["ClCr 10–29 mL/min","5 mg a cada 48 h (5 mL da solução)"],["ClCr < 10 mL/min","Contraindicada"]],
+    obs: "Pode causar sonolência. Se necessário ajustar pela função renal, utilizar a solução apropriada. O modelo com comprimido de 10 mg não contempla o ajuste.",
+    rx: { nome: "Dicloridrato de cetirizina 10 mg, comprimido", opc: [["ClCr ≥ 50 mL/min · 1x/dia por 7 dias", "Tomar 1 comprimido por via oral 1 vez ao dia por 7 dias."]] } },
   { cat: "Gastrointestinal", nome: "Diosmina + hesperidina", via: "VO", apres: "Comprimido 450 mg + 50 mg (500 mg); também 900 mg + 100 mg (1.000 mg)",
     sus: SUS_N, fonte: "bula Daflon (Servier, 2019).",
     ind: "Crise hemorroidária; sintomas da doença venosa crônica.",
@@ -5347,6 +5339,22 @@ function efetivo(m, k) {
 }
 
 /* Faixa de dose por tomada, já com tetos e piso. */
+/* Gotejador Tylenol 200 mg/mL, 14 a 16 gotas/mL. Nunca supor 15 gotas exatas. */
+function gotasParacetamol(w,i) {
+  if(!w||w<3||i==null||i<1||i>=216)return null;
+  const minimo=adol(i)?40:1, limite=adol(i)?70:35;
+  const g=Math.min(Math.round(w),limite,Math.floor(15*w*14/200+1e-9));
+  if(g<minimo)return null;
+  return {g,faixa:intervaloExato(g*12.5,g*14.2)+" mg, estimados pela bula",texto:g+" gotas da solução de 200 mg/mL com 14–16 gotas/mL"};
+}
+function faixaParacetamol(w,i){
+  const p=gotasParacetamol(w,i);
+  return p?[["Dose",p.texto],["Paracetamol",p.faixa],["Frequência","6/6 h se necessário, até 4 doses em 24 h no modelo"],["Cuidado","Confirmar o gotejador. Não administrar diretamente na boca."]]:[["Apresentação","Sem opção em gotas neste peso e idade. Conferir outra apresentação."]];
+}
+function paracetamolSuspensao(w,conc){
+  if(conc===100)return Math.round(w*1.25+1e-9)*10;
+  return w<16?160:w<22?240:w<27?320:w<32?400:480;
+}
 function faixaDose(m, w, i) {
   const n = m.modo === "dia" ? m.div : 1;
   let mn = m.min, mx = m.max;
@@ -5489,9 +5497,11 @@ function preparoAtbPed(m,d,i,v) {
 function calcular(m, w, i) {
   if(m.somenteReferencia)return {linhas:[["Referência",m.somenteReferencia]]};
   if(i==null&&(m.exigirIdade||m.oralAtb&&m.idadeMin))return {linhas:[["Idade","Informe a idade para calcular."]]};
-  if(m.oralAtb&&(m.idadeMin&&i<m.idadeMin||m.pesoMin&&w<m.pesoMin))return {linhas:[["Apresentação","Fora da faixa deste esquema."]]};
+  if((m.idadeMin&&i!=null&&i<m.idadeMin)||(m.pesoMin&&w!=null&&w<m.pesoMin))return {linhas:[["Apresentação","Fora da faixa deste esquema."]]};
   if(m.pesoMax!=null&&w!=null&&w>m.pesoMax)return {linhas:[["Apresentação","Fora da faixa de peso deste esquema. Conferir outra formulação."]]};
   if(m.idadeMax!=null&&i!=null&&i>m.idadeMax)return {linhas:[["Indicação","Fora da idade deste esquema. Conferir a alternativa em Observações."]]};
+  const limitePed=m.condicaoPed?.(w,i);
+  if(limitePed)return {linhas:[["Apresentação",limitePed]]};
   if(m.iver){
     const x=ivermectinaOral(w);
     if(!x.dose||i!=null&&i<60)return {linhas:[["Restrição","Não usar em menores de 5 anos ou abaixo de 15 kg."]]};
@@ -5678,12 +5688,14 @@ function restricaoPaciente(m, ped, w, i) {
   if(ped&&m?.pesoMax!=null&&w!=null&&w>m.pesoMax)return "peso acima do limite de "+fmt(m.pesoMax)+" kg desta apresentação. Conferir a formulação";
   if(ped&&m?.idadeMax!=null&&i!=null&&i>m.idadeMax)return "idade acima da faixa deste esquema. Ver indicação e observações do cartão";
   if (ped && m?.idadeMin && i != null && i < m.idadeMin) return "abaixo da idade mínima (" + idadeTxt(m.idadeMin) + ")";
+  if(ped&&w&&i!=null&&m?.condicaoPed){const motivo=m.condicaoPed(w,i);if(motivo)return motivo;}
   if (ped && m?.pesoMin && w && w < m.pesoMin) return "abaixo do peso mínimo (" + fmt(m.pesoMin) + " kg)";
   if (i != null && i < 1) return "recém-nascido fora do escopo da calculadora";
   if (i != null && i >= 1440) return "confira a idade e a unidade";
   if (ped && i != null && i >= 216) return "idade de adulto. Confira o perfil do atendimento";
   if(!ped&&m?.terli&&w&&terlipressinaVarizes(w,m.mlAcetato||5).excede)return "a manutenção de 4/4 h supera o limite diário de bula neste peso. Rever a dose antes de prescrever";
   if(!ped&&m?.checarIdade&&i==null)return "informe a idade para conferir a dose";
+  if(!ped&&m?.idadeMaxAdulto&&i>m.idadeMaxAdulto)return "fora da faixa etária desta apresentação. Individualizar a conduta";
   if(!ped&&m?.idosoManual&&i>=720)return "a partir dos 60 anos individualizar a dose. Sem prescrição automática";
   if(!ped&&m?.exigirPeso&&!w)return "informe o peso para conferir o limite da apresentação";
   if(!ped&&m?.pesoMin&&w!=null&&w<m.pesoMin)return "abaixo do peso mínimo ("+fmt(m.pesoMin)+" kg)";
@@ -5703,6 +5715,35 @@ function impedimento(m, ped, w, i) {
     (c.perfil && c.perfil !== (ped ? "ped" : "adu") ? "perfil " + nomePerfil(c.perfil) + " ativo. Confira o perfil acima ou use Novo" : "");
 }
 const paresEvitarRx=[
+  ["A:Hidroxizina","A:Levofloxacino","Hidroxizina com levofloxacino. Risco de prolongamento do QT. Rever a associação"],
+  ["A:Hidroxizina","A:Ciprofloxacino","Hidroxizina com ciprofloxacino. Risco de prolongamento do QT. Rever a associação"],
+  ["A:Hidroxizina","A:Nortriptilina","Hidroxizina com nortriptilina. Risco de prolongamento do QT. Rever a associação"],
+  ["A:Hidroxizina","A:Amitriptilina","Hidroxizina com amitriptilina. Risco de prolongamento do QT. Rever a associação"],
+  ["A:Hidroxizina","A:Venlafaxina","Hidroxizina com venlafaxina. Risco de prolongamento do QT. Rever a associação"],
+  ["A:Hidroxizina","A:Escitalopram","Hidroxizina com escitalopram. Risco de prolongamento do QT. Rever a associação"],
+  ["A:Hidroxizina","A:Fluoxetina","Hidroxizina com fluoxetina. Risco de prolongamento do QT. Rever a associação"],
+  ["A:Hidroxizina","A:Olanzapina","Hidroxizina com olanzapina. Risco de prolongamento do QT. Rever a associação"],
+  ["A:Hidroxizina","A:Risperidona","Hidroxizina com risperidona. Risco de prolongamento do QT. Rever a associação"],
+  ["A:Hidroxizina","A:Clorpromazina oral","Hidroxizina com clorpromazina oral. Risco de prolongamento do QT. Rever a associação"],
+  ["A:Hidroxizina","A:Haloperidol oral","Hidroxizina com haloperidol oral. Risco de prolongamento do QT. Rever a associação"],
+  ["A:Hidroxizina","A:Amiodarona oral","Hidroxizina com amiodarona oral. Risco de prolongamento do QT. Rever a associação"],
+  ["A:Hidroxizina","A:Ondansetrona oral","Hidroxizina com ondansetrona oral. Risco de prolongamento do QT. Rever a associação"],
+  ["A:Hidroxizina","A:Domperidona","Hidroxizina com domperidona. Risco de prolongamento do QT. Rever a associação"],
+  ["A:Hidroxizina","A:Claritromicina","Hidroxizina com claritromicina. Risco de prolongamento do QT. Rever a associação"],
+  ["A:Hidroxizina","A:Azitromicina","Hidroxizina com azitromicina. Risco de prolongamento do QT. Rever a associação"],
+  ["A:Loratadina","A:Desloratadina","Evitar combinar loratadina com seu metabólito desloratadina no mesmo modelo"],
+  ["A:Dexclorfeniramina","A:Dexclorfeniramina + betametasona","Há duplicação da dexclorfeniramina. Escolha apenas uma apresentação"],
+  ["Hidroxizina","Eritromicina","Hidroxizina com eritromicina. Risco de prolongamento do QT. Rever a associação"],
+  ["Hidroxizina","Ondansetrona oral","Hidroxizina com ondansetrona oral. Risco de prolongamento do QT. Rever a associação"],
+  ["Hidroxizina","Domperidona","Hidroxizina com domperidona. Risco de prolongamento do QT. Rever a associação"],
+  ["Hidroxizina","Claritromicina","Hidroxizina com claritromicina. Risco de prolongamento do QT. Rever a associação"],
+  ["Hidroxizina","Azitromicina","Hidroxizina com azitromicina. Risco de prolongamento do QT. Rever a associação"],
+  ["Loratadina","Desloratadina","Evitar combinar loratadina com seu metabólito desloratadina no mesmo modelo"],
+  ["Dexclorfeniramina","Dexclorfeniramina + betametasona","Há duplicação da dexclorfeniramina. Escolha apenas uma apresentação"],
+  ["A:Sumatriptano","A:Naratriptana","Não associar dois triptanos nem usar outro nas últimas 24 horas"],
+  ["A:Colchicina","A:Itraconazol","Risco de toxicidade grave com colchicina e itraconazol. Rever tratamento, função renal e função hepática"],
+  ["A:Colchicina","A:Claritromicina","Risco de toxicidade grave com colchicina e claritromicina. Rever tratamento, função renal e função hepática"],
+  ["A:Paracetamol","A:Paracetamol + codeína","Há paracetamol isolado e associado à codeína. Não somar esquemas automáticos pelo risco de sobredose"],
   ["A:Atorvastatina","A:Itraconazol","Os modelos de 40 e 80 mg de atorvastatina excedem o limite com itraconazol. Rever associação e tratamento"],
   ["A:Atorvastatina","A:Claritromicina","Os modelos de 40 e 80 mg de atorvastatina excedem o limite com claritromicina. Rever associação e tratamento"],
   ["A:Nifedipino retard","A:Rifampicina — contato de meningite","Rifampicina reduz o efeito de nifedipino. Associação contraindicada na bula do Retard"],
@@ -5727,7 +5768,12 @@ function conflitoReceita(ch) {
   if(!ch||!selecionados[ch])return "";
   const id=ch.split("|")[0], itens=Object.keys(selecionados).filter(k=>selecionados[k]);
   const ativos=new Set(itens.map(k=>k.split("|")[0]));
-  if(["A:Bupropiona","A:Digoxina","A:Zolpidem","A:Trazodona","A:Clonazepam","A:Fluoxetina","A:Escitalopram","A:Paroxetina","A:Haloperidol oral","A:Risperidona","A:Clorpromazina oral","A:Levomepromazina"].includes(id)
+  const aines=["A:Ibuprofeno","A:Cetoprofeno","A:Diclofenaco","A:Cetorolaco","A:Tenoxicam","A:Naproxeno","A:Nimesulida","Ibuprofeno","Cetoprofeno gotas"];
+  if(aines.includes(id)&&itens.filter(k=>aines.includes(k.split("|")[0])).length>1)
+    return "Há dois anti-inflamatórios sistêmicos. Escolha somente um";
+  const dipirona=k=>["A:Dipirona oral","A:Orfenadrina + dipirona + cafeína","A:Dipirona + isometepteno + cafeína"].includes(k.split("|")[0]) || (k.startsWith("A:Escopolamina oral")&&Number(k.split("|")[1]??apSel["A:Escopolamina oral"]??0)<2);
+  if(dipirona(ch)&&itens.filter(dipirona).length>1)return "Há dipirona em mais de um item. Escolha apenas um";
+  if(["A:Fexofenadina","A:Dexclorfeniramina + betametasona","A:Sumatriptano","A:Ibuprofeno","A:Cetoprofeno","A:Paracetamol","A:Bupropiona","A:Digoxina","A:Zolpidem","A:Trazodona","A:Clonazepam","A:Fluoxetina","A:Escitalopram","A:Paroxetina","A:Haloperidol oral","A:Risperidona","A:Clorpromazina oral","A:Levomepromazina"].includes(id)
     &&itens.some(k=>k!==ch&&k.split("|")[0]===id))
     return "Há duas apresentações de "+id.slice(2)+". Mantenha uma só no modelo para evitar duplicidade de dose";
   if(((id==="A:Sinvastatina"&&(ativos.has("A:Amiodarona oral")||ativos.has("A:Anlodipino")))||(["A:Amiodarona oral","A:Anlodipino"].includes(id)&&ativos.has("A:Sinvastatina")))&&opSel["A:Sinvastatina"]===1) return "Com amiodarona ou anlodipino, a sinvastatina deve ser limitada a 20 mg/dia. Reavalie a opção de 40 mg";
@@ -6150,7 +6196,7 @@ function rascunhosPS(m, w, ap) {
   if (m.nvDose) return [];
   if(m.checarIdade) {
     const i=contextoPaciente().i;
-    if(i==null||(m.idosoManual&&i>=720))return [];
+    if(i==null||(m.idosoManual&&i>=720)||(m.idadeMaxAdulto&&i>m.idadeMaxAdulto))return [];
     if(m.tiopental&&i>=720)return w?[psExata("Tiopental",w,2,25,"EV em 20–30 s na indução em idoso, titular ao efeito sob monitorização e suporte ventilatório",1000).toLocaleUpperCase("pt-BR")]:[];
   }
   if (m.enox) { const x=esquemaEnox(m,w); return x.linha ? [x.linha.toLocaleUpperCase("pt-BR")] : []; }
@@ -6183,6 +6229,7 @@ function linhasCatalogoPed(m, w, i) {
   if (!w || w < 3 || w > 150) return [];
   if (i == null && (m.exigirIdade||m.idadeMin||psPedIdade(m, w))) return [];
   if ((m.idadeMin && i < m.idadeMin) || (m.idadeMax!=null&&i>m.idadeMax) || (m.pesoMin && w < m.pesoMin)) return [];
+  if(m.condicaoPed?.(w,i))return [];
   if(m.psOral)return m.psOral(w,i).map(x=>x.toLocaleUpperCase("pt-BR"));
   if (m.psInf) return m.psInf(w, i).map(x => x.toLocaleUpperCase("pt-BR"));   // infusão contínua: preparo e vazão já prontos
   const nome = m.psNome || m.nome.split(" — ")[0], fim = m.psFim ? " — " + m.psFim : "", out = [];
@@ -6295,6 +6342,8 @@ function itemReceita(m, w, i) {
   if (m.omaAlta && (i==null || i<24&&duracao(m).dias!==10 || i<72&&duracao(m).dias<7))
     return {titulo:rx.nome,texto:"[otite. Informar idade. Antes dos 2 anos, selecionar 10 dias. Dos 2 aos 5 anos, selecionar 7 ou 10 dias conforme gravidade]"};
   if ((m.exigirIdade||m.oralAtb&&m.idadeMin)&&i==null) return {titulo:rx.nome,texto:"[informe a idade para conferir o esquema]"};
+  const limite=m.condicaoPed?.(w,i);
+  if(limite)return {titulo:rx.nome,texto:"["+limite+"]"};
   const escolha=conferirTitulacao(m,true,m.nome);
   if(escolha)return {titulo:rx.nome,texto:"["+escolha+"]"};
   if (rx.txt) return { titulo: rx.nome, texto: rx.txt(w, i, m) };
