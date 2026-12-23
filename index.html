@@ -713,7 +713,7 @@ dialog.caso.largo{width:min(96vw,720px)}
 
 
 #ponteRenal label{display:block;margin:10px 0}
-#ponteRenal label.caixa{display:flex}
+#ponteRenal label.caixa,#cadPed label.caixa{display:flex;align-items:flex-start}
 #ponteRenal :is(input,select){min-width:0;max-width:100%}
 .contexto-enox .btn{max-width:100%;white-space:normal;min-height:42px}
 
@@ -2067,12 +2067,12 @@ const MEDS = [
     infPed({ un: "mcg/kg/h", ini: [0.5, 1], faixa: [0.5, 5], ps: "Fentanil", adulto: "50 a 150 mcg/h",
       sol: w => w <= 10 ? { prep: "500 mcg (10 mL) + 40 mL de SG 5% ou SF 0,9% = 50 mL (10 mcg/mL)", ps: "500 mcg (10 mL) + SF 0,9% 40 mL", conc: 10, vol: 50 }
                         : { prep: "puro, sem diluir: 2.500 mcg em 50 mL (50 mcg/mL)", ps: "2.500 mcg (50 mL, puro)", conc: 50, vol: 50 } })),
-  Object.assign({ cat: "Infusão contínua", nome: "Insulina regular — cetoacidose", via: "IV contínuo", apres: "Frasco de 100 unidades/mL",
-    tags: ["Sem bólus", "Começar 1 hora depois de iniciar a hidratação venosa", "Potássio abaixo de 3,5 mmol/L: repor antes de ligar a insulina"],
-    obs: "Nunca em bólus. Após a primeira hora de hidratação, insulina regular 0,05–0,1 unidade/kg/h. Considerar 0,05 se pH > 7,15. Para K < 3,5 mmol/L, adiar e corrigir conforme texto detalhado da ISPAD 2022, com monitorização cardíaca. A CPS recomenda iniciar apenas com K > 3. Preencher o equipo com a solução de insulina antes de conectar ao paciente. A preparação de 1 unidade/mL é a usual. A de 0,2 unidade/mL limita o uso de vazões muito pequenas. Conferir a precisão da bomba. Monitorar glicemia, cetonas, eletrólitos, acidose e estado neurológico. Associar glicose quando indicado sem suspender precocemente a insulina.",
-    fonte: "ISPAD 2022, CPS, Novolin R e SES-DF. ISPAD 2026, resumo.",
-    nv: "A consulta à ISPAD de 2026 ficou restrita ao resumo. Verificar a transição para insulina subcutânea e a reposição de potássio no protocolo pediátrico.",
-    }, infPed({ un: "unidade/kg/h", ini: [0.05, 0.1], ps: "Insulina regular", psFim:"sem bólus, após 1 h de hidratação e avaliação do potássio. Preencher o equipo antes de conectar",
+  Object.assign({ cat: "Infusão contínua", nome: "Insulina regular — cetoacidose", cadInfantil: true, via: "IV contínuo", apres: "Frasco de 100 unidades/mL",
+    tags: ["Sem bólus", "Iniciar 1–2 h após o início dos fluidos", "K ≥ 3,5 mmol/L para iniciar", "Durante a infusão, pausar se K < 3,0 mmol/L"],
+    obs: "Na cetoacidose pediátrica, iniciar insulina regular IV sem bólus, 1–2 h após começar os fluidos e com K ≥ 3,5 mmol/L. Padrão de 0,1 unidade/kg/h. Considerar 0,05 na acidose leve a moderada ou em criança pequena sensível à insulina, especialmente antes dos 5 anos. Reavaliar se a acidose não melhorar. Preferir linha exclusiva. Preencher o equipo com a solução de insulina antes de conectar. Usual de 1 unidade/mL. Abaixo de 5 kg, o modelo usa 0,2 unidade/mL para evitar vazões muito pequenas. Conferir a concentração e a precisão da bomba. Monitorar glicemia, balanço e estado neurológico pelo menos de hora em hora, além de ECG, eletrólitos, cetonas e acidose. Associar glicose a 5% ao atingir cerca de 300 mg/dL ou antes se a queda superar 90 mg/dL/h. Ajustar o aporte de glicose até resolver a cetoacidose. Não suspender só porque a glicemia normalizou. Se K cair abaixo de 3,0 mmol/L durante o tratamento, pausar e corrigir com monitorização.",
+    fonte: "ISPAD 2026, cetoacidose pediátrica. CPS, bula de Novolin R e SES-DF.",
+    nv: "A linha vale apenas para cetoacidose pediátrica. Não aplicar ao estado hiperosmolar isolado. Individualizar a reposição de potássio e a transição para insulina subcutânea.",
+    }, infPed({ un: "unidade/kg/h", ini: [0.05, 0.1], ps: "Insulina regular", psFim:"sem bólus. Preencher o equipo com a solução antes de conectar. Monitorar glicemia e potássio",
       sol: w => w < 5 ? { prep: "10 unidades (0,1 mL, medido em seringa de insulina), completar com cloreto de sódio 0,9% até 50 mL (0,2 unidade/mL)", ps: "10 unidades (0,1 mL do frasco de 100 unidades/mL), completar com cloreto de sódio 0,9% até 50 mL", conc: 0.2, vol: 50 }
                       : { prep: "50 unidades (0,5 mL, medido em seringa de insulina), completar com cloreto de sódio 0,9% até 50 mL (1 unidade/mL)", ps: "50 unidades (0,5 mL do frasco de 100 unidades/mL), completar com cloreto de sódio 0,9% até 50 mL", conc: 1, vol: 50 } })),
   { cat: "Hidratação", nome: "Expansão volêmica — choque", psFim: "checar perfusão, ausculta e hepatomegalia. Interromper se sobrecarga", precisa: true, via: "IV / IO", apres: "SF 0,9% ou Ringer lactato", psNome: "SF 0,9% para expansão inicial em choque distributivo ou hipovolêmico não hemorrágico",
@@ -2186,7 +2186,7 @@ const MEDS = [
     },
     obs: "Constipação funcional. A indicação da bula começa aos 7 anos. Não usar em obstrução ou perfuração digestiva, doença inflamatória intestinal ativa grave, colite tóxica ou dor abdominal sem causa definida. Em manutenção a SBP cita 0,2–0,8 g/kg/dia e a diretriz internacional de 2026, 0,4–0,8 g/kg/dia. O modelo exige que 1 ou 2 envelopes inteiros por dia atendam a ambas. Ajustar com pediatria. Para desimpactação, a SBP cita 1–1,5 g/kg/dia de PEG por 3 dias ou até esvaziar. A referência internacional limita a 6 dias. Confirmar fecaloma e supervisionar, sem converter automaticamente em envelopes. Não usar preparo de cólon de adulto.",
     fonte: "Libbs, Muvinlax de 14 g. SBP. ESPGHAN e NASPGHAN, 2026.",
-    nv: "Não confirmei a bula brasileira do envelope de 7 g. Não aplicar a ele o volume do envelope de 14 g nem extrapolar por proporção.",
+    nv: "A bula de Muvinlax da Libbs consultada descreve apenas 14 g. O preparo de 7 g ficou sem confirmação. Não aplicar a ele o volume do envelope de 14 g nem extrapolar por proporção.",
     rx: { nome:"Macrogol 3350 com eletrólitos, envelope de 14 g (13,125 g de macrogol)", alvos:[[1,"Manutenção com a formulação confirmada de 14 g"]],
       txt:w=>"Dissolver todo o conteúdo de 1 envelope de 14 g em 125 mL de água. Mexer e tomar em seguida por via oral "+(macrogolEnv(w)===2?"de 12 em 12 horas":"1 vez ao dia")+". Manter até reavaliação. Não usar este esquema para preparo de exame." } },
   /* ---------- Lote 10 (21/12/2026): aciclovir oral e secnidazol ---------- */
@@ -2362,7 +2362,7 @@ const MEDS = [
     tags: ["Receita de controle especial", "Erupção na pele: suspender e reavaliar", "Nunca acelerar a titulação", "Dispersível de 5 mg: confirmar disponibilidade"],
     obs: "Epilepsia em terapia combinada dos 2 aos 12 anos. A partir de 13 anos, seguir o esquema de adolescentes da bula profissional. O valproato determina a titulação mais lenta, mesmo com indutor. Indutores incluem carbamazepina, fenitoína, fenobarbital e primidona. Em interação desconhecida a bula orienta o esquema com valproato. O cálculo usa o limite de início do adulto e não arredonda para cima. Não dividir o comprimido nem a dispersão. Reavaliar peso e tolerabilidade a cada ajuste. Se interrupção maior que cinco meias-vidas, reiniciar escalonamento. Erupção, lesão de mucosa ou febre exigem suspensão e avaliação urgente. Não reiniciar por conta própria. Na insuficiência hepática, a bula orienta em geral reduzir as doses de início, titulação e manutenção em cerca de 50% no Child-Pugh B e 75% no C. Individualizar com especialista, sem aplicar a titulação padrão. Rever manutenção na disfunção renal importante.",
     fonte: "GSK, Lamictal dispersível, tabelas de epilepsia. PCDT de epilepsia, MS.",
-    nv: "Confirmar a disponibilidade do dispersível de 5 mg. Para não exceder a dose de início, arredonda-se para baixo. Se não couber uma unidade por tomada, definir outra estratégia com neurologia.",
+    nv: "A bula da GSK lista o dispersível de 5 mg. Confirmar disponibilidade local antes de prescrever. Para não exceder a dose de início, arredonda-se para baixo. Se não couber uma unidade por tomada, definir outra estratégia com neurologia.",
     rx: { nome: "Lamotrigina, comprimido dispersível", ctrl: "c1", alvos: [[1, "com valproato"], [2, "sem valproato nem indutor"], [3, "com indutor (carbamazepina, fenitoína, fenobarbital), sem valproato"]],
       txt: (w, i, m) => { const k = m.rx.alvo || 1, fim = " por 14 dias; a dose seguinte será definida no retorno. Suspender e procurar atendimento se surgirem manchas na pele, feridas na boca ou febre. Uso contínuo: não interromper sem orientação médica.";
         if (i != null && i >= 156) return (k === 1 ? "Dar 1 comprimido dispersível de 25 mg por via oral em dias alternados (um dia sim, um dia não)" : k === 2 ? "Dar 1 comprimido dispersível de 25 mg por via oral 1 vez ao dia" : "Dar 2 comprimidos dispersíveis de 25 mg (50 mg) por via oral 1 vez ao dia") + fim;
@@ -2773,10 +2773,10 @@ const ADULTO = [
     sus: "fora da RENAME; custeada por procedimento hospitalar e no pré-hospitalar (SAMU).", fonte: "Metalyse, bula profissional, e ESC 2023." },
   { cat: "Cardiovascular", nome: "Estreptoquinase — IAM com supra", fibrinolitico: true, via: "IV", apres: "Frasco 750.000 ou 1.500.000 unidades internacionais",
     fx: [["Dose", "1.500.000 unidades internacionais em 100 mL finais de SF 0,9%, em 60 min (100 mL/h)"]],
-    tags: ["Disponibilidade incerta: descontinuação registrada em 2018"],
+    tags: ["Descontinuação registrada em 2018 · confirmar produto"],
     ind: "IAM com supra de ST, quando não há fibrinolítico fibrino-específico.",
-    obs: "Para Streptase, reconstituir cada frasco com 5 mL de SF 0,9% antes de diluir. Confirmar a apresentação e a disponibilidade. Hipotensão durante a infusão (reduzir a velocidade) e reações alérgicas. Não repetir após uso prévio (anticorpos). Mesmas contraindicações dos demais trombolíticos.",
-    sus: "fora da RENAME e sem código de procedimento localizado; a CONITEC registrou em 2018 a descontinuação pelo fabricante.", fonte: "Streptase, bula profissional, e SBC 2019.", nv: "Disponibilidade comercial atual." },
+    obs: "Para Streptase, reconstituir cada frasco com 5 mL de SF 0,9% antes de diluir. Confirmar a apresentação e a disponibilidade. Hipotensão durante a infusão (reduzir a velocidade) e reações alérgicas. Não repetir após uso prévio (anticorpos). Conferir a lista completa de exclusões para fibrinólise e a bula da apresentação. Streptase contraindica, entre outros, na hemorragia interna atual ou recente, AVC recente, trauma craniano recente, cirurgia maior recente, endocardite, pericardite, pancreatite aguda, doença hepática ou renal grave e hipertensão grave. Em uso prévio de cumarínico, exige INR < 1,3 antes da infusão. Não usar só o critério de INR para liberar trombólise.",
+    sus: "fora da RENAME e sem código de procedimento localizado; a CONITEC registrou em 2018 a descontinuação pelo fabricante.", fonte: "Streptase, bula profissional, e SBC 2019.", nv: "A Conitec documentou a descontinuação em 2018. Disponibilidade atual não confirmada. O preparo só se aplica à apresentação de Streptase indicada. Conferir o rótulo e o protocolo de reperfusão antes de usar." },
   { cat: "Cardiovascular", nome: "Furosemida", via: "IV", apres: "Ampola 20 mg/2 mL (10 mg/mL)",
     fx: [["Sem uso prévio de diurético", "20–40 mg (2–4 mL) IV lento, até 4 mg/min"], ["Usuário crônico", "Na IC aguda, iniciar com 1 a 2 vezes a dose oral diária, por via IV, conforme ESC"]],
     ind: "Edema agudo de pulmão e congestão na insuficiência cardíaca; hipercalemia e hipercalcemia (adjuvante).",
@@ -5868,7 +5868,7 @@ function impedimento(m, ped, w, i) {
   if(im&&medidasConfirmadas[m.nome]!==im.id&&!alertaAlergia(m))return "confirme o preparo IM e o volume por sítio de aplicação";
   if(m && / — PCR$/.test(m.nome) && !c.perfil) return "escolha o perfil do atendimento antes de usar o cartão de PCR";
   if (c.idadeRuim || c.pesoRuim) return "corrija o peso ou a idade digitada";
-  return restricaoPaciente(m, ped, w, i) || (m && alertaAlergia(m)) ||
+  return restricaoPaciente(m, ped, w, i) || (m && alertaAlergia(m)) || (ped&&m?.cadInfantil&&motivoCad(w,i)) ||
     (c.perfil && c.perfil !== (ped ? "ped" : "adu") ? "perfil " + nomePerfil(c.perfil) + " ativo. Confira o perfil acima ou use Novo" : "");
 }
 const paresEvitarRx=[
@@ -6275,6 +6275,54 @@ function chaveClCr() {
   return JSON.stringify([idPacienteRenal(),r[0],r[1],r[2],r[3]]);
 }
 /* Invalidar mesmo se o médico apagar e depois repuser o valor original. */
+const cadPed={};
+function invalidarCadPed(){
+  if(cadPed.paciente!==idPacienteRenal())for(const k of Object.keys(cadPed))delete cadPed[k];
+}
+// As faixas para começar e para interromper durante o tratamento são diferentes.
+// Os controles não estimam o potássio nem ajustam a infusão em curso.
+function motivoCad(w,i){
+  const {etapa,k,dose,conf,paciente}=cadPed, caso=contextoPaciente();
+  if(!w||i==null)return "informe peso e idade para conferir a insulina na Pediatria";
+  if(caso.w!==w||caso.i!==i||caso.pesoRuim||caso.idadeRuim||perfilAtivo!=="ped"||paciente!==idPacienteRenal()||
+     !["inicio","curso"].includes(etapa)||!["grave","baixo","usual","alto"].includes(k))return "confirme a fase e o potássio atual no cartão de cetoacidose";
+  if(etapa==="inicio"&&(k==="grave"||k==="baixo"))return "adiar a insulina, repor potássio e verificar K ≥ 3,5 mmol/L antes de iniciar";
+  if(etapa==="curso"&&k==="grave")return "pausar a insulina, corrigir o potássio e reavaliar antes de retomar com K ≥ 3,0 mmol/L";
+  if(!["padrao","reduzida"].includes(dose)||!conf)return "confira o esquema de insulina e a monitorização no cartão";
+  return "";
+}
+function blocoCadPed(w,i){
+  const d=el("div","ferramenta contexto-enox");
+  d.id="cadPed";
+  d.appendChild(el("strong",null,"Cetoacidose pediátrica · insulina IV"));
+  if(i==null){d.appendChild(el("p","nota","Informe a idade para conferir a conduta."));return d;}
+  function mudar(campo,valor){
+    if(perfilAtivo==="adu")return;
+    selecionarPerfil("ped");
+    if(campo==="etapa")delete cadPed.k;
+    if(["etapa","k"].includes(campo))delete cadPed.dose;
+    if(campo!=="conf")delete cadPed.conf;
+    cadPed.paciente=idPacienteRenal();cadPed[campo]=valor;render();
+  }
+  const lista=(id,rotulo,campo,itens)=>opcaoRotulo(id,rotulo,[["","Selecione…"],...itens],cadPed[campo],v=>mudar(campo,v));
+  d.appendChild(lista("etapaCad","Fase do tratamento","etapa",[["inicio","Antes da primeira dose IV"],["curso","Infusão já iniciada"]]));
+  const {etapa,k,dose,conf}=cadPed;
+  if(!etapa)return d;
+  d.appendChild(lista("potassioCad","Potássio sérico atual (mmol/L)","k",[["grave","Abaixo de 3,0"],["baixo","3,0 a menos de 3,5"],["usual","De 3,5 a 5,5"],["alto","Acima de 5,5"]]));
+  if(!k)return d;
+  if(k==="grave"||k==="baixo"&&etapa==="inicio"){
+    const msg=etapa==="inicio"?"Adiar o início da insulina. Repor potássio desde a expansão, com monitorização cardíaca contínua e K a cada hora até ≥ 3,5 mmol/L.":"Pausar a infusão. Corrigir com monitorização cardíaca contínua e dosar K a cada 30–60 min até ≥ 3,0 mmol/L. Reavaliar antes de retomar.";
+    d.appendChild(el("p","alert danger",msg));return d;
+  }
+  if(k==="baixo")d.appendChild(el("p","alert warn","Rever imediatamente a reposição e monitorar o potássio. Se persistir baixo apesar da reposição máxima do protocolo, a ISPAD orienta reduzir a infusão de insulina em 50% e medir K a cada hora. Individualizar fora das duas doses disponíveis."));
+  if(k==="alto")d.appendChild(el("p","alert warn","Na hipercalemia, adiar a adição de potássio aos fluidos até K < 5,5 mmol/L com diurese documentada. Dosar K a cada hora. Avaliar ECG e função renal."));
+  d.appendChild(lista("doseCad","Dose de insulina regular por kg por hora","dose",[["padrao","0,1 unidade/kg/h · padrão"],["reduzida","0,05 unidade/kg/h · reduzida"]]));
+  if(!dose)return d;
+  if(dose==="reduzida")d.appendChild(el("p","nota","Considerar na acidose leve a moderada ou em crianças pequenas sensíveis à insulina. Reavaliar a resposta e eventual sobreposição de insulina basal."));
+  const frase=etapa==="inicio"?"Conferi o início dos fluidos há 1–2 h, o K atual, a dose e a monitorização.":"Conferi infusão, K atual, glicemia, evolução da acidose e adequação da dose.";
+  d.appendChild(opcaoConferencia("confirmaCad",frase,conf,v=>mudar("conf",v)));
+  return d;
+}
 function invalidarCorrecaoSC() {
   if(correcaoSC.paciente!==idPacienteRenal())for(const k of Object.keys(correcaoSC))delete correcaoSC[k];
 }
@@ -6513,7 +6561,11 @@ function linhasPSped(m, w, i) {
   if (restricaoPaciente(m, true, w, i)) return [];
   const lactente=conferirLactente(m,w,i);
   if(lactente&&!lactente.ok)return [];
-  return linhasCatalogoPed(m, w, i);
+  const linhas=linhasCatalogoPed(m,w,i);
+  if(!m.cadInfantil)return linhas;
+  if(motivoCad(w,i)||linhas.length!==2)return [];
+  const aviso=cadPed.etapa==="inicio"?"INÍCIO APÓS 1–2 H DE FLUIDOS E K ≥ 3,5 MMOL/L":"INFUSÃO EM CURSO";
+  return [linhas[cadPed.dose==="padrao"?1:0]+" · "+aviso+". PAUSAR SE K < 3,0 MMOL/L DURANTE O TRATAMENTO."];
 }
 /* Texto de referência das apresentações. Para o atendimento usar linhasPSped com validação do caso. */
 function linhasCatalogoPed(m, w, i) {
@@ -7100,7 +7152,7 @@ function origemPlano(m,modo,ap,linha) {
     dependePeso:ped||!!m.enox||(inf ? precisaPesoInf(m.inf) :
       !!m.ps?.some(l=>typeof l==="function")&&!m.ps.some(l=>typeof l==="string"&&igualTexto(l,linha))),
     alvo:inf&&!ped?num(doseInf(m,ap)) : null,
-    indicacao:m.enox ? JSON.stringify(opcoesEnox(m)) : "",
+    indicacao:m.enox ? JSON.stringify(opcoesEnox(m)) : m.cadInfantil ? JSON.stringify(cadPed) : "",
     rot:m.nome,apres:m.apres||""};
 }
 function validarPlano(o) {
@@ -7120,6 +7172,7 @@ function validarPlano(o) {
   if (o.dependePeso && o.w!==w) return "peso mudou"+(o.w==null?"":" de "+fmtPeso(o.w)+" kg")+". Recalcule no cartão";
   if (o.i!==i && (ped||m.enox||m.avaliarIdade||m.checarIdade||m.inducaoIdoso||m.idadeInducao)) return "idade mudou. Recalcule no cartão";
   if ((apSel[o.id]||0)!==o.ap) return "apresentação alterada. Reconfira o preparo";
+  if (m.cadInfantil && o.indicacao!==JSON.stringify(cadPed))return "contexto da insulina mudou. Reconfirme a infusão no cartão";
   if (m.enox && o.indicacao!==JSON.stringify(opcoesEnox(m))) return "contexto da anticoagulação alterado";
   if (o.alvo!=null && o.alvo!==num(doseInf(m,o.ap))) return "dose-alvo alterada";
   if (!(ped ? linhasPSped(m,w,i) : linhasPS(m,w,o.ap)).includes(o.linha)) return "dose ou preparo mudou";
@@ -9875,6 +9928,8 @@ const FONTES_CLINICAS = {
   "gluped:103": ["CEPCP · guia de atendimento pré-hospitalar, 2025 · p. 103","https://cepcp.myobh.ca/images/ACP5.4UpdatedJuly232025.pdf#page=103"],
   "glic:2": ["Hypofarma · glicose 25% e 50%, bula profissional (cópia) · p. 2","https://uploads.consultaremedios.com.br/drug_leaflet/pro/Bula-Glicose-Hypofarma-Profissional-Consulta-Remedios.pdf#page=2"],
   "ses25:170-171": ["SES-DF · Manual de injetáveis 2025 · pp. 170–171","https://www.saude.df.gov.br/documents/37101/0/Formatacao_Manual_Injetaveis_FINAL_ABRIL2025-07-05-25.pdf/cfce3f0e-a8c0-88e8-e71f-9ded9e052835?t=1746619798361#page=170"],
+  "caphipo": ["ISPAD · capítulo 12 sobre hipoglicemia, dezembro de 2026","https://www.ispad.org/resource/chapter12-assessment-and-management-of-hypoglycemia-in-children-and-adolescents-with-diabetes.html"],
+  "hip26pub": ["PubMed · ISPAD 2026, hipoglicemia, resumo","https://pubmed.ncbi.nlm.nih.gov/43094204/"],
   "ufmg:6": ["HC-UFMG · Infusão contínua e troca de aminas · p. 6","https://www.gov.br/hubrasil/pt-br/hospitais-universitarios/regiao-sudeste/hc-ufmg/saude/protocolos-assistenciais-hc-ufmg-ebserh/PR_194_Solucoes_infusao_continua_troca_aminas_V01.pdf#page=6"],
   "birm:1": ["Birmingham Children’s Hospital · Infusões v3.0.21 · p. 1","https://kids.bwc.nhs.uk/wp-content/uploads/2023/10/Standards-for-Common-Continuous-IV-Infusions-V3.0.21-1.pdf#page=1"],
   "exsite:1": ["KIDS, Birmingham · vasopressores periféricos em emergência · p. 1","https://kids.bwc.nhs.uk/wp-content/uploads/2021/11/Peripheral-inotropes-vasopressors.pdf#page=1"],
@@ -9891,11 +9946,12 @@ const FONTES_CLINICAS = {
   "midiv:22-23": ["Cristália · Dormire injetável · pp. 22–23","https://www.cristalia.com.br/produto/334/bula-profissional#page=22"],
   "pcada:9-10": ["ISPAD 2022 · cetoacidose e estado hiperosmolar · pp. 9–10","https://www.ispad.org/static/6dd62eae-c8cb-4b4a-84e1efc768505746/Ch11PediatricDiabetes.pdf#page=9"],
   "pcad26": ["ISPAD 2026 · cetoacidose e estado hiperosmolar, resumo indexado","https://pubmed.ncbi.nlm.nih.gov/43131056/"],
-  "x26q": ["ISPAD · cetoacidose e estado hiperosmolar, 2026 (resumo)","https://academic.oup.com/hrp/advance-article/doi/10.1159/hrp/adaag078/9185916"],
+  "x26q": ["ISPAD · cetoacidose e estado hiperosmolar, 2026, seções 5.3.4 e 5.4 e transição, manuscrito aceito no periódico","https://academic.oup.com/hrp/advance-article/doi/10.1159/hrp/adaag078/9185916"],
   "cadped": ["Canadian Paediatric Society · cetoacidose diabética pediátrica","https://cps.ca/en/documents/position/current-recommendations-for-management-of-paediatric-diabetic-ketoacidosis"],
   "novolin:4": ["Novo Nordisk · Novolin R frasco, bula profissional · p. 4","https://www.novonordisk.com.br/content/dam/nncorp/br/pt/pdfs/bulas/hcp/Novolin%20R%20Frasco%20-%20Bula%20Profissional.pdf#page=4"],
   "ses25:190": ["SES-DF · Manual de injetáveis 2025 · p. 190","https://www.saude.df.gov.br/documents/37101/0/Formatacao_Manual_Injetaveis_FINAL_ABRIL2025-07-05-25.pdf/cfce3f0e-a8c0-88e8-e71f-9ded9e052835?t=1746619798361#page=190"],
   "sigismp:2": ["ISMP Brasil · Prevenção de erros com insulinas · p. 2","https://ismp-brasil.org/wp-content/uploads/2024/06/AF-Diabe-ticos-Insulinas_VER2.pdf#page=2"],
+  "cadisp26": ["ISPAD · capítulo 11, cetoacidose e estado hiperosmolar, dezembro de 2026","https://www.ispad.org/resource/chapter11-diabetic-ketoacidosis-and-hyperglycemic-hyperosmolar-state.html"],
   "bolpeda:50": ["European Resuscitation Council · suporte pediátrico, 2025 · p. 50","https://www.erc.edu/media/ad5dtph1/gl2025-01-exec-e.pdf#page=50"],
   "ncped": ["NICE NG29 · fluidoterapia IV pediátrica","https://www.nice.org.uk/guidance/ng29/chapter/Recommendations"],
   "sbpdi:8": ["SBP · diarreia aguda infecciosa, 2023 · p. 8","https://www.sbp.com.br/fileadmin/user_upload/24048g-GPA-Diarreia_Aguda_Infecciosa.pdf#page=8"],
@@ -10139,6 +10195,11 @@ const FONTES_CLINICAS = {
   "estrep:7-8": ["CSL Behring · Streptase, bula profissional (cópia) · pp. 7–8","https://uploads.consultaremedios.com.br/drug_leaflet/pro/Bula-Streptase-Profissional-Consulta-Rem%C3%A9dios.pdf#page=7"],
   "sbcr:57": ["SBC 2019 · RCP e emergências cardiovasculares · p. 57","https://www.abccardiol.org/wp-content/uploads/articles_xml/0066-782X-abc-113-03-0449/0066-782X-abc-113-03-0449.x27815.pdf#page=57"],
   "estrep:5": ["CSL Behring · Streptase, bula profissional (cópia) · p. 5","https://uploads.consultaremedios.com.br/drug_leaflet/pro/Bula-Streptase-Profissional-Consulta-Rem%C3%A9dios.pdf#page=5"],
+  "estrep:4-5": ["CSL Behring · Streptase, bula profissional (cópia) · pp. 4–5","https://uploads.consultaremedios.com.br/drug_leaflet/pro/Bula-Streptase-Profissional-Consulta-Rem%C3%A9dios.pdf#page=4"],
+  "stkpdf:9": ["Conitec · relatório 373 de 2018, histórico de descontinuação da estreptoquinase · p. 9","https://www.gov.br/conitec/pt-br/midias/relatorios/2018/relatorio_alteplase_emboliapulmonar.pdf/@@display-file/file#page=9"],
+  "stkesc:23": ["ESC · IAM com supra, 2017, seção sobre reexposição à estreptoquinase · p. 23","https://solaci.org/_files/30-01-2018-2017-ESC-Guidelines-for-the-management-of-STEMI-patients.pdf#page=23"],
+  "stksesa:7": ["SESA-ES · protocolo de IAM de 2017, volume alternativo · p. 7","https://saude.es.gov.br/Media/Consulta%20P%C3%BAblica/Infarto%20Agudo%20do%20Miocardio/Protocolo%20IAM%202017.output.pdf#page=7"],
+  "stkints:14": ["INTS · protocolo de dor torácica, doses de fibrinolíticos · p. 14","https://ints.org.br/wp-content/uploads/2024/10/PR.ASSI_.002-00-Protocolo-Gerenciado-Dor-Toracica.pdf#page=14"],
   "escic:55": ["ESC · insuficiência cardíaca, 2021 · p. 55","https://www.heartfailure.be/wp-content/uploads/2021/11/esc-hf-guidelines-2021.pdf#page=55"],
   "isosc:39": ["SES-ES · síndrome coronariana aguda · p. 39","https://saude.es.gov.br/Media/Protocolo/Diretriz%20Estadual%20de%20S%C3%ADndromes%20Coronarianas%20Agudas%20%E2%80%93%202025.pdf#page=39"],
   "isodo:18-19": ["SES-DF · síndrome coronariana, nitratos · pp. 18–19","https://www.saude.df.gov.br/documents/37101/0/Protocolo%2Bde%2BAtendimento%2Ba%2BUrg%C3%AAncias%2Be%2BEmerg%C3%AAncias%2BCardiol%C3%B3gicas%2BPelo%2BSamu%2B192%2BDF.pdf/6d3b0a7d-81bd-6dc0-d0ce-96b1096a5f66?t=1716989769859#page=18"],
@@ -11046,7 +11107,7 @@ const REVISAO_DA_DOSE = {
   "Bicarbonato de sódio 8,4%": ["P102","Cardiotoxicidade grave por tricíclico. Perth permite 1–2 mEq/kg até 100 mEq, com limite cumulativo e avaliação de QRS e pH. Aqui a primeira dose é de 1 mEq/kg.",["bicarbped","bica5","bicarb2:2-3","ses25:77"]],
   "Furosemida": ["P103","Até os 14 anos, 1 mg/kg IV com limite de 20 mg no dia pela bula. A partir de 15 anos, 20–40 mg iniciais na bula. Mantido o limite inferior no cartão.",["lasix:6-7","ses25:161","lasix:4","sm164:21-22"]],
   "Carvão ativado": ["P104","1 g/kg até 50 g por via oral ou sonda, preferencialmente em até 1 h, apenas se indicado para o agente e com via aérea protegida. Québec descreve relação de 1 para 5 entre carvão em pó e líquido.",["atroporg:10","carcan","chtox:545","rcch"]],
-  "Glicose — hipoglicemia": ["P105","Hipoglicemia grave. Para a dose inicial usei 0,2 g/kg a 10% da ISPAD e RCH. O teto de 25 g é do CEPCP. A dose inicial de 0,5–1 g/kg do cartão anterior excedia a opção selecionada.",["ispad:10","g10","gluped:103","glic:2","ses25:170-171"]],
+  "Glicose — hipoglicemia": ["P105","Hipoglicemia grave. Para a dose inicial usei 0,2 g/kg a 10% da ISPAD e RCH. O teto de 25 g é do CEPCP. A dose inicial de 0,5–1 g/kg do cartão anterior excedia a opção selecionada. Para hipoglicemia grave IV, a dose está documentada na ISPAD 2022. Do capítulo de hipoglicemia de 2026 foi consultado o resumo, sem extrapolar condutas de sistemas automatizados.",["ispad:10","g10","gluped:103","glic:2","ses25:170-171","caphipo","hip26pub"]],
   "Adrenalina — infusão contínua": ["P106","Volume periférico de 122 mL para 2 mg. Para acesso central, 1, 4 ou 8 mg em 50 mL por peso segundo Birmingham. Titular com monitorização.",["sepsep","adr:8-9","ufmg:6","birm:1","ses25:136","exsite:1","exvas"]],
   "Noradrenalina": ["P107","Doses em base. 1 mg em 131 mL finais no acesso periférico. Em acesso central, 1, 4 ou 8 mg em 50 mL. Uso pediátrico fora da bula consultada.",["sepsep","nora:2-5","ufmg:6","birm:2","exsite:1","exvas"]],
   "Dopamina": ["P108","160 mg em 50 mL, a 3,2 mg/mL. Início de 5 mcg/kg/min, faixa de 5–20 segundo Birmingham. Uso pediátrico fora da bula consultada.",["dopa:10","ses25:130","birm:1","sepsep"]],
@@ -11054,7 +11115,7 @@ const REVISAO_DA_DOSE = {
   "Milrinona": ["P110","Dose inicial de 50 mcg/kg em 30–60 min. 10 mg em 50 mL, 0,25–0,75 mcg/kg/min por até 35 h. A bula inclui o início abaixo da faixa de Birmingham.",["milri:8-9","birm:2","sepsep","sm228:8-9"]],
   "Midazolam — infusão contínua": ["P111","Sedação em ventilação. Até 6 meses, 0,06 mg/kg/h, acima de 6 meses, 0,06–0,12 mg/kg/h. Solução de 1 mg/mL.",["midiv:19","midiv:22-23","birm:2"]],
   "Fentanil — infusão contínua": ["P112","Birmingham, 0,5–5 mcg/kg/h. 10 mcg/mL até 10 kg e 50 mcg/mL acima. Uso contínuo pediátrico fora da bula Fentanest.",["birm:1","fentp:5","fenta:2","ses25:150"]],
-  "Insulina regular — cetoacidose": ["P113","Após 1 h de fluidos e conferência do potássio, 0,05–0,1 unidade/kg/h, sem bólus. A ISPAD 2022 detalha 3,5 mmol/L no texto. O resumo traz 3 e a CPS exige valor acima de 3. Adotei o limiar conservador de 3,5.",["pcada:9-10","pcad26","x26q","cadped","novolin:4","ses25:190","sigunid:7-8","sigismp:2"]],
+  "Insulina regular — cetoacidose": ["P113","ISPAD 2026, seções 5.3.4, 5.4 e transição. Iniciar 1–2 h após o começo dos fluidos, com K ≥ 3,5 mmol/L. A CPS orienta K > 3 mmol/L para começar. O cartão segue a ISPAD. Se cair abaixo de 3,0 durante a infusão, suspender temporariamente e corrigir. A diluição a 0,2 unidade/mL é uma opção operacional para vazões muito baixas, dentro da faixa de estabilidade de Novolin R. Na transição, confirmar melhora clínica e resolução bioquímica. Evitar guiar-se só pela cetonúria. Planejar sobreposição da basal subcutânea por pelo menos 4 h com a infusão. Se a primeira basal for próxima à suspensão, seguir o plano de refeição e análogo rápido da equipe (15–30 min antes de desligar).",["pcada:9-10","pcad26","x26q","cadped","novolin:4","ses25:190","sigunid:7-8","sigismp:2","cadisp26"]],
   "Expansão volêmica — choque": ["P114","Cristaloide isotônico, reavaliação a cada alíquota. Na sepse, a conduta muda com a hipotensão e a disponibilidade de UTI.",["bolpeda:50","ncped","sepsep"]],
   "Plano C — desidratação grave": ["P115","Diarreia grave. O MS usa 30 e 70 mL/kg, com tempos diferentes a partir de 1 ano. A tabela da SBP traz 10 mL/kg na primeira fase acima de 1 ano.",["ondbr","sbpdi:8"]],
   "Soro de reidratação oral — Plano B": ["P116","Plano B supervisionado de 50–100 mL/kg em 4–6 h. Ajustar pela sede e pelo exame.",["ondbr","sbpdi"]],
@@ -11136,7 +11197,7 @@ const REVISAO_DA_DOSE = {
   "A:Alteplase — IAM com supra": ["A040","Para o esquema acelerado de IAM, 15 mg seguidos de duas etapas de 30 e 60 min. Abaixo de 65 kg, 0,75 e 0,5 mg/kg. A partir de 65 kg, 50 e 35 mg. Máximo de 100 mg.",["act:8-9","ses25:50","acp:35","act:5-6"]],
   "A:Alteplase — TEP": ["A041","TEP com instabilidade. A partir de 65 kg são 100 mg. Abaixo desse peso, limitar o total a 1,5 mg/kg, já incluindo os 10 mg iniciais em 1–2 min. Restante em 2 h.",["act:8-9","ses25:50","ahaep","act:5-6"]],
   "A:Tenecteplase — IAM com supra": ["A042","Reconstituir 40 ou 50 mg com 8 ou 10 mL conforme o frasco. IV única em 5–10 s, faixas de 30 a 50 mg. A ESC orienta considerar meia dose acima de 75 anos. O STREAM mudou o regime já aos 75.",["met:2","met:3","met:8-9","escacs:43","met:6"]],
-  "A:Estreptoquinase — IAM com supra": ["A043","Dose sistêmica única de 1,5 milhão unidades internacionais. Reconstituição de cada frasco com 5 mL de SF e diluição para 100 mL finais. Optei por 60 min dentro da faixa da SBC.",["estrep:7-8","sbcr:57","sigunid:7-8","estrep:5"]],
+  "A:Estreptoquinase — IAM com supra": ["A043","Dose sistêmica única de 1,5 milhão unidades internacionais. Reconstituição de cada frasco com 5 mL de SF e diluição para 100 mL finais. Optei por 60 min dentro da faixa da SBC. A SBC usa 100 mL. A SESA-ES descreve 250 mL. A vazão mostrada vale só para o volume final de 100 mL. A ESC orienta evitar reexposição.",["estrep:7-8","sbcr:57","sigunid:7-8","estrep:5","estrep:4-5","stkpdf:9","stkesc:23","stksesa:7","stkints:14"]],
   "A:Furosemida": ["A044","20–40 mg IV se sem diurético prévio. Na IC aguda em usuário crônico, a ESC indica começar com 1–2 vezes a dose oral diária. A bula limita a 4 mg/min ou 2,5 mg/min em insuficiência renal grave.",["lasix:6-7","escic:55","ses25:161","lasix:4","sm164:21-22"]],
   "A:Dinitrato de isossorbida sublingual": ["A045","SCA, dinitrato SL de 5 mg com reavaliação a cada 5 min até 15 mg. Uso no edema pulmonar hipertensivo descrito no protocolo de Londrina.",["isosc:39","isodo:18-19","isordil:2","varices:60"]],
   "A:Captopril": ["A046","Na elevação importante de PA sem lesão aguda, primeiro observar e reavaliar. No protocolo de Londrina a via é exclusivamente oral.",["hiperbr:99","varices:35","captol:1"]],
@@ -11617,6 +11678,7 @@ function cartao(m0, w, i, pesoOk) {
     const f=faixaDose(x,w,i), corte=triagemVolumeIM(i);
     if(x.conc&&f.b/x.conc>corte+1e-9)card.appendChild(el("div","alert warn","Via IM · "+intervaloExato(f.a/x.conc,f.b/x.conc)+" mL no total. Para volumes acima de "+valorDose(corte)+" mL, sem linha IM automática neste cartão. Conferir músculo, idade, via e volume por local."));
   }
+  if(ped&&!limite&&pesoOk&&m.cadInfantil&&!alertaAlergia(m))card.appendChild(blocoCadPed(w,i));
   const lactente=ped&&!limite&&pesoOk&&conferirLactente(m,w,i);
   if(lactente&&!alertaAlergia(m)){
     const label=el("label","medidaOral confirmarLactente"), chk=el("input");
@@ -11901,7 +11963,7 @@ function render() {
   }
   if(ficha.nasal&&(ficha.nasal.idade!==lerEntradas().i||perfilAtivo==="adu"))delete ficha.nasal;
   barraFarmacia();
-  invalidarCorrecaoSC();
+  invalidarCorrecaoSC();invalidarCadPed();
   conferirVinculosRenais();
   exibirContexto();
   if(frascosConfirmados.size) {
@@ -12198,7 +12260,7 @@ function limparPaciente() {
   $("copiarRx").disabled=true;
   $("mudancaTexto").replaceChildren(); $("mudancaTexto").hidden=true; $("rxTexto").value=""; $("rxExtras").replaceChildren();
   $("peso").value = ""; $("idade").value = ""; $("idadeUn").value = "a"; $("busca").value = ""; buscaDe.med = buscaDe.esc = ""; aberto = recolhido = false; atendimento++;
-  [selecionados, apSel, durSel, alvoSel, medidasConfirmadas, infSel, psSel, psAssin, opSel, selItem, escSel, escNada, painelGuardado, enoxOp, ccpOp, correcaoSC].forEach(o => { Object.keys(o).forEach(k => { delete o[k]; }); });
+  [selecionados, apSel, durSel, alvoSel, medidasConfirmadas, infSel, psSel, psAssin, opSel, selItem, escSel, escNada, painelGuardado, enoxOp, ccpOp, correcaoSC, cadPed].forEach(o => { Object.keys(o).forEach(k => { delete o[k]; }); });
   ficha = fichaNova(ficha.caixa); catAtual = "Todos"; listaNova = true; $("painel").className = ""; painelAssin = null;
   if (modoApp === "ficha") montarFicha(); else montarChips();
   rotuloFicha(); render(); medirCabecalho(); pintaAbaRx();

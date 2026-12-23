@@ -1003,7 +1003,7 @@ caso("auditoria","repetir a auditoria de vazões, entradas inválidas e equival�
     }
     for(const m0 of MEDS)for(let j=0;j<(m0.aps?.length||1);j++){
       const m=efetivo(m0,j),id=m.nome+"/"+j;
-      if(m.psInf)for(const [w,i] of pc)for(const l of linhasPSped(m,w,i))comparar(id,w,l);
+      if(m.psInf)for(const [w,i] of pc)for(const l of m.cadInfantil?linhasCatalogoPed(m,w,i):linhasPSped(m,w,i))comparar(id,w,l);
       if(usoUnidadePed(m0))for(const [w,i] of pv){
         const c=conferirLactente(m,w,i);
         if(c) {
@@ -1100,6 +1100,43 @@ caso("consultaPed","quem começa pela Ficha escolhe o perfil, sem inferir idade 
   await p.selectOption("#perfil","adu");await p.fill("#f-busca-med","dipirona");
   ok(await p.locator("#f-res a.irPerfil").isVisible()&&/abaixo de 30 kg/.test(await p.innerText("#f-res"))&&!await p.locator("#f-res button").count(),"peso incompatível");
 },390);
+
+caso("cad","potássio para iniciar e para reavaliar a infusão no celular",async({p,ok,abrir,botao,ficha})=>{
+  const nome="Insulina regular — cetoacidose";
+  await abrir(nome,"ped",10,24);
+  const travada=async()=>await botao("+ Conduta").isDisabled()&&!(await p.locator("#det .pslinha").count());
+  const selecionar=(id,v)=>p.selectOption("#"+id,v);
+  const conf=()=>p.check("#confirmaCad");
+  ok(await travada()&&await p.inputValue("#etapaCad")==="","dose pré-escolhida");
+  await selecionar("etapaCad","inicio");await selecionar("potassioCad","baixo");
+  ok(await travada()&&/Adiar o início/.test(await p.innerText("#cadPed"))&&!await p.locator("#doseCad").count(),"início com K de 3 a <3,5");
+  await selecionar("potassioCad","usual");ok(await travada()&&await p.inputValue("#doseCad")==="","sem selecionar dose");
+  await selecionar("doseCad","padrao");ok(await travada(),"sem confirmar contexto");
+  await conf();
+  ok(await botao("+ Conduta").isEnabled()&&/1 ML\/H \(0,1 UNIDADE\/KG\/H/.test(await p.innerText("#det .pslinha")),"dose inicial padrão");
+  await botao("+ Conduta").click();
+  ok(await p.evaluate(()=>ficha.planos.length===1&&!pendenciasPlano().length),"plano errado");
+  await selecionar("etapaCad","curso");
+  ok(await travada()&&await p.inputValue("#potassioCad")===""&&await p.evaluate(()=>!!pendenciasPlano().length),"fase não invalidou plano e K");
+  await selecionar("potassioCad","grave");
+  ok(await travada()&&/Pausar a infusão/.test(await p.innerText("#cadPed")),"K <3 em curso");
+  await selecionar("potassioCad","baixo");await selecionar("doseCad","reduzida");await conf();
+  ok(/0,5 ML\/H \(0,05 UNIDADE\/KG\/H/.test(await p.innerText("#det .pslinha"))&&await p.evaluate(()=>!!pendenciasPlano().length),"troca de dose sem reconferência");
+  await botao("+ Conduta").click();
+  ok(await p.isVisible("#compararPlano"),"alterou plano sem rever");
+  await p.click("#atualizarPlano");
+  ok(await p.evaluate(()=>!pendenciasPlano().length&&ficha.planos.length===1&&ficha.cd.includes("EM CURSO")),"falhou atualização");
+  await selecionar("potassioCad","alto");ok(await travada()&&/Adiar|adiar/.test(await p.innerText("#cadPed")),"K >5,5");
+  await p.fill("#peso","12");await p.fill("#peso","10");
+  ok(await travada()&&!await p.inputValue("#etapaCad")&&await p.evaluate(()=>!!pendenciasPlano().length),"voltou ao peso sem rever");
+  await p.evaluate(()=>limparPaciente());
+  await abrir(nome,"ped",4.9,8);await selecionar("etapaCad","inicio");await selecionar("potassioCad","usual");await selecionar("doseCad","reduzida");await conf();
+  ok(/1,225 ML\/H \(0,05 UNIDADE\/KG\/H/.test(await p.innerText("#det .pslinha"))&&/0,2 UNIDADE\/ML/.test(await p.innerText("#det .pslinha")),"concentração abaixo de 5 kg");
+  await p.fill("#idade","9");
+  ok(await travada()&&await p.inputValue("#etapaCad")==="","nova idade");
+  await ficha();await p.fill("#f-busca-med","insulina regular");
+  ok(!await p.locator("#f-res button:enabled").filter({hasText:/ML\/H/i}).count(),"Ficha contornou a conferência");
+},375);
 
 caso("conduta","componentes comuns em dose oral, injetável e combinação fixa",async({p,ok,abrir,botao,ficha})=>{
   await abrir("Dipirona injetável","adu",70,480);

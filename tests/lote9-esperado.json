@@ -456,8 +456,9 @@
    "idadeMin": null,
    "tags": [
     "Sem bólus",
-    "Começar 1 hora depois de iniciar a hidratação venosa",
-    "Potássio abaixo de 3,5 mmol/L: repor antes de ligar a insulina"
+    "Iniciar 1–2 h após o início dos fluidos",
+    "K ≥ 3,5 mmol/L para iniciar",
+    "Durante a infusão, pausar se K < 3,0 mmol/L"
    ],
    "apres": "Frasco de 100 unidades/mL",
    "aps": [
@@ -465,36 +466,36 @@
      "4 kg, 3 m": {
       "cartao": "Preparo: 10 unidades (0,1 mL, medido em seringa de insulina), completar com cloreto de sódio 0,9% até 50 mL (0,2 unidade/mL) | Dose inicial (0,05–0,1 unidade/kg/h): 1 a 2 mL/h | Bomba: Vazão calculada para o alvo. Conferir a resolução da bomba e recalcular a dose efetiva antes de programar. Não estimar entre os passos. | Conversão: 1 mL/h = 0,05 unidade/kg/h",
       "conduta": [
-       "INSULINA REGULAR 10 UNIDADES (0,1 ML DO FRASCO DE 100 UNIDADES/ML), COMPLETAR COM CLORETO DE SÓDIO 0,9% ATÉ 50 ML (0,2 UNIDADE/ML) EV EM BIC A 1 ML/H (0,05 UNIDADE/KG/H; 4 KG) — SEM BÓLUS, APÓS 1 H DE HIDRATAÇÃO E AVALIAÇÃO DO POTÁSSIO. PREENCHER O EQUIPO ANTES DE CONECTAR",
-       "INSULINA REGULAR 10 UNIDADES (0,1 ML DO FRASCO DE 100 UNIDADES/ML), COMPLETAR COM CLORETO DE SÓDIO 0,9% ATÉ 50 ML (0,2 UNIDADE/ML) EV EM BIC A 2 ML/H (0,1 UNIDADE/KG/H; 4 KG) — SEM BÓLUS, APÓS 1 H DE HIDRATAÇÃO E AVALIAÇÃO DO POTÁSSIO. PREENCHER O EQUIPO ANTES DE CONECTAR"
+       "INSULINA REGULAR 10 UNIDADES (0,1 ML DO FRASCO DE 100 UNIDADES/ML), COMPLETAR COM CLORETO DE SÓDIO 0,9% ATÉ 50 ML (0,2 UNIDADE/ML) EV EM BIC A 1 ML/H (0,05 UNIDADE/KG/H; 4 KG) — SEM BÓLUS. PREENCHER O EQUIPO COM A SOLUÇÃO ANTES DE CONECTAR. MONITORAR GLICEMIA E POTÁSSIO",
+       "INSULINA REGULAR 10 UNIDADES (0,1 ML DO FRASCO DE 100 UNIDADES/ML), COMPLETAR COM CLORETO DE SÓDIO 0,9% ATÉ 50 ML (0,2 UNIDADE/ML) EV EM BIC A 2 ML/H (0,1 UNIDADE/KG/H; 4 KG) — SEM BÓLUS. PREENCHER O EQUIPO COM A SOLUÇÃO ANTES DE CONECTAR. MONITORAR GLICEMIA E POTÁSSIO"
       ]
      },
      "5 kg, 8 m": {
       "cartao": "Preparo: 50 unidades (0,5 mL, medido em seringa de insulina), completar com cloreto de sódio 0,9% até 50 mL (1 unidade/mL) | Dose inicial (0,05–0,1 unidade/kg/h): 0,25 a 0,5 mL/h | Bomba: Vazão calculada para o alvo. Conferir a resolução da bomba e recalcular a dose efetiva antes de programar. Não estimar entre os passos. | Conversão: 1 mL/h = 0,2 unidade/kg/h",
       "conduta": [
-       "INSULINA REGULAR 50 UNIDADES (0,5 ML DO FRASCO DE 100 UNIDADES/ML), COMPLETAR COM CLORETO DE SÓDIO 0,9% ATÉ 50 ML (1 UNIDADE/ML) EV EM BIC A 0,25 ML/H (0,05 UNIDADE/KG/H; 5 KG) — SEM BÓLUS, APÓS 1 H DE HIDRATAÇÃO E AVALIAÇÃO DO POTÁSSIO. PREENCHER O EQUIPO ANTES DE CONECTAR",
-       "INSULINA REGULAR 50 UNIDADES (0,5 ML DO FRASCO DE 100 UNIDADES/ML), COMPLETAR COM CLORETO DE SÓDIO 0,9% ATÉ 50 ML (1 UNIDADE/ML) EV EM BIC A 0,5 ML/H (0,1 UNIDADE/KG/H; 5 KG) — SEM BÓLUS, APÓS 1 H DE HIDRATAÇÃO E AVALIAÇÃO DO POTÁSSIO. PREENCHER O EQUIPO ANTES DE CONECTAR"
+       "INSULINA REGULAR 50 UNIDADES (0,5 ML DO FRASCO DE 100 UNIDADES/ML), COMPLETAR COM CLORETO DE SÓDIO 0,9% ATÉ 50 ML (1 UNIDADE/ML) EV EM BIC A 0,25 ML/H (0,05 UNIDADE/KG/H; 5 KG) — SEM BÓLUS. PREENCHER O EQUIPO COM A SOLUÇÃO ANTES DE CONECTAR. MONITORAR GLICEMIA E POTÁSSIO",
+       "INSULINA REGULAR 50 UNIDADES (0,5 ML DO FRASCO DE 100 UNIDADES/ML), COMPLETAR COM CLORETO DE SÓDIO 0,9% ATÉ 50 ML (1 UNIDADE/ML) EV EM BIC A 0,5 ML/H (0,1 UNIDADE/KG/H; 5 KG) — SEM BÓLUS. PREENCHER O EQUIPO COM A SOLUÇÃO ANTES DE CONECTAR. MONITORAR GLICEMIA E POTÁSSIO"
       ]
      },
      "20 kg, 72 m": {
       "cartao": "Preparo: 50 unidades (0,5 mL, medido em seringa de insulina), completar com cloreto de sódio 0,9% até 50 mL (1 unidade/mL) | Dose inicial (0,05–0,1 unidade/kg/h): 1 a 2 mL/h | Bomba: Vazão calculada para o alvo. Conferir a resolução da bomba e recalcular a dose efetiva antes de programar. Não estimar entre os passos. | Conversão: 1 mL/h = 0,05 unidade/kg/h",
       "conduta": [
-       "INSULINA REGULAR 50 UNIDADES (0,5 ML DO FRASCO DE 100 UNIDADES/ML), COMPLETAR COM CLORETO DE SÓDIO 0,9% ATÉ 50 ML (1 UNIDADE/ML) EV EM BIC A 1 ML/H (0,05 UNIDADE/KG/H; 20 KG) — SEM BÓLUS, APÓS 1 H DE HIDRATAÇÃO E AVALIAÇÃO DO POTÁSSIO. PREENCHER O EQUIPO ANTES DE CONECTAR",
-       "INSULINA REGULAR 50 UNIDADES (0,5 ML DO FRASCO DE 100 UNIDADES/ML), COMPLETAR COM CLORETO DE SÓDIO 0,9% ATÉ 50 ML (1 UNIDADE/ML) EV EM BIC A 2 ML/H (0,1 UNIDADE/KG/H; 20 KG) — SEM BÓLUS, APÓS 1 H DE HIDRATAÇÃO E AVALIAÇÃO DO POTÁSSIO. PREENCHER O EQUIPO ANTES DE CONECTAR"
+       "INSULINA REGULAR 50 UNIDADES (0,5 ML DO FRASCO DE 100 UNIDADES/ML), COMPLETAR COM CLORETO DE SÓDIO 0,9% ATÉ 50 ML (1 UNIDADE/ML) EV EM BIC A 1 ML/H (0,05 UNIDADE/KG/H; 20 KG) — SEM BÓLUS. PREENCHER O EQUIPO COM A SOLUÇÃO ANTES DE CONECTAR. MONITORAR GLICEMIA E POTÁSSIO",
+       "INSULINA REGULAR 50 UNIDADES (0,5 ML DO FRASCO DE 100 UNIDADES/ML), COMPLETAR COM CLORETO DE SÓDIO 0,9% ATÉ 50 ML (1 UNIDADE/ML) EV EM BIC A 2 ML/H (0,1 UNIDADE/KG/H; 20 KG) — SEM BÓLUS. PREENCHER O EQUIPO COM A SOLUÇÃO ANTES DE CONECTAR. MONITORAR GLICEMIA E POTÁSSIO"
       ]
      },
      "40 kg, 150 m": {
       "cartao": "Preparo: 50 unidades (0,5 mL, medido em seringa de insulina), completar com cloreto de sódio 0,9% até 50 mL (1 unidade/mL) | Dose inicial (0,05–0,1 unidade/kg/h): 2 a 4 mL/h | Bomba: Vazão calculada para o alvo. Conferir a resolução da bomba e recalcular a dose efetiva antes de programar. Não estimar entre os passos. | Conversão: 1 mL/h = 0,025 unidade/kg/h",
       "conduta": [
-       "INSULINA REGULAR 50 UNIDADES (0,5 ML DO FRASCO DE 100 UNIDADES/ML), COMPLETAR COM CLORETO DE SÓDIO 0,9% ATÉ 50 ML (1 UNIDADE/ML) EV EM BIC A 2 ML/H (0,05 UNIDADE/KG/H; 40 KG) — SEM BÓLUS, APÓS 1 H DE HIDRATAÇÃO E AVALIAÇÃO DO POTÁSSIO. PREENCHER O EQUIPO ANTES DE CONECTAR",
-       "INSULINA REGULAR 50 UNIDADES (0,5 ML DO FRASCO DE 100 UNIDADES/ML), COMPLETAR COM CLORETO DE SÓDIO 0,9% ATÉ 50 ML (1 UNIDADE/ML) EV EM BIC A 4 ML/H (0,1 UNIDADE/KG/H; 40 KG) — SEM BÓLUS, APÓS 1 H DE HIDRATAÇÃO E AVALIAÇÃO DO POTÁSSIO. PREENCHER O EQUIPO ANTES DE CONECTAR"
+       "INSULINA REGULAR 50 UNIDADES (0,5 ML DO FRASCO DE 100 UNIDADES/ML), COMPLETAR COM CLORETO DE SÓDIO 0,9% ATÉ 50 ML (1 UNIDADE/ML) EV EM BIC A 2 ML/H (0,05 UNIDADE/KG/H; 40 KG) — SEM BÓLUS. PREENCHER O EQUIPO COM A SOLUÇÃO ANTES DE CONECTAR. MONITORAR GLICEMIA E POTÁSSIO",
+       "INSULINA REGULAR 50 UNIDADES (0,5 ML DO FRASCO DE 100 UNIDADES/ML), COMPLETAR COM CLORETO DE SÓDIO 0,9% ATÉ 50 ML (1 UNIDADE/ML) EV EM BIC A 4 ML/H (0,1 UNIDADE/KG/H; 40 KG) — SEM BÓLUS. PREENCHER O EQUIPO COM A SOLUÇÃO ANTES DE CONECTAR. MONITORAR GLICEMIA E POTÁSSIO"
       ]
      },
      "12 kg, sem idade": {
       "cartao": "Preparo: 50 unidades (0,5 mL, medido em seringa de insulina), completar com cloreto de sódio 0,9% até 50 mL (1 unidade/mL) | Dose inicial (0,05–0,1 unidade/kg/h): 0,6 a 1,2 mL/h | Bomba: Vazão calculada para o alvo. Conferir a resolução da bomba e recalcular a dose efetiva antes de programar. Não estimar entre os passos. | Conversão: 1 mL/h = 0,0833 unidade/kg/h",
       "conduta": [
-       "INSULINA REGULAR 50 UNIDADES (0,5 ML DO FRASCO DE 100 UNIDADES/ML), COMPLETAR COM CLORETO DE SÓDIO 0,9% ATÉ 50 ML (1 UNIDADE/ML) EV EM BIC A 0,6 ML/H (0,05 UNIDADE/KG/H; 12 KG) — SEM BÓLUS, APÓS 1 H DE HIDRATAÇÃO E AVALIAÇÃO DO POTÁSSIO. PREENCHER O EQUIPO ANTES DE CONECTAR",
-       "INSULINA REGULAR 50 UNIDADES (0,5 ML DO FRASCO DE 100 UNIDADES/ML), COMPLETAR COM CLORETO DE SÓDIO 0,9% ATÉ 50 ML (1 UNIDADE/ML) EV EM BIC A 1,2 ML/H (0,1 UNIDADE/KG/H; 12 KG) — SEM BÓLUS, APÓS 1 H DE HIDRATAÇÃO E AVALIAÇÃO DO POTÁSSIO. PREENCHER O EQUIPO ANTES DE CONECTAR"
+       "INSULINA REGULAR 50 UNIDADES (0,5 ML DO FRASCO DE 100 UNIDADES/ML), COMPLETAR COM CLORETO DE SÓDIO 0,9% ATÉ 50 ML (1 UNIDADE/ML) EV EM BIC A 0,6 ML/H (0,05 UNIDADE/KG/H; 12 KG) — SEM BÓLUS. PREENCHER O EQUIPO COM A SOLUÇÃO ANTES DE CONECTAR. MONITORAR GLICEMIA E POTÁSSIO",
+       "INSULINA REGULAR 50 UNIDADES (0,5 ML DO FRASCO DE 100 UNIDADES/ML), COMPLETAR COM CLORETO DE SÓDIO 0,9% ATÉ 50 ML (1 UNIDADE/ML) EV EM BIC A 1,2 ML/H (0,1 UNIDADE/KG/H; 12 KG) — SEM BÓLUS. PREENCHER O EQUIPO COM A SOLUÇÃO ANTES DE CONECTAR. MONITORAR GLICEMIA E POTÁSSIO"
       ]
      }
     }

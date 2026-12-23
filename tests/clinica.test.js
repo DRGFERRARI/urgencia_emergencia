@@ -99,6 +99,39 @@ grupo("catalogo",()=>{
   verificar(aps===733&&codigos.size===510&&refs===17&&confirmacao>180,"cobertura",[aps,codigos.size,refs,confirmacao]);
   resultadoClinico.totais={cartoes:codigos.size,aps,urls:fontes.size,semSaida,confirmacao};
 });
+grupo("cad",()=>{
+  let inicios=0,emCurso=0,bloqueadas=0;
+  for(const peso of [3,4.9,5,5.1,10,14.2,20,40,60,99,130,150]){
+    const meses=peso<10?8:peso<25?60:168;
+    casoClinico("ped",peso,meses);
+    const m=apresentacao("P113");
+    verificar(linhasPSped(m,peso,meses).length===0,"CAD sem dados",peso);
+    for(const [etapa,limite] of [["inicio",3.5],["curso",3.0]]){
+      for(const [k,potassio] of [["",null],["grave",2.9],["baixo",3],["usual",3.5],["alto",5.6]]){
+        for(const dose of ["","padrao","reduzida"]){
+          for(const conf of [false,true]){
+            Object.assign(cadPed,{etapa,k,dose,conf,paciente:idPacienteRenal()});
+            const ls=linhasPSped(m,peso,meses);
+            const pode=!!(potassio&&potassio>=limite&&dose&&conf);
+            const msg=impedimento(m,true,peso,meses);
+            const id=[peso,etapa,k,dose,conf];
+            if(pode){
+              if(etapa==="inicio")inicios++;else emCurso++;
+              const a=ls[0]?.match(/EM BIC A ([\d,]+) ML\/H \(([\d,]+) UNIDADE\/KG\/H/);
+              const u= dose==="padrao"?.1:.05;
+              verificar(!msg&&ls.length===1&&a&&numeroBR(a[2])===u&&Math.abs(numeroBR(a[1])*(peso<5?.2:1)/(u*peso)-1)<0.00101&&
+                ls[0].includes(etapa==="inicio"?"INÍCIO APÓS 1–2 H DE FLUIDOS E K ≥ 3,5 MMOL/L":"EM CURSO")&&ls[0].includes("SEM BÓLUS")&&ls[0].includes("PAUSAR SE K < 3,0 MMOL/L"),"CAD dose",[id,msg,ls]);
+            }else{
+              bloqueadas++;
+              verificar(!ls.length&&!!msg,"CAD deve bloquear",[id,ls,msg]);
+            }
+          }
+        }
+      }
+    }
+  }
+  resultadoClinico.totais={inicios,emCurso,bloqueadas};
+});
 grupo("mesmaDose",()=>{
   let n=0;
   for(const [modo,w,i,amostras] of [
@@ -504,7 +537,7 @@ grupo("vazao",()=>{
   MEDS.forEach((m0,j)=>(m0.aps||[m0]).forEach((_,k)=>{
     const m=efetivo(m0,k);if(!m.psInf)return;
     for(const w of pp)for(const i of [5,6,6.1,96]){
-      const f=infusaoDoCartao(m,w,i),ls=linhasPSped(m,w,i);
+      const f=infusaoDoCartao(m,w,i),ls=m.cadInfantil?linhasCatalogoPed(m,w,i):linhasPSped(m,w,i);
       verificar(ls.length>0,"P"+(j+1)+" sem linha",[k,w,i]);
       for(const l of ls){
         const d=numeroBR(l.match(/ML\/H \(([\d.,]+) /)[1]);
