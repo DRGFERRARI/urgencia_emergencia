@@ -1299,14 +1299,14 @@ async function testeCriticos(browser) {
       const p = await browser.newPage({ viewport: { width: larg, height: 800 } });
       await p.goto("file://" + path.resolve(__dirname, "..", "index.html"));
       if (modo === "adu") await p.click("#modoAdu");
-      await p.fill("#peso", "100,5"); if (modo === "ped") { await p.fill("#idade", "11,5"); await p.selectOption("#idadeUn", "m"); }
+      await p.fill("#peso", "100,5"); await p.fill("#idade", modo === "ped" ? "11,5" : "105"); if (modo === "ped") await p.selectOption("#idadeUn", "m");
       await p.evaluate(() => { addConduta("X"); addConduta("Y"); });   // a aba passa a "Ficha (3)", o rótulo mais largo
       const d = await p.evaluate(() => { const pe = $("peso"), id = $("idade"), vis = e => e.getBoundingClientRect().width > 0;
         return { peso: [pe.clientWidth, pe.scrollWidth], idade: vis(id) ? [id.clientWidth, id.scrollWidth] : null, un: vis($("idadeUn")) ? [$("idadeUn").clientWidth, $("idadeUn").scrollWidth] : null,
           busca: Math.round($("busca").getBoundingClientRect().width), topo: Math.round(document.querySelector(".topo").getBoundingClientRect().height), larg: document.documentElement.scrollWidth }; });
       const cabe = x => !x || (x[0] > 0 && x[1] <= x[0]);
       checa(larg + " px, " + modo + ": peso e idade cabem inteiros, busca utilizável, uma linha só, sem rolagem lateral",
-        cabe(d.peso) && cabe(d.idade) && cabe(d.un) && (modo === "adu" || d.idade) && d.busca >= 150 && d.topo < 50 && d.larg <= larg, JSON.stringify(d));
+        cabe(d.peso) && cabe(d.idade) && cabe(d.un) && d.idade && d.un && d.busca >= 150 && d.topo < 50 && d.larg <= larg, JSON.stringify(d));
       await p.close();
     }
   }
@@ -6299,7 +6299,7 @@ async function testeVoltar(browser) {
   { const d = await abrir(browser, 1366), q = d.page; await q.click("#modoAdu"); await q.fill("#busca", "oseltamivir"); await q.waitForTimeout(230); await q.locator("#rol .it").first().click(); await q.click("#modoAdu"); await q.goBack(); await q.waitForTimeout(120);
     checa("computador: o primeiro voltar já muda a tela", (await q.inputValue("#busca")) === "" && (await q.locator(".abrecat").count()) > 20 && d.erros.length === 0); await q.close(); }
   /* Receita de adulto a partir das Escalas */
-  await p.click("#modoAdu"); await busca("ciclobenzaprina"); if ((await est()).h3 === null) await it("Ciclobenzaprina").click(); await p.evaluate(()=>editarPerfil()); await p.fill("#anosCaso","38"); await p.locator('#det select[aria-label="Opção da receita"]').selectOption('0'); await p.locator("#det .btn", { hasText: "+ Receita" }).first().click();
+  await p.click("#modoAdu"); await busca("ciclobenzaprina"); if ((await est()).h3 === null) await it("Ciclobenzaprina").click(); await p.locator('#det [aria-controls="idade"]').click(); await p.fill("#idade","38"); await p.locator("#det .btn", { hasText: "+ Receita" }).first().click();
   await p.click("#modoPed"); await p.click("#modoEsc"); await p.click("#abaRx"); e = await est();
   ok("receita com item de adulto abre na aba Adulto", e.modo === "adu" && e.rx && e.rot === "Adulto", e);
   e = await voltar(); ok("da receita volta às Escalas", e.modo === "esc" && !e.rx, e);

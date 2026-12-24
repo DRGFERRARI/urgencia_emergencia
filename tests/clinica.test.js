@@ -56,7 +56,7 @@ async function executar() {
 
 grupo("catalogo",()=>{
   const codigos=new Set(), fontes=new Set();
-  let aps=0, refs=0, semSaida=0, confirmacao=0;
+  let aps=0, refs=0, semSaida=0, confirmacao=0, esquemaUnico=0;
   verificar(ADULTO.length===358 && MEDS.length===152 && Object.keys(REVISAO_DA_DOSE).length===510,"quantidade de cartões");
   for(const [letra,lista,modo,w,i] of [["P",MEDS,"ped",20,72],["A",ADULTO,"adu",70,480]]) {
     casoClinico(modo,w,i);
@@ -92,14 +92,22 @@ grupo("catalogo",()=>{
           verificar(op?.length>0 && s?.value==="-1" && !!motivoReceita(m,letra==="P",w,i,ch),nome+" exige escolha",m.nome);
           confirmacao++;
         }
+        if(m.avisoAntesRx||codigo==="A112"){
+          const aviso=card.querySelector("#avisoAntesRx");
+          verificar(codigo==="A112" && !m.escolhaRx && m.rx.opc.length===1 &&
+            aviso?.textContent.includes(m.rx.opc[0][0]) && /contraindicações.*sedativos/.test(aviso.textContent) &&
+            m.checarIdade && m.idosoManual && !motivoReceita(m,false,w,i,ch) &&
+            [null,215,720].every(a=>!!motivoReceita(m,false,w,a,ch)),nome+" esquema único com restrições",m.nome);
+          esquemaUnico++;
+        }
         if(m.somenteReferencia)refs++;
       });
     });
   }
   verificar(TOPICOS.every(t=>!/\bUI?\b/.test(t.join(" "))),"unidades por extenso nos atalhos");
   verificar(TOPICOS.length===13&&TOPICOS.every(t=>FONTES_TOPICOS[t[0]]?.every(k=>!!FONTES_CLINICAS[k])),"fontes dos atalhos");
-  verificar(aps===733&&codigos.size===510&&refs===20&&semSaida===34&&confirmacao===194,"cobertura",[aps,codigos.size,refs,confirmacao]);
-  resultadoClinico.totais={cartoes:codigos.size,aps,urls:fontes.size,semSaida,confirmacao};
+  verificar(aps===733&&codigos.size===510&&refs===20&&semSaida===34&&confirmacao===193&&esquemaUnico===1,"cobertura",[aps,codigos.size,refs,confirmacao,esquemaUnico]);
+  resultadoClinico.totais={cartoes:codigos.size,aps,urls:fontes.size,semSaida,confirmacao,esquemaUnico};
 });
 grupo("cad",()=>{
   let inicios=0,emCurso=0,bloqueadas=0;

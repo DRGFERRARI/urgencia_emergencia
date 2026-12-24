@@ -28,9 +28,9 @@
 **Files:** index.html, tests/fluxo.test.js, tests/app.test.js, tests/clinica.test.js
 **Interfaces:** peso, idade, unidade, escolha do perfil, busca da Ficha, cartão de adulto.
 
-- [ ] Reproduzir a barreira em Adulto e Ficha com `node tests/fluxo.test.js dados`.
-- [ ] Mostrar campos e atalhos no mesmo atendimento. Trocar a escolha única por aviso e inclusão explícita na ciclobenzaprina.
-- [ ] Testar sincronização, idade ausente, inválida e limítrofe, mudança de contexto e larguras nos dois motores.
+- [x] Reproduzir a barreira em Adulto e Ficha com `node tests/fluxo.test.js dados`.
+- [x] Mostrar campos e atalhos no mesmo atendimento. Trocar a escolha única por aviso e inclusão explícita na ciclobenzaprina.
+- [x] Testar sincronização, idade ausente, inválida e limítrofe, mudança de contexto e larguras nos dois motores.
 
 ### Task 2: Agrupamento do receituário
 

@@ -102,8 +102,8 @@
   #peso { min-width: 70px; }
   #idade { min-width: 50px; }
   #campoIdade { flex-basis: 190px; }
-  body.fichamodo #campoIdade, body.fichamodo .field.busca, body.fichamodo .chips { display: none; }
-  body.adulto #campoIdade, body.adulto:not(.temrx) #painel { display: none !important; }
+  body.fichamodo .field.busca, body.fichamodo .chips { display: none; }
+  body.escalas #campoIdade, body.adulto:not(.temrx) #painel { display: none !important; }
   input, select, textarea {
     font: inherit; color: var(--text); background: var(--bg);
     border: 1px solid var(--edge); border-radius: 10px; padding: 9px 10px; width: 100%; min-width: 0;
@@ -610,6 +610,27 @@ h2{font-family:var(--fc);font-weight:700;letter-spacing:.1em;color:var(--text);f
 [hidden]{display:none!important}
 #contexto{display:flex;gap:8px;align-items:flex-start;flex-wrap:wrap;margin-bottom:10px}
 #perfilCaso{flex:1 1 200px;min-width:0}
+#campoPeso:focus-within,#campoIdade:focus-within{background:var(--accent-soft)}
+@media(min-width:980px){#campoIdade #idade{width:54px}}
+@media(max-width:440px){
+ #campoIdade{flex-basis:115px}
+ #campoIdade #idadeUn{font:600 16px var(--fc);width:62px;padding-inline:0 14px;-webkit-appearance:none;appearance:none}
+ #campoIdade .row:after{content:"";position:absolute;right:6px;bottom:12px;width:6px;height:6px;transform:rotate(45deg);border-right:2px solid;border-bottom:2px solid;pointer-events:none}
+}
+@media(max-width:375px){
+ #rotModo,#novoM,#campoPeso,#campoIdade{margin-inline:2px}
+ #rotModo{padding-inline:3px;font-size:12px}
+ #novoM{padding-inline:4px;min-width:44px}
+ #campoPeso,#campoIdade{padding-inline:4px 1px}
+ #campoPeso input,#campoIdade input{padding-inline:2px}
+}
+#campoPeso:has([aria-invalid="true"]),#campoIdade:has([aria-invalid="true"]){border-color:var(--perigo)}
+.pedirDado{display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap;border-left:3px solid var(--accent);background:var(--accent-soft);padding:9px 10px;margin:10px 0;font-weight:500}
+.pedirDado span{flex:1 1 170px}
+.pedirDado .btn{flex:0 1 auto;min-height:44px;font:700 15px/1.2 var(--fc);padding:9px 14px}
+@media(max-width:520px){.pedirDado .btn{flex-grow:1}}
+.esquemaUnico{font-size:15px;line-height:1.3;margin:0 0 8px}
+.esquemaUnico strong{display:block;margin-bottom:4px}
 #casoAtual,.ferramenta>summary{font:700 14px/1.3 var(--fc);cursor:pointer;letter-spacing:.035em;overflow-wrap:anywhere}
 #casoAtual{padding:9px 2px;border-block:1px solid var(--line)}
 #perfilCaso[open]{flex-basis:100%;padding-bottom:8px}
@@ -948,7 +969,7 @@ html[data-tema="claro"] #exemplo[data-perfil="ped"]{--accent:#00704c;--accent-so
         <button class="btn" id="novoPac" type="button" title="Novo paciente: limpa peso, idade, busca, receita e ficha"><span class="lg">Novo paciente</span><span class="ct">Novo</span></button>
         <button class="btn" id="tema" type="button"></button>
       </div>
-      <div class="inputs"><span id="rotModo">Pediatria</span>
+      <div class="inputs" role="group" aria-label="Dados do paciente e busca"><span id="rotModo">Pediatria</span>
       <div class="field" id="campoPeso">
         <label for="peso">Peso <span class="kq">(kg)</span></label>
         <input id="peso" type="text" inputmode="decimal" placeholder="—" autocomplete="off">
@@ -3446,7 +3467,7 @@ const ADULTO_PS = [
       { rot: "Gotas 100 mg/mL (40 gotas/mL; 2,5 mg/gota)", ps: ["Tramadol 50 mg (20 gotas) VO"],
         rx: { nome: "Cloridrato de tramadol 100 mg/mL, solução oral (gotas)", ctrl: "c1", opc: [["20 gotas de 6/6 h se dor, por 3 dias", "Tomar 20 gotas (50 mg) por via oral de 6 em 6 horas, se dor intensa, por até 3 dias."]] } },
     ] },
-  { cat: "Dor e febre", nome: "Ciclobenzaprina", idosoManual: true, checarIdade: true, escolhaRx: "Conferir idade, contraindicações e sedativos", via: "VO", apres: "Comprimidos de 5 e 10 mg",
+  { cat: "Dor e febre", nome: "Ciclobenzaprina", idosoManual: true, checarIdade: true, avisoAntesRx: "Confira contraindicações e uso de sedativos.", via: "VO", apres: "Comprimidos de 5 e 10 mg",
     sus: SUS_N, fonte: "Miosan, bula profissional. DailyMed, ciclobenzaprina de liberação imediata.",
     ind: "Espasmo muscular doloroso (lombalgia, cervicalgia, torcicolo).",
     fx: [["Miosan · Brasil","20–40 mg/dia em 2–4 tomadas. Teto de bula de 60 mg/dia. No modelo, 10 mg de 12/12 h"],["Liberação imediata · EUA","5 mg de 8/8 h, até 10 mg de 8/8 h conforme resposta. Não somar os esquemas"],["Duração","Uso curto, até 2–3 semanas. Reavaliar antes de prolongar"]],
@@ -6016,6 +6037,8 @@ function exibirContexto() {
   $("casoAtual").title = "Conferir perfil e idade do atendimento";
   $("perfil").value = perfil;
   $("perfil").options[0].disabled = !!perfil;
+  $("peso").setAttribute("aria-invalid",String(pesoRuim));
+  $("idade").setAttribute("aria-invalid",String(idadeRuim));
   $("anosCaso").value = $("idade").value;
   $("unCaso").value = $("idadeUn").value;
   $("contexto").hidden = !perfil && !w && !pesoRuim && i == null && !idadeRuim && modoApp !== "ficha" && !$("perfilCaso").open && !contaSel() && !itensConduta().length;
@@ -6443,6 +6466,26 @@ function focarCampo(campo) {
   if(!campo)return;
   campo.focus({preventScroll:true});campo.scrollIntoView({block:"center",inline:"nearest"});
 }
+/* O cabeçalho é fixo. Manter o cartão ou os resultados da Ficha à vista. */
+function focarDado(id) {
+  const campo=$(id);
+  if (!campo.getClientRects().length) {
+    if (id==="idade") { editarPerfil(); focarCampo($("anosCaso")); }
+    return;
+  }
+  campo.focus({preventScroll:true});
+  campo.select();
+}
+function pedirDado(id,explicacao) {
+  const caixa=el("div","pedirDado"),nome=id==="idade"?"idade":"peso";
+  const botao=botaoAcao(($(id).value.trim()?"Corrigir ":"Informar ")+nome,()=>focarDado(id),null,"btn solid");
+  botao.setAttribute("aria-controls",id);
+  caixa.append(el("span",null,explicacao),botao);
+  return caixa;
+}
+function motivoIdade(m) {
+  return m.idosoManual ? "A partir dos 60 anos, a dose precisa ser individualizada." : "A idade define se este esquema se aplica.";
+}
 function irParaPendencia(o,motivo) {
   const c=contextoPaciente();
   retornoPendencia={modo:modoApp,volta:retornoConsulta,busca:$("busca").value};
@@ -6453,11 +6496,10 @@ function irParaPendencia(o,motivo) {
     focarCampo($("f-ale").hidden?$("alergiaEstado"):$("f-ale"));return;
   }
   if(c.pesoRuim||/peso (?:fora|abaixo|mínimo)|abaixo do peso|informe o peso/i.test(motivo)) {
-    focarCampo($("peso"));return;
+    focarDado("peso");return;
   }
   if(c.idadeRuim||/informe a idade|idade (?:de adulto|mínima|digitada)|recém-nascido|confira a idade/i.test(motivo)) {
-    if(modoApp==="ped"&&$("idade").getClientRects().length)focarCampo($("idade"));
-    else {editarPerfil();focarCampo($("anosCaso"));}
+    focarDado("idade");
     return;
   }
   if(/perfil/.test(motivo)){editarPerfil();return;}
@@ -7052,9 +7094,7 @@ function blocoEnox(m,w) {
     [["tev","Tratamento · TVP/TEP"],["sca","SCA sem supra de ST"],["iam","IAM com supra · fibrinólise"]],"indicacao");
   if (op.indicacao==="iam") campo("enoxFase","Dose subcutânea",[["inicio","Primeira · conferir bólus prévio"],["segunda","Segunda"],["depois","Terceira em diante"]],"fase");
   if (lerEntradas().i==null) {
-    const b=el("button","btn","Informar idade"); b.type="button";
-    b.onclick=()=>{ $("contexto").hidden=false; $("perfilCaso").open=true; $("anosCaso").focus(); };
-    box.appendChild(b);
+    box.appendChild(pedirDado("idade","A idade faz parte da conferência deste esquema."));
   }
   campo("enoxRim","ClCr · Cockcroft–Gault conferida, função estável",[
     ["ok","≥ 30 mL/min"],["ir","15 a < 30 mL/min"],["rever","< 15, instável, diálise, extremo de peso ou dúvida"]],"rim");
@@ -8115,12 +8155,15 @@ function resultadosPS() {
   let ultimo = null;
   res.forEach(r => {
     if (r.nome !== ultimo) { box.appendChild(el("div", "fgrupo", r.nome)); ultimo = r.nome; }
+    if (r.abrir && idade==null && (r.abrir.checarIdade||r.abrir.avaliarIdade)) {
+      box.appendChild(pedirDado("idade",motivoIdade(r.abrir))); return;
+    }
     if (r.abrir) {
       const abrir=el("button","btn",r.rot || "Conferir indicação, idade e ClCr");
       abrir.type="button"; abrir.onclick=()=>abrirOrigem({id:chave(r.abrir),ap:r.ap||0,modo:"adu"});
       box.appendChild(abrir); return;
     }
-    if (r.linha === null) { box.appendChild(el("div", "apres", "Informe o peso (30 a 300 kg) no topo da página para calcular as linhas por kg.")); return; }
+    if (r.linha === null) { box.appendChild(pedirDado("peso","Para calcular por kg, informe o peso de 30 a 300 kg.")); return; }
     const b = el("button", "btn", r.linha); b.type = "button"; b.title = r.nome;
     const m0=ADULTO.find(x=>x.nome===r.item), m=efetivo(m0,r.ap);
     const bloqueio=impedimento(m,false,w,idade)||alertaAlergia(m,r.linha);
@@ -12476,6 +12519,10 @@ function cartao(m0, w, i, pesoOk) {
     card.appendChild(el("span", "tag " + (so ? "danger" : "warn"), so ? "SÓ IM: não fazer IV em menor de 1 ano ou com menos de 9 kg" : "Menor de 1 ano: só IM")); }
   (m.tags || []).forEach(t => card.appendChild(el("span", "tag warn", t)));
 
+  const pedeIdade=!ped&&!cruzado&&i==null&&(m.checarIdade||m.avaliarIdade);
+  const pedePeso=!ped&&!cruzado&&w==null&&(m.exigirPeso||m.limiteMeto||psPorPeso(m)||typeof m.rx?.txt==="function");
+  if(pedeIdade)card.insertBefore(pedirDado("idade",motivoIdade(m)),card.querySelector(":scope > .res"));
+  if(pedePeso&&!m.enox)card.appendChild(pedirDado("peso","Confira o peso em kg para calcular a dose."));
   /* Ações: o que se faz na unidade (linha para a conduta) e o que vai para casa (receita). */
   const acoes = el("div", "acoes2");
   const bloco = titulo => { const b = el("div", "bloco"); b.appendChild(el("div", "rot", titulo)); acoes.appendChild(b); return b; };
@@ -12515,7 +12562,7 @@ function cartao(m0, w, i, pesoOk) {
       selecionarPerfil("adu"); incluirDoCartao(bc,l,origemPlano(m,"adu",apSel[k]||0,l));
     };
     b.append(bc,nota);
-    if (crianca) b.appendChild(el("span", "tag danger", crianca + ". Inclusão de adulto bloqueada."));
+    if (crianca && !(pedeIdade&&crianca.startsWith("informe a idade"))) b.appendChild(el("span", "tag danger", crianca + ". Inclusão de adulto bloqueada."));
     if (!crianca && !m.enox && !m.ccp && !m.regCorrecao && !m.cargaPendente) {
       if (wPs == null && psPorPeso(m)) b.appendChild(el("span", "tag warn", ls.length ? "Há linhas por kg: digite o peso (30 a 300 kg)" : "Digite o peso (30 a 300 kg) para gerar a linha da conduta"));
       else if (!ls.length) b.appendChild(el("span", "tag warn", "Esta apresentação não tem linha de conduta"));
@@ -12570,9 +12617,18 @@ function cartao(m0, w, i, pesoOk) {
         aviso.append(el("strong",null,"Na receita · "+fmtPeso(q.ml)+" mL ("+dose+")"),unica?" em dose única.":" por tomada, "+q.vezes+(q.vezes===1?" vez":" vezes")+" ao dia por "+q.dias+" dias.");
         b.appendChild(aviso);
       }
-      b.appendChild(botaoRx(ch,!motivo));
+      const incluir=botaoRx(ch,!motivo);
+      if(m.avisoAntesRx&&m.rx.opc?.length===1) {
+        const aviso=el("div","esquemaUnico");
+        aviso.id="avisoAntesRx";
+        if(!motivo)aviso.appendChild(el("strong",null,m.rx.opc[0][0]));
+        aviso.append(m.avisoAntesRx);
+        incluir.setAttribute("aria-describedby",aviso.id);
+        b.appendChild(aviso);
+      }
+      b.appendChild(incluir);
       if(q)b.appendChild(calculoFrascos(m,w,i,q));
-      if (motivo) b.appendChild(el("span","tag danger",motivo.charAt(0).toUpperCase()+motivo.slice(1)+". Receita bloqueada."));
+      if (motivo && !(pedeIdade&&motivo.startsWith("informe a idade"))) b.appendChild(el("span","tag danger",motivo.charAt(0).toUpperCase()+motivo.slice(1)+". Receita bloqueada."));
     } else b.appendChild(el("div", "nota", "Esta apresentação não tem receita. Escolha outra apresentação."));
     /* Outras apresentações deste item que já estão na receita. */
     if (modoApp !== "ped" && m0.aps) m0.aps.forEach((ap, k) => {
@@ -12763,7 +12819,7 @@ function render() {
   if ($("peso").value.trim() && w == null) alertas.appendChild(el("div", "alert danger", "Peso inválido: digite só o número, com até duas casas (ex.: 12,5)."));
   if (w != null && w > (modoApp === "ped" ? 150 : 300)) alertas.appendChild(el("div", "alert danger", "Peso acima de " + (modoApp === "ped" ? 150 : 300) + " kg: confira o valor digitado."));
   if (modoApp === "ped" && w != null && w < 3) alertas.appendChild(el("div", "alert danger", "Peso < 3 kg: provável neonato ou prematuro — esta calculadora não se aplica."));
-  if (modoApp === "ped" && e.idadeRuim) alertas.appendChild(el("div", "alert danger", "Idade inválida: digite só o número (ex.: 2 ou 1,5) e escolha anos ou meses."));
+  if (e.idadeRuim) alertas.appendChild(el("div", "alert danger", "Idade inválida: digite só o número (ex.: 2 ou 1,5) e escolha anos ou meses."));
   if (modoApp === "ped" && i === 0) alertas.appendChild(el("div", "alert danger", "Idade 0: se for recém-nascido (menos de 1 mês), esta calculadora não se aplica." + ($("idadeUn").value === "a" ? " Para lactente, informe a idade em meses." : "")));
   if (modoApp === "ped" && i != null && i >= 216) alertas.appendChild(el("div", "alert danger", "Idade igual ou acima de 18 anos. Confira o valor e a unidade. Para adulto, use a aba Adulto."));
   else if (modoApp === "ped" && i != null && i < 1) alertas.appendChild(el("div", "alert danger", "Neonato: doses e intervalos são diferentes — esta calculadora não se aplica."));
@@ -12936,7 +12992,7 @@ function render() {
   /* O texto só é refeito quando o que foi gerado muda (itens, peso, idade): buscar ou abrir outro medicamento não apaga o que o médico editou. */
   const assin = "rx|" + [w,i,perfilAtivo].join("|") + "|" + JSON.stringify(partes);
   mostrarVersao("rx",assin,partes);
-  const comIdade = i != null && (ped || MEDS.some(m => selecionados[m.nome]));   // a idade só importa para itens pediátricos
+  const comIdade = i != null;
   const rxAduCrianca = pesoCrianca() && Object.keys(selecionados).some(ehChaveAdulto);   // itens de adulto marcados antes de o peso virar de criança
   delete $("rxInfo").dataset.travado; $("rxInfo").className = rxAduCrianca || rxFora ? "alert danger" : "";
   $("rxInfo").textContent = (rxFora ? "ATENÇÃO: peso fora da faixa (" + fmtPeso(w) + " kg): as doses por peso não foram calculadas. " : "") + (rxAduCrianca ? "ATENÇÃO: a receita tem itens de ADULTO e o peso digitado é de criança (" + fmtPeso(w) + " kg). Tire esses itens ou corrija o peso. " : "") + (n ? (rxFora ? "Receita" : "Calculada") + " para " + (w ? fmtPeso(w) + " kg" : "peso não informado") + (comIdade ? ", " + idadeTxt(i) : "") +
