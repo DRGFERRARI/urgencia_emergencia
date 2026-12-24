@@ -87,6 +87,7 @@ for(const largura of [390,1366]){
     ok(await rx.isDisabled()&&await ps.isDisabled(),"não pressupor faixa etária");
     const atalho=p.locator('#det [aria-controls="idade"]');
     ok(await atalho.count()===1&&await atalho.isVisible(),"falta o acesso direto à idade");
+    ok(/60 anos.*aplicativo/i.test(await p.innerText("#det .pedirDado")),"explicitar que o corte pertence ao aplicativo");
     await atalho.click();
     ok(await p.evaluate(()=>document.activeElement===$("idade")&&!$("perfilCaso").open),"atalho deve focar a idade diretamente");
     await p.keyboard.type("39");
@@ -109,7 +110,8 @@ for(const largura of [390,1366]){
     await p.click("#f-res .irPerfil");await p.selectOption("#perfil","adu");await p.click("#casoAtual");
     const atalho=p.locator('#f-res [aria-controls="idade"]').first();
     ok(await atalho.isVisible(),"idade na Ficha sem abrir outro cartão");
-    await atalho.click();
+    ok(await atalho.getAttribute("href")==="#idade"&&!await p.locator("#f-res button").count(),"a navegação até a idade deve ser distinta da inclusão da conduta");
+    if(largura===1366)await atalho.press("Enter");else await atalho.click();
     ok(await p.evaluate(()=>document.activeElement===$("idade")&&modoApp==="ficha"),"foco deve permanecer na Ficha");
     await p.keyboard.type("42");
     const linha=p.locator("#f-res button").filter({hasText:/CICLOBENZAPRINA 10 MG/}).first();
@@ -122,6 +124,33 @@ for(const largura of [390,1366]){
     await p.keyboard.type("70");ok(await p.inputValue("#f-busca-med")==="noradrenalina"&&await p.inputValue("#idade")==="42","perda de contexto na Ficha");
   });
 }
+
+caso("dados","corrigir o dado inválido sem sair da Ficha",390,async p=>{
+  await p.click("#modoAdu");await p.fill("#idade","42");
+  await p.click("#modoFicha");await p.fill("#f-busca-med","ciclobenzaprina");
+  for(const [id,v] of [["peso","x"],["peso","29"],["peso","301"],["idade","4a"],["idade","120"]]){
+    await p.fill("#"+id,v);
+    const alvo=p.locator('#f-res [aria-controls="'+id+'"]');
+    ok(await alvo.count()===1&&await alvo.isVisible(),"não ofereceu corrigir "+id+" "+v);
+    ok(!await p.locator("#f-res button").count(),"permitiu conduta com dado inválido");
+    await alvo.click();
+    ok(await p.evaluate(id=>document.activeElement===$(id)&&modoApp==="ficha"&&perfilAtivo==="adu"&&$("f-busca-med").value==="ciclobenzaprina",id),"desvio da Ficha com "+id+" "+v);
+    await p.keyboard.type(id==="peso"?"70":"42");
+    ok(/CICLOBENZAPRINA 10 MG/i.test(await p.innerText("#f-res")),"não voltou à conduta após corrigir "+id);
+  }
+});
+caso("dados","peso obrigatório também nas apresentações de dose fixa",390,async p=>{
+  await p.click("#modoAdu");await p.fill("#idade","42");await p.click("#modoFicha");
+  for(const busca of ["imipenem","teicoplanina","domperidona"]){
+    await p.fill("#peso","");await p.fill("#f-busca-med",busca);
+    const alvo=p.locator('#f-res [aria-controls="peso"]');
+    ok(await alvo.count()===1&&await alvo.isVisible(),"sem atalho único de peso em "+busca);
+    await alvo.click();
+    ok(await p.evaluate(()=>document.activeElement===$("peso")&&modoApp==="ficha"),"abriu cartão em "+busca);
+    await p.keyboard.type("70");
+    ok(await p.inputValue("#f-busca-med")===busca&&!await alvo.count()&&await p.locator("#f-res button").count()>0,"resultado ausente depois de preencher o peso em "+busca);
+  }
+});
 
 const textos=p=>p.locator("#rxTexto,#rxExtras textarea").evaluateAll(ts=>ts.map(t=>t.value));
 const copias=p=>p.evaluate(()=>window.copias);
@@ -292,6 +321,38 @@ caso("copia","resposta lenta ao copiar",1366,async p=>{
     await p.evaluate(falha=>falha?window.fim.reject():window.fim.resolve(),troca);
     ok(!await p.locator("#conjuntoManual").count()&&!/Copiado|manualmente/.test(await btn.textContent()),"confirmação ou seleção atrasada");
   }
+});
+
+caso("copia","dois toques e permissão recusada",1366,async p=>{
+  await marcar(p,dois);
+  await p.evaluate(()=>{
+    window.pendentes=[];
+    navigator.clipboard.writeText=()=>new Promise((resolve,reject)=>pendentes.push({resolve,reject}));
+    $("copiarConjunto").click();$("copiarConjunto").click();
+    pendentes[1].reject();pendentes[0].reject();
+  });
+  ok(await p.locator("#conjuntoManual").count()===1,"duplicou a seleção manual no duplo clique");
+  await p.click("#rxExtras button");
+  ok(!await p.locator("#conjuntoManual").count(),"sobrou o resumo ao selecionar outra parte");
+  await p.evaluate(()=>pendentes[2].reject());
+  ok(await p.evaluate(()=>document.activeElement===document.querySelector("#rxExtras textarea")),"perdeu a seleção da última parte");
+  await p.evaluate(()=>{$("copiarConjunto").click();$("copiarConjunto").click();pendentes[4].resolve();pendentes[3].reject();});
+  ok(!await p.locator("#conjuntoManual").count()&&/Copiado/.test(await p.innerText("#copiarConjunto")),"falha antiga sobrepôs o sucesso");
+});
+caso("copia","uma resposta antiga não sobrescreve a última parte copiada",1366,async p=>{
+  await marcar(p,dois);
+  await p.evaluate(()=>{
+    window.pendentes=[];
+    navigator.clipboard.writeText=()=>new Promise((resolve,reject)=>pendentes.push({resolve,reject}));
+    document.execCommand=()=>{copias.push(document.activeElement.value);return true;};
+    $("copiarConjunto").click();document.querySelector("#rxExtras button").click();
+    pendentes[1].reject();pendentes[0].reject();
+  });
+  const salvas=await copias(p);
+  ok(salvas.length===1&&salvas[0]===(await textos(p))[1],"o resumo sobrescreveu a parte escolhida");
+  ok(/Copiado/i.test(await p.innerText("#rxExtras button"))&&!/Copiado/.test(await p.innerText("#copiarConjunto")),"confirmação na parte errada");
+  await p.evaluate(()=>{$("copiarConjunto").click();pendentes[2].resolve();});
+  ok(!/Copiado/i.test(await p.innerText("#rxExtras button"))&&/Copiado/.test(await p.innerText("#copiarConjunto")),"confirmações simultâneas");
 });
 
 rodar().catch(e=>{console.error(e.message);process.exitCode=1;});

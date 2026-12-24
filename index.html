@@ -627,7 +627,7 @@ h2{font-family:var(--fc);font-weight:700;letter-spacing:.1em;color:var(--text);f
 #campoPeso:has([aria-invalid="true"]),#campoIdade:has([aria-invalid="true"]){border-color:var(--perigo)}
 .pedirDado{display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap;border-left:3px solid var(--accent);background:var(--accent-soft);padding:9px 10px;margin:10px 0;font-weight:500}
 .pedirDado span{flex:1 1 170px}
-.pedirDado .btn{flex:0 1 auto;min-height:44px;font:700 15px/1.2 var(--fc);padding:9px 14px}
+.pedirDado .btn,#f-res .pedirDado .btn{display:flex;align-items:center;justify-content:center;text-align:center;text-decoration:none;margin:0;min-height:44px;font:700 15px/1.2 var(--fc);padding:9px 14px}
 @media(max-width:520px){.pedirDado .btn{flex-grow:1}}
 .esquemaUnico{font-size:15px;line-height:1.3;margin:0 0 8px}
 .esquemaUnico strong{display:block;margin-bottom:4px}
@@ -6483,13 +6483,16 @@ function focarDado(id) {
 }
 function pedirDado(id,explicacao) {
   const caixa=el("div","pedirDado"),nome=id==="idade"?"idade":"peso";
-  const botao=botaoAcao(($(id).value.trim()?"Corrigir ":"Informar ")+nome,()=>focarDado(id),null,"btn solid");
-  botao.setAttribute("aria-controls",id);
-  caixa.append(el("span",null,explicacao),botao);
+  // Como o link de perfil, este atalho só navega. Os botões da Ficha ficam para as condutas.
+  const link=el("a","btn solid",($(id).value.trim()?"Corrigir ":"Informar ")+nome);
+  link.href="#"+id;
+  link.setAttribute("aria-controls",id);
+  link.onclick=ev=>{ev.preventDefault();focarDado(id);};
+  caixa.append(el("span",null,explicacao),link);
   return caixa;
 }
 function motivoIdade(m) {
-  return m.idosoManual ? "A partir dos 60 anos, a dose precisa ser individualizada." : "A idade define se este esquema se aplica.";
+  return m.idosoManual ? "A partir dos 60 anos, o aplicativo não preenche a dose automaticamente." : "A idade define se este esquema se aplica.";
 }
 function irParaPendencia(o,motivo) {
   const c=contextoPaciente();
@@ -6568,7 +6571,7 @@ function validarSaidas() {
   conjunto.hidden=fichaAberta||tipoPainel()!=="rx"||caixasTexto().length<2;
   conjunto.disabled=conjunto.hidden||!!motivo||caixasTexto().some(t=>!t.value.trim());
   conjunto.title=conjunto.hidden?"":motivo||(conjunto.disabled?"Revise as partes sem texto.":"Copiar todos os itens identificados por documento");
-  if(conjunto.disabled)limparCopiaConjunto();
+  if(conjunto.disabled&&$("conjuntoManual"))limparCopiaPainel();
   if (!motivo && $("rxInfo").dataset.travado) {
     $("rxInfo").className=""; $("rxInfo").textContent="Revise o texto antes de copiar.";
     delete $("rxInfo").dataset.travado;
@@ -8135,8 +8138,18 @@ function ordenarConsulta(q,ach,topicos,modo,aprox=false){
   return {pn,ct,primeiro,nomes};
 }
 function conferirPerfilNaBusca(box,motivo){
-  box.appendChild(el("div","alert danger",motivo+"."));
-  const rever=el("a","irPerfil","Conferir perfil e idade");
+  const {perfil,w,i,idadeRuim,pesoRuim}=contextoPaciente(),ped=perfil==="ped";
+  const peso=perfil&&(pesoRuim?"Peso inválido. Confira o valor em kg.":restricaoPaciente(null,ped,w,null));
+  const idade=perfil&&(idadeRuim?"Idade inválida. Confira o valor e a unidade.":restricaoPaciente(null,ped,null,i));
+  for(const [id,aviso] of [["peso",peso],["idade",idade]]){
+    if(!aviso)continue;
+    const corrigir=pedirDado(id,aviso.charAt(0).toUpperCase()+aviso.slice(1)+(/\.$/.test(aviso)?"":"."));
+    corrigir.classList.add("alert","danger");
+    box.appendChild(corrigir);
+  }
+  if(perfil&&(pesoRuim||idadeRuim))return;
+  if(!peso&&!idade)box.appendChild(el("div","alert danger",motivo+"."));
+  const rever=el("a","irPerfil",perfil?"Conferir perfil e idade":"Escolher perfil");
   rever.href="#perfilCaso";rever.tabIndex=0;
   rever.onclick=ev=>{ev.preventDefault();editarPerfil();};
   box.appendChild(rever);
@@ -8183,8 +8196,9 @@ function resultadosPS() {
   if(!res.length)return;
   if(w!=null&&res.some(r=>r.porPeso))box.appendChild(el("div","apres","Linhas por kg calculadas para "+fmt(w)+" kg."));
   // Um único atalho por dado, mesmo quando a busca encontra várias apresentações.
-  const porIdade=res.filter(r=>idade==null&&(r.abrir?.checarIdade||r.abrir?.avaliarIdade));
-  const porPeso=res.filter(r=>r.linha===null&&!r.abrir);
+  for(const r of res)r.m=efetivo(r.abrir||ADULTO.find(x=>x.nome===r.item),r.ap);
+  const porIdade=res.filter(r=>idade==null&&(r.m.checarIdade||r.m.avaliarIdade));
+  const porPeso=res.filter(r=>!porIdade.includes(r)&&w==null&&(r.m.exigirPeso||r.linha===null&&!r.abrir));
   let ultimo = null;
   res.forEach(r => {
     const grupo=porIdade.includes(r)?porIdade:porPeso.includes(r)?porPeso:null;
@@ -8192,8 +8206,8 @@ function resultadosPS() {
     const nome=grupo?.length>1?[...new Set(grupo.map(x=>x.item))].join(" · "):r.nome;
     if (nome !== ultimo) { box.appendChild(el("div", "fgrupo", nome)); ultimo = nome; }
     if(grupo){
-      const aviso=grupo===porPeso?"Para calcular por kg, informe o peso de 30 a 300 kg.":
-        grupo.length>1?"Informe a idade para conferir as apresentações.":motivoIdade(r.abrir);
+      const aviso=grupo===porPeso?"Informe o peso de 30 a 300 kg para conferir a dose e os limites.":
+        grupo.length>1?"Informe a idade para conferir as apresentações.":motivoIdade(r.m);
       box.appendChild(pedirDado(grupo===porPeso?"peso":"idade",aviso));return;
     }
     if (r.abrir) {
@@ -8202,7 +8216,7 @@ function resultadosPS() {
       box.appendChild(abrir); return;
     }
     const b = el("button", "btn", r.linha); b.type = "button"; b.title = r.nome;
-    const m0=ADULTO.find(x=>x.nome===r.item), m=efetivo(m0,r.ap);
+    const m=r.m;
     const bloqueio=impedimento(m,false,w,idade)||alertaAlergia(m,r.linha);
     if (bloqueio) { box.appendChild(el("div","alert danger",bloqueio)); return; }
     b.onclick = () => { if (!addConduta(r.linha,origemPlano(m,"adu",r.ap,r.linha))) { b.textContent = "Já está na conduta"; setTimeout(() => { b.textContent = r.linha; }, 2000); } };
@@ -12784,7 +12798,7 @@ function motivoPartes(partes){
   return partes.length+" partes · "+motivos.join(" ");
 }
 function aplicarPartes(g) {
-  limparCopiaConjunto();
+  limparCopiaPainel();
   const p=g.manual||g.geradas;
   $("rxTexto").value=p[0]?.texto||"";
   const titulo=tituloDocumento(p[0]);
@@ -12808,10 +12822,8 @@ function mostrarVersao(tipo,assin,partes) {
 }
 $("painel").addEventListener("input",ev=>{
   if (ev.target.tagName!=="TEXTAREA"||ev.target.readOnly)return;
-  limparCopiaConjunto();
+  limparCopiaPainel();
   guardarPainel();
-  const b=ev.target===$("rxTexto") ? $("copiarRx") : ev.target.parentElement.querySelector("button");
-  if (b?.dataset.rot) b.textContent=b.dataset.rot;
   validarSaidas();
 });
 const selItem = {};        // modo -> identificador do item aberto no detalhe
@@ -13077,9 +13089,14 @@ $("limparRx").onclick = () => {
   frascosConfirmados.clear();
   Object.keys(selecionados).forEach(k => { delete selecionados[k]; }); render();
 };
-function limparCopiaConjunto(){
+/* Uma recusa tardia nunca deve selecionar ou copiar outra parte sobre a última solicitação. */
+let sequenciaCopia=0;
+function limparCopiaPainel(){
+  sequenciaCopia++;
   $("conjuntoManual")?.remove();
-  $("copiarConjunto").textContent="Copiar conjunto para o prontuário";
+  for(const b of document.querySelectorAll("#copiarRx,#rxExtras button,#copiarConjunto")){
+    if(b.dataset.rot)b.textContent=b.dataset.rot;
+  }
 }
 /* Usar o texto revisado de cada campo. Os títulos identificam documentos distintos
    no prontuário e ficam fora do conteúdo copiado individualmente. */
@@ -13097,13 +13114,14 @@ $("copiarConjunto").onclick=()=>copiarDe(null,$("copiarConjunto"));
 async function copiarDe(t,botao) {
   const painel=$("painel").contains(botao),conjunto=botao===$("copiarConjunto");
   if(painel) { guardarPainel(); validarSaidas(); }
-  if(conjunto)limparCopiaConjunto();
   const ler=()=>conjunto?textoConjunto():t.value;
   if(botao.disabled||!ler().trim())return false;
+  limparCopiaPainel();
+  const tentativa=sequenciaCopia;
   const rot=/^Copiad|manual/i.test(botao.textContent) ? botao.dataset.rot || "Copiar" : botao.textContent;
   botao.dataset.rot=rot;
   const caso=atendimento, texto=ler(), versao=painelAssin;
-  const atual=()=>botao.isConnected && (conjunto||t.isConnected) && !botao.disabled && caso===atendimento && texto===ler() && (!painel||painelAssin===versao);
+  const atual=()=>tentativa===sequenciaCopia && botao.isConnected && (conjunto||t.isConnected) && !botao.disabled && caso===atendimento && texto===ler() && (!painel||painelAssin===versao);
   let sucesso=false;
   try {
     if (navigator.clipboard?.writeText) { await navigator.clipboard.writeText(texto); sucesso=true; }
@@ -13170,7 +13188,7 @@ function limparPaciente() {
   retornoConsulta=null;encerrarCorrecao();navegacaoLocal.clear();cancelarBuscaPendente();
   document.querySelectorAll("dialog.caso").forEach(d=>d.remove());
   perfilAtivo=""; travasRx=[]; $("perfilCaso").open=false;
-  limparCopiaConjunto();
+  limparCopiaPainel();
   $("copiarConjunto").hidden=$("copiarConjunto").disabled=true;
   $("copiarConjunto").title="";
   for(const id of ["rxInfo","rxPartes","rxTit0","revisaoRapida"]) $(id).replaceChildren();
@@ -13545,7 +13563,7 @@ function cartaoEscala(e) {
   return card;
 }
 function renderEscalas() {
-  limparCopiaConjunto();
+  limparCopiaPainel();
   document.body.className = "adulto escalas";
   const lista = $("lista"), q = semAcento($("busca").value.trim());
   const rolAnt = listaNova || !$("rol") ? 0 : $("rol").scrollTop;

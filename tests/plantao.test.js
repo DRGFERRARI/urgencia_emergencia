@@ -1103,9 +1103,13 @@ caso("consultaPed","quem começa pela Ficha escolhe o perfil, sem inferir idade 
   await p.fill("#anosCaso","3");
   ok(/3 anos/.test(await p.innerText("#f-res"))&&await p.locator("#f-res a.consultaPed").count()===1,"perfil não refletido na busca");
   await p.fill("#anosCaso","30");
-  ok(await p.locator("#f-res a.irPerfil").isVisible()&&!await p.locator("#f-res button").count(),"perfil incompatível sem correção");
+  ok(await p.locator("#f-res a.irPerfil").isVisible()&&await p.isVisible('#f-res a[aria-controls="idade"]')&&!await p.locator("#f-res button").count(),"perfil incompatível sem correção");
+  await p.click('#f-res [aria-controls="idade"]');
+  ok(await p.evaluate(()=>document.activeElement===$("idade")&&perfilAtivo==="ped"),"atalho da idade trocou o perfil");
   await p.selectOption("#perfil","adu");await p.fill("#f-busca-med","dipirona");
-  ok(await p.locator("#f-res a.irPerfil").isVisible()&&/abaixo de 30 kg/.test(await p.innerText("#f-res"))&&!await p.locator("#f-res button").count(),"peso incompatível");
+  ok(await p.locator("#f-res a.irPerfil").isVisible()&&/abaixo de 30 kg/.test(await p.innerText("#f-res"))&&await p.isVisible('#f-res a[aria-controls="peso"]')&&!await p.locator("#f-res button").count(),"peso incompatível");
+  await p.click('#f-res [aria-controls="peso"]');
+  ok(await p.evaluate(()=>document.activeElement===$("peso")&&perfilAtivo==="adu"),"atalho de peso trocou o perfil");
 },390);
 
 caso("cad","potássio para iniciar e para reavaliar a infusão no celular",async({p,ok,abrir,botao,ficha})=>{
