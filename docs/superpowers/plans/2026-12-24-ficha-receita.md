@@ -37,9 +37,9 @@
 **Files:** index.html, tests/fluxo.test.js, tests/plantao.test.js, tests/app.test.js
 **Interfaces:** partesReceita, etiquetas por apresentação, títulos e alertas do painel.
 
-- [ ] Reproduzir a separação com `node tests/fluxo.test.js receita` e verificar classificação por apresentação.
-- [ ] Agrupar itens compatíveis conservando vias, ordem e numeração. Explicar as exceções.
-- [ ] Testar analgesia, controle especial, antimicrobianos, B, lotes, bloqueios e edições nos dois motores.
+- [x] Reproduzir a separação com `node tests/fluxo.test.js receita` e verificar classificação por apresentação.
+- [x] Agrupar itens compatíveis conservando vias, ordem e numeração. Explicar as exceções.
+- [x] Testar analgesia, controle especial, antimicrobianos, B, lotes, bloqueios e edições nos dois motores.
 
 ### Task 3: Cópia do conjunto, ajuda e entrega
 

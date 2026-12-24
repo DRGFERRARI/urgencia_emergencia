@@ -123,4 +123,108 @@ for(const largura of [390,1366]){
   });
 }
 
+const textos=p=>p.locator("#rxTexto,#rxExtras textarea").evaluateAll(ts=>ts.map(t=>t.value));
+const copias=p=>p.evaluate(()=>window.copias);
+async function marcar(p,chaves,modo="adu"){
+  await p.evaluate(({chaves,modo})=>{
+    if(modoApp!==modo)trocarModo(modo);
+    for(const d of [selecionados,opSel])for(const k of Object.keys(d))delete d[k];
+    perfilAtivo=modo;$("idade").value=modo==="adu"?"42":"8";$("idadeUn").value="a";$("peso").value=modo==="adu"?"70":"28";
+    for(const ch of chaves){const k=modo==="adu"?"A:"+ch:ch;selecionados[k]=true;opSel[k]=0;}
+    render();
+  },{chaves,modo});
+}
+async function painel(p){
+  if(p.viewportSize().width<980&&!await p.isVisible("#rxTexto"))await p.click("#abaRx");
+}
+for(const largura of [320,390,1366]){
+  caso("receita","analgesia da busca à cópia",largura,async p=>{
+    await p.click("#modoAdu");
+    for(const nome of ["Tramadol oral","Dipirona oral","Ibuprofeno"]){
+      await procurar(p,nome);await acao(p,"+ Receita").click();
+    }
+    await painel(p);
+    const ts=await textos(p);
+    ok(ts.length===1,"três itens compatíveis terminaram em "+ts.length+" documentos");
+    const t=ts[0];
+    ok(/^USO ORAL\n\n1\) Dipirona 1 g[\s\S]*\n\n2\) Ibuprofeno 600 mg[\s\S]*\n\n3\) Cloridrato de tramadol 50 mg/.test(t),"numeração ou apresentação");
+    ok(t.match(/USO ORAL/g).length===1&&t.match(/^\d+\) /gm).length===3,"não repetir via ou itens");
+    ok(/controle especial/i.test(await p.textContent("#rxTit0"))&&/2 vias/i.test(await p.innerText("#painel")),"sinalizar o documento no painel");
+    ok(!/receita|notificaç|controle especial|2 vias/i.test(t),"avisos administrativos no corpo");
+    await p.click("#copiarRx");
+    ok((await copias(p))[0]===t,"cópia incompleta");
+    const editado=t+"\n\nObservação fictícia para testar a edição.";
+    await p.fill("#rxTexto",editado);await p.click("#copiarRx");
+    ok((await copias(p))[1]===editado,"perdeu a edição");
+    if(largura<980)await p.click("#fecharRx");
+    await procurar(p,"Tramadol oral");await acao(p,"Na receita").click();
+    await painel(p);
+    ok(await p.isVisible("#verDiferencas")&&await p.isDisabled("#copiarRx")&&await p.inputValue("#rxTexto")===editado,"edição perdida ao retirar controle");
+    await p.click("#aceitarGerado");
+    ok(!/tramadol/i.test(await p.inputValue("#rxTexto"))&&!(await p.textContent("#rxTit0")),"não limpou o controle");
+    await p.click("#desfazerGerado");ok(await p.inputValue("#rxTexto")===editado&&await p.isDisabled("#copiarRx"),"recuperar edição antiga");
+  });
+}
+caso("receita","apresentação, vias e limites do controle",1366,async p=>{
+  for(const [nomes,trecho] of [
+    [["Tramadol oral|1","Dipirona oral|1"],/Dipirona 500 mg[\s\S]*tramadol 100 mg\/mL[\s\S]*20 gotas/],
+    [["Sertralina","Dipirona oral|0"],/Dipirona[\s\S]*sertralina/i],
+    [["Paracetamol + codeína","Ibuprofeno|1"],/Ibuprofeno 400 mg[\s\S]*codeína/],
+    [["Amoxicilina|0","Dipirona oral|0"],/Dipirona[\s\S]*Amoxicilina/],
+    [["Colagenase|0","Tramadol oral|0"],/tramadol[\s\S]*USO TÓPICO[\s\S]*2\) Colagenase/i]
+  ]){
+    await marcar(p,nomes);const ts=await textos(p);
+    ok(ts.length===1&&trecho.test(ts[0]),"não reuniu "+nomes+" em um texto");
+    ok(await p.isEnabled("#copiarRx"),"cópia não disponível "+nomes);
+  }
+  await marcar(p,["Dipirona oral|0","Sertralina","Amitriptilina|0","Quetiapina","Risperidona|0"]);
+  const div=await textos(p);
+  ok(div.length===2&&(div[0].match(/^\d+\) /gm)||[]).length===4&&div[1].match(/^\d+\) /gm)?.length===1,"o item comum não entra na contagem de controlados");
+  ok((div.join(" ").match(/Dipirona/g)||[]).length===1&&/3|três/.test(await p.textContent("#rxPartes")),"comum duplicado ou falta o limite");
+  await marcar(p,["Amoxicilina|1","Dipirona oral|0","Tramadol oral|0"]);
+  const sep=await textos(p);
+  ok(sep.length===2&&/Dipirona[\s\S]*Amoxicilina/.test(sep[0])&&!/tramadol/.test(sep[0])&&/tramadol/.test(sep[1])&&!/Dipirona/.test(sep[1]),"controle e antimicrobiano");
+  ok(/antimicrobiano/i.test(await p.textContent("#rxPartes")),"motivo da separação");
+  await marcar(p,["Diazepam oral","Dipirona oral|0"]);
+  const b=await textos(p);
+  ok(b.length===2&&/Dipirona/.test(b[0])&&/Diazepam/.test(b[1])&&/Notificação B/.test(await p.innerText("#painel")),"notificação individual");
+  await marcar(p,["Tramadol oral|0","Clonazepam|0"]);
+  ok(await p.isDisabled("#copiarRx")&&await p.isDisabled("#rxExtras button")&&/depressão respiratória/.test(await p.textContent("#rxInfo")),"interação entre documentos");
+});
+caso("receita","conferir todos os modelos com retenção em ambos os catálogos",1366,async p=>{
+  const {total,erros,receitas}=await p.evaluate(()=>{
+    const erros=[],total={A:0,P:0,T:0},receitas={A:0,P:0,T:0};
+    // Listas independentes das etiquetas de controle no catálogo.
+    const atm=/amoxicilina|cefalexina|cefuroxima|azitromicina|claritromicina|doxiciclina|ciprofloxacino|levofloxacino|norfloxacino|nitrofurantoína|fosfomicina|sulfametoxazol|metronidazol|clindamicina|ceftriaxona|penicilina|tobramicina|cloranfenicol|polimixina|mupirocina|ácido fusídico|sulfadiazina|gentamicina|tetraciclina|cefadroxila|linezolida|moxifloxacino|rifampicina|eritromicina|cefaclor/i;
+    for(const [grupo,lista] of [["A",ADULTO],["P",MEDS],["T",TOPICOS]]){
+      const adulto=grupo==="A",topico=grupo==="T";
+      trocarModo(adulto?"adu":"ped");perfilAtivo=modoApp;
+      const w=adulto?70:30,i=adulto?504:108;
+      $("peso").value=String(w);$("idade").value=String(i/12);
+      const controle=adulto?"A:Tramadol oral|0":"Carbamazepina";
+      for(const m0 of lista)for(const [k] of (m0.aps||[m0]).entries()){
+        const m=topico?null:efetivo(m0,k),nome=topico?m0[0]:m.rx?.nome;
+        if(!nome)continue;
+        const ctrl=topico?REGRAS_TOPICOS[nome]?.ctrl:m.rx.ctrl;
+        const deveSeparar=atm.test(nome);
+        receitas[grupo]++;
+        if((ctrl==="atm")!==deveSeparar)erros.push([grupo,nome,ctrl]);
+        if(!deveSeparar)continue;
+        total[grupo]++;
+        for(const id of Object.keys(selecionados))delete selecionados[id];
+        selecionados[controle]=true;
+        if(!adulto&&!topico)apSel[chave(m0)]=k;
+        const id=topico?nome:adulto?chaveRx(m0,k):m0.nome;
+        selecionados[id]=true;
+        const partes=partesReceita(w,i);
+        if(partes.length!==2||partes[0].id!=="comum"||partes[1].id!=="c1")erros.push([grupo,id,k,partes.map(r=>r.id)]);
+      }
+    }
+    return {total,erros,receitas};
+  });
+  ok(!erros.length,"classificação da apresentação "+JSON.stringify(erros.slice(0,4)));
+  ok(JSON.stringify(receitas)===JSON.stringify({A:303,P:156,T:13}),"cobertura de modelos "+JSON.stringify(receitas));
+  ok(JSON.stringify(total)===JSON.stringify({A:43,P:48,T:2}),"antimicrobianos por grupo "+JSON.stringify(total));
+});
+
 rodar().catch(e=>{console.error(e.message);process.exitCode=1;});

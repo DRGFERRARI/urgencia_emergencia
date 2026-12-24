@@ -1343,7 +1343,7 @@ const MEDS = [
     modo: "dia", min: 50, max: 50, div: 3, maxDose: 500, freq: "8/8 h",
     obs: "Esquema usual, 50 mg/kg/dia em 3 tomadas com teto de 500 mg por dose. A suspensão de 400 mg/5 mL usa 45 mg/kg/dia em duas tomadas conforme bula EMS. A opção de faringite estreptocócica altera todas as apresentações para 25 mg/kg por dose de 12/12 h, máximo de 500 mg por dose, por 10 dias. Para pneumonia não complicada, a SBP descreve 50 mg/kg/dia e limite maior que o deste cartão. Na otite em menores de 2 anos, usar 10 dias se indicado antibiótico. Conferir peso, indicação e função renal.",
     fonte: "Amoxil. Amoxicilina EMS. HC-FMUSP, guia APS. SBP. CDC, faringite.",
-    rx: { alvo: 50, int: "de 8 em 8 horas", durs: D7 },
+    rx: { ctrl: "atm", alvo: 50, int: "de 8 em 8 horas", durs: D7 },
     aps: [
       { rot: "Suspensão 250 mg/5 mL (50 mg/mL)", conc: 50, rx: { nome: "Amoxicilina 250 mg/5 mL, suspensão oral" } },
       { rot: "Suspensão 500 mg/5 mL (100 mg/mL)", conc: 100, rx: { nome: "Amoxicilina 500 mg/5 mL, suspensão oral" } },
@@ -1355,7 +1355,7 @@ const MEDS = [
     modo: "dia", min: 80, max: 90, div: 2, maxDia: 4000, freq: "12/12 h",
     obs: "Esquema da AAP para otite média aguda de 6 meses até 12 anos, se indicado antibiótico, 80–90 mg/kg/dia em 2 tomadas, até 2 g por dose. Diverge da prática usual da SBP de 40–50 mg/kg/dia e do limite de 500 mg por dose de 8/8 h no guia do HC-FMUSP. Reservar a dose alta para quando o protocolo do serviço a indicar. Em menores de 2 anos ou na doença grave, 10 dias. Sem gravidade, 7 dias dos 2 aos 5 anos e 5–7 dias a partir dos 6. Rever esquema na disfunção renal.",
     fonte: "AAP, fluxograma de otite. SBP. Anvisa. Bulas Amoxil e EMS.",
-    rx: { alvo: 90, int: "de 12 em 12 horas", durs: [[10,"10 dias · grave ou menor de 2 anos"],[7,"7 dias · não grave a partir de 2 anos"],[5,"5 dias · não grave a partir de 6 anos"]] },
+    rx: { ctrl: "atm", alvo: 90, int: "de 12 em 12 horas", durs: [[10,"10 dias · grave ou menor de 2 anos"],[7,"7 dias · não grave a partir de 2 anos"],[5,"5 dias · não grave a partir de 6 anos"]] },
     aps: [
       { rot: "Suspensão 250 mg/5 mL (50 mg/mL)", conc: 50, rx: { nome: "Amoxicilina 250 mg/5 mL, suspensão oral" } },
       { rot: "Suspensão 500 mg/5 mL (100 mg/mL)", conc: 100, rx: { nome: "Amoxicilina 500 mg/5 mL, suspensão oral" } },
@@ -1365,7 +1365,7 @@ const MEDS = [
     modo: "dia", min: 50, max: 50, div: 3, maxDose: 500, freq: "8/8 h",
     obs: "Dose calculada pela amoxicilina. A posologia muda com a formulação: a 4:1 é de 8/8 h; as 7:1 e a ES são de 12/12 h. Só a ES (600 + 42,9) serve para 90 mg/kg/dia. Tomar no início da refeição. Doses da associação calculadas pela amoxicilina. Não dobrar o volume de outra concentração para substituir a ES. Nesta revisão, ES limitada a 40 kg conforme população da bula. Rever duração por indicação e função renal. A suspensão BD não é recomendada abaixo de 30 mL/min. Após o preparo, manter Clavulin convencional e BD por até 7 dias e ES por até 10 dias entre 2 e 8 °C. Não congelar. Preparar um frasco por vez. Conferir na bula do produto dispensado.",
     fonte: "Bulas Clavulin, Clavulin BD, Clavulin ES e comprimidos (GSK); RENAME 2024.",
-    rx: { alvo: 50, int: "de 8 em 8 horas, no início das refeições", durs: [[7,"7 dias"],[10,"10 dias"],[5,"5 dias"]] },
+    rx: { ctrl: "atm", alvo: 50, int: "de 8 em 8 horas, no início das refeições", durs: [[7,"7 dias"],[10,"10 dias"],[5,"5 dias"]] },
     aps: [
       { estavelDias: 7, rot: "250 + 62,5 mg/5 mL (50 mg/mL) — 8/8 h", conc: 50,
         porIdade: i => i != null && i < 24 ? [40, 40] : [50, 50],
@@ -1386,7 +1386,7 @@ const MEDS = [
     modo: "dia", min: 25, max: 50, div: 4, maxDose: 1000, freq: "6/6 h",
     obs: "25–50 mg/kg/dia na bula, até o dobro em quadros graves. Na receita usual, alvo de 50 mg/kg/dia, até 1 g por dose de 6/6 h e 4 g ao dia. Não extrapolar à forma sólida de adulto. A opção de 10 dias para faringite estreptocócica muda para 20 mg/kg de 12/12 h, máximo de 500 mg/dose. Evitar na hipersensibilidade imediata a penicilinas. A suspensão de 100 mg/mL é medida em mL, não por contagem de gotas. Ajustar pela função renal.",
     fonte: "Bulas de Keflex suspensão, cefalexina Medley e Cimed em cápsulas. HC-FMUSP, guia APS. CDC, faringite.",
-    rx: { alvo: 50, int: "de 6 em 6 horas", durs: D7 },
+    rx: { ctrl: "atm", alvo: 50, int: "de 6 em 6 horas", durs: D7 },
     aps: [
       { rot: "Suspensão 250 mg/5 mL (50 mg/mL)", conc: 50, rx: { nome: "Cefalexina 250 mg/5 mL, suspensão oral" } },
       { rot: "Suspensão 500 mg/5 mL (100 mg/mL), com seringa", conc: 100, rx: { nome: "Cefalexina 100 mg/mL, suspensão oral" } },
@@ -1396,7 +1396,7 @@ const MEDS = [
     fixaFaixa: w=>w>45?500:null, modo: "dose", min: 10, max: 10, maxDose: 500, freq: "1x/dia por 3 dias", idadeMin: 6,
     obs: "Esquema usual de 3 dias, 10 mg/kg uma vez ao dia. Acima de 45 kg usar dose de adulto. Alternativa de 5 dias, 10 mg/kg no 1º dia e 5 mg/kg do 2º ao 5º dia. Para estreptococo em alergia imediata à penicilina, verificar resistência. O CDC adota 12 mg/kg no 1º dia, máximo de 500 mg, depois 6 mg/kg ao dia por 4 dias, máximo de 250 mg ao dia. Não usar a receita usual para essa indicação nem para coqueluche. Atenção a QT prolongado e interações. O comprimido de 500 mg da bula Medley é para peso acima de 45 kg. O teto pediátrico é de 1.500 mg no curso completo.",
     fonte: "Bulas Zitromil e Azitromed. Anvisa. CDC. Ministério da Saúde.",
-    rx: { alvo: 10, vezes: 1, int: "1 vez ao dia", durs: [[3, "3 dias"]] },
+    rx: { ctrl: "atm", alvo: 10, vezes: 1, int: "1 vez ao dia", durs: [[3, "3 dias"]] },
     aps: [
       { rot: "Suspensão 200 mg/5 mL (40 mg/mL)", conc: 40, rx: { nome: "Azitromicina 200 mg/5 mL, suspensão oral" } },
       { rot: "Comprimido 500 mg", forma: "comprimido", mg: 500, pesoMin: 45.01, rx: { nome: "Azitromicina 500 mg, comprimido" } },
@@ -1409,7 +1409,7 @@ const MEDS = [
     obs: "Estolato de eritromicina. Bula: 30–50 mg/kg/dia em doses divididas; na faringoamigdalite estreptocócica, 20–50 mg/kg/dia por no mínimo 10 dias (alternativa no alérgico a penicilina), com tabela de dose diária por peso: até 10 kg, 250 mg; 11–18 kg, 375 mg; 19–25 kg, 500 mg; 26–36 kg, 750 mg; acima de 36 kg, 1.000 mg. Coqueluche: é a 3ª escolha, depois de azitromicina e claritromicina, com 40 mg/kg/dia em 4 tomadas, por 14 dias de 1 a 5 meses e por 7 a 14 dias a partir de 6 meses, máx. 2 g/dia (Ministério da Saúde, 2025). Evitar em menores de 1 mês (risco de estenose hipertrófica do piloro; a bula pede cuidado nos 3 primeiros meses); a nota do Ministério ainda a lista como 3ª escolha nessa idade (40 mg/kg/dia por 14 dias). Contraindicada na doença hepática (hepatite colestática com o estolato). Prolonga o intervalo QT e eleva os níveis de teofilina, carbamazepina, ciclosporina, sinvastatina e digoxina; aumenta o efeito dos anticoagulantes orais; não associar a ergotamina. Agitar antes de usar; pode ser dada com ou sem alimento. Cálculo e receita exclusivos para coqueluche. A partir de 12 anos ou 45 kg, o Ministério da Saúde usa 2 g/dia em 4 tomadas por 14 dias. Para faringite, consultar a tabela acima e não reutilizar a receita de coqueluche. Na coqueluche, a bula cita estudos de 40–50 mg/kg/dia. O atalho segue o MS. Se o esquema do adolescente superar 50 mg/kg/dia, individualizar. Medir o volume exato com seringa oral adequada.",
     fonte: "Eritrex, bula profissional. MS, Nota Técnica Conjunta 165/2025.",
 
-    rx: { alvo: 40, int: "de 6 em 6 horas", durs: [[14,"14 dias · coqueluche, 3ª escolha"]] },
+    rx: { ctrl: "atm", alvo: 40, int: "de 6 em 6 horas", durs: [[14,"14 dias · coqueluche, 3ª escolha"]] },
     aps: [
       { rot: "Suspensão 250 mg/5 mL (50 mg/mL)", conc: 50, rx: { nome: "Estolato de eritromicina 250 mg/5 mL, suspensão oral" } },
     ] },
@@ -1420,7 +1420,7 @@ const MEDS = [
     obs: "Fenoximetilpenicilina potássica. Bula, em menores de 12 anos: 25.000–90.000 unidades internacionais/kg/dia em 3 a 6 tomadas; nas infecções respiratórias leves a moderadas, 40.000 unidades internacionais/kg/dia em 2 tomadas por 10 dias. A partir de 12 anos: 200.000–500.000 unidades internacionais a cada 6 ou 8 horas, por 10 dias na faringoamigdalite, na escarlatina e na erisipela. Prevenção de recorrência da febre reumática: 200.000–500.000 unidades internacionais de 12/12 h, sem interrupção. A bula contraindica a solução em menores de 5 anos e o comprimido em menores de 12 anos. Contraindicada na alergia a penicilinas; a bula também veta o uso na alergia a cefalosporinas. Interage com anticoncepcional oral, metotrexato e probenecida. Absorve melhor com o estômago vazio. A solução pronta dura 7 dias em temperatura ambiente e o frasco tem 60 mL: para 10 dias, preparar um frasco de cada vez e desprezar a sobra após 7 dias. Não serve para infecção grave. Para infecção estreptocócica leve a moderada, o atalho de 8/8 h usa até 500.000 unidades internacionais por dose. Dos 5 aos 11 anos, alvo de 50.000 unidades internacionais/kg/dia dentro da faixa de bula. A partir de 12 anos, 5 mL da solução ou 1 comprimido por tomada. Confirmar o teor em unidades internacionais e preparar um frasco por vez. Se o teto de 500.000 unidades internacionais em três tomadas ficar abaixo de 25.000 unidades internacionais/kg/dia na faixa infantil, individualizar. Para 6,25 mL, confirmar seringa compatível.",
     fonte: "Bula Pen-Ve-Oral (Eurofarma, cópia em agregador); RENAME 2024 (pó para solução oral de 80.000 unidades internacionais/mL, componente Estratégico).",
 
-    rx: { alvo: 50000, int: "de 8 em 8 horas", durs: [[10, "10 dias"]] },
+    rx: { ctrl: "atm", alvo: 50000, int: "de 8 em 8 horas", durs: [[10, "10 dias"]] },
     aps: [
       { estavelDias: 7, rot: "Solução 400.000 unidades internacionais/5 mL (80.000 unidades internacionais/mL)", conc: 80000, rx: { nome: "Fenoximetilpenicilina potássica 80.000 unidades internacionais/mL, pó para solução oral" } },
       { rot: "Comprimido 500.000 unidades internacionais (≥ 12 anos)", forma: "comprimido", mg: 500000, idadeMin: 144, semFolga: true, rx: { nome: "Fenoximetilpenicilina potássica 500.000 unidades internacionais, comprimido" } },
@@ -1429,7 +1429,7 @@ const MEDS = [
     fixaFaixa: (w,i,m)=>i>=144&&m.rx.alvo===6?160:null, modo: "dia", min: 6, max: 8, div: 2, maxDose: 160, freq: "12/12 h", idadeMin: 2,
     obs: "Calcular pelo componente trimetoprima (TMP). A suspensão comum tem 8 mg/mL de TMP e a F tem 16 mg/mL. Alvo brasileiro aproximado de 6 mg/kg/dia, por peso neste cálculo, conferir também a tabela etária da bula. A partir de 12 anos, a posologia habitual da bula é 160 mg de TMP por dose. Esquema americano para ITU ou otite, 8 mg/kg/dia divididos em 2 tomadas por 10 dias. Na ITU, o guia do HC-FMUSP admite 6–12 mg/kg/dia por 5–7 dias em maiores de 2 meses. Verificar urocultura e função renal. Não extrapolar para pneumocistose. A bula brasileira da suspensão comum admite a partir de 6 semanas, mas o cartão exclui menores de 2 meses. Bactrim F somente a partir de 6 meses. Contraindicado em alergia a sulfonamidas ou trimetoprima, lesão hepática grave, depuração de creatinina < 15 mL/min e com dofetilida. Evitar na deficiência de G6PD.",
     fonte: "Bactrim, bula profissional. Anvisa. DailyMed, suspensão oral.",
-    rx: { alvos: [[6, "6 mg/kg/dia · alvo aproximado da bula, em TMP"], [8, "8 mg/kg/dia · ITU, em TMP"]], int: "de 12 em 12 horas",
+    rx: { ctrl: "atm", alvos: [[6, "6 mg/kg/dia · alvo aproximado da bula, em TMP"], [8, "8 mg/kg/dia · ITU, em TMP"]], int: "de 12 em 12 horas",
           durs: [[7,"7 dias · ITU, guia do HC-FMUSP"],[5,"5 dias · ITU, guia do HC-FMUSP"],[10,"10 dias · ITU, bula americana, selecionar alvo de 8 mg/kg/dia"]] },
     aps: [
       { rot: "Suspensão 200 + 40 mg/5 mL (8 mg de TMP/mL)", conc: 8, rx: { nome: "Sulfametoxazol + trimetoprima 200 mg + 40 mg/5 mL, suspensão oral" } },
@@ -1442,7 +1442,7 @@ const MEDS = [
     modo: "dia", min: 15, max: 15, div: 2, maxDose: 500, freq: "12/12 h", idadeMin: 6,
     obs: "Suspensão, 7,5 mg/kg de 12/12 h, por 5 a 10 dias, máximo de 500 mg por dose nas infecções não micobacterianas. Faringite estreptocócica em alergia à penicilina, máximo de 250 mg por dose por 10 dias pelo CDC. Rever função renal, QT, interações e resistência. Na suspensão de Klaricid, se depuração de creatinina < 30 mL/min/1,73 m², reduzir à metade e não exceder 14 dias. Não usar a dose automática nessa situação. Após reconstituição, frasco de 60 mL por até 14 dias entre 15 e 30 °C, sem refrigerar. Não associar a colchicina.",
     fonte: "Abbott, Klaricid suspensão. Klaritril, comprimidos. Anvisa. CDC.",
-    rx: { alvo: 15, int: "de 12 em 12 horas", durs: [[7,"7 dias"],[10,"10 dias · faringite estreptocócica","estrepto"],[5,"5 dias"],[10,"10 dias · outros focos"]] },
+    rx: { ctrl: "atm", alvo: 15, int: "de 12 em 12 horas", durs: [[7,"7 dias"],[10,"10 dias · faringite estreptocócica","estrepto"],[5,"5 dias"],[10,"10 dias · outros focos"]] },
     aps: [
       { rot: "Suspensão 250 mg/5 mL (50 mg/mL)", idadeMax: 155, conc: 50, rx: { nome: "Claritromicina 250 mg/5 mL, suspensão oral" } },
       { rot: "Suspensão 125 mg/5 mL (25 mg/mL)", idadeMax: 155, conc: 25, rx: { nome: "Claritromicina 125 mg/5 mL, suspensão oral" } },
@@ -1453,7 +1453,7 @@ const MEDS = [
     modo: "dia", min: 15, max: 15, div: 3, maxDose: 250, freq: "8/8 h por 5 dias",
     obs: "A concentração do rótulo é de benzoilmetronidazol. Cada mL equivale a 25 mg de metronidazol. O cálculo segue o cartaz de diarreia do Ministério da Saúde, 15 mg/kg no DIA divididos em 3 doses por 5 dias, se giardíase confirmada. Limite de 250 mg por vez. A bula da suspensão traz esquemas por idade em vez de peso. Não somar os esquemas. Evitar álcool durante e por pelo menos 24 horas após o fim.",
     fonte: "Flagyl Pediátrico. Bula Teuto. MS, manejo da diarreia. SES-SP.",
-    rx: { alvo: 15, int: "de 8 em 8 horas", durs: [[5,"5 dias"]] },
+    rx: { ctrl: "atm", alvo: 15, int: "de 8 em 8 horas", durs: [[5,"5 dias"]] },
     aps: [
       { rot: "Suspensão de benzoilmetronidazol 40 mg/mL (= 25 mg/mL de metronidazol)", conc: 25, rx: { nome: "Benzoilmetronidazol 40 mg/mL, suspensão oral" } },
       { rot: "Comprimido 250 mg", forma: "comprimido", mg: 250, idadeMin: 12, rx: { nome: "Metronidazol 250 mg, comprimido" } },
@@ -1462,7 +1462,7 @@ const MEDS = [
     modo: "dia", min: 50, max: 50, div: 4, maxDose: 500, freq: "6/6 h",
     obs: "Seguidas a concentração e a frequência da bula de Flagyl Pediátrico. Cada 0,5 mL contém 20 mg de benzoilmetronidazol, equivalentes a 12,5 mg de metronidazol. Quatro doses por dia, teto por tomada limitado à dose adulta de 500 mg. Intestinal 5–7 dias e hepática 7–10 dias. O cartaz de diarreia do Ministério da Saúde utiliza outro esquema na disenteria amebiana, 50 mg/kg/dia em 3 tomadas por 10 dias. Não misturar os esquemas. Após tratar doença invasiva por E. histolytica, avaliar agente luminal complementar. Evitar álcool durante e por pelo menos 24 horas após o fim.",
     fonte: "Bula Flagyl Pediátrico. Bula Teuto. MS, manejo da diarreia. CDC.",
-    rx: { alvo: 50, int: "de 6 em 6 horas", durs: [[7,"Intestinal ou hepática · 7 dias"],[5,"Intestinal · 5 dias"],[10,"Hepática · 10 dias"]] },
+    rx: { ctrl: "atm", alvo: 50, int: "de 6 em 6 horas", durs: [[7,"Intestinal ou hepática · 7 dias"],[5,"Intestinal · 5 dias"],[10,"Hepática · 10 dias"]] },
     aps: [
       { rot: "Suspensão de benzoilmetronidazol 40 mg/mL (= 25 mg/mL de metronidazol)", conc: 25, rx: { nome: "Benzoilmetronidazol 40 mg/mL, suspensão oral" } },
       { rot: "Comprimido 250 mg", forma: "comprimido", mg: 250, idadeMin: 12, rx: { nome: "Metronidazol 250 mg, comprimido" } },
@@ -1472,7 +1472,7 @@ const MEDS = [
     modo: "dia", min: 30, max: 30, div: 2, maxDose: 250, freq: "12/12 h", idadeMin: 3,
     obs: "Otite ou sinusite em suspensão, 15 mg/kg a cada 12 h, máximo de 250 mg por dose pelo guia do HC-FMUSP, embora a bula da suspensão admita até 500 mg/dose. Antes dos 2 anos usar 10 dias na otite. Outros focos da bula da suspensão, como pneumonia e infecções de pele, 15 mg/kg a cada 12 h até 500 mg por dose. Para faringite, a bula da suspensão usa outra dose, 10 mg/kg até 250 mg por dose. Comprimidos inteiros, a partir de 6 anos, máximo pediátrico de 250 mg por tomada para otite, pneumonia ou piodermite. Dar junto de alimento. Não trocar mg por mg entre as formas sem revisão.",
     fonte: "Bulas profissionais Zinnat pó para suspensão e Zinnat comprimidos (GSK, 2021). Não consta na RENAME 2024.",
-    rx: { alvo: 30, int: "de 12 em 12 horas, junto das refeições", durs: [[10, "10 dias"], [7, "7 dias"], [5, "5 dias"]] },
+    rx: { ctrl: "atm", alvo: 30, int: "de 12 em 12 horas, junto das refeições", durs: [[10, "10 dias"], [7, "7 dias"], [5, "5 dias"]] },
     aps: [
       { zinnat: true, rot: "Suspensão 250 mg/5 mL (50 mg/mL)", conc: 50, rx: { durs: [[7,"Otite ou sinusite · 7 dias"],[10,"Otite · 10 dias"],[5,"Otite ou sinusite · 5 dias"],[7,"Outros focos da bula · 7 dias","outro"]], nome: "Axetilcefuroxima 250 mg/5 mL, suspensão oral" } },
       { rot: "Comprimido 250 mg (≥ 6 anos)", forma: "comprimido", mg: 250, idadeMin: 72, rx: { nome: "Axetilcefuroxima 250 mg, comprimido" } },
@@ -1482,7 +1482,7 @@ const MEDS = [
     modo: "dia", min: 25, max: 50, div: 2, maxDose: 1000, freq: "12/12 h",
     obs: "25 a 50 mg/kg/dia, divididos de 12 em 12 horas. Faringoamigdalite estreptocócica: 10 dias. Reação cruzada possível na alergia grave a penicilinas. Ajustar na insuficiência renal. Na opção para faringite estreptocócica, 30 mg/kg/dia em duas tomadas por 10 dias, máximo de 1 g/dia. Evitar em alergia imediata à penicilina. Confirmar se a suspensão é de 50 ou 100 mg/mL. Na forma sólida, conferir a capacidade de deglutição. O modelo aceita apenas unidades inteiras dentro da faixa e a até 5% do alvo calculado após aplicar os limites. Se não couber, conferir a forma líquida.",
     fonte: "Bulas de cefadroxila Sandoz e Cefamox. CDC, faringite.",
-    rx: { alvo: 30, int: "de 12 em 12 horas", durs: [[10,"10 dias"],[7,"7 dias"],[10,"10 dias · faringite estreptocócica","estrepto"]] },
+    rx: { ctrl: "atm", alvo: 30, int: "de 12 em 12 horas", durs: [[10,"10 dias"],[7,"7 dias"],[10,"10 dias · faringite estreptocócica","estrepto"]] },
     aps: [
       { rot: "Suspensão 250 mg/5 mL (50 mg/mL)", conc: 50, rx: { nome: "Cefadroxila 250 mg/5 mL, suspensão oral" } },
       { rot: "Suspensão 500 mg/5 mL (100 mg/mL)", conc: 100, rx: { nome: "Cefadroxila 500 mg/5 mL, suspensão oral" } },
@@ -1493,7 +1493,7 @@ const MEDS = [
     modo: "dia", min: 20, max: 40, div: 3, maxDia: 1000, freq: "8/8 h",
     obs: "Cefalosporina de 2ª geração. Bula: 20 mg/kg/dia nas infecções comuns e 40 mg/kg/dia na otite média e nos casos graves, máx. 1 g/dia; a suspensão de 250 mg/5 mL vai de 8 em 8 horas e a de 375 mg/5 mL, de 12 em 12 horas (o rótulo americano só prevê 12/12 h na otite média e na faringite). Tomar 1 hora antes ou 2 horas depois das refeições. Contraindicado em menores de 1 mês. Faringoamigdalite estreptocócica: 10 dias. Reação cruzada possível na alergia grave a penicilinas; reação semelhante à doença do soro é descrita em crianças. Agitar o frasco, medir em mL, conferir a concentração e respeitar o limite diário na receita.",
     fonte: "Bula Ceclor suspensão (EMS Sigma Pharma); rótulo americano do cefaclor suspensão (DailyMed). Não consta na RENAME 2024.",
-    rx: { alvos: [[40, "40 mg/kg/dia — otite e casos graves"], [20, "20 mg/kg/dia — demais infecções"]], naFaixa: true, int: "de 8 em 8 horas, 1 hora antes ou 2 horas depois das refeições", durs: [[10, "10 dias"], [7, "7 dias"]] },
+    rx: { ctrl: "atm", alvos: [[40, "40 mg/kg/dia — otite e casos graves"], [20, "20 mg/kg/dia — demais infecções"]], naFaixa: true, int: "de 8 em 8 horas, 1 hora antes ou 2 horas depois das refeições", durs: [[10, "10 dias"], [7, "7 dias"]] },
     aps: [
       { rot: "Suspensão 250 mg/5 mL (50 mg/mL)", conc: 50, rx: { nome: "Cefaclor 250 mg/5 mL, suspensão oral" } },
       { rot: "Suspensão 375 mg/5 mL (75 mg/mL)", conc: 75, div: 2, freq: "12/12 h", rx: { nome: "Cefaclor 375 mg/5 mL, suspensão oral", int: "de 12 em 12 horas, 1 hora antes ou 2 horas depois das refeições" } },
@@ -1508,7 +1508,7 @@ const MEDS = [
     obs: "Na suspeita de febre maculosa, notificar e iniciar imediatamente em qualquer idade, sem aguardar exames. A picada isolada em assintomático não indica profilaxia. Vigiar sintomas por 14 dias após a exposição. A recomendação do Ministério da Saúde difere da restrição de bula para menores de 8 anos. Em caso grave ou absorção oral duvidosa, priorizar doxiciclina IV em internação. A apresentação oral da Pfizer admite dissolver o comprimido inteiro em 50 mL. Para doses fracionadas, este cartão usa exclusivamente o preparo de 10 mg/mL descrito no POP de Campinas, fora da bula. Não substituir por comprimido revestido. A receita arredonda o volume para a marca de 0,1 mL mais próxima e exige conferência do preparo e da medida, sem retardar a primeira dose. Separar de ferro e antiácidos. Ingerir com água e não deitar logo após.",
     fonte: "MS, Notas 9/2023 e 49/2026. POP Campinas 18, 2025. Bula Vibramicina. CDC.",
     nv: "Dose parcial somente com o POP de Campinas e o comprimido solúvel. Não medir em uma diluição de 50 mL o volume calculado para 10 mL.",
-    rx: { nome: "Doxiciclina 100 mg, comprimido solúvel", uso: "ORAL",
+    rx: { ctrl: "atm", nome: "Doxiciclina 100 mg, comprimido solúvel", uso: "ORAL",
       txt: w => {
         const fim=" por via oral, a cada 12 horas, em geral por 7 dias. Manter por pelo menos 3 dias após o fim da febre e reavaliar com o médico.";
         if(w>=45)return "Tomar 1 comprimido (100 mg)"+fim;
@@ -1517,7 +1517,7 @@ const MEDS = [
         return "Usar apenas comprimido SOLÚVEL. Para cada tomada, dissolver 1 comprimido solúvel de 100 mg em 10 mL de água filtrada (10 mg/mL, preparo de Campinas). Misturar bem e dar imediatamente "+fmtPeso(v)+" mL ("+valorDose(v*10)+" mg) com seringa oral"+fim+" Descartar o restante. Preparar novamente a cada dose.";
       } } },
   { cat: "Antibióticos VO", nome: "Rifampicina — contato de meningite", exigirIdade: true, idadeMin: 1, via: "VO", apres: "Suspensão 20 mg/mL (fornecida pelo SUS); cápsula 300 mg",
-    rx: { uso: "ORAL" },
+    rx: { ctrl: "atm", uso: "ORAL" },
     aps: [
       { rot: "Contato de doença meningocócica (2 dias)", fn:(w,i)=>rifampicinaPed(w,i,false),
         rx: { nome: "Rifampicina 20 mg/mL, suspensão oral", txt:(w,i)=>rifampicinaContato(w,i)?.susp||"[idade fora do escopo]" } },
@@ -1529,7 +1529,7 @@ const MEDS = [
   /* ---------- Antibióticos IV / IM ---------- */
   { cat: "Antibióticos IV/IM", nome: "Penicilina benzatina", benzIM: true, psFim: "faringite estreptocócica, IM profunda. Nunca IV. Suspensão pronta de 300.000 unidades internacionais/mL", idadeMin: 1, via: "IM", apres: "Benzetacil 1.200.000 unidades internacionais em 4 mL, suspensão pronta",
     faixas: [ { ate: 27, inclusivo: true, txt: "600.000 unidades internacionais" }, { ate: Infinity, txt: "1.200.000 unidades internacionais" } ], freq: "dose única",
-    rx: { uso: "INJETÁVEL", nome: "Benzilpenicilina benzatina 1.200.000 unidades internacionais, frasco-ampola",
+    rx: { ctrl: "atm", uso: "INJETÁVEL", nome: "Benzilpenicilina benzatina 1.200.000 unidades internacionais, frasco-ampola",
       txt: w => "Aplicar " + (w <= 27 ? "600.000 unidades internacionais (2 mL se suspensão de 1.200.000 unidades internacionais em 4 mL)" : "1.200.000 unidades internacionais (4 mL se suspensão de 300.000 unidades internacionais/mL)") + " por via intramuscular profunda, em dose única para faringite estreptocócica. Nunca aplicar na veia. Aplicar em serviço de saúde, conferindo o volume por local." },
     obs: "Faringoamigdalite estreptocócica, profilaxia primária da febre reumática. Até 27 kg inclusive, 600.000 unidades internacionais (2 mL). Acima de 27 kg, 1.200.000 unidades internacionais (4 mL) conforme quadro 77 da SBC 2026. A bula cita também 900.000 unidades internacionais para crianças maiores. Agitar bem. IM profunda e lenta, nunca IV. Conferir volume por local e condições para tratar anafilaxia. Não usar esta conta para sífilis.",
     fonte: "Diretriz Brasileira de Valvopatias, 2026. Benzetacil, bula profissional." },
@@ -1539,7 +1539,7 @@ const MEDS = [
     obs: "Dose padrão IV com função renal e hepática avaliadas. Na otite média aguda, este cartão usa somente 50 mg/kg IM até 1 g, uma vez se não tolerar via oral ou uma vez ao dia por 3 dias se falha do tratamento oral indicado. Conferir posologia de adulto a partir de 50 kg ou dos 13 anos. Para dose parcial por peso usar a tabela específica de Rocefin. Não extrapolar a outras marcas. Para o frasco IM inteiro o preparo convencional da bula é diferente. Confirmar ausência de contraindicação à lidocaína. IM profunda, até 1 g por local, dividir em dois locais conforme a musculatura. Nunca usar a apresentação IM na veia. Não misturar nem administrar simultaneamente com soluções IV com cálcio. Lavar a linha entre administrações sequenciais. Não aplicar este esquema a recém-nascidos. A bula contraindica em prematuros com idade pós-menstrual de até 41 semanas, em recém-nascidos com hiperbilirrubinemia e nos de até 28 dias com necessidade atual ou prevista de cálcio IV, inclusive nutrição parenteral.",
     fonte: "Bula Rocefin, tabela de preparo por peso. SES-DF. Nationwide Children’s e Children’s Minnesota, otite média.",
     cef:true,
-    rx: { uso: "INJETÁVEL", durs: [[3, "3 dias — otite com falha do antibiótico oral"], [1, "dose única — otite sem via oral"]],
+    rx: { ctrl: "atm", uso: "INJETÁVEL", durs: [[3, "3 dias — otite com falha do antibiótico oral"], [1, "dose única — otite sem via oral"]],
       txt: (w, i, m) => { const d = Math.min(50 * w, 1000), dur = (m.rx.durs[durSel[m.nome] || 0] || m.rx.durs[0])[0];
         if (d > m.fr) return "[dose de " + valorDose(d) + " mg: usar o frasco de 1 g]";
         const volume=fmtPeso(d/m.conc), rot=m.fr===1000 ? "1 g em 2,9 mL" : "500 mg em 1,7 mL";
@@ -2653,7 +2653,7 @@ const MEDS = [
     fn: () => [["Dose", "3 gotas no ouvido afetado"], ["Frequência", "12/12 h, por 7 dias"]],
     obs: "Otite externa bacteriana. Bula orienta uso acima de 1 ano. Não usar na otite média nem na suspeita ou confirmação de perfuração do tímpano, inclusive com tubo de ventilação. Agitar e instilar com o ouvido para cima, mantendo a posição por ≥30 segundos. Reavaliar se não melhorar em 48–72 h.",
     fonte: "Otociriax, bula profissional. AAO-HNS, otite externa.",
-    rx: { nome: "Cloridrato de ciprofloxacino 2,33 mg/mL (equivale a 2 mg/mL de ciprofloxacino) + hidrocortisona 10 mg/mL, suspensão otológica — 1 frasco", uso: "OTOLÓGICO",
+    rx: { ctrl: "atm", nome: "Cloridrato de ciprofloxacino 2,33 mg/mL (equivale a 2 mg/mL de ciprofloxacino) + hidrocortisona 10 mg/mL, suspensão otológica — 1 frasco", uso: "OTOLÓGICO",
       txt: () => "Agitar o frasco e pingar 3 gotas no ouvido afetado de 12 em 12 horas por 7 dias. Manter o ouvido tratado para cima por pelo menos 30 segundos. Não molhar o ouvido." } },
   { cat: "Olhos, ouvidos e pele", nome: "Lidocaína + prilocaína", exigirIdade: true, via: "Tópica", apres: "Creme de 25 mg/g + 25 mg/g (bisnaga de 5 g, com curativos oclusivos)",
     fn: (w, i) => {
@@ -5544,9 +5544,9 @@ const RX_ADULTO = {
   "Prednisona|0": { nome: "Prednisona 20 mg, comprimido", txt: "Tomar 2 comprimidos (40 mg) por via oral 1 vez ao dia por 5 dias." },
   "Prednisona|1": { nome: "Prednisona 5 mg, comprimido", txt: "Tomar 8 comprimidos (40 mg) por via oral 1 vez ao dia por 5 dias." },
 };
-/* Receituários próprios (RDC 471/2021 e Portaria 344/1998). Antimicrobianos vão junto dos comuns (RDC 471, art. 8º);
-   controle especial e benzodiazepínicos saem em partes separadas. O título é só para a tela: o texto copiado não leva aviso. */
-const CTRL_ROT = { atm: null, c1: "Controle especial", b1: "Notificação B" };
+/* A etiqueta indica o modelo de receituário, não a classificação da substância.
+   "c1" inclui os adendos que usam Receita de Controle Especial (como o tramadol oral cadastrado). */
+const CTRL_ROT = { atm: "Receita com antimicrobiano", c1: "Controle especial", b1: "Notificação B" };
 ADULTO.forEach(m => {
   if (PS_ADULTO[m.nome]) m.ps = PS_ADULTO[m.nome];
   if (PS_INF[m.nome] && m.inf) m.inf.ps = PS_INF[m.nome];
@@ -6405,7 +6405,8 @@ const REGRAS_TOPICOS={
   "Permetrina 5% loção":{idadeMin:2},
   "Permetrina 1% loção":{idadeMin:24},
   "Neomicina + bacitracina pomada":{idadeMin:24,limiteEditorial:true},
-  "Sulfadiazina de prata 1% creme":{idadeMin:3},
+  "Mupirocina 2% pomada":{ctrl:"atm"},
+  "Sulfadiazina de prata 1% creme":{idadeMin:3,ctrl:"atm"},
   "Óxido de zinco + vitaminas A e D pomada":{componentes:"lanolina óleo de amendoim palmitato de retinol colecalciferol"},
   "Dexpantenol 5% pomada":{componentes:"lanolina óleo de amêndoas"},
   "Cloreto de sódio 0,9% — lavagem nasal":{nasal:true},
@@ -7430,10 +7431,21 @@ function chaveRx(m0, k) { return chave(m0) + (modoApp !== "ped" && m0.aps ? "|" 
 /* Instrução da receita do item (já fundido por `efetivo`): opção escolhida, texto fixo ou função do peso. */
 function instrucaoRx(m, ch) { const rx = m.rx; return rx.opc ? (rx.opc[opSel[ch] || 0] || rx.opc[0])[1] : rx.txt; }
 
-/* Partes da receita, na ordem em que são coladas no sistema do hospital: a comum (com os antimicrobianos),
-   a de controle especial e uma para cada benzodiazepínico. Cada parte: { id, titulo (só para a tela), texto }. */
+/* Agrupar os itens só após avaliar os bloqueios no conjunto da seleção.
+   O texto individual para o sistema do hospital não leva avisos administrativos. */
 function partesReceita(w, i, bloqueios = []) {
   const ordem = ["ORAL", "INALATÓRIO", "NASAL", "OFTÁLMICO", "OTOLÓGICO", "TÓPICO", "VAGINAL", "RETAL", "INJETÁVEL"], comuns = [], c1 = [], b1 = [];
+  let temAtm=false;
+  function incluir(it,ctrl,nome) {
+    if(ctrl==="c1"){
+      it.subst=semAcento(nome).split(/[^a-z]+/)[0];
+      c1.push(it);
+    } else if(ctrl==="b1") b1.push(it);
+    else {
+      if(ctrl==="atm")temAtm=true;
+      comuns.push(it);
+    }
+  }
   MEDS.forEach(m0 => {
     if (!m0.rx || !selecionados[m0.nome]) return;
     const m = efetivo(m0);
@@ -7444,14 +7456,13 @@ function partesReceita(w, i, bloqueios = []) {
     if(frasco)it.titulo+=" · "+rotuloFrascos(it.liquido,frasco.v,frasco.prazo);
     if (motivo) bloqueios.push(m.nome + " — " + motivo);
     it.uso = m.rx.uso || "ORAL";
-    it.subst = semAcento(m0.nome).split(/[^a-z]+/)[0];
-    (m.rx.ctrl === "c1" ? c1 : m.rx.ctrl === "b1" ? b1 : comuns).push(it);   // anticonvulsivantes da Pediatria: receita de controle especial
+    incluir(it,m.rx.ctrl,m0.nome);
   });
   TOPICOS.forEach(t => {
     if (!selecionados[t[0]]) return;
     const {motivo,texto} = dadosTopico(t,w,i);
     if (motivo) bloqueios.push(t[0] + " — " + motivo);
-    comuns.push({ titulo:t[0], texto:motivo ? avisoRx(motivo) : texto, uso:t[2] });
+    incluir({ titulo:t[0], texto:motivo ? avisoRx(motivo) : texto, uso:t[2] },REGRAS_TOPICOS[t[0]]?.ctrl,t[0]);
   });
   ADULTO.forEach(m0 => {
     if (!m0.rx) return;
@@ -7463,8 +7474,7 @@ function partesReceita(w, i, bloqueios = []) {
       const t = instrucaoRx(m, ch), it = { titulo: rx.tituloPorPeso?.(w,opSel[ch]||0)||rx.nome, texto: typeof t === "function" ? (w ? t(w) : "[informe o peso para calcular]") : t, uso: rx.uso || "ORAL" };
       const motivo = motivoReceita(m,false,w,i,ch);
       if (motivo) { it.texto = "[ATENÇÃO: " + motivo + "]"; bloqueios.push("ADULTO · " + m.nome + " — " + motivo); }
-      it.subst = semAcento(m0.nome).split(/[^a-z]+/)[0];   // substância, para o limite de 3 por receita de controle especial
-      (rx.ctrl === "c1" ? c1 : rx.ctrl === "b1" ? b1 : comuns).push(it);
+      incluir(it,rx.ctrl,m0.nome);
     });
   });
   const monta = itens => { let n = 1; const sub = [];
@@ -7472,14 +7482,25 @@ function partesReceita(w, i, bloqueios = []) {
       sub.push("USO " + g + "\n\n" + its.map((it, k) => (n + k) + ") " + it.titulo + "\n   " + it.texto).join("\n\n")); n += its.length; });
     return sub.join("\n\n\n"); };
   const partes = [];
-  if (comuns.length) partes.push({ id: "comum", titulo: "Receita", texto: monta(comuns) });
-  /* Portaria 344/98, art. 57: no máximo 3 substâncias por receita de controle especial. */
-  const lotes = [];
-  c1.forEach(it => { let l = lotes[lotes.length - 1];
-    if (!l || (l.subs.indexOf(it.subst) < 0 && l.subs.length === 3)) { l = { subs: [], itens: [] }; lotes.push(l); }
-    if (l.subs.indexOf(it.subst) < 0) l.subs.push(it.subst);
-    l.itens.push(it); });
-  lotes.forEach((l, k) => partes.push({ id: "c1" + (k ? "-" + k : ""), titulo: CTRL_ROT.c1 + (lotes.length > 1 ? " (" + (k + 1) + " de " + lotes.length + ")" : ""), texto: monta(l.itens) }));
+  // Art. 8º da RDC 471/2021. Quando há antimicrobiano sujeito a retenção,
+  // os itens comuns o acompanham. Nos demais casos podem seguir com a primeira RCE.
+  const juntarNaEspecial = c1.length>0 && !temAtm;
+  if (comuns.length && !juntarNaEspecial) partes.push({ id:"comum", titulo:"Receita", atm:temAtm, texto:monta(comuns) });
+  // Art. 57 da Portaria 344/98 para C1. Preservar o teto do app também para os adendos.
+  const lotes=[], porSubstancia=new Map();
+  for(const it of c1) {
+    let lote=porSubstancia.get(it.subst);
+    if(!lote){
+      if(porSubstancia.size%3===0)lotes.push([]);
+      lote=lotes[lotes.length-1];
+      porSubstancia.set(it.subst,lote);
+    }
+    lote.push(it);
+  }
+  lotes.forEach((itens,k)=>{
+    const titulo=CTRL_ROT.c1+(lotes.length>1?" ("+(k+1)+" de "+lotes.length+")":"");
+    partes.push({id:k?"c1-"+k:"c1",titulo,texto:monta(k===0&&juntarNaEspecial?comuns.concat(itens):itens)});
+  });
   b1.forEach((it, k) => partes.push({ id: "b1-" + k, titulo: CTRL_ROT.b1 + (b1.length > 1 ? " (" + (k + 1) + " de " + b1.length + ")" : ""), texto: monta([it]) }));
   return partes;
 }
@@ -12732,11 +12753,30 @@ function reverTexto(g) {
     },"desfazerGerado"));
   }
 }
+function tituloDocumento(p){
+  if(p.atm)return CTRL_ROT.atm+" · 2 vias em papel";
+  if(p.id.startsWith("c1"))return p.titulo+" · 2 vias em papel";
+  return p.titulo;
+}
+function motivoPartes(partes){
+  if(partes.length<2)return "";
+  const motivos=[];
+  const controles=partes.filter(x=>x.id.startsWith("c1")).length;
+  if(controles&&partes.some(x=>x.atm))motivos.push("Controle especial e antimicrobiano exigem receitas distintas.");
+  if(controles>1)motivos.push("O aplicativo agrupa até 3 substâncias controladas por receita.");
+  if(partes.some(x=>x.id.startsWith("b1")))motivos.push("Cada Notificação B é individual.");
+  return partes.length+" partes · "+motivos.join(" ");
+}
 function aplicarPartes(g) {
   const p=g.manual||g.geradas;
   $("rxTexto").value=p[0]?.texto||"";
-  $("rxTexto").setAttribute("aria-label",tipoPainel()==="ficha"?"Ficha de atendimento para revisão":(p[0]?.titulo||"Receita")+" para revisão");
-  $("rxTit0").textContent=p.length>1||p[0]?.id!=="comum" ? p[0]?.titulo||"" : "";
+  const titulo=tituloDocumento(p[0]);
+  $("rxTexto").setAttribute("aria-label",tipoPainel()==="ficha"?"Ficha de atendimento para revisão":(titulo||"Receita")+" para revisão");
+  $("rxTit0").textContent=p.length>1||p[0].id!=="comum"||p[0].atm?titulo:"";
+  $("rxPartes").textContent=motivoPartes(p);
+  const copiar=$("copiarRx");
+  copiar.textContent=p.length>1?"Copiar 1 de "+p.length+": "+p[0].titulo:"Copiar";
+  copiar.dataset.rot=copiar.textContent;
   desenharPartes(p.slice(1));
   reverTexto(g);
 }
@@ -12998,8 +13038,6 @@ function render() {
   $("rxInfo").textContent = (rxFora ? "ATENÇÃO: peso fora da faixa (" + fmtPeso(w) + " kg): as doses por peso não foram calculadas. " : "") + (rxAduCrianca ? "ATENÇÃO: a receita tem itens de ADULTO e o peso digitado é de criança (" + fmtPeso(w) + " kg). Tire esses itens ou corrija o peso. " : "") + (n ? (rxFora ? "Receita" : "Calculada") + " para " + (w ? fmtPeso(w) + " kg" : "peso não informado") + (comIdade ? ", " + idadeTxt(i) : "") +
     ". Revise doses, duração e quantidades. As edições ficam nesta sessão."
     : "Nenhum item marcado.");
-  $("rxPartes").textContent = partes.length > 1 ? "Receita em " + partes.length + " partes, uma para cada receituário: " + partes.map(x => x.titulo).join(" · ") + "." : "";
-  $("copiarRx").textContent = partes.length > 1 ? "Copiar 1 de " + partes.length + ": " + partes[0].titulo : "Copiar";
   validarSaidas();
 }
 
@@ -13057,8 +13095,9 @@ function desenharPartes(extras) {
   $("rxTexto").rows = extras.length ? Math.max(4, Math.min(8, linhas($("rxTexto").value))) : 2;   // primeira caixa baixa: a parte seguinte fica à vista
   extras.forEach((p, k) => {
     const d = el("div", "rxParte"), t = el("textarea"), b = el("button", "btn solid", "Copiar " + (k + 2) + " de " + (extras.length + 1) + ": " + p.titulo);
-    t.setAttribute("aria-label",p.titulo+" para revisão · parte "+(k+2));t.autocomplete="off";
-    d.appendChild(el("div", "rxTit", p.titulo)); t.value = p.texto; t.rows = Math.max(3, Math.min(8, linhas(p.texto))); t.spellcheck = false;
+    const titulo=tituloDocumento(p);
+    t.setAttribute("aria-label",titulo+" para revisão · parte "+(k+2));t.autocomplete="off";
+    d.appendChild(el("div", "rxTit", titulo)); t.value = p.texto; t.rows = Math.max(3, Math.min(8, linhas(p.texto))); t.spellcheck = false;
     b.type = "button"; b.onclick = () => copiarDe(t, b);
     d.appendChild(t); d.appendChild(b); box.appendChild(d);
   });

@@ -687,16 +687,16 @@ async function testeReceitaPartes(browser) {
   const r1 = await marca(["Ibuprofeno|0", "Amoxicilina|0", "Mupirocina"]);
   checa("comuns e antibióticos na mesma parte, com numeração contínua", r1.t0 === "USO ORAL\n\n1) Ibuprofeno 600 mg, comprimido\n   Tomar 1 comprimido por via oral de 8 em 8 horas, após as refeições, por 5 dias.\n\n2) Amoxicilina 500 mg, cápsula\n   Tomar 1 cápsula por via oral de 8 em 8 horas por 7 dias.\n\n\nUSO TÓPICO\n\n3) Mupirocina 20 mg/g, pomada\n   Aplicar camada fina nas lesões de impetigo, após limpeza, 3 vezes ao dia por 5 dias. Lavar as mãos após aplicar. Retornar se piora ou se não melhorar." && r1.extras.length === 0, JSON.stringify(r1));
   const r2 = await marca(["Ibuprofeno|0", "Amoxicilina|0", "Tramadol oral|0", "Diazepam oral", "Clonazepam|0"]);
-  checa("controle especial em parte própria, sem aviso no texto", r2.extras.length === 3 && r2.extras[0].tit === "Controle especial" && /^USO ORAL\n\n1\) Cloridrato de tramadol 50 mg, cápsula\n/.test(r2.extras[0].txt) && !/RECEITA DE|NOTIFICAÇÃO|2 VIAS|VÁLIDA/i.test(r2.tudo) && !/tramadol/i.test(r2.t0), JSON.stringify(r2.extras));
+  checa("controle especial em parte própria, sem aviso no texto", r2.extras.length === 3 && r2.extras[0].tit === "Controle especial · 2 vias em papel" && /^USO ORAL\n\n1\) Cloridrato de tramadol 50 mg, cápsula\n/.test(r2.extras[0].txt) && !/RECEITA DE|NOTIFICAÇÃO|2 VIAS|VÁLIDA/i.test(r2.tudo) && !/tramadol/i.test(r2.t0), JSON.stringify(r2.extras));
   checa("cada benzodiazepínico em parte própria", /^Notificação B/.test(r2.extras[1].tit) && /Diazepam/.test(r2.extras[1].txt) && !/Clonazepam/.test(r2.extras[1].txt) && /Clonazepam/.test(r2.extras[2].txt) && /^USO ORAL\n\n1\) Clonazepam/.test(r2.extras[2].txt), JSON.stringify(r2.extras.slice(1)));
-  checa("cada parte tem o seu botão de copiar e a tela diz o que é cada uma", r2.extras.every(x => /^Copiar/.test(x.bt)) && r2.tit0 === "Receita", JSON.stringify([r2.tit0, r2.extras.map(x => x.bt)]));
+  checa("cada parte tem o seu botão de copiar e a tela diz o que é cada uma", r2.extras.every(x => /^Copiar/.test(x.bt)) && r2.tit0 === "Receita com antimicrobiano · 2 vias em papel", JSON.stringify([r2.tit0, r2.extras.map(x => x.bt)]));
   checa("o risco de depressão respiratória bloqueia todas as partes", r2.extras.every(e=>/depressão respiratória/.test(e.txt) && !/Tomar/.test(e.txt)) && !await page.locator("#copiarRx:enabled,#rxExtras button:enabled").count(),JSON.stringify(r2));
   const compativel = await marca(["Amoxicilina|0","Tramadol oral|0"]);
   await page.locator("#rxExtras .rxParte").first().locator(".btn").click(); await page.waitForTimeout(200);
   const colado = await page.evaluate(() => navigator.clipboard.readText()).catch(() => null);
   checa("copiar a parte copia só o texto dela", colado === compativel.extras[0].txt && /Copiado/.test(await page.locator("#rxExtras .rxParte").first().locator(".btn").innerText()), JSON.stringify(colado));
   const r3 = await marca(["Tramadol oral|0"]);
-  checa("só controlado: a primeira parte é a de controle especial", r3.tit0 === "Controle especial" && /tramadol/i.test(r3.t0) && r3.extras.length === 0, JSON.stringify(r3));
+  checa("só controlado: a primeira parte é a de controle especial", r3.tit0 === "Controle especial · 2 vias em papel" && /tramadol/i.test(r3.t0) && r3.extras.length === 0, JSON.stringify(r3));
   checa("receita em partes sem erro de JavaScript", erros.length === 0, erros.join(" | "));
   await page.close();
 }
@@ -5533,7 +5533,7 @@ async function testeLote10(browser) {
     limpa(); selecionados["Levetiracetam"] = true; selecionados["Carbamazepina"] = true;
     sai.idade = partesReceita(4, 0.5).map(p => p.id + " :: " + p.texto).join(" ## ");
     sai.semPeso = partesReceita(null, null).map(p => p.id + " :: " + p.texto).join(" ## ");
-    /* O ramo de notificação B da Pediatria ainda não tem item: confere com um item postiço, retirado em seguida */
+    /* Isolar a regra da notificação B com um item sintético. */
     limpa(); MEDS.push({ cat: "Neurologia", nome: "Postiço de teste", via: "VO", apres: "Solução 1 mg/mL", modo: "dia", min: 1, max: 1, conc: 1, div: 1, freq: "1x/dia", rx: { nome: "Postiço 1 mg/mL, solução oral", alvo: 1, ctrl: "b1", int: "1 vez ao dia" } });
     selecionados["Postiço de teste"] = true; selecionados["Secnidazol"] = true; selecionados["Oxcarbazepina"] = true;
     alvoSel["Oxcarbazepina"]=0;medidasConfirmadas["Secnidazol"]=medidaFracionada(ped("Secnidazol"),10,24).id;
@@ -5567,9 +5567,9 @@ async function testeLote10(browser) {
   checa("lote 10: fonte principal e ressalvas dos oito itens", r.nv.length === 0 && r.nNv === 8, r.nv.join(", "));
   checa("lote 10: fonte principal dos 8 itens", r.fonte.length === 0 && r.nFonte === 8, r.nFonte + " trechos; " + r.fonte.slice(0, 5).join(" || "));
   checa("lote 10: nenhum item sem cuidados, fonte ou receita; nenhum é de uso na unidade", r.vazios.length === 0, r.vazios.join(", "));
-  checa("lote 10: duas substâncias na receita comum, três e duas nas folhas de controle especial", JSON.stringify(r.partes.map(a=>a.slice(0,3)))===JSON.stringify([["comum","Receita",2],["c1","Controle especial (1 de 2)",3],["c1-1","Controle especial (2 de 2)",2]])&&/Aciclovir.*Secnidazol/s.test(r.partes[0][3])&&/Fenobarbital.*Valproato.*Carbamazepina/s.test(r.partes[1][3])&&/Levetiracetam.*Oxcarbazepina/s.test(r.partes[2][3])&&!r.partes.some(p=>p[3].includes("[")),JSON.stringify(r.partes));
+  checa("lote 10: comuns na primeira folha e até três controlados em cada uma", JSON.stringify(r.partes.map(a=>a.slice(0,3)))===JSON.stringify([["c1","Controle especial (1 de 2)",5],["c1-1","Controle especial (2 de 2)",2]])&&/Aciclovir.*Secnidazol.*Fenobarbital.*Valproato.*Carbamazepina/s.test(r.partes[0][3])&&/Levetiracetam.*Oxcarbazepina/s.test(r.partes[1][3])&&!r.partes.some(p=>p[3].includes("[")),JSON.stringify(r.partes));
   checa("lote 10: carbamazepina da Pediatria e do adulto contam como uma substância só na receita de controle especial (3 substâncias, 4 itens, uma receita)", r.mesma === "c1 :: Controle especial :: \n1) Carbamazepina 20 mg/mL, suspensão oral\n2) Levetiracetam 100 mg/mL, solução oral\n3) Oxcarbazepina 60 mg/mL, suspensão oral\n4) Carbamazepina 20 mg/mL, suspensão oral", r.mesma);
-  checa("lote 10: item da Pediatria marcado como notificação B sairia em parte própria, separado da comum e da de controle especial (ramo conferido com item postiço)", r.b1 === "comum :: Receita :: \n1) Secnidazol 30 mg/mL, pó para suspensão oral — 10 mL no total ## c1 :: Controle especial :: \n1) Oxcarbazepina 60 mg/mL, suspensão oral ## b1-0 :: Notificação B :: \n1) Postiço 1 mg/mL, solução oral", r.b1);
+  checa("lote 10: notificação B isolada da receita com os dois outros itens", r.b1 === "c1 :: Controle especial :: \n1) Secnidazol 30 mg/mL, pó para suspensão oral — 10 mL no total\n2) Oxcarbazepina 60 mg/mL, suspensão oral ## b1-0 :: Notificação B :: \n1) Postiço 1 mg/mL, solução oral", r.b1);
   checa("lote 10: abaixo de 1 mês a receita avisa a idade mínima nos dois itens; sem peso, pede o peso", (r.idade.match(/\[ATENÇÃO: abaixo da idade mínima \(1 mês\)\]/g) || []).length === 2 && (r.semPeso.match(/\[informe o peso para calcular\]/g) || []).length === 2, r.idade + " //// " + r.semPeso);
   checa("lote 10: os 5 de Neurologia ficam juntos, depois de Outros, e os 5 do lote 12 entram entre eles e a tobramicina (10 posições); os 3 de Outros ficam juntos, antes da ivermectina", r.ordem === "-10 / true / Outros / 1 / true", r.ordem);
   checa("lote 10: a Pediatria passa de 139 para 147 itens (152 com os 5 do lote 12), com a classe nova Neurologia (15 classes); adulto (358) e tópicos (13) não mudam", r.n === "152/13/358" && r.cats === "15: Analgésicos, Antibióticos VO, Antibióticos IV/IM, Anti-histamínicos, Antieméticos, Corticoides, Inalatórios, Respiratório, Sedação e intubação, Emergência, Infusão contínua, Hidratação, Outros, Neurologia, Olhos, ouvidos e pele", r.n + " / " + r.cats);
@@ -5595,7 +5595,7 @@ async function testeLote10(browser) {
   await c.locator(".medidaOral input").check();
   await c.locator(".bloco button", { hasText: "+ Receita" }).click();
   const tela = await page.evaluate(() => ({ t0: document.getElementById("rxTexto").value, tit0: document.getElementById("rxTit0").textContent, extras: Array.prototype.map.call(document.querySelectorAll("#rxExtras .rxParte"), p => p.querySelector(".rxTit").textContent + " :: " + p.querySelector("textarea").value) }));
-  checa("na tela, a receita comum usa o volume total e a receita controlada explicita o equivalente em ácido valproico",tela.tit0==="Receita"&&/^USO ORAL\n\n1\) Secnidazol 30 mg\/mL.*20 mL no total.*Dar 20 mL \(600 mg\).*via oral em dose única/s.test(tela.t0)&&tela.extras.length===1&&/^Controle especial.*Valproato de sódio equivalente a 50 mg de ácido valproico\/mL.*3 mL \(150 mg\).*por via oral de 12 em 12 horas/s.test(tela.extras[0]),JSON.stringify(tela));
+  checa("na mesma receita, volume total e equivalente em ácido valproico",tela.tit0==="Controle especial · 2 vias em papel"&&/^USO ORAL\n\n1\) Secnidazol 30 mg\/mL.*20 mL no total.*Dar 20 mL \(600 mg\).*via oral em dose única.*\n2\) Valproato de sódio equivalente a 50 mg de ácido valproico\/mL.*3 mL \(150 mg\).*por via oral de 12 em 12 horas/s.test(tela.t0)&&tela.extras.length===0,JSON.stringify(tela));
   for (const [q, n] of [["gardenal", "Fenobarbital oral"], ["keppra", "Levetiracetam"], ["trileptal", "Oxcarbazepina"], ["tegretol", "Carbamazepina"], ["zovirax", "Aciclovir — varicela"], ["zovirax", "Aciclovir — gengivoestomatite herpética"], ["neurologia", "Fenobarbital oral"]]) {
     await page.fill("#busca", q); await page.waitForTimeout(250);
     const achou = await page.evaluate(n => [].some.call(document.querySelectorAll("#rol .it .nm"), e => e.innerText.indexOf(n) === 0), n);

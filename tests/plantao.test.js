@@ -747,7 +747,9 @@ caso("revisao2","troca de aba e Novo apagam títulos e partes antigas",async({p,
     await abrir("Carbamazepina","ped");
   ok(await botao("+ Receita").isDisabled()&&/0,75 mL|1,25 mL/.test(await p.textContent("#det .medidaOral")),"confirmar graduação antes de prescrever");
   await p.locator("#det .medidaOral input").check();await botao("+ Receita").click();
-    ok(/2 partes/.test(await p.textContent("#rxPartes")),"sem aviso inicial");
+    ok(/Controle especial/.test(await p.textContent("#rxTit0"))&&/Dipirona[\s\S]*Carbamazepina/.test(await p.inputValue("#rxTexto"))&&!await p.locator("#rxExtras textarea").count(),"itens compatíveis em receita única");
+    await abrir("Tobramicina colírio","ped");await botao("+ Receita").click();
+    ok(/2 partes.*antimicrobiano/i.test(await p.textContent("#rxPartes"))&&/Carbamazepina/.test(await p.inputValue("#rxExtras textarea")),"sem aviso inicial");
     if(modo==="ficha"){
       await ficha();ok(!(await p.textContent("#rxPartes")),"aviso da receita na ficha");
     } else await p.click("#modoEsc");
