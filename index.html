@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#141618">
 <meta name="robots" content="noindex">
 <meta name="referrer" content="no-referrer">
-<meta name="version" content="2026.12.23-r3">
+<meta name="version" content="2026.12.24-r1">
 <title>Dose e Conduta</title>
 <meta name="application-name" content="Dose e Conduta">
 <meta property="og:type" content="website">
@@ -102,8 +102,8 @@
   #peso { min-width: 70px; }
   #idade { min-width: 50px; }
   #campoIdade { flex-basis: 190px; }
-  body.fichamodo #campoIdade, body.fichamodo .field.busca, body.fichamodo .chips { display: none; }
-  body.adulto #campoIdade, body.adulto:not(.temrx) #painel { display: none !important; }
+  body.fichamodo .field.busca, body.fichamodo .chips { display: none; }
+  body.escalas #campoIdade, body.adulto:not(.temrx) #painel { display: none !important; }
   input, select, textarea {
     font: inherit; color: var(--text); background: var(--bg);
     border: 1px solid var(--edge); border-radius: 10px; padding: 9px 10px; width: 100%; min-width: 0;
@@ -610,6 +610,27 @@ h2{font-family:var(--fc);font-weight:700;letter-spacing:.1em;color:var(--text);f
 [hidden]{display:none!important}
 #contexto{display:flex;gap:8px;align-items:flex-start;flex-wrap:wrap;margin-bottom:10px}
 #perfilCaso{flex:1 1 200px;min-width:0}
+#campoPeso:focus-within,#campoIdade:focus-within{background:var(--accent-soft)}
+@media(min-width:980px){#campoIdade #idade{width:54px}}
+@media(max-width:440px){
+ #campoIdade{flex-basis:115px}
+ #campoIdade #idadeUn{font:600 16px var(--fc);width:62px;padding-inline:0 14px;-webkit-appearance:none;appearance:none}
+ #campoIdade .row:after{content:"";position:absolute;right:6px;bottom:12px;width:6px;height:6px;transform:rotate(45deg);border-right:2px solid;border-bottom:2px solid;pointer-events:none}
+}
+@media(max-width:375px){
+ #rotModo,#novoM,#campoPeso,#campoIdade{margin-inline:2px}
+ #rotModo{padding-inline:3px;font-size:12px}
+ #novoM{padding-inline:4px;min-width:44px}
+ #campoPeso,#campoIdade{padding-inline:4px 1px}
+ #campoPeso input,#campoIdade input{padding-inline:2px}
+}
+#campoPeso:has([aria-invalid="true"]),#campoIdade:has([aria-invalid="true"]){border-color:var(--perigo)}
+.pedirDado{display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap;border-left:3px solid var(--accent);background:var(--accent-soft);padding:9px 10px;margin:10px 0;font-weight:500}
+.pedirDado span{flex:1 1 170px}
+.pedirDado .btn,#f-res .pedirDado .btn{display:flex;align-items:center;justify-content:center;text-align:center;text-decoration:none;margin:0;min-height:44px;font:700 15px/1.2 var(--fc);padding:9px 14px}
+@media(max-width:520px){.pedirDado .btn{flex-grow:1}}
+.esquemaUnico{font-size:15px;line-height:1.3;margin:0 0 8px}
+.esquemaUnico strong{display:block;margin-bottom:4px}
 #casoAtual,.ferramenta>summary{font:700 14px/1.3 var(--fc);cursor:pointer;letter-spacing:.035em;overflow-wrap:anywhere}
 #casoAtual{padding:9px 2px;border-block:1px solid var(--line)}
 #perfilCaso[open]{flex-basis:100%;padding-bottom:8px}
@@ -647,6 +668,9 @@ dialog.caso :is(.alert,.caixa){margin:10px 0;display:flex}
 #painel .alert.danger{color:var(--text);background:var(--card-2);border-left:5px solid var(--perigo);padding:9px;overflow-wrap:anywhere}
 #painel .folha>*:not(textarea){flex-shrink:0}
 #painel #rxTexto{min-height:130px}
+@media(max-width:380px){#painel #painelTitulo{font-size:18px;letter-spacing:.02em}}
+#copiarConjunto{margin-bottom:8px;min-height:44px;padding:8px;font:700 16px/1.2 var(--fc);white-space:normal}
+#conjuntoManual{margin-bottom:8px;min-height:130px}
 .copiaManual{min-height:7em}
 
 #rxInfo .btn{margin-top:6px;min-height:36px;display:block;white-space:normal}
@@ -948,7 +972,7 @@ html[data-tema="claro"] #exemplo[data-perfil="ped"]{--accent:#00704c;--accent-so
         <button class="btn" id="novoPac" type="button" title="Novo paciente: limpa peso, idade, busca, receita e ficha"><span class="lg">Novo paciente</span><span class="ct">Novo</span></button>
         <button class="btn" id="tema" type="button"></button>
       </div>
-      <div class="inputs"><span id="rotModo">Pediatria</span>
+      <div class="inputs" role="group" aria-label="Dados do paciente e busca"><span id="rotModo">Pediatria</span>
       <div class="field" id="campoPeso">
         <label for="peso">Peso <span class="kq">(kg)</span></label>
         <input id="peso" type="text" inputmode="decimal" placeholder="—" autocomplete="off">
@@ -976,7 +1000,7 @@ html[data-tema="claro"] #exemplo[data-perfil="ped"]{--accent:#00704c;--accent-so
 
 <div class="layout">
   <main>
-    <div id="avisoOffline" role="status" hidden>Versão local 2026.12.23-r3 · catálogo de 23/12/2026. Esta cópia não recebe atualizações. <a href="https://doseeconduta.com.br/" target="_blank" rel="noopener noreferrer">Conferir versão publicada</a></div>
+    <div id="avisoOffline" role="status" hidden>Versão local 2026.12.24-r1 · catálogo de 23/12/2026. Esta cópia não recebe atualizações. <a href="https://doseeconduta.com.br/" target="_blank" rel="noopener noreferrer">Conferir versão publicada</a></div>
     <section id="boasVindas" aria-labelledby="tituloBoasVindas" hidden>
       <div>
         <h2 id="tituloBoasVindas">Bem-vindo ao Dose e Conduta</h2>
@@ -1015,7 +1039,7 @@ html[data-tema="claro"] #exemplo[data-perfil="ped"]{--accent:#00704c;--accent-so
     <div id="lista"></div>
     <footer>
       <button class="btn" id="temaM" type="button" style="display:block;margin:0 0 12px;min-height:44px">Trocar tema claro/escuro</button>
-      <strong>Dose e Conduta</strong> · versão 2026.12.23-r3 · Catálogo de medicamentos · 23/12/2026.
+      <strong>Dose e Conduta</strong> · versão 2026.12.24-r1 · Catálogo de medicamentos · 23/12/2026.
       Ferramenta de apoio para médicos. Não substitui bula, protocolo institucional nem julgamento clínico.
       Na seção de adulto, confira sempre a diluição realmente preparada: a vazão calculada só vale para o preparo indicado no cartão.
       Confira sempre a concentração do frasco ou da ampola em mãos, a indicação, a função renal e hepática e alergias.
@@ -1023,7 +1047,7 @@ html[data-tema="claro"] #exemplo[data-perfil="ped"]{--accent:#00704c;--accent-so
       Os 510 cartões de medicamentos passaram por revisão documental assistida por IA. Confira fontes, divergências e restrições no cartão. A revisão não equivale à validação clínica independente. Consulte o <a href="https://github.com/DRGFERRARI/urgencia_emergencia/blob/main/REVISAO.md" target="_blank" rel="noopener">registro de revisões</a>.
       Achou um erro ou tem uma sugestão? Escreva para <a id="contato" href="mailto:gaferrari2707@icloud.com?subject=Dose%20e%20Conduta%3A%20erro%20ou%20sugest%C3%A3o">gaferrari2707@icloud.com</a>, dizendo o medicamento ou a escala, o peso e a idade usados e o que apareceu.
       <div id="copiaLocal">
-        <a class="btn" id="baixarOffline" href="./index.html" download="Dose e Conduta - 2026.12.23-r3.html">Baixar para consulta offline</a>
+        <a class="btn" id="baixarOffline" href="./index.html" download="Dose e Conduta - 2026.12.24-r1.html">Baixar para consulta offline</a>
         O arquivo contém o aplicativo sem os dados do atendimento. Substitua a cópia quando a versão publicada mudar.
       </div>
     </footer>
@@ -1035,6 +1059,7 @@ html[data-tema="claro"] #exemplo[data-perfil="ped"]{--accent:#00704c;--accent-so
       <div id="revisaoRapida" hidden></div>
       <div id="mudancaTexto" hidden></div>
       <div id="rxPartes" role="status"></div>
+      <button class="btn" id="copiarConjunto" type="button" hidden disabled aria-describedby="rxPartes">Copiar conjunto para o prontuário</button>
       <div class="rxTit" id="rxTit0"></div>
       <textarea id="rxTexto" autocomplete="off" spellcheck="false" placeholder="Marque “+ Receita” nos medicamentos de uso domiciliar. O texto aparece aqui, pronto para copiar."></textarea>
       <div class="acoes">
@@ -1322,7 +1347,7 @@ const MEDS = [
     modo: "dia", min: 50, max: 50, div: 3, maxDose: 500, freq: "8/8 h",
     obs: "Esquema usual, 50 mg/kg/dia em 3 tomadas com teto de 500 mg por dose. A suspensão de 400 mg/5 mL usa 45 mg/kg/dia em duas tomadas conforme bula EMS. A opção de faringite estreptocócica altera todas as apresentações para 25 mg/kg por dose de 12/12 h, máximo de 500 mg por dose, por 10 dias. Para pneumonia não complicada, a SBP descreve 50 mg/kg/dia e limite maior que o deste cartão. Na otite em menores de 2 anos, usar 10 dias se indicado antibiótico. Conferir peso, indicação e função renal.",
     fonte: "Amoxil. Amoxicilina EMS. HC-FMUSP, guia APS. SBP. CDC, faringite.",
-    rx: { alvo: 50, int: "de 8 em 8 horas", durs: D7 },
+    rx: { ctrl: "atm", alvo: 50, int: "de 8 em 8 horas", durs: D7 },
     aps: [
       { rot: "Suspensão 250 mg/5 mL (50 mg/mL)", conc: 50, rx: { nome: "Amoxicilina 250 mg/5 mL, suspensão oral" } },
       { rot: "Suspensão 500 mg/5 mL (100 mg/mL)", conc: 100, rx: { nome: "Amoxicilina 500 mg/5 mL, suspensão oral" } },
@@ -1334,7 +1359,7 @@ const MEDS = [
     modo: "dia", min: 80, max: 90, div: 2, maxDia: 4000, freq: "12/12 h",
     obs: "Esquema da AAP para otite média aguda de 6 meses até 12 anos, se indicado antibiótico, 80–90 mg/kg/dia em 2 tomadas, até 2 g por dose. Diverge da prática usual da SBP de 40–50 mg/kg/dia e do limite de 500 mg por dose de 8/8 h no guia do HC-FMUSP. Reservar a dose alta para quando o protocolo do serviço a indicar. Em menores de 2 anos ou na doença grave, 10 dias. Sem gravidade, 7 dias dos 2 aos 5 anos e 5–7 dias a partir dos 6. Rever esquema na disfunção renal.",
     fonte: "AAP, fluxograma de otite. SBP. Anvisa. Bulas Amoxil e EMS.",
-    rx: { alvo: 90, int: "de 12 em 12 horas", durs: [[10,"10 dias · grave ou menor de 2 anos"],[7,"7 dias · não grave a partir de 2 anos"],[5,"5 dias · não grave a partir de 6 anos"]] },
+    rx: { ctrl: "atm", alvo: 90, int: "de 12 em 12 horas", durs: [[10,"10 dias · grave ou menor de 2 anos"],[7,"7 dias · não grave a partir de 2 anos"],[5,"5 dias · não grave a partir de 6 anos"]] },
     aps: [
       { rot: "Suspensão 250 mg/5 mL (50 mg/mL)", conc: 50, rx: { nome: "Amoxicilina 250 mg/5 mL, suspensão oral" } },
       { rot: "Suspensão 500 mg/5 mL (100 mg/mL)", conc: 100, rx: { nome: "Amoxicilina 500 mg/5 mL, suspensão oral" } },
@@ -1344,7 +1369,7 @@ const MEDS = [
     modo: "dia", min: 50, max: 50, div: 3, maxDose: 500, freq: "8/8 h",
     obs: "Dose calculada pela amoxicilina. A posologia muda com a formulação: a 4:1 é de 8/8 h; as 7:1 e a ES são de 12/12 h. Só a ES (600 + 42,9) serve para 90 mg/kg/dia. Tomar no início da refeição. Doses da associação calculadas pela amoxicilina. Não dobrar o volume de outra concentração para substituir a ES. Nesta revisão, ES limitada a 40 kg conforme população da bula. Rever duração por indicação e função renal. A suspensão BD não é recomendada abaixo de 30 mL/min. Após o preparo, manter Clavulin convencional e BD por até 7 dias e ES por até 10 dias entre 2 e 8 °C. Não congelar. Preparar um frasco por vez. Conferir na bula do produto dispensado.",
     fonte: "Bulas Clavulin, Clavulin BD, Clavulin ES e comprimidos (GSK); RENAME 2024.",
-    rx: { alvo: 50, int: "de 8 em 8 horas, no início das refeições", durs: [[7,"7 dias"],[10,"10 dias"],[5,"5 dias"]] },
+    rx: { ctrl: "atm", alvo: 50, int: "de 8 em 8 horas, no início das refeições", durs: [[7,"7 dias"],[10,"10 dias"],[5,"5 dias"]] },
     aps: [
       { estavelDias: 7, rot: "250 + 62,5 mg/5 mL (50 mg/mL) — 8/8 h", conc: 50,
         porIdade: i => i != null && i < 24 ? [40, 40] : [50, 50],
@@ -1365,7 +1390,7 @@ const MEDS = [
     modo: "dia", min: 25, max: 50, div: 4, maxDose: 1000, freq: "6/6 h",
     obs: "25–50 mg/kg/dia na bula, até o dobro em quadros graves. Na receita usual, alvo de 50 mg/kg/dia, até 1 g por dose de 6/6 h e 4 g ao dia. Não extrapolar à forma sólida de adulto. A opção de 10 dias para faringite estreptocócica muda para 20 mg/kg de 12/12 h, máximo de 500 mg/dose. Evitar na hipersensibilidade imediata a penicilinas. A suspensão de 100 mg/mL é medida em mL, não por contagem de gotas. Ajustar pela função renal.",
     fonte: "Bulas de Keflex suspensão, cefalexina Medley e Cimed em cápsulas. HC-FMUSP, guia APS. CDC, faringite.",
-    rx: { alvo: 50, int: "de 6 em 6 horas", durs: D7 },
+    rx: { ctrl: "atm", alvo: 50, int: "de 6 em 6 horas", durs: D7 },
     aps: [
       { rot: "Suspensão 250 mg/5 mL (50 mg/mL)", conc: 50, rx: { nome: "Cefalexina 250 mg/5 mL, suspensão oral" } },
       { rot: "Suspensão 500 mg/5 mL (100 mg/mL), com seringa", conc: 100, rx: { nome: "Cefalexina 100 mg/mL, suspensão oral" } },
@@ -1375,7 +1400,7 @@ const MEDS = [
     fixaFaixa: w=>w>45?500:null, modo: "dose", min: 10, max: 10, maxDose: 500, freq: "1x/dia por 3 dias", idadeMin: 6,
     obs: "Esquema usual de 3 dias, 10 mg/kg uma vez ao dia. Acima de 45 kg usar dose de adulto. Alternativa de 5 dias, 10 mg/kg no 1º dia e 5 mg/kg do 2º ao 5º dia. Para estreptococo em alergia imediata à penicilina, verificar resistência. O CDC adota 12 mg/kg no 1º dia, máximo de 500 mg, depois 6 mg/kg ao dia por 4 dias, máximo de 250 mg ao dia. Não usar a receita usual para essa indicação nem para coqueluche. Atenção a QT prolongado e interações. O comprimido de 500 mg da bula Medley é para peso acima de 45 kg. O teto pediátrico é de 1.500 mg no curso completo.",
     fonte: "Bulas Zitromil e Azitromed. Anvisa. CDC. Ministério da Saúde.",
-    rx: { alvo: 10, vezes: 1, int: "1 vez ao dia", durs: [[3, "3 dias"]] },
+    rx: { ctrl: "atm", alvo: 10, vezes: 1, int: "1 vez ao dia", durs: [[3, "3 dias"]] },
     aps: [
       { rot: "Suspensão 200 mg/5 mL (40 mg/mL)", conc: 40, rx: { nome: "Azitromicina 200 mg/5 mL, suspensão oral" } },
       { rot: "Comprimido 500 mg", forma: "comprimido", mg: 500, pesoMin: 45.01, rx: { nome: "Azitromicina 500 mg, comprimido" } },
@@ -1388,7 +1413,7 @@ const MEDS = [
     obs: "Estolato de eritromicina. Bula: 30–50 mg/kg/dia em doses divididas; na faringoamigdalite estreptocócica, 20–50 mg/kg/dia por no mínimo 10 dias (alternativa no alérgico a penicilina), com tabela de dose diária por peso: até 10 kg, 250 mg; 11–18 kg, 375 mg; 19–25 kg, 500 mg; 26–36 kg, 750 mg; acima de 36 kg, 1.000 mg. Coqueluche: é a 3ª escolha, depois de azitromicina e claritromicina, com 40 mg/kg/dia em 4 tomadas, por 14 dias de 1 a 5 meses e por 7 a 14 dias a partir de 6 meses, máx. 2 g/dia (Ministério da Saúde, 2025). Evitar em menores de 1 mês (risco de estenose hipertrófica do piloro; a bula pede cuidado nos 3 primeiros meses); a nota do Ministério ainda a lista como 3ª escolha nessa idade (40 mg/kg/dia por 14 dias). Contraindicada na doença hepática (hepatite colestática com o estolato). Prolonga o intervalo QT e eleva os níveis de teofilina, carbamazepina, ciclosporina, sinvastatina e digoxina; aumenta o efeito dos anticoagulantes orais; não associar a ergotamina. Agitar antes de usar; pode ser dada com ou sem alimento. Cálculo e receita exclusivos para coqueluche. A partir de 12 anos ou 45 kg, o Ministério da Saúde usa 2 g/dia em 4 tomadas por 14 dias. Para faringite, consultar a tabela acima e não reutilizar a receita de coqueluche. Na coqueluche, a bula cita estudos de 40–50 mg/kg/dia. O atalho segue o MS. Se o esquema do adolescente superar 50 mg/kg/dia, individualizar. Medir o volume exato com seringa oral adequada.",
     fonte: "Eritrex, bula profissional. MS, Nota Técnica Conjunta 165/2025.",
 
-    rx: { alvo: 40, int: "de 6 em 6 horas", durs: [[14,"14 dias · coqueluche, 3ª escolha"]] },
+    rx: { ctrl: "atm", alvo: 40, int: "de 6 em 6 horas", durs: [[14,"14 dias · coqueluche, 3ª escolha"]] },
     aps: [
       { rot: "Suspensão 250 mg/5 mL (50 mg/mL)", conc: 50, rx: { nome: "Estolato de eritromicina 250 mg/5 mL, suspensão oral" } },
     ] },
@@ -1399,7 +1424,7 @@ const MEDS = [
     obs: "Fenoximetilpenicilina potássica. Bula, em menores de 12 anos: 25.000–90.000 unidades internacionais/kg/dia em 3 a 6 tomadas; nas infecções respiratórias leves a moderadas, 40.000 unidades internacionais/kg/dia em 2 tomadas por 10 dias. A partir de 12 anos: 200.000–500.000 unidades internacionais a cada 6 ou 8 horas, por 10 dias na faringoamigdalite, na escarlatina e na erisipela. Prevenção de recorrência da febre reumática: 200.000–500.000 unidades internacionais de 12/12 h, sem interrupção. A bula contraindica a solução em menores de 5 anos e o comprimido em menores de 12 anos. Contraindicada na alergia a penicilinas; a bula também veta o uso na alergia a cefalosporinas. Interage com anticoncepcional oral, metotrexato e probenecida. Absorve melhor com o estômago vazio. A solução pronta dura 7 dias em temperatura ambiente e o frasco tem 60 mL: para 10 dias, preparar um frasco de cada vez e desprezar a sobra após 7 dias. Não serve para infecção grave. Para infecção estreptocócica leve a moderada, o atalho de 8/8 h usa até 500.000 unidades internacionais por dose. Dos 5 aos 11 anos, alvo de 50.000 unidades internacionais/kg/dia dentro da faixa de bula. A partir de 12 anos, 5 mL da solução ou 1 comprimido por tomada. Confirmar o teor em unidades internacionais e preparar um frasco por vez. Se o teto de 500.000 unidades internacionais em três tomadas ficar abaixo de 25.000 unidades internacionais/kg/dia na faixa infantil, individualizar. Para 6,25 mL, confirmar seringa compatível.",
     fonte: "Bula Pen-Ve-Oral (Eurofarma, cópia em agregador); RENAME 2024 (pó para solução oral de 80.000 unidades internacionais/mL, componente Estratégico).",
 
-    rx: { alvo: 50000, int: "de 8 em 8 horas", durs: [[10, "10 dias"]] },
+    rx: { ctrl: "atm", alvo: 50000, int: "de 8 em 8 horas", durs: [[10, "10 dias"]] },
     aps: [
       { estavelDias: 7, rot: "Solução 400.000 unidades internacionais/5 mL (80.000 unidades internacionais/mL)", conc: 80000, rx: { nome: "Fenoximetilpenicilina potássica 80.000 unidades internacionais/mL, pó para solução oral" } },
       { rot: "Comprimido 500.000 unidades internacionais (≥ 12 anos)", forma: "comprimido", mg: 500000, idadeMin: 144, semFolga: true, rx: { nome: "Fenoximetilpenicilina potássica 500.000 unidades internacionais, comprimido" } },
@@ -1408,7 +1433,7 @@ const MEDS = [
     fixaFaixa: (w,i,m)=>i>=144&&m.rx.alvo===6?160:null, modo: "dia", min: 6, max: 8, div: 2, maxDose: 160, freq: "12/12 h", idadeMin: 2,
     obs: "Calcular pelo componente trimetoprima (TMP). A suspensão comum tem 8 mg/mL de TMP e a F tem 16 mg/mL. Alvo brasileiro aproximado de 6 mg/kg/dia, por peso neste cálculo, conferir também a tabela etária da bula. A partir de 12 anos, a posologia habitual da bula é 160 mg de TMP por dose. Esquema americano para ITU ou otite, 8 mg/kg/dia divididos em 2 tomadas por 10 dias. Na ITU, o guia do HC-FMUSP admite 6–12 mg/kg/dia por 5–7 dias em maiores de 2 meses. Verificar urocultura e função renal. Não extrapolar para pneumocistose. A bula brasileira da suspensão comum admite a partir de 6 semanas, mas o cartão exclui menores de 2 meses. Bactrim F somente a partir de 6 meses. Contraindicado em alergia a sulfonamidas ou trimetoprima, lesão hepática grave, depuração de creatinina < 15 mL/min e com dofetilida. Evitar na deficiência de G6PD.",
     fonte: "Bactrim, bula profissional. Anvisa. DailyMed, suspensão oral.",
-    rx: { alvos: [[6, "6 mg/kg/dia · alvo aproximado da bula, em TMP"], [8, "8 mg/kg/dia · ITU, em TMP"]], int: "de 12 em 12 horas",
+    rx: { ctrl: "atm", alvos: [[6, "6 mg/kg/dia · alvo aproximado da bula, em TMP"], [8, "8 mg/kg/dia · ITU, em TMP"]], int: "de 12 em 12 horas",
           durs: [[7,"7 dias · ITU, guia do HC-FMUSP"],[5,"5 dias · ITU, guia do HC-FMUSP"],[10,"10 dias · ITU, bula americana, selecionar alvo de 8 mg/kg/dia"]] },
     aps: [
       { rot: "Suspensão 200 + 40 mg/5 mL (8 mg de TMP/mL)", conc: 8, rx: { nome: "Sulfametoxazol + trimetoprima 200 mg + 40 mg/5 mL, suspensão oral" } },
@@ -1421,7 +1446,7 @@ const MEDS = [
     modo: "dia", min: 15, max: 15, div: 2, maxDose: 500, freq: "12/12 h", idadeMin: 6,
     obs: "Suspensão, 7,5 mg/kg de 12/12 h, por 5 a 10 dias, máximo de 500 mg por dose nas infecções não micobacterianas. Faringite estreptocócica em alergia à penicilina, máximo de 250 mg por dose por 10 dias pelo CDC. Rever função renal, QT, interações e resistência. Na suspensão de Klaricid, se depuração de creatinina < 30 mL/min/1,73 m², reduzir à metade e não exceder 14 dias. Não usar a dose automática nessa situação. Após reconstituição, frasco de 60 mL por até 14 dias entre 15 e 30 °C, sem refrigerar. Não associar a colchicina.",
     fonte: "Abbott, Klaricid suspensão. Klaritril, comprimidos. Anvisa. CDC.",
-    rx: { alvo: 15, int: "de 12 em 12 horas", durs: [[7,"7 dias"],[10,"10 dias · faringite estreptocócica","estrepto"],[5,"5 dias"],[10,"10 dias · outros focos"]] },
+    rx: { ctrl: "atm", alvo: 15, int: "de 12 em 12 horas", durs: [[7,"7 dias"],[10,"10 dias · faringite estreptocócica","estrepto"],[5,"5 dias"],[10,"10 dias · outros focos"]] },
     aps: [
       { rot: "Suspensão 250 mg/5 mL (50 mg/mL)", idadeMax: 155, conc: 50, rx: { nome: "Claritromicina 250 mg/5 mL, suspensão oral" } },
       { rot: "Suspensão 125 mg/5 mL (25 mg/mL)", idadeMax: 155, conc: 25, rx: { nome: "Claritromicina 125 mg/5 mL, suspensão oral" } },
@@ -1432,7 +1457,7 @@ const MEDS = [
     modo: "dia", min: 15, max: 15, div: 3, maxDose: 250, freq: "8/8 h por 5 dias",
     obs: "A concentração do rótulo é de benzoilmetronidazol. Cada mL equivale a 25 mg de metronidazol. O cálculo segue o cartaz de diarreia do Ministério da Saúde, 15 mg/kg no DIA divididos em 3 doses por 5 dias, se giardíase confirmada. Limite de 250 mg por vez. A bula da suspensão traz esquemas por idade em vez de peso. Não somar os esquemas. Evitar álcool durante e por pelo menos 24 horas após o fim.",
     fonte: "Flagyl Pediátrico. Bula Teuto. MS, manejo da diarreia. SES-SP.",
-    rx: { alvo: 15, int: "de 8 em 8 horas", durs: [[5,"5 dias"]] },
+    rx: { ctrl: "atm", alvo: 15, int: "de 8 em 8 horas", durs: [[5,"5 dias"]] },
     aps: [
       { rot: "Suspensão de benzoilmetronidazol 40 mg/mL (= 25 mg/mL de metronidazol)", conc: 25, rx: { nome: "Benzoilmetronidazol 40 mg/mL, suspensão oral" } },
       { rot: "Comprimido 250 mg", forma: "comprimido", mg: 250, idadeMin: 12, rx: { nome: "Metronidazol 250 mg, comprimido" } },
@@ -1441,7 +1466,7 @@ const MEDS = [
     modo: "dia", min: 50, max: 50, div: 4, maxDose: 500, freq: "6/6 h",
     obs: "Seguidas a concentração e a frequência da bula de Flagyl Pediátrico. Cada 0,5 mL contém 20 mg de benzoilmetronidazol, equivalentes a 12,5 mg de metronidazol. Quatro doses por dia, teto por tomada limitado à dose adulta de 500 mg. Intestinal 5–7 dias e hepática 7–10 dias. O cartaz de diarreia do Ministério da Saúde utiliza outro esquema na disenteria amebiana, 50 mg/kg/dia em 3 tomadas por 10 dias. Não misturar os esquemas. Após tratar doença invasiva por E. histolytica, avaliar agente luminal complementar. Evitar álcool durante e por pelo menos 24 horas após o fim.",
     fonte: "Bula Flagyl Pediátrico. Bula Teuto. MS, manejo da diarreia. CDC.",
-    rx: { alvo: 50, int: "de 6 em 6 horas", durs: [[7,"Intestinal ou hepática · 7 dias"],[5,"Intestinal · 5 dias"],[10,"Hepática · 10 dias"]] },
+    rx: { ctrl: "atm", alvo: 50, int: "de 6 em 6 horas", durs: [[7,"Intestinal ou hepática · 7 dias"],[5,"Intestinal · 5 dias"],[10,"Hepática · 10 dias"]] },
     aps: [
       { rot: "Suspensão de benzoilmetronidazol 40 mg/mL (= 25 mg/mL de metronidazol)", conc: 25, rx: { nome: "Benzoilmetronidazol 40 mg/mL, suspensão oral" } },
       { rot: "Comprimido 250 mg", forma: "comprimido", mg: 250, idadeMin: 12, rx: { nome: "Metronidazol 250 mg, comprimido" } },
@@ -1451,7 +1476,7 @@ const MEDS = [
     modo: "dia", min: 30, max: 30, div: 2, maxDose: 250, freq: "12/12 h", idadeMin: 3,
     obs: "Otite ou sinusite em suspensão, 15 mg/kg a cada 12 h, máximo de 250 mg por dose pelo guia do HC-FMUSP, embora a bula da suspensão admita até 500 mg/dose. Antes dos 2 anos usar 10 dias na otite. Outros focos da bula da suspensão, como pneumonia e infecções de pele, 15 mg/kg a cada 12 h até 500 mg por dose. Para faringite, a bula da suspensão usa outra dose, 10 mg/kg até 250 mg por dose. Comprimidos inteiros, a partir de 6 anos, máximo pediátrico de 250 mg por tomada para otite, pneumonia ou piodermite. Dar junto de alimento. Não trocar mg por mg entre as formas sem revisão.",
     fonte: "Bulas profissionais Zinnat pó para suspensão e Zinnat comprimidos (GSK, 2021). Não consta na RENAME 2024.",
-    rx: { alvo: 30, int: "de 12 em 12 horas, junto das refeições", durs: [[10, "10 dias"], [7, "7 dias"], [5, "5 dias"]] },
+    rx: { ctrl: "atm", alvo: 30, int: "de 12 em 12 horas, junto das refeições", durs: [[10, "10 dias"], [7, "7 dias"], [5, "5 dias"]] },
     aps: [
       { zinnat: true, rot: "Suspensão 250 mg/5 mL (50 mg/mL)", conc: 50, rx: { durs: [[7,"Otite ou sinusite · 7 dias"],[10,"Otite · 10 dias"],[5,"Otite ou sinusite · 5 dias"],[7,"Outros focos da bula · 7 dias","outro"]], nome: "Axetilcefuroxima 250 mg/5 mL, suspensão oral" } },
       { rot: "Comprimido 250 mg (≥ 6 anos)", forma: "comprimido", mg: 250, idadeMin: 72, rx: { nome: "Axetilcefuroxima 250 mg, comprimido" } },
@@ -1461,7 +1486,7 @@ const MEDS = [
     modo: "dia", min: 25, max: 50, div: 2, maxDose: 1000, freq: "12/12 h",
     obs: "25 a 50 mg/kg/dia, divididos de 12 em 12 horas. Faringoamigdalite estreptocócica: 10 dias. Reação cruzada possível na alergia grave a penicilinas. Ajustar na insuficiência renal. Na opção para faringite estreptocócica, 30 mg/kg/dia em duas tomadas por 10 dias, máximo de 1 g/dia. Evitar em alergia imediata à penicilina. Confirmar se a suspensão é de 50 ou 100 mg/mL. Na forma sólida, conferir a capacidade de deglutição. O modelo aceita apenas unidades inteiras dentro da faixa e a até 5% do alvo calculado após aplicar os limites. Se não couber, conferir a forma líquida.",
     fonte: "Bulas de cefadroxila Sandoz e Cefamox. CDC, faringite.",
-    rx: { alvo: 30, int: "de 12 em 12 horas", durs: [[10,"10 dias"],[7,"7 dias"],[10,"10 dias · faringite estreptocócica","estrepto"]] },
+    rx: { ctrl: "atm", alvo: 30, int: "de 12 em 12 horas", durs: [[10,"10 dias"],[7,"7 dias"],[10,"10 dias · faringite estreptocócica","estrepto"]] },
     aps: [
       { rot: "Suspensão 250 mg/5 mL (50 mg/mL)", conc: 50, rx: { nome: "Cefadroxila 250 mg/5 mL, suspensão oral" } },
       { rot: "Suspensão 500 mg/5 mL (100 mg/mL)", conc: 100, rx: { nome: "Cefadroxila 500 mg/5 mL, suspensão oral" } },
@@ -1472,7 +1497,7 @@ const MEDS = [
     modo: "dia", min: 20, max: 40, div: 3, maxDia: 1000, freq: "8/8 h",
     obs: "Cefalosporina de 2ª geração. Bula: 20 mg/kg/dia nas infecções comuns e 40 mg/kg/dia na otite média e nos casos graves, máx. 1 g/dia; a suspensão de 250 mg/5 mL vai de 8 em 8 horas e a de 375 mg/5 mL, de 12 em 12 horas (o rótulo americano só prevê 12/12 h na otite média e na faringite). Tomar 1 hora antes ou 2 horas depois das refeições. Contraindicado em menores de 1 mês. Faringoamigdalite estreptocócica: 10 dias. Reação cruzada possível na alergia grave a penicilinas; reação semelhante à doença do soro é descrita em crianças. Agitar o frasco, medir em mL, conferir a concentração e respeitar o limite diário na receita.",
     fonte: "Bula Ceclor suspensão (EMS Sigma Pharma); rótulo americano do cefaclor suspensão (DailyMed). Não consta na RENAME 2024.",
-    rx: { alvos: [[40, "40 mg/kg/dia — otite e casos graves"], [20, "20 mg/kg/dia — demais infecções"]], naFaixa: true, int: "de 8 em 8 horas, 1 hora antes ou 2 horas depois das refeições", durs: [[10, "10 dias"], [7, "7 dias"]] },
+    rx: { ctrl: "atm", alvos: [[40, "40 mg/kg/dia — otite e casos graves"], [20, "20 mg/kg/dia — demais infecções"]], naFaixa: true, int: "de 8 em 8 horas, 1 hora antes ou 2 horas depois das refeições", durs: [[10, "10 dias"], [7, "7 dias"]] },
     aps: [
       { rot: "Suspensão 250 mg/5 mL (50 mg/mL)", conc: 50, rx: { nome: "Cefaclor 250 mg/5 mL, suspensão oral" } },
       { rot: "Suspensão 375 mg/5 mL (75 mg/mL)", conc: 75, div: 2, freq: "12/12 h", rx: { nome: "Cefaclor 375 mg/5 mL, suspensão oral", int: "de 12 em 12 horas, 1 hora antes ou 2 horas depois das refeições" } },
@@ -1487,7 +1512,7 @@ const MEDS = [
     obs: "Na suspeita de febre maculosa, notificar e iniciar imediatamente em qualquer idade, sem aguardar exames. A picada isolada em assintomático não indica profilaxia. Vigiar sintomas por 14 dias após a exposição. A recomendação do Ministério da Saúde difere da restrição de bula para menores de 8 anos. Em caso grave ou absorção oral duvidosa, priorizar doxiciclina IV em internação. A apresentação oral da Pfizer admite dissolver o comprimido inteiro em 50 mL. Para doses fracionadas, este cartão usa exclusivamente o preparo de 10 mg/mL descrito no POP de Campinas, fora da bula. Não substituir por comprimido revestido. A receita arredonda o volume para a marca de 0,1 mL mais próxima e exige conferência do preparo e da medida, sem retardar a primeira dose. Separar de ferro e antiácidos. Ingerir com água e não deitar logo após.",
     fonte: "MS, Notas 9/2023 e 49/2026. POP Campinas 18, 2025. Bula Vibramicina. CDC.",
     nv: "Dose parcial somente com o POP de Campinas e o comprimido solúvel. Não medir em uma diluição de 50 mL o volume calculado para 10 mL.",
-    rx: { nome: "Doxiciclina 100 mg, comprimido solúvel", uso: "ORAL",
+    rx: { ctrl: "atm", nome: "Doxiciclina 100 mg, comprimido solúvel", uso: "ORAL",
       txt: w => {
         const fim=" por via oral, a cada 12 horas, em geral por 7 dias. Manter por pelo menos 3 dias após o fim da febre e reavaliar com o médico.";
         if(w>=45)return "Tomar 1 comprimido (100 mg)"+fim;
@@ -1496,7 +1521,7 @@ const MEDS = [
         return "Usar apenas comprimido SOLÚVEL. Para cada tomada, dissolver 1 comprimido solúvel de 100 mg em 10 mL de água filtrada (10 mg/mL, preparo de Campinas). Misturar bem e dar imediatamente "+fmtPeso(v)+" mL ("+valorDose(v*10)+" mg) com seringa oral"+fim+" Descartar o restante. Preparar novamente a cada dose.";
       } } },
   { cat: "Antibióticos VO", nome: "Rifampicina — contato de meningite", exigirIdade: true, idadeMin: 1, via: "VO", apres: "Suspensão 20 mg/mL (fornecida pelo SUS); cápsula 300 mg",
-    rx: { uso: "ORAL" },
+    rx: { ctrl: "atm", uso: "ORAL" },
     aps: [
       { rot: "Contato de doença meningocócica (2 dias)", fn:(w,i)=>rifampicinaPed(w,i,false),
         rx: { nome: "Rifampicina 20 mg/mL, suspensão oral", txt:(w,i)=>rifampicinaContato(w,i)?.susp||"[idade fora do escopo]" } },
@@ -1508,7 +1533,7 @@ const MEDS = [
   /* ---------- Antibióticos IV / IM ---------- */
   { cat: "Antibióticos IV/IM", nome: "Penicilina benzatina", benzIM: true, psFim: "faringite estreptocócica, IM profunda. Nunca IV. Suspensão pronta de 300.000 unidades internacionais/mL", idadeMin: 1, via: "IM", apres: "Benzetacil 1.200.000 unidades internacionais em 4 mL, suspensão pronta",
     faixas: [ { ate: 27, inclusivo: true, txt: "600.000 unidades internacionais" }, { ate: Infinity, txt: "1.200.000 unidades internacionais" } ], freq: "dose única",
-    rx: { uso: "INJETÁVEL", nome: "Benzilpenicilina benzatina 1.200.000 unidades internacionais, frasco-ampola",
+    rx: { ctrl: "atm", uso: "INJETÁVEL", nome: "Benzilpenicilina benzatina 1.200.000 unidades internacionais, frasco-ampola",
       txt: w => "Aplicar " + (w <= 27 ? "600.000 unidades internacionais (2 mL se suspensão de 1.200.000 unidades internacionais em 4 mL)" : "1.200.000 unidades internacionais (4 mL se suspensão de 300.000 unidades internacionais/mL)") + " por via intramuscular profunda, em dose única para faringite estreptocócica. Nunca aplicar na veia. Aplicar em serviço de saúde, conferindo o volume por local." },
     obs: "Faringoamigdalite estreptocócica, profilaxia primária da febre reumática. Até 27 kg inclusive, 600.000 unidades internacionais (2 mL). Acima de 27 kg, 1.200.000 unidades internacionais (4 mL) conforme quadro 77 da SBC 2026. A bula cita também 900.000 unidades internacionais para crianças maiores. Agitar bem. IM profunda e lenta, nunca IV. Conferir volume por local e condições para tratar anafilaxia. Não usar esta conta para sífilis.",
     fonte: "Diretriz Brasileira de Valvopatias, 2026. Benzetacil, bula profissional." },
@@ -1518,7 +1543,7 @@ const MEDS = [
     obs: "Dose padrão IV com função renal e hepática avaliadas. Na otite média aguda, este cartão usa somente 50 mg/kg IM até 1 g, uma vez se não tolerar via oral ou uma vez ao dia por 3 dias se falha do tratamento oral indicado. Conferir posologia de adulto a partir de 50 kg ou dos 13 anos. Para dose parcial por peso usar a tabela específica de Rocefin. Não extrapolar a outras marcas. Para o frasco IM inteiro o preparo convencional da bula é diferente. Confirmar ausência de contraindicação à lidocaína. IM profunda, até 1 g por local, dividir em dois locais conforme a musculatura. Nunca usar a apresentação IM na veia. Não misturar nem administrar simultaneamente com soluções IV com cálcio. Lavar a linha entre administrações sequenciais. Não aplicar este esquema a recém-nascidos. A bula contraindica em prematuros com idade pós-menstrual de até 41 semanas, em recém-nascidos com hiperbilirrubinemia e nos de até 28 dias com necessidade atual ou prevista de cálcio IV, inclusive nutrição parenteral.",
     fonte: "Bula Rocefin, tabela de preparo por peso. SES-DF. Nationwide Children’s e Children’s Minnesota, otite média.",
     cef:true,
-    rx: { uso: "INJETÁVEL", durs: [[3, "3 dias — otite com falha do antibiótico oral"], [1, "dose única — otite sem via oral"]],
+    rx: { ctrl: "atm", uso: "INJETÁVEL", durs: [[3, "3 dias — otite com falha do antibiótico oral"], [1, "dose única — otite sem via oral"]],
       txt: (w, i, m) => { const d = Math.min(50 * w, 1000), dur = (m.rx.durs[durSel[m.nome] || 0] || m.rx.durs[0])[0];
         if (d > m.fr) return "[dose de " + valorDose(d) + " mg: usar o frasco de 1 g]";
         const volume=fmtPeso(d/m.conc), rot=m.fr===1000 ? "1 g em 2,9 mL" : "500 mg em 1,7 mL";
@@ -2632,7 +2657,7 @@ const MEDS = [
     fn: () => [["Dose", "3 gotas no ouvido afetado"], ["Frequência", "12/12 h, por 7 dias"]],
     obs: "Otite externa bacteriana. Bula orienta uso acima de 1 ano. Não usar na otite média nem na suspeita ou confirmação de perfuração do tímpano, inclusive com tubo de ventilação. Agitar e instilar com o ouvido para cima, mantendo a posição por ≥30 segundos. Reavaliar se não melhorar em 48–72 h.",
     fonte: "Otociriax, bula profissional. AAO-HNS, otite externa.",
-    rx: { nome: "Cloridrato de ciprofloxacino 2,33 mg/mL (equivale a 2 mg/mL de ciprofloxacino) + hidrocortisona 10 mg/mL, suspensão otológica — 1 frasco", uso: "OTOLÓGICO",
+    rx: { ctrl: "atm", nome: "Cloridrato de ciprofloxacino 2,33 mg/mL (equivale a 2 mg/mL de ciprofloxacino) + hidrocortisona 10 mg/mL, suspensão otológica — 1 frasco", uso: "OTOLÓGICO",
       txt: () => "Agitar o frasco e pingar 3 gotas no ouvido afetado de 12 em 12 horas por 7 dias. Manter o ouvido tratado para cima por pelo menos 30 segundos. Não molhar o ouvido." } },
   { cat: "Olhos, ouvidos e pele", nome: "Lidocaína + prilocaína", exigirIdade: true, via: "Tópica", apres: "Creme de 25 mg/g + 25 mg/g (bisnaga de 5 g, com curativos oclusivos)",
     fn: (w, i) => {
@@ -3446,7 +3471,7 @@ const ADULTO_PS = [
       { rot: "Gotas 100 mg/mL (40 gotas/mL; 2,5 mg/gota)", ps: ["Tramadol 50 mg (20 gotas) VO"],
         rx: { nome: "Cloridrato de tramadol 100 mg/mL, solução oral (gotas)", ctrl: "c1", opc: [["20 gotas de 6/6 h se dor, por 3 dias", "Tomar 20 gotas (50 mg) por via oral de 6 em 6 horas, se dor intensa, por até 3 dias."]] } },
     ] },
-  { cat: "Dor e febre", nome: "Ciclobenzaprina", idosoManual: true, checarIdade: true, escolhaRx: "Conferir idade, contraindicações e sedativos", via: "VO", apres: "Comprimidos de 5 e 10 mg",
+  { cat: "Dor e febre", nome: "Ciclobenzaprina", idosoManual: true, checarIdade: true, avisoAntesRx: "Confira contraindicações e uso de sedativos.", via: "VO", apres: "Comprimidos de 5 e 10 mg",
     sus: SUS_N, fonte: "Miosan, bula profissional. DailyMed, ciclobenzaprina de liberação imediata.",
     ind: "Espasmo muscular doloroso (lombalgia, cervicalgia, torcicolo).",
     fx: [["Miosan · Brasil","20–40 mg/dia em 2–4 tomadas. Teto de bula de 60 mg/dia. No modelo, 10 mg de 12/12 h"],["Liberação imediata · EUA","5 mg de 8/8 h, até 10 mg de 8/8 h conforme resposta. Não somar os esquemas"],["Duração","Uso curto, até 2–3 semanas. Reavaliar antes de prolongar"]],
@@ -5523,9 +5548,9 @@ const RX_ADULTO = {
   "Prednisona|0": { nome: "Prednisona 20 mg, comprimido", txt: "Tomar 2 comprimidos (40 mg) por via oral 1 vez ao dia por 5 dias." },
   "Prednisona|1": { nome: "Prednisona 5 mg, comprimido", txt: "Tomar 8 comprimidos (40 mg) por via oral 1 vez ao dia por 5 dias." },
 };
-/* Receituários próprios (RDC 471/2021 e Portaria 344/1998). Antimicrobianos vão junto dos comuns (RDC 471, art. 8º);
-   controle especial e benzodiazepínicos saem em partes separadas. O título é só para a tela: o texto copiado não leva aviso. */
-const CTRL_ROT = { atm: null, c1: "Controle especial", b1: "Notificação B" };
+/* A etiqueta indica o modelo de receituário, não a classificação da substância.
+   "c1" inclui os adendos que usam Receita de Controle Especial (como o tramadol oral cadastrado). */
+const CTRL_ROT = { atm: "Receita com antimicrobiano", c1: "Controle especial", b1: "Notificação B" };
 ADULTO.forEach(m => {
   if (PS_ADULTO[m.nome]) m.ps = PS_ADULTO[m.nome];
   if (PS_INF[m.nome] && m.inf) m.inf.ps = PS_INF[m.nome];
@@ -6016,6 +6041,8 @@ function exibirContexto() {
   $("casoAtual").title = "Conferir perfil e idade do atendimento";
   $("perfil").value = perfil;
   $("perfil").options[0].disabled = !!perfil;
+  $("peso").setAttribute("aria-invalid",String(pesoRuim));
+  $("idade").setAttribute("aria-invalid",String(idadeRuim));
   $("anosCaso").value = $("idade").value;
   $("unCaso").value = $("idadeUn").value;
   $("contexto").hidden = !perfil && !w && !pesoRuim && i == null && !idadeRuim && modoApp !== "ficha" && !$("perfilCaso").open && !contaSel() && !itensConduta().length;
@@ -6382,7 +6409,8 @@ const REGRAS_TOPICOS={
   "Permetrina 5% loção":{idadeMin:2},
   "Permetrina 1% loção":{idadeMin:24},
   "Neomicina + bacitracina pomada":{idadeMin:24,limiteEditorial:true},
-  "Sulfadiazina de prata 1% creme":{idadeMin:3},
+  "Mupirocina 2% pomada":{ctrl:"atm"},
+  "Sulfadiazina de prata 1% creme":{idadeMin:3,ctrl:"atm"},
   "Óxido de zinco + vitaminas A e D pomada":{componentes:"lanolina óleo de amendoim palmitato de retinol colecalciferol"},
   "Dexpantenol 5% pomada":{componentes:"lanolina óleo de amêndoas"},
   "Cloreto de sódio 0,9% — lavagem nasal":{nasal:true},
@@ -6443,6 +6471,29 @@ function focarCampo(campo) {
   if(!campo)return;
   campo.focus({preventScroll:true});campo.scrollIntoView({block:"center",inline:"nearest"});
 }
+/* O cabeçalho é fixo. Manter o cartão ou os resultados da Ficha à vista. */
+function focarDado(id) {
+  const campo=$(id);
+  if (!campo.getClientRects().length) {
+    if (id==="idade") { editarPerfil(); focarCampo($("anosCaso")); }
+    return;
+  }
+  campo.focus({preventScroll:true});
+  campo.select();
+}
+function pedirDado(id,explicacao) {
+  const caixa=el("div","pedirDado"),nome=id==="idade"?"idade":"peso";
+  // Como o link de perfil, este atalho só navega. Os botões da Ficha ficam para as condutas.
+  const link=el("a","btn solid",($(id).value.trim()?"Corrigir ":"Informar ")+nome);
+  link.href="#"+id;
+  link.setAttribute("aria-controls",id);
+  link.onclick=ev=>{ev.preventDefault();focarDado(id);};
+  caixa.append(el("span",null,explicacao),link);
+  return caixa;
+}
+function motivoIdade(m) {
+  return m.idosoManual ? "A partir dos 60 anos, o aplicativo não preenche a dose automaticamente." : "A idade define se este esquema se aplica.";
+}
 function irParaPendencia(o,motivo) {
   const c=contextoPaciente();
   retornoPendencia={modo:modoApp,volta:retornoConsulta,busca:$("busca").value};
@@ -6453,11 +6504,10 @@ function irParaPendencia(o,motivo) {
     focarCampo($("f-ale").hidden?$("alergiaEstado"):$("f-ale"));return;
   }
   if(c.pesoRuim||/peso (?:fora|abaixo|mínimo)|abaixo do peso|informe o peso/i.test(motivo)) {
-    focarCampo($("peso"));return;
+    focarDado("peso");return;
   }
   if(c.idadeRuim||/informe a idade|idade (?:de adulto|mínima|digitada)|recém-nascido|confira a idade/i.test(motivo)) {
-    if(modoApp==="ped"&&$("idade").getClientRects().length)focarCampo($("idade"));
-    else {editarPerfil();focarCampo($("anosCaso"));}
+    focarDado("idade");
     return;
   }
   if(/perfil/.test(motivo)){editarPerfil();return;}
@@ -6517,6 +6567,11 @@ function validarSaidas() {
     b.disabled = !!motivo||!caixa?.value.trim();
     b.title = motivo||(!caixa?.value.trim()?"Sem texto para copiar":"");
   }
+  const conjunto=$("copiarConjunto");
+  conjunto.hidden=fichaAberta||tipoPainel()!=="rx"||caixasTexto().length<2;
+  conjunto.disabled=conjunto.hidden||!!motivo||caixasTexto().some(t=>!t.value.trim());
+  conjunto.title=conjunto.hidden?"":motivo||(conjunto.disabled?"Revise as partes sem texto.":"Copiar todos os itens identificados por documento");
+  if(conjunto.disabled&&$("conjuntoManual"))limparCopiaPainel();
   if (!motivo && $("rxInfo").dataset.travado) {
     $("rxInfo").className=""; $("rxInfo").textContent="Revise o texto antes de copiar.";
     delete $("rxInfo").dataset.travado;
@@ -7052,9 +7107,7 @@ function blocoEnox(m,w) {
     [["tev","Tratamento · TVP/TEP"],["sca","SCA sem supra de ST"],["iam","IAM com supra · fibrinólise"]],"indicacao");
   if (op.indicacao==="iam") campo("enoxFase","Dose subcutânea",[["inicio","Primeira · conferir bólus prévio"],["segunda","Segunda"],["depois","Terceira em diante"]],"fase");
   if (lerEntradas().i==null) {
-    const b=el("button","btn","Informar idade"); b.type="button";
-    b.onclick=()=>{ $("contexto").hidden=false; $("perfilCaso").open=true; $("anosCaso").focus(); };
-    box.appendChild(b);
+    box.appendChild(pedirDado("idade","A idade faz parte da conferência deste esquema."));
   }
   campo("enoxRim","ClCr · Cockcroft–Gault conferida, função estável",[
     ["ok","≥ 30 mL/min"],["ir","15 a < 30 mL/min"],["rever","< 15, instável, diálise, extremo de peso ou dúvida"]],"rim");
@@ -7390,10 +7443,21 @@ function chaveRx(m0, k) { return chave(m0) + (modoApp !== "ped" && m0.aps ? "|" 
 /* Instrução da receita do item (já fundido por `efetivo`): opção escolhida, texto fixo ou função do peso. */
 function instrucaoRx(m, ch) { const rx = m.rx; return rx.opc ? (rx.opc[opSel[ch] || 0] || rx.opc[0])[1] : rx.txt; }
 
-/* Partes da receita, na ordem em que são coladas no sistema do hospital: a comum (com os antimicrobianos),
-   a de controle especial e uma para cada benzodiazepínico. Cada parte: { id, titulo (só para a tela), texto }. */
+/* Agrupar os itens só após avaliar os bloqueios no conjunto da seleção.
+   O texto individual para o sistema do hospital não leva avisos administrativos. */
 function partesReceita(w, i, bloqueios = []) {
   const ordem = ["ORAL", "INALATÓRIO", "NASAL", "OFTÁLMICO", "OTOLÓGICO", "TÓPICO", "VAGINAL", "RETAL", "INJETÁVEL"], comuns = [], c1 = [], b1 = [];
+  let temAtm=false;
+  function incluir(it,ctrl,nome) {
+    if(ctrl==="c1"){
+      it.subst=semAcento(nome).split(/[^a-z]+/)[0];
+      c1.push(it);
+    } else if(ctrl==="b1") b1.push(it);
+    else {
+      if(ctrl==="atm")temAtm=true;
+      comuns.push(it);
+    }
+  }
   MEDS.forEach(m0 => {
     if (!m0.rx || !selecionados[m0.nome]) return;
     const m = efetivo(m0);
@@ -7404,14 +7468,13 @@ function partesReceita(w, i, bloqueios = []) {
     if(frasco)it.titulo+=" · "+rotuloFrascos(it.liquido,frasco.v,frasco.prazo);
     if (motivo) bloqueios.push(m.nome + " — " + motivo);
     it.uso = m.rx.uso || "ORAL";
-    it.subst = semAcento(m0.nome).split(/[^a-z]+/)[0];
-    (m.rx.ctrl === "c1" ? c1 : m.rx.ctrl === "b1" ? b1 : comuns).push(it);   // anticonvulsivantes da Pediatria: receita de controle especial
+    incluir(it,m.rx.ctrl,m0.nome);
   });
   TOPICOS.forEach(t => {
     if (!selecionados[t[0]]) return;
     const {motivo,texto} = dadosTopico(t,w,i);
     if (motivo) bloqueios.push(t[0] + " — " + motivo);
-    comuns.push({ titulo:t[0], texto:motivo ? avisoRx(motivo) : texto, uso:t[2] });
+    incluir({ titulo:t[0], texto:motivo ? avisoRx(motivo) : texto, uso:t[2] },REGRAS_TOPICOS[t[0]]?.ctrl,t[0]);
   });
   ADULTO.forEach(m0 => {
     if (!m0.rx) return;
@@ -7423,8 +7486,7 @@ function partesReceita(w, i, bloqueios = []) {
       const t = instrucaoRx(m, ch), it = { titulo: rx.tituloPorPeso?.(w,opSel[ch]||0)||rx.nome, texto: typeof t === "function" ? (w ? t(w) : "[informe o peso para calcular]") : t, uso: rx.uso || "ORAL" };
       const motivo = motivoReceita(m,false,w,i,ch);
       if (motivo) { it.texto = "[ATENÇÃO: " + motivo + "]"; bloqueios.push("ADULTO · " + m.nome + " — " + motivo); }
-      it.subst = semAcento(m0.nome).split(/[^a-z]+/)[0];   // substância, para o limite de 3 por receita de controle especial
-      (rx.ctrl === "c1" ? c1 : rx.ctrl === "b1" ? b1 : comuns).push(it);
+      incluir(it,rx.ctrl,m0.nome);
     });
   });
   const monta = itens => { let n = 1; const sub = [];
@@ -7432,14 +7494,25 @@ function partesReceita(w, i, bloqueios = []) {
       sub.push("USO " + g + "\n\n" + its.map((it, k) => (n + k) + ") " + it.titulo + "\n   " + it.texto).join("\n\n")); n += its.length; });
     return sub.join("\n\n\n"); };
   const partes = [];
-  if (comuns.length) partes.push({ id: "comum", titulo: "Receita", texto: monta(comuns) });
-  /* Portaria 344/98, art. 57: no máximo 3 substâncias por receita de controle especial. */
-  const lotes = [];
-  c1.forEach(it => { let l = lotes[lotes.length - 1];
-    if (!l || (l.subs.indexOf(it.subst) < 0 && l.subs.length === 3)) { l = { subs: [], itens: [] }; lotes.push(l); }
-    if (l.subs.indexOf(it.subst) < 0) l.subs.push(it.subst);
-    l.itens.push(it); });
-  lotes.forEach((l, k) => partes.push({ id: "c1" + (k ? "-" + k : ""), titulo: CTRL_ROT.c1 + (lotes.length > 1 ? " (" + (k + 1) + " de " + lotes.length + ")" : ""), texto: monta(l.itens) }));
+  // Art. 8º da RDC 471/2021. Quando há antimicrobiano sujeito a retenção,
+  // os itens comuns o acompanham. Nos demais casos podem seguir com a primeira RCE.
+  const juntarNaEspecial = c1.length>0 && !temAtm;
+  if (comuns.length && !juntarNaEspecial) partes.push({ id:"comum", titulo:"Receita", atm:temAtm, texto:monta(comuns) });
+  // Art. 57 da Portaria 344/98 para C1. Preservar o teto do app também para os adendos.
+  const lotes=[], porSubstancia=new Map();
+  for(const it of c1) {
+    let lote=porSubstancia.get(it.subst);
+    if(!lote){
+      if(porSubstancia.size%3===0)lotes.push([]);
+      lote=lotes[lotes.length-1];
+      porSubstancia.set(it.subst,lote);
+    }
+    lote.push(it);
+  }
+  lotes.forEach((itens,k)=>{
+    const titulo=CTRL_ROT.c1+(lotes.length>1?" ("+(k+1)+" de "+lotes.length+")":"");
+    partes.push({id:k?"c1-"+k:"c1",titulo,texto:monta(k===0&&juntarNaEspecial?comuns.concat(itens):itens)});
+  });
   b1.forEach((it, k) => partes.push({ id: "b1-" + k, titulo: CTRL_ROT.b1 + (b1.length > 1 ? " (" + (k + 1) + " de " + b1.length + ")" : ""), texto: monta([it]) }));
   return partes;
 }
@@ -8065,8 +8138,18 @@ function ordenarConsulta(q,ach,topicos,modo,aprox=false){
   return {pn,ct,primeiro,nomes};
 }
 function conferirPerfilNaBusca(box,motivo){
-  box.appendChild(el("div","alert danger",motivo+"."));
-  const rever=el("a","irPerfil","Conferir perfil e idade");
+  const {perfil,w,i,idadeRuim,pesoRuim}=contextoPaciente(),ped=perfil==="ped";
+  const peso=perfil&&(pesoRuim?"Peso inválido. Confira o valor em kg.":restricaoPaciente(null,ped,w,null));
+  const idade=perfil&&(idadeRuim?"Idade inválida. Confira o valor e a unidade.":restricaoPaciente(null,ped,null,i));
+  for(const [id,aviso] of [["peso",peso],["idade",idade]]){
+    if(!aviso)continue;
+    const corrigir=pedirDado(id,aviso.charAt(0).toUpperCase()+aviso.slice(1)+(/\.$/.test(aviso)?"":"."));
+    corrigir.classList.add("alert","danger");
+    box.appendChild(corrigir);
+  }
+  if(perfil&&(pesoRuim||idadeRuim))return;
+  if(!peso&&!idade)box.appendChild(el("div","alert danger",motivo+"."));
+  const rever=el("a","irPerfil",perfil?"Conferir perfil e idade":"Escolher perfil");
   rever.href="#perfilCaso";rever.tabIndex=0;
   rever.onclick=ev=>{ev.preventDefault();editarPerfil();};
   box.appendChild(rever);
@@ -8112,17 +8195,28 @@ function resultadosPS() {
   const w=pesoAdulto(),res=buscarPS(texto,w);
   if(!res.length)return;
   if(w!=null&&res.some(r=>r.porPeso))box.appendChild(el("div","apres","Linhas por kg calculadas para "+fmt(w)+" kg."));
+  // Um único atalho por dado, mesmo quando a busca encontra várias apresentações.
+  for(const r of res)r.m=efetivo(r.abrir||ADULTO.find(x=>x.nome===r.item),r.ap);
+  const porIdade=res.filter(r=>idade==null&&(r.m.checarIdade||r.m.avaliarIdade));
+  const porPeso=res.filter(r=>!porIdade.includes(r)&&w==null&&(r.m.exigirPeso||r.linha===null&&!r.abrir));
   let ultimo = null;
   res.forEach(r => {
-    if (r.nome !== ultimo) { box.appendChild(el("div", "fgrupo", r.nome)); ultimo = r.nome; }
+    const grupo=porIdade.includes(r)?porIdade:porPeso.includes(r)?porPeso:null;
+    if(grupo&&r!==grupo[0])return;
+    const nome=grupo?.length>1?[...new Set(grupo.map(x=>x.item))].join(" · "):r.nome;
+    if (nome !== ultimo) { box.appendChild(el("div", "fgrupo", nome)); ultimo = nome; }
+    if(grupo){
+      const aviso=grupo===porPeso?"Informe o peso de 30 a 300 kg para conferir a dose e os limites.":
+        grupo.length>1?"Informe a idade para conferir as apresentações.":motivoIdade(r.m);
+      box.appendChild(pedirDado(grupo===porPeso?"peso":"idade",aviso));return;
+    }
     if (r.abrir) {
       const abrir=el("button","btn",r.rot || "Conferir indicação, idade e ClCr");
       abrir.type="button"; abrir.onclick=()=>abrirOrigem({id:chave(r.abrir),ap:r.ap||0,modo:"adu"});
       box.appendChild(abrir); return;
     }
-    if (r.linha === null) { box.appendChild(el("div", "apres", "Informe o peso (30 a 300 kg) no topo da página para calcular as linhas por kg.")); return; }
     const b = el("button", "btn", r.linha); b.type = "button"; b.title = r.nome;
-    const m0=ADULTO.find(x=>x.nome===r.item), m=efetivo(m0,r.ap);
+    const m=r.m;
     const bloqueio=impedimento(m,false,w,idade)||alertaAlergia(m,r.linha);
     if (bloqueio) { box.appendChild(el("div","alert danger",bloqueio)); return; }
     b.onclick = () => { if (!addConduta(r.linha,origemPlano(m,"adu",r.ap,r.linha))) { b.textContent = "Já está na conduta"; setTimeout(() => { b.textContent = r.linha; }, 2000); } };
@@ -12476,6 +12570,10 @@ function cartao(m0, w, i, pesoOk) {
     card.appendChild(el("span", "tag " + (so ? "danger" : "warn"), so ? "SÓ IM: não fazer IV em menor de 1 ano ou com menos de 9 kg" : "Menor de 1 ano: só IM")); }
   (m.tags || []).forEach(t => card.appendChild(el("span", "tag warn", t)));
 
+  const pedeIdade=!ped&&!cruzado&&i==null&&(m.checarIdade||m.avaliarIdade);
+  const pedePeso=!ped&&!cruzado&&w==null&&(m.exigirPeso||m.limiteMeto||psPorPeso(m)||typeof m.rx?.txt==="function");
+  if(pedeIdade)card.insertBefore(pedirDado("idade",motivoIdade(m)),card.querySelector(":scope > .res"));
+  if(pedePeso&&!m.enox)card.appendChild(pedirDado("peso","Confira o peso em kg para calcular a dose."));
   /* Ações: o que se faz na unidade (linha para a conduta) e o que vai para casa (receita). */
   const acoes = el("div", "acoes2");
   const bloco = titulo => { const b = el("div", "bloco"); b.appendChild(el("div", "rot", titulo)); acoes.appendChild(b); return b; };
@@ -12515,7 +12613,7 @@ function cartao(m0, w, i, pesoOk) {
       selecionarPerfil("adu"); incluirDoCartao(bc,l,origemPlano(m,"adu",apSel[k]||0,l));
     };
     b.append(bc,nota);
-    if (crianca) b.appendChild(el("span", "tag danger", crianca + ". Inclusão de adulto bloqueada."));
+    if (crianca && !(pedeIdade&&crianca.startsWith("informe a idade"))) b.appendChild(el("span", "tag danger", crianca + ". Inclusão de adulto bloqueada."));
     if (!crianca && !m.enox && !m.ccp && !m.regCorrecao && !m.cargaPendente) {
       if (wPs == null && psPorPeso(m)) b.appendChild(el("span", "tag warn", ls.length ? "Há linhas por kg: digite o peso (30 a 300 kg)" : "Digite o peso (30 a 300 kg) para gerar a linha da conduta"));
       else if (!ls.length) b.appendChild(el("span", "tag warn", "Esta apresentação não tem linha de conduta"));
@@ -12570,9 +12668,18 @@ function cartao(m0, w, i, pesoOk) {
         aviso.append(el("strong",null,"Na receita · "+fmtPeso(q.ml)+" mL ("+dose+")"),unica?" em dose única.":" por tomada, "+q.vezes+(q.vezes===1?" vez":" vezes")+" ao dia por "+q.dias+" dias.");
         b.appendChild(aviso);
       }
-      b.appendChild(botaoRx(ch,!motivo));
+      const incluir=botaoRx(ch,!motivo);
+      if(m.avisoAntesRx&&m.rx.opc?.length===1) {
+        const aviso=el("div","esquemaUnico");
+        aviso.id="avisoAntesRx";
+        if(!motivo)aviso.appendChild(el("strong",null,m.rx.opc[0][0]));
+        aviso.append(m.avisoAntesRx);
+        incluir.setAttribute("aria-describedby",aviso.id);
+        b.appendChild(aviso);
+      }
+      b.appendChild(incluir);
       if(q)b.appendChild(calculoFrascos(m,w,i,q));
-      if (motivo) b.appendChild(el("span","tag danger",motivo.charAt(0).toUpperCase()+motivo.slice(1)+". Receita bloqueada."));
+      if (motivo && !(pedeIdade&&motivo.startsWith("informe a idade"))) b.appendChild(el("span","tag danger",motivo.charAt(0).toUpperCase()+motivo.slice(1)+". Receita bloqueada."));
     } else b.appendChild(el("div", "nota", "Esta apresentação não tem receita. Escolha outra apresentação."));
     /* Outras apresentações deste item que já estão na receita. */
     if (modoApp !== "ped" && m0.aps) m0.aps.forEach((ap, k) => {
@@ -12676,11 +12783,31 @@ function reverTexto(g) {
     },"desfazerGerado"));
   }
 }
+function tituloDocumento(p){
+  if(p.atm)return CTRL_ROT.atm+" · 2 vias em papel";
+  if(p.id.startsWith("c1"))return p.titulo+" · 2 vias em papel";
+  return p.titulo;
+}
+function motivoPartes(partes){
+  if(partes.length<2)return "";
+  const motivos=[];
+  const controles=partes.filter(x=>x.id.startsWith("c1")).length;
+  if(controles&&partes.some(x=>x.atm))motivos.push("Controle especial e antimicrobiano exigem receitas distintas.");
+  if(controles>1)motivos.push("O aplicativo agrupa até 3 substâncias controladas por receita.");
+  if(partes.some(x=>x.id.startsWith("b1")))motivos.push("Cada Notificação B é individual.");
+  return partes.length+" partes · "+motivos.join(" ");
+}
 function aplicarPartes(g) {
+  limparCopiaPainel();
   const p=g.manual||g.geradas;
   $("rxTexto").value=p[0]?.texto||"";
-  $("rxTexto").setAttribute("aria-label",tipoPainel()==="ficha"?"Ficha de atendimento para revisão":(p[0]?.titulo||"Receita")+" para revisão");
-  $("rxTit0").textContent=p.length>1||p[0]?.id!=="comum" ? p[0]?.titulo||"" : "";
+  const titulo=tituloDocumento(p[0]);
+  $("rxTexto").setAttribute("aria-label",tipoPainel()==="ficha"?"Ficha de atendimento para revisão":(titulo||"Receita")+" para revisão");
+  $("rxTit0").textContent=p.length>1||p[0].id!=="comum"||p[0].atm?titulo:"";
+  $("rxPartes").textContent=motivoPartes(p);
+  const copiar=$("copiarRx");
+  copiar.textContent=p.length>1?"Copiar 1 de "+p.length+": "+p[0].titulo:"Copiar";
+  copiar.dataset.rot=copiar.textContent;
   desenharPartes(p.slice(1));
   reverTexto(g);
 }
@@ -12694,10 +12821,9 @@ function mostrarVersao(tipo,assin,partes) {
   aplicarPartes(g);
 }
 $("painel").addEventListener("input",ev=>{
-  if (ev.target.tagName!=="TEXTAREA")return;
+  if (ev.target.tagName!=="TEXTAREA"||ev.target.readOnly)return;
+  limparCopiaPainel();
   guardarPainel();
-  const b=ev.target===$("rxTexto") ? $("copiarRx") : ev.target.parentElement.querySelector("button");
-  if (b?.dataset.rot) b.textContent=b.dataset.rot;
   validarSaidas();
 });
 const selItem = {};        // modo -> identificador do item aberto no detalhe
@@ -12763,7 +12889,7 @@ function render() {
   if ($("peso").value.trim() && w == null) alertas.appendChild(el("div", "alert danger", "Peso inválido: digite só o número, com até duas casas (ex.: 12,5)."));
   if (w != null && w > (modoApp === "ped" ? 150 : 300)) alertas.appendChild(el("div", "alert danger", "Peso acima de " + (modoApp === "ped" ? 150 : 300) + " kg: confira o valor digitado."));
   if (modoApp === "ped" && w != null && w < 3) alertas.appendChild(el("div", "alert danger", "Peso < 3 kg: provável neonato ou prematuro — esta calculadora não se aplica."));
-  if (modoApp === "ped" && e.idadeRuim) alertas.appendChild(el("div", "alert danger", "Idade inválida: digite só o número (ex.: 2 ou 1,5) e escolha anos ou meses."));
+  if (e.idadeRuim) alertas.appendChild(el("div", "alert danger", "Idade inválida: digite só o número (ex.: 2 ou 1,5) e escolha anos ou meses."));
   if (modoApp === "ped" && i === 0) alertas.appendChild(el("div", "alert danger", "Idade 0: se for recém-nascido (menos de 1 mês), esta calculadora não se aplica." + ($("idadeUn").value === "a" ? " Para lactente, informe a idade em meses." : "")));
   if (modoApp === "ped" && i != null && i >= 216) alertas.appendChild(el("div", "alert danger", "Idade igual ou acima de 18 anos. Confira o valor e a unidade. Para adulto, use a aba Adulto."));
   else if (modoApp === "ped" && i != null && i < 1) alertas.appendChild(el("div", "alert danger", "Neonato: doses e intervalos são diferentes — esta calculadora não se aplica."));
@@ -12923,7 +13049,7 @@ function render() {
   const n = contaSel();
   document.body.className = (ped ? "ped " : "adulto ") + (n ? "temrx " : "") + (q || soCategorias ? "semchips " : "");
   pintaAbaRx();
-  $("painelTitulo").textContent = "Receita";
+  $("painelTitulo").textContent = n>1 ? "Receita · "+n+" itens selecionados" : "Receita";
   $("rxTexto").placeholder = "Marque “+ Receita” nos medicamentos de uso domiciliar. O texto aparece aqui, pronto para copiar.";
   $("abrirRx").textContent = "Ver receita (" + n + ")";
   /* A faixa de peso que vale para a receita é a do tipo dos itens marcados, não a da aba aberta. */
@@ -12936,14 +13062,12 @@ function render() {
   /* O texto só é refeito quando o que foi gerado muda (itens, peso, idade): buscar ou abrir outro medicamento não apaga o que o médico editou. */
   const assin = "rx|" + [w,i,perfilAtivo].join("|") + "|" + JSON.stringify(partes);
   mostrarVersao("rx",assin,partes);
-  const comIdade = i != null && (ped || MEDS.some(m => selecionados[m.nome]));   // a idade só importa para itens pediátricos
+  const comIdade = i != null;
   const rxAduCrianca = pesoCrianca() && Object.keys(selecionados).some(ehChaveAdulto);   // itens de adulto marcados antes de o peso virar de criança
   delete $("rxInfo").dataset.travado; $("rxInfo").className = rxAduCrianca || rxFora ? "alert danger" : "";
   $("rxInfo").textContent = (rxFora ? "ATENÇÃO: peso fora da faixa (" + fmtPeso(w) + " kg): as doses por peso não foram calculadas. " : "") + (rxAduCrianca ? "ATENÇÃO: a receita tem itens de ADULTO e o peso digitado é de criança (" + fmtPeso(w) + " kg). Tire esses itens ou corrija o peso. " : "") + (n ? (rxFora ? "Receita" : "Calculada") + " para " + (w ? fmtPeso(w) + " kg" : "peso não informado") + (comIdade ? ", " + idadeTxt(i) : "") +
     ". Revise doses, duração e quantidades. As edições ficam nesta sessão."
     : "Nenhum item marcado.");
-  $("rxPartes").textContent = partes.length > 1 ? "Receita em " + partes.length + " partes, uma para cada receituário: " + partes.map(x => x.titulo).join(" · ") + "." : "";
-  $("copiarRx").textContent = partes.length > 1 ? "Copiar 1 de " + partes.length + ": " + partes[0].titulo : "Copiar";
   validarSaidas();
 }
 
@@ -12965,23 +13089,53 @@ $("limparRx").onclick = () => {
   frascosConfirmados.clear();
   Object.keys(selecionados).forEach(k => { delete selecionados[k]; }); render();
 };
-/* Copia o texto de uma caixa e confirma no próprio botão. */
+/* Uma recusa tardia nunca deve selecionar ou copiar outra parte sobre a última solicitação. */
+let sequenciaCopia=0;
+function limparCopiaPainel(){
+  sequenciaCopia++;
+  $("conjuntoManual")?.remove();
+  for(const b of document.querySelectorAll("#copiarRx,#rxExtras button,#copiarConjunto")){
+    if(b.dataset.rot)b.textContent=b.dataset.rot;
+  }
+}
+/* Usar o texto revisado de cada campo. Os títulos identificam documentos distintos
+   no prontuário e ficam fora do conteúdo copiado individualmente. */
+function textoConjunto(){
+  const g=painelGuardado.rx, caixas=caixasTexto();
+  if(tipoPainel()!=="rx"||modoApp==="esc"||!g||versaoPendente(g)||caixas.length<2||
+     caixas.length!==g.geradas.length||caixas.some(t=>!t.value.trim()))return "";
+  return "RESUMO PARA O PRONTUÁRIO · EMITIR EM DOCUMENTOS DISTINTOS\n\n"+
+    caixas.map((t,k)=>{
+      const p=g.geradas[k],titulo=p.atm?CTRL_ROT.atm:p.titulo;
+      return titulo.toLocaleUpperCase("pt-BR")+"\n"+t.value;
+    }).join("\n\n\n");
+}
+$("copiarConjunto").onclick=()=>copiarDe(null,$("copiarConjunto"));
 async function copiarDe(t,botao) {
-  const painel=$("painel").contains(botao);
+  const painel=$("painel").contains(botao),conjunto=botao===$("copiarConjunto");
   if(painel) { guardarPainel(); validarSaidas(); }
-  if(botao.disabled||!t.value.trim())return false;
+  const ler=()=>conjunto?textoConjunto():t.value;
+  if(botao.disabled||!ler().trim())return false;
+  limparCopiaPainel();
+  const tentativa=sequenciaCopia;
   const rot=/^Copiad|manual/i.test(botao.textContent) ? botao.dataset.rot || "Copiar" : botao.textContent;
   botao.dataset.rot=rot;
-  const caso=atendimento, texto=t.value, versao=painelAssin;
-  const atual=()=>botao.isConnected && t.isConnected && !botao.disabled && caso===atendimento && texto===t.value && (!painel||painelAssin===versao);
+  const caso=atendimento, texto=ler(), versao=painelAssin;
+  const atual=()=>tentativa===sequenciaCopia && botao.isConnected && (conjunto||t.isConnected) && !botao.disabled && caso===atendimento && texto===ler() && (!painel||painelAssin===versao);
   let sucesso=false;
   try {
     if (navigator.clipboard?.writeText) { await navigator.clipboard.writeText(texto); sucesso=true; }
   } catch (_) { /* tentar a seleção abaixo */ }
   if (!atual()) return false;
   if (!sucesso) {
+    if(conjunto){
+      t=el("textarea");t.id="conjuntoManual";t.readOnly=true;t.autocomplete="off";t.spellcheck=false;
+      t.setAttribute("aria-label","Resumo selecionado para cópia manual no prontuário");
+      t.value=texto;botao.after(t);
+    }
     t.focus(); t.select();
     try { sucesso=document.execCommand("copy")===true; } catch (_) {}
+    if(conjunto&&sucesso){t.remove();botao.focus({preventScroll:true});}
   }
   if (atual()) {
     if(sucesso&&painel&&modoApp==="ficha"&&texto===textoFicha()){
@@ -12998,11 +13152,15 @@ function desenharPartes(extras) {
   const box = $("rxExtras"); box.textContent = "";
   $("painel").className = ($("painel").className.replace(/\s*multi/g, "") + (extras.length ? " multi" : "")).trim();
   const linhas = t => t.split("\n").reduce((n, l) => n + Math.max(1, Math.ceil(l.length / 38)), 1);   // conta também as quebras de linhas longas
-  $("rxTexto").rows = extras.length ? Math.max(4, Math.min(8, linhas($("rxTexto").value))) : 2;   // primeira caixa baixa: a parte seguinte fica à vista
+  // Dar espaço ao texto unificado no celular e manter a próxima parte à vista quando houver outra.
+  const altura=linhas($("rxTexto").value);
+  $("rxTexto").rows = extras.length ? Math.max(4,Math.min(8,altura)) :
+    tipoPainel()==="rx" && contaSel()>1 ? Math.min(28,altura+3) : 2;
   extras.forEach((p, k) => {
     const d = el("div", "rxParte"), t = el("textarea"), b = el("button", "btn solid", "Copiar " + (k + 2) + " de " + (extras.length + 1) + ": " + p.titulo);
-    t.setAttribute("aria-label",p.titulo+" para revisão · parte "+(k+2));t.autocomplete="off";
-    d.appendChild(el("div", "rxTit", p.titulo)); t.value = p.texto; t.rows = Math.max(3, Math.min(8, linhas(p.texto))); t.spellcheck = false;
+    const titulo=tituloDocumento(p);
+    t.setAttribute("aria-label",titulo+" para revisão · parte "+(k+2));t.autocomplete="off";
+    d.appendChild(el("div", "rxTit", titulo)); t.value = p.texto; t.rows = Math.max(3, Math.min(8, linhas(p.texto))); t.spellcheck = false;
     b.type = "button"; b.onclick = () => copiarDe(t, b);
     d.appendChild(t); d.appendChild(b); box.appendChild(d);
   });
@@ -13030,6 +13188,9 @@ function limparPaciente() {
   retornoConsulta=null;encerrarCorrecao();navegacaoLocal.clear();cancelarBuscaPendente();
   document.querySelectorAll("dialog.caso").forEach(d=>d.remove());
   perfilAtivo=""; travasRx=[]; $("perfilCaso").open=false;
+  limparCopiaPainel();
+  $("copiarConjunto").hidden=$("copiarConjunto").disabled=true;
+  $("copiarConjunto").title="";
   for(const id of ["rxInfo","rxPartes","rxTit0","revisaoRapida"]) $(id).replaceChildren();
   $("rxInfo").className="";delete $("rxInfo").dataset.travado;
   $("copiarRx").textContent="Copiar"; $("copiarRx").title="";delete $("copiarRx").dataset.rot;
@@ -13402,6 +13563,7 @@ function cartaoEscala(e) {
   return card;
 }
 function renderEscalas() {
+  limparCopiaPainel();
   document.body.className = "adulto escalas";
   const lista = $("lista"), q = semAcento($("busca").value.trim());
   const rolAnt = listaNova || !$("rol") ? 0 : $("rol").scrollTop;
@@ -13577,7 +13739,7 @@ gravaNav(estadoNav());
             <summary>Primeira consulta, passo a passo</summary>
             <ol>
               <li>Escolha <b>Pediatria</b> ou <b>Adulto</b>. No celular, as abas ficam na barra inferior.</li>
-              <li>Informe o peso em <b>kg</b>. Confira idade e unidade no perfil do atendimento.</li>
+              <li>No topo, confira o peso em <b>kg</b>, a idade e a unidade (<b>anos</b> ou <b>meses</b>).</li>
               <li>Busque o medicamento, abra o cartão e selecione a apresentação disponível. Leia as indicações, restrições e fontes.</li>
               <li>Revise o plano na <b>Ficha</b> ou os itens da <b>Receita</b> antes de copiar.</li>
             </ol>
@@ -13585,7 +13747,8 @@ gravaNav(estadoNav());
           </details>
           <details>
             <summary>Onde informar peso, idade e perfil?</summary>
-            <p>Em Pediatria, preencha o peso em kg e escolha <b>anos</b> ou <b>meses</b> ao lado da idade. Confira a unidade antes de ler o resultado. Em Adulto, após informar o peso, toque na faixa do atendimento para conferir o perfil e a idade.</p>
+            <p>Em <b>Adulto</b>, <b>Pediatria</b> e <b>Ficha</b>, os campos <b>Peso (kg)</b> e <b>Idade</b> ficam no topo. Você pode informar a idade mesmo sem o peso. Escolha <b>anos</b> ou <b>meses</b> ao lado do valor.</p>
+            <p>Se começar pela Ficha, toque em <b>Escolher perfil</b>. Quando aparecer <b>Informar idade</b> ou <b>Informar peso</b>, toque no botão e digite o valor. A busca permanece aberta. Na ciclobenzaprina, a idade permite verificar se o esquema automático se aplica.</p>
             <p>Alguns limites dependem da idade. Para menores de 1 mês, a ferramenta não gera condutas nem receitas.</p>
           </details>
           <details>
@@ -13604,8 +13767,15 @@ gravaNav(estadoNav());
             <p>As ações variam conforme o cartão e o contexto. Alguns itens só admitem consulta. Se houver um bloqueio, leia a justificativa e confira os dados do caso.</p>
           </details>
           <details>
+            <summary>Quando os medicamentos saem na mesma receita?</summary>
+            <p>Use <b>+ Receita</b> em cada cartão. O aplicativo reúne os itens compatíveis e numera os medicamentos por via de uso. Por exemplo, se você selecionar tramadol oral em cápsula de 50 mg, dipirona e ibuprofeno, verá os três no mesmo texto, identificado na tela como <b>Controle especial</b>.</p>
+            <p>Um antimicrobiano sujeito a retenção pode acompanhar os itens comuns. Se houver também controle especial, o aplicativo separa os dois documentos. Cada <b>Notificação B</b> fica em uma parte própria.</p>
+            <p>Para preencher o receituário, copie o texto de cada documento. Para registrar todos os itens no prontuário, toque em <b>Copiar conjunto</b> quando houver mais de uma parte. O resumo identifica os documentos que precisam ser emitidos separadamente.</p>
+            <p>Confira o formulário, as quantidades e os requisitos do serviço. O aplicativo prepara texto para revisão. A emissão e a assinatura cabem ao prescritor.</p>
+          </details>
+          <details>
             <summary>Como revisar a Ficha e copiar o texto?</summary>
-            <p>Na <b>Ficha</b>, confira o perfil, as alergias e o plano. Resolva as pendências e revise o texto gerado, inclusive suas edições. Na Receita, confira cada parte separadamente.</p>
+            <p>Na <b>Ficha</b>, confira o perfil, as alergias e o plano. Resolva as pendências e revise o texto gerado, inclusive suas edições. Na <b>Receita</b>, confira os itens e o tipo de receituário indicado acima do texto.</p>
             <p>Use <b>Copiar</b> e confira o texto no prontuário correto. Finalize o registro antes de usar Novo, fechar a aba ou atualizar a página.</p>
           </details>
           <details>
@@ -13999,13 +14169,13 @@ gravaNav(estadoNav());
       };
       const valores = linha();
       function atualizar() {
-        valores.replaceChildren(campo("Peso",ped?"20 kg":"70 kg"),campo(ped?"Idade":"Idade no perfil",ped?"6 anos":"42 anos"));
+        valores.replaceChildren(campo("Peso",ped?"20 kg":"70 kg"),campo("Idade",ped?"6 anos":"42 anos"));
       }
       atualizar();
       botao("preencher","Preencher exemplo",()=>{
         preenchido = true;
         atualizar();
-        resposta.textContent = ped ? "6 anos. Se a idade estiver em meses, troque a unidade no seletor ao lado do valor." : "Toque na faixa do atendimento para informar ou corrigir a idade no modo Adulto.";
+        resposta.textContent = ped ? "6 anos. Se a idade estiver em meses, troque a unidade no seletor ao lado do valor." : "42 anos. Em Adulto e na Ficha, a idade fica ao lado do peso no topo. O botão Informar idade leva direto ao campo.";
       });
     }
     function busca() {
@@ -14043,7 +14213,7 @@ gravaNav(estadoNav());
         destino = id;
         revisou = false;
         escolher(destino);
-        resposta.textContent = id==="conduta" ? "A conduta entra no plano da Ficha, para revisão no atendimento." : "A receita reúne os itens de uso domiciliar para revisão antes da alta.";
+        resposta.textContent = id==="conduta" ? "A conduta entra no plano da Ficha, para revisão no atendimento." : "A receita reúne itens de uso domiciliar compatíveis. Para registrar vários documentos no prontuário, use Copiar conjunto.";
       };
       botao("conduta","+ Conduta",()=>selecionarDestino("conduta"),destino==="conduta");
       botao("receita","+ Receita",()=>selecionarDestino("receita"),destino==="receita");

@@ -115,6 +115,7 @@ for(const [w,h,cor,perfil] of [[320,568,"light","ped"],[390,740,"dark","adu"],[1
     if (cor==="dark" && perfil==="adu") igual(corAtiva,"rgb(143, 176, 255)","código visual de Adulto");
     await proximo(2);await acao("preencher");
     ok((await p.innerText("#exemplo")).includes(perfil==="ped"?"20 kg":"70 kg"),"perfil escolhido");
+    if(perfil==="adu")ok(/42 anos/.test(await p.innerText("#exemplo"))&&!/idade no perfil|faixa do atendimento/i.test(await p.innerText("#central")),"dados visíveis em Adulto");
     await proximo(3);await acao("buscar");
     ok(/Dipirona/.test(await p.innerText("#exemplo")),"resultado da busca");
     await p.click("#voltarTutorial");await conferir(2);
@@ -280,6 +281,10 @@ for(const [w,h,cor] of [[320,568,"light"],[430,865,"dark"],[1366,800,"light"]]){
     ok(qtd>=8,"poucos tópicos");
     await dimensoes(p,igual);
     const filtro=p.locator("#buscarAjuda");
+    await filtro.fill("Tramadol");
+    ok(/controle especial/i.test(await p.innerText("#topicosAjuda"))&&/copiar conjunto/i.test(await p.innerText("#topicosAjuda")),"receita e exceções");
+    await filtro.fill("Informar idade");
+    ok(/topo/i.test(await p.innerText("#topicosAjuda"))&&!/após informar o peso/.test(texto),"idade acessível sem peso");
     await filtro.fill("DILUICAO");
     ok(await p.locator("#limparAjuda").evaluate(b=>{
       const r=document.createRange();r.selectNodeContents(b);return r.getClientRects().length===1;

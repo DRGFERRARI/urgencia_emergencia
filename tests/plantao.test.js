@@ -113,10 +113,12 @@ caso("perfil","todas as partes inclusive receituários de controle",async({p,ok,
   await abrir("Carbamazepina","ped");
   ok(await botao("+ Receita").isDisabled()&&/0,75 mL|1,25 mL/.test(await p.textContent("#det .medidaOral")),"confirmar graduação antes de prescrever");
   await p.locator("#det .medidaOral input").check();await botao("+ Receita").click();
-  ok(await p.locator("#rxExtras button").count()>=1,"faltou controle especial");
+  ok(!await p.locator("#rxExtras button").count()&&/Controle especial/.test(await p.textContent("#rxTit0")),"receita única de controle especial");
+  await abrir("Tobramicina colírio","ped");await botao("+ Receita").click();
+  ok(await p.locator("#rxExtras button").count()===1&&await p.isEnabled("#copiarConjunto"),"faltou controle separado do antimicrobiano");
   for(const v of ["0","1 4","","216"]){
     await p.fill("#idade",v);
-    ok(!await p.locator("#copiarRx:enabled,#rxExtras button:enabled").count(),"cópia com idade "+v);
+    ok(!await p.locator("#copiarRx:enabled,#rxExtras button:enabled,#copiarConjunto:enabled").count(),"cópia com idade "+v);
   }
 });
 
@@ -298,9 +300,12 @@ caso("ficha","edita controle especial, muda a origem, descarta e desfaz",async({
   await abrir("Carbamazepina","ped");
   ok(await botao("+ Receita").isDisabled()&&/0,75 mL|1,25 mL/.test(await p.textContent("#det .medidaOral")),"confirmar graduação antes de prescrever");
   await p.locator("#det .medidaOral input").check();await botao("+ Receita").click();
-  const extra=p.locator("#rxExtras textarea").first();await extra.fill("NOTA DE TESTE");
+  await abrir("Tobramicina colírio","ped");await botao("+ Receita").click();
+  const extra=p.locator("#rxExtras textarea").first();
+  ok(/Carbamazepina/.test(await extra.inputValue()),"parte de controle especial");
+  await extra.fill("NOTA DE TESTE");
   await p.fill("#peso","4,5"); await ficha();await p.click("#modoPed");
-  ok(await extra.inputValue()==="NOTA DE TESTE" && !await p.locator("#rxExtras button:enabled").count(),"controle perdido");
+  ok(await extra.inputValue()==="NOTA DE TESTE" && !await p.locator("#rxExtras button:enabled,#copiarConjunto:enabled").count(),"controle perdido");
   await p.click("#aceitarGerado"); ok(await p.isDisabled("#copiarRx"),"aceitou restrição");
   await p.click("#desfazerGerado");ok(await extra.inputValue()==="NOTA DE TESTE","perdeu versão");
   await p.evaluate(()=>limparPaciente());ok(!await p.locator("#rxExtras textarea").count()&&!await p.inputValue("#rxTexto"),"Novo manteve edição");
@@ -747,7 +752,9 @@ caso("revisao2","troca de aba e Novo apagam títulos e partes antigas",async({p,
     await abrir("Carbamazepina","ped");
   ok(await botao("+ Receita").isDisabled()&&/0,75 mL|1,25 mL/.test(await p.textContent("#det .medidaOral")),"confirmar graduação antes de prescrever");
   await p.locator("#det .medidaOral input").check();await botao("+ Receita").click();
-    ok(/2 partes/.test(await p.textContent("#rxPartes")),"sem aviso inicial");
+    ok(/Controle especial/.test(await p.textContent("#rxTit0"))&&/Dipirona[\s\S]*Carbamazepina/.test(await p.inputValue("#rxTexto"))&&!await p.locator("#rxExtras textarea").count(),"itens compatíveis em receita única");
+    await abrir("Tobramicina colírio","ped");await botao("+ Receita").click();
+    ok(/2 partes.*antimicrobiano/i.test(await p.textContent("#rxPartes"))&&/Carbamazepina/.test(await p.inputValue("#rxExtras textarea")),"sem aviso inicial");
     if(modo==="ficha"){
       await ficha();ok(!(await p.textContent("#rxPartes")),"aviso da receita na ficha");
     } else await p.click("#modoEsc");
@@ -1096,9 +1103,13 @@ caso("consultaPed","quem começa pela Ficha escolhe o perfil, sem inferir idade 
   await p.fill("#anosCaso","3");
   ok(/3 anos/.test(await p.innerText("#f-res"))&&await p.locator("#f-res a.consultaPed").count()===1,"perfil não refletido na busca");
   await p.fill("#anosCaso","30");
-  ok(await p.locator("#f-res a.irPerfil").isVisible()&&!await p.locator("#f-res button").count(),"perfil incompatível sem correção");
+  ok(await p.locator("#f-res a.irPerfil").isVisible()&&await p.isVisible('#f-res a[aria-controls="idade"]')&&!await p.locator("#f-res button").count(),"perfil incompatível sem correção");
+  await p.click('#f-res [aria-controls="idade"]');
+  ok(await p.evaluate(()=>document.activeElement===$("idade")&&perfilAtivo==="ped"),"atalho da idade trocou o perfil");
   await p.selectOption("#perfil","adu");await p.fill("#f-busca-med","dipirona");
-  ok(await p.locator("#f-res a.irPerfil").isVisible()&&/abaixo de 30 kg/.test(await p.innerText("#f-res"))&&!await p.locator("#f-res button").count(),"peso incompatível");
+  ok(await p.locator("#f-res a.irPerfil").isVisible()&&/abaixo de 30 kg/.test(await p.innerText("#f-res"))&&await p.isVisible('#f-res a[aria-controls="peso"]')&&!await p.locator("#f-res button").count(),"peso incompatível");
+  await p.click('#f-res [aria-controls="peso"]');
+  ok(await p.evaluate(()=>document.activeElement===$("peso")&&perfilAtivo==="adu"),"atalho de peso trocou o perfil");
 },390);
 
 caso("cad","potássio para iniciar e para reavaliar a infusão no celular",async({p,ok,abrir,botao,ficha})=>{
