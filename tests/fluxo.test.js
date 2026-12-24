@@ -147,6 +147,8 @@ for(const largura of [320,390,1366]){
     const ts=await textos(p);
     ok(ts.length===1,"três itens compatíveis terminaram em "+ts.length+" documentos");
     const t=ts[0];
+    if(largura<980)ok(await p.locator("#rxTexto").evaluate(el=>el.clientHeight>innerHeight*0.42),"pouco espaço para revisar a receita unificada");
+    ok(/3 itens/i.test(await p.innerText("#painelTitulo")),"não mostra quantos itens foram selecionados");
     ok(/^USO ORAL\n\n1\) Dipirona 1 g[\s\S]*\n\n2\) Ibuprofeno 600 mg[\s\S]*\n\n3\) Cloridrato de tramadol 50 mg/.test(t),"numeração ou apresentação");
     ok(t.match(/USO ORAL/g).length===1&&t.match(/^\d+\) /gm).length===3,"não repetir via ou itens");
     ok(/controle especial/i.test(await p.textContent("#rxTit0"))&&/2 vias/i.test(await p.innerText("#painel")),"sinalizar o documento no painel");
@@ -225,6 +227,71 @@ caso("receita","conferir todos os modelos com retenção em ambos os catálogos"
   ok(!erros.length,"classificação da apresentação "+JSON.stringify(erros.slice(0,4)));
   ok(JSON.stringify(receitas)===JSON.stringify({A:303,P:156,T:13}),"cobertura de modelos "+JSON.stringify(receitas));
   ok(JSON.stringify(total)===JSON.stringify({A:43,P:48,T:2}),"antimicrobianos por grupo "+JSON.stringify(total));
+});
+
+const dois=["Amoxicilina|0","Dipirona oral|0","Tramadol oral|0"];
+for(const largura of [320,390,1366]){
+  caso("copia","conjunto para prontuário e cópia individual",largura,async p=>{
+    await marcar(p,dois);await painel(p);
+    const botao=p.locator("#copiarConjunto");
+    ok(await botao.isVisible()&&await botao.isEnabled(),"falta cópia do conjunto");
+    const partes=await textos(p);
+    for(const [i,t] of partes.entries()){
+      const campo=i?"#rxExtras textarea":"#rxTexto";
+      await p.fill(campo,t+"\nTeste manual "+(i+1));
+    }
+    await botao.click();
+    const [t]=await copias(p), [a,b]=await textos(p);
+    ok(/PRONTUÁRIO/i.test(t)&&/DISTINTOS|SEPARADOS/i.test(t)&&/antimicrobiano/i.test(t)&&/controle especial/i.test(t),"identificação do resumo");
+    ok(t.includes(a)&&t.includes(b)&&t.match(/Teste manual/g)?.length===2,"resumo diverge das edições");
+    ok(/Copiado/.test(await botao.innerText()),"não confirmou cópia atual");
+    await p.click("#rxExtras .btn");
+    ok((await copias(p))[1]===b,"a cópia individual passou a levar cabeçalhos");
+    await p.fill("#rxTexto","");
+    ok(await botao.isDisabled()&&!/Copiado/.test(await botao.innerText()),"resumo parcial ou confirmação expirada");
+    await p.fill("#rxTexto",a);ok(await botao.isEnabled(),"restauração de item");
+    if(largura<980)await p.click("#fecharRx");
+    await p.fill("#idade","45");await painel(p);
+    ok(await botao.isDisabled()&&await p.isDisabled("#copiarRx")&&await p.isDisabled("#rxExtras .btn"),"revisão desatualizada");
+    await p.click("#aceitarGerado");
+    ok(await botao.isEnabled()&&!(await textos(p)).join("").includes("Teste manual"),"nada de edições antigas no resumo novo");
+    if(largura<980)await p.click("#fecharRx");
+    await p.click("#modoFicha");
+    ok(!await botao.isVisible(),"prontuário recebeu botão extra");
+    await novo(p);
+    ok(!await botao.isVisible()&&!(await textos(p)).join("").trim(),"Novo deixou texto");
+  });
+}
+caso("copia","bloqueios, manual e Novo",1366,async p=>{
+  const btn=p.locator("#copiarConjunto");
+  await marcar(p,["Tramadol oral|0","Clonazepam|0"]);
+  ok(await btn.count()===1&&await btn.isDisabled(),"interação deve impedir cópia conjunta");
+  await marcar(p,["Diazepam oral","Dipirona oral|0"]);
+  await btn.click();
+  ok(/notificação b/i.test((await copias(p))[0]),"notificação B sem identificação");
+  await p.evaluate(()=>navigator.clipboard.writeText=async()=>{throw new Error("recusado");});
+  await btn.click();
+  const r=p.locator("#conjuntoManual");
+  ok(await r.isVisible()&&/manualmente/.test(await btn.textContent()),"falha de permissão sem recuperação");
+  ok(await r.evaluate(t=>t.readOnly&&t.selectionStart===0&&t.selectionEnd===t.value.length)&&await r.inputValue()===(await copias(p))[0],"texto manual incorreto ou não selecionado");
+  await p.fill("#rxExtras textarea","Teste editado");
+  ok(!await r.count(),"sobrou cópia obsoleta");
+  await btn.click();ok((await r.inputValue()).includes("Teste editado"),"seleção manual anterior à edição");
+  await novo(p);
+  ok(!await r.count()&&!await btn.isVisible()&&!JSON.stringify(await p.evaluate(()=>[localStorage,sessionStorage,history.state])).includes("Teste editado"),"Novo preservou dados do caso");
+});
+caso("copia","resposta lenta ao copiar",1366,async p=>{
+  await marcar(p,dois);
+  const btn=p.locator("#copiarConjunto");
+  ok(await btn.isVisible(),"sem cópia");
+  for(const troca of [false,true]){
+    await p.evaluate(()=>navigator.clipboard.writeText=()=>new Promise((resolve,reject)=>{window.fim={resolve,reject};}));
+    await btn.click();
+    if(troca)await novo(p);
+    else await p.fill("#rxTexto",(await p.inputValue("#rxTexto"))+"\nEdição durante a cópia.");
+    await p.evaluate(falha=>falha?window.fim.reject():window.fim.resolve(),troca);
+    ok(!await p.locator("#conjuntoManual").count()&&!/Copiado|manualmente/.test(await btn.textContent()),"confirmação ou seleção atrasada");
+  }
 });
 
 rodar().catch(e=>{console.error(e.message);process.exitCode=1;});

@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#141618">
 <meta name="robots" content="noindex">
 <meta name="referrer" content="no-referrer">
-<meta name="version" content="2026.12.23-r3">
+<meta name="version" content="2026.12.24-r1">
 <title>Dose e Conduta</title>
 <meta name="application-name" content="Dose e Conduta">
 <meta property="og:type" content="website">
@@ -668,6 +668,9 @@ dialog.caso :is(.alert,.caixa){margin:10px 0;display:flex}
 #painel .alert.danger{color:var(--text);background:var(--card-2);border-left:5px solid var(--perigo);padding:9px;overflow-wrap:anywhere}
 #painel .folha>*:not(textarea){flex-shrink:0}
 #painel #rxTexto{min-height:130px}
+@media(max-width:380px){#painel #painelTitulo{font-size:18px;letter-spacing:.02em}}
+#copiarConjunto{margin-bottom:8px;min-height:44px;padding:8px;font:700 16px/1.2 var(--fc);white-space:normal}
+#conjuntoManual{margin-bottom:8px;min-height:130px}
 .copiaManual{min-height:7em}
 
 #rxInfo .btn{margin-top:6px;min-height:36px;display:block;white-space:normal}
@@ -997,7 +1000,7 @@ html[data-tema="claro"] #exemplo[data-perfil="ped"]{--accent:#00704c;--accent-so
 
 <div class="layout">
   <main>
-    <div id="avisoOffline" role="status" hidden>Versão local 2026.12.23-r3 · catálogo de 23/12/2026. Esta cópia não recebe atualizações. <a href="https://doseeconduta.com.br/" target="_blank" rel="noopener noreferrer">Conferir versão publicada</a></div>
+    <div id="avisoOffline" role="status" hidden>Versão local 2026.12.24-r1 · catálogo de 23/12/2026. Esta cópia não recebe atualizações. <a href="https://doseeconduta.com.br/" target="_blank" rel="noopener noreferrer">Conferir versão publicada</a></div>
     <section id="boasVindas" aria-labelledby="tituloBoasVindas" hidden>
       <div>
         <h2 id="tituloBoasVindas">Bem-vindo ao Dose e Conduta</h2>
@@ -1036,7 +1039,7 @@ html[data-tema="claro"] #exemplo[data-perfil="ped"]{--accent:#00704c;--accent-so
     <div id="lista"></div>
     <footer>
       <button class="btn" id="temaM" type="button" style="display:block;margin:0 0 12px;min-height:44px">Trocar tema claro/escuro</button>
-      <strong>Dose e Conduta</strong> · versão 2026.12.23-r3 · Catálogo de medicamentos · 23/12/2026.
+      <strong>Dose e Conduta</strong> · versão 2026.12.24-r1 · Catálogo de medicamentos · 23/12/2026.
       Ferramenta de apoio para médicos. Não substitui bula, protocolo institucional nem julgamento clínico.
       Na seção de adulto, confira sempre a diluição realmente preparada: a vazão calculada só vale para o preparo indicado no cartão.
       Confira sempre a concentração do frasco ou da ampola em mãos, a indicação, a função renal e hepática e alergias.
@@ -1044,7 +1047,7 @@ html[data-tema="claro"] #exemplo[data-perfil="ped"]{--accent:#00704c;--accent-so
       Os 510 cartões de medicamentos passaram por revisão documental assistida por IA. Confira fontes, divergências e restrições no cartão. A revisão não equivale à validação clínica independente. Consulte o <a href="https://github.com/DRGFERRARI/urgencia_emergencia/blob/main/REVISAO.md" target="_blank" rel="noopener">registro de revisões</a>.
       Achou um erro ou tem uma sugestão? Escreva para <a id="contato" href="mailto:gaferrari2707@icloud.com?subject=Dose%20e%20Conduta%3A%20erro%20ou%20sugest%C3%A3o">gaferrari2707@icloud.com</a>, dizendo o medicamento ou a escala, o peso e a idade usados e o que apareceu.
       <div id="copiaLocal">
-        <a class="btn" id="baixarOffline" href="./index.html" download="Dose e Conduta - 2026.12.23-r3.html">Baixar para consulta offline</a>
+        <a class="btn" id="baixarOffline" href="./index.html" download="Dose e Conduta - 2026.12.24-r1.html">Baixar para consulta offline</a>
         O arquivo contém o aplicativo sem os dados do atendimento. Substitua a cópia quando a versão publicada mudar.
       </div>
     </footer>
@@ -1056,6 +1059,7 @@ html[data-tema="claro"] #exemplo[data-perfil="ped"]{--accent:#00704c;--accent-so
       <div id="revisaoRapida" hidden></div>
       <div id="mudancaTexto" hidden></div>
       <div id="rxPartes" role="status"></div>
+      <button class="btn" id="copiarConjunto" type="button" hidden disabled aria-describedby="rxPartes">Copiar conjunto para o prontuário</button>
       <div class="rxTit" id="rxTit0"></div>
       <textarea id="rxTexto" autocomplete="off" spellcheck="false" placeholder="Marque “+ Receita” nos medicamentos de uso domiciliar. O texto aparece aqui, pronto para copiar."></textarea>
       <div class="acoes">
@@ -6560,6 +6564,11 @@ function validarSaidas() {
     b.disabled = !!motivo||!caixa?.value.trim();
     b.title = motivo||(!caixa?.value.trim()?"Sem texto para copiar":"");
   }
+  const conjunto=$("copiarConjunto");
+  conjunto.hidden=fichaAberta||tipoPainel()!=="rx"||caixasTexto().length<2;
+  conjunto.disabled=conjunto.hidden||!!motivo||caixasTexto().some(t=>!t.value.trim());
+  conjunto.title=conjunto.hidden?"":motivo||(conjunto.disabled?"Revise as partes sem texto.":"Copiar todos os itens identificados por documento");
+  if(conjunto.disabled)limparCopiaConjunto();
   if (!motivo && $("rxInfo").dataset.travado) {
     $("rxInfo").className=""; $("rxInfo").textContent="Revise o texto antes de copiar.";
     delete $("rxInfo").dataset.travado;
@@ -8173,18 +8182,25 @@ function resultadosPS() {
   const w=pesoAdulto(),res=buscarPS(texto,w);
   if(!res.length)return;
   if(w!=null&&res.some(r=>r.porPeso))box.appendChild(el("div","apres","Linhas por kg calculadas para "+fmt(w)+" kg."));
+  // Um único atalho por dado, mesmo quando a busca encontra várias apresentações.
+  const porIdade=res.filter(r=>idade==null&&(r.abrir?.checarIdade||r.abrir?.avaliarIdade));
+  const porPeso=res.filter(r=>r.linha===null&&!r.abrir);
   let ultimo = null;
   res.forEach(r => {
-    if (r.nome !== ultimo) { box.appendChild(el("div", "fgrupo", r.nome)); ultimo = r.nome; }
-    if (r.abrir && idade==null && (r.abrir.checarIdade||r.abrir.avaliarIdade)) {
-      box.appendChild(pedirDado("idade",motivoIdade(r.abrir))); return;
+    const grupo=porIdade.includes(r)?porIdade:porPeso.includes(r)?porPeso:null;
+    if(grupo&&r!==grupo[0])return;
+    const nome=grupo?.length>1?[...new Set(grupo.map(x=>x.item))].join(" · "):r.nome;
+    if (nome !== ultimo) { box.appendChild(el("div", "fgrupo", nome)); ultimo = nome; }
+    if(grupo){
+      const aviso=grupo===porPeso?"Para calcular por kg, informe o peso de 30 a 300 kg.":
+        grupo.length>1?"Informe a idade para conferir as apresentações.":motivoIdade(r.abrir);
+      box.appendChild(pedirDado(grupo===porPeso?"peso":"idade",aviso));return;
     }
     if (r.abrir) {
       const abrir=el("button","btn",r.rot || "Conferir indicação, idade e ClCr");
       abrir.type="button"; abrir.onclick=()=>abrirOrigem({id:chave(r.abrir),ap:r.ap||0,modo:"adu"});
       box.appendChild(abrir); return;
     }
-    if (r.linha === null) { box.appendChild(pedirDado("peso","Para calcular por kg, informe o peso de 30 a 300 kg.")); return; }
     const b = el("button", "btn", r.linha); b.type = "button"; b.title = r.nome;
     const m0=ADULTO.find(x=>x.nome===r.item), m=efetivo(m0,r.ap);
     const bloqueio=impedimento(m,false,w,idade)||alertaAlergia(m,r.linha);
@@ -12768,6 +12784,7 @@ function motivoPartes(partes){
   return partes.length+" partes · "+motivos.join(" ");
 }
 function aplicarPartes(g) {
+  limparCopiaConjunto();
   const p=g.manual||g.geradas;
   $("rxTexto").value=p[0]?.texto||"";
   const titulo=tituloDocumento(p[0]);
@@ -12790,7 +12807,8 @@ function mostrarVersao(tipo,assin,partes) {
   aplicarPartes(g);
 }
 $("painel").addEventListener("input",ev=>{
-  if (ev.target.tagName!=="TEXTAREA")return;
+  if (ev.target.tagName!=="TEXTAREA"||ev.target.readOnly)return;
+  limparCopiaConjunto();
   guardarPainel();
   const b=ev.target===$("rxTexto") ? $("copiarRx") : ev.target.parentElement.querySelector("button");
   if (b?.dataset.rot) b.textContent=b.dataset.rot;
@@ -13019,7 +13037,7 @@ function render() {
   const n = contaSel();
   document.body.className = (ped ? "ped " : "adulto ") + (n ? "temrx " : "") + (q || soCategorias ? "semchips " : "");
   pintaAbaRx();
-  $("painelTitulo").textContent = "Receita";
+  $("painelTitulo").textContent = n>1 ? "Receita · "+n+" itens selecionados" : "Receita";
   $("rxTexto").placeholder = "Marque “+ Receita” nos medicamentos de uso domiciliar. O texto aparece aqui, pronto para copiar.";
   $("abrirRx").textContent = "Ver receita (" + n + ")";
   /* A faixa de peso que vale para a receita é a do tipo dos itens marcados, não a da aba aberta. */
@@ -13059,23 +13077,47 @@ $("limparRx").onclick = () => {
   frascosConfirmados.clear();
   Object.keys(selecionados).forEach(k => { delete selecionados[k]; }); render();
 };
-/* Copia o texto de uma caixa e confirma no próprio botão. */
+function limparCopiaConjunto(){
+  $("conjuntoManual")?.remove();
+  $("copiarConjunto").textContent="Copiar conjunto para o prontuário";
+}
+/* Usar o texto revisado de cada campo. Os títulos identificam documentos distintos
+   no prontuário e ficam fora do conteúdo copiado individualmente. */
+function textoConjunto(){
+  const g=painelGuardado.rx, caixas=caixasTexto();
+  if(tipoPainel()!=="rx"||modoApp==="esc"||!g||versaoPendente(g)||caixas.length<2||
+     caixas.length!==g.geradas.length||caixas.some(t=>!t.value.trim()))return "";
+  return "RESUMO PARA O PRONTUÁRIO · EMITIR EM DOCUMENTOS DISTINTOS\n\n"+
+    caixas.map((t,k)=>{
+      const p=g.geradas[k],titulo=p.atm?CTRL_ROT.atm:p.titulo;
+      return titulo.toLocaleUpperCase("pt-BR")+"\n"+t.value;
+    }).join("\n\n\n");
+}
+$("copiarConjunto").onclick=()=>copiarDe(null,$("copiarConjunto"));
 async function copiarDe(t,botao) {
-  const painel=$("painel").contains(botao);
+  const painel=$("painel").contains(botao),conjunto=botao===$("copiarConjunto");
   if(painel) { guardarPainel(); validarSaidas(); }
-  if(botao.disabled||!t.value.trim())return false;
+  if(conjunto)limparCopiaConjunto();
+  const ler=()=>conjunto?textoConjunto():t.value;
+  if(botao.disabled||!ler().trim())return false;
   const rot=/^Copiad|manual/i.test(botao.textContent) ? botao.dataset.rot || "Copiar" : botao.textContent;
   botao.dataset.rot=rot;
-  const caso=atendimento, texto=t.value, versao=painelAssin;
-  const atual=()=>botao.isConnected && t.isConnected && !botao.disabled && caso===atendimento && texto===t.value && (!painel||painelAssin===versao);
+  const caso=atendimento, texto=ler(), versao=painelAssin;
+  const atual=()=>botao.isConnected && (conjunto||t.isConnected) && !botao.disabled && caso===atendimento && texto===ler() && (!painel||painelAssin===versao);
   let sucesso=false;
   try {
     if (navigator.clipboard?.writeText) { await navigator.clipboard.writeText(texto); sucesso=true; }
   } catch (_) { /* tentar a seleção abaixo */ }
   if (!atual()) return false;
   if (!sucesso) {
+    if(conjunto){
+      t=el("textarea");t.id="conjuntoManual";t.readOnly=true;t.autocomplete="off";t.spellcheck=false;
+      t.setAttribute("aria-label","Resumo selecionado para cópia manual no prontuário");
+      t.value=texto;botao.after(t);
+    }
     t.focus(); t.select();
     try { sucesso=document.execCommand("copy")===true; } catch (_) {}
+    if(conjunto&&sucesso){t.remove();botao.focus({preventScroll:true});}
   }
   if (atual()) {
     if(sucesso&&painel&&modoApp==="ficha"&&texto===textoFicha()){
@@ -13092,7 +13134,10 @@ function desenharPartes(extras) {
   const box = $("rxExtras"); box.textContent = "";
   $("painel").className = ($("painel").className.replace(/\s*multi/g, "") + (extras.length ? " multi" : "")).trim();
   const linhas = t => t.split("\n").reduce((n, l) => n + Math.max(1, Math.ceil(l.length / 38)), 1);   // conta também as quebras de linhas longas
-  $("rxTexto").rows = extras.length ? Math.max(4, Math.min(8, linhas($("rxTexto").value))) : 2;   // primeira caixa baixa: a parte seguinte fica à vista
+  // Dar espaço ao texto unificado no celular e manter a próxima parte à vista quando houver outra.
+  const altura=linhas($("rxTexto").value);
+  $("rxTexto").rows = extras.length ? Math.max(4,Math.min(8,altura)) :
+    tipoPainel()==="rx" && contaSel()>1 ? Math.min(28,altura+3) : 2;
   extras.forEach((p, k) => {
     const d = el("div", "rxParte"), t = el("textarea"), b = el("button", "btn solid", "Copiar " + (k + 2) + " de " + (extras.length + 1) + ": " + p.titulo);
     const titulo=tituloDocumento(p);
@@ -13125,6 +13170,9 @@ function limparPaciente() {
   retornoConsulta=null;encerrarCorrecao();navegacaoLocal.clear();cancelarBuscaPendente();
   document.querySelectorAll("dialog.caso").forEach(d=>d.remove());
   perfilAtivo=""; travasRx=[]; $("perfilCaso").open=false;
+  limparCopiaConjunto();
+  $("copiarConjunto").hidden=$("copiarConjunto").disabled=true;
+  $("copiarConjunto").title="";
   for(const id of ["rxInfo","rxPartes","rxTit0","revisaoRapida"]) $(id).replaceChildren();
   $("rxInfo").className="";delete $("rxInfo").dataset.travado;
   $("copiarRx").textContent="Copiar"; $("copiarRx").title="";delete $("copiarRx").dataset.rot;
@@ -13497,6 +13545,7 @@ function cartaoEscala(e) {
   return card;
 }
 function renderEscalas() {
+  limparCopiaConjunto();
   document.body.className = "adulto escalas";
   const lista = $("lista"), q = semAcento($("busca").value.trim());
   const rolAnt = listaNova || !$("rol") ? 0 : $("rol").scrollTop;
@@ -13672,7 +13721,7 @@ gravaNav(estadoNav());
             <summary>Primeira consulta, passo a passo</summary>
             <ol>
               <li>Escolha <b>Pediatria</b> ou <b>Adulto</b>. No celular, as abas ficam na barra inferior.</li>
-              <li>Informe o peso em <b>kg</b>. Confira idade e unidade no perfil do atendimento.</li>
+              <li>No topo, confira o peso em <b>kg</b>, a idade e a unidade (<b>anos</b> ou <b>meses</b>).</li>
               <li>Busque o medicamento, abra o cartão e selecione a apresentação disponível. Leia as indicações, restrições e fontes.</li>
               <li>Revise o plano na <b>Ficha</b> ou os itens da <b>Receita</b> antes de copiar.</li>
             </ol>
@@ -13680,7 +13729,8 @@ gravaNav(estadoNav());
           </details>
           <details>
             <summary>Onde informar peso, idade e perfil?</summary>
-            <p>Em Pediatria, preencha o peso em kg e escolha <b>anos</b> ou <b>meses</b> ao lado da idade. Confira a unidade antes de ler o resultado. Em Adulto, após informar o peso, toque na faixa do atendimento para conferir o perfil e a idade.</p>
+            <p>Em <b>Adulto</b>, <b>Pediatria</b> e <b>Ficha</b>, os campos <b>Peso (kg)</b> e <b>Idade</b> ficam no topo. Você pode informar a idade mesmo sem o peso. Escolha <b>anos</b> ou <b>meses</b> ao lado do valor.</p>
+            <p>Se começar pela Ficha, toque em <b>Escolher perfil</b>. Quando aparecer <b>Informar idade</b> ou <b>Informar peso</b>, toque no botão e digite o valor. A busca permanece aberta. Na ciclobenzaprina, a idade permite verificar se o esquema automático se aplica.</p>
             <p>Alguns limites dependem da idade. Para menores de 1 mês, a ferramenta não gera condutas nem receitas.</p>
           </details>
           <details>
@@ -13699,8 +13749,15 @@ gravaNav(estadoNav());
             <p>As ações variam conforme o cartão e o contexto. Alguns itens só admitem consulta. Se houver um bloqueio, leia a justificativa e confira os dados do caso.</p>
           </details>
           <details>
+            <summary>Quando os medicamentos saem na mesma receita?</summary>
+            <p>Use <b>+ Receita</b> em cada cartão. O aplicativo reúne os itens compatíveis e numera os medicamentos por via de uso. Por exemplo, se você selecionar tramadol oral em cápsula de 50 mg, dipirona e ibuprofeno, verá os três no mesmo texto, identificado na tela como <b>Controle especial</b>.</p>
+            <p>Um antimicrobiano sujeito a retenção pode acompanhar os itens comuns. Se houver também controle especial, o aplicativo separa os dois documentos. Cada <b>Notificação B</b> fica em uma parte própria.</p>
+            <p>Para preencher o receituário, copie o texto de cada documento. Para registrar todos os itens no prontuário, toque em <b>Copiar conjunto</b> quando houver mais de uma parte. O resumo identifica os documentos que precisam ser emitidos separadamente.</p>
+            <p>Confira o formulário, as quantidades e os requisitos do serviço. O aplicativo prepara texto para revisão. A emissão e a assinatura cabem ao prescritor.</p>
+          </details>
+          <details>
             <summary>Como revisar a Ficha e copiar o texto?</summary>
-            <p>Na <b>Ficha</b>, confira o perfil, as alergias e o plano. Resolva as pendências e revise o texto gerado, inclusive suas edições. Na Receita, confira cada parte separadamente.</p>
+            <p>Na <b>Ficha</b>, confira o perfil, as alergias e o plano. Resolva as pendências e revise o texto gerado, inclusive suas edições. Na <b>Receita</b>, confira os itens e o tipo de receituário indicado acima do texto.</p>
             <p>Use <b>Copiar</b> e confira o texto no prontuário correto. Finalize o registro antes de usar Novo, fechar a aba ou atualizar a página.</p>
           </details>
           <details>
@@ -14094,13 +14151,13 @@ gravaNav(estadoNav());
       };
       const valores = linha();
       function atualizar() {
-        valores.replaceChildren(campo("Peso",ped?"20 kg":"70 kg"),campo(ped?"Idade":"Idade no perfil",ped?"6 anos":"42 anos"));
+        valores.replaceChildren(campo("Peso",ped?"20 kg":"70 kg"),campo("Idade",ped?"6 anos":"42 anos"));
       }
       atualizar();
       botao("preencher","Preencher exemplo",()=>{
         preenchido = true;
         atualizar();
-        resposta.textContent = ped ? "6 anos. Se a idade estiver em meses, troque a unidade no seletor ao lado do valor." : "Toque na faixa do atendimento para informar ou corrigir a idade no modo Adulto.";
+        resposta.textContent = ped ? "6 anos. Se a idade estiver em meses, troque a unidade no seletor ao lado do valor." : "42 anos. Em Adulto e na Ficha, a idade fica ao lado do peso no topo. O botão Informar idade leva direto ao campo.";
       });
     }
     function busca() {
@@ -14138,7 +14195,7 @@ gravaNav(estadoNav());
         destino = id;
         revisou = false;
         escolher(destino);
-        resposta.textContent = id==="conduta" ? "A conduta entra no plano da Ficha, para revisão no atendimento." : "A receita reúne os itens de uso domiciliar para revisão antes da alta.";
+        resposta.textContent = id==="conduta" ? "A conduta entra no plano da Ficha, para revisão no atendimento." : "A receita reúne itens de uso domiciliar compatíveis. Para registrar vários documentos no prontuário, use Copiar conjunto.";
       };
       botao("conduta","+ Conduta",()=>selecionarDestino("conduta"),destino==="conduta");
       botao("receita","+ Receita",()=>selecionarDestino("receita"),destino==="receita");

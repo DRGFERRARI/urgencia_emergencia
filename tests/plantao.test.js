@@ -113,10 +113,12 @@ caso("perfil","todas as partes inclusive receituários de controle",async({p,ok,
   await abrir("Carbamazepina","ped");
   ok(await botao("+ Receita").isDisabled()&&/0,75 mL|1,25 mL/.test(await p.textContent("#det .medidaOral")),"confirmar graduação antes de prescrever");
   await p.locator("#det .medidaOral input").check();await botao("+ Receita").click();
-  ok(await p.locator("#rxExtras button").count()>=1,"faltou controle especial");
+  ok(!await p.locator("#rxExtras button").count()&&/Controle especial/.test(await p.textContent("#rxTit0")),"receita única de controle especial");
+  await abrir("Tobramicina colírio","ped");await botao("+ Receita").click();
+  ok(await p.locator("#rxExtras button").count()===1&&await p.isEnabled("#copiarConjunto"),"faltou controle separado do antimicrobiano");
   for(const v of ["0","1 4","","216"]){
     await p.fill("#idade",v);
-    ok(!await p.locator("#copiarRx:enabled,#rxExtras button:enabled").count(),"cópia com idade "+v);
+    ok(!await p.locator("#copiarRx:enabled,#rxExtras button:enabled,#copiarConjunto:enabled").count(),"cópia com idade "+v);
   }
 });
 
@@ -298,9 +300,12 @@ caso("ficha","edita controle especial, muda a origem, descarta e desfaz",async({
   await abrir("Carbamazepina","ped");
   ok(await botao("+ Receita").isDisabled()&&/0,75 mL|1,25 mL/.test(await p.textContent("#det .medidaOral")),"confirmar graduação antes de prescrever");
   await p.locator("#det .medidaOral input").check();await botao("+ Receita").click();
-  const extra=p.locator("#rxExtras textarea").first();await extra.fill("NOTA DE TESTE");
+  await abrir("Tobramicina colírio","ped");await botao("+ Receita").click();
+  const extra=p.locator("#rxExtras textarea").first();
+  ok(/Carbamazepina/.test(await extra.inputValue()),"parte de controle especial");
+  await extra.fill("NOTA DE TESTE");
   await p.fill("#peso","4,5"); await ficha();await p.click("#modoPed");
-  ok(await extra.inputValue()==="NOTA DE TESTE" && !await p.locator("#rxExtras button:enabled").count(),"controle perdido");
+  ok(await extra.inputValue()==="NOTA DE TESTE" && !await p.locator("#rxExtras button:enabled,#copiarConjunto:enabled").count(),"controle perdido");
   await p.click("#aceitarGerado"); ok(await p.isDisabled("#copiarRx"),"aceitou restrição");
   await p.click("#desfazerGerado");ok(await extra.inputValue()==="NOTA DE TESTE","perdeu versão");
   await p.evaluate(()=>limparPaciente());ok(!await p.locator("#rxExtras textarea").count()&&!await p.inputValue("#rxTexto"),"Novo manteve edição");

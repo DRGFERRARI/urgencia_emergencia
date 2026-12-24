@@ -284,7 +284,7 @@ async function testeFase2Dados(browser) {
   checa("itens novos com campos obrigatórios, linhas e receitas válidas", r.ruins.length === 0, r.ruins.slice(0, 12).join(" | "));
   checa("a fase 2 traz os itens do desenho", r.novos >= 120 && r.cats.length >= 15, r.novos + " itens em " + r.cats.length + " categorias");
   checa("há receitas e linhas de conduta nos itens novos", r.nRx >= 100 && r.nPs >= 300, r.nRx + " receitas, " + r.nPs + " linhas");
-  checa("cabeçalhos de receituário", !r.rot.atm && r.rot.c1 === "Controle especial" && /^Notificação B/.test(r.rot.b1), JSON.stringify(r.rot));
+  checa("cabeçalhos de receituário na tela", r.rot.atm === "Receita com antimicrobiano" && r.rot.c1 === "Controle especial" && /^Notificação B/.test(r.rot.b1), JSON.stringify(r.rot));
   checa("dados da fase 2 sem erro de JavaScript", erros.length === 0, erros.join(" | "));
   await page.close();
 }
@@ -438,7 +438,9 @@ async function testeRevisaoFinal(browser) {
   const grupos = await page.locator("#f-res .fgrupo").allTextContents();
   checa("Ficha: cada grupo de linhas traz o nome do item", grupos.join("|") === "Alteplase — IAM com supra|Alteplase — TEP|Alteplase — AVC isquêmico", grupos.join("|"));
   const faltaIdade=await res("70","clorpromazina");
-  checa("Ficha pede idade quando o peso já é conhecido",/informe a idade/i.test(faltaIdade)&&!/informe o peso/i.test(faltaIdade),faltaIdade);
+  checa("Ficha pede a idade uma vez para várias apresentações quando o peso já é conhecido",
+    /informe a idade/i.test(faltaIdade)&&!/informe o peso/i.test(faltaIdade)&&/Clorpromazina injetável/.test(faltaIdade)&&/Clorpromazina oral/.test(faltaIdade)&&
+    await page.locator('#f-res [aria-controls="idade"]').count()===1&&!await page.locator('#f-res [aria-controls="peso"]').count(),faltaIdade);
   await page.evaluate(()=>editarPerfil());await page.fill("#anosCaso","45");
   const fc = await res("", "clorpromazina");
   checa("Ficha: avisa quando há linhas por kg escondidas por falta de peso", /CLORPROMAZINA 25 MG/.test(fc) && /informe o peso/i.test(fc), JSON.stringify(fc));

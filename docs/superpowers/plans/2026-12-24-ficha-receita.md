@@ -46,6 +46,6 @@
 **Files:** index.html, REVISAO.md, tests/fluxo.test.js, tests/ajuda.test.js
 **Interfaces:** painel de saída, área de transferência, Novo, ajuda, tutorial e arquivo local.
 
-- [ ] Exercitar `node tests/fluxo.test.js copia` antes da implementação.
-- [ ] Acrescentar cópia conjunta para o prontuário com salvaguardas. Atualizar ajuda e registrar critérios.
-- [ ] Rodar testes locais e regressão, rever o conjunto das mudanças e corrigir achados antes da publicação.
+- [x] Exercitar `node tests/fluxo.test.js copia` antes da implementação.
+- [x] Acrescentar cópia conjunta para o prontuário com salvaguardas. Atualizar ajuda e registrar critérios.
+- [x] Rodar testes locais e regressão, rever o conjunto das mudanças e corrigir achados antes da publicação.

@@ -1,3 +1,34 @@
+# Dose e Conduta · 24 de dezembro de 2026
+
+**Versão 2026.12.24-r1** · [Como usar](https://doseeconduta.com.br/#ajuda) · [Tutorial interativo](https://doseeconduta.com.br/#tutorial)
+
+### Dados do atendimento
+
+Peso, idade e unidade ficam visíveis em Adulto, Pediatria e Ficha. Os atalhos dos cartões e da busca na Ficha levam ao campo correspondente. A idade pode ser preenchida antes do peso. O perfil continua explícito e **Novo** limpa o atendimento.
+
+Na ciclobenzaprina (A112), o único esquema aparece junto de **+ Receita**. O clique o seleciona, mantendo o aviso sobre contraindicações e sedativos. A idade real continua necessária. A partir dos 60 anos, o modelo mantém a exigência de individualização já existente no aplicativo. Esse corte é editorial. A [bula profissional do Miosan, p. 6, cópia](https://uploads.consultaremedios.com.br/drug_leaflet/pro/Bula-Miosan-Profissional-Consulta-Remedios.pdf#page=6) descreve dados farmacocinéticos em pessoas com 65 anos ou mais.
+
+### Texto para o receituário
+
+O aplicativo organiza os itens marcados e indica o formulário na tela. A cópia individual leva o texto editável, sem cabeçalho administrativo. A emissão do documento, os dados obrigatórios, a assinatura e a conferência das regras do serviço cabem ao prescritor. O agrupamento dos textos não indica que uma combinação é adequada ao paciente.
+
+| Seleção | Comportamento do aplicativo |
+| --- | --- |
+| Controle especial e itens comuns | Uma lista por via de uso, com numeração contínua. O primeiro bloco de controle especial recebe os itens comuns quando não há antimicrobiano sujeito a retenção. |
+| Antimicrobianos sujeitos a retenção e itens comuns | Uma lista. Se houver controle especial, os itens comuns acompanham o antimicrobiano e o controlado sai à parte. |
+| Notificação B | Uma parte por notificação. |
+| Várias partes | Cópia por documento ou **Copiar conjunto para o prontuário**, que identifica os documentos distintos. Os bloqueios de segurança e a revisão de edições continuam valendo. |
+
+**Critérios conferidos em 24/12/2026**
+
+- O art. 8º da [RDC 471/2021, texto atualizado](https://anvisalegis.datalegis.net/action/ActionDatalegis.php?acao=abrirTextoAto&codTipo=&cod_menu=1696&cod_modulo=134&desItem=&desItemFim=&numeroAto=00000471&orgao=RDC%2FDC%2FANVISA%2FMS&pesquisa=true&seqAto=000&tipo=RDC&valorAno=2021) admite outros itens desde que não estejam sujeitos a controle especial. A [IN 360/2025](https://anvisalegis.datalegis.net/action/ActionDatalegis.php?acao=abrirTextoAto&cod_menu=9431&cod_modulo=310&link=S&numeroAto=00000360&orgao=DC%2FANVISA%2FMS&seqAto=000&tipo=INM&valorAno=2025) identifica as substâncias abrangidas. A classificação agora inclui os modelos pediátricos de antibióticos orais, injetáveis, otológicos e tópicos. A seleção considera a apresentação, inclusive quando existe uma versão com e outra sem antibiótico.
+- A [Portaria SVS/MS 344/1998, arts. 35, § 7º, e 57](https://anvisalegis.datalegis.net/action/ActionDatalegis.php?acao=abrirTextoAto&codTipo=&cod_menu=1696&cod_modulo=134&desItem=&desItemFim=&numeroAto=00000344&orgao=SVS%2FMS&pesquisa=true&seqAto=000&tipo=POR&valorAno=1998) trata das notificações individuais e do limite de três substâncias da lista C1 por receita. O aplicativo preserva o limite operacional de três substâncias controladas por bloco de controle especial, inclusive para os adendos. Itens comuns ficam fora dessa contagem.
+- Na [atualização das listas pela RDC 1.052/2026, lista A2, adendo 3](https://anvisalegis.datalegis.net/action/ActionDatalegis.php?acao=abrirTextoAto&codTipo=&cod_menu=1696&cod_modulo=134&desItem=&desItemFim=&numeroAto=00001052&orgao=RDC%2FDC%2FANVISA%2FMS&pesquisa=true&seqAto=000&tipo=RDC&valorAno=2026), as apresentações de tramadol com até 100 mg por unidade posológica requerem Receita de Controle Especial em duas vias no papel. As apresentações orais cadastradas usam esse modelo. O código interno de agrupamento não reclassifica a substância como C1. Consulte também a [lista da Anvisa](https://www.gov.br/anvisa/pt-br/assuntos/medicamentos/controlados/lista-substancias) e as [orientações sobre receituários](https://www.gov.br/anvisa/pt-br/assuntos/noticias-anvisa/2026/receituarios-de-medicamentos-controlados-anvisa-esclarece-prazos-e-regras-em-vigor/).
+
+A versão mantém as doses, faixas e cálculos do catálogo de 23/12/2026, com 510 cartões e 733 apresentações. Os testes usam casos fictícios. A verificação de software não equivale a validação clínica independente. As notas abaixo registram versões anteriores.
+
+---
+
 # Dose e Conduta · 23 de dezembro de 2026
 
 **Versão 2026.12.23-r3** · [Como usar](https://doseeconduta.com.br/#ajuda) · [Tutorial interativo](https://doseeconduta.com.br/#tutorial) · [Guia rápido em PDF](https://doseeconduta.com.br/guia-rapido.pdf)
