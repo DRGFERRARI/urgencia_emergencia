@@ -276,7 +276,7 @@ caso("ficha","preservar versões e simular cópia negada",async({p,ok,ficha})=>{
   await p.click("#copiarRx");const r=await p.locator("#copiarRx").innerText();
   ok(!/Copiado/i.test(r)&&/manual/i.test(r),r);
   ok(await p.evaluate(()=>$("rxTexto").selectionEnd===$("rxTexto").value.length),"seleção manual");
-  ok(await p.evaluate(()=>!/FRASES PADRÃO|GLASGOW 15|MURPHY/.test(PROMPT_FICHA)),"expansão de exame genérico");
+  ok(!/FRASES PADRÃO|GLASGOW 15|MURPHY|OTOSCOPIA: CONDUTOS AUDITIVOS EXTERNOS PÉRVIOS/.test(await p.inputValue("#rxTexto")),"exame não informado");
 });
 
 caso("ficha","revisão do rascunho e bloqueio após trocar o perfil",async({p,ok,abrir,botao,ficha})=>{
@@ -321,14 +321,26 @@ caso("ficha","edita controle especial, muda a origem, descarta e desfaz",async({
   await p.click("#desfazerGerado");ok(await extra.inputValue()==="NOTA DE TESTE","perdeu versão");
   await p.evaluate(()=>limparPaciente());ok(!await p.locator("#rxExtras textarea").count()&&!await p.inputValue("#rxTexto"),"Novo manteve edição");
 });
-caso("ficha","confirmação expressa do exame e falha do prompt",async({p,ok,ficha})=>{
+caso("ficha","confirmação expressa do exame e cópia manual da ficha",async({p,ok,ficha})=>{
   await ficha();const neuro=p.locator(".fcampo").filter({has:p.locator("#f-neuro")}).getByText("Normal",{exact:true});
   p.once("dialog",d=>d.dismiss());await neuro.click();ok(!await p.inputValue("#f-neuro"),"exame inventado");
   p.once("dialog",d=>d.accept());await neuro.click();ok(/GLASGOW/.test(await p.inputValue("#f-neuro")),"confirmação");
   await p.evaluate(()=>{Object.defineProperty(navigator,"clipboard",{value:{writeText:()=>Promise.reject(Error())}});document.execCommand=()=>false;});
-  await p.click(".prompt summary");await p.click(".prompt button");
-  ok(/manual/i.test(await p.innerText(".prompt button")),"não detectou falha");
+  await p.click("#copiarRx");
+  ok(/manual/i.test(await p.innerText("#copiarRx")),"não detectou a falha de cópia da ficha");
+  ok(await p.evaluate(()=>{const t=$("rxTexto");return /GLASGOW/.test(t.value)&&t.selectionStart===0&&t.selectionEnd===t.value.length}),"seleção da ficha incompleta");
 });
+for(const w of [320,390,1366])caso("ficha","fim da ficha e texto para o prontuário sem convite externo em "+w,async({p,ok,ficha})=>{
+  await ficha();await p.fill("#f-subj","Relato simulado");await p.fill("#f-cd","Conduta simulada");
+  await p.click("#modoPed");await ficha();
+  ok(!await p.locator("#lista .prompt").count()&&!/ChatGPT|Claude|copiar prompt|anotações muito soltas/i.test(await p.textContent("#lista")),"sugestão externa na ficha");
+  ok(await p.evaluate(()=>typeof PROMPT_FICHA==="undefined"&&!document.querySelector("#lista textarea[readonly]")&&$("f-conc").closest(".card").nextElementSibling===null),"bloco residual após a conclusão");
+  ok(await p.inputValue("#f-subj")==="Relato simulado"&&await p.inputValue("#f-cd")==="Conduta simulada","perdeu a edição");
+  if(w<980)await p.click("#abrirRx");
+  await p.evaluate(()=>{window.copiasTeste=[];Object.defineProperty(navigator,"clipboard",{configurable:true,value:{writeText:async t=>copiasTeste.push(t)}})});
+  const texto=await p.inputValue("#rxTexto");await p.click("#copiarRx");
+  ok(!/ChatGPT|Claude|copiar prompt/i.test(texto)&&/RELATO SIMULADO/.test(texto)&&/CONDUTA SIMULADA/.test(texto)&&await p.evaluate(t=>copiasTeste.length===1&&copiasTeste[0]===t,texto),"cópia da ficha divergente");
+},w);
 
 caso("ficha","edição de plano não mascara alvo, removidos não reaparecem",async({p,ok,abrir,botao,ficha})=>{
   await abrir("Noradrenalina","adu",70);

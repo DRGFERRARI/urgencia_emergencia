@@ -8,6 +8,25 @@ const url = process.env.URL_TESTE || pathToFileURL(path.resolve(__dirname,"../in
 const motor = process.env.WEBKIT ? webkit : chromium;
 const casos=[];
 function caso(grupo,nome,opcoes,teste) { casos.push({grupo,nome,opcoes,teste}); }
+// Os materiais são estáticos e iguais nas duas entradas, mesmo com atendimento aberto.
+async function conferirGuias(p,ok,igual){
+  const links=p.locator("#central .guiaDocumento a");
+  igual(await links.count(),2,"oferecer PDF e imagem");
+  const formatos=[
+    ["guiaRapido","guia-rapido.pdf","Dose e Conduta - Guia rápido para o plantão.pdf",/PDF/i],
+    ["guiaWhatsApp","guia-whatsapp.png","Dose e Conduta - Guia para WhatsApp.png",/imagem para WhatsApp/i]
+  ];
+  for(const [id,arquivo,nome,rotulo] of formatos){
+    const link=p.locator("#"+id);
+    igual(await link.getAttribute("href"),publico+arquivo,"somente o endereço público do material");
+    igual(await link.getAttribute("download"),nome,"nome do arquivo");
+    ok(rotulo.test(await link.innerText())&&await link.isVisible(),"rótulo do guia");
+    ok((await link.getAttribute("rel")).includes("noreferrer"),"privacidade do link");
+    const r=await link.boundingBox();
+    ok(r.height>=44&&r.x>=-1&&r.x+r.width<=p.viewportSize().width+1,"alvo de toque do guia");
+  }
+  if(url.startsWith("file:"))ok(/internet|conexão/i.test(await p.innerText(".guiaDocumento")),"conexão do guia offline");
+}
 async function rodar() {
   const b=await motor.launch();
   let n=0, erros=0;
@@ -207,6 +226,7 @@ caso("compartilhar","privacidade com uma ficha preenchida",{w:390,h:780,cor:"dar
   ok(/^rgb\(/.test(opaco),"dados visíveis atrás do QR");
   const link=await p.locator("#guiaRapido").evaluate(a=>a.href);
   igual(link,publico+"guia-rapido.pdf","destino do guia");
+  await conferirGuias(p,ok,igual);
   await dimensoes(p,igual);await p.click("#fecharCentral");await fechado(p);
   igual(await estado(p),antes,"ficha alterada");
   igual(await p.evaluate(()=>document.activeElement.id),"compartilharApp");
@@ -277,6 +297,7 @@ for(const [w,h,cor] of [[320,568,"light"],[430,865,"dark"],[1366,800,"light"]]){
     igual(await p.getAttribute("#revisoesAjuda","href"),await p.getAttribute('footer a[href*="REVISAO.md"]',"href"));
     igual(await p.getAttribute("#contatoAjuda","href"),await p.getAttribute("#contato","href"));
     igual(await p.getAttribute("#guiaRapido","href"),publico+"guia-rapido.pdf");
+    await conferirGuias(p,ok,igual);
     const qtd=await p.locator("#topicosAjuda details").count();
     ok(qtd>=8,"poucos tópicos");
     await dimensoes(p,igual);
