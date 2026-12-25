@@ -632,6 +632,7 @@ dialog.perfilDialogo .btn{margin:0;min-height:44px;flex:1 1 auto}
 .perfilDialogo .editarDados{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:12px 0 6px}
 .editarDados :is(label,input,select){display:block;width:100%;min-width:0}
 .editarDados :is(input,select){min-height:44px;padding-inline:6px;margin-top:4px}
+.editarDados select{height:44px} /* O seletor nativo do WebKit ignora min-height. */
 .editarDados [aria-invalid="true"]{border-color:var(--perigo)}
 .perfilDialogo #motivoPerfil{color:var(--danger-text);background:var(--danger-bg);padding:8px}
 @media(max-width:979px){

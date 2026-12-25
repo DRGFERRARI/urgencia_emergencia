@@ -94,6 +94,10 @@ caso("Dados conflitantes só mudam após validação e confirmação",320,async 
   await comando(p,/perfil Adulto/i).click();
   ok(await p.isVisible("#trocarPerfil")&&await p.isDisabled("#aplicarPerfil"),"idade e peso incompatíveis ignorados");
   igual(await p.inputValue("#corrigirUn"),"m","converteu meses silenciosamente");
+  for(const id of ["corrigirPeso","corrigirIdade","corrigirUn"]){
+    const caixa=await p.locator("#"+id).boundingBox();
+    ok(caixa&&caixa.width>=44&&caixa.height>=44,"área de toque pequena no campo "+id);
+  }
   await p.fill("#corrigirPeso","70");await p.fill("#corrigirIdade","35");
   ok(await p.isDisabled("#aplicarPerfil"),"35 meses liberados");
   await p.keyboard.press("Escape");igual(await estado(p),antes,"Esc alterou o paciente");
