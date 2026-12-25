@@ -320,6 +320,130 @@ caso("Atendimento em tópicos conserva o perfil e a alergia",1366,async p=>{
   await comando(p,/Voltar/).click();igual(await perfil(p),"adu","perfil trocado");
 });
 
+caso("Conduta digitada exige revisão explícita e preserva bloqueios próprios",390,async p=>{
+  await p.click("#modoAdu");await p.fill("#peso","65");await p.click("#modoFicha");
+  await p.fill("#f-subj","Teste fictício");await p.fill("#f-cd","1. NOTA DE CONDUTA A\n2. NOTA DE CONDUTA B");
+  const original=await p.inputValue("#f-cd");
+  await p.click("#modoPed");await p.click("#usarPerfil");await p.click("#aplicarPerfil");
+  await p.click("#modoFicha");
+  igual(await p.inputValue("#f-cd"),original,"perdeu as linhas originais");
+  ok(await p.isDisabled("#copiarRx")&&!/NOTA DE CONDUTA/.test(await p.inputValue("#rxTexto")),"texto antigo liberado");
+  await p.fill("#f-cd","NOTA  DE  CONDUTA A\nOBSERVAÇÃO NOVA");
+  ok(await p.isDisabled("#copiarRx")&&/OBSERVAÇÃO NOVA/.test(await p.inputValue("#rxTexto")),"apagou a pendência ou travou linha nova");
+  await p.click("#abrirRx");
+  await p.locator("#rxInfo button").filter({hasText:"Rever conduta digitada"}).click();
+  ok(await p.isVisible("#reverDigitadas")&&/Pediatria/.test(await p.innerText("#reverDigitadas")),"sem acesso à revisão da conduta digitada");
+  await p.click("#reverDigitadas");
+  ok(await p.isEnabled("#copiarRx")&&/NOTA  DE  CONDUTA A/.test(await p.inputValue("#rxTexto")),"sem recuperação após revisão");
+  await p.fill("#f-ale","Dipirona");await p.fill("#f-cd","DIPIRONA");
+  await p.click("#modoAdu");await p.click("#usarPerfil");await p.click("#aplicarPerfil");await p.click("#modoFicha");
+  await p.click("#reverDigitadas");
+  ok(await p.isDisabled("#copiarRx")&&/alergia/i.test(await p.textContent("#rxInfo")),"revisão manual contornou alergia");
+  await novo(p).click();await p.click("#novoPed");await p.click("#modoFicha");await p.fill("#f-cd","NOTA DE CONDUTA A");
+  ok(!await p.isVisible("#reverDigitadas")&&await p.isEnabled("#copiarRx"),"o novo atendimento herdou bloqueios do anterior");
+});
+caso("Conduta digitada e automática independentes após ida e volta",1366,async p=>{
+  await p.click("#modoAdu");await p.fill("#peso","65");await abrir(p);await acao(p,"+ Conduta").click();
+  await p.click("#modoFicha");const cd=await p.inputValue("#f-cd");await p.fill("#f-cd",cd+"\nTESTE MANUAL");
+  for(const aba of ["Ped","Adu"]){
+    await p.click("#modo"+aba);await p.click("#usarPerfil");await p.click("#aplicarPerfil");
+  }
+  await p.click("#modoFicha");await p.click("#reverDigitadas");
+  ok(await p.isDisabled("#copiarRx")&&/TESTE MANUAL/.test(await p.inputValue("#rxTexto")),"revisão manual liberou o plano");
+  await p.click("#modoAdu");await abrir(p);await acao(p,"+ Conduta").click();await p.click("#modoFicha");
+  ok(await p.isEnabled("#copiarRx")&&await p.evaluate(()=>itensConduta().length===2),"não recompôs o plano após ambas as conferências");
+});
+
+caso("Opção não padrão de receita continua como proposta bloqueada",1366,async p=>{
+  await p.click("#modoAdu");await abrir(p,"Cefalexina");
+  await p.locator("#det .receitaAdulto .opcoesRx input").nth(1).check();
+  await acao(p,"+ Receita").click();const original=await p.inputValue("#rxTexto");
+  ok(original.trim()&&await p.isEnabled("#copiarRx"),"receita inicial");
+  for(const aba of ["Ped","Adu"]){
+    await p.click("#modo"+aba);await p.click("#usarPerfil");await p.click("#aplicarPerfil");
+    ok(await p.isDisabled("#copiarRx"),"liberou versão anterior");
+  }
+  await abrir(p,"Cefalexina");
+  ok(await p.locator("#det .receitaAdulto .opcoesRx input").nth(1).isChecked(),"trocou pela primeira opção");
+  await acao(p,"Reconfirmar receita").click();
+  igual(await p.inputValue("#rxTexto"),original,"mudou texto ou quantidade");
+});
+caso("Opção de receita em elaboração e conferência da bomba recolhida",1366,async p=>{
+  await selecionar(p,"adu");await p.click("#modoAdu");await abrir(p,"Cefalexina");
+  await p.locator("#det .receitaAdulto .opcoesRx input").nth(1).check();
+  await novo(p).click();ok(/escolhas|receita/i.test(await p.innerText("#novoAtendimento")),"omitiu opção já escolhida");
+  await p.click("#novoAdu");await abrir(p,"Nitroglicerina");
+  await p.click("#conferirBomba summary");await p.fill("#vazaoBomba","6,5");await p.check("#confirmaRotulo");
+  await p.click("#conferirBomba summary");await p.waitForFunction(()=>bombaAtual&&!bombaAtual.aberta);
+  await p.click("#modoPed");await abrir(p);
+  await comando(p,/Novo paciente pediátrico/i).click();
+  ok(await p.isVisible("#novoAtendimento"),"bomba recolhida esquecida");
+  await p.keyboard.press("Escape");
+  ok(await p.evaluate(()=>bombaAtual.conf&&bombaAtual.v==="6,5"&&perfilAtivo==="adu"),"perdeu conferência ao cancelar");
+  await p.click("#usarPerfil");ok(await p.isVisible("#trocarPerfil"),"troca desprotegida");
+  await p.click("#aplicarPerfil");ok(await p.evaluate(()=>!bombaAtual),"reaproveitou a conferência");
+});
+caso("Opção de duração pediátrica preservada, dependências revistas",1366,async p=>{
+  await p.fill("#peso","40");await p.fill("#idade","12");await abrir(p,"Amoxicilina — dose padrão");
+  const segunda=p.locator("#det .opcoesDuracao input").nth(1);
+  await segunda.check();await acao(p,"+ Receita").click();
+  const anterior=await p.inputValue("#rxTexto");
+  for(const [aba,idade] of [["Adu","19"],["Ped","12"]]){
+    await p.click("#modo"+aba);await p.click("#usarPerfil");
+    await p.fill("#corrigirIdade",idade);await p.click("#aplicarPerfil");
+    ok(await p.isDisabled("#copiarRx"),"liberou antes de rever");
+  }
+  await abrir(p,"Amoxicilina — dose padrão");
+  ok(await segunda.isChecked(),"substituiu o prazo escolhido pelo prazo padrão");
+  await acao(p,"Reconfirmar receita").click();igual(await p.inputValue("#rxTexto"),anterior,"regime substituído");
+});
+caso("Opção de receita nunca envia o teclado à conduta",1366,async p=>{
+  await p.click("#modoAdu");await abrir(p);await acao(p,"+ Receita").click();
+  for(const aba of ["Ped","Adu"]){
+    await p.click("#modo"+aba);await p.click("#usarPerfil");await p.click("#aplicarPerfil");
+  }
+  await p.click("#corrigirPendencia");
+  ok(await p.evaluate(()=>document.activeElement.closest(".receitaAdulto")!==null),"o foco saiu da receita");
+  await p.keyboard.press("Enter");
+  igual(await p.evaluate(()=>[contaSel(),itensConduta().length]),[1,0],"Enter incluiu conduta ou retirou a receita");
+});
+
+caso("Revalidar frascos no cartão antes de reconfirmar a receita",1366,async p=>{
+  await p.fill("#peso","15");await p.fill("#idade","3");await abrir(p,"Amoxicilina — dose padrão");
+  const aplicar=async()=>{
+    await p.click("#frascos summary");await p.fill("#volumeUtil","60");
+    await p.check("#frascoConferido");await p.check("#frascoEstavel");await p.click("#aplicarFrascos");
+  };
+  await aplicar();await acao(p,"+ Receita").click();
+  const original=await p.inputValue("#rxTexto");
+  ok(/2 frascos de 60 mL/i.test(original),"faltou a quantidade conferida");
+  for(const [aba,peso,idade] of [["Adu","71","32"],["Ped","15","3"]]){
+    await p.click("#modo"+aba);await p.click("#usarPerfil");await p.fill("#corrigirIdade",idade);
+    await p.fill("#corrigirPeso",peso);await p.click("#aplicarPerfil");
+  }
+  await abrir(p,"Amoxicilina — dose padrão");
+  ok(!await p.evaluate(()=>frascosConfirmados.size),"reaproveitou a conferência antiga");
+  await aplicar();ok(await p.isDisabled("#copiarRx"),"conferir frascos liberou a receita");
+  await acao(p,"Reconfirmar receita").click();
+  igual(await p.inputValue("#rxTexto"),original,"apagou a nova conferência feita antes da reconfirmação");
+});
+caso("Revalidar uma escolha obrigatória sem pressupor a primeira opção",390,async p=>{
+  await p.click("#modoAdu");await abrir(p,"Betaistina");
+  const radios=p.locator("#det .receitaAdulto .opcoesRx input");
+  await radios.nth(1).check();await acao(p,"+ Receita").click();
+  const original=await p.inputValue("#rxTexto");
+  for(const aba of ["Ped","Adu"]){
+    await p.click("#modo"+aba);await p.click("#usarPerfil");await p.click("#aplicarPerfil");
+  }
+  await abrir(p,"Betaistina");
+  ok(await acao(p,"Reconfirmar receita").isDisabled()&&!await radios.evaluateAll(a=>a.some(b=>b.checked)),"critério obrigatório reaproveitado");
+  await p.tap("#abaRx");await p.tap("#corrigirPendencia");
+  ok(await p.evaluate(()=>document.activeElement.matches(".receitaAdulto input")),"foco fora da escolha obrigatória");
+  await radios.nth(1).check();ok(await p.isDisabled("#copiarRx"),"escolher soltou a cópia");
+  await acao(p,"Reconfirmar receita").click();
+  igual(await p.inputValue("#rxTexto"),original,"regime original não recuperado");
+});
+
 async function executar(){
   const b=await motor.launch();let falhas=0;
   try{

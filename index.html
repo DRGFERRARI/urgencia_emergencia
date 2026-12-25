@@ -671,7 +671,7 @@ dialog.perfilDialogo .btn{margin:0;min-height:44px;flex:1 1 auto}
  #campoPeso,#campoIdade{padding-inline:4px 1px}
  #campoPeso input,#campoIdade input{padding-inline:2px}
 }
-@media(min-width:980px) and (max-width:1159px){
+@media(min-width:980px) and (max-width:1199px){
  #campoPeso,#campoIdade{display:block;position:relative;padding:15px 3px 0}
  #campoPeso label,#campoIdade label{position:absolute;left:8px;top:3px;line-height:1.1}
  #campoPeso input,#campoIdade input,#campoIdade select{padding-block:0}
@@ -6808,12 +6808,26 @@ function campoPendentePed(plano){
   const medida=card.querySelector(".confirmarLactente input:enabled:not(:checked),.confirmarIM input:enabled:not(:checked)");
   if(plano)return medida||falta("#cadPed select")||card.querySelector("#confirmaCad:enabled:not(:checked),.maisPS:not([open]) summary,.opcoesPS input:enabled,.acoes2 button.acao:not(.on):enabled");
   const rx=card.querySelector(".receitaPed");
+  const rever=rx?.querySelector("[data-reconfirmar]:enabled");
+  if(rever)return rever;
   const alvo=rx&&!rx.querySelector(".opcoesRx input:checked")&&rx.querySelector(".opcoesRx input:enabled");
   const campo=medida||rx?.querySelector(".conferirRx:enabled:not(:checked)")||alvo||
     falta(".prazoPed select")||rx?.querySelector(".medidaOral input:enabled:not(:checked),.opcoesRx input:checked:enabled,.opcoesDuracao input:checked:enabled");
   if(campo)return campo;
   // Não deixar o teclado no botão que retiraria o item da receita.
   const aviso=rx?.querySelector(".tag.danger")||card.querySelector("h3");
+  if(aviso)aviso.tabIndex=-1;
+  return aviso;
+}
+function campoRevisaoReceita(o){
+  // Não entregar o foco de uma pendência da receita a + Conduta ou Retirar.
+  const rx=o.topico?[...document.querySelectorAll("#det [data-topico]")].find(li=>li.dataset.topico===o.id):
+    document.querySelector("#det .receitaAdulto");
+  const rever=rx?.querySelector("[data-reconfirmar]:enabled");
+  if(rever)return rever;
+  const campo=rx?.querySelector("input:enabled:checked")||rx?.querySelector("input:enabled,select:enabled");
+  if(campo)return campo;
+  const aviso=rx?.querySelector(".tag.danger,.alert.danger")||rx||document.querySelector("#det h3");
   if(aviso)aviso.tabIndex=-1;
   return aviso;
 }
@@ -6839,7 +6853,8 @@ function irParaPendencia(o,motivo) {
   const alvo=/dose-alvo/.test(motivo)?document.querySelector("#det input.dose"):
     /apresentação alterada/.test(motivo)?document.querySelector('#det [aria-label^="Apresentação"]'):
     m?.enox?[...document.querySelectorAll("#det select[id^=enox]")].find(s=>!s.value)||$("enoxRim"):
-    o.topico?$("volumeNasal"):o.modo==="ped"?campoPendentePed(!!o.linha):document.querySelector("#det .acoes2 .ps, #det .maisPS>summary, #det .opcoesPS input:enabled, #det .receitaAdulto input:enabled, #det .acoes2 button:enabled");
+    o.topico||o.ch&&o.modo==="adu"?campoRevisaoReceita(o):
+    o.modo==="ped"?campoPendentePed(!!o.linha):document.querySelector("#det .acoes2 .ps, #det .maisPS>summary, #det .opcoesPS input:enabled, #det .acoes2 button:enabled");
   focarCampo(alvo);
 }
 function encerrarCorrecao() {retornoPendencia=null;$("retomarRevisao").hidden=true;}
@@ -6904,6 +6919,11 @@ function validarSaidas() {
     $("rxInfo").className = "alert danger";
     $("rxInfo").textContent = "ATENÇÃO: " + motivo + ". Revise os itens antes de copiar.";
     const item=fichaAberta?ficha.planos.find(validarPlano):null;
+    if(fichaAberta&&digitadasPendentes().length){
+      $("rxInfo").appendChild(botaoAcao("Rever conduta digitada",()=>{
+        abrePainel(false);focarCampo($("avisoDigitadas"));
+      }));
+    }
     if(item) {
       acoesPendentes(item,true,validarPlano(item));
       $("rxInfo").appendChild(botaoAcao("Ver pendências do plano",()=>{
@@ -7935,8 +7955,10 @@ function partesReceita(w, i, bloqueios = []) {
     if (!m0.rx || !selecionados[m0.nome]) return;
     const m = efetivo(m0);
     if (!m.rx.nome) return;   // apresentação sem receita (frasco de uso venoso)
-    const motivo = motivoSelecionado(m0.nome,motivoReceita(m,true,w,i,m0.nome));
-    if(motivo)frascoConfirmado(m,w,i,null);
+    const trava=motivoReceita(m,true,w,i,m0.nome);
+    const motivo=motivoSelecionado(m0.nome,trava);
+    // A revisão da receita não invalida os frascos já reconferidos no novo perfil.
+    if(trava)frascoConfirmado(m,w,i,null);
     const it = motivo ? { titulo:m.rx.nome, texto:avisoRx(motivo) } : modeloReceitaPed(m,w,i);
     if (motivo) bloqueios.push(m.nome + " — " + motivo);
     it.uso = m.rx.uso || "ORAL";
@@ -8035,6 +8057,11 @@ function itensConduta(texto=ficha.cd) {
 /* As origens ficam só na memória. Uma troca de peso não reescreve o que já foi feito. */
 const chaveLinha=t=>t.trim().replace(/\s+/g," ").toLocaleUpperCase("pt-BR");
 const igualTexto=(a,b)=>chaveLinha(a)===chaveLinha(b);
+// As linhas manuais não têm um cartão de origem. A revisão vale apenas
+// para o texto conferido neste atendimento. Apagar uma linha retira sua pendência.
+const AVISO_DIGITADAS="Reveja a conduta digitada antes da troca de perfil";
+const digitadasPendentes=()=>itensConduta().filter(l=>ficha.reverDigitadas?.has(chaveLinha(l))&&
+  !ficha.planos.some(o=>igualTexto(o.linha,l)));
 function lembrarOrigem(o) {
   // Só as linhas já geradas neste atendimento. Nunca reaproveitar no próximo paciente.
   ficha.origens.set(chaveLinha(o.linha),{...o});
@@ -8065,6 +8092,7 @@ function conferirLinhasRecuperadas(t) {
   const vistos=new Set();
   for(const l of itensConduta(t)) {
     const ch=chaveLinha(l), antiga=ficha.origens.get(ch);
+    if(ficha.reverDigitadas?.has(ch))return AVISO_DIGITADAS;
     if(!antiga)continue;
     if(vistos.has(ch))return "Linha do plano duplicada. Retire a repetição";
     vistos.add(ch);
@@ -8084,7 +8112,7 @@ function abrirOrigem(o) {
     $("busca").value="";catAtual="Tópicos";montarChips();recomecarLista();selItem.ped="__topicos";aberto=true;
     render();
     const item=Array.from(document.querySelectorAll("#det [data-topico]")).find(li=>li.dataset.topico===o.id);
-    item?.scrollIntoView({block:"center"});item?.querySelector("button")?.focus({preventScroll:true});
+    if(item){item.tabIndex=-1;focarCampo(item);}
     return;
   }
   const m=doCatalogo(o); if (!m) return;
@@ -8279,6 +8307,7 @@ function validarPlano(o) {
 }
 function pendenciasPlano() {
   const avisos=[];
+  if(digitadasPendentes().length)avisos.push(AVISO_DIGITADAS);
   for (const o of ficha.planos) {
     const msg=validarPlano(o);
     if(msg) avisos.push(o.rot+" — "+msg);
@@ -8427,7 +8456,19 @@ function confirmarRealizacao(o) {
 function painelPlano() {
   const box=$("registrosPlano"); if(!box)return;
   box.textContent="";
-  box.hidden=!ficha.planos.length&&!ficha.eventos.length;
+  const digitadas=digitadasPendentes();
+  box.hidden=!ficha.planos.length&&!ficha.eventos.length&&!digitadas.length;
+  if(digitadas.length){
+    const d=el("div","registro"),aviso=el("strong",null,AVISO_DIGITADAS);
+    aviso.id="avisoDigitadas";aviso.tabIndex=-1;
+    d.append(aviso,el("div","pslinha",digitadas.join("\n")),
+      botaoAcao("Editar conduta",()=>focarCampo($("f-cd"))),
+      botaoAcao("Revisei para "+nomePerfil(perfilAtivo),()=>{
+        for(const linha of digitadas)ficha.reverDigitadas.delete(chaveLinha(linha));
+        atualizarFicha();
+      },"reverDigitadas"));
+    box.appendChild(d);
+  }
   if (ficha.planos.length) box.appendChild(el("div","rot","Plano atual"));
   for(const o of ficha.planos) {
     const d=el("div","registro"), alerta=validarPlano(o), rot=[o.etapa?.rot||o.rot,o.preparo].filter(Boolean).join(" · ");
@@ -8524,7 +8565,7 @@ function textoFicha() {
   if(ficha.revisoes.length)out.push("REAVALIAÇÕES:\n"+ficha.revisoes.map(r=>cx(textoReavaliacao(r))).join("\n"));
   const itens = itensConduta().filter(l=>{
     const o=ficha.planos.find(x=>igualTexto(x.linha,l));
-    return o ? !validarPlano(o) : !restricaoPreparo(null,l) && !alertaAlergia(null,l);
+    return o ? !validarPlano(o) : !ficha.reverDigitadas?.has(chaveLinha(l)) && !restricaoPreparo(null,l) && !alertaAlergia(null,l);
   }).map(l=>linhaComEtapa(ficha.planos.find(o=>igualTexto(o.linha,l)),l)), conc = v("conc");
   if (conc || itens.length) {
     if (itens.length) out.push("CONDUTA PLANEJADA:\n" + itens.map((t, k) => (k + 1) + ". " + cx(t)).join("\n"));
@@ -10259,14 +10300,15 @@ function opcoesDeReceita(b,m,ch,w,i){
 }
 function botaoRx(nome, habilitado, confirmarOpcao=false) {
   const on = !!selecionados[nome];
-  const rever=on&&habilitado&&reverReceitas.has(nome);
+  const rever=on&&reverReceitas.has(nome);
   const b = el("button", "btn" + (on ? " on" : ""), rever?"Reconfirmar receita":on ? "✓ Na receita" : "+ Receita");
   b.type = "button";
-  b.disabled = !habilitado && !on;
+  if(rever)b.dataset.reconfirmar="receita";
+  b.disabled = !habilitado && (!on||rever);
   const origem = modoApp;
   b.onclick = () => {
     if(rever){
-      if(origem!==perfilAtivo||!b.isConnected)return;
+      if(!habilitado||origem!==perfilAtivo||!b.isConnected)return;
       if(confirmarOpcao)opSel[nome]=0;
       reverReceitas.delete(nome);
     }else if (on) delete selecionados[nome];
@@ -14189,7 +14231,11 @@ function resumoAtendimento(){
   if(temEdicaoPainel())registros.push("edições manuais");
   if(transferenciaPreenchida())registros.push("transferência");
   if(Object.values(escSel).some(r=>Object.keys(r).length)||Object.keys(escNada).length)registros.push("escalas");
-  if(Object.values(infSel).some(v=>String(v).trim())||bombaAtual?.aberta||ficha.nasal||
+  const escolhas=Object.keys(opSel).length||Object.keys(alvoSel).length||Object.values(durSel).some(Boolean)||
+    Object.values(psSel).some(n=>Number.isInteger(n)&&n>=0);
+  if(escolhas&&!n&&!rx)registros.push("escolhas nos cartões");
+  const bomba=bombaAtual&&["conf","passo","v","vol","alvo"].some(k=>bombaAtual[k]);
+  if(Object.values(infSel).some(v=>String(v).trim())||bomba||ficha.nasal||
     [confirmacoesPed,medidasConfirmadas,prazosPed,cadPed,correcaoSC].some(o=>Object.keys(o).length)||
     frascosConfirmados.size||ccpOp.faixa||Object.values(enoxOp).some(o=>o.indicacao||o.fase||o.rim))
     registros.push("cálculos ou conferências");
@@ -14218,10 +14264,20 @@ function aplicarPerfil(alvo,campos){
     revisaoPerfil++;
     copiado.partes.clear();delete copiado.rx;delete copiado.ficha;
     for(const o of ficha.planos)o.reverCaso=true;
+    ficha.reverDigitadas??=new Set();
+    for(const linha of itensConduta()){
+      if(!ficha.planos.some(o=>igualTexto(o.linha,linha)))ficha.reverDigitadas.add(chaveLinha(linha));
+    }
     for(const ch of Object.keys(selecionados))reverReceitas.add(ch);
-    // Preservar linhas, apresentações, anotações e registros. Escolhas de
-    // cálculo e confirmações anteriores não valem para o perfil corrigido.
-    for(const o of [psSel,psAssin,infSel,alvoSel,durSel,opSel,confirmacoesPed,medidasConfirmadas,prazosPed,enoxOp,ccpOp,cadPed,correcaoSC]){
+    // Uma opção comum e sua duração ficam como proposta, sem cair na
+    // primeira alternativa. Critérios de confirmação precisam de nova escolha.
+    for(const ch of Object.keys(opSel)){
+      const [id,k]=ch.split("|"),m=doCatalogo({modo:"adu",id});
+      if(!m||efetivo(m,Number(k||0)).escolhaRx)delete opSel[ch];
+    }
+    for(const nome of Object.keys(confirmacoesPed))delete alvoSel[nome];
+    for(const k of Object.keys(psSel))psSel[k]=-1;
+    for(const o of [psAssin,infSel,confirmacoesPed,medidasConfirmadas,prazosPed,enoxOp,ccpOp,cadPed,correcaoSC]){
       for(const k of Object.keys(o))delete o[k];
     }
     frascosConfirmados.clear();bombaAtual=null;origemRenal=null;

@@ -5,7 +5,7 @@
 ### Perfil do atendimento e aba de consulta
 
 - **Perfil sempre à vista.** O botão Perfil no topo identifica o atendimento, mesmo com os dados recolhidos. Abrir outra aba mantém o paciente. Quando aba e perfil divergem, o aviso permite voltar à biblioteca do paciente, corrigir o perfil ou iniciar outro atendimento. As referências continuam disponíveis e as inclusões incompatíveis ficam bloqueadas.
-- **Mesmo paciente.** Use o atalho do aviso ou o seletor de perfil. Confira dados conflitantes antes de aplicar. Se houver registros, o aplicativo pede confirmação e mantém a Ficha, os itens e as edições. Refaça os cálculos necessários e revise as pendências antes de copiar. Mudar de perfil não converte doses.
+- **Mesmo paciente.** Use o atalho do aviso ou o seletor de perfil. Confira dados conflitantes antes de aplicar. Se houver registros, o aplicativo pede confirmação e mantém a Ficha, os itens e as edições. As escolhas comuns ficam como propostas. Refaça as conferências exigidas, revise a conduta digitada e reconfirme cada item antes de copiar. Mudar de perfil não converte doses.
 - **Outro paciente.** Novo permite escolher Adulto ou Pediatria. Se houver dados, inclusive só peso ou idade, confira o que será apagado. Salve o atendimento no prontuário antes de iniciar o próximo. Cancelar preserva o caso atual.
 - **Ajuda e tutorial.** Os exemplos explicam a diferença entre consultar outra aba, corrigir o perfil e trocar de paciente.
 
