@@ -627,6 +627,8 @@ for(const largura of [390,1366]){
     ok(await p.inputValue(nome)==="2"&&await rx(p).isEnabled(),"SR de origem");
     await p.fill("#busca","Clo");
     await p.locator('#rol [data-id="A:Clomipramina"]').click();
+    ok(!await rx(p).count()&&await p.locator("#det .escolhaMarca button").count()===3,"não pode presumir apresentação só pela marca");
+    await p.locator("#det .escolhaMarca button").filter({hasText:/10 mg/}).click();
     ok(await p.inputValue(nome)==="0"&&await rx(p).isDisabled()&&!await p.isChecked("#det .conferirRx"),"Clo deixou a apresentação SR confirmada");
     await p.check("#det .conferirRx");await rx(p).click();
     ok(/clomipramina 10 mg/i.test(await p.inputValue("#rxTexto"))&&!/75 mg/.test(await p.inputValue("#rxTexto")),"Clo incorreto na receita");
@@ -745,5 +747,73 @@ teste("origem","digitar e trocar de aba rapidamente não desfaz a escolha mais r
     return document.querySelector('#det [aria-label="Apresentação de Clomipramina"]')?.value;
   });
   ok(deVolta==="2","busca iniciada na tela de categorias perdida ao voltar");
+});
+for (const largura of [320,1366]) {
+  teste("marca","Clo por concentração, sem troca de apresentação na Ficha ou na Receita",largura,async p=>{
+    await abrir(p,"Clomipramina",0);
+    const campo=p.locator('#det [aria-label="Apresentação de Clomipramina"]');
+    for(const [q,k] of [["Clo 25 mg",1],["CLO 75",2],["Clo10mg",0],["Clo 75mg LP",2],["Clo 25mg",1],
+        ["Clo LP 75 mg",2],["Clo 10",0],["Clo 75 mg de liberação prolongada",2],["Anafranil SR 75mg",2],
+        ["Clo® 25 mg",1],["cloridrato de clomipramina 75 mg LP",2],["Clo LP75",2],["Anafranil S.R. 75mg",2],["Clo 75mg SR",2]]){
+      await p.fill("#busca",q);
+      ok(await campo.isVisible()&&await campo.inputValue()===String(k)&&await rx(p).isDisabled(),"Adulto · "+q);
+      ok(await p.locator("#rol .it").count()===1&&/Clo/.test(await p.innerText("#det .bulaAp")),"marca ou outros itens em "+q);
+    }
+    await p.check("#det .conferirRx");await rx(p).click();
+    const original=await p.inputValue("#rxTexto");
+    ok(/clomipramina 75 mg, comprimido de liberação prolongada/i.test(original),"texto da receita");
+    await p.click("#modoFicha");await p.fill("#f-cd","Preservar este texto de teste");
+    const link=p.locator("#f-res a.consultaAdu");
+    for(const [q,k] of [["Clo 10 mg",0],["Clo 75mg",2],["Clo 25 mg",1]]){
+      await p.fill("#f-busca-med",q);
+      ok(await link.count()===1&&await link.getAttribute("data-ap")===String(k)&&/Clo/.test(await link.innerText())&&
+         !await p.locator("#f-res button:enabled").count(),"Ficha · "+q);
+    }
+    await link.click();
+    ok(await campo.inputValue()==="1"&&await rx(p).isDisabled()&&!await p.locator("#det .opcoesRx :checked").count(),"escolha de 25 mg");
+    ok(await p.inputValue("#rxTexto")===original,"a consulta alterou a receita");
+    await p.click("#modoFicha");
+    ok(await p.inputValue("#f-cd")==="Preservar este texto de teste"&&await p.inputValue("#f-busca-med")==="Clo 25 mg","texto ou busca da Ficha perdidos");
+  });
+}
+teste("marca","busca de marca sem dose, incompleta ou incompatível não sugere outro produto",390,async p=>{
+  await abrir(p,"Clomipramina",2);
+  await p.check("#det .conferirRx");
+  for(const q of ["Clo 7,5 mg","Clo 25 mg SR","Clo 75/25 mg","Clomipramina 10 mg LP","Anafranil SR 25 mg","Clo 50 mg","Clo 75 m","Clo SR25","Clo de 50 mg","Clo 75 mg/5 mL"]){
+    await p.fill("#busca",q);
+    ok(!await rx(p).count()&&!await p.locator("#det .previaRx").count()&&await p.locator("#det .escolhaMarca").isVisible(),"concentração desconhecida · "+q);
+    ok(!await p.locator('#rol .it:not([data-id="A:Clomipramina"])').count()&&/confira/i.test(await p.innerText("#det")),"outro medicamento · "+q);
+  }
+  await p.click("#modoFicha");await p.fill("#f-busca-med","Clo");
+  const link=p.locator('#f-res a[data-id="A:Clomipramina"]');
+  ok(await link.count()===1&&await link.getAttribute("data-ap")===null&&/apresentação/i.test(await link.innerText()),"Clo sem concentração na Ficha");
+  await link.click();
+  ok(await p.locator("#det .escolhaMarca button").count()===3&&!await rx(p).count()&&!await p.evaluate(()=>contaSel()),"marca sem concentração reutilizou a escolha anterior");
+  const dimensoes=await p.locator("#det .escolhaMarca button").evaluateAll(btn=>btn.map(b=>[b.clientWidth,b.scrollWidth,b.getBoundingClientRect().height]));
+  ok(new Set(dimensoes.map(s=>s[0])).size===1&&dimensoes.every(([w,sw,h])=>sw<=w+1&&h>=44),"botões estreitos ou truncados");
+  await p.locator("#det .escolhaMarca button").filter({hasText:/25 mg/}).click();
+  ok(await p.inputValue('#det [aria-label="Apresentação de Clomipramina"]')==="1"&&await rx(p).isDisabled(),"25 mg após escolha");
+  await p.click("#modoFicha");
+  ok(await p.inputValue("#f-busca-med")==="Clo","perdeu a consulta original");
+});
+teste("marca","com filtro da farmácia só a concentração conferida pode aparecer",390,async p=>{
+  await abrir(p,"Clomipramina",1);
+  await p.evaluate(()=>{
+    const m=ADULTO.find(m=>m.nome==="Clomipramina");
+    unidadeFarmacia="Teste";
+    farmacia=[{id:chave(m),k:1,assin:JSON.stringify([chave(m),1,"VO","25 mg · revestido · Anafranil","","",""]),unidade:unidadeFarmacia,data:"2026-12-24"}];
+    filtroFarmacia=true;render();
+  });
+  await p.fill("#busca","Clo 75 mg");
+  ok(!await rx(p).count()&&!await p.locator("#rol .it").count(),"75 mg virou outro item");
+  await p.fill("#busca","Clo");
+  const item=p.locator('#rol .it[data-id="A:Clomipramina"]');
+  if(await item.isVisible()&&!await p.isVisible("#det .escolhaMarca"))await item.click();
+  const botoes=p.locator("#det .escolhaMarca button");
+  ok(await botoes.count()===1&&/25 mg/.test(await botoes.first().textContent()),"filtro ou cadastro anterior da farmácia perdido");
+  await p.click("#modoFicha");await p.fill("#f-busca-med","Clo 75");
+  ok(!await p.locator("#f-res a.consultaAdu").count(),"ofereceu 25 mg por 75 mg na Ficha");
+  await p.fill("#f-busca-med","Clo 25");
+  ok(await p.locator("#f-res a.consultaAdu").count()===1,"perdeu a opção de 25 mg");
 });
 executar().catch(e=>{console.error(e.message);process.exitCode=1;});

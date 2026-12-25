@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#141618">
 <meta name="robots" content="noindex">
 <meta name="referrer" content="no-referrer">
-<meta name="version" content="2026.12.24-r2">
+<meta name="version" content="2026.12.24-r3">
 <title>Dose e Conduta</title>
 <meta name="application-name" content="Dose e Conduta">
 <meta property="og:type" content="website">
@@ -678,6 +678,7 @@ dialog.caso h3{font:700 22px var(--fc);margin:0 0 14px}
 dialog.caso .btn,.registro .btn{margin:5px 5px 0 0;min-height:40px}
 dialog.caso :is(.alert,.caixa){margin:10px 0;display:flex}
 .registro{border-left:4px solid var(--accent);padding:8px 10px;background:var(--card-2);margin:6px 0 14px;overflow-wrap:anywhere}
+.registro.escolhaMarca .btn{display:block;width:100%;min-height:44px;text-align:left;line-height:1.3}
 .registro .pslinha,dialog .pslinha{overflow-wrap:anywhere;margin:8px 0;white-space:pre-line}
 #registrosPlano{margin:8px 0}
 
@@ -1036,7 +1037,7 @@ html[data-tema="claro"] #exemplo[data-perfil="ped"]{--accent:#00704c;--accent-so
 
 <div class="layout">
   <main>
-    <div id="avisoOffline" role="status" hidden>Versão local 2026.12.24-r2 · catálogo de 24/12/2026. Esta cópia não recebe atualizações. <a href="https://doseeconduta.com.br/" target="_blank" rel="noopener noreferrer">Conferir versão publicada</a></div>
+    <div id="avisoOffline" role="status" hidden>Versão local 2026.12.24-r3 · catálogo de 24/12/2026. Esta cópia não recebe atualizações. <a href="https://doseeconduta.com.br/" target="_blank" rel="noopener noreferrer">Conferir versão publicada</a></div>
     <section id="boasVindas" aria-labelledby="tituloBoasVindas" hidden>
       <div>
         <h2 id="tituloBoasVindas">Bem-vindo ao Dose e Conduta</h2>
@@ -1075,7 +1076,7 @@ html[data-tema="claro"] #exemplo[data-perfil="ped"]{--accent:#00704c;--accent-so
     <div id="lista"></div>
     <footer>
       <button class="btn" id="temaM" type="button" style="display:block;margin:0 0 12px;min-height:44px">Trocar tema claro/escuro</button>
-      <strong>Dose e Conduta</strong> · versão 2026.12.24-r2 · Catálogo de medicamentos · 24/12/2026.
+      <strong>Dose e Conduta</strong> · versão 2026.12.24-r3 · Catálogo de medicamentos · 24/12/2026.
       Ferramenta de apoio para médicos. Não substitui bula, protocolo institucional nem julgamento clínico.
       Na seção de adulto, confira sempre a diluição realmente preparada: a vazão calculada só vale para o preparo indicado no cartão.
       Confira sempre a concentração do frasco ou da ampola em mãos, a indicação, a função renal e hepática e alergias.
@@ -1083,7 +1084,7 @@ html[data-tema="claro"] #exemplo[data-perfil="ped"]{--accent:#00704c;--accent-so
       Os 511 cartões de medicamentos passaram por revisão documental assistida por IA. Confira fontes, divergências e restrições no cartão. A revisão não equivale à validação clínica independente. Consulte o <a href="https://github.com/DRGFERRARI/urgencia_emergencia/blob/main/REVISAO.md" target="_blank" rel="noopener">registro de revisões</a>.
       Achou um erro ou tem uma sugestão? Escreva para <a id="contato" href="mailto:gaferrari2707@icloud.com?subject=Dose%20e%20Conduta%3A%20erro%20ou%20sugest%C3%A3o">gaferrari2707@icloud.com</a>, dizendo o medicamento ou a escala, o peso e a idade usados e o que apareceu.
       <div id="copiaLocal">
-        <a class="btn" id="baixarOffline" href="./index.html" download="Dose e Conduta - 2026.12.24-r2.html">Baixar para consulta offline</a>
+        <a class="btn" id="baixarOffline" href="./index.html" download="Dose e Conduta - 2026.12.24-r3.html">Baixar para consulta offline</a>
         O arquivo contém o aplicativo sem os dados do atendimento. Substitua a cópia quando a versão publicada mudar.
       </div>
     </footer>
@@ -5400,7 +5401,7 @@ const ADULTO_PS = [
     fx: [["Adulto","1 gota em cada olho 2×/dia, de manhã e à noite"],["Máximo","1 gota por olho até 4×/dia, apenas se indicado"]],
     obs: "Ardor passageiro ao pingar. Contém cloreto de benzalcônio: retirar as lentes de contato antes e recolocar depois de pelo menos 15 minutos. Compressas frias e lágrima artificial ajudam.",
     rx: { nome: "Fumarato de cetotifeno 0,345 mg/mL (equivale a 0,25 mg/mL de cetotifeno), solução oftálmica", uso: "OFTÁLMICO", opc: [["1 gota 2x/dia", "Pingar 1 gota em cada olho 2 vezes ao dia, pela manhã e à noite, enquanto durarem os sintomas, até o retorno."]] } },
-  { cat: "Psiquiatria", nome: "Clomipramina", nomeSal: "Cloridrato de clomipramina", via: "VO", checarIdade: true, idosoManual: true,
+  { cat: "Psiquiatria", nome: "Clomipramina", nomeSal: "Cloridrato de clomipramina", marcaMultipla: "Clo", via: "VO", checarIdade: true, idosoManual: true,
     apres: "Comprimidos revestidos de 10 e 25 mg e de liberação prolongada de 75 mg (SR)",
     sus: "RENAME 2024, componente básico para 10 e 25 mg. A apresentação SR de 75 mg não consta.",
     fonte: "Clo e Anafranil / Anafranil SR, bulas profissionais. NICE CG31. RENAME 2024. Anvisa, lista C1.",
@@ -5409,20 +5410,23 @@ const ADULTO_PS = [
          ["Referência para adultos · depressão, TOC ou fobias","Início de 50–75 mg/dia. Titular gradualmente, se indicado, até 100–150 mg/dia. Máximo de 250 mg/dia em casos graves sob supervisão"]],
     obs: "Contraindicada com IMAO ou nos 14 dias antes ou depois, no infarto recente e no QT longo congênito. A bula de Anafranil contraindica aleitamento e doação de leite. Conferir trocas de antidepressivos, sobretudo fluoxetina. Rever serotoninérgicos, risco de convulsões, efeitos anticolinérgicos e sedação. Evitar fármacos que prolongam QT e corrigir hipocalemia. Aferir PA e obter ECG se risco cardiovascular relevante. Avaliar bipolaridade e risco de suicídio. Superdose cardiotóxica. Limitar quantidade e avaliar imediatamente se risco atual. Individualizar a partir de 60 anos. Retirada gradual.",
     aps: [
-      { rot: "10 mg · revestido · Clo", bulaAp: "Clo 10 mg", termosAp: ["Clo","Clo 10","Clomipramina 10"], sus: SUS_B,
+      { rot: "10 mg · revestido · Clo", bulaAp: "Clo 10 mg", termosAp: ["Clo 10","Clomipramina 10"], sus: SUS_B,
         fx: [["Pânico ou agorafobia","Início com 10 mg/dia em acompanhamento. Sem uso de resgate"],
              ["Após ajuste individual","Titular conforme resposta e tolerância. Usual 25–100 mg/dia, máximo 150 mg/dia"]],
         escolhaRx: "Confirme o início já orientado para pânico ou agorafobia, interações, QT e risco de suicídio",
         rx: { nome: "Cloridrato de clomipramina 10 mg, comprimido revestido", ctrl: "c1", opc: [
           ["10 mg/dia · etapa inicial do plano em acompanhamento","Tomar 1 comprimido de 10 mg por via oral 1 vez ao dia, até a reavaliação programada. Engolir sem mastigar. Não dirigir nem consumir álcool. Não mudar a dose nem interromper por conta própria."]
         ] } },
-      { rot: "25 mg · revestido · Anafranil", bulaAp: "Anafranil 25 mg", termosAp: ["Anafranil","Anafranil 25","Clomipramina 25"], sus: SUS_B,
+      { rot: "25 mg · revestido · Anafranil ou Clo", rotCadastro: "25 mg · revestido · Anafranil",
+        bulaAp: "Anafranil 25 mg ou Clo 25 mg", termosAp: ["Anafranil","Anafranil 25","Clo 25","Clomipramina 25"], sus: SUS_B,
         escolhaRx: "Escolha a manutenção já prescrita para depressão, TOC ou fobias após conferir interações, QT e risco de suicídio",
         rx: { nome: "Cloridrato de clomipramina 25 mg, comprimido revestido", ctrl: "c1", opc: [
           ["25 mg 2 vezes ao dia · 50 mg/dia","Tomar 1 comprimido inteiro de 25 mg por via oral 2 vezes ao dia (50 mg por dia), até a reavaliação. Engolir sem mastigar. Não dirigir nem consumir álcool. Não interromper por conta própria."],
           ["25 mg 3 vezes ao dia · 75 mg/dia","Tomar 1 comprimido inteiro de 25 mg por via oral 3 vezes ao dia (75 mg por dia), até a reavaliação. Engolir sem mastigar. Não dirigir nem consumir álcool. Não interromper por conta própria."]
         ] } },
-      { rot: "75 mg · liberação prolongada · Anafranil SR", bulaAp: "Anafranil SR 75 mg", termosAp: ["Anafranil SR","Anafranil 75","Anafranil SR 75","Anafranil 75 SR","Clomipramina 75","Clomipramina SR","Clomipramina SR 75","Clomipramina 75 SR"], sus: SUS_N,
+      { rot: "75 mg · liberação prolongada · Anafranil SR ou Clo", rotCadastro: "75 mg · liberação prolongada · Anafranil SR",
+        bulaAp: "Anafranil SR 75 mg ou Clo 75 mg de liberação prolongada",
+        termosAp: ["Anafranil SR","Anafranil 75","Anafranil 75 SR","Clo SR","Clo 75","Clo 75 SR","Clomipramina 75","Clomipramina SR","Clomipramina 75 SR"], sus: SUS_N,
         fx: [["Manutenção · depressão, TOC ou fobias","75 mg de liberação prolongada (SR) 1 vez ao dia, preferencialmente à noite"],
              ["Após resposta","Faixa de manutenção de 50–100 mg/dia. Confira a dose diária total. Sem titulação automática"]],
         escolhaRx: "Confirme a manutenção já prescrita com SR para depressão, TOC ou fobias, interações, QT e risco de suicídio",
@@ -8174,8 +8178,8 @@ function rotuloFicha() {
 }
 /* Uma linha nula na busca aponta o dado que falta ou abre o cartão com o motivo da restrição. */
 function buscaAdultoNaFicha(texto){
-  const q=semAcento(texto.trim());
-  return ADULTO.filter(m=>permitidoFarmacia(m)&&correspondeMedicamento(q,m,"adu"));
+  const q=semAcento(texto.trim()),pedido=apresentacaoSolicitada(q);
+  return ADULTO.filter(m=>permitidoFarmacia(m)&&correspondeMedicamento(q,m,"adu",pedido));
 }
 function buscarPS(texto, w, candidatos) {
   const q = semAcento((texto || "").trim()), out = [];
@@ -8404,7 +8408,8 @@ function cartoesNaFicha(box,texto,achados,res){
         const a=efetivo(m,j);
         return (!filtroFarmacia||registroFarmacia(m,j))&&a.rx?.nome&&!a.somenteReferencia;
       });
-      const nota=(k==null?m.via:m.aps[k].rot)+" · "+(temModelo?"Ver receita":"Somente consulta");
+      const nota=pedido?.m===m&&pedido.escolher?"Conferir apresentação na embalagem":
+        (k==null?m.via:m.aps[k].rot)+" · "+(temModelo?"Ver receita":"Somente consulta");
       d.appendChild(linkAdulto(texto,m,m.nome,k,nota));
     }
     if(consultas.length>6)d.appendChild(el("div","apres","Há mais resultados. Digite mais letras para refinar a busca."));
@@ -9420,6 +9425,7 @@ function roteiroClinico(t) {
    cartão. A escolha da receita continua separada, inclusive em retornos à busca. */
 const apresentacoesPorTermo=new Map();
 for(const m of ADULTO){
+  if(m.marcaMultipla)apresentacoesPorTermo.set(limpaBusca(m.marcaMultipla),{m,k:null,escolher:true});
   if(m.nomeSal)apresentacoesPorTermo.set(limpaBusca(m.nomeSal),{m,k:null});
   m.aps?.forEach((ap,k)=>{
     for(const nome of ap.termosAp||[]){
@@ -9430,7 +9436,35 @@ for(const m of ADULTO){
   });
 }
 function apresentacaoSolicitada(q){
-  return apresentacoesPorTermo.get(limpaBusca(q).replace(/(\d)\s*mg(?=(?: sr)?$)/,"$1"));
+  const t=limpaBusca(q);
+  // Clo identifica três apresentações. Só uma expressão reconhecida por inteiro
+  // escolhe a concentração. Não confundir um número solto com parte de outro nome.
+  const forma=t.match(/^(clo|anafranil|(?:cloridrato de )?clomipramina)(?: |(?=\d))(.+)$/);
+  if(!forma||!/\d|^(?:s\.?r|l\.?p|liberacao|comprimidos?|cp)\b/.test(forma[2]))
+    return apresentacoesPorTermo.get(t)||null;
+  const sufixo=forma[2].replace(/(?:de )?liberacao (?:prolongada|lenta)\b/g,"sr")
+    .replace(/(\d)\s*mg(?= |$|sr$|lp$)/g,"$1 ")
+    .replace(/\b(?:s\.?r|l\.?p)\.?(?= |\d|$)/g,"sr ")
+    .replace(/\s+/g," ").trim().replace(/\bsr (\d+)$/,"$1 sr");
+  const pedido=apresentacoesPorTermo.get(forma[1]+" "+sufixo);
+  if(pedido?.k!=null)return {...pedido,exato:true};
+  return {...apresentacoesPorTermo.get("clo"),exato:true,incompleta:true};
+}
+function escolherFormaDaMarca(m,pedido) {
+  const d=el("div","registro escolhaMarca");
+  d.append(el("strong",null,m.nome),el("p",null,pedido.incompleta
+    ?"Confira a apresentação na embalagem. A busca não identificou uma das formas cadastradas."
+    :m.marcaMultipla+" tem mais de uma apresentação. Escolha a que está na embalagem."));
+  m.aps.forEach((ap,k)=>{
+    if(filtroFarmacia&&!registroFarmacia(m,k))return;
+    d.appendChild(botaoAcao(ap.rot,()=>{
+      definirAp(chave(m),k);
+      $("busca").value=m.nome;
+      focoNaLista=true;aplicarBusca(false);
+    },null,"btn abrirConferida"));
+  });
+  if(filtroFarmacia)d.appendChild(el("p","nota","Somente apresentações conferidas em "+unidadeFarmacia+". Confirme o estoque atual."));
+  return d;
 }
 function orientarApDaBusca(){
   if(modoApp!=="adu")return;
@@ -9438,9 +9472,9 @@ function orientarApDaBusca(){
   if(pedido?.k!=null&&(!filtroFarmacia||registroFarmacia(pedido.m,pedido.k)))
     definirAp(chave(pedido.m),pedido.k);
 }
-function correspondeMedicamento(q,m,modo) {
-  const pedido=modo==="adu"&&apresentacaoSolicitada(q);
+function correspondeMedicamento(q,m,modo,pedido=modo==="adu"&&apresentacaoSolicitada(q)) {
   if(pedido?.m===m)return pedido.k==null?permitidoFarmacia(m):!filtroFarmacia||!!registroFarmacia(m,pedido.k);
+  if(pedido?.exato)return false;
   const tema=temaClinico(q,modo);
   if(tema?.itens.length) return tema.itens.includes(m.nome);
   return casaBusca(q,m.nome,textoItem(m),marcasDe(m).join(" "));
@@ -9475,7 +9509,8 @@ const dataValidaFarmacia=data=>/^\d{4}-\d{2}-\d{2}$/.test(data)&&!isNaN(Date.par
     new Date(data).toISOString().slice(0,10)===data&&data<=dataLocal();
 function assinaturaFarmacia(m,k) {
   const ap=m.aps?.[k];
-  return JSON.stringify([chave(m),k,m.via,ap?.rot||m.apres||"",ap?.via||"",ap?.conc||m.conc||"",ap?.inf?.sol||m.inf?.sol||""]);
+  // Manter as conferências locais ao acrescentar outra marca da mesma forma e concentração.
+  return JSON.stringify([chave(m),k,m.via,ap?.rotCadastro||ap?.rot||m.apres||"",ap?.via||"",ap?.conc||m.conc||"",ap?.inf?.sol||m.inf?.sol||""]);
 }
 function nomeApresentacao(m,k) {return m.nome+" · "+(m.aps?.[k]?.rot||m.apres||m.via||"");}
 function lerFarmacia() {
@@ -10595,6 +10630,7 @@ const ORIGEM_CATALOGO = {
    O texto da revisão e os destinos dos links fazem parte da cópia offline. A abertura dos links requer conexão. */
 const FONTES_CLINICAS = {
   "clo10:11": ["EMS Sigma · Clo 10 mg, bula profissional (cópia) · pp. 2 e 11","https://uploads.consultaremedios.com.br/drug_leaflet/pro/Bula-Clo-Profissional-Consulta-Remedios.pdf#page=11"],
+  "clo:20": ["EMS Sigma · Clo 25 mg e 75 mg de liberação prolongada, bula profissional (cópia) · p. 20","https://uploads.consultaremedios.com.br/drug_leaflet/pro/Bula-Clo-Profissional-Consulta-Remedios.pdf#page=20"],
   "anafranil:8": ["Sandoz · Anafranil 25 mg e SR 75 mg, bula profissional de 03/07/2026 (cópia) · pp. 4–9","https://farmacia.salvador.br/bula/documentos/100470657-health_professional-bdb8b880d521117c0d92250017526326.pdf#page=8"],
   "clomi:toc": ["NICE · TOC em adultos, CG31 · 1.5.4.4 e 1.5.4.11–15","https://www.nice.org.uk/guidance/cg31/chapter/Recommendations"],
   "clomi:rename": ["MS · RENAME 2024, componente básico · p. 95 do arquivo","https://bvsms.saude.gov.br/bvs/publicacoes/relacao_nacional_medicamentos_2024.pdf#page=95"],
@@ -12718,7 +12754,7 @@ const REVISAO_DA_DOSE = {
   "A:Fenticonazol": ["A355","Creme 20 mg/g, 5 g à noite por 7 dias, ou óvulo de 600 mg em dose única. Evitar na gestação.",["fentvc:2-3","fenti:2-3","pcistbis:117"]],
   "A:Moxifloxacino colírio": ["A356","Cloridrato 5,45 mg/mL equivale a 5 mg/mL de moxifloxacino. Uma gota 3 vezes/dia por 7 dias.",["vigam:2","vigam:4","bacteriale"]],
   "A:Tobramicina + dexametasona colírio": ["A357","1–2 gotas de 4/4 a 6/6 h. Intensificação apenas nas primeiras 24–48 h. Até 20 mL inicialmente. Reexame obrigatório antes de repetir.",["tobraxd:10","tobraxd:13-16","tobrc:6","bacteriale"]],
-  "A:Clomipramina": ["A359","Clo 10 mg para o início já orientado no pânico ou na agorafobia. Para manutenção de depressão, TOC ou fobias, o modelo cobre 25 mg duas ou três vezes ao dia ou SR 75 mg à noite. São recortes da bula. O limite de 60 anos para o texto automático é uma precaução do aplicativo. Verificar também os medicamentos em uso fora da receita.",["clo10:11","anafranil:8","clomi:toc","clomi:rename","clomi:c1","clomi:zyvox","tramp:11","clomi:ciclo","bupbr:4"]],
+  "A:Clomipramina": ["A359","Confira a apresentação de Clo. Há comprimidos de 10 e 25 mg e de 75 mg de liberação prolongada. Clo 10 mg para o início já orientado no pânico ou na agorafobia. Para manutenção de depressão, TOC ou fobias, o modelo cobre 25 mg duas ou três vezes ao dia ou SR 75 mg à noite. São recortes da bula. O limite de 60 anos para o texto automático é uma precaução do aplicativo. Verificar também os medicamentos em uso fora da receita.",["clo10:11","clo:20","anafranil:8","clomi:toc","clomi:rename","clomi:c1","clomi:zyvox","tramp:11","clomi:ciclo","bupbr:4"]],
   "A:Cetotifeno colírio": ["A358","Cetotifeno 0,25 mg/mL, 1 gota em cada olho 2 vezes/dia. Máximo de 1 gota 4 vezes/dia.",["octfb:2","octfb:4-5","zaditeb:5"]]
 };
 const FONTES_TOPICOS = {
@@ -13242,6 +13278,7 @@ function render() {
   if (modoApp === "esc") { renderEscalas(); return; }
   const e = lerEntradas(), w = e.w, i = e.i;
   const q = semAcento($("busca").value.trim());
+  const pedido=modoApp==="adu"&&apresentacaoSolicitada(q);
   const tema=temaClinico(q,modoApp);
   const esperarPerfil=tema?.id==="pcr"&&!perfilAtivo;
 
@@ -13296,7 +13333,7 @@ function render() {
   if (!soCategorias) catsMed().forEach(cat => {
     if (catAtual !== "Todos" && catAtual !== DOMI && catAtual !== cat) return;
     const itens = listaAtual().filter(m => m.cat === cat && (permitidoFarmacia(m)||!q&&fixados[chave(m)]||aberto&&selItem[modoApp]===chave(m)) && (catAtual !== DOMI || (m.rx && m.rx.uso !== "INJETÁVEL")) &&
-      (!q || correspondeMedicamento(q,m,modoApp)));
+      (!q || correspondeMedicamento(q,m,modoApp,pedido)));
     if (itens.length) grupos.push({ cat: cat, itens: itens.map(m => ({ id: chave(m), m: m })) });
   });
   /* Pediatria no computador: os fixados abrem a lista. */
@@ -13351,7 +13388,7 @@ function render() {
         l1.appendChild(esq);
         if (x.m) { const v = efetivo(x.m).via; l1.appendChild(el("span", "via " + viaClasse(v), v)); }
         b.appendChild(l1);
-        const rd = esperarPerfil ? {txt:"Escolha o perfil"} : tema?.escolher && !aberto ? {txt:"Conferir cartão"} : x.m ? resumoDose(x.m, w, i, pesoOk) : { txt: "sem cálculo por peso" }, rs = el("span", "rs" + (rd.alerta ? " alerta" : ""), rd.txt);
+        const rd = esperarPerfil ? {txt:"Escolha o perfil"} : tema?.escolher && !aberto ? {txt:"Conferir cartão"} : pedido?.escolher&&pedido.m===x.m ? {txt:"Conferir apresentação"} : x.m ? resumoDose(x.m, w, i, pesoOk) : { txt: "sem cálculo por peso" }, rs = el("span", "rs" + (rd.alerta ? " alerta" : ""), rd.txt);
         rs.title = rd.txt; if (q && x.m && !rd.alerta) rs.appendChild(el("span", "cl", " · " + x.m.cat)); b.appendChild(rs);
         b.tabIndex = x === atual ? 0 : -1;   // só o item escolhido entra na ordem do Tab; as setas percorrem os demais
         b.onclick = () => { if (telaEstreita() && mostra && x.id === selItem[modoApp]) { aberto = false; recolhido = true; render(); return; } const abre = () => { selItem[modoApp] = x.id; aberto = true; focoNaLista = true; render(); }; if (telaEstreita()) navegar(abre); else abre(); };
@@ -13359,7 +13396,8 @@ function render() {
         if (x === atual) linhaAtual = b;
       });
     });
-    if(atual.m&&filtroFarmacia&&permitidoFarmacia(atual.m)&&!registroFarmacia(atual.m,apSel[atual.id]||0))
+    if(pedido?.escolher&&pedido.m===atual.m)det.appendChild(escolherFormaDaMarca(atual.m,pedido));
+    else if(atual.m&&filtroFarmacia&&permitidoFarmacia(atual.m)&&!registroFarmacia(atual.m,apSel[atual.id]||0))
       det.appendChild(escolherConferida(atual.m));
     else if (atual.m) det.appendChild(cartao(atual.m, w, i, pesoOk));
     else {
@@ -14147,7 +14185,7 @@ gravaNav(estadoNav());
           </details>
           <details>
             <summary>Onde encontro a clomipramina?</summary>
-            <p>Em <b>Adulto</b>, busque <b>clomipramina</b> ou abra <b>Psiquiatria</b>. Confira se o produto é de 10 ou 25 mg (revestido) ou de 75 mg (liberação prolongada, Anafranil SR). Digite a idade e confira o esquema já orientado e os alertas antes de usar <b>+ Receita</b>.</p>
+            <p>Em <b>Adulto</b>, busque <b>clomipramina</b> ou abra <b>Psiquiatria</b>. Confira se o produto é de 10 ou 25 mg (revestido) ou de 75 mg (liberação prolongada, Anafranil SR ou Clo). Para buscar por <b>Clo</b>, digite também a concentração ou escolha uma das três apresentações no cartão. Digite a idade e confira o esquema já orientado e os alertas antes de usar <b>+ Receita</b>.</p>
             <p>O cartão não faz titulação automática. A checagem entre itens da receita é parcial. Revise também os medicamentos em uso e as trocas recentes.</p>
           </details>
           <details>
