@@ -1,5 +1,16 @@
 # Dose e Conduta · 25 de dezembro de 2026
 
+**Versão 2026.12.25-r5**
+
+### Quatro doses revistas pelas fontes atuais
+
+- **P127, aciclovir na gengivoestomatite herpética. Dose alterada.** Passa de 10 para **15 mg/kg por tomada**, 5 vezes ao dia por 7 dias. O máximo continua em 200 mg por tomada. A dose e o teto são os do [protocolo do Einstein, versão 3, de junho de 2025](https://medicalsuite.einstein.br/pratica-medica/Pathways/Gengivoestomatite%20v.3.pdf), que admite início em até 96 h. O [ensaio controlado de Amir, BMJ 1997](https://doi.org/10.1136/bmj.314.7097.1800), usou 15 mg/kg por 7 dias em crianças de 1 a 6 anos. O volume é ajustado para baixo, à marca da seringa (0,1 mL, ou 0,05 mL se a diferença passar de 5%). Pesos que antes bloqueavam a receita por exigir mais de duas casas decimais (8,5 kg, por exemplo) passam a ter dose. A monografia de Perth, de março de 2026, continua em 10 mg/kg com o mesmo teto, e o cartão registra essa divergência. A partir de 20 kg nada muda.
+- **A051, fenobarbital no estado de mal do adulto. Dose alterada.** Uma única linha de **15 mg/kg, máximo de 2.500 mg**, conforme a [Liga Brasileira de Epilepsia, 2024, p. 96 do PDF](https://epilepsia.org.br/wp-content/uploads/2025/04/LIVRO_EPILEPSIA_PRATICA_2024_CY.pdf#page=96). A velocidade de até 50 mg/min continua sendo a do HUWC-UFC. A [American Epilepsy Society, 2016](https://pmc.ncbi.nlm.nih.gov/articles/PMC4749120/) indica a mesma dose, só quando fosfenitoína, valproato e levetiracetam não estão disponíveis. A [Neurocritical Care Society, 2012](https://doi.org/10.1007/s12028-012-9695-z) usa 20 mg/kg. Antes o cartão seguia o HUWC-UFC, 15–20 mg/kg até 1.000 mg. Com esse teto, um adulto acima de 67 kg recebia menos que 15 mg/kg e as duas opções geravam a mesma linha. O esquema do HUWC e o da bula do Fenocris, menor e repetido a cada 6 h se necessário, ficam descritos nos cuidados. O fenobarbital da Pediatria não mudou.
+- **P105, glicose na hipoglicemia pediátrica. Dose mantida** em 2 mL/kg de glicose a 10% (0,2 g/kg), da ISPAD (2022) e do RCH. O cartão passa a informar o limite de 5 mL/kg da ISPAD e a avisar que a intoxicação por sulfonilureia exige outra dose, 0,5–1 g/kg com infusão contínua nos casos sintomáticos e, às vezes, octreotida, segundo a [SBTox e a ABRACIT, 2025, pp. 27–28 do PDF](https://abracit.org.br/wp/wp-content/uploads/2025/03/Recomendacoes_Antidotos_SBTox_ABRACIT_final.pdf#page=27).
+- **P022, penicilina benzatina na faringite estreptocócica. Corte mantido** em 27 kg, da Diretriz Brasileira de Valvopatias de 2026. O cartão passa a informar que o [documento 175 da SBP, de outubro de 2024, tabela 1](https://sbp.com.br/fileadmin/user_upload/24640b-DC_-_Febre_reumatica-diagn_tratam_profilaxia.pdf#page=7), usa 20 kg. As duas divergem entre 20 e 27 kg.
+
+**Limites.** O protocolo do Einstein foi lido em uma cópia de texto, sem acesso ao PDF original. Do ensaio de 1997 e do capítulo de hipoglicemia da ISPAD de 2026 foram lidos só os resumos. A AES foi lida no algoritmo de uma página. Entre as fontes consultadas, o teto de 2.500 mg do fenobarbital aparece só na Liga Brasileira de Epilepsia. O catálogo mantém 511 cartões e 736 apresentações. Continua necessária a validação clínica independente.
+
 **Versão 2026.12.25-r4**
 
 ### Vômitos na criança, números que se medem, aviso ao sair e buscas
