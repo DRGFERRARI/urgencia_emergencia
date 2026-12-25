@@ -185,7 +185,11 @@ caso("clinica","enoxaparina por indicação, idade, fase e função renal",async
 
 caso("clinica","confirmar os restantes, desfazer e enviar a ressalva",async({p,ok})=>{
   await p.click("#modoEsc");await p.fill("#busca","qsofa");
-  await p.locator('#rol [data-id="qsofa"]').click();
+  const qsofa=p.locator('#rol .it[data-id="qsofa"]');
+  ok(await p.locator("#rol .it").count()===1 && await p.locator("#det label.ck").first().isVisible(),"resultado único deve abrir a escala");
+  await qsofa.click();
+  ok(!await p.locator("#det label.ck").first().isVisible(),"toque na escala aberta deve recolhê-la");
+  await qsofa.click();
   await p.locator("#det label.ck").first().click();
   ok(await p.isDisabled("#escFicha") && await p.isDisabled("#escCopiar"),"qSOFA parcial exportável");
   await p.click("#escRestantes"); await p.click("#escFicha");
@@ -504,6 +508,17 @@ caso("recursos","reavaliação, transferência e exames sem declarar ações pla
   await p.click("#fecharTransferencia");await p.evaluate(()=>limparPaciente());await p.click("#abrirTransferencia");
   ok(!/Exame 1|adrenalina|19:50|Leito/i.test(await resumo()),"dados residuais");
 },390);
+caso("busca","ao sair de Adulto, a busca de escala não apaga o horário que vai para a Ficha",async({p,ok})=>{
+  await p.click("#modoAdu");await p.fill("#idade","45");await p.click("#modoEsc");
+  await p.evaluate(()=>{
+    $("busca").value="qsofa";$("busca").dispatchEvent(new Event("input",{bubbles:true}));
+    document.querySelector('#rol .it[data-id="qsofa"]').click();
+    $("escNenhum").click();$("horaMedida").value="12:00";$("horaMedida").dispatchEvent(new Event("input",{bubbles:true}));
+  });
+  await p.waitForTimeout(250);
+  ok(await p.inputValue("#horaMedida")==="12:00","a busca apagou o horário já informado");
+  await p.click("#escFicha");ok(await p.evaluate(()=>ficha.esc.includes("12:00")),"horário não registrado na Ficha");
+});
 caso("recursos","diferenciar medida seriada de correção de uma escala",async({p,ok,ficha})=>{
   await p.click("#modoEsc");await p.fill("#busca","qsofa");await p.waitForSelector('#rol .it[data-id="qsofa"]');await p.locator('#rol .it[data-id="qsofa"]').click();
   await p.click("#escNenhum");await p.fill("#horaMedida","12:00");await p.click("#escFicha");

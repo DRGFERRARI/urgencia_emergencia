@@ -6052,7 +6052,7 @@ const infSel = {};   // chave do medicamento e do preparo -> dose desejada digit
 const chaveInf = (m,ap) => chave(m) + "|" + (ap ?? apSel[chave(m)] ?? 0);
 /* Texto da dose desejada: o que foi digitado; se nada foi digitado e a infusão tem dose única (mínimo = máximo), essa dose. */
 const doseInf = (m,ap) => { const t = infSel[chaveInf(m,ap)]; return t != null ? t : m.inf.min === m.inf.max ? fmt3(m.inf.min) : ""; };
-const psSel = {};    // chave do medicamento -> índice da linha de conduta escolhida
+const psSel = {};    // chave do medicamento -> origem da linha em Adulto ou índice em Pediatria
 const psAssin = {};  // Pediatria: peso, idade e apresentação em que a linha foi escolhida; se mudarem, a escolha volta à primeira linha
 
 /* O alvo digitado não deve mudar entre o campo, o cálculo, o texto e a conferência da bomba. */
@@ -7232,27 +7232,35 @@ function linhasPS(m,w,ap) {
   return rascunhosPS(m,w,ap).filter(l=>!restricaoPreparo(m,l));
 }
 function rascunhosPS(m,w,ap){
-  return gerarLinhasAdulto(m,w,ap).map(t=>sinalizarMedida(m,t));
+  return opcoesCondutaAdulto(m,w,ap).map(o=>o.texto);
 }
-function gerarLinhasAdulto(m, w, ap) {
+function opcoesCondutaAdulto(m,w,ap) {
   if (m.nvDose || m.somenteReferencia || m.conferenciaIV) return [];
-  if(m.regCorrecao){const l=resultadoCorrecaoSC()?.linha;return l?[l]:[];}
+  const unica=t=>t?[{texto:sinalizarMedida(m,t),origens:[0]}]:[];
+  if(m.regCorrecao)return unica(resultadoCorrecaoSC()?.linha);
   if(m.checarIdade) {
     const i=contextoPaciente().i;
     if(i==null||(m.idosoManual&&i>=720)||(m.idadeMaxAdulto&&Math.floor(i)>m.idadeMaxAdulto))return [];
-    if(m.tiopental&&i>=720)return w?[psExata("Tiopental",w,2,25,"EV em 20–30 s na indução em idoso, titular ao efeito sob monitorização e suporte ventilatório",1000).toLocaleUpperCase("pt-BR")]:[];
+    if(m.tiopental&&i>=720)return w?unica(psExata("Tiopental",w,2,25,"EV em 20–30 s na indução em idoso, titular ao efeito sob monitorização e suporte ventilatório",1000).toLocaleUpperCase("pt-BR")):[];
   }
-  if (m.enox) { const x=esquemaEnox(m,w); return x.linha ? [x.linha.toLocaleUpperCase("pt-BR")] : []; }
-  const out = [];
-  (m.ps || []).forEach(l => { const t = typeof l === "function" ? (w ? l(w) : null) : l; if (t) out.push(t); });
+  if(m.enox)return unica(esquemaEnox(m,w).linha?.toLocaleUpperCase("pt-BR"));
+  // O índice é o da indicação no catálogo, antes de filtrar por peso ou unir textos iguais.
+  const out=new Map();
+  function incluir(origem,t){
+    if(!t)return;
+    const linha=t.toLocaleUpperCase("pt-BR");
+    if(!out.has(linha))out.set(linha,[]);
+    out.get(linha).push(origem);
+  }
+  (m.ps||[]).forEach((l,j)=>incluir(j,typeof l==="function"?(w?l(w):null):l));
   if (m.inf && m.inf.ps && (w || !precisaPesoInf(m.inf))) {
     const d = num(doseInf(m,ap)), teto = m.inf.tetoH ? m.inf.tetoH / m.inf.sol : Infinity;
     const ok = alvoAdmitido(m.inf,d), v = ok ? vazao(m.inf, d, w) : 0;
     /* Quando o teto por hora corta a vazão, a linha diz o teto e a dose de fato infundida, não a dose pedida. */
     const dito = !ok ? "" : v > teto + 1e-10 ? "teto de " + fmt(m.inf.tetoH) + " " + m.inf.un.split("/")[0] + "/h = " + valorDose(m.inf.tetoH / fatorInf(m.inf, w)) + " " + m.inf.un : alvoTexto(d) + " " + m.inf.un;
-    out.push(m.inf.ps + " ("+concentracaoInf(m.inf.sol,m.inf.un)+") EV em BIC a " + (ok && vzAdulto(m.inf,v,w)!=="—" ? vzAdulto(m.inf,v,w) + " mL/h (" + dito + ")" + faseInf(m.inf,d) + avisoVazao(Math.min(v,teto)) : "___ mL/h"));
+    incluir("inf",m.inf.ps + " ("+concentracaoInf(m.inf.sol,m.inf.un)+") EV em BIC a " + (ok && vzAdulto(m.inf,v,w)!=="—" ? vzAdulto(m.inf,v,w) + " mL/h (" + dito + ")" + faseInf(m.inf,d) + avisoVazao(Math.min(v,teto)) : "___ mL/h"));
   }
-  return [...new Set(out.map(t => t.toLocaleUpperCase("pt-BR")))];
+  return [...out].map(([t,origens])=>({texto:sinalizarMedida(m,t),origens}));
 }
 /* Pediatria: o item é feito na unidade? Os sem receita (injetáveis, nebulizações, hidratação venosa),
    os de receita injetável (aplicados na unidade ou no posto) e os marcados com `unid`. */
@@ -7368,10 +7376,12 @@ function temCondutaNestaApresentacao(m){
 }
 function condutaDoAdulto(b,card,m,w,i,aoInf,pedeIdade,pedePeso){
   const k=chave(m),peso=pesoAdulto(),trava=impedimento(m,false,w,i);
-  const linhas=()=>trava?[]:rascunhosPS(m,peso);
-  let ls=linhas();
+  const linhas=()=>trava?[]:opcoesCondutaAdulto(m,peso);
+  let ops=linhas(),ls=ops.map(o=>o.texto);
   const obrigatoria=m.avaliarIdade&&i>=900&&ls.length>1;
-  const escolha=()=>obrigatoria&&psSel[k]==null?-1:Math.min(psSel[k]||0,ls.length-1);
+  const escolha=()=>psSel[k]==null?(obrigatoria||!ls.length?-1:0):ops.findIndex(o=>o.origens.includes(psSel[k]));
+  const mudou=ls.length&&psSel[k]!=null&&escolha()<0;
+  const rever=mudou?el("div","alert warn","A linha escolhida está indisponível com os dados atuais. Confira os dados ou selecione outra linha."):null;
   const restricao=l=>restricaoPreparo(m,l)||alertaAlergia(m,l);
   const incluir=el("button","btn","+ Conduta"),nota=el("div","tag warn"),previa=el("div","pslinha");
   incluir.type="button";
@@ -7391,6 +7401,7 @@ function condutaDoAdulto(b,card,m,w,i,aoInf,pedeIdade,pedePeso){
       texto.textContent=bloqueio||ls[j];
       texto.classList.toggle("pslinha",!longo&&j===n&&!bloqueio);
     });
+    if(rever)rever.hidden=n>=0;
     if(resumo)resumo.textContent=n<0?"Escolha a linha para a conduta":"Ver opções de conduta · "+(n+1)+" de "+ls.length;
     previa.hidden=!l||!!motivo;previa.textContent=previa.hidden?"":l;
     nota.hidden=!motivo||!!trava||!!(alternativas.length&&n>=0&&!longo);
@@ -7399,7 +7410,7 @@ function condutaDoAdulto(b,card,m,w,i,aoInf,pedeIdade,pedePeso){
     atalho.hidden=!ls.some(t=>t.includes("__"));
     if(dose)atalho.textContent=dose.value.trim()?"Corrigir dose da infusão":"Informar dose da infusão";
   }
-  if(ls.length>1){
+  if(ls.length>1||mudou){
     const grupo=el("div","opcoesPS");
     grupo.setAttribute("role","radiogroup");grupo.setAttribute("aria-label","Linha para a conduta");
     if(obrigatoria){
@@ -7407,9 +7418,17 @@ function condutaDoAdulto(b,card,m,w,i,aoInf,pedeIdade,pedePeso){
       const aviso=el("div","alert warn","A partir de 75 anos, confira a dose do protocolo de IAM antes de incluir. A dose integral e a reduzida são excludentes.");
       aviso.id="criterioPS";grupo.setAttribute("aria-describedby",aviso.id);b.appendChild(aviso);
     }
+    if(rever){
+      rever.id="reverLinhaPS";grupo.setAttribute("aria-required","true");
+      grupo.setAttribute("aria-describedby",rever.id);b.appendChild(rever);
+    }
     ls.forEach((t,n)=>{
-      const rot=opcaoAdulto("radio","opcaoConduta",n,"",false,j=>{psSel[k]=j;atualizar();});
-      alternativas.push({campo:rot.querySelector("input"),texto:rot.querySelector("span")});
+      const escolher=()=>{psSel[k]=ops[n].origens[0];atualizar();};
+      const rot=opcaoAdulto("radio","opcaoConduta",n,"",false,escolher);
+      const campo=rot.querySelector("input");
+      // Tocar na opção já destacada também expressa uma escolha, sem disparar change.
+      campo.addEventListener("click",()=>{if(campo.checked)psSel[k]=ops[n].origens[0];});
+      alternativas.push({campo,texto:rot.querySelector("span")});
       grupo.appendChild(rot);
     });
     if(longo){
@@ -7417,7 +7436,7 @@ function condutaDoAdulto(b,card,m,w,i,aoInf,pedeIdade,pedePeso){
       mais.append(resumo,grupo);b.append(mais,previa);
     }else b.appendChild(grupo);
   }else if(ls.length)b.appendChild(previa);
-  aoInf.f=()=>{ls=linhas();atualizar();};
+  aoInf.f=()=>{ops=linhas();ls=ops.map(o=>o.texto);atualizar();};
   atualizar();
   incluir.onclick=()=>{
     const l=ls[escolha()];
@@ -8409,17 +8428,13 @@ function exibirLinhasDaFicha(destino,res,achados,texto,w,idade,pedidos){
   let ultimo = null;
   res.forEach(r => {
     const grupo=porIdade.includes(r)?porIdade:porPeso.includes(r)?porPeso:null;
-    if(grupo&&r!==grupo[0])return;
-    const nome=grupo?.length>1?[...new Set(grupo.map(x=>x.item))].join(" · "):r.nome;
-    if(nome!==ultimo){
-      if(grupo?.length>1)destino.appendChild(el("div","fgrupo",nome));
-      else{
-        const revisar=res.find(x=>x.nome===r.nome&&x.abrir);
-        const nota=revisar&&!grupo?(revisar.rot||(r.m.regCorrecao?"Conferir glicemia e indicação":"Conferir indicação, idade e ClCr")):"";
-        const link=linkAdulto(texto,r.cartao,nome,r.ap,nota,!!(revisar&&!grupo&&r.m.inf?.ps));
-        link.classList.add("fgrupo");destino.appendChild(link);
-      }
-      ultimo=nome;
+    // Manter a consulta de cada apresentação. Só o pedido do dado é compartilhado.
+    if(r.nome!==ultimo){
+      const revisar=!grupo&&res.find(x=>x.nome===r.nome&&x.abrir);
+      const nota=revisar?(revisar.rot||(r.m.regCorrecao?"Conferir glicemia e indicação":"Conferir indicação, idade e ClCr")):"";
+      const link=linkAdulto(texto,r.cartao,r.nome,r.ap,nota,!!(revisar&&r.m.inf?.ps));
+      link.classList.add("fgrupo");destino.appendChild(link);
+      ultimo=r.nome;
     }
     if(grupo){
       const aviso=grupo===porPeso?"Informe o peso de 30 a 300 kg para conferir a dose e os limites.":
@@ -9286,7 +9301,7 @@ function temaClinico(q,modo) {
 function consultarTema(q,modo,med,alvo=med?chave(med):"") {
   navegar(()=>{
     abrePainel(false);
-    if(modoApp!==modo) trocarModo(modo);
+    if(modoApp!==modo) trocarModo(modo,false); // A consulta já traz seu próprio termo e alvo.
     $("busca").value=q; catAtual=med&&!q?med.cat:"Todos";recomecarLista();montarChips();
     if(alvo){selItem[modo]=alvo;aberto=true;focoNaLista=true;}
     render();medirCabecalho();
@@ -9416,6 +9431,12 @@ for(const m of ADULTO){
 }
 function apresentacaoSolicitada(q){
   return apresentacoesPorTermo.get(limpaBusca(q).replace(/(\d)\s*mg(?=(?: sr)?$)/,"$1"));
+}
+function orientarApDaBusca(){
+  if(modoApp!=="adu")return;
+  const pedido=apresentacaoSolicitada($("busca").value);
+  if(pedido?.k!=null&&(!filtroFarmacia||registroFarmacia(pedido.m,pedido.k)))
+    definirAp(chave(pedido.m),pedido.k);
 }
 function correspondeMedicamento(q,m,modo) {
   const pedido=modo==="adu"&&apresentacaoSolicitada(q);
@@ -9675,7 +9696,8 @@ function opcoesDeReceita(b,m,ch,w,i){
   const bloqueio=espera?(op.length===1?motivoReceita(m,false,w,i,ch,0):impedimento(m,false,w,i)||conflitoReceita(ch)):motivo;
   const item=motivo?null:itemReceitaAdulto(m,w,ch);
   b.classList.add("receitaAdulto");
-  b.appendChild(el("div","apresentacaoRx",item?.titulo||m.rx.nome));
+  const tituloPendente=m.rx.tituloPorPeso?m.nome+" · "+m.apres:m.rx.nome;
+  b.appendChild(el("div","apresentacaoRx",item?.titulo||tituloPendente));
   if(bloqueio&&!/^informe (a idade|o peso)/i.test(bloqueio)&&impedimento(m,false,w,i))
     return {noClique:false,item:null,motivo,bloqueio};
   const mudar=(n,marcada)=>{
@@ -13941,9 +13963,16 @@ function pintarEscalaLista(e) {
   if (rs && res.ok) rs.textContent = (res.tot != null ? (res.exibido ?? fmt(res.tot)) + (res.curta ? " — " : "") : "") + (res.curta || "");
 }
 
-function trocarModo(novo) {
+function trocarModo(novo,usarBuscaAnterior=true) {
+  // A busca ainda agendada pertence à aba de origem. Não a deixar desfazer uma escolha na nova aba.
+  if(esperaBusca!=null){
+    orientarApDaBusca();
+    cancelarBuscaPendente();
+  }
+  const trazerTermo=usarBuscaAnterior&&novo==="adu"&&ultimoMed==="ped";
   if(novo!=="ficha") retornoConsulta=null;
   if (modoApp !== "ficha") buscaDe[modoApp === "esc" ? "esc" : "med"] = $("busca").value; modoApp = novo; if (novo === "ped" || novo === "adu") ultimoMed = novo; catAtual = "Todos"; aberto = recolhido = false; $("busca").value = novo === "ficha" ? "" : buscaDe[novo === "esc" ? "esc" : "med"];
+  if(trazerTermo)orientarApDaBusca();
   $("rotModo").textContent = novo === "ped" ? "Pediatria" : novo === "adu" ? "Adulto" : novo === "esc" ? "Escalas" : "Ficha"; listaNova = true;
   $("modoPed").className = "btn" + (novo === "ped" ? " on" : "");
   $("modoAdu").className = "btn" + (novo === "adu" ? " on" : "");
@@ -14032,15 +14061,13 @@ $("busca").addEventListener("input", () => {
   cancelarBuscaPendente();
   // Ao refinar a busca ou sair de uma lista, retire as ações anteriores no mesmo evento.
   // Na tela inicial, que só tem atalhos, agrupe as teclas antes de registrar a navegação.
-  if(modoApp==="adu"&&(temBusca||$("rol")))aplicarBusca();
+  if(modoApp==="esc"||(modoApp==="adu"&&(temBusca||$("rol"))))aplicarBusca();
   else esperaBusca = setTimeout(aplicarBusca,150);
 });
 function aplicarBusca(registrarPasso=true) {
   esperaBusca = null;
   const muda = () => { if ($("busca").value.trim() && catAtual !== "Todos") { catAtual = "Todos"; montarChips(); medirCabecalho(); }
-    const pedido=modoApp==="adu"&&apresentacaoSolicitada($("busca").value);
-    if(pedido?.k!=null&&limpaBusca($("busca").value).length>=4&&(!filtroFarmacia||registroFarmacia(pedido.m,pedido.k)))
-      definirAp(chave(pedido.m),pedido.k);
+    orientarApDaBusca();
     recomecarLista();render();
   };
   if (registrarPasso && !temBusca && $("busca").value.trim()) navegar(muda, Object.assign(estadoNav(), { q: false })); else muda();

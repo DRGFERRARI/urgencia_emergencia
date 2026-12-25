@@ -64,7 +64,7 @@ teste("receita","todos os modelos e alternativas de receita",1366,async p=>{
       }
       const radio=c.querySelectorAll(".opcoesRx input[type=radio]"),conf=c.querySelector(".conferirRx");
       exigir(a&&!a.querySelector("select"),ch,"menu de receita remanescente");
-      exigir(a?.textContent.includes(m.rx.nome),ch,"apresentação não identificada");
+      exigir(a?.textContent.includes(m.rx.tituloPorPeso?m.apres:m.rx.nome),ch,"apresentação não identificada");
       if(m.escolhaRx)exigir(a?.textContent.includes(m.escolhaRx),ch,"conferência ausente");
       if(op.length>1){
         n.multi++;
@@ -618,5 +618,132 @@ teste("busca","nome do sal e posições de SR levam à apresentação correta",3
   await p.click("#modoFicha");await p.fill("#f-busca-med","cloridrato de clomipramina 75 mg SR");
   const a=p.locator("#f-res a.consultaAdu").first();
   ok(await a.isVisible()&&await a.getAttribute("data-ap")==="2"&&!await p.evaluate(()=>contaSel()),"sal na Ficha");
+});
+for(const largura of [390,1366]){
+  teste("revisao","marca curta após outra apresentação confirmada e busca transferida de Pediatria",largura,async p=>{
+    const nome='#det [aria-label="Apresentação de Clomipramina"]';
+    await p.fill("#idade","40");
+    await p.fill("#busca","Anafranil SR");await p.check("#det .conferirRx");
+    ok(await p.inputValue(nome)==="2"&&await rx(p).isEnabled(),"SR de origem");
+    await p.fill("#busca","Clo");
+    await p.locator('#rol [data-id="A:Clomipramina"]').click();
+    ok(await p.inputValue(nome)==="0"&&await rx(p).isDisabled()&&!await p.isChecked("#det .conferirRx"),"Clo deixou a apresentação SR confirmada");
+    await p.check("#det .conferirRx");await rx(p).click();
+    ok(/clomipramina 10 mg/i.test(await p.inputValue("#rxTexto"))&&!/75 mg/.test(await p.inputValue("#rxTexto")),"Clo incorreto na receita");
+    await novo(p);await p.click("#modoPed");await p.fill("#busca","Anafranil SR");
+    await p.click("#modoAdu");await p.locator(nome).waitFor();
+    ok(await p.inputValue(nome)==="2"&&await rx(p).isDisabled(),"busca transferida sem apresentação");
+    await p.selectOption(nome,"1");await p.fill("#idade","43");
+    ok(await p.inputValue(nome)==="1"&&!await p.locator("#det .opcoesRx input:checked").count(),"alteração explícita desfeita");
+    await p.click("#modoPed");await p.fill("#busca","Anafranil 25");await p.click("#modoFicha");
+    await p.evaluate(()=>{perfilAtivo="adu";resultadosPS();});
+    await p.fill("#f-busca-med","Anafranil SR");await p.locator("#f-res a.consultaAdu").first().click();
+    ok(await p.inputValue(nome)==="2"&&await rx(p).isDisabled(),"busca anterior sobrescreveu o link da Ficha");
+  });
+}
+teste("revisao","a Ficha conserva os links de todos os nomes com idade ou peso ausentes",390,async p=>{
+  await p.click("#modoFicha");
+  const r=await p.evaluate(()=>{
+    const erros=[];let total=0;perfilAtivo="adu";$("idadeUn").value="a";
+    for(const [idade,peso] of [["",""],["40",""],["","70"],["40","70"]]){
+      $("idade").value=idade;$("peso").value=peso;
+      for(const m of ADULTO){
+        $("f-busca-med").value=m.nome;resultadosPS();total++;
+        const d=$("f-res"),id=chave(m),links=[...d.querySelectorAll("a.consultaAdu")];
+        if(links[0]?.dataset.id!==id||links[0].closest("details:not([open])"))erros.push([id,idade,peso,"link"]);
+        for(const campo of ["peso","idade"])
+          if(d.querySelectorAll('[aria-controls="'+campo+'"]').length>1)erros.push([id,idade,peso,campo]);
+      }
+    }
+    return {erros,total};
+  });
+  ok(!r.erros.length&&r.total===1436,r.erros.length+" falhas "+JSON.stringify(r.erros.slice(0,5)));
+  await p.fill("#idade","");await p.fill("#peso","");await p.fill("#f-busca-med","noradrenalina");
+  const links=p.locator('#f-res a.consultaAdu[data-id="A:Noradrenalina"]');
+  ok(await links.count()===2&&await p.locator('#f-res [aria-controls="peso"]').count()===1,"opções ou pedido de peso");
+  await links.last().click();
+  ok(await p.inputValue('#det [aria-label="Apresentação de Noradrenalina"]')==="1"&&await ps(p).isDisabled()&&
+    !await p.inputValue("#peso")&&!await p.evaluate(()=>itensConduta().length),"abertura sem peso deve apenas consultar");
+});
+teste("revisao","nenhuma troca silenciosa de indicação quando uma linha fica indisponível",390,async p=>{
+  const radios=p.locator("#det .opcoesPS input");
+  const marcar=async j=>{
+    const lista=p.locator("#det .maisPS:not([open]) summary");if(await lista.count())await lista.click();
+    await radios.nth(j).click();
+  };
+  const casos=[["Clorpromazina injetável","70",0,"",/agitação/i],["Hidratação oral na dengue (grupos A e B)","70",1,"",/supervisionada/i],
+    ["Gentamicina","35",0,"55",/esquema convencional/i]];
+  const falhas=[];
+  for(const [nome,de,j,para,oferta] of casos){
+    await novo(p);await abrir(p,nome,0,de,40);await marcar(1-j);await marcar(j);
+    ok(await ps(p).isEnabled(),"escolha válida "+nome);
+    await p.fill("#peso",para);
+    if(await ps(p).isEnabled()||!await radios.count()||await radios.first().isChecked()){
+      falhas.push(nome);continue;
+    }
+    ok(/linha escolhida/i.test(await p.innerText("#det .acoes2"))&&!await p.evaluate(()=>itensConduta().length),"justificativa de "+nome);
+    await marcar(0);
+    ok(await ps(p).isEnabled()&&oferta.test(await p.textContent("#det .pslinha")),"permitir nova escolha "+nome);
+    await ps(p).click();ok(oferta.test(await p.evaluate(()=>ficha.cd)),"linha efetivamente registrada "+nome);
+  }
+  ok(!falhas.length,"troca silenciosa "+falhas.join(", "));
+  await novo(p);await abrir(p,"Clorpromazina injetável",0,null,40);
+  ok(await ps(p).isEnabled()&&/agitação/i.test(await p.textContent("#det .pslinha")),"uma linha fixa inicialmente disponível não deve ter etapa extra");
+});
+teste("revisao","manter a mesma indicação ainda disponível quando muda o número de linhas",1366,async p=>{
+  await abrir(p,"Clorpromazina injetável");const op=p.locator("#det .opcoesPS input");
+  await op.last().check();await p.fill("#peso","");
+  ok(await ps(p).isEnabled()&&/agitação/i.test(await p.textContent("#det .pslinha")),"linha fixa perdida");
+  await p.fill("#peso","56");
+  ok(await op.last().isChecked()&&/agitação/i.test(await p.textContent("#det .pslinha")),"linha fixa deslocada após retorno");
+  await op.first().click();await p.fill("#peso","61");
+  ok(await op.first().isChecked()&&/enxaqueca/i.test(await p.textContent("#det .pslinha")),"desfez indicação durante recálculo");
+  await p.fill("#peso","");
+  ok(await ps(p).isDisabled(),"substituiu a escolha ao apagar o peso");
+  await p.fill("#peso","70");
+  ok(await ps(p).isEnabled()&&await op.first().isChecked()&&/enxaqueca/i.test(await p.textContent("#det .pslinha")),"escolha não recuperada");
+});
+teste("revisao","o título da rifampicina aguarda o esquema e o peso",390,async p=>{
+  await abrir(p,"Rifampicina — contato de meningite",0,55,40);
+  const titulo=p.locator("#det .apresentacaoRx"),ops=p.locator("#det .opcoesRx input");
+  const ambas=async()=>{const t=await titulo.textContent();return /cápsula/i.test(t)&&/suspensão oral/i.test(t)};
+  ok(await ambas()&&await rx(p).isDisabled(),"título inicial antecipa uma cápsula");
+  await ops.first().check();
+  ok(/20 mg\/mL.*suspensão oral/i.test(await titulo.textContent())&&!/cápsula/i.test(await titulo.textContent()),"prévia com 55 kg");
+  await p.fill("#peso","");
+  ok(await ambas()&&await rx(p).isDisabled()&&!await p.locator("#det .previaRx").count(),"peso removido");
+  await p.fill("#peso","55");await ops.last().check();
+  ok(/300 mg.*cápsula/i.test(await titulo.textContent())&&!/suspensão/i.test(await titulo.textContent()),"outra indicação");
+});
+teste("origem","pesquisa digitada em Pediatria chega à apresentação explícita em Adulto",390,async p=>{
+  await p.click("#modoPed");await p.fill("#busca","Anafranil SR");
+  await p.evaluate(()=>concluirBuscaPendente());
+  await p.click("#modoAdu");
+  ok(await p.inputValue('#det [aria-label="Apresentação de Clomipramina"]')==="2"&&await rx(p).isDisabled(),"SR transferida como outra apresentação");
+});
+teste("origem","o toque na opção já destacada registra sua origem",390,async p=>{
+  await abrir(p,"Clorpromazina injetável");
+  await p.locator("#det .opcoesPS input").first().click();
+  await p.fill("#peso","");
+  ok(await ps(p).isDisabled()&&!await p.locator("#det .opcoesPS input:checked").count(),"o toque na primeira linha foi ignorado");
+});
+teste("origem","digitar e trocar de aba rapidamente não desfaz a escolha mais recente",390,async p=>{
+  const antes=await p.evaluate(()=>{
+    trocarModo("ped");
+    const busca=t=>{$("busca").value=t;$("busca").dispatchEvent(new Event("input",{bubbles:true}));};
+    busca("Anafranil SR");$("modoAdu").click();
+    const s=document.querySelector('#det [aria-label="Apresentação de Clomipramina"]');
+    const origem=s.value;s.value="1";s.dispatchEvent(new Event("change",{bubbles:true}));
+    return [origem,apSel["A:Clomipramina"]];
+  });
+  await p.waitForTimeout(250);
+  ok(antes.join()==="2,1"&&await p.inputValue('#det select[aria-label="Apresentação de Clomipramina"]')==="1","busca anterior reaplicada");
+  const deVolta=await p.evaluate(()=>{
+    $("busca").value="";aplicarBusca();
+    $("busca").value="Anafranil SR";$("busca").dispatchEvent(new Event("input",{bubbles:true}));
+    $("modoFicha").click();$("modoAdu").click();
+    return document.querySelector('#det [aria-label="Apresentação de Clomipramina"]')?.value;
+  });
+  ok(deVolta==="2","busca iniciada na tela de categorias perdida ao voltar");
 });
 executar().catch(e=>{console.error(e.message);process.exitCode=1;});
