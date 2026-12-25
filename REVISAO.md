@@ -8,6 +8,7 @@
 - **Mesmo paciente.** Use o atalho do aviso ou o seletor de perfil. Confira dados conflitantes antes de aplicar. Se houver registros, o aplicativo pede confirmação e mantém a Ficha, os itens e as edições. As escolhas comuns ficam como propostas. Refaça as conferências exigidas, revise a conduta digitada e reconfirme cada item antes de copiar. Mudar de perfil não converte doses.
 - **Outro paciente.** Novo permite escolher Adulto ou Pediatria. Se houver dados, inclusive só peso ou idade, confira o que será apagado. Salve o atendimento no prontuário antes de iniciar o próximo. Cancelar preserva o caso atual.
 - **Ajuda e tutorial.** Os exemplos explicam a diferença entre consultar outra aba, corrigir o perfil e trocar de paciente.
+- **Guias para o plantão.** O [PDF de uma página](https://doseeconduta.com.br/guia-rapido.pdf) e a [imagem para WhatsApp](https://doseeconduta.com.br/guia-whatsapp.png) mostram o perfil no topo, a busca por apresentação e o uso de Novo. O PDF também mostra o aviso de incompatibilidade e explica quando voltar à aba, corrigir o perfil ou iniciar outro atendimento. O exemplo é fictício.
 
 A atualização trata do fluxo de atendimento. Não houve alteração de doses ou das fontes do catálogo.
 
