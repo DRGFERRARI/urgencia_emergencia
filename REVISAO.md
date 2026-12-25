@@ -1,5 +1,14 @@
 # Dose e Conduta · 25 de dezembro de 2026
 
+**Versão 2026.12.25-r2** · [Guia rápido em PDF](https://doseeconduta.com.br/guia-rapido.pdf) · [Imagem para WhatsApp](https://doseeconduta.com.br/guia-whatsapp.png) · [Tutorial](https://doseeconduta.com.br/#tutorial)
+
+### Ficha e guia rápido para o plantão
+
+- A **Ficha** termina na conclusão. A sugestão de enviar anotações a uma ferramenta externa e o botão associado foram retirados. O texto para o prontuário continua disponível para revisão e cópia.
+- O guia de uma página e a imagem vertical mostram a busca por apresentação, os atalhos de peso e idade e a diferença entre **+ Conduta** e **+ Receita**. As telas usam um caso fictício. O QR Code abre o tutorial.
+- Em **Como usar** e **Compartilhar**, é possível baixar os dois formatos. Os arquivos são iguais para todos e não incluem dados da consulta.
+- Esta edição mantém o catálogo de 24/12/2026, as regras de cálculo e os controles de prescrição da versão anterior.
+
 **Versão 2026.12.25-r1** · [Como usar](https://doseeconduta.com.br/#ajuda) · [Tutorial](https://doseeconduta.com.br/#tutorial)
 
 ### Pediatria no pronto-socorro

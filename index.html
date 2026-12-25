@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#141618">
 <meta name="robots" content="noindex">
 <meta name="referrer" content="no-referrer">
-<meta name="version" content="2026.12.25-r1">
+<meta name="version" content="2026.12.25-r2">
 <title>Dose e Conduta</title>
 <meta name="application-name" content="Dose e Conduta">
 <meta property="og:type" content="website">
@@ -154,9 +154,6 @@
   .vitais .fcampo { flex: 1 1 90px; margin: 0 4px 8px; }
   .caixa { font-size: 14px; display: block; margin-bottom: 4px; }
   .caixa input { width: auto; margin-right: 6px; }
-  details.prompt { margin-top: 4px; font-size: 14px; }
-  details.prompt summary { cursor: pointer; font-weight: 600; color: var(--accent); }
-  details.prompt textarea { font: 12.5px/1.45 Menlo, Consolas, monospace; height: 240px; margin-top: 8px; }
   .fgrupo { font-size: 12px; font-weight: 700; color: var(--muted); margin: 10px 0 2px; }
 
   .layout { max-width: 1500px; margin: 0 auto; padding: 12px 14px 30px; }
@@ -446,7 +443,7 @@
  .migalha strong{margin-left:12px}
  .grade{grid-template-columns:repeat(2,minmax(0,1fr))}
  .cel{font-size:14px}
- select,input,textarea,.card select,.bloco select,#rxTexto,.rxParte textarea,details.prompt textarea{font-size:16px!important}
+ select,input,textarea,.card select,.bloco select,#rxTexto,.rxParte textarea{font-size:16px!important}
  .card .btn,.bloco .btn,.op,.ck,.chip,#painel .btn{min-height:44px}
  .it{min-height:52px;padding:7px 12px}
  #det .card.med{padding:14px}
@@ -472,7 +469,7 @@ input,select,textarea{border-radius:3px;border-width:1.5px}
 .btn{font-family:var(--fc);font-weight:700;letter-spacing:.015em;border-radius:3px;border:1.5px solid var(--ink);color:var(--ink);font-size:14px}
 /* maiúsculas só em botão de interface, de texto fixo; botão que carrega texto clínico (atalho com nome de remédio ou de escala,
    texto rápido da Ficha, linha de conduta) fica como foi escrito */
-.modo .btn,#novoPac,#novoM,#temaM,#grupos .btn,.card .btn.acao,#painel .acoes .btn,#abrirRx,#rxExtras .btn,.escAcoes .btn,.ftopo .btn,.prompt .btn,.migalha .btn{text-transform:uppercase;letter-spacing:.06em}
+.modo .btn,#novoPac,#novoM,#temaM,#grupos .btn,.card .btn.acao,#painel .acoes .btn,#abrirRx,#rxExtras .btn,.escAcoes .btn,.ftopo .btn,.migalha .btn{text-transform:uppercase;letter-spacing:.06em}
 .btn:hover{background:var(--card-2)}
 .btn.on,.btn.solid{background:var(--ink);color:var(--on-ink);border-color:var(--ink)}
 .btn.on:hover,.btn.solid:hover{background:var(--ink);box-shadow:none;filter:none;opacity:.88}
@@ -971,8 +968,8 @@ html[data-tema="claro"] #exemplo[data-perfil="ped"]{--accent:#00704c;--accent-so
   #qrSite{width:185px}
   #areaQR{padding:5px}
 }
-.guiaDocumento{margin-top:10px}
-.guiaDocumento small{display:block;color:var(--muted);font-size:14px;line-height:1.35;margin-top:7px}
+.guiaDocumento{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin-top:10px}
+.guiaDocumento small{display:block;color:var(--muted);font-size:14px;line-height:1.35}
 /* Página acessível pelo link #ajuda, inclusive no arquivo local. */
 #central[data-pagina="ajuda"]{background:var(--bg);inset:0;margin:0;width:100%;height:100vh;height:100dvh;max-height:none;border:0;border-top:4px solid var(--accent);border-radius:0}
 #central[data-pagina="ajuda"] .cabCentral{background:var(--card);padding-inline:max(var(--espaco),calc((100vw - 1060px)/2));padding-top:calc(8px + env(safe-area-inset-top))}
@@ -1055,7 +1052,7 @@ html[data-tema="claro"] #exemplo[data-perfil="ped"]{--accent:#00704c;--accent-so
 
 <div class="layout">
   <main>
-    <div id="avisoOffline" role="status" hidden>Versão local 2026.12.25-r1 · catálogo de 24/12/2026. Esta cópia não recebe atualizações. <a href="https://doseeconduta.com.br/" target="_blank" rel="noopener noreferrer">Conferir versão publicada</a></div>
+    <div id="avisoOffline" role="status" hidden>Versão local 2026.12.25-r2 · catálogo de 24/12/2026. Esta cópia não recebe atualizações. <a href="https://doseeconduta.com.br/" target="_blank" rel="noopener noreferrer">Conferir versão publicada</a></div>
     <section id="boasVindas" aria-labelledby="tituloBoasVindas" hidden>
       <div>
         <h2 id="tituloBoasVindas">Bem-vindo ao Dose e Conduta</h2>
@@ -1094,7 +1091,7 @@ html[data-tema="claro"] #exemplo[data-perfil="ped"]{--accent:#00704c;--accent-so
     <div id="lista"></div>
     <footer>
       <button class="btn" id="temaM" type="button" style="display:block;margin:0 0 12px;min-height:44px">Trocar tema claro/escuro</button>
-      <strong>Dose e Conduta</strong> · versão 2026.12.25-r1 · Catálogo de medicamentos · 24/12/2026.
+      <strong>Dose e Conduta</strong> · versão 2026.12.25-r2 · Catálogo de medicamentos · 24/12/2026.
       Ferramenta de apoio para médicos. Não substitui bula, protocolo institucional nem julgamento clínico.
       Na seção de adulto, confira sempre a diluição realmente preparada: a vazão calculada só vale para o preparo indicado no cartão.
       Confira sempre a concentração do frasco ou da ampola em mãos, a indicação, a função renal e hepática e alergias.
@@ -1102,7 +1099,7 @@ html[data-tema="claro"] #exemplo[data-perfil="ped"]{--accent:#00704c;--accent-so
       Os 511 cartões de medicamentos passaram por revisão documental assistida por IA. Confira fontes, divergências e restrições no cartão. A revisão não equivale à validação clínica independente. Consulte o <a href="https://github.com/DRGFERRARI/urgencia_emergencia/blob/main/REVISAO.md" target="_blank" rel="noopener">registro de revisões</a>.
       Achou um erro ou tem uma sugestão? Escreva para <a id="contato" href="mailto:gaferrari2707@icloud.com?subject=Dose%20e%20Conduta%3A%20erro%20ou%20sugest%C3%A3o">gaferrari2707@icloud.com</a>, dizendo o medicamento ou a escala, o peso e a idade usados e o que apareceu.
       <div id="copiaLocal">
-        <a class="btn" id="baixarOffline" href="./index.html" download="Dose e Conduta - 2026.12.25-r1.html">Baixar para consulta offline</a>
+        <a class="btn" id="baixarOffline" href="./index.html" download="Dose e Conduta - 2026.12.25-r2.html">Baixar para consulta offline</a>
         O arquivo contém o aplicativo sem os dados do atendimento. Substitua a cópia quando a versão publicada mudar.
       </div>
     </footer>
@@ -7859,31 +7856,6 @@ const FICHA_EXAMES = ["RAIO X DE TÓRAX", "RAIO X", "HEMOGRAMA", "URINA 1", "ELE
 const FICHA_PADRAO = [FICHA_ITEM1, "RECEITA DOMICILIAR", "ORIENTO SOBRE SINAIS DE ALARME E RETORNO SE NECESSÁRIO"];
 const FICHA_DESTINOS = ["ALTA", "INTERNAÇÃO", "TRANSFERÊNCIA"];   // excluem-se entre si
 const FICHA_CONCLUSOES = ["ALTA", "REAVALIAÇÃO APÓS MEDIDAS", "INTERNAÇÃO", "TRANSFERÊNCIA", "OBSERVAÇÃO"];
-const PROMPT_FICHA = `Você vai organizar anotações soltas de um atendimento de pronto-socorro em uma ficha de atendimento. As anotações chegam abreviadas, fora de ordem e com erros de digitação.
-
-REGRAS
-1. Use somente o que está nas anotações. Não invente, não deduza achados e não complete exame físico que não foi descrito.
-2. Copie números, doses, datas e tempos exatamente como foram escritos.
-3. Corrija ortografia e organize as frases, sem mudar o sentido. No exame físico, escreva por extenso, sem abreviaturas; no restante, mantenha as abreviaturas médicas usuais.
-4. Escreva tudo em MAIÚSCULAS.
-5. Se o subjetivo, antecedentes, medicações de uso contínuo ou alergias não forem mencionados, escreva "NÃO INFORMADO" no item.
-6. Preserve o grau de detalhe do relato. Se constar apenas “exame físico normal”, mantenha essa descrição geral. Nunca acrescente manobras, sinais, escores, sistemas examinados ou negativas sem registro explícito.
-7. Se houver nome, documento ou número de prontuário nas anotações, não os reproduza e avise.
-
-FORMATO DA FICHA (nesta ordem)
-S: subjetivo — queixa principal, duração e história da moléstia atual, em texto corrido
-ANTECEDENTES: antecedentes pessoais
-MUC: medicações de uso contínuo
-ALERGIAS: alergias medicamentosas
-Exame físico em um único parágrafo, nesta ordem: AO EXAME, SINAIS VITAIS (se houver), APARELHO CARDIOVASCULAR, APARELHO RESPIRATÓRIO, ABDOME, MEMBROS INFERIORES, NEUROLÓGICO, OROSCOPIA, OTOSCOPIA
-HD: hipótese diagnóstica (só se estiver nas anotações)
-CONDUTA: diferencie o planejado do que foi feito e mantenha os horários informados. Não presuma administração ou contato.
-
-SAÍDA
-Devolva a ficha dentro de um bloco de código, pronta para copiar. Depois do bloco, em uma lista curta chamada "PENDÊNCIAS", aponte o que faltou ou ficou ambíguo nas anotações. Não escreva mais nada.
-
-ANOTAÇÕES:
-`;
 
 const fichaNova = caixa => ({ caixa, cd:"", planos:[], origens:new Map(), eventos:[], alergiaEstado:"ignorada", revisoes:[] });
 let ficha = fichaNova(true);   // o que foi digitado na ficha
@@ -8888,13 +8860,6 @@ function montarFicha() {
   cxl.appendChild(cxi); cxl.appendChild(document.createTextNode("Texto em MAIÚSCULAS")); cxl.style.marginTop = "12px";
   c3.appendChild(cxl);
   lista.appendChild(c3);
-
-  const c4 = el("div", "card"), det = el("details", "prompt"), ta = el("textarea"), bc = el("button", "btn", "Copiar prompt");
-  det.appendChild(el("summary", null, "Anotações muito soltas? Prompt para o Claude ou o ChatGPT"));
-  det.appendChild(el("div", "obs", "Cole este prompt numa conversa e, logo abaixo dele, as suas anotações. O texto sai do seu computador: não inclua nome, data de nascimento nem número de prontuário. Confira a ficha devolvida antes de usar."));
-  ta.readOnly = true; ta.value = PROMPT_FICHA; bc.type = "button"; bc.style.marginTop = "8px";
-  bc.onclick = () => copiarDe(ta,bc);
-  det.appendChild(ta); det.appendChild(bc); c4.appendChild(det); lista.appendChild(c4);
 }
 
 /* ---------- Interface ---------- */
@@ -14579,7 +14544,7 @@ gravaNav(estadoNav());
             <summary>Como mudar o tema e consultar sem internet?</summary>
             <p>No computador, troque o tema pelo ícone no topo. No celular, use <b>Trocar tema claro/escuro</b> no rodapé.</p>
             <p>Com internet, escolha <b>Baixar para consulta offline</b> no rodapé. Abra o arquivo HTML em um navegador compatível e teste antes do plantão. O arquivo inclui o aplicativo, esta ajuda e o tutorial, sem dados do atendimento.</p>
-            <p>A cópia local não recebe atualizações. Compare a versão com a publicada e substitua o arquivo quando a versão mudar. Links externos e o PDF exigem conexão.</p>
+            <p>A cópia local não recebe atualizações. Compare a versão com a publicada e substitua o arquivo quando a versão mudar. O download dos guias e os links externos exigem conexão.</p>
           </details>
           <details>
             <summary>Privacidade e compartilhamento</summary>
@@ -14607,7 +14572,7 @@ gravaNav(estadoNav());
         </section>
         <section>
           <h3>Guia de bolso</h3>
-          <p>Uma página com os primeiros passos e o QR Code para abrir o site.</p>
+          <p>Escolha o PDF ou a imagem para enviar aos colegas. O QR Code dos dois guias abre o tutorial de 1 minuto.</p>
           <div class="guiaDocumento"></div>
         </section>
         <section>
@@ -14832,14 +14797,20 @@ gravaNav(estadoNav());
 
   const site = "https://doseeconduta.com.br/";
   function incluirGuia(pai) {
-    const link = el("a","btn","Baixar guia rápido · PDF");
-    link.id = "guiaRapido";
-    link.href = site+"guia-rapido.pdf";
-    link.target = "_blank";
-    link.rel = "noopener noreferrer";
-    link.download = "Dose e Conduta - Guia rápido para o plantão.pdf";
-    pai.append(link);
-    if (location.protocol==="file:") pai.append(el("small","","O PDF e os links externos precisam de conexão com a internet."));
+    const guias = [
+      ["guiaRapido","Baixar guia rápido · PDF","guia-rapido.pdf","Guia rápido para o plantão.pdf"],
+      ["guiaWhatsApp","Baixar imagem para WhatsApp","guia-whatsapp.png","Guia para WhatsApp.png"]
+    ];
+    for (const [id,rotulo,arquivo,nome] of guias) {
+      const link = el("a","btn",rotulo);
+      link.id = id;
+      link.href = site+arquivo;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.download = "Dose e Conduta - "+nome;
+      pai.append(link);
+    }
+    if (location.protocol==="file:") pai.append(el("small","","Para baixar os guias e abrir links externos, conecte-se à internet."));
   }
 
   function abrirCompartilhamento() {
