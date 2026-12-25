@@ -707,9 +707,9 @@ async function testeReceitaPartes(browser) {
 
 async function testeNovoPaciente(browser) {
   const { page, erros } = await abrir(browser, 1366);
-  let perguntas = 0; page.on("dialog", d => { perguntas++; d.accept(); });
   await page.click("#novoPac");
-  checa("nada para limpar: não pergunta", perguntas === 0);
+  checa("nada para limpar: só escolhe o perfil", !/apaga/.test(await page.innerText("#novoAtendimento")) && await page.isVisible("#novoPed"));
+  await page.click("#novoAdu");
   await page.click("#modoAdu"); await page.fill("#peso", "70");
   await page.locator(".abrecat", { hasText: /^Dor e febre/ }).click();
   const ibu = await item(page, /^Ibuprofeno/);
@@ -718,8 +718,10 @@ async function testeNovoPaciente(browser) {
   await ibu.locator(".btn", { hasText: "+ Conduta" }).click();
   await page.click("#tema");
   await page.click("#novoPac");
+  const confirmou = /apaga.*peso.*conduta.*receita/is.test(await page.innerText("#novoAtendimento")) && await page.inputValue("#peso")==="70";
+  await page.click("#novoAdu");
   const d = await page.evaluate(() => ({ peso: document.getElementById("peso").value, sel: Object.keys(selecionados).length, ap: Object.keys(apSel).filter(k => apSel[k]).length, cd: ficha.cd, modo: modoApp, cat: catAtual, tema: document.documentElement.getAttribute("data-tema"), rx: document.getElementById("rxTexto").value }));
-  checa("novo paciente limpa peso, receita, conduta e escolhas, com confirmação", perguntas === 1 && d.peso === "" && d.sel === 0 && d.ap === 0 && d.cd === "" && d.rx === "", JSON.stringify(d));
+  checa("novo paciente limpa peso, receita, conduta e escolhas, com confirmação", confirmou && d.peso === "" && d.sel === 0 && d.ap === 0 && d.cd === "" && d.rx === "", JSON.stringify(d));
   checa("novo paciente mantém o modo e o tema", d.modo === "adu" && d.cat === "Todos" && d.tema === "escuro", JSON.stringify(d));
   checa("novo paciente sem erro de JavaScript", erros.length === 0, erros.join(" | "));
   await page.close();
@@ -862,8 +864,7 @@ async function testeRevisaoE1(browser) {
   await page.fill("#busca", "dipirona"); await page.waitForTimeout(250);
   await page.locator("#det button", { hasText: /Conduta/ }).first().click();
   const antes = await page.locator("#modoFicha").innerText();
-  page.once("dialog", d => d.accept());
-  await page.click("#novoPac");
+  await page.click("#novoPac"); await page.click("#novoAdu");
   checa("'Novo paciente' zera o contador da aba Ficha", /\(/.test(antes) && (await page.locator("#modoFicha").innerText()).trim() === "Ficha", antes + " → " + await page.locator("#modoFicha").innerText());
 
   /* M8: o foco acompanha o grupo e a classe escolhidos pelo teclado. */
@@ -971,8 +972,7 @@ async function testeEscalas(browser) {
   await page.click("#modoFicha");
   const tf = await page.evaluate(() => textoFicha());
   checa("a ficha traz o bloco ESCORES com as linhas enviadas", /ESCORES:\n?ECG 14 .*\nCURB-65 2/.test(tf), tf);
-  page.once("dialog", d => d.accept());
-  await page.click("#novoPac");
+  await page.click("#novoPac"); await page.click("#novoPed");
   checa("'Novo paciente' limpa as escalas", await page.evaluate(() => !ficha.esc && Object.keys(escSel).length === 0), await page.evaluate(() => JSON.stringify([ficha.esc, escSel])));
   /* Integridade dos dados */
   const d = await page.evaluate(() => {
@@ -1238,7 +1238,7 @@ async function testeCriticos(browser) {
   c = await item(page, /^Dipirona oral/);
   await c.locator(".acoes2 button", { hasText: "+ Receita" }).click();
   const chavesAdu = await page.evaluate(() => Object.keys(selecionados));
-  await page.click("#casoAtual"); await page.selectOption("#perfil","ped");
+  await page.click("#casoAtual"); await page.selectOption("#perfil","ped"); await page.click("#aplicarPerfil");
   await page.click("#modoPed"); await page.fill("#peso", "10"); await page.fill("#idade", "2");
   await page.fill("#busca", "dipirona"); await page.waitForTimeout(250);
   c = await item(page, /^Dipirona oral/);
@@ -1255,6 +1255,7 @@ async function testeCriticos(browser) {
   await c.locator(".acoes2 button", { hasText: "+ Receita" }).click();
   checa("dois itens de Pediatria entram sem pergunta", perguntas.length === nPerg && await page.evaluate(() => Object.keys(selecionados).length) === 2);
   await page.fill("#idade", ""); await page.selectOption("#perfil","adu");
+  await page.fill("#corrigirPeso", "70"); await page.click("#aplicarPerfil");
   await page.click("#modoAdu"); await page.fill("#peso", "70");
   await page.fill("#busca", "dipirona"); await page.waitForTimeout(250);
   c = await item(page, /^Dipirona oral/);
@@ -1347,7 +1348,7 @@ async function testeCriticos(browser) {
   await page.click("#escNenhum"); await page.click("#escLimpar");
   checa("“Limpar escala” desfaz a confirmação", await page.locator("#escFicha").isDisabled() && await page.evaluate(() => Object.keys(escNada).length === 0));
   await abrirEscala(page, "curb", /CURB-65/); await page.click("#escNenhum");
-  page.once("dialog", d => d.accept()); await page.click("#novoPac"); await page.click("#modoEsc");
+  await page.click("#novoPac"); await page.click("#novoPed"); await page.click("#modoEsc");
   await abrirEscala(page, "curb", /CURB-65/);
   checa("“Novo paciente” desfaz a confirmação de nenhum critério", await page.locator("#escFicha").isDisabled() && await page.evaluate(() => Object.keys(escNada).length === 0));
   await abrirEscala(page, "glasgow", /Glasgow/);
@@ -1605,7 +1606,7 @@ async function testeReceitaEditada(browser) {
   await page.fill("#rxTexto", t + "\nXYZ"); await page.fill("#peso", "11");
   checa("mudar o peso exige revisar a receita", /XYZ/.test(await page.inputValue("#rxTexto")) && await page.isDisabled("#copiarRx"));
   /* texto fixo: mudar o peso ou a idade também refaz, mesmo sem mudar o texto gerado */
-  await page.click("#novoPac");
+  await page.click("#novoPac"); await page.click("#novoPed");
   await page.fill("#peso", "10"); await page.fill("#idade", "2");
   await page.locator("#chips .chip", { hasText: "Tópicos" }).click();
   await page.locator("#det li[data-topico^=Dexpantenol] button", { hasText: "+ Receita" }).first().click();
@@ -1630,7 +1631,7 @@ async function testeReceitaEditada(browser) {
   await page.click("#modoPed"); await page.click("#limparRx");
   await page.fill("#rxTexto", "TEXTO SOLTO"); await page.click("#limparRx");
   checa("“Limpar” da receita apaga também texto digitado com a receita vazia", (await page.inputValue("#rxTexto")) === "");
-  await page.fill("#rxTexto", "TEXTO SOLTO"); await page.click("#novoPac");
+  await page.fill("#rxTexto", "TEXTO SOLTO"); await page.click("#novoPac"); await page.click("#novoPed");
   checa("“Novo paciente” apaga texto digitado com a receita vazia", (await page.inputValue("#rxTexto")) === "");
   await page.fill("#peso", "10"); await page.fill("#idade","3"); await page.fill("#busca", "dipirona"); await page.waitForTimeout(250);
   await (await item(page, /^Dipirona oral/)).locator(".acoes2 button", { hasText: "+ Receita" }).click();
@@ -1730,7 +1731,7 @@ async function testeRevisao2(browser) {
   await (await item(page, /^Dipirona oral/)).locator(".acoes2 button", { hasText: "+ Receita" }).click();
   await page.fill("#peso", "150,01");
   checa("aviso de peso fora da faixa mostra 150,01 kg, não 150 kg", /150,01 kg/.test(await page.locator("#rxInfo").innerText()), await page.locator("#rxInfo").innerText());
-  await page.click("#novoPac");
+  await page.click("#novoPac"); await page.click("#novoAdu");
   /* Heparina na SCA: visor e linha dizem a mesma coisa */
   await page.click("#modoAdu");
   r = await page.evaluate(() => { const m0 = ADULTO.filter(x => x.nome === "Heparina não fracionada")[0]; apSel[chave(m0)] = 0; const m = efetivo(m0), sai = [];
@@ -1893,7 +1894,7 @@ async function testeLote1(browser) {
   checa("receita de adulto: ceftriaxona IM na parte comum como uso injetável; sertralina no controle especial; zolpidem na Notificação B",
     r.partes.length === 3 && /^Receita :: USO INJETÁVEL\n\n1\) Ceftriaxona 1 g/.test(r.partes[0]) && /^Controle especial :: USO ORAL\n\n1\) Cloridrato de sertralina/.test(r.partes[1]) && /^Notificação B :: USO ORAL\n\n1\) Hemitartarato de zolpidem/.test(r.partes[2]), JSON.stringify(r.partes));
   /* Adulto na tela: item novo abre, tem receita e marca */
-  page.once("dialog", d => d.accept()); await page.click("#novoPac");
+  await page.click("#novoPac"); await page.click("#novoAdu");
   await page.click("#modoAdu");
   await page.evaluate(()=>{selecionarPerfil("adu");editarPerfil();}); await page.fill("#anosCaso","38");
   await page.fill("#busca", "naratriptana"); await page.waitForTimeout(250);
@@ -2185,7 +2186,7 @@ async function testeLote2(browser) {
   let rx = await page.inputValue("#rxTexto");
   checa("duloxetina: botão de receita gera o texto", /Cloridrato de duloxetina 30 mg[^\n]*\n   Tomar 1 cápsula \(30 mg\)/.test(rx), JSON.stringify(rx));
   /* Na tela: Pediatria */
-  page.once("dialog", d => d.accept()); await page.click("#novoPac");
+  await page.click("#novoPac"); await page.click("#novoPed");
   await page.click("#modoPed");
   await page.fill("#peso", "14"); await page.selectOption("#idadeUn", "a"); await page.fill("#idade", "3");
   await page.fill("#busca", "budesonida neb"); await page.waitForTimeout(250);
@@ -2505,7 +2506,7 @@ async function testeLote3(browser) {
   const nomes = await page.locator("#rol .it .nm").allInnerTexts();
   checa("classe Sedação e intubação na tela da Pediatria: os seis itens na lista", nomes.join(", ") === "Fentanil, Cetamina, Midazolam — sedação, Etomidato, Rocurônio, Succinilcolina", nomes.join(" | "));
   /* Na tela: adulto */
-  page.once("dialog", d => d.accept()); await page.click("#novoPac");
+  await page.click("#novoPac"); await page.click("#novoAdu");
   await page.click("#modoAdu");
   await page.evaluate(()=>{selecionarPerfil("adu");editarPerfil();}); await page.fill("#anosCaso","38");
   await page.fill("#peso", "70");
@@ -6239,8 +6240,7 @@ async function testeInterface(browser) {
   checa("voltar fecha a receita", !(await p.locator("#rxTexto").isVisible()));
   await p.click("#abaRx"); await p.click("#fecharRx"); await p.waitForTimeout(60);
   checa("Fechar fecha a receita", !(await p.locator("#rxTexto").isVisible()));
-  p.once("dialog", d => d.accept());
-  await p.click("#modoFicha"); await p.click("#novoM");
+  await p.click("#modoFicha"); await p.click("#novoM"); await p.click("#novoAdu");
   checa("'Novo' a partir da Ficha zera o contador da receita", (await p.locator("#abaRx b").count()) === 0 && (await p.inputValue("#peso")) === "");
   await p.click("#modoAdu"); await p.locator(".abrecat", { hasText: /^Drogas vasoativas/ }).click();
   checa("celular: a classe mostra a lista fechada", (await p.locator("#rol .it").count()) === 10 && (await p.locator("#det").count()) === 0);
@@ -6257,7 +6257,7 @@ async function testeInterface(browser) {
 /* O "voltar" e o "fechar" nunca podem mostrar o cartão de outro medicamento nem de outro paciente. */
 async function testeVoltar(browser) {
   const m = await abrir(browser, 390), p = m.page; await p.setViewportSize({ width: 390, height: 700 });
-  const est = () => p.evaluate(() => { const t = document.querySelector("#det h3"), on = document.querySelector("#rol .it.on .nm"); return { h3: t ? t.childNodes[0].data : null, on: on ? on.textContent : null, modo: modoApp, cat: catAtual, q: $("busca").value, rx: painelAberto(), rot: $("rotModo").textContent, y: window.pageYOffset, casa: !!document.querySelector(".casa") }; });
+  const est = () => p.evaluate(() => { const t = document.querySelector("#det h3"), on = document.querySelector("#rol .it.on .nm"); return { h3: t ? t.childNodes[0].data : null, on: on ? on.textContent : null, modo: modoApp, cat: catAtual, q: $("busca").value, rx: painelAberto(), rot: document.querySelector(".modo [aria-pressed=true] span").textContent, perfil: $("nomeAtivo").textContent, y: window.pageYOffset, casa: !!document.querySelector(".casa") }; });
   const busca = async t => { await p.fill("#busca", t); await p.waitForTimeout(230); return est(); };
   const voltar = async () => { await p.goBack(); await p.waitForTimeout(120); return est(); };
   const it = n => p.locator("#rol .it").filter({ has: p.locator(".nm", { hasText: n }) }).first(), classe = n => p.locator(".abrecat", { hasText: n }).first();
@@ -6278,10 +6278,10 @@ async function testeVoltar(browser) {
   ok("com um cartão trocado por outro, volta à lista", e.h3 === null && e.q === "dipirona", e);
   await busca("ceftriaxoma"); await p.click("#abaRx"); await p.click("#fecharRx"); e = await est();
   ok("nome parecido continua fechado depois de abrir e fechar a receita", e.h3 === null && !e.rx, e);
-  await p.click("#modoAdu"); e = await est(); ok("o rótulo do cabeçalho segue a aba", e.rot === "Adulto", e);
+  await p.click("#modoAdu"); e = await est(); ok("o rótulo do cabeçalho conserva o perfil ao mudar de aba", e.rot === "Adulto" && e.perfil === "Pediatria", e);
   await busca("ceftriaxona"); await it("Vancomicina").click(); e = await voltar();
   ok("o item que só cita o termo fecha", e.h3 !== "Vancomicina" && e.on !== "Vancomicina", e);
-  await busca(""); await classe(/^Intubação/).click(); await it("Fentanil").click(); await it("Etomidato").click(); await p.fill("#peso", "70"); await p.click("#novoM");
+  await busca(""); await classe(/^Intubação/).click(); await it("Fentanil").click(); await it("Etomidato").click(); await p.fill("#peso", "70"); await p.click("#novoM"); await p.click("#novoAdu");
   e = await voltar(); ok("depois de 'Novo', nenhum cartão, busca nem peso do paciente anterior", e.h3 === null && e.q === "" && (await p.inputValue("#peso")) === "" && !e.rx, e);
   await p.click("#modoPed"); await busca("cefalotina"); await p.locator(".atalho").first().click(); e = await est(); ok("o atalho leva ao Adulto", e.modo === "adu" && e.rot === "Adulto", e);
   e = await voltar(); ok("do atalho volta à Pediatria com a busca", e.modo === "ped" && e.rot === "Pediatria" && e.q === "cefalotina", e);
@@ -6312,7 +6312,7 @@ async function testeVoltar(browser) {
   await p.click("#modoPed"); await busca("dipirona"); await it("Dipirona oral").click(); await p.click("#modoAdu"); await busca("ceftriaxona"); e = await voltar();
   ok("cartão que saiu da lista não vira o cartão de outro item", e.modo === "ped" && e.h3 === null && e.q === "ceftriaxona", e);
   /* Cartão aberto antes de 'Novo', em outra aba */
-  await busca(""); await p.click("#modoAdu"); await classe(/^Intubação/).click(); await it("Fentanil").click(); await p.click("#modoEsc"); await p.click("#novoM"); e = await voltar();
+  await busca(""); await p.click("#modoAdu"); await classe(/^Intubação/).click(); await it("Fentanil").click(); await p.click("#modoEsc"); await p.click("#novoM"); await p.click("#novoAdu"); e = await voltar();
   ok("cartão aberto do paciente anterior não reabre depois de 'Novo'", e.modo === "adu" && e.h3 === null, e);
   /* Computador: clicar na aba já ativa não cria passo vazio */
   { const d = await abrir(browser, 1366), q = d.page; await q.click("#modoAdu"); await q.fill("#busca", "oseltamivir"); await q.waitForTimeout(230); await q.locator("#rol .it").first().click(); await q.click("#modoAdu"); await q.goBack(); await q.waitForTimeout(120);
@@ -6680,7 +6680,7 @@ async function testeQuatroAjustes(browser) {
   checa("r4: em frasco de gotas o destaque são as gotas", g.length === 1 && /^Gotas\s+6 – 8 gotas/.test(g[0]), JSON.stringify(g));
   /* Aviso ao sair */
   const perde = () => p.evaluate(() => perdeAoSair());
-  await p.click("#novoPac"); checa("r4: sem atendimento aberto, sai sem aviso", !(await perde()));
+  await p.click("#novoPac"); await p.click("#novoPed"); checa("r4: sem atendimento aberto, sai sem aviso", !(await perde()));
   await p.click("#modoFicha"); await p.fill("#f-subj", "ENSAIO FICTÍCIO"); await p.waitForTimeout(150);
   const tipos = []; p.on("dialog", d => { tipos.push(d.type()); (d.type() === "confirm" ? d.accept() : d.dismiss()).catch(() => {}); });
   await p.evaluate(() => { setTimeout(() => location.reload(), 0); }); await p.waitForTimeout(600);
@@ -6692,20 +6692,20 @@ async function testeQuatroAjustes(browser) {
   checa("r4: Ficha mudou depois da cópia, volta a avisar", await perde());
   const antesEmail = tipos.length; await p.click("#contato"); await p.waitForTimeout(400);
   checa("r4: abrir o e-mail de contato com a Ficha preenchida não pede para sair", tipos.length === antesEmail && await perde(), tipos.join());
-  await p.click("#novoPac"); checa("r4: Novo paciente zera o aviso", !(await perde()));
+  await p.click("#novoPac"); await p.click("#novoPed"); checa("r4: Novo paciente zera o aviso", !(await perde()));
   /* Linha retida na Ficha depois de mudar o peso; receita que muda depois da cópia; mesmo caso num paciente novo */
   const pac = async (w, i) => { await p.click("#modoPed"); await p.fill("#peso", w); await p.fill("#idade", i); };
   await pac("14", "3"); await busca("vomito"); await p.locator("#det button", { hasText: "+ Conduta" }).first().click();
   await p.fill("#peso", "25"); await p.waitForTimeout(200);
   checa("r4: linha de conduta retida por mudança de peso continua avisando ao sair", await perde() && /ONDANSETRONA/.test(await p.evaluate(() => ficha.cd)));
-  await p.click("#novoPac");
+  await p.click("#novoPac"); await p.click("#novoPed");
   const copiaRx = async () => { await pac("14", "3"); await busca("amoxicilina"); await p.locator("#det button", { hasText: "+ Receita" }).first().click(); await p.waitForTimeout(150); const antes = await perde(); await p.click("#copiarRx"); await p.waitForTimeout(300); return [antes, await perde()]; };
   const c1 = await copiaRx(); checa("r4: receita avisa antes da cópia e não depois", c1[0] && !c1[1], JSON.stringify(c1));
   await p.locator("#det select").first().selectOption({ index: 2 }); await p.waitForTimeout(200);
   checa("r4: trocar a apresentação depois da cópia volta a avisar", await perde(), await p.inputValue("#rxTexto"));
-  await p.click("#novoPac"); const c2 = await copiaRx();
+  await p.click("#novoPac"); await p.click("#novoPed"); const c2 = await copiaRx();
   checa("r4: o mesmo caso num paciente novo avisa de novo até ser copiado", c2[0] && !c2[1], JSON.stringify(c2));
-  await p.click("#novoPac");
+  await p.click("#novoPac"); await p.click("#novoPed");
   /* Mensagens da via IM */
   await pac("25", "8"); t = await busca("ondansetrona injetavel");
   checa("r4: com volume acima do limite, o cartão não anuncia preparo IM e explica", !/Sem diluição/.test(t) && /Via IM · 1,87 mL no total/.test(t), t.slice(0, 700));
@@ -6714,7 +6714,7 @@ async function testeQuatroAjustes(browser) {
   await p.fill("#peso", "14"); await p.fill("#idade", "3"); t = await busca("gastroenterite");
   const gl = await p.locator("#lista").innerText();
   checa("r4: “gastroenterite” lista a ondansetrona sem tirar a reidratação do primeiro lugar", /Ondansetrona injetável/.test(gl) && /Soro de reidratação oral|Plano/.test(t.slice(0, 80)), t.slice(0, 80));
-  await p.click("#novoPac");
+  await p.click("#novoPac"); await p.click("#novoAdu");
   /* Buscas do adulto */
   await p.click("#modoAdu"); await p.fill("#peso", "70"); await p.fill("#idade", "40");
   for (const [q, re] of [["erisipela", /^Cefalexina/], ["faringite", /^Amoxicilina/], ["tpsv", /^Adenosina/], ["tsv", /^Adenosina/], ["toradol", /^Cetorolaco/]]) {

@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#141618">
 <meta name="robots" content="noindex">
 <meta name="referrer" content="no-referrer">
-<meta name="version" content="2026.12.25-r5">
+<meta name="version" content="2026.12.25-r6">
 <title>Dose e Conduta</title>
 <meta name="application-name" content="Dose e Conduta">
 <meta property="og:type" content="website">
@@ -399,7 +399,7 @@
 .cel span{font-weight:400;font-size:13px;color:var(--muted);margin-left:8px}
 .casa .emerg .cel{background:var(--accent-soft);border-color:transparent}
 .dicafix{font-size:13.5px;color:var(--muted);margin:0 2px}
-#abaRx,#rotModo{display:none}
+#abaRx{display:none}
 .modo svg{display:none}
 #rol h2.menor:first-child{border-top:0;margin-top:0}
 .dose-cx.inf .line:not(.fx):not(.ent){display:block}
@@ -413,9 +413,7 @@
  header{padding-bottom:7px}
  h1,.extras,#barra,body.temrx #barra{display:none!important}
  .inputs{margin:0 -4px}
- #rotModo{display:flex;align-items:center;order:0;margin:3px 4px;padding:0 10px;border-radius:10px;background:var(--accent);color:var(--on-accent);font-size:13px;font-weight:700}
  #campoPeso{flex:1 1 62px;order:1}#campoIdade{flex:1 1 100px;order:2}
- #rotModo{padding:0 8px;font-size:12.5px}
  #campoPeso,#campoIdade{display:block;position:relative;padding:15px 2px 0 6px}
  #campoPeso label,#campoIdade label{position:absolute;left:10px;top:4px;font-size:11.5px;line-height:1.1}
  #campoPeso input,#campoIdade input,#campoIdade select{padding:2px 4px 3px}
@@ -571,7 +569,6 @@ h2{font-family:var(--fc);font-weight:700;letter-spacing:.1em;color:var(--text);f
 /* no papel, etiqueta de aviso e de via saem com a cor de fundo (sem isso o texto branco da etiqueta vermelha some na folha) */
 @media print{.tag,.via,.alert,.it .mk{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 @media(max-width:979px){
- #rotModo{border-radius:3px;font-family:var(--fc);font-weight:700;font-size:13px;letter-spacing:.03em;text-transform:uppercase;padding:0 7px}
  #novoM{padding-left:9px;padding-right:9px;letter-spacing:.04em}
  #idade{min-width:40px}
  .modo{border-top:1.5px solid var(--ink)}
@@ -608,6 +605,56 @@ h2{font-family:var(--fc);font-weight:700;letter-spacing:.1em;color:var(--text);f
 [hidden]{display:none!important}
 #contexto{display:flex;gap:8px;align-items:flex-start;flex-wrap:wrap;margin-bottom:10px}
 #perfilCaso{flex:1 1 200px;min-width:0}
+/* A cor do perfil segue o paciente. A aba da biblioteca conserva sua própria cor. */
+#rotModo{display:flex;flex-direction:column;align-self:stretch;justify-content:center;align-items:flex-start;order:0;flex-shrink:0;min-height:44px;margin:0 4px;padding:2px 9px;border:1.5px solid var(--edge);border-radius:3px;background:var(--card-2);color:var(--text);font:600 11.5px/1.12 var(--fc);letter-spacing:.06em;text-transform:uppercase;cursor:pointer}
+#rotModo span::after{content:"";display:inline-block;margin:0 0 3px 6px;width:5px;height:5px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}
+#rotModo strong{font:700 15px/1.1 var(--fc);letter-spacing:.015em}
+#rotModo[data-perfil="ped"]{background:#3fd6a0;color:#05070c;border-color:#3fd6a0}
+#rotModo[data-perfil="adu"]{background:#8fb0ff;color:#05070c;border-color:#8fb0ff}
+html[data-tema="claro"] #rotModo[data-perfil="ped"]{background:#00704c;color:white;border-color:#00704c}
+html[data-tema="claro"] #rotModo[data-perfil="adu"]{background:#1747d1;color:white;border-color:#1747d1}
+#rotModo:hover{filter:brightness(1.1)}
+#avisoAba,.consultaPerfil{--ocre:#ffdc74;--fundo:#302813;display:flex;align-items:center;gap:6px;color:var(--ocre);background:var(--fundo);border-left:4px solid var(--ocre);border-radius:3px;padding:2px 6px 2px 10px;margin-top:6px}
+html[data-tema="claro"] :is(#avisoAba,.consultaPerfil){--ocre:#714800;--fundo:#fff1cc}
+#resumoAba{font-size:15px;font-weight:600;line-height:1.15;margin-right:6px}
+#avisoAba .btn,.consultaPerfil .btn{min-height:40px;white-space:normal;margin:0;padding:5px 9px;font-size:15px;line-height:1.12}
+#avisoAba .btn{border-color:currentColor;color:var(--ocre);background:transparent}
+#avisoAba .btn:hover{color:var(--text);background:var(--card)}
+#avisoAba #voltarPerfil{border-color:transparent;text-decoration:underline;text-underline-offset:3px}
+.consultaPerfil{padding:10px;margin:10px 0;display:block;font-size:15px;line-height:1.35}
+.consultaPerfil .atalhosPerfil{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.consultaPerfil .btn{min-height:44px;flex:1 1 auto}
+.consultaPerfil .alert{margin:8px 0 0}
+dialog.caso.perfilDialogo{line-height:1.4}
+.perfilDialogo p{margin:8px 0}
+.perfilDialogo .botoesPerfil{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+dialog.caso.perfilDialogo .btn{margin:0;min-height:44px;flex:1 1 auto}
+.perfilDialogo .editarDados{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:12px 0 6px}
+.editarDados :is(label,input,select){display:block;width:100%;min-width:0}
+.editarDados :is(input,select){min-height:44px;padding-inline:6px;margin-top:4px}
+.editarDados select{height:44px} /* O seletor nativo do WebKit ignora min-height. */
+.editarDados [aria-invalid="true"]{border-color:var(--perigo)}
+.perfilDialogo #motivoPerfil{color:var(--danger-text);background:var(--danger-bg);padding:8px}
+@media(max-width:979px){
+ #rotModo{margin-block:3px;padding-inline:7px}
+ #avisoAba #voltarPerfil{display:none}
+ #avisoAba .btn{min-height:44px;flex-shrink:0}
+ #resumoAba{flex:1 1 auto}
+}
+@media(max-width:420px){
+ #avisoAba{padding-inline:7px 3px}
+ #resumoAba{font-size:14px;margin:0}
+ #resumoAba span{display:block}
+ #resumoAba i{display:none}
+ .consultaPerfil .btn{padding-inline:6px}
+ .consultaPerfil .btn:last-child{flex-basis:100%}
+}
+@media(max-width:360px){
+ #rotModo strong{font-size:13px}
+ .consultaPerfil .btn{font-size:14px}
+ #avisoAba .btn{font-size:14px;padding-inline:6px}
+ .perfilDialogo .editarDados{grid-template-columns:1fr .8fr 1.15fr;gap:4px}
+}
 #campoPeso:focus-within,#campoIdade:focus-within{background:var(--accent-soft)}
 @media(min-width:980px){#campoIdade #idade{width:54px}}
 @media(max-width:440px){
@@ -618,9 +665,18 @@ h2{font-family:var(--fc);font-weight:700;letter-spacing:.1em;color:var(--text);f
 @media(max-width:375px){
  #rotModo,#novoM,#campoPeso,#campoIdade{margin-inline:2px}
  #rotModo{padding-inline:3px;font-size:12px}
+ #campoPeso{flex-basis:58px}
+ #campoIdade{flex-basis:110px}
+ #campoPeso label,#campoIdade label{left:6px}
  #novoM{padding-inline:4px;min-width:44px}
  #campoPeso,#campoIdade{padding-inline:4px 1px}
  #campoPeso input,#campoIdade input{padding-inline:2px}
+}
+@media(min-width:980px) and (max-width:1199px){
+ #campoPeso,#campoIdade{display:block;position:relative;padding:15px 3px 0}
+ #campoPeso label,#campoIdade label{position:absolute;left:8px;top:3px;line-height:1.1}
+ #campoPeso input,#campoIdade input,#campoIdade select{padding-block:0}
+ #peso{width:71px}
 }
 #campoPeso:has([aria-invalid="true"]),#campoIdade:has([aria-invalid="true"]){border-color:var(--perigo)}
 .pedirDado{display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap;border-left:3px solid var(--accent);background:var(--accent-soft);padding:9px 10px;margin:10px 0;font-weight:500}
@@ -1021,10 +1077,10 @@ html[data-tema="claro"] #exemplo[data-perfil="ped"]{--accent:#00704c;--accent-so
         <button class="btn" id="modoEsc" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18a8.5 8.5 0 1 1 16 0M12 16l4-5"/></svg><span>Escalas</span></button><button class="btn" id="abaRx" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4H5v17h14V4h-2M8.5 2.5h7v3.5h-7zM9 11h6M9 15h4"/></svg><span>Receita</span></button>
       </div>
       <div class="extras">
-        <button class="btn" id="novoPac" type="button" title="Novo paciente: limpa peso, idade, busca, receita e ficha"><span class="lg">Novo paciente</span><span class="ct">Novo</span></button>
+        <button class="btn" id="novoPac" type="button" aria-haspopup="dialog" title="Iniciar outro atendimento em Adulto ou Pediatria"><span class="lg">Novo paciente</span><span class="ct">Novo</span></button>
         <button class="btn" id="tema" type="button"></button>
       </div>
-      <div class="inputs" role="group" aria-label="Dados do paciente e busca"><span id="rotModo">Pediatria</span>
+      <div class="inputs" role="group" aria-label="Dados do paciente e busca"><button type="button" id="rotModo" aria-expanded="false" aria-controls="perfilCaso" title="Conferir ou corrigir o perfil deste atendimento"><span>Perfil</span><strong id="nomeAtivo">Escolher</strong></button>
       <div class="field" id="campoPeso">
         <label for="peso">Peso <span class="kq">(kg)</span></label>
         <input id="peso" type="text" inputmode="decimal" placeholder="—" autocomplete="off">
@@ -1036,12 +1092,17 @@ html[data-tema="claro"] #exemplo[data-perfil="ped"]{--accent:#00704c;--accent-so
           <select id="idadeUn" aria-label="Unidade da idade"><option value="a">anos</option><option value="m">meses</option></select>
         </div>
       </div>
-      <button class="btn" id="novoM" type="button" aria-label="Novo paciente">Novo</button>
+      <button class="btn" id="novoM" type="button" aria-haspopup="dialog" aria-label="Novo paciente">Novo</button>
       <div class="field busca">
         <label for="busca">Buscar medicamento</label>
         <input id="busca" type="search" placeholder="ex.: amoxicilina" autocomplete="off">
       </div>
       </div>
+    </div>
+    <div id="avisoAba" hidden>
+      <span id="resumoAba" role="status"></span>
+      <button type="button" class="btn" id="usarPerfil"></button>
+      <button type="button" class="btn" id="voltarPerfil"></button>
     </div>
     <div class="filtros">
       <div id="grupos" role="group" aria-label="Grupo de classes"></div>
@@ -1052,7 +1113,7 @@ html[data-tema="claro"] #exemplo[data-perfil="ped"]{--accent:#00704c;--accent-so
 
 <div class="layout">
   <main>
-    <div id="avisoOffline" role="status" hidden>Versão local 2026.12.25-r5 · catálogo de 25/12/2026. Esta cópia não recebe atualizações. <a href="https://doseeconduta.com.br/" target="_blank" rel="noopener noreferrer">Conferir versão publicada</a></div>
+    <div id="avisoOffline" role="status" hidden>Versão local 2026.12.25-r6 · catálogo de 25/12/2026. Esta cópia não recebe atualizações. <a href="https://doseeconduta.com.br/" target="_blank" rel="noopener noreferrer">Conferir versão publicada</a></div>
     <section id="boasVindas" aria-labelledby="tituloBoasVindas" hidden>
       <div>
         <h2 id="tituloBoasVindas">Bem-vindo ao Dose e Conduta</h2>
@@ -1072,7 +1133,7 @@ html[data-tema="claro"] #exemplo[data-perfil="ped"]{--accent:#00704c;--accent-so
             <label>Idade<input type="text" id="anosCaso" inputmode="decimal" autocomplete="off" placeholder="—"></label>
             <label>Unidade<select id="unCaso"><option value="a">anos</option><option value="m">meses</option></select></label>
           </div>
-          <p class="nota">Consultar outra aba mantém este atendimento. Use Novo para trocar de paciente.</p>
+          <p class="nota">O perfil vale para este paciente. Mudar de aba só muda a consulta. Para outro paciente, use Novo.</p>
         </details>
         <button class="btn revisarFicha" type="button" id="revisarAgora" hidden>Revisar ficha</button>
         <button class="btn" id="retomarRevisao" type="button" hidden>Voltar à revisão</button>
@@ -1091,7 +1152,7 @@ html[data-tema="claro"] #exemplo[data-perfil="ped"]{--accent:#00704c;--accent-so
     <div id="lista"></div>
     <footer>
       <button class="btn" id="temaM" type="button" style="display:block;margin:0 0 12px;min-height:44px">Trocar tema claro/escuro</button>
-      <strong>Dose e Conduta</strong> · versão 2026.12.25-r5 · Catálogo de medicamentos · 25/12/2026.
+      <strong>Dose e Conduta</strong> · versão 2026.12.25-r6 · Catálogo de medicamentos · 25/12/2026.
       Ferramenta de apoio para médicos. Não substitui bula, protocolo institucional nem julgamento clínico.
       Na seção de adulto, confira sempre a diluição realmente preparada: a vazão calculada só vale para o preparo indicado no cartão.
       Confira sempre a concentração do frasco ou da ampola em mãos, a indicação, a função renal e hepática e alergias.
@@ -1099,7 +1160,7 @@ html[data-tema="claro"] #exemplo[data-perfil="ped"]{--accent:#00704c;--accent-so
       Os 511 cartões de medicamentos passaram por revisão documental assistida por IA. Confira fontes, divergências e restrições no cartão. A revisão não equivale à validação clínica independente. Consulte o <a href="https://github.com/DRGFERRARI/urgencia_emergencia/blob/main/REVISAO.md" target="_blank" rel="noopener">registro de revisões</a>.
       Achou um erro ou tem uma sugestão? Escreva para <a id="contato" target="_blank" rel="noopener" href="mailto:gaferrari2707@icloud.com?subject=Dose%20e%20Conduta%3A%20erro%20ou%20sugest%C3%A3o">gaferrari2707@icloud.com</a>, dizendo o medicamento ou a escala, o peso e a idade usados e o que apareceu.
       <div id="copiaLocal">
-        <a class="btn" id="baixarOffline" href="./index.html" download="Dose e Conduta - 2026.12.25-r5.html">Baixar para consulta offline</a>
+        <a class="btn" id="baixarOffline" href="./index.html" download="Dose e Conduta - 2026.12.25-r6.html">Baixar para consulta offline</a>
         O arquivo contém o aplicativo sem os dados do atendimento. Substitua a cópia quando a versão publicada mudar.
       </div>
     </footer>
@@ -6166,15 +6227,63 @@ const precisaPeso = m => !!(m.kg || m.faixas || (m.modo === "dose" && m.min != n
 /* A aba é a biblioteca em consulta. O perfil do caso é independente e não é persistido. */
 let perfilAtivo = "";
 const nomePerfil = x => x === "adu" ? "Adulto" : x === "ped" ? "Pediatria" : "Escolher perfil";
+let revisaoPerfil=0;
+const reverReceitas=new Set();
+let ultimaReconfirmacao=null;
 function contextoPaciente() {
   const { w, i, idadeRuim } = lerEntradas();
   return { w, i, idadeRuim, pesoRuim: !!$("peso").value.trim() && w == null, perfil: perfilAtivo };
+}
+const consultaCruzada=()=>!!perfilAtivo&&(modoApp==="ped"||modoApp==="adu")&&modoApp!==perfilAtivo;
+const voltarAoPerfil=()=>navegar(()=>trocarModo(perfilAtivo));
+const rotuloVoltar=()=>perfilAtivo==="ped"?"Voltar à Pediatria":"Voltar para Adulto";
+const rotuloUsar=()=>"Usar perfil "+nomePerfil(modoApp);
+const rotuloNovo=alvo=>"Novo paciente "+(alvo==="ped"?"pediátrico":"adulto");
+function indicarPerfil(){
+  const nome=nomePerfil(perfilAtivo),b=$("rotModo"),faixa=$("avisoAba"),cruzada=consultaCruzada();
+  if(b.dataset.perfil!==perfilAtivo){
+    b.dataset.perfil=perfilAtivo;
+    $("nomeAtivo").textContent=perfilAtivo?nome:"Escolher";
+    b.setAttribute("aria-label",perfilAtivo?"Perfil "+nome+" · conferir atendimento":"Escolher perfil do atendimento");
+    $("campoPeso").title=$("campoIdade").title=perfilAtivo?"Dados do atendimento · "+nome:"Dados do atendimento";
+    for(const id of ["peso","idade","idadeUn"]){
+      if(perfilAtivo)$(id).setAttribute("aria-describedby","rotModo");
+      else $(id).removeAttribute("aria-describedby");
+    }
+  }
+  for(const id of ["modoPed","modoAdu","modoFicha","modoEsc"]){
+    const aba=$(id);
+    aba.setAttribute("aria-pressed",String(aba.classList.contains("on")));
+  }
+  // Não reconstruir o aviso durante a digitação nem perder o foco nos atalhos.
+  const chave=cruzada?modoApp:"";
+  if(faixa.dataset.aba===chave)return;
+  faixa.dataset.aba=chave;
+  faixa.hidden=!cruzada;
+  if(cruzada){
+    $("resumoAba").replaceChildren(el("span",null,"Aba "+nomePerfil(modoApp)),el("i",null," · "),el("span",null,"Perfil "+nome));
+    $("usarPerfil").textContent=rotuloUsar();
+    $("voltarPerfil").textContent=rotuloVoltar();
+  }else $("resumoAba").replaceChildren();
+  medirCabecalho();
+}
+function avisoDeConsulta(m){
+  const box=el("div","avisoPerfil consultaPerfil"),acoes=el("div","atalhosPerfil");
+  box.id="consultaPerfil";
+  box.append(el("strong",null,"Somente consulta. "),"Conduta e receita deste cartão estão bloqueadas para o perfil "+nomePerfil(perfilAtivo)+".");
+  const alergia=m&&alertaAlergia(m);
+  if(alergia)box.appendChild(el("div","alert danger",alergia));
+  const alvo=modoApp;
+  acoes.append(botaoAcao(rotuloUsar(),()=>solicitarPerfil(alvo),null,"btn solid"),
+    botaoAcao(rotuloVoltar(),voltarAoPerfil),botaoAcao(rotuloNovo(alvo),()=>novoAtendimento(alvo)));
+  box.appendChild(acoes);
+  return box;
 }
 function exibirContexto() {
   const {w, i, idadeRuim, pesoRuim, perfil} = contextoPaciente();
   const tnk="A:Tenecteplase — IAM com supra",assin=[perfil,w,i].join("|");
   if(psAssin[tnk]!==assin){delete psSel[tnk];psAssin[tnk]=assin;}
-  const dados = [nomePerfil(perfil)];
+  const dados = [perfil?"Perfil "+nomePerfil(perfil):nomePerfil(perfil)];
   if (w) dados.push(fmtPeso(w) + " kg");
   if (pesoRuim) dados.push("Conferir peso");
   if (i != null) dados.push(idadeTxt(i));
@@ -6190,6 +6299,7 @@ function exibirContexto() {
   $("casoAtual").title = "Conferir perfil e idade do atendimento";
   $("perfil").value = perfil;
   $("perfil").options[0].disabled = !!perfil;
+  indicarPerfil();
   $("peso").setAttribute("aria-invalid",String(pesoRuim));
   $("idade").setAttribute("aria-invalid",String(idadeRuim));
   $("anosCaso").value = $("idade").value;
@@ -6636,14 +6746,17 @@ function camposLavagem(i) {
   return box;
 }
 let travasRx = [];
+function motivoSelecionado(ch,motivo){
+  return motivo||(reverReceitas.has(ch)?"confira o item no cartão e toque em Reconfirmar receita":"");
+}
 function primeiroBloqueioRx() {
   const {w,i}=contextoPaciente();
   for (const ch of Object.keys(selecionados)) {
     const [id,k]=ch.split("|"), ped=!ehChaveAdulto(id), ap=Number(k ?? apSel[id] ?? 0);
     const o={id,ap,modo:ped?"ped":"adu",ch}, m0=doCatalogo(o);
     const top=ped&&!m0&&TOPICOS.find(t=>t[0]===id);
-    if(top&&dadosTopico(top,w,i).motivo)return {...o,topico:true};
-    if (m0 && motivoReceita(efetivo(m0,ap),ped,w,i,ch)) return o;
+    if(top&&motivoSelecionado(ch,dadosTopico(top,w,i).motivo))return {...o,topico:true};
+    if (m0 && motivoSelecionado(ch,motivoReceita(efetivo(m0,ap),ped,w,i,ch))) return o;
   }
   return null;
 }
@@ -6697,12 +6810,26 @@ function campoPendentePed(plano){
   const medida=card.querySelector(".confirmarLactente input:enabled:not(:checked),.confirmarIM input:enabled:not(:checked)");
   if(plano)return medida||falta("#cadPed select")||card.querySelector("#confirmaCad:enabled:not(:checked),.maisPS:not([open]) summary,.opcoesPS input:enabled,.acoes2 button.acao:not(.on):enabled");
   const rx=card.querySelector(".receitaPed");
+  const rever=rx?.querySelector("[data-reconfirmar]:enabled");
+  if(rever)return rever;
   const alvo=rx&&!rx.querySelector(".opcoesRx input:checked")&&rx.querySelector(".opcoesRx input:enabled");
   const campo=medida||rx?.querySelector(".conferirRx:enabled:not(:checked)")||alvo||
     falta(".prazoPed select")||rx?.querySelector(".medidaOral input:enabled:not(:checked),.opcoesRx input:checked:enabled,.opcoesDuracao input:checked:enabled");
   if(campo)return campo;
   // Não deixar o teclado no botão que retiraria o item da receita.
   const aviso=rx?.querySelector(".tag.danger")||card.querySelector("h3");
+  if(aviso)aviso.tabIndex=-1;
+  return aviso;
+}
+function campoRevisaoReceita(o){
+  // Não entregar o foco de uma pendência da receita a + Conduta ou Retirar.
+  const rx=o.topico?[...document.querySelectorAll("#det [data-topico]")].find(li=>li.dataset.topico===o.id):
+    document.querySelector("#det .receitaAdulto");
+  const rever=rx?.querySelector("[data-reconfirmar]:enabled");
+  if(rever)return rever;
+  const campo=rx?.querySelector("input:enabled:checked")||rx?.querySelector("input:enabled,select:enabled");
+  if(campo)return campo;
+  const aviso=rx?.querySelector(".tag.danger,.alert.danger")||rx||document.querySelector("#det h3");
   if(aviso)aviso.tabIndex=-1;
   return aviso;
 }
@@ -6728,7 +6855,8 @@ function irParaPendencia(o,motivo) {
   const alvo=/dose-alvo/.test(motivo)?document.querySelector("#det input.dose"):
     /apresentação alterada/.test(motivo)?document.querySelector('#det [aria-label^="Apresentação"]'):
     m?.enox?[...document.querySelectorAll("#det select[id^=enox]")].find(s=>!s.value)||$("enoxRim"):
-    o.topico?$("volumeNasal"):o.modo==="ped"?campoPendentePed(!!o.linha):document.querySelector("#det .acoes2 .ps, #det .maisPS>summary, #det .opcoesPS input:enabled, #det .receitaAdulto input:enabled, #det .acoes2 button:enabled");
+    o.topico||o.ch&&o.modo==="adu"?campoRevisaoReceita(o):
+    o.modo==="ped"?campoPendentePed(!!o.linha):document.querySelector("#det .acoes2 .ps, #det .maisPS>summary, #det .opcoesPS input:enabled, #det .acoes2 button:enabled");
   focarCampo(alvo);
 }
 function encerrarCorrecao() {retornoPendencia=null;$("retomarRevisao").hidden=true;}
@@ -6793,6 +6921,11 @@ function validarSaidas() {
     $("rxInfo").className = "alert danger";
     $("rxInfo").textContent = "ATENÇÃO: " + motivo + ". Revise os itens antes de copiar.";
     const item=fichaAberta?ficha.planos.find(validarPlano):null;
+    if(fichaAberta&&digitadasPendentes().length){
+      $("rxInfo").appendChild(botaoAcao("Rever conduta digitada",()=>{
+        abrePainel(false);focarCampo($("avisoDigitadas"));
+      }));
+    }
     if(item) {
       acoesPendentes(item,true,validarPlano(item));
       $("rxInfo").appendChild(botaoAcao("Ver pendências do plano",()=>{
@@ -7824,8 +7957,10 @@ function partesReceita(w, i, bloqueios = []) {
     if (!m0.rx || !selecionados[m0.nome]) return;
     const m = efetivo(m0);
     if (!m.rx.nome) return;   // apresentação sem receita (frasco de uso venoso)
-    const motivo = motivoReceita(m,true,w,i,m0.nome);
-    if(motivo)frascoConfirmado(m,w,i,null);
+    const trava=motivoReceita(m,true,w,i,m0.nome);
+    const motivo=motivoSelecionado(m0.nome,trava);
+    // A revisão da receita não invalida os frascos já reconferidos no novo perfil.
+    if(trava)frascoConfirmado(m,w,i,null);
     const it = motivo ? { titulo:m.rx.nome, texto:avisoRx(motivo) } : modeloReceitaPed(m,w,i);
     if (motivo) bloqueios.push(m.nome + " — " + motivo);
     it.uso = m.rx.uso || "ORAL";
@@ -7833,7 +7968,7 @@ function partesReceita(w, i, bloqueios = []) {
   });
   TOPICOS.forEach(t => {
     if (!selecionados[t[0]]) return;
-    const {motivo,texto} = dadosTopico(t,w,i);
+    const {motivo:trava,texto}=dadosTopico(t,w,i),motivo=motivoSelecionado(t[0],trava);
     if (motivo) bloqueios.push(t[0] + " — " + motivo);
     incluir({ titulo:t[0], texto:motivo ? avisoRx(motivo) : texto, uso:t[2] },REGRAS_TOPICOS[t[0]]?.ctrl,t[0]);
   });
@@ -7845,7 +7980,7 @@ function partesReceita(w, i, bloqueios = []) {
       const m = efetivo(m0, k), rx = m.rx;
       if (!rx.nome) return;
       const it=itemReceitaAdulto(m,w,ch);
-      const motivo = motivoReceita(m,false,w,i,ch);
+      const motivo = motivoSelecionado(ch,motivoReceita(m,false,w,i,ch));
       if (motivo) { it.texto = "[ATENÇÃO: " + motivo + "]"; bloqueios.push("ADULTO · " + m.nome + " — " + motivo); }
       incluir(it,rx.ctrl,m0.nome);
     });
@@ -7924,6 +8059,11 @@ function itensConduta(texto=ficha.cd) {
 /* As origens ficam só na memória. Uma troca de peso não reescreve o que já foi feito. */
 const chaveLinha=t=>t.trim().replace(/\s+/g," ").toLocaleUpperCase("pt-BR");
 const igualTexto=(a,b)=>chaveLinha(a)===chaveLinha(b);
+// As linhas manuais não têm um cartão de origem. A revisão vale apenas
+// para o texto conferido neste atendimento. Apagar uma linha retira sua pendência.
+const AVISO_DIGITADAS="Reveja a conduta digitada antes da troca de perfil";
+const digitadasPendentes=()=>itensConduta().filter(l=>ficha.reverDigitadas?.has(chaveLinha(l))&&
+  !ficha.planos.some(o=>igualTexto(o.linha,l)));
 function lembrarOrigem(o) {
   // Só as linhas já geradas neste atendimento. Nunca reaproveitar no próximo paciente.
   ficha.origens.set(chaveLinha(o.linha),{...o});
@@ -7954,6 +8094,7 @@ function conferirLinhasRecuperadas(t) {
   const vistos=new Set();
   for(const l of itensConduta(t)) {
     const ch=chaveLinha(l), antiga=ficha.origens.get(ch);
+    if(ficha.reverDigitadas?.has(ch))return AVISO_DIGITADAS;
     if(!antiga)continue;
     if(vistos.has(ch))return "Linha do plano duplicada. Retire a repetição";
     vistos.add(ch);
@@ -7973,7 +8114,7 @@ function abrirOrigem(o) {
     $("busca").value="";catAtual="Tópicos";montarChips();recomecarLista();selItem.ped="__topicos";aberto=true;
     render();
     const item=Array.from(document.querySelectorAll("#det [data-topico]")).find(li=>li.dataset.topico===o.id);
-    item?.scrollIntoView({block:"center"});item?.querySelector("button")?.focus({preventScroll:true});
+    if(item){item.tabIndex=-1;focarCampo(item);}
     return;
   }
   const m=doCatalogo(o); if (!m) return;
@@ -8142,7 +8283,7 @@ function origemPlano(m,modo,ap,linha) {
     indicacao:m.enox ? JSON.stringify(opcoesEnox(m)) : m.cadInfantil ? JSON.stringify(cadPed) : "",
     rot:m.nome,apres:m.apres||""};
 }
-const REVER_PLANO_PED="dados do atendimento ou apresentação alterados. Reconfira a linha no cartão e toque em + Conduta";
+const REVER_PLANO="dados do atendimento ou apresentação alterados. Reconfira a linha no cartão e toque em + Conduta";
 function validarPlano(o) {
   const m0=doCatalogo(o), m=efetivo(m0,o.ap), ped=o.modo==="ped", {w,i}=contextoPaciente();
   const trava=impedimento(m,ped,w,i)||alertaAlergia(m,o.linha)||restricaoPreparo(m,o.linha);
@@ -8164,10 +8305,11 @@ function validarPlano(o) {
   if (m.enox && o.indicacao!==JSON.stringify(opcoesEnox(m))) return "contexto da anticoagulação alterado";
   if (o.alvo!=null && o.alvo!==num(doseInf(m,o.ap))) return "dose-alvo alterada";
   if (!(ped ? linhasPSped(m,w,i) : linhasPS(m,w,o.ap)).includes(o.linha)) return "dose ou preparo mudou";
-  return ped&&o.reverCaso?REVER_PLANO_PED:"";
+  return o.reverCaso?REVER_PLANO:"";
 }
 function pendenciasPlano() {
   const avisos=[];
+  if(digitadasPendentes().length)avisos.push(AVISO_DIGITADAS);
   for (const o of ficha.planos) {
     const msg=validarPlano(o);
     if(msg) avisos.push(o.rot+" — "+msg);
@@ -8280,7 +8422,7 @@ function addConduta(texto,origem) {
       const pendencia=validarPlano(anterior);
       // O toque em + Conduta reconfirma a mesma proposta, sem comparar duas linhas idênticas.
       // Qualquer outra pendência, edição ou mudança real segue o fluxo de comparação.
-      if(pendencia===REVER_PLANO_PED&&origem.modo==="ped"&&origem.id===anterior.id&&
+      if(pendencia===REVER_PLANO&&origem.modo===anterior.modo&&origem.id===anterior.id&&
          origem.ap===anterior.ap&&origem.linha===anterior.linha&&origem.indicacao===anterior.indicacao&&
          origem.w===anterior.w&&origem.i===anterior.i&&origem.conc===anterior.conc&&origem.un===anterior.un){
         delete anterior.reverCaso;sincronizarPlano();return true;
@@ -8316,7 +8458,19 @@ function confirmarRealizacao(o) {
 function painelPlano() {
   const box=$("registrosPlano"); if(!box)return;
   box.textContent="";
-  box.hidden=!ficha.planos.length&&!ficha.eventos.length;
+  const digitadas=digitadasPendentes();
+  box.hidden=!ficha.planos.length&&!ficha.eventos.length&&!digitadas.length;
+  if(digitadas.length){
+    const d=el("div","registro"),aviso=el("strong",null,AVISO_DIGITADAS);
+    aviso.id="avisoDigitadas";aviso.tabIndex=-1;
+    d.append(aviso,el("div","pslinha",digitadas.join("\n")),
+      botaoAcao("Editar conduta",()=>focarCampo($("f-cd"))),
+      botaoAcao("Revisei para "+nomePerfil(perfilAtivo),()=>{
+        for(const linha of digitadas)ficha.reverDigitadas.delete(chaveLinha(linha));
+        atualizarFicha();
+      },"reverDigitadas"));
+    box.appendChild(d);
+  }
   if (ficha.planos.length) box.appendChild(el("div","rot","Plano atual"));
   for(const o of ficha.planos) {
     const d=el("div","registro"), alerta=validarPlano(o), rot=[o.etapa?.rot||o.rot,o.preparo].filter(Boolean).join(" · ");
@@ -8413,7 +8567,7 @@ function textoFicha() {
   if(ficha.revisoes.length)out.push("REAVALIAÇÕES:\n"+ficha.revisoes.map(r=>cx(textoReavaliacao(r))).join("\n"));
   const itens = itensConduta().filter(l=>{
     const o=ficha.planos.find(x=>igualTexto(x.linha,l));
-    return o ? !validarPlano(o) : !restricaoPreparo(null,l) && !alertaAlergia(null,l);
+    return o ? !validarPlano(o) : !ficha.reverDigitadas?.has(chaveLinha(l)) && !restricaoPreparo(null,l) && !alertaAlergia(null,l);
   }).map(l=>linhaComEtapa(ficha.planos.find(o=>igualTexto(o.linha,l)),l)), conc = v("conc");
   if (conc || itens.length) {
     if (itens.length) out.push("CONDUTA PLANEJADA:\n" + itens.map((t, k) => (k + 1) + ". " + cx(t)).join("\n"));
@@ -9970,10 +10124,9 @@ function contaSel() { return Object.keys(selecionados).length; }
 /* As chaves de receita dos itens de adulto começam por "A:"; as de Pediatria (medicamentos e tópicos) são o próprio nome. */
 const ehChaveAdulto = k => /^A:/.test(k);
 
-function lerEntradas() {
-  const tp = $("peso").value, ti = $("idade").value;
+function lerEntradas(tp=$("peso").value,ti=$("idade").value,un=$("idadeUn").value) {
   const w = entradaOk(tp) ? num(tp) : null, v = entradaOk(ti) ? parseFloat(ti.trim().replace(",", ".")) : null;   // idade 0 é um valor válido
-  return { w: w, i: v == null ? null : ($("idadeUn").value === "a" ? v * 12 : v), idadeRuim: !!ti.trim() && v == null };
+  return { w: w, i: v == null ? null : (un === "a" ? v * 12 : v), idadeRuim: !!ti.trim() && v == null };
 }
 
 function escolherCat(c) {
@@ -10149,12 +10302,25 @@ function opcoesDeReceita(b,m,ch,w,i){
 }
 function botaoRx(nome, habilitado, confirmarOpcao=false) {
   const on = !!selecionados[nome];
-  const b = el("button", "btn" + (on ? " on" : ""), on ? "✓ Na receita" : "+ Receita");
+  const rever=on&&reverReceitas.has(nome);
+  const b = el("button", "btn" + (on ? " on" : ""), rever?"Reconfirmar receita":on ? "✓ Na receita" : "+ Receita");
   b.type = "button";
-  b.disabled = !habilitado && !on;
+  if(rever)b.dataset.reconfirmar="receita";
+  b.disabled = !habilitado && (!on||rever);
+  // A ação de inclusão vira retirada no mesmo lugar. Segurar Enter não é um segundo pedido.
+  b.onkeydown=ev=>{if(ev.repeat&&(ev.key==="Enter"||ev.key===" "))ev.preventDefault();};
   const origem = modoApp;
-  b.onclick = () => {
-    if (on) delete selecionados[nome];
+  b.onclick = ev => {
+    // O segundo toque pode chegar ao botão de retirada recém-desenhado.
+    if(on&&!rever&&ultimaReconfirmacao?.nome===nome&&
+       (ev?.detail>1||performance.now()-ultimaReconfirmacao.instante<500))return;
+    const devolverFoco=rever&&document.activeElement===b;
+    if(rever){
+      if(!habilitado||origem!==perfilAtivo||!b.isConnected)return;
+      if(confirmarOpcao)opSel[nome]=0;
+      reverReceitas.delete(nome);
+      ultimaReconfirmacao={nome,instante:performance.now()};
+    }else if (on) delete selecionados[nome];
     else {
       /* Adulto e Pediatria não vão na mesma receita: o peso e a idade do topo valem para um paciente só. */
       const adulto = ehChaveAdulto(nome), outros = Object.keys(selecionados).filter(k => ehChaveAdulto(k) !== adulto);
@@ -10167,6 +10333,11 @@ function botaoRx(nome, habilitado, confirmarOpcao=false) {
       selecionarPerfil(origem);
     }
     render();
+    if(devolverFoco){
+      const topico=[...document.querySelectorAll("#det [data-topico]")].find(li=>li.dataset.topico===nome);
+      const rotulo=topico||document.querySelector("#det .med h3");
+      if(rotulo){rotulo.tabIndex=-1;rotulo.focus({preventScroll:true});}
+    }
   };
   return b;
 }
@@ -10332,6 +10503,7 @@ function outroPerfil(ped,i) {
 const requerAlvoPed=m=>!!m.escolhaRx&&m.rx?.alvos?.length>1;
 function resumoDose(m0, w, i, pesoOk) {
   const m = efetivo(m0), ped = modoApp === "ped";
+  if(consultaCruzada())return {txt:"Somente consulta",alerta:false};
   if(outroPerfil(ped,i)) return {txt:"Conferir perfil e idade",alerta:true};
   if(ped){
     const {idadeRuim,pesoRuim}=contextoPaciente();
@@ -13303,7 +13475,9 @@ function cartao(m0, w, i, pesoOk) {
   const semIdade=ped && (faltaIdadeCalculo(m,w,i)||m.cadInfantil&&i==null);
   const avisoFaixa=ped&&!cruzado&&avisoFaixaPed(m,i);
   const limite=invalido||cruzado||semIdade||!!avisoFaixa||ped&&((i!=null&&i<m.idadeMin)||(w!=null&&w<m.pesoMin));
-  if(cruzado) {
+  const outraAba=consultaCruzada();
+  if(outraAba)card.appendChild(avisoDeConsulta(m));
+  else if(cruzado) {
     const aviso=el("div","alert danger avisoPerfil","Referência de "+nomePerfil(modoApp)+" incompatível com o atendimento. "+impedimento(m,ped,w,i)+".");
     const a=el("a","irPerfil","Conferir perfil e idade");
     a.href="#perfilCaso";a.tabIndex=0;a.onclick=ev=>{ev.preventDefault();editarPerfil();};
@@ -13343,8 +13517,8 @@ function cartao(m0, w, i, pesoOk) {
       d.append(el("summary",null,"Ver referência · "+nomePerfil(modoApp)),box);card.appendChild(d);
     } else card.appendChild(box);
   }
-  if (!m.cargaPendente && !m.nvDose && precisaPeso(m) && !pesoOk && w!=null && modoApp === "adu") card.appendChild(el("span", "tag danger", "Peso fora da faixa de adulto (30 a 300 kg): dose não calculada"));
-  if (modoApp === "ped" && !pesoOk && w != null) card.appendChild(el("span", "tag danger", "Peso fora da faixa (3 a 150 kg): dose não calculada"));
+  if (!outraAba && !m.cargaPendente && !m.nvDose && precisaPeso(m) && !pesoOk && w!=null && modoApp === "adu") card.appendChild(el("span", "tag danger", "Peso fora da faixa de adulto (30 a 300 kg): dose não calculada"));
+  if (!outraAba && modoApp === "ped" && !pesoOk && w != null) card.appendChild(el("span", "tag danger", "Peso fora da faixa (3 a 150 kg): dose não calculada"));
   if (m.enox && !cruzado) card.appendChild(blocoEnox(m,w));
   if(m.ccp && !cruzado)card.appendChild(blocoCCP(pesoOk?w:null));
   if(m.regCorrecao&&!cruzado&&!limite)card.appendChild(blocoCorrecaoSC());
@@ -13393,7 +13567,7 @@ function cartao(m0, w, i, pesoOk) {
     card.appendChild(label);
   }
   const aoInf = {};   // aoInf.f refaz a linha de conduta quando a dose da infusão muda
-  const bomba=m.inf||m.psInf?painelBomba(m,w,i):null;
+  const bomba=!cruzado&&(m.inf||m.psInf)?painelBomba(m,w,i):null;
   if (m.inf && cruzado) {
     const d=el("details","conferencia biblioteca");
     d.append(el("summary",null,"Ver preparo de referência · Adulto"),el("p",null,m.inf.prep));card.appendChild(d);
@@ -13430,12 +13604,20 @@ function cartao(m0, w, i, pesoOk) {
   const bloco = titulo => { const b = el("div", "bloco"); b.appendChild(el("div", "rot", titulo)); acoes.appendChild(b); return b; };
   const naUnidade=ped?usoUnidadePed(m0)&&!m.somenteReferencia&&!m.estimativa&&!m.semPS:
     temPS(m0)&&temCondutaNestaApresentacao(m);
-  if(naUnidade)condutaDoCartao(bloco("Na unidade"),card,m,w,i,aoInf,
+  function acaoBloqueada(titulo,rotulo){
+    const b=el("button","btn",rotulo);b.type="button";b.disabled=true;
+    b.setAttribute("aria-describedby","consultaPerfil");
+    bloco(titulo).appendChild(b);
+  }
+  if(naUnidade&&outraAba)acaoBloqueada("Na unidade","+ Conduta");
+  else if(naUnidade)condutaDoCartao(bloco("Na unidade"),card,m,w,i,aoInf,
     {ped,pesoOk,pedeIdade,pedePeso,dadosPendentes,dadoIndicado});
   const outraNaReceita=!ped&&m0.aps?.some((ap,k)=>k!==(apSel[chave(m0)]||0)&&selecionados[chave(m0)+"|"+k]);
   if(ped&&m.rx&&!m.rx.nome&&!m.somenteReferencia)
     card.appendChild(el("div","apres semReceita","Uso na unidade. Esta apresentação não tem receita para casa."));
-  if (m.rx && !m.tabelaConferencia && (ped?temReceitaPed(m)||selecionados[m.nome]:m.rx.nome||outraNaReceita)) {
+  const paraCasa=m.rx&&!m.tabelaConferencia&&(ped?temReceitaPed(m)||selecionados[m.nome]:m.rx.nome||outraNaReceita);
+  if(paraCasa&&outraAba)acaoBloqueada("Para casa","+ Receita");
+  else if(paraCasa){
     const b = bloco("Para casa");
     if(ped&&!m.somenteReferencia){
       const travar=!pesoOk||limite||!!restricaoPaciente(m,true,w,i)||!!alertaAlergia(m);
@@ -13616,6 +13798,8 @@ function aplicarPartes(g) {
   reverTexto(g);
 }
 function mostrarVersao(tipo,assin,partes) {
+  // A volta ao perfil inicial também exige comparar edições manuais anteriores.
+  assin+="|"+revisaoPerfil;
   if (painelAssin===assin) return;
   guardarPainel();
   painelAssin=assin;
@@ -13653,6 +13837,7 @@ function teclaLista(ev) {
 }
 
 function render() {
+  for(const ch of reverReceitas)if(!selecionados[ch])reverReceitas.delete(ch);
   // Uma escolha explícita pode mudar a dose, mesmo se o nome do medicamento permanecer igual.
   const atual=contextoPaciente();
   const mudouCaso=(w,i)=>atual.w!==w||atual.i!==i||atual.idadeRuim||atual.pesoRuim||atual.perfil==="adu";
@@ -13711,11 +13896,11 @@ function render() {
   if (modoApp === "ped" && w != null && w < 3) alertas.appendChild(el("div", "alert danger", "Peso < 3 kg: provável neonato ou prematuro — esta calculadora não se aplica."));
   if (e.idadeRuim) alertas.appendChild(el("div", "alert danger", "Idade inválida: digite só o número (ex.: 2 ou 1,5) e escolha anos ou meses."));
   if (modoApp === "ped" && i === 0) alertas.appendChild(el("div", "alert danger", "Idade 0: se for recém-nascido (menos de 1 mês), esta calculadora não se aplica." + ($("idadeUn").value === "a" ? " Para lactente, informe a idade em meses." : "")));
-  if (modoApp === "ped" && i != null && i >= 216) alertas.appendChild(el("div", "alert danger", "Idade igual ou acima de 18 anos. Confira o valor e a unidade. Para adulto, use a aba Adulto."));
+  if (modoApp === "ped" && i != null && i >= 216) alertas.appendChild(el("div", "alert danger", consultaCruzada()?"Idade a partir de 18 anos. Os cálculos de Pediatria estão bloqueados.":"Idade igual ou acima de 18 anos. Confira o valor e a unidade. Para adulto, use a aba Adulto."));
   else if (modoApp === "ped" && i != null && i < 1) alertas.appendChild(el("div", "alert danger", "Neonato: doses e intervalos são diferentes — esta calculadora não se aplica."));
   const ped = modoApp === "ped";
-  if (ped && w != null && w >= 40 && w <= 150) alertas.appendChild(el("div", "alert warn", "Peso ≥ 40 kg. Confira idade, indicação e teto pediátrico antes de definir a dose. Confira também os limites por dia, a concentração das infusões contínuas e a tolerância ao volume total de soro."));
-  if (!ped && w != null && w < 30) alertas.appendChild(el("div", "alert danger", "Modo adulto com peso < 30 kg: confira o peso. Para crianças, use o modo Pediatria."));
+  if (ped && !consultaCruzada() && w != null && w >= 40 && w <= 150) alertas.appendChild(el("div", "alert warn", "Peso ≥ 40 kg. Confira idade, indicação e teto pediátrico antes de definir a dose. Confira também os limites por dia, a concentração das infusões contínuas e a tolerância ao volume total de soro."));
+  if (!ped && w != null && w < 30) alertas.appendChild(el("div", "alert danger", consultaCruzada()?"Peso abaixo de 30 kg. Os cálculos de Adulto estão bloqueados.":"Modo adulto com peso < 30 kg: confira o peso. Para crianças, use o modo Pediatria."));
   const pesoOk = w != null && w >= (ped ? 3 : 30) && w <= (ped ? 150 : 300);   // fora da faixa do modo, nada é calculado
 
   const lista = $("lista");
@@ -13723,7 +13908,8 @@ function render() {
   listaNova = false;
   /* Guarda onde estava o foco dentro do cartão, para devolvê-lo depois de redesenhar. */
   const controles = d => Array.prototype.slice.call(d.querySelectorAll("button, select, input"));
-  const focado = document.activeElement, posFoco = $("det") && focado && $("det").contains(focado) ? controles($("det")).indexOf(focado) : -1;
+  const focado=document.activeElement;
+  const posFoco=$("det")?.contains(focado)&&!focado.closest(".consultaPerfil,[data-reconfirmar]")?controles($("det")).indexOf(focado):-1;
   lista.textContent = "";
   let total = 0;
 
@@ -13829,18 +14015,25 @@ function render() {
     else {
       const card = el("div", "card"), ul = el("ul", "ref");
       card.appendChild(el("h3", null, "Tópicos, nasais e soro para inalação (sem cálculo por peso)"));
+      const cruzada=consultaCruzada();
+      if(cruzada)card.appendChild(avisoDeConsulta());
       topicos.forEach(t => {
         const li = el("li");
         li.appendChild(el("strong", null, t[0] + ": "));
         li.appendChild(document.createTextNode(t[1]));
         if (MARCAS[t[0]]) li.appendChild(el("div", "apres marcas", "Nomes comerciais: " + MARCAS[t[0]].join(", ") + " (confira forma e concentração)."));
         li.dataset.topico=t[0];
-        if(REGRAS_TOPICOS[t[0]]?.nasal) {
+        if(!cruzada&&REGRAS_TOPICOS[t[0]]?.nasal) {
           const campos=camposLavagem(i);
           if(campos)li.appendChild(campos);
         }
-        const {motivo}=dadosTopico(t,w,i);
-        li.appendChild(botaoRx(t[0],!motivo));
+        // Na consulta cruzada a idade do outro perfil não vale para cada tópico.
+        // Manter alergias e suspensões visíveis sem repetir a mesma trava na lista.
+        const regra=REGRAS_TOPICOS[t[0]];
+        const motivo=cruzada?alertaAlergia({nome:t[0],...regra})||regra?.suspensa:dadosTopico(t,w,i).motivo;
+        const b=botaoRx(t[0],!motivo&&!cruzada);
+        if(cruzada){b.disabled=true;b.setAttribute("aria-describedby","consultaPerfil");}
+        li.appendChild(b);
         if(motivo)li.appendChild(el("div","alert danger",motivo+". Receita automática indisponível."));
         fontesCartao(li,t[0]);
         ul.appendChild(li);
@@ -13873,7 +14066,7 @@ function render() {
 
   medirCabecalho();
   if (!total&&!tema&&!formas) lista.appendChild(el("div", "empty", filtroFarmacia?"Sem apresentação conferida para esta busca. Desative o filtro para consultar a biblioteca.":"Nenhum medicamento encontrado."));
-  else if(ped&&!formas&&!$("det")?.querySelector(".med")&&(!topicos.length||grupos.some(g=>g.itens.some(x=>x.m)))){
+  else if(ped&&!consultaCruzada()&&!formas&&!$("det")?.querySelector(".med")&&(!topicos.length||grupos.some(g=>g.itens.some(x=>x.m)))){
     if(!pesoOk&&!alertas.children.length)alertas.appendChild(el("div","alert warn","Digite o peso para calcular as doses."));
     if(pesoOk&&i==null&&!e.idadeRuim)alertas.appendChild(el("div","alert warn","Informe a idade para conferir as doses e os limites que dependem dela."));
   }
@@ -13913,7 +14106,7 @@ $("fecharRx").onclick = () => abrePainel(false);
 $("painel").onclick = ev => { if (ev.target.id === "painel") abrePainel(false); };
 $("limparRx").onclick = () => {
   if (modoApp === "ficha") {   // limpar a ficha é começar um paciente novo: a receita, que não aparece nesta aba, também sai
-    const nRx = contaSel(), algo = nRx || temEdicaoPainel() || textoFicha() || transferenciaPreenchida() || $("peso").value.trim() || $("idade").value.trim() || Object.keys(escSel).some(k => Object.keys(escSel[k]).length);   // só pergunta se houver o que perder
+    const nRx=contaSel(),{dados,registros}=resumoAtendimento(),algo=dados.length||registros.length;   // só pergunta se houver o que perder
     if (algo && !window.confirm("Limpar a ficha apaga tudo deste paciente: ficha, peso, idade, escalas" + (nRx ? " e a receita (" + nRx + (nRx === 1 ? " item" : " itens") + ")" : " e receita") + ". Continuar?")) return;
     limparPaciente(); return;
   }
@@ -13946,6 +14139,7 @@ function textoConjunto(){
 $("copiarConjunto").onclick=()=>copiarDe(null,$("copiarConjunto"));
 async function copiarDe(t,botao) {
   const painel=$("painel").contains(botao),conjunto=botao===$("copiarConjunto");
+  if(painel&&modoApp==="esc")return false;
   if(painel) { guardarPainel(); validarSaidas(); }
   const ler=()=>conjunto?textoConjunto():t.value;
   if(botao.disabled||!ler().trim())return false;
@@ -14038,8 +14232,157 @@ window.addEventListener("beforeunload",ev=>{
   ev.preventDefault();ev.returnValue="";
 });
 const temEdicaoPainel = ()=>Object.values(painelGuardado).some(g=>g.manual?.some(p=>p.texto.trim()));
+/* Mudar a biblioteca não entra neste fluxo. Toda troca de perfil passa pela
+   mesma decisão, inclusive a feita no seletor da faixa de atendimento. */
+function resumoAtendimento(){
+  const dados=[],registros=[];
+  if($("peso").value.trim())dados.push("peso");
+  if($("idade").value.trim()||$("idadeUn").value!=="a")dados.push("idade");
+  const n=itensConduta().length,rx=contaSel();
+  if(textoFicha()||ficha.cd.trim()||ficha.revisoes.length||ficha.eventos.length)registros.push("Ficha");
+  if(n)registros.push("conduta ("+n+")");
+  if(rx)registros.push("receita ("+rx+")");
+  if(temEdicaoPainel())registros.push("edições manuais");
+  if(transferenciaPreenchida())registros.push("transferência");
+  if(Object.values(escSel).some(r=>Object.keys(r).length)||Object.keys(escNada).length||Object.keys(escHora).length)
+    registros.push("escalas");
+  const escolhas=Object.keys(opSel).length||Object.keys(alvoSel).length||Object.values(durSel).some(Boolean)||
+    Object.values(psSel).some(n=>Number.isInteger(n)&&n>=0);
+  if(escolhas&&!n&&!rx)registros.push("escolhas nos cartões");
+  const bomba=bombaAtual&&["conf","passo","v","vol","alvo"].some(k=>bombaAtual[k]);
+  if(Object.values(infSel).some(v=>String(v).trim())||bomba||ficha.nasal||
+    [confirmacoesPed,medidasConfirmadas,prazosPed,cadPed,correcaoSC].some(o=>Object.keys(o).length)||
+    frascosConfirmados.size||ccpOp.faixa||Object.values(enoxOp).some(o=>o.indicacao||o.fase||o.rim))
+    registros.push("cálculos ou conferências");
+  return {dados,registros};
+}
+function dialogoAtendimento(id,titulo){
+  const d=dialogoCaso(id,titulo);
+  d.classList.add("perfilDialogo");
+  const botoes=el("div","botoesPerfil"),cancelar=botaoAcao("Cancelar",()=>d.close());
+  cancelar.autofocus=true;
+  botoes.appendChild(cancelar);
+  return {d,botoes};
+}
+function conferirDadosPerfil(alvo,peso,idade,un){
+  const {w,i,idadeRuim}=lerEntradas(peso,idade,un),ped=alvo==="ped";
+  // Reusar a validação do atendimento. Não criar novos requisitos para campos ausentes.
+  const temPeso=!!($("peso").value.trim()||peso.trim()),temIdade=!!($("idade").value.trim()||idade.trim());
+  const erroPeso=temPeso&&(w==null?"Confira o peso em kg":restricaoPaciente(null,ped,w,null));
+  const erroIdade=temIdade&&(i==null||idadeRuim?"Confira a idade e a unidade":restricaoPaciente(null,ped,null,i));
+  return {erroPeso,erroIdade};
+}
+function aplicarPerfil(alvo,campos){
+  const troca=!!perfilAtivo&&alvo!==perfilAtivo;
+  if(troca){
+    guardarPainel();limparCopiaPainel();
+    revisaoPerfil++;
+    copiado.partes.clear();delete copiado.rx;delete copiado.ficha;
+    for(const o of ficha.planos)o.reverCaso=true;
+    ficha.reverDigitadas??=new Set();
+    for(const linha of itensConduta()){
+      if(!ficha.planos.some(o=>igualTexto(o.linha,linha)))ficha.reverDigitadas.add(chaveLinha(linha));
+    }
+    for(const ch of Object.keys(selecionados))reverReceitas.add(ch);
+    // Uma opção comum e sua duração ficam como proposta, sem cair na
+    // primeira alternativa. Critérios de confirmação precisam de nova escolha.
+    for(const ch of Object.keys(opSel)){
+      const [id,k]=ch.split("|"),m=doCatalogo({modo:"adu",id});
+      if(!m||efetivo(m,Number(k||0)).escolhaRx)delete opSel[ch];
+    }
+    for(const nome of Object.keys(confirmacoesPed))delete alvoSel[nome];
+    for(const k of Object.keys(psSel))psSel[k]=-1;
+    for(const o of [psAssin,infSel,confirmacoesPed,medidasConfirmadas,prazosPed,enoxOp,ccpOp,cadPed,correcaoSC]){
+      for(const k of Object.keys(o))delete o[k];
+    }
+    frascosConfirmados.clear();bombaAtual=null;origemRenal=null;
+  }
+  if(campos){
+    $("peso").value=campos.peso;$("idade").value=campos.idade;$("idadeUn").value=campos.un;
+  }
+  const peloAtalho=consultaCruzada()&&modoApp===alvo&&document.activeElement!==$("perfil");
+  perfilAtivo=alvo;
+  render();medirCabecalho();
+  // Um segundo Enter não deve disparar a ação que ocupou a posição do atalho.
+  if(peloAtalho){
+    const titulo=document.querySelector("#det .med h3");
+    if(titulo){titulo.tabIndex=-1;titulo.focus({preventScroll:true});}
+    else $("rotModo").focus({preventScroll:true});
+  }
+}
+function solicitarPerfil(alvo){
+  if(!["ped","adu"].includes(alvo)||alvo===perfilAtivo)return;
+  if(!perfilAtivo){aplicarPerfil(alvo);return;}
+  const {registros}=resumoAtendimento();
+  const {erroPeso,erroIdade}=conferirDadosPerfil(alvo,$("peso").value,$("idade").value,$("idadeUn").value);
+  if(!registros.length&&!erroPeso&&!erroIdade){aplicarPerfil(alvo);return;}
+  const {d,botoes}=dialogoAtendimento("trocarPerfil","Corrigir perfil para "+nomePerfil(alvo)+"?");
+  d.appendChild(el("p",null,"Mesmo paciente · "+nomePerfil(perfilAtivo)+" → "+nomePerfil(alvo)+"."));
+  if(registros.length){
+    d.appendChild(el("p","registro","Neste atendimento · "+registros.join(", ")+"."));
+    d.appendChild(el("p",null,"O atendimento será mantido. Refaça os cálculos e revise os itens antes de copiar. Se for outro paciente, cancele e use Novo."));
+  }
+  const aplicar=botaoAcao("Usar perfil "+nomePerfil(alvo),()=>{
+    if(!d.open)return;
+    if(validar&&!validar())return;
+    const campos=validar?{peso:$("corrigirPeso").value,idade:$("corrigirIdade").value,un:$("corrigirUn").value}:null;
+    d.close();aplicarPerfil(alvo,campos);
+  },"aplicarPerfil","btn solid");
+  let validar=null;
+  if(erroPeso||erroIdade){
+    d.appendChild(el("p",null,"Confira os dados deste paciente. Só corrija valores que foram digitados incorretamente."));
+    const campos=el("div","editarDados"),unidade=el("label",null,"Unidade"),un=$("idadeUn").cloneNode(true);
+    un.id="corrigirUn";un.value=$("idadeUn").value;un.setAttribute("aria-label","Unidade da idade corrigida");
+    unidade.appendChild(un);
+    campos.append(campoSessao("corrigirPeso","Peso (kg)",$("peso").value,{decimal:true}),
+      campoSessao("corrigirIdade","Idade",$("idade").value,{decimal:true}),unidade);
+    const aviso=el("div");aviso.id="motivoPerfil";aviso.setAttribute("role","status");
+    d.append(campos,aviso);
+    validar=()=>{
+      const p=$("corrigirPeso"),i=$("corrigirIdade");
+      const {erroPeso,erroIdade}=conferirDadosPerfil(alvo,p.value,i.value,un.value);
+      for(const [campo,erro] of [[p,erroPeso],[i,erroIdade],[un,erroIdade]]){
+        campo.setAttribute("aria-invalid",String(!!erro));
+        campo.setAttribute("aria-describedby",aviso.id);
+      }
+      const erros=[erroPeso,erroIdade].filter(Boolean);
+      aviso.textContent=erros.join(" · ");
+      aplicar.disabled=!!erros.length;aviso.hidden=!erros.length;
+      return !aplicar.disabled;
+    };
+    campos.oninput=validar;un.onchange=validar;validar();
+  }
+  botoes.appendChild(aplicar);
+  d.appendChild(botoes);d.showModal();
+}
+function iniciarAtendimento(alvo){
+  limparPaciente();
+  perfilAtivo=alvo;
+  trocarModo(alvo,false);
+  gravaNav(estadoNav());
+  focarDado(alvo==="ped"?"peso":"busca");
+}
+function novoAtendimento(alvo){
+  const {dados,registros}=resumoAtendimento(),itens=dados.concat(registros);
+  if(alvo&&!itens.length){iniciarAtendimento(alvo);return;}
+  const titulo=alvo?rotuloNovo(alvo)+"?":"Novo paciente";
+  const {d,botoes}=dialogoAtendimento("novoAtendimento",titulo);
+  if(itens.length){
+    d.append(el("p",null,"Iniciar outro atendimento apaga os dados do paciente atual. Esta ação não pode ser desfeita."),
+      el("p","registro","Dados a apagar · "+itens.join(", ")+"."));
+  }else d.appendChild(el("p",null,"Escolha o perfil para começar o atendimento."));
+  for(const modo of alvo?[alvo]:["ped","adu"]){
+    const texto=alvo?"Apagar e iniciar":itens.length?"Iniciar em "+nomePerfil(modo):nomePerfil(modo);
+    botoes.appendChild(botaoAcao(texto,()=>{
+      if(!d.open)return;
+      d.close();iniciarAtendimento(modo);
+    },modo==="ped"?"novoPed":"novoAdu","btn solid"));
+  }
+  d.appendChild(botoes);d.showModal();
+}
 /* Novo paciente: limpa tudo o que é do atendimento (peso, idade, busca, receita, ficha e escolhas), mantendo modo, grupo e tema. */
 function limparPaciente() {
+  revisaoPerfil=0;reverReceitas.clear();ultimaReconfirmacao=null;
   copiado.partes.clear(); delete copiado.ficha; delete copiado.rx;
   origemRenal=null;
   frascosConfirmados.clear();
@@ -14056,17 +14399,14 @@ function limparPaciente() {
   $("copiarRx").disabled=true;
   $("mudancaTexto").replaceChildren(); $("mudancaTexto").hidden=true; $("rxTexto").value=""; $("rxExtras").replaceChildren();
   $("peso").value = ""; $("idade").value = ""; $("idadeUn").value = "a"; $("busca").value = ""; buscaDe.med = buscaDe.esc = ""; aberto = recolhido = false; atendimento++;
-  [selecionados, apSel, durSel, alvoSel, prazosPed, confirmacoesPed, medidasConfirmadas, infSel, psSel, psAssin, opSel, selItem, escSel, escNada, painelGuardado, enoxOp, ccpOp, correcaoSC, cadPed].forEach(o => { Object.keys(o).forEach(k => { delete o[k]; }); });
+  [selecionados, apSel, durSel, alvoSel, prazosPed, confirmacoesPed, medidasConfirmadas, infSel, psSel, psAssin, opSel, selItem, escSel, escNada, escHora, painelGuardado, enoxOp, ccpOp, correcaoSC, cadPed].forEach(o => { Object.keys(o).forEach(k => { delete o[k]; }); });
   ficha = fichaNova(ficha.caixa); catAtual = "Todos"; listaNova = true; $("painel").className = ""; painelAssin = null;
   if (modoApp === "ficha") montarFicha(); else montarChips();
   rotuloFicha(); render(); medirCabecalho(); pintaAbaRx();
 }
 $("novoM").onclick = () => $("novoPac").onclick();
 $("abaRx").onclick = () => navegar(() => { if (modoApp === "ficha" || modoApp === "esc") { const ks = Object.keys(selecionados); trocarModo(ks.length ? (ks.some(ehChaveAdulto) ? "adu" : "ped") : ultimoMed); } abrePainel(true); });
-$("novoPac").onclick = () => {
-  if ((contaSel() || temEdicaoPainel() || textoFicha() || transferenciaPreenchida()) && !window.confirm("Limpar peso, receita e ficha para um novo paciente?")) return;
-  limparPaciente(); window.scrollTo(0, 0); $("peso").focus();
-};
+$("novoPac").onclick = () => novoAtendimento();
 
 function medirCabecalho() {
   document.documentElement.style.setProperty("--hh", document.querySelector("header").offsetHeight + "px");
@@ -14121,6 +14461,7 @@ const ESCALAS = [
 /* ESCALAS-FIM */
 const escSel = {};   // respostas por escala: { id: { posição do item: valor } }
 const escNada = {};  // confirmação explícita de ausência dos critérios não marcados
+const escHora = {};  // horário ainda não enviado, por escala e só neste atendimento
 /* Escala só de caixas de marcar: sem nada marcado, não dá para saber se foi avaliada ou só aberta. */
 const escSoCaixas = e => e.modo !== "calc" && e.itens.every(it => it.tipo === "check");
 /* Aceita decimais e milhares explícitos com vírgula. Não colar algarismos separados
@@ -14279,6 +14620,7 @@ function enviarEscala(e,linha,finalizar) {
     else linhas.push(texto);
     env[e.id]={texto,hora:h};
     ficha.esc=linhas.join("\n");
+    delete escHora[e.id];
     if($("horaMedida"))$("horaMedida").value="";
     finalizar?.();
   };
@@ -14378,7 +14720,9 @@ function cartaoEscala(e) {
   const res = el("div"); res.id = "escRes"; res.setAttribute("role", "status"); card.appendChild(res);
   const ac = el("div", "escAcoes"), bf = el("button", "btn solid", "Enviar para a Ficha"), bc = el("button", "btn", "Copiar linha"), bl = el("button", "btn", "Limpar escala");
   bf.id = "escFicha"; bc.id = "escCopiar"; bl.id = "escLimpar"; bf.type = bc.type = bl.type = "button";
-  const hora=campoSessao("horaMedida","Horário da medida · opcional","",{tipo:"time"});
+  const hora=campoSessao("horaMedida","Horário da medida · opcional",escHora[e.id],{tipo:"time",mudar:h=>{
+    if(h)escHora[e.id]=h;else delete escHora[e.id];
+  }});
   hora.className="hora-medida";card.appendChild(hora);
   bf.onclick = () => {
     const x=escResultado(e); if(x.ok) enviarEscala(e,x.linha,()=>{rotuloFicha();bf.textContent="Enviado ✓";});
@@ -14391,7 +14735,7 @@ function cartaoEscala(e) {
     if(await copiarDe(t,bc) || !bc.isConnected || t.value!==(ficha.caixa?escResultado(e).linha?.toLocaleUpperCase("pt-BR"):escResultado(e).linha)) t.remove();
     else { t.removeAttribute("style"); t.className="copiaManual";ac.after(t);t.focus();t.select(); }
   };
-  bl.onclick = () => { delete escSel[e.id]; delete escNada[e.id]; render(); };
+  bl.onclick = () => { delete escSel[e.id]; delete escNada[e.id]; delete escHora[e.id]; render(); };
   if (escSoCaixas(e)) {
     for (const id of ["escNenhum","escRestantes"]) {
       const bn = el("button","btn"); bn.id=id; bn.type="button";
@@ -14423,6 +14767,9 @@ function cartaoEscala(e) {
 }
 function renderEscalas() {
   limparCopiaPainel();
+  // O painel fica oculto nas escalas. Só a próxima avaliação em Ficha ou
+  // na biblioteca poderá liberar as cópias para o perfil então vigente.
+  for(const b of document.querySelectorAll("#copiarRx,#rxExtras button,#copiarConjunto"))b.disabled=true;
   document.body.className = "adulto escalas";
   const lista = $("lista"), q = semAcento($("busca").value.trim());
   const rolAnt = listaNova || !$("rol") ? 0 : $("rol").scrollTop;
@@ -14471,7 +14818,7 @@ function trocarModo(novo,usarBuscaAnterior=true) {
   if(novo!=="ficha") retornoConsulta=null;
   if (modoApp !== "ficha") buscaDe[modoApp === "esc" ? "esc" : "med"] = $("busca").value; modoApp = novo; if (novo === "ped" || novo === "adu") ultimoMed = novo; catAtual = "Todos"; aberto = recolhido = false; $("busca").value = novo === "ficha" ? "" : buscaDe[novo === "esc" ? "esc" : "med"];
   if(trazerTermo)orientarApDaBusca();
-  $("rotModo").textContent = novo === "ped" ? "Pediatria" : novo === "adu" ? "Adulto" : novo === "esc" ? "Escalas" : "Ficha"; listaNova = true;
+  listaNova = true;
   $("modoPed").className = "btn" + (novo === "ped" ? " on" : "");
   $("modoAdu").className = "btn" + (novo === "adu" ? " on" : "");
   $("modoFicha").className = "btn" + (novo === "ficha" ? " on" : "");
@@ -14516,21 +14863,24 @@ function navegar(muda, antes) {
 // Uma única entrada para Voltar e Avançar. O guia decide se o atendimento precisa mudar.
 let tratarHistoricoAjuda;
 window.addEventListener("popstate", ev => {
+  document.querySelector("dialog.perfilDialogo[open]")?.close();
   if (tratarHistoricoAjuda?.(ev.state)) return;
   const h=ev.state; if(!h||!h.m)return;
-  const e=h.t===atendimento&&navegacaoLocal.get(h.n)||{m:h.m,t:h.t,n:h.n,c:"Todos"};
-  const tela = telaNav(estadoNav()), volta = e.n < nNav, outro = e.t !== atendimento;   // passo de outro paciente: só a aba
-  const soPainel = !outro && painelAberto() && !e.p && e.m === modoApp && e.c === catAtual;
+  // Um passo anterior a Novo não pode trocar nem mesmo a aba do novo atendimento.
+  if(h.t!==atendimento){nNav=h.n;gravaNav(estadoNav());return;}
+  const e=navegacaoLocal.get(h.n)||{m:h.m,t:h.t,n:h.n,c:"Todos"};
+  const tela=telaNav(estadoNav()),volta=e.n<nNav;
+  const soPainel=painelAberto()&&!e.p&&e.m===modoApp&&e.c===catAtual;
   nNav = e.n; voltando = true; cancelarBuscaPendente();
-  abrePainel(e.p && !outro);
+  abrePainel(e.p);
   if (!soPainel) {
     const mesma = e.m === modoApp && e.c === catAtual;   // voltar de um cartão para a lista dele: a lista fica fechada
     if (e.m !== modoApp) trocarModo(e.m);
     if (e.m !== "ficha") {
-      if (!e.q || outro) $("busca").value = "";
+      if (!e.q) $("busca").value = "";
       else if(e.m==="ped"&&e.termoPed)$("busca").value=e.termoPed;
       if (e.c !== catAtual) { catAtual = e.c; if (modoApp === "adu" && e.c !== "Todos") grupoAdu = ehEmerg(e.c) ? "emerg" : "geral"; montarChips(); }
-      recolhido = !outro && mesma && (aberto || recolhido); aberto = e.a && !outro; if (aberto) selItem[modoApp] = e.s;
+      recolhido = mesma && (aberto || recolhido); aberto = e.a; if (aberto) selItem[modoApp] = e.s;
       render(); medirCabecalho();
       if (telaEstreita()) window.scrollTo(0, e.y || 0);
     }
@@ -14548,7 +14898,15 @@ montarChips();
   if ($(id).value.trim()) selecionarPerfil(modoApp);
   render();
 }));
-$("perfil").onchange = () => { perfilAtivo = $("perfil").value; render(); };
+$("rotModo").onclick=editarPerfil;
+$("perfilCaso").ontoggle=()=>$("rotModo").setAttribute("aria-expanded",String($("perfilCaso").open));
+$("usarPerfil").onclick=()=>solicitarPerfil(modoApp);
+$("voltarPerfil").onclick=voltarAoPerfil;
+$("perfil").onchange=()=>{
+  const alvo=$("perfil").value;
+  $("perfil").value=perfilAtivo;
+  solicitarPerfil(alvo);
+};
 $("anosCaso").oninput = () => { $("idade").value = $("anosCaso").value; render(); };
 $("unCaso").onchange = () => { $("idadeUn").value = $("unCaso").value; render(); };
 $("temaM").onclick = () => $("tema").onclick();
@@ -14629,6 +14987,12 @@ gravaNav(estadoNav());
             <p>Em <b>Adulto</b>, <b>Pediatria</b> e <b>Ficha</b>, os campos <b>Peso (kg)</b> e <b>Idade</b> ficam no topo. Você pode informar a idade mesmo sem o peso. Escolha <b>anos</b> ou <b>meses</b> ao lado do valor.</p>
             <p>Se começar pela Ficha, toque em <b>Escolher perfil</b>. Quando aparecer <b>Informar idade</b> ou <b>Informar peso</b>, toque no botão e digite o valor. A busca permanece aberta. Na ciclobenzaprina, a idade permite verificar se o esquema automático se aplica.</p>
             <p>Alguns limites dependem da idade. Para menores de 1 mês, a ferramenta não gera condutas nem receitas.</p>
+          </details>
+          <details>
+            <summary>Qual é a diferença entre aba e perfil? Como trocar de paciente?</summary>
+            <p>A <b>aba</b> indica a biblioteca em consulta. O <b>perfil</b> no topo identifica o atendimento ao qual pertencem peso, idade, Ficha e receita. Ao consultar outra aba, o perfil continua o mesmo. Você pode ler as referências. A conduta e a receita do cartão incompatível ficam bloqueadas.</p>
+            <p><b>Mesmo paciente</b> · Se o perfil estiver incorreto, use <b>Usar perfil Adulto</b> ou <b>Usar perfil Pediatria</b> no aviso. Você também pode tocar em <b>Perfil</b> no topo. Confira os dados antes de corrigir. Os itens anteriores ficam no atendimento para revisão, sem conversão de dose. Se só queria consultar, volte à aba do paciente.</p>
+            <p><b>Outro paciente</b> · Salve o atendimento no prontuário. Toque em <b>Novo</b> e escolha o próximo perfil. Se houver dados, confira o que será apagado antes de iniciar. <b>Cancelar</b> mantém o atendimento atual.</p>
           </details>
           <details>
             <summary>Como buscar um medicamento ou fixar um favorito?</summary>
@@ -15055,14 +15419,14 @@ gravaNav(estadoNav());
     }
     function perfil() {
       $("exemplo").dataset.perfil = ped ? "ped" : "adu";
-      $("perfilExemplo").textContent = ped ? "Pediatria" : "Adulto";
+      $("perfilExemplo").textContent = ped ? "Perfil Pediatria" : "Perfil Adulto";
     }
     function selecionar(pediatria) {
       if (ped!==pediatria) { preenchido=false; forma=0; }
       ped = pediatria;
       perfil();
       escolher(ped?"ped":"adu");
-      resposta.textContent = ped ? "Pediatria usa o peso e a idade. Confira a unidade da idade." : "O modo Adulto reúne as classes de atendimento geral e emergência.";
+      resposta.textContent = "Perfil "+(ped?"Pediatria":"Adulto")+" escolhido para o exemplo. No aplicativo, mudar de aba mantém o perfil do paciente.";
     }
     function dados() {
       const campo = (nome,valor) => {
@@ -15156,14 +15520,14 @@ gravaNav(estadoNav());
       },fixou);
       botao("tema","Tema",()=>{resposta.textContent="No computador, use o ícone no topo. No celular, troque o tema no rodapé.";});
       botao("offline","Offline",()=>{resposta.textContent="Baixe o aplicativo no rodapé enquanto estiver online. A cópia local precisa ser substituída a cada atualização.";});
-      botao("novo","Novo",()=>{resposta.textContent="Guarde o que precisar no prontuário e use Novo para trocar de paciente. Esta demonstração manteve seu atendimento intacto.";});
+      botao("novo","Novo",()=>{resposta.textContent="Registre no prontuário. Em Novo, escolha o próximo perfil e confira os dados que serão apagados. O exemplo preservou seu atendimento.";});
       resposta.textContent="As ações deste exemplo são simuladas. Em Como usar, você pode repetir o tutorial.";
     }
     const passos = [
-      ["Escolha o atendimento",()=> "Toque em Pediatria ou Adulto para experimentar. Os dados do seu atendimento ficam preservados.",()=>{
+      ["Escolha o perfil do exemplo",()=> "Experimente Pediatria ou Adulto. Observe o perfil no topo. Os dados do seu atendimento ficam preservados.",()=>{
         botao("ped","Pediatria",()=>selecionar(true),ped,"modoPed");
         botao("adu","Adulto",()=>selecionar(false),!ped,"modoAdu");
-        resposta.textContent="Mudar de aba mantém o paciente. Para iniciar outro atendimento, use Novo.";
+        resposta.textContent="A aba muda a consulta. Se o perfil estiver errado, corrija pelo aviso. Para outro paciente, use Novo.";
       }],
       ["Confira peso e idade",()=>ped?"Preencha o exemplo de uma criança de 20 kg e 6 anos. Observe a unidade da idade.":"Preencha o exemplo de um adulto de 70 kg e 42 anos. Confira o perfil do atendimento.",dados],
       ["Encontre um medicamento",()=> "Busque por nome ou marca, ou navegue por classe. Experimente buscar dipirona.",busca],
