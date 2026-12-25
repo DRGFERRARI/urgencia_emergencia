@@ -321,4 +321,213 @@ teste("conduta","lista longa recolhe no toque e permanece aberta com as setas",3
   await p.keyboard.press("ArrowUp");
   ok(await painel.evaluate(e=>e.open)&&await painel.locator("input").nth(2).isChecked(),"lista fechou durante navegação por teclado");
 });
+teste("busca","concentração, formulação, marca e via no resultado antes de abrir",1366,async p=>{
+  await p.fill("#peso","18");await p.fill("#idade","5");
+  const casos=[
+    ["dipirona 50 mg/mL","Dipirona oral",1],["Novalgina 50mg/ml","Dipirona oral",1],
+    ["Tylenol bebê","Paracetamol",1],["paracetamol 32mg/mL","Paracetamol",2],
+    ["ibuprofeno 100","Ibuprofeno",1],["ibuprofeno gotas 50","Ibuprofeno",0],
+    ["amoxicilina 400 mg/5ml","Amoxicilina — dose padrão",2],
+    ["amoxil 400mg/5 mL","Amoxicilina — dose alta",2],["prednisona 5 mg","Prednisolona / prednisona",3],
+    ["ceftriaxona IM 500 mg","Ceftriaxona — dose padrão",3],["ceftriaxona 1g EV","Ceftriaxona — dose padrão",0],
+    ["Mylicon","Simeticona",2],["Flagass","Simeticona",1],["Flixonase","Fluticasona spray nasal",1],
+    ["glicose 25%","Glicose — hipoglicemia",1]
+  ];
+  for(const [q,nome,k] of casos){
+    await p.fill("#busca",q);
+    const op=p.locator('#rol .it[data-id="'+nome+'"][data-ap="'+k+'"]');
+    ok(!await p.locator("#det .med,#rol .acao,#rol .pslinha").count()&&await op.count()===1,q+" medicina errada ou automática");
+    const e=await p.evaluate(({nome,k})=>efetivo(MEDS.find(m=>m.nome===nome),k).apres,{nome,k});
+    ok((await op.innerText()).includes(e),q+" rótulo incompleto");
+    if(/ceftriaxona IM/.test(q))ok(await p.locator("#rol .it").count()===1,"IM mostrou frasco IV");
+    await op.click();
+    ok((await p.locator("#det h3").textContent()).includes(nome)&&
+       await p.evaluate(({nome,k})=>selItem.ped===nome&&(apSel[nome]||0)===k&&!contaSel()&&!ficha.planos.length,{nome,k}),q+" trocou a apresentação");
+    ok((await p.locator("#det .valorSelecionado").first().textContent())===e,q+" divergiu do resultado");
+  }
+  for(const q of ["dipirona 51mg/ml","ibuprofeno 1000","paracetamol 3,2 mg/mL","ceftriaxona IM 2g","dipirona 50 mg/5 mL"]){
+    await p.fill("#busca",q);
+    ok(!await p.locator("#det .med,#rol .it").count()&&/apresentação|concentração/i.test(await p.innerText("#lista")),q+" substituição indevida");
+  }
+});
+teste("busca","resultado específico no celular, na Ficha e na volta",320,async p=>{
+  await abrir(p,"Dipirona oral",0,18,68);
+  await p.fill("#busca","dipirona 50 mg/mL");
+  const link=p.locator("#rol .it[data-ap]");
+  ok(await link.count()===1&&/Solução oral 50 mg\/mL/.test(await link.innerText()),"não identificou a apresentação");
+  await p.locator("#busca").press("ArrowDown");
+  ok(await link.evaluate(e=>e===document.activeElement),"atalho com teclado");
+  await link.press("Enter");
+  ok(await p.inputValue('#det select[aria-label^="Apresentação"]')==="1"&&/50 mg\/mL/.test(await p.innerText("#det .apresentacaoRx")),"abriu gotas");
+  await p.click("#modoFicha");await p.fill("#f-subj","CASO SINTÉTICO");
+  await p.fill("#f-busca-med","paracetamol 32mg/ml");
+  const item=p.locator("#f-res a.consultaPed");
+  ok(await item.count()===1&&/32 mg\/mL/.test(await item.innerText())&&!await p.locator("#f-res button").count(),"Ficha divergiu do pedido");
+  await item.tap();
+  ok(await p.inputValue("#peso")==="18"&&await p.inputValue("#idade")==="68"&&await p.inputValue("#idadeUn")==="m","dados perdidos");
+  ok(/32 mg\/mL/.test(await p.innerText("#det .valorSelecionado"))&&await p.evaluate(()=>!contaSel()&&!ficha.planos.length),"destino errado");
+  await p.goBack();await p.waitForSelector("#f-busca-med");
+  ok(await p.inputValue("#f-subj")==="CASO SINTÉTICO"&&await p.inputValue("#f-busca-med")==="paracetamol 32mg/ml","perdeu a consulta");
+  ok(!/paracetamol|sint.tico/i.test(await p.evaluate(()=>JSON.stringify(history.state)+location.href)),"exposição no histórico");
+  await p.fill("#f-busca-med","paracetamol 320 mg/ml");
+  ok(!await item.count(),"forma não encontrada substituída na Ficha");
+});
+teste("busca","digitação não troca receita, cancelamento também não",390,async p=>{
+  await abrir(p,"Dipirona oral");await rx(p).click();
+  const r=await p.inputValue("#rxTexto");let avisos=0,aceita=false;
+  p.on("dialog",d=>{avisos++;return aceita?d.accept():d.dismiss()});
+  await p.fill("#busca","dipirona 50 mg/mL");
+  const alvo=p.locator('#rol .it[data-ap="1"]');
+  ok(!avisos&&await alvo.count()===1&&r===await p.inputValue("#rxTexto"),"aplicou ao digitar");
+  await alvo.tap();
+  ok(avisos===1&&r===await p.inputValue("#rxTexto")&&await p.evaluate(()=>!apSel["Dipirona oral"]),"cancelamento não respeitado");
+  aceita=true;await alvo.tap();
+  ok(avisos===2&&await p.evaluate(()=>apSel["Dipirona oral"]===1&&contaSel()===1)&&/50 mg\/mL/.test(await p.inputValue("#rxTexto")),"troca confirmada não refletida");
+  await p.fill("#busca","dipirona 50");await alvo.tap();ok(avisos===2,"confirmação duplicada sem troca");
+});
+teste("busca","marca exata antes dos prefixos e sem decidir a indicação",1366,async p=>{
+  await p.fill("#peso","18");await p.fill("#idade","5");await p.fill("#busca","Adren");
+  const v=p.locator("#rol .it");
+  ok(await v.count()>=4&&await v.first().getAttribute("data-id")==="Adrenalina — infusão contínua","prioridade da marca");
+  ok(!await p.locator("#det .acoes2").count(),"confundiu busca ambígua com indicação");
+  await p.click("#modoFicha");await p.fill("#f-busca-med","Adren");
+  const primeiro=p.locator("#f-res a.consultaPed").first();
+  ok(await primeiro.getAttribute("data-id")==="Adrenalina — infusão contínua"&&/IV contínuo/i.test(await primeiro.innerText()),"marca e via na Ficha");
+});
+teste("busca","filtro de farmácia respeita a apresentação pedida",390,async p=>{
+  await abrir(p,"Paracetamol");
+  await p.evaluate(()=>{
+    const m=MEDS.find(x=>x.nome==="Paracetamol");
+    farmacia=[{id:chave(m),k:1,unidade:unidadeFarmacia,assin:assinaturaFarmacia(m,1),data:"2026-12-01"}];
+    filtroFarmacia=true;render();
+  });
+  await p.fill("#busca","paracetamol 32mg/ml");
+  ok(!await p.locator("#rol .it,#det .med").count(),"mostrou outro produto");
+  await p.fill("#busca","paracetamol 100mg/ml");
+  ok(await p.locator('#rol .it[data-ap="1"]').count()===1,"escondeu apresentação conferida");
+  await p.click("#modoFicha");await p.fill("#f-busca-med","paracetamol 32mg/ml");
+  ok(!await p.locator("#f-res a.consultaPed").count(),"filtro ignorado na Ficha");
+});
+teste("busca","todos os nomes e marcas, incluindo letras e números do próprio nome",390,async p=>{
+  const r=await p.evaluate(()=>{
+    const erros=[],termos=new Map();
+    for(const m of MEDS)for(const q of [m.nome,...marcasDe(m)]){
+      if(!termos.has(q))termos.set(q,[]);
+      termos.get(q).push(chave(m));
+    }
+    perfilAtivo="ped";$("peso").value="18";$("idadeUn").value="m";$("idade").value="68";
+    const testar=(modo,seletor)=>{
+      for(const [q,ids] of termos){
+        if(modo==="ped"){$("busca").value=q;aplicarBusca(false);}
+        else{$("f-busca-med").value=q;resultadosPS();}
+        const encontrados=[...document.querySelectorAll(seletor)].map(b=>b.dataset.id);
+        if(!ids.includes(encontrados[0])||ids.some(id=>!encontrados.includes(id)))erros.push([modo,q,ids,encontrados.slice(0,3)]);
+      }
+    };
+    testar("ped","#rol .it");trocarModo("ficha");testar("ficha","#f-res a.consultaPed");
+    return {n:termos.size,erros,semInclusao:!contaSel()&&!ficha.planos.length};
+  });
+  ok(r.n>=360&&r.semInclusao&&!r.erros.length,JSON.stringify(r.erros.slice(0,4)));
+});
+teste("busca","decimais, teor equivalente explícito e tópicos",390,async p=>{
+  const r=await p.evaluate(()=>{
+    const erros=[];
+    for(const [q,id,k] of [["cefalexina 50mg/ml","P009",0],["amoxil 80 mg/mL","P006",2],
+        ["ipratropio 0.25mg/ml","P065",0],["ipratrópio 0,25 mg/mL","P065",0],["Novamox 2X 400","P008",1]]){
+      const a=buscaFormaPed(q);
+      if(!a?.some(x=>REVISAO_DA_DOSE[x.m.nome][0]===id&&x.k===k))erros.push(q);
+    }
+    for(const q of ["50 mg/mL","ibuprofeno 5 mg/mL","ipratrópio 25 mg/ml","ibuprofeno 10 mg/mL","paracetamol 12 mg/ml"]){
+      if(buscaFormaPed(q)?.length!==0)erros.push(q);
+    }
+    for(const q of ["permetrina 5%","mupirocina 2%","hidrocortisona 1%","soro fisiológico 0,9%"]){
+      $("busca").value=q;aplicarBusca(false);
+      if(document.querySelector("#rol .it")?.dataset.id!=="__topicos")erros.push(q);
+    }
+    return erros;
+  });
+  ok(!r.length,r.join(" / "));
+});
+teste("busca","da escolha da via à revisão do plano com alergia registrada",390,async p=>{
+  await p.evaluate(()=>{ficha.alergiaEstado="referida";ficha.ale="Lidocaína";ficha.alergiaConferida=true;});
+  for(const k of [2,3]){
+    await abrir(p,"Ceftriaxona — dose padrão",k,10,36);
+    ok(await ps(p).isDisabled()&&await rx(p).isDisabled()&&/alergia referida a Lidocaína/i.test(await p.innerText("#det")),"diluente IM "+k);
+  }
+  for(const k of [1,0]){
+    await abrir(p,"Ceftriaxona — dose padrão",k,10,36);
+    ok(await ps(p).isEnabled()&&/SEM LIDOCAÍNA/.test(await p.innerText("#det .pslinha")),"advertência IV confundida com componente");
+  }
+  await ps(p).click();
+  const r=await p.evaluate(()=>{
+    const l=ficha.cd,m=efetivo(MEDS.find(x=>x.nome==="Ceftriaxona — dose padrão"));
+    const livre=alertaAlergia(null,l),adicional=alertaAlergia(m,l+" COM LIDOCAÍNA");
+    const pendencias=pendenciasPlano();
+    ficha.ale="Ceftriaxona";render();
+    return {livre,adicional,pendencias,revalidar:pendenciasPlano(),l};
+  });
+  ok(/SEM LIDOCAÍNA/.test(r.l)&&r.pendencias.length===0,"linha IV legítima não chegou à Ficha");
+  ok(r.livre&&r.adicional,"liberou texto sem vínculo ou menção adicional");
+  ok(r.revalidar.length>0&&await ps(p).isDisabled(),"alergia ao antibiótico ignorada");
+  await abrir(p,"Ceftriaxona — dose padrão",2,10,36);
+  ok(await ps(p).isDisabled()&&await rx(p).isDisabled(),"alergia ao antibiótico IM");
+});
+teste("busca","um pedido por dado e uma explicação por limite",390,async p=>{
+  await abrir(p,"Vancomicina",0,18,"");
+  const avisos=await p.innerText("#det");
+  ok((avisos.match(/informe a idade/gi)||[]).length===1&&/Abaixo de 3 meses.*10 mg\/kg/.test(avisos),"repetição ou perda do alerta");
+  await abrir(p,"Dipirona oral",2,18,68);
+  ok(((await p.innerText("#det")).match(/abaixo da idade mínima/gi)||[]).length===1&&await ps(p).isDisabled()&&await rx(p).isDisabled(),"limite repetido ou inativo");
+});
+teste("busca","idade não arredonda para outra faixa no atendimento, Ficha e transferência",1366,async p=>{
+  await abrir(p,"Dipirona oral",2,42,181);
+  ok(/15 anos e 1 mês/.test(await p.innerText("#det")),"mínimo em meses inexato");
+  const r=await p.evaluate(()=>{
+    const erros=[];
+    for(const [v,un,t] of [["11,99","m","11,99 meses"],["23,99","m","23,99 meses"],["71,99","m","5 anos e 11,99 meses"],["215,99","m","17 anos e 11,99 meses"],["17,99","a","17,99 anos"],["12","m","1 ano"],["1","m","1 mês"],["100","m","8 anos e 4 meses"]]){
+      $("idadeUn").value=un;$("idade").value=v;render();
+      const d=document.createElement("div");consultaPedNaFicha(d,"dipirona");
+      const saidas=[$("casoAtual").textContent,d.textContent,resumoTransferencia({exames:[]})];
+      if(saidas.some(x=>!x.includes(t)))erros.push({v,un,t,saidas:saidas.map(x=>x.slice(0,65))});
+    }
+    return erros;
+  });
+  ok(!r.length,JSON.stringify(r.slice(0,2)));
+});
+teste("busca","nomes, apresentações equivalentes escritas no rótulo e variantes de uso",1366,async p=>{
+  const divergencias=await p.evaluate(()=>{
+    const erros=[];
+    for(const [q,alvos] of [
+      ["adrenalina IV","P088.0 P106.0 P106.1"],["epinefrina central","P106.1"],["norepinefrina central","P107.1"],
+      ["loratadina xarope","P043.0"],["desloratadina xarope","P045.0"],["desonida 50 mcg",""],
+      ["desonida 0,05%","P151.0"],["paracetamol suspensão oral 32mg/mL","P003.2"],
+      ["rifampicina influenzae","P021.1"],["rifampicina meningocócica","P021.0"],
+      ["Acetilcisteína 20mg/ml","P068.0"],["acetilcisteina 40 mg/mL","P068.2"],["Acetilcisteína 600mg","P068.3"],
+      ["Acebrofilina 25 mg/5 mL","P069.0"],["HPMix 200 mg/5 ml","P126.0 P127.0"],
+      ["Luftal 75 mg/mL","P136.0"],["Avamys 50mcg",""],["Brondilat 50mg/5ml",""],["HPMix 400 mg",""],
+      ["dipirona solução","P001.1"],["prednisolona solução","P057.0 P057.1"],
+      ["cetamina 50mg/mL","P082.0 P082.1"],["escetamina","P082.0"],["cetamina racêmica","P082.1"],
+      ["adenosina 2ª dose","P097.1"],["adenosina 0,2mg",""],["sulfato ferroso prevenção","P124.1 P124.2"],
+      ["noradrenalina central","P107.1"],["midazolam IN","P091.0"],["midazolam 1 mg/mL IM",""],
+      ["morfina 9mL",""],["ceftriaxona 9,4 ml",""],["ceftriaxona IM 1%",""]
+    ]){
+      const a=buscaFormaPed(q)?.map(o=>REVISAO_DA_DOSE[o.m.nome][0]+"."+o.k).join(" ");
+      if(a!==alvos)erros.push(q+" => "+a);
+    }
+    return erros;
+  });
+  ok(!divergencias.length,divergencias.join(" | "));
+});
+teste("busca","via pedida no cartão com mais de uma via, sem presumir a linha",390,async p=>{
+  await abrir(p,"Dipirona oral",0,18,68);
+  await p.fill("#busca","dipirona IM");await p.tap("#rol .formaBusca");
+  ok(await ps(p).isDisabled()&&/via.*IM/i.test(await p.innerText("#reverLinhaPS"))&&!/dados mudaram/i.test(await p.innerText("#reverLinhaPS")),"via ignorada ou alteração inexistente");
+  await linha(p,2);await ps(p).click();
+  ok(await p.evaluate(()=>ficha.planos.length===1&&/\bIM\b/.test(ficha.cd)),"linha IM não chegou à Ficha");
+  await novo(p);await abrir(p,"Dipirona oral",0,18,68);
+  await p.fill("#busca","amicacina 50 mg/ml IM");await p.tap("#rol .formaBusca");
+  ok(await ps(p).isDisabled()&&/IM/.test(await p.innerText("#reverLinhaPS")),"linha IV selecionada após pedir IM");
+  await p.fill("#busca","amicacina 50 mg/ml IV");await p.tap("#rol .formaBusca");
+  ok(await ps(p).isEnabled()&&/ IV\b/.test(await p.innerText("#det .pslinha")),"exigiu confirmar uma única via compatível");
+});
 executar().catch(e=>{console.error(e.message);process.exitCode=1;});

@@ -246,7 +246,9 @@ caso("ficha","uma só versão atual e registro confirmado",async({p,ok,abrir,bot
 });
 caso("ficha","fentanil ao trocar preparo",async({p,ok,abrir,botao,ficha})=>{
   await abrir("Fentanil — infusão contínua","ped",10,18);await botao("+ Conduta").click();
-  await p.fill("#peso","10,1");await botao("+ Conduta").click();
+  await p.fill("#peso","10,1");
+  ok(await botao("+ Conduta").isDisabled()&&await p.isVisible("#reverLinhaPS"),"aceitou outra vazão sem nova escolha");
+  await escolherLinha(p,0);await botao("+ Conduta").click();
   const txt=await p.locator("#compararPlano").textContent();
   ok(/10 mcg\/mL/i.test(txt)&&/50 mcg\/mL/i.test(txt),txt);
   ok(await p.isDisabled("#atualizarPlano"),"concentração sem confirmar");

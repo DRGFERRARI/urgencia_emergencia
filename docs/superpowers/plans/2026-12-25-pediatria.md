@@ -50,9 +50,9 @@
 
 **Files:** index.html, tests/pediatria.test.js e testes de regressão da busca
 
-- [ ] Verificar nome, marca, apresentação, resultados ambíguos, filtro e transição entre abas.
-- [ ] Facilitar o acesso sem converter uma busca incompleta em escolha de concentração ou de via. Aproveitar os dados do atendimento.
-- [ ] Rodar `node tests/pediatria.test.js busca` nos dois motores. Expected: mesmos destinos nas duas entradas e manutenção dos dados até Novo.
+- [x] Verificar nome, marca, apresentação, resultados ambíguos, filtro e transição entre abas.
+- [x] Facilitar o acesso sem converter uma busca incompleta em escolha de concentração ou de via. Aproveitar os dados do atendimento.
+- [x] Rodar `node tests/pediatria.test.js busca` nos dois motores. Expected: mesmos destinos nas duas entradas e manutenção dos dados até Novo.
 
 ### Task 5: Integração e entrega
 
