@@ -6655,7 +6655,7 @@ async function testeQuatroAjustes(browser) {
       }
     }
     s.txt = [["233,3333 mg", "233 mg"], ["4,6667 mL", "4,66 mL"], ["166,6667 – 333,3333 mg", "167 – 333 mg"], ["33,3333 mL finais", "33,34 mL finais"], ["1,0667 – 2,1333 mL", "1,07 – 2,13 mL"],
-      ["0,0375 mL", "0,0375 mL"], ["4,6667 mL/h", "4,6667 mL/h"], ["0,1234 mg/kg", "0,1234 mg/kg"], ["1.234,5678 mg", "1.234 mg"], ["1.050 mg", "1.050 mg"], ["12,5 mg", "12,5 mg"], ["0,2333 mL", "0,233 mL"]].filter(x => enxugarNumeros(x[0]) !== x[1]).map(x => x[0] + " → " + enxugarNumeros(x[0]));
+      ["0,0375 mL", "0,0375 mL"], ["4,6667 mL/h", "4,6667 mL/h"], ["0,1234 mg/kg", "0,1234 mg/kg"], ["1.234,5678 mg", "1.234 mg"], ["1.050 mg", "1.050 mg"], ["12,5 mg", "12,5 mg"], ["0,2333 mL", "0,233 mL"], ["0,5025 mL", "0,5 mL"]].filter(x => enxugarNumeros(x[0]) !== x[1]).map(x => x[0] + " → " + enxugarNumeros(x[0]));
     return s;
   });
   checa("r4: ondansetrona injetável com linha IV a partir de 6 meses e IM de 1 a 12 anos, 0,15 mg/kg até 8 mg", !r.onda.length, JSON.stringify(r.onda.slice(0, 3)));
@@ -6687,7 +6687,32 @@ async function testeQuatroAjustes(browser) {
   checa("r4: Ficha copiada como está, sai sem aviso", !(await perde()), await p.innerText("#copiarRx"));
   await p.fill("#f-subj", "ENSAIO FICTÍCIO 2"); await p.waitForTimeout(150);
   checa("r4: Ficha mudou depois da cópia, volta a avisar", await perde());
+  const antesEmail = tipos.length;
+  await p.evaluate(() => { const a = document.getElementById("contato"); a.addEventListener("click", e => e.preventDefault(), { once: true }); a.click(); });
+  checa("r4: abrir o e-mail de contato não conta como sair", await p.evaluate(() => { const e = new Event("beforeunload", { cancelable: true }); window.dispatchEvent(e); return !e.defaultPrevented; }) && tipos.length === antesEmail);
   await p.click("#novoPac"); checa("r4: Novo paciente zera o aviso", !(await perde()));
+  /* Linha retida na Ficha depois de mudar o peso; receita que muda depois da cópia; mesmo caso num paciente novo */
+  const pac = async (w, i) => { await p.click("#modoPed"); await p.fill("#peso", w); await p.fill("#idade", i); };
+  await pac("14", "3"); await busca("vomito"); await p.locator("#det button", { hasText: "+ Conduta" }).first().click();
+  await p.fill("#peso", "25"); await p.waitForTimeout(200);
+  checa("r4: linha de conduta retida por mudança de peso continua avisando ao sair", await perde() && /ONDANSETRONA/.test(await p.evaluate(() => ficha.cd)));
+  await p.click("#novoPac");
+  const copiaRx = async () => { await pac("14", "3"); await busca("amoxicilina"); await p.locator("#det button", { hasText: "+ Receita" }).first().click(); await p.waitForTimeout(150); const antes = await perde(); await p.click("#copiarRx"); await p.waitForTimeout(300); return [antes, await perde()]; };
+  const c1 = await copiaRx(); checa("r4: receita avisa antes da cópia e não depois", c1[0] && !c1[1], JSON.stringify(c1));
+  await p.locator("#det select").first().selectOption({ index: 2 }); await p.waitForTimeout(200);
+  checa("r4: trocar a apresentação depois da cópia volta a avisar", await perde(), await p.inputValue("#rxTexto"));
+  await p.click("#novoPac"); const c2 = await copiaRx();
+  checa("r4: o mesmo caso num paciente novo avisa de novo até ser copiado", c2[0] && !c2[1], JSON.stringify(c2));
+  await p.click("#novoPac");
+  /* Mensagens da via IM */
+  await pac("25", "8"); t = await busca("ondansetrona injetavel");
+  checa("r4: com volume acima do limite, o cartão não anuncia preparo IM e explica", !/Sem diluição/.test(t) && /Via IM · 1,87 mL no total/.test(t), t.slice(0, 700));
+  await p.fill("#peso", "60"); await p.fill("#idade", "15"); t = await busca("ondansetrona injetavel");
+  checa("r4: fora de 1 a 12 anos não culpa o volume pela falta da via IM", !/Via IM ·/.test(t) && !/Sem diluição/.test(t), t.slice(0, 700));
+  await p.fill("#peso", "14"); await p.fill("#idade", "3"); t = await busca("gastroenterite");
+  const gl = await p.locator("#lista").innerText();
+  checa("r4: “gastroenterite” lista a ondansetrona sem tirar a reidratação do primeiro lugar", /Ondansetrona injetável/.test(gl) && /Soro de reidratação oral|Plano/.test(t.slice(0, 80)), t.slice(0, 80));
+  await p.click("#novoPac");
   /* Buscas do adulto */
   await p.click("#modoAdu"); await p.fill("#peso", "70"); await p.fill("#idade", "40");
   for (const [q, re] of [["erisipela", /^Cefalexina/], ["faringite", /^Amoxicilina/], ["tpsv", /^Adenosina/], ["tsv", /^Adenosina/], ["toradol", /^Cetorolaco/]]) {
