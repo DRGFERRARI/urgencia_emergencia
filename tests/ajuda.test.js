@@ -269,7 +269,7 @@ for(const [w,h,cor] of [[320,568,"light"],[430,865,"dark"],[1366,800,"light"]]){
     ok(principal.width>=w-2 && principal.height>=h-2,"página não ocupa a tela");
     const texto=await p.textContent("#central");
     for(const item of ["Pediatria","Adulto","kg","meses","Escalas","Novo","Fontes e critérios da dose",
-        "+ Conduta","+ Receita","offline","Fixados","tema","510","23/12/2026","validação clínica independente","privacidade"]){
+        "+ Conduta","+ Receita","offline","Fixados","tema","511","23/12/2026","24/12/2026","validação clínica independente","privacidade"]){
       ok(texto.toLowerCase().includes(item.toLowerCase()),"tópico "+item);
     }
     const versao=await p.getAttribute('meta[name=version]',"content");
@@ -281,6 +281,12 @@ for(const [w,h,cor] of [[320,568,"light"],[430,865,"dark"],[1366,800,"light"]]){
     ok(qtd>=8,"poucos tópicos");
     await dimensoes(p,igual);
     const filtro=p.locator("#buscarAjuda");
+    await filtro.fill("Clomipramina");
+    ok(/Anafranil SR/i.test(await p.innerText("#topicosAjuda"))&&/liberação prolongada/i.test(await p.innerText("#topicosAjuda")),"identificação da apresentação");
+    await filtro.fill("prévia");
+    ok(/\+ Receita/.test(await p.innerText("#topicosAjuda")),"passo para incluir a receita");
+    await filtro.fill("Outros resultados na unidade");
+    ok(/Ficha/.test(await p.innerText("#topicosAjuda")),"abrir um cartão pela Ficha");
     await filtro.fill("Tramadol");
     ok(/controle especial/i.test(await p.innerText("#topicosAjuda"))&&/copiar conjunto/i.test(await p.innerText("#topicosAjuda")),"receita e exceções");
     await filtro.fill("Informar idade");

@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#141618">
 <meta name="robots" content="noindex">
 <meta name="referrer" content="no-referrer">
-<meta name="version" content="2026.12.24-r1">
+<meta name="version" content="2026.12.24-r2">
 <title>Dose e Conduta</title>
 <meta name="application-name" content="Dose e Conduta">
 <meta property="og:type" content="website">
@@ -631,6 +631,26 @@ h2{font-family:var(--fc);font-weight:700;letter-spacing:.1em;color:var(--text);f
 @media(max-width:520px){.pedirDado .btn{flex-grow:1}}
 .esquemaUnico{font-size:15px;line-height:1.3;margin:0 0 8px}
 .esquemaUnico strong{display:block;margin-bottom:4px}
+.receitaAdulto{overflow-wrap:anywhere}
+.receitaAdulto .apresentacaoRx{font-size:16px;line-height:1.3;font-weight:700;margin:0 0 8px}
+.receitaAdulto .alertaRx{margin:5px 0 8px;font-size:15px;line-height:1.35;font-weight:600}
+.receitaAdulto .previaRx{border-left:3px solid var(--accent);padding:8px 11px;margin:10px 0 0;white-space:pre-line;line-height:1.4;font-size:15.5px;background:var(--card-2)}
+.receitaAdulto .resumoRx{display:block;font-size:15.5px;font-weight:600;line-height:1.35;margin-bottom:8px}
+.opcoesRx,.opcoesPS{display:grid;gap:6px;grid-template-columns:minmax(0,1fr)}
+.opcoesPS .opcaoAdulto span{white-space:pre-line;min-width:0}
+.opcoesPS .opcaoAdulto .pslinha{background:none;padding:0;margin:0;border:0;letter-spacing:inherit;font:inherit}
+.maisPS>summary{padding:11px 0;cursor:pointer;min-height:44px;font-weight:600;line-height:1.35;overflow-wrap:anywhere}
+.maisPS[open]+.pslinha{display:none}
+.bloco .irDose:not([hidden]){display:flex;justify-content:center;align-items:center;text-decoration:none;min-height:44px;white-space:normal;text-align:center}
+.bloco .irDose[hidden]{display:none}
+.med .opcaoAdulto{display:flex;align-items:center;gap:10px;cursor:pointer;min-height:44px;line-height:1.32;color:var(--text);background:var(--card);padding:9px 10px;border:1px solid var(--line);border-radius:3px;font-size:15.5px;font-weight:500;overflow-wrap:anywhere}
+.med .opcaoAdulto input{flex:none;width:20px;height:20px;margin:0;accent-color:var(--accent);cursor:pointer}
+.med .opcaoAdulto:has(input:checked){border-color:var(--accent);background:var(--accent-soft);font-weight:600}
+.med .opcaoAdulto:focus-within{outline:2px solid var(--accent);outline-offset:2px}
+.med .opcaoAdulto:has(input:disabled){border-style:dashed;color:var(--muted);cursor:default}
+.med .opcaoAdulto input:disabled{cursor:default}
+.med .confirmacaoRx{font-size:15px;margin:7px 0}
+.receitaAdulto .tag.danger{display:block;white-space:normal;line-height:1.35;margin-top:7px}
 #casoAtual,.ferramenta>summary{font:700 14px/1.3 var(--fc);cursor:pointer;letter-spacing:.035em;overflow-wrap:anywhere}
 #casoAtual{padding:9px 2px;border-block:1px solid var(--line)}
 #perfilCaso[open]{flex-basis:100%;padding-bottom:8px}
@@ -709,7 +729,15 @@ dialog.caso :is(.alert,.caixa){margin:10px 0;display:flex}
 dialog.caso .btn{white-space:normal;max-width:100%}
 
 
-#det select,.ferramenta select,#perfilCaso select{height:46px;min-height:46px;line-height:1.3;-webkit-appearance:none;appearance:none;padding:8px 30px 8px 10px;border:1px solid var(--edge);border-radius:4px;background-color:var(--card);color:var(--text);background-image:linear-gradient(45deg,transparent 50%,var(--text) 50%),linear-gradient(135deg,var(--text) 50%,transparent 50%);background-position:calc(100% - 16px) 51%, calc(100% - 11px) 51%;background-size:5px 5px;background-repeat:no-repeat;font-size:16px;max-width:100%;text-overflow:ellipsis;box-sizing:border-box}
+.campoInteiro{display:grid;grid-template-columns:minmax(0,1fr);min-width:0;margin:2px 0 6px;overflow:hidden}
+#det .campoInteiro select,#det .campoInteiro .valorSelecionado{grid-area:1/1;width:100%;min-width:0;margin:0;height:100%}
+#det .campoInteiro .valorSelecionado{display:flex;align-items:center;z-index:1;height:auto;font-weight:500;overflow-wrap:anywhere;white-space:normal;text-transform:none;letter-spacing:normal;pointer-events:none}
+.campoInteiro:focus-within{outline:2px solid var(--accent);border-radius:4px}
+#det .campoInteiro select:disabled+.valorSelecionado{color:var(--muted);background-color:var(--card-2)}
+@media(forced-colors:active){#det .campoInteiro .valorSelecionado{display:none}}
+#det .bloco .btn.acao:disabled{background:var(--card-2);color:var(--muted);border:1px solid var(--edge);opacity:1;cursor:not-allowed}
+#det .bloco .irDose.acao{color:var(--accent);background:var(--card);border-color:currentColor}
+#det select,#det .valorSelecionado,.ferramenta select,#perfilCaso select{height:46px;min-height:46px;line-height:1.3;-webkit-appearance:none;appearance:none;padding:8px 30px 8px 10px;border:1px solid var(--edge);border-radius:4px;background-color:var(--card);color:var(--text);background-image:linear-gradient(45deg,transparent 50%,var(--text) 50%),linear-gradient(135deg,var(--text) 50%,transparent 50%);background-position:calc(100% - 16px) 51%, calc(100% - 11px) 51%;background-size:5px 5px;background-repeat:no-repeat;font-size:16px;max-width:100%;text-overflow:ellipsis;box-sizing:border-box}
 
 
 .conferencia{margin:9px 0;border:1px solid var(--line);border-radius:4px;overflow-wrap:anywhere}
@@ -790,6 +818,14 @@ ul.ref .alert{margin-top:6px}
 #f-res .irPerfil{color:var(--accent)}
 .biblioteca{padding:6px}
 .biblioteca summary{font-weight:700;cursor:pointer;min-height:44px;padding:10px 4px}
+#f-res .consultaAdu{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px;line-height:1.3;padding:7px 2px;font-size:16px;font-weight:650;color:var(--accent);overflow-wrap:anywhere;text-decoration:none}
+#f-res .consultaAdu::after{content:"›";font-size:22px}
+#f-res .consultaAdu small{display:block;margin-top:3px;font-size:14px;font-weight:500;color:var(--text)}
+#f-res .consultaAdu:hover,#f-res .consultaAdu:focus-visible{text-decoration:underline;text-underline-offset:3px}
+#f-res .cartoesFicha{border-left:3px solid var(--accent);padding:10px 12px 6px;margin:10px 0 6px;background:var(--card-2)}
+#f-res .cartoesFicha strong{color:var(--muted);font-size:14px}
+#f-res .cartoesFicha a+a{border-top:1px solid var(--line)}
+#f-res .outrasCondutas>summary{min-height:44px;cursor:pointer;padding:11px 0;font-weight:600;line-height:1.4}
 #f-res .consultaPed{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px;border-bottom:1px solid var(--line);padding:7px 3px;text-decoration:none;color:var(--accent);font-weight:600;overflow-wrap:anywhere}
 #f-res .consultaPed::after{content:"›";font-size:21px}
 #f-res .consultaPed:hover,#f-res .consultaPed:focus-visible{text-decoration:underline;text-underline-offset:3px}
@@ -961,7 +997,7 @@ html[data-tema="claro"] #exemplo[data-perfil="ped"]{--accent:#00704c;--accent-so
 <header>
   <div class="wrap">
     <div class="topo">
-      <h1 title="Dose e Conduta"><svg class="logo" aria-hidden="true" focusable="false" width="40" height="26" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 98 64"><rect class="mf" width="98" height="64" rx="5"/><path class="ml" d="M16.38 47.21V16.79Q16.38 16.57 16.54 16.41Q16.7 16.25 16.93 16.25H26.6Q29.62 16.25 31.93 17.38Q34.25 18.5 35.51 20.57Q36.77 22.64 36.77 25.39V38.62Q36.77 41.36 35.51 43.43Q34.25 45.5 31.93 46.62Q29.62 47.75 26.6 47.75H16.93Q16.7 47.75 16.54 47.59Q16.38 47.44 16.38 47.21ZM22.95 42.3 26.64 42.26Q28.31 42.26 29.34 41.07Q30.38 39.88 30.43 37.89V26.11Q30.43 24.08 29.39 22.89Q28.35 21.7 26.64 21.7H22.95Q22.73 21.7 22.73 21.92V42.08Q22.73 42.3 22.95 42.3Z"/><path class="ml mb" d="M40.56 47.12 51.31 16.7Q51.45 16.25 51.9 16.25H57.07Q57.34 16.25 57.48 16.41Q57.61 16.57 57.52 16.88L46.81 47.3Q46.68 47.75 46.23 47.75H41.01Q40.74 47.75 40.6 47.59Q40.47 47.44 40.56 47.12Z"/><path class="ml" d="M62.44 38.21V25.7Q62.44 22.78 63.72 20.55Q65 18.32 67.34 17.11Q69.69 15.89 72.75 15.89Q75.8 15.89 78.14 17.08Q80.48 18.28 81.77 20.44Q83.05 22.6 83.05 25.48V25.7Q83.05 25.93 82.89 26.11Q82.73 26.29 82.51 26.29L77.25 26.51Q76.7 26.51 76.7 26.02V25.43Q76.7 23.59 75.62 22.46Q74.55 21.34 72.75 21.34Q70.94 21.34 69.86 22.46Q68.78 23.59 68.78 25.43V38.62Q68.78 40.46 69.86 41.56Q70.94 42.66 72.75 42.66Q74.55 42.66 75.62 41.56Q76.7 40.46 76.7 38.62V38.03Q76.7 37.53 77.25 37.53L82.51 37.76Q82.73 37.76 82.89 37.92Q83.05 38.08 83.05 38.3V38.44Q83.05 41.31 81.77 43.52Q80.48 45.73 78.14 46.92Q75.8 48.11 72.75 48.11Q69.69 48.11 67.34 46.89Q65 45.68 63.72 43.43Q62.44 41.18 62.44 38.21Z"/></svg><span class="nomeApp">Dose e Conduta</span> <small>Catálogo · 23/12/2026</small></h1>
+      <h1 title="Dose e Conduta"><svg class="logo" aria-hidden="true" focusable="false" width="40" height="26" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 98 64"><rect class="mf" width="98" height="64" rx="5"/><path class="ml" d="M16.38 47.21V16.79Q16.38 16.57 16.54 16.41Q16.7 16.25 16.93 16.25H26.6Q29.62 16.25 31.93 17.38Q34.25 18.5 35.51 20.57Q36.77 22.64 36.77 25.39V38.62Q36.77 41.36 35.51 43.43Q34.25 45.5 31.93 46.62Q29.62 47.75 26.6 47.75H16.93Q16.7 47.75 16.54 47.59Q16.38 47.44 16.38 47.21ZM22.95 42.3 26.64 42.26Q28.31 42.26 29.34 41.07Q30.38 39.88 30.43 37.89V26.11Q30.43 24.08 29.39 22.89Q28.35 21.7 26.64 21.7H22.95Q22.73 21.7 22.73 21.92V42.08Q22.73 42.3 22.95 42.3Z"/><path class="ml mb" d="M40.56 47.12 51.31 16.7Q51.45 16.25 51.9 16.25H57.07Q57.34 16.25 57.48 16.41Q57.61 16.57 57.52 16.88L46.81 47.3Q46.68 47.75 46.23 47.75H41.01Q40.74 47.75 40.6 47.59Q40.47 47.44 40.56 47.12Z"/><path class="ml" d="M62.44 38.21V25.7Q62.44 22.78 63.72 20.55Q65 18.32 67.34 17.11Q69.69 15.89 72.75 15.89Q75.8 15.89 78.14 17.08Q80.48 18.28 81.77 20.44Q83.05 22.6 83.05 25.48V25.7Q83.05 25.93 82.89 26.11Q82.73 26.29 82.51 26.29L77.25 26.51Q76.7 26.51 76.7 26.02V25.43Q76.7 23.59 75.62 22.46Q74.55 21.34 72.75 21.34Q70.94 21.34 69.86 22.46Q68.78 23.59 68.78 25.43V38.62Q68.78 40.46 69.86 41.56Q70.94 42.66 72.75 42.66Q74.55 42.66 75.62 41.56Q76.7 40.46 76.7 38.62V38.03Q76.7 37.53 77.25 37.53L82.51 37.76Q82.73 37.76 82.89 37.92Q83.05 38.08 83.05 38.3V38.44Q83.05 41.31 81.77 43.52Q80.48 45.73 78.14 46.92Q75.8 48.11 72.75 48.11Q69.69 48.11 67.34 46.89Q65 45.68 63.72 43.43Q62.44 41.18 62.44 38.21Z"/></svg><span class="nomeApp">Dose e Conduta</span> <small>Catálogo · 24/12/2026</small></h1>
       <div class="modo" role="group" aria-label="Seção">
         <button class="btn on" id="modoPed" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="4.5"/><path d="M10.4 9.6q1.6 1.4 3.2 0M5 21c0-4 3-6 7-6s7 2 7 6"/></svg><span>Pediatria</span></button>
         <button class="btn" id="modoAdu" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="3.6"/><path d="M4.5 21v-2.5c0-3.3 3-5 7.5-5s7.5 1.7 7.5 5V21"/></svg><span>Adulto</span></button>
@@ -1000,7 +1036,7 @@ html[data-tema="claro"] #exemplo[data-perfil="ped"]{--accent:#00704c;--accent-so
 
 <div class="layout">
   <main>
-    <div id="avisoOffline" role="status" hidden>Versão local 2026.12.24-r1 · catálogo de 23/12/2026. Esta cópia não recebe atualizações. <a href="https://doseeconduta.com.br/" target="_blank" rel="noopener noreferrer">Conferir versão publicada</a></div>
+    <div id="avisoOffline" role="status" hidden>Versão local 2026.12.24-r2 · catálogo de 24/12/2026. Esta cópia não recebe atualizações. <a href="https://doseeconduta.com.br/" target="_blank" rel="noopener noreferrer">Conferir versão publicada</a></div>
     <section id="boasVindas" aria-labelledby="tituloBoasVindas" hidden>
       <div>
         <h2 id="tituloBoasVindas">Bem-vindo ao Dose e Conduta</h2>
@@ -1039,15 +1075,15 @@ html[data-tema="claro"] #exemplo[data-perfil="ped"]{--accent:#00704c;--accent-so
     <div id="lista"></div>
     <footer>
       <button class="btn" id="temaM" type="button" style="display:block;margin:0 0 12px;min-height:44px">Trocar tema claro/escuro</button>
-      <strong>Dose e Conduta</strong> · versão 2026.12.24-r1 · Catálogo de medicamentos · 23/12/2026.
+      <strong>Dose e Conduta</strong> · versão 2026.12.24-r2 · Catálogo de medicamentos · 24/12/2026.
       Ferramenta de apoio para médicos. Não substitui bula, protocolo institucional nem julgamento clínico.
       Na seção de adulto, confira sempre a diluição realmente preparada: a vazão calculada só vale para o preparo indicado no cartão.
       Confira sempre a concentração do frasco ou da ampola em mãos, a indicação, a função renal e hepática e alergias.
       A calculadora não gera condutas ou receitas para menores de 1 mês. Vários tetos dependem da idade: informe-a sempre que possível.
-      Os 510 cartões de medicamentos passaram por revisão documental assistida por IA. Confira fontes, divergências e restrições no cartão. A revisão não equivale à validação clínica independente. Consulte o <a href="https://github.com/DRGFERRARI/urgencia_emergencia/blob/main/REVISAO.md" target="_blank" rel="noopener">registro de revisões</a>.
+      Os 511 cartões de medicamentos passaram por revisão documental assistida por IA. Confira fontes, divergências e restrições no cartão. A revisão não equivale à validação clínica independente. Consulte o <a href="https://github.com/DRGFERRARI/urgencia_emergencia/blob/main/REVISAO.md" target="_blank" rel="noopener">registro de revisões</a>.
       Achou um erro ou tem uma sugestão? Escreva para <a id="contato" href="mailto:gaferrari2707@icloud.com?subject=Dose%20e%20Conduta%3A%20erro%20ou%20sugest%C3%A3o">gaferrari2707@icloud.com</a>, dizendo o medicamento ou a escala, o peso e a idade usados e o que apareceu.
       <div id="copiaLocal">
-        <a class="btn" id="baixarOffline" href="./index.html" download="Dose e Conduta - 2026.12.24-r1.html">Baixar para consulta offline</a>
+        <a class="btn" id="baixarOffline" href="./index.html" download="Dose e Conduta - 2026.12.24-r2.html">Baixar para consulta offline</a>
         O arquivo contém o aplicativo sem os dados do atendimento. Substitua a cópia quando a versão publicada mudar.
       </div>
     </footer>
@@ -5364,6 +5400,36 @@ const ADULTO_PS = [
     fx: [["Adulto","1 gota em cada olho 2×/dia, de manhã e à noite"],["Máximo","1 gota por olho até 4×/dia, apenas se indicado"]],
     obs: "Ardor passageiro ao pingar. Contém cloreto de benzalcônio: retirar as lentes de contato antes e recolocar depois de pelo menos 15 minutos. Compressas frias e lágrima artificial ajudam.",
     rx: { nome: "Fumarato de cetotifeno 0,345 mg/mL (equivale a 0,25 mg/mL de cetotifeno), solução oftálmica", uso: "OFTÁLMICO", opc: [["1 gota 2x/dia", "Pingar 1 gota em cada olho 2 vezes ao dia, pela manhã e à noite, enquanto durarem os sintomas, até o retorno."]] } },
+  { cat: "Psiquiatria", nome: "Clomipramina", nomeSal: "Cloridrato de clomipramina", via: "VO", checarIdade: true, idosoManual: true,
+    apres: "Comprimidos revestidos de 10 e 25 mg e de liberação prolongada de 75 mg (SR)",
+    sus: "RENAME 2024, componente básico para 10 e 25 mg. A apresentação SR de 75 mg não consta.",
+    fonte: "Clo e Anafranil / Anafranil SR, bulas profissionais. NICE CG31. RENAME 2024. Anvisa, lista C1.",
+    ind: "Antidepressivo tricíclico. Depressão, transtorno obsessivo-compulsivo (TOC), fobias, pânico e agorafobia. No TOC, considerar após resposta inadequada ou intolerância a um ISRS. Sem uso de resgate.",
+    fx: [["Manutenção · depressão, TOC ou fobias","25 mg 2 ou 3 vezes ao dia no modelo. Faixa de manutenção em bula de 50–100 mg/dia após resposta"],
+         ["Referência para adultos · depressão, TOC ou fobias","Início de 50–75 mg/dia. Titular gradualmente, se indicado, até 100–150 mg/dia. Máximo de 250 mg/dia em casos graves sob supervisão"]],
+    obs: "Contraindicada com IMAO ou nos 14 dias antes ou depois, no infarto recente e no QT longo congênito. A bula de Anafranil contraindica aleitamento e doação de leite. Conferir trocas de antidepressivos, sobretudo fluoxetina. Rever serotoninérgicos, risco de convulsões, efeitos anticolinérgicos e sedação. Evitar fármacos que prolongam QT e corrigir hipocalemia. Aferir PA e obter ECG se risco cardiovascular relevante. Avaliar bipolaridade e risco de suicídio. Superdose cardiotóxica. Limitar quantidade e avaliar imediatamente se risco atual. Individualizar a partir de 60 anos. Retirada gradual.",
+    aps: [
+      { rot: "10 mg · revestido · Clo", bulaAp: "Clo 10 mg", termosAp: ["Clo","Clo 10","Clomipramina 10"], sus: SUS_B,
+        fx: [["Pânico ou agorafobia","Início com 10 mg/dia em acompanhamento. Sem uso de resgate"],
+             ["Após ajuste individual","Titular conforme resposta e tolerância. Usual 25–100 mg/dia, máximo 150 mg/dia"]],
+        escolhaRx: "Confirme o início já orientado para pânico ou agorafobia, interações, QT e risco de suicídio",
+        rx: { nome: "Cloridrato de clomipramina 10 mg, comprimido revestido", ctrl: "c1", opc: [
+          ["10 mg/dia · etapa inicial do plano em acompanhamento","Tomar 1 comprimido de 10 mg por via oral 1 vez ao dia, até a reavaliação programada. Engolir sem mastigar. Não dirigir nem consumir álcool. Não mudar a dose nem interromper por conta própria."]
+        ] } },
+      { rot: "25 mg · revestido · Anafranil", bulaAp: "Anafranil 25 mg", termosAp: ["Anafranil","Anafranil 25","Clomipramina 25"], sus: SUS_B,
+        escolhaRx: "Escolha a manutenção já prescrita para depressão, TOC ou fobias após conferir interações, QT e risco de suicídio",
+        rx: { nome: "Cloridrato de clomipramina 25 mg, comprimido revestido", ctrl: "c1", opc: [
+          ["25 mg 2 vezes ao dia · 50 mg/dia","Tomar 1 comprimido inteiro de 25 mg por via oral 2 vezes ao dia (50 mg por dia), até a reavaliação. Engolir sem mastigar. Não dirigir nem consumir álcool. Não interromper por conta própria."],
+          ["25 mg 3 vezes ao dia · 75 mg/dia","Tomar 1 comprimido inteiro de 25 mg por via oral 3 vezes ao dia (75 mg por dia), até a reavaliação. Engolir sem mastigar. Não dirigir nem consumir álcool. Não interromper por conta própria."]
+        ] } },
+      { rot: "75 mg · liberação prolongada · Anafranil SR", bulaAp: "Anafranil SR 75 mg", termosAp: ["Anafranil SR","Anafranil 75","Anafranil SR 75","Anafranil 75 SR","Clomipramina 75","Clomipramina SR","Clomipramina SR 75","Clomipramina 75 SR"], sus: SUS_N,
+        fx: [["Manutenção · depressão, TOC ou fobias","75 mg de liberação prolongada (SR) 1 vez ao dia, preferencialmente à noite"],
+             ["Após resposta","Faixa de manutenção de 50–100 mg/dia. Confira a dose diária total. Sem titulação automática"]],
+        escolhaRx: "Confirme a manutenção já prescrita com SR para depressão, TOC ou fobias, interações, QT e risco de suicídio",
+        rx: { nome: "Cloridrato de clomipramina 75 mg, comprimido de liberação prolongada (SR)", ctrl: "c1", opc: [
+          ["75 mg/dia · liberação prolongada","Tomar 1 comprimido inteiro de 75 mg de liberação prolongada por via oral 1 vez ao dia, à noite, até a reavaliação. Engolir sem mastigar. Não dirigir nem consumir álcool. Não interromper por conta própria."]
+        ] } }
+    ] },
 ];
 /* FASE2-FIM */
 const CATS_EMERG = ADULTO.map(m => m.cat).filter((c, k, a) => a.indexOf(c) === k);
@@ -5986,7 +6052,7 @@ const infSel = {};   // chave do medicamento e do preparo -> dose desejada digit
 const chaveInf = (m,ap) => chave(m) + "|" + (ap ?? apSel[chave(m)] ?? 0);
 /* Texto da dose desejada: o que foi digitado; se nada foi digitado e a infusão tem dose única (mínimo = máximo), essa dose. */
 const doseInf = (m,ap) => { const t = infSel[chaveInf(m,ap)]; return t != null ? t : m.inf.min === m.inf.max ? fmt3(m.inf.min) : ""; };
-const psSel = {};    // chave do medicamento -> índice da linha de conduta escolhida
+const psSel = {};    // chave do medicamento -> origem da linha em Adulto ou índice em Pediatria
 const psAssin = {};  // Pediatria: peso, idade e apresentação em que a linha foi escolhida; se mudarem, a escolha volta à primeira linha
 
 /* O alvo digitado não deve mudar entre o campo, o cálculo, o texto e a conferência da bomba. */
@@ -6108,6 +6174,16 @@ function impedimento(m, ped, w, i) {
     (c.perfil && c.perfil !== (ped ? "ped" : "adu") ? "perfil " + nomePerfil(c.perfil) + " ativo. Confira o perfil acima ou use Novo" : "");
 }
 const paresEvitarRx=[
+  // Pares que exigem revisão individual antes de usar um modelo pronto, sem orientar suspensão.
+  ["A:Clomipramina","A:Linezolida","Linezolida com clomipramina. Risco de síndrome serotoninérgica. Avaliar alternativa e monitorização com a equipe"],
+  ["A:Clomipramina","A:Tramadol oral","Tramadol com clomipramina. Risco de síndrome serotoninérgica e convulsões. Rever a analgesia"],
+  ["A:Clomipramina","A:Bupropiona","Bupropiona pode elevar a exposição à clomipramina e aumentar o risco de convulsões. Rever o esquema"],
+  ["A:Clomipramina","A:Escitalopram","Escitalopram com clomipramina. Rever risco de prolongamento do QT e síndrome serotoninérgica"],
+  ...["Amitriptilina","Nortriptilina"].map(n=>["A:Clomipramina","A:"+n,n+" com clomipramina. Dois tricíclicos. Rever risco cardíaco e serotoninérgico"]),
+  ...["Sertralina","Fluoxetina","Paroxetina","Venlafaxina","Duloxetina","Carbonato de lítio","Ciclobenzaprina","Trazodona"]
+    .map(n=>["A:Clomipramina","A:"+n,n+" com clomipramina. Risco de síndrome serotoninérgica. Rever a associação e o intervalo em caso de troca"]),
+  ...["Hidroxizina","Amiodarona oral","Haloperidol oral","Clorpromazina oral","Domperidona","Ondansetrona oral","Moxifloxacino","Azitromicina","Claritromicina","Levofloxacino"]
+    .map(n=>["A:Clomipramina","A:"+n,n+" com clomipramina. Evitar a associação pelo risco de prolongamento do QT. Rever alternativa"]),
   ["Aciclovir — varicela","Aciclovir — gengivoestomatite herpética","Há dois esquemas de aciclovir oral. Escolha um conforme a indicação"],
   ["Metronidazol — giardíase","Metronidazol — amebíase","Há dois esquemas de metronidazol oral. Escolha um conforme a indicação"],
   ["Amoxicilina — dose alta","Amoxicilina + clavulanato","Os dois modelos já fornecem amoxicilina. Escolha um único esquema. Se a associação de formas for deliberada, individualize a dose total e o teor de clavulanato"],
@@ -6260,6 +6336,7 @@ function duracaoDoCaso(m,w,i) {
 function textoDias(dias){return dias===1?"1 dia":dias+" dias";}
 
 function definirAp(id,k) {
+  if(ehChaveAdulto(id) && (apSel[id]??0)!==k)delete psSel[id];
   if(!ehChaveAdulto(id) && (apSel[id]??0)!==k) {
     delete alvoSel[id];
     delete confirmacoesPed[id];
@@ -6270,9 +6347,9 @@ function definirAp(id,k) {
   }
   apSel[id]=k;
 }
-function conferirTitulacao(m,ped,ch) {
+function conferirTitulacao(m,ped,ch,opcao=opSel[ch]) {
   if(!m.escolhaRx)return "";
-  const n=ped?alvoSel[m.nome]:opSel[ch];
+  const n=ped?alvoSel[m.nome]:opcao;
   if(n==null||!(ped?m.rx.alvos:m.rx.opc)?.[n])return m.escolhaRx;
   if(m.nome==="Lamotrigina"){
     const grupo=ped?n:[1,0,2][n];
@@ -6370,8 +6447,8 @@ function conferirSeringa(m,w,i) {
   const x=medidaFracionada(m,w,i);
   return x&&medidasConfirmadas[m.nome]!==x.id?(x.motivo||"Confirme a seringa oral para medir "+x.valor+" sem estimar entre as marcas"):"";
 }
-function motivoReceita(m, ped, w, i, ch) {
-  const escolha=conferirTitulacao(m,ped,ch);
+function motivoReceita(m, ped, w, i, ch, opcao=opSel[ch]) {
+  const escolha=conferirTitulacao(m,ped,ch,opcao);
   if(escolha)return escolha;
   const par=conflitoReceita(ch);
   if(par)return par;
@@ -6382,7 +6459,7 @@ function motivoReceita(m, ped, w, i, ch) {
     if(w<60)return "o esquema de até 30 mg de metoclopramida supera 0,5 mg/kg/dia neste peso (máximo de "+valorDose(w/2)+" mg/dia). Individualizar";
   }
   if(!ped&&m.paracetamolAdu&&w!=null&&w<50)return "abaixo de 50 kg, individualizar a dose diária de paracetamol e avaliar risco hepático";
-  if(!ped&&m.apixa&&opSel[ch]===0) {
+  if(!ped&&m.apixa&&opcao===0) {
     // A creatinina precisa ser confirmada no caso. Nunca importar a de uma escala sem vínculo.
     const n=Number(i>=960)+Number(w<=60),reduzida=m.rx.nome.includes("2,5 mg");
     if(n===2&&!reduzida)return "Na FA, peso ≤60 kg e idade ≥80 anos já indicam 2,5 mg de 12/12 h. Troque a apresentação";
@@ -6516,7 +6593,7 @@ function irParaPendencia(o,motivo) {
   const alvo=/dose-alvo/.test(motivo)?document.querySelector("#det input.dose"):
     /apresentação alterada/.test(motivo)?document.querySelector('#det [aria-label^="Apresentação"]'):
     m?.enox?[...document.querySelectorAll("#det select[id^=enox]")].find(s=>!s.value)||$("enoxRim"):
-    o.topico?$("volumeNasal"):document.querySelector("#det .acoes2 .ps, #det .acoes2 button:enabled");
+    o.topico?$("volumeNasal"):document.querySelector("#det .acoes2 .ps, #det .maisPS>summary, #det .opcoesPS input:enabled, #det .receitaAdulto input:enabled, #det .acoes2 button:enabled");
   focarCampo(alvo);
 }
 function encerrarCorrecao() {retornoPendencia=null;$("retomarRevisao").hidden=true;}
@@ -7075,7 +7152,7 @@ function esquemaEnox(m,w) {
   const {i}=contextoPaciente(), op=opcoesEnox(m), {indicacao:ind,rim,fase}=op, prof=m.enox==="profilaxia";
   const erro=impedimento(m,false,w,i);
   if (erro) return {erro};
-  if (!w || i==null) return {erro:"Informe peso e idade no perfil do atendimento."};
+  if (!w || i==null) return {faltamDados:true,erro:!w&&i==null?"Informe o peso e a idade.":!w?"Informe o peso.":"Informe a idade."};
   if (!ind || (prof ? ind!=="prof" : !["tev","sca","iam"].includes(ind))) return {erro:"Confirme a indicação."};
   if (!rim) return {erro:"Confirme o método e a faixa de depuração de creatinina."};
   if (!["ok","ir"].includes(rim) || w>150) return {erro:"Revisão individual. Não há esquema automático para este contexto."};
@@ -7109,14 +7186,16 @@ function blocoEnox(m,w) {
   if (lerEntradas().i==null) {
     box.appendChild(pedirDado("idade","A idade faz parte da conferência deste esquema."));
   }
+  if(w==null)box.appendChild(pedirDado("peso","Confira o peso para definir se o esquema se aplica."));
   campo("enoxRim","ClCr · Cockcroft–Gault conferida, função estável",[
     ["ok","≥ 30 mL/min"],["ir","15 a < 30 mL/min"],["rever","< 15, instável, diálise, extremo de peso ou dúvida"]],"rim");
   box.appendChild(botaoAcao("Calcular ClCr em Escalas",()=>prepararClCr(m),"calcularClCr"));
   if(op.vinculo)box.appendChild(el("div","registro","Resultado conferido · "+op.vinculo.texto));
   box.appendChild(ponteRenal(m,op));
   const x=esquemaEnox(m,w);
-  if (x.erro) box.appendChild(el("div","alert warn",x.erro));
-  else {
+  if (x.erro) {
+    if(!x.faltamDados)box.appendChild(el("div","alert warn",x.erro));
+  }else {
     const d=el("div","res dose-cx calc"), l=el("div","line big");
     l.append(el("span","k","Dose SC"),el("span","v",x.doseTxt)); d.appendChild(l);
     box.append(d,el("div","nota",x.nota+". Conferir graduação da seringa e protocolo antes de administrar."));
@@ -7153,27 +7232,35 @@ function linhasPS(m,w,ap) {
   return rascunhosPS(m,w,ap).filter(l=>!restricaoPreparo(m,l));
 }
 function rascunhosPS(m,w,ap){
-  return gerarLinhasAdulto(m,w,ap).map(t=>sinalizarMedida(m,t));
+  return opcoesCondutaAdulto(m,w,ap).map(o=>o.texto);
 }
-function gerarLinhasAdulto(m, w, ap) {
+function opcoesCondutaAdulto(m,w,ap) {
   if (m.nvDose || m.somenteReferencia || m.conferenciaIV) return [];
-  if(m.regCorrecao){const l=resultadoCorrecaoSC()?.linha;return l?[l]:[];}
+  const unica=t=>t?[{texto:sinalizarMedida(m,t),origens:[0]}]:[];
+  if(m.regCorrecao)return unica(resultadoCorrecaoSC()?.linha);
   if(m.checarIdade) {
     const i=contextoPaciente().i;
     if(i==null||(m.idosoManual&&i>=720)||(m.idadeMaxAdulto&&Math.floor(i)>m.idadeMaxAdulto))return [];
-    if(m.tiopental&&i>=720)return w?[psExata("Tiopental",w,2,25,"EV em 20–30 s na indução em idoso, titular ao efeito sob monitorização e suporte ventilatório",1000).toLocaleUpperCase("pt-BR")]:[];
+    if(m.tiopental&&i>=720)return w?unica(psExata("Tiopental",w,2,25,"EV em 20–30 s na indução em idoso, titular ao efeito sob monitorização e suporte ventilatório",1000).toLocaleUpperCase("pt-BR")):[];
   }
-  if (m.enox) { const x=esquemaEnox(m,w); return x.linha ? [x.linha.toLocaleUpperCase("pt-BR")] : []; }
-  const out = [];
-  (m.ps || []).forEach(l => { const t = typeof l === "function" ? (w ? l(w) : null) : l; if (t) out.push(t); });
+  if(m.enox)return unica(esquemaEnox(m,w).linha?.toLocaleUpperCase("pt-BR"));
+  // O índice é o da indicação no catálogo, antes de filtrar por peso ou unir textos iguais.
+  const out=new Map();
+  function incluir(origem,t){
+    if(!t)return;
+    const linha=t.toLocaleUpperCase("pt-BR");
+    if(!out.has(linha))out.set(linha,[]);
+    out.get(linha).push(origem);
+  }
+  (m.ps||[]).forEach((l,j)=>incluir(j,typeof l==="function"?(w?l(w):null):l));
   if (m.inf && m.inf.ps && (w || !precisaPesoInf(m.inf))) {
     const d = num(doseInf(m,ap)), teto = m.inf.tetoH ? m.inf.tetoH / m.inf.sol : Infinity;
     const ok = alvoAdmitido(m.inf,d), v = ok ? vazao(m.inf, d, w) : 0;
     /* Quando o teto por hora corta a vazão, a linha diz o teto e a dose de fato infundida, não a dose pedida. */
     const dito = !ok ? "" : v > teto + 1e-10 ? "teto de " + fmt(m.inf.tetoH) + " " + m.inf.un.split("/")[0] + "/h = " + valorDose(m.inf.tetoH / fatorInf(m.inf, w)) + " " + m.inf.un : alvoTexto(d) + " " + m.inf.un;
-    out.push(m.inf.ps + " ("+concentracaoInf(m.inf.sol,m.inf.un)+") EV em BIC a " + (ok && vzAdulto(m.inf,v,w)!=="—" ? vzAdulto(m.inf,v,w) + " mL/h (" + dito + ")" + faseInf(m.inf,d) + avisoVazao(Math.min(v,teto)) : "___ mL/h"));
+    incluir("inf",m.inf.ps + " ("+concentracaoInf(m.inf.sol,m.inf.un)+") EV em BIC a " + (ok && vzAdulto(m.inf,v,w)!=="—" ? vzAdulto(m.inf,v,w) + " mL/h (" + dito + ")" + faseInf(m.inf,d) + avisoVazao(Math.min(v,teto)) : "___ mL/h"));
   }
-  return [...new Set(out.map(t => t.toLocaleUpperCase("pt-BR")))];
+  return [...out].map(([t,origens])=>({texto:sinalizarMedida(m,t),origens}));
 }
 /* Pediatria: o item é feito na unidade? Os sem receita (injetáveis, nebulizações, hidratação venosa),
    os de receita injetável (aplicados na unidade ou no posto) e os marcados com `unid`. */
@@ -7284,6 +7371,86 @@ function linhasCatalogoPed(m, w, i) {
   return out.map(t => t.toLocaleUpperCase("pt-BR")).filter((t, k, a) => a.indexOf(t) === k);
 }
 /* O item tem alguma linha de prescrição, em qualquer apresentação? */
+function temCondutaNestaApresentacao(m){
+  return !!(m.ps?.length||m.inf?.ps||m.enox||m.regCorrecao||m.cargaPendente);
+}
+function condutaDoAdulto(b,card,m,w,i,aoInf,pedeIdade,pedePeso){
+  const k=chave(m),peso=pesoAdulto(),trava=impedimento(m,false,w,i);
+  const linhas=()=>trava?[]:opcoesCondutaAdulto(m,peso);
+  let ops=linhas(),ls=ops.map(o=>o.texto);
+  const obrigatoria=m.avaliarIdade&&i>=900&&ls.length>1;
+  const escolha=()=>psSel[k]==null?(obrigatoria||!ls.length?-1:0):ops.findIndex(o=>o.origens.includes(psSel[k]));
+  const mudou=ls.length&&psSel[k]!=null&&escolha()<0;
+  const rever=mudou?el("div","alert warn","A linha escolhida está indisponível com os dados atuais. Confira os dados ou selecione outra linha."):null;
+  const restricao=l=>restricaoPreparo(m,l)||alertaAlergia(m,l);
+  const incluir=el("button","btn","+ Conduta"),nota=el("div","tag warn"),previa=el("div","pslinha");
+  incluir.type="button";
+  const dose=card.querySelector("input.dose"),atalho=el("a","btn irDose");
+  if(dose){
+    atalho.href="#"+dose.id;atalho.setAttribute("aria-controls",dose.id);
+    atalho.onclick=ev=>{ev.preventDefault();focarCampo(dose);dose.select();};
+  }
+  // Só recolher listas extensas. A linha selecionada continua à vista, por inteiro.
+  const alternativas=[],longo=ls.length>1&&ls.join("").length>320;
+  const resumo=longo?el("summary"):null;
+  function atualizar(){
+    const n=escolha(),l=ls[n]||"",motivo=restricao(l);
+    alternativas.forEach(({campo,texto},j)=>{
+      const bloqueio=restricao(ls[j]);
+      campo.disabled=!!bloqueio;campo.checked=j===n;
+      texto.textContent=bloqueio||ls[j];
+      texto.classList.toggle("pslinha",!longo&&j===n&&!bloqueio);
+    });
+    if(rever)rever.hidden=n>=0;
+    if(resumo)resumo.textContent=n<0?"Escolha a linha para a conduta":"Ver opções de conduta · "+(n+1)+" de "+ls.length;
+    previa.hidden=!l||!!motivo;previa.textContent=previa.hidden?"":l;
+    nota.hidden=!motivo||!!trava||!!(alternativas.length&&n>=0&&!longo);
+    nota.textContent=dose&&l.includes("__")?"A vazão depende de uma dose válida.":motivo;
+    incluir.disabled=!l||!!trava||!!motivo;
+    atalho.hidden=!ls.some(t=>t.includes("__"));
+    if(dose)atalho.textContent=dose.value.trim()?"Corrigir dose da infusão":"Informar dose da infusão";
+  }
+  if(ls.length>1||mudou){
+    const grupo=el("div","opcoesPS");
+    grupo.setAttribute("role","radiogroup");grupo.setAttribute("aria-label","Linha para a conduta");
+    if(obrigatoria){
+      grupo.setAttribute("aria-required","true");
+      const aviso=el("div","alert warn","A partir de 75 anos, confira a dose do protocolo de IAM antes de incluir. A dose integral e a reduzida são excludentes.");
+      aviso.id="criterioPS";grupo.setAttribute("aria-describedby",aviso.id);b.appendChild(aviso);
+    }
+    if(rever){
+      rever.id="reverLinhaPS";grupo.setAttribute("aria-required","true");
+      grupo.setAttribute("aria-describedby",rever.id);b.appendChild(rever);
+    }
+    ls.forEach((t,n)=>{
+      const escolher=()=>{psSel[k]=ops[n].origens[0];atualizar();};
+      const rot=opcaoAdulto("radio","opcaoConduta",n,"",false,escolher);
+      const campo=rot.querySelector("input");
+      // Tocar na opção já destacada também expressa uma escolha, sem disparar change.
+      campo.addEventListener("click",()=>{if(campo.checked)psSel[k]=ops[n].origens[0];});
+      alternativas.push({campo,texto:rot.querySelector("span")});
+      grupo.appendChild(rot);
+    });
+    if(longo){
+      const mais=el("details","maisPS");
+      mais.append(resumo,grupo);b.append(mais,previa);
+    }else b.appendChild(grupo);
+  }else if(ls.length)b.appendChild(previa);
+  aoInf.f=()=>{ops=linhas();ls=ops.map(o=>o.texto);atualizar();};
+  atualizar();
+  incluir.onclick=()=>{
+    const l=ls[escolha()];
+    if(incluir.disabled||!l||trava||restricao(l))return;
+    selecionarPerfil("adu");incluirDoCartao(incluir,l,origemPlano(m,"adu",apSel[k]||0,l));
+  };
+  if(dose)b.appendChild(atalho);
+  b.append(incluir,nota);
+  if(trava&&!((pedeIdade&&trava.startsWith("informe a idade"))||(pedePeso&&trava.startsWith("informe o peso"))))
+    b.appendChild(el("span","tag danger",trava.replace(/\.$/,"")+". Inclusão de adulto bloqueada."));
+  if(!trava&&!pedePeso&&!m.enox&&!m.ccp&&!m.regCorrecao&&!m.cargaPendente&&!ls.length)
+    b.appendChild(el("span","tag warn","Sem linha disponível para os dados atuais."));
+}
+
 function temPS(m0) {
   if (m0.nvDose || m0.somenteReferencia) return false;
   const tem = x => !!(x.ps?.length || (x.inf && x.inf.ps));
@@ -7442,6 +7609,11 @@ const opSel = {};          // chave do medicamento -> índice da opção de rece
 function chaveRx(m0, k) { return chave(m0) + (modoApp !== "ped" && m0.aps ? "|" + (k != null ? k : apSel[chave(m0)] || 0) : ""); }
 /* Instrução da receita do item (já fundido por `efetivo`): opção escolhida, texto fixo ou função do peso. */
 function instrucaoRx(m, ch) { const rx = m.rx; return rx.opc ? (rx.opc[opSel[ch] || 0] || rx.opc[0])[1] : rx.txt; }
+function itemReceitaAdulto(m,w,ch) {
+  const rx=m.rx,t=instrucaoRx(m,ch);
+  return {titulo:rx.tituloPorPeso?.(w,opSel[ch]||0)||rx.nome,
+    texto:typeof t==="function"?(w?t(w):"[informe o peso para calcular]"):t,uso:rx.uso||"ORAL"};
+}
 
 /* Agrupar os itens só após avaliar os bloqueios no conjunto da seleção.
    O texto individual para o sistema do hospital não leva avisos administrativos. */
@@ -7483,7 +7655,7 @@ function partesReceita(w, i, bloqueios = []) {
       if (!selecionados[ch]) return;
       const m = efetivo(m0, k), rx = m.rx;
       if (!rx.nome) return;
-      const t = instrucaoRx(m, ch), it = { titulo: rx.tituloPorPeso?.(w,opSel[ch]||0)||rx.nome, texto: typeof t === "function" ? (w ? t(w) : "[informe o peso para calcular]") : t, uso: rx.uso || "ORAL" };
+      const it=itemReceitaAdulto(m,w,ch);
       const motivo = motivoReceita(m,false,w,i,ch);
       if (motivo) { it.texto = "[ATENÇÃO: " + motivo + "]"; bloqueios.push("ADULTO · " + m.nome + " — " + motivo); }
       incluir(it,rx.ctrl,m0.nome);
@@ -8001,10 +8173,14 @@ function rotuloFicha() {
   $("modoFicha").lastElementChild.textContent = n > 0 ? "Ficha (" + n + ")" : "Ficha";
 }
 /* Uma linha nula na busca aponta o dado que falta ou abre o cartão com o motivo da restrição. */
-function buscarPS(texto, w) {
+function buscaAdultoNaFicha(texto){
+  const q=semAcento(texto.trim());
+  return ADULTO.filter(m=>permitidoFarmacia(m)&&correspondeMedicamento(q,m,"adu"));
+}
+function buscarPS(texto, w, candidatos) {
   const q = semAcento((texto || "").trim()), out = [];
   if (q.length < 2) return out;
-  const achados=ADULTO.filter(m=>temPS(m)&&permitidoFarmacia(m)&&correspondeMedicamento(q,m,"adu"))
+  const achados=(candidatos||buscaAdultoNaFicha(q)).filter(temPS)
     .map(m=>({m,nota:notaBusca(q,m.nome,marcasDe(m).join(" "))})).sort((a,b)=>a.nota-b.nota);
   const primeiro=abrirPrimeiro(q,achados,"adu");
   if(primeiro) achados.unshift(achados.splice(achados.indexOf(primeiro),1)[0]);
@@ -8121,15 +8297,15 @@ function topicosDaBusca(q){
 }
 /* Mesma prioridade na biblioteca e nos atalhos da Ficha. Só a biblioteca sugere grafias semelhantes. */
 function ordenarConsulta(q,ach,topicos,modo,aprox=false){
-  const termo=limpaBusca(q);
+  const termo=limpaBusca(q),pedido=modo==="adu"?apresentacaoSolicitada(q):null;
   const topicoExato=topicos.some(t=>limpaBusca(t[0]).includes(termo)||
     (termo.length>=4&&(" "+limpaBusca((MARCAS[t[0]]||[]).join(" "))).includes(" "+termo)));
   for(const x of ach){
-    x.nota=aprox?4:x.m?notaBusca(q,x.m.nome,marcasDe(x.m).join(" ")):topicoExato?2:5;
+    x.nota=aprox?4:x.m&&x.m===pedido?.m?-0.5:x.m?notaBusca(q,x.m.nome,marcasDe(x.m).join(" ")):topicoExato?2:5;
   }
   ach.sort((a,b)=>a.nota-b.nota);
   const pn=ach.filter(x=>x.nota<=2),ct=ach.filter(x=>x.nota>2),nomes=pn.length;
-  const primeiro=aprox||!ach.length?null:abrirPrimeiro(q,ach,modo);
+  const primeiro=aprox||!ach.length?null:ach.find(x=>x.m&&x.m===pedido?.m)||abrirPrimeiro(q,ach,modo);
   if(primeiro){
     const origem=primeiro.nota<=2?pn:ct;
     origem.splice(origem.indexOf(primeiro),1);
@@ -8179,12 +8355,111 @@ function consultaPedNaFicha(box,texto){
   }
   if(lista.length>6)box.appendChild(el("div","apres","Há mais resultados. Digite mais letras para refinar a busca."));
 }
+function linkAdulto(texto,m,nome,k,nota,irDose=false){
+  const id=chave(m),a=el("a","consultaAdu"),rot=el("span",null,nome);
+  if(nota)rot.appendChild(el("small",null,nota));
+  a.href="#det";a.dataset.id=id;
+  if(k!=null)a.dataset.ap=String(k);
+  a.setAttribute("aria-label","Abrir em Adulto · "+nome+(nota?" · "+nota:""));
+  a.appendChild(rot);
+  a.onclick=ev=>{
+    ev.preventDefault();
+    if(k!=null)definirAp(id,k);
+    consultarTema(texto,"adu",m,id);
+    if(irDose){
+      const dose=document.querySelector("#det input.dose");
+      if(dose){focarCampo(dose);dose.select();}
+    }
+  };
+  return a;
+}
+function outrasCondutas(box,res){
+  const nomes=[...new Set(res.map(r=>r.item))];
+  const grupo=el("details","outrasCondutas");
+  grupo.appendChild(el("summary",null,"Outros resultados na unidade · "+(nomes.length<=2?nomes.join(" e "):nomes.length+" cartões")));
+  box.appendChild(grupo);
+  return grupo;
+}
+function cartoesNaFicha(box,texto,achados,res){
+  const unidade=new Set(res.map(x=>x.item)),q=limpaBusca(texto);
+  const ach=achados.filter(m=>!unidade.has(m.nome)).map(m=>({m,id:chave(m)}));
+  if(!ach.length&&!res.length){
+    box.appendChild(el("div","apres",filtroFarmacia?"Nenhuma apresentação de Adulto conferida para esta busca.":"Nenhum cartão de Adulto encontrado. Confira a grafia."));
+    return {destino:box};
+  }
+  const {pn,ct}=ordenarConsulta(texto,ach,[],"adu"),pedido=apresentacaoSolicitada(texto);
+  const nomes=pn.filter(x=>x.nota<=2);
+  const exatos=res.some(r=>limpaBusca(r.item)===q)?[]:nomes.filter(({m})=>limpaBusca(m.nome)===q||q.length>=4&&(pedido?.m===m||marcaExata(m,q)));
+  const consultas=exatos.length?exatos:(res.length||nomes.length?nomes:ct);
+  // Marcas curtas também iniciam outros nomes. Mostrar a marca sem esconder essas opções.
+  const primeiro=!res.length||exatos.length>0||nomes.some(({m})=>marcaExata(m,q));
+  function mostrar(){
+    if(!consultas.length)return;
+    const d=el("div","cartoesFicha");
+    d.appendChild(el("strong",null,"Abrir cartão em Adulto"));
+    for(const {m} of consultas.slice(0,6)){
+      const k=pedido?.m===m?pedido.k:null;
+      const aps=k==null?(m.aps||[m]).map((_,j)=>j):[k];
+      const temModelo=aps.some(j=>{
+        const a=efetivo(m,j);
+        return (!filtroFarmacia||registroFarmacia(m,j))&&a.rx?.nome&&!a.somenteReferencia;
+      });
+      const nota=(k==null?m.via:m.aps[k].rot)+" · "+(temModelo?"Ver receita":"Somente consulta");
+      d.appendChild(linkAdulto(texto,m,m.nome,k,nota));
+    }
+    if(consultas.length>6)d.appendChild(el("div","apres","Há mais resultados. Digite mais letras para refinar a busca."));
+    box.appendChild(d);
+  }
+  if(primeiro)mostrar();
+  // Uma busca exata para uso domiciliar pode coincidir com outra via ou indicação.
+  const marcaNaUnidade=achados.some(m=>unidade.has(m.nome)&&marcaExata(m,q));
+  if(res.length&&exatos.length&&!marcaNaUnidade)return {destino:outrasCondutas(box,res)};
+  return {destino:box,aoFinal:primeiro?null:mostrar};
+}
+function exibirLinhasDaFicha(destino,res,achados,texto,w,idade,pedidos){
+  if(w!=null&&res.some(r=>r.porPeso))destino.appendChild(el("div","apres","Linhas por kg calculadas para "+fmt(w)+" kg."));
+  // Um único atalho por dado, mesmo quando a busca encontra várias apresentações.
+  for(const r of res){
+    r.cartao=r.abrir||achados.find(x=>x.nome===r.item);
+    r.m=efetivo(r.cartao,r.ap);
+  }
+  const porIdade=res.filter(r=>idade==null&&(r.m.checarIdade||r.m.avaliarIdade));
+  const porPeso=res.filter(r=>!porIdade.includes(r)&&w==null&&(r.m.exigirPeso||r.linha===null&&!r.abrir));
+  let ultimo = null;
+  res.forEach(r => {
+    const grupo=porIdade.includes(r)?porIdade:porPeso.includes(r)?porPeso:null;
+    // Manter a consulta de cada apresentação. Só o pedido do dado é compartilhado.
+    if(r.nome!==ultimo){
+      const revisar=!grupo&&res.find(x=>x.nome===r.nome&&x.abrir);
+      const nota=revisar?(revisar.rot||(r.m.regCorrecao?"Conferir glicemia e indicação":"Conferir indicação, idade e ClCr")):"";
+      const link=linkAdulto(texto,r.cartao,r.nome,r.ap,nota,!!(revisar&&r.m.inf?.ps));
+      link.classList.add("fgrupo");destino.appendChild(link);
+      ultimo=r.nome;
+    }
+    if(grupo){
+      const aviso=grupo===porPeso?"Informe o peso de 30 a 300 kg para conferir a dose e os limites.":
+        grupo.length>1?"Informe a idade para conferir as apresentações.":motivoIdade(r.m);
+      const dado=grupo===porPeso?"peso":"idade";
+      if(!pedidos.has(dado)){
+        destino.appendChild(pedirDado(dado,aviso));pedidos.add(dado);
+      }
+      return;
+    }
+    if(r.abrir)return;
+    const b = el("button", "btn", r.linha); b.type = "button"; b.title = r.nome;
+    const m=r.m;
+    const bloqueio=impedimento(m,false,w,idade)||alertaAlergia(m,r.linha);
+    if (bloqueio) { destino.appendChild(el("div","alert danger",bloqueio)); return; }
+    b.onclick = () => { if (!addConduta(r.linha,origemPlano(m,"adu",r.ap,r.linha))) { b.textContent = "Já está na conduta"; setTimeout(() => { b.textContent = r.linha; }, 2000); } };
+    destino.appendChild(b);
+  });
+}
 /* Desenha os resultados da busca de medicamento dentro da aba Ficha. */
 function resultadosPS() {
   const box=$("f-res"),texto=$("f-busca-med").value;
   box.replaceChildren();
   const rotulo=document.querySelector('label[for="f-busca-med"]');
-  if(rotulo)rotulo.textContent=perfilAtivo==="ped"?"Consultar medicamento em Pediatria":"Adicionar medicamento à conduta";
+  if(rotulo)rotulo.textContent=perfilAtivo==="ped"?"Consultar medicamento em Pediatria":"Buscar cartão ou adicionar à conduta";
   const tema=temaClinico(texto,perfilAtivo||"adu");
   if(tema) {box.appendChild(roteiroClinico(tema));return;}
   if(texto.trim().length<2)return;
@@ -8192,37 +8467,19 @@ function resultadosPS() {
   if(perfilAtivo==="ped"){consultaPedNaFicha(box,texto);return;}
   const {w:bruto,i:idade}=lerEntradas(),trava=impedimento(null,false,bruto,idade);
   if(trava){conferirPerfilNaBusca(box,trava);return;}
-  const w=pesoAdulto(),res=buscarPS(texto,w);
+  const w=pesoAdulto(),achados=buscaAdultoNaFicha(texto),res=buscarPS(texto,w,achados);
+  const {destino,aoFinal}=cartoesNaFicha(box,texto,achados,res);
   if(!res.length)return;
-  if(w!=null&&res.some(r=>r.porPeso))box.appendChild(el("div","apres","Linhas por kg calculadas para "+fmt(w)+" kg."));
-  // Um único atalho por dado, mesmo quando a busca encontra várias apresentações.
-  for(const r of res)r.m=efetivo(r.abrir||ADULTO.find(x=>x.nome===r.item),r.ap);
-  const porIdade=res.filter(r=>idade==null&&(r.m.checarIdade||r.m.avaliarIdade));
-  const porPeso=res.filter(r=>!porIdade.includes(r)&&w==null&&(r.m.exigirPeso||r.linha===null&&!r.abrir));
-  let ultimo = null;
-  res.forEach(r => {
-    const grupo=porIdade.includes(r)?porIdade:porPeso.includes(r)?porPeso:null;
-    if(grupo&&r!==grupo[0])return;
-    const nome=grupo?.length>1?[...new Set(grupo.map(x=>x.item))].join(" · "):r.nome;
-    if (nome !== ultimo) { box.appendChild(el("div", "fgrupo", nome)); ultimo = nome; }
-    if(grupo){
-      const aviso=grupo===porPeso?"Informe o peso de 30 a 300 kg para conferir a dose e os limites.":
-        grupo.length>1?"Informe a idade para conferir as apresentações.":motivoIdade(r.m);
-      box.appendChild(pedirDado(grupo===porPeso?"peso":"idade",aviso));return;
-    }
-    if (r.abrir) {
-      const abrir=el("button","btn",r.rot || "Conferir indicação, idade e ClCr");
-      abrir.type="button"; abrir.onclick=()=>abrirOrigem({id:chave(r.abrir),ap:r.ap||0,modo:"adu"});
-      box.appendChild(abrir); return;
-    }
-    const b = el("button", "btn", r.linha); b.type = "button"; b.title = r.nome;
-    const m=r.m;
-    const bloqueio=impedimento(m,false,w,idade)||alertaAlergia(m,r.linha);
-    if (bloqueio) { box.appendChild(el("div","alert danger",bloqueio)); return; }
-    b.onclick = () => { if (!addConduta(r.linha,origemPlano(m,"adu",r.ap,r.linha))) { b.textContent = "Já está na conduta"; setTimeout(() => { b.textContent = r.linha; }, 2000); } };
-    box.appendChild(b);
-  });
-  if (res.mais) box.appendChild(el("div", "apres", "Há mais resultados: digite mais letras para refinar a busca."));
+  const termo=limpaBusca(texto),exato=res.find(r=>limpaBusca(r.item)===termo)?.item;
+  const principal=res.filter(r=>!exato||r.item===exato),demais=res.filter(r=>exato&&r.item!==exato);
+  const pedidos=new Set();
+  exibirLinhasDaFicha(destino,principal,achados,texto,w,idade,pedidos);
+  if(demais.length){
+    const outros=outrasCondutas(destino,demais);
+    exibirLinhasDaFicha(outros,demais,achados,texto,w,idade,pedidos);
+  }
+  if (res.mais) destino.appendChild(el("div", "apres", "Há mais resultados: digite mais letras para refinar a busca."));
+  aoFinal?.();
 }
 
 function botaoAcao(txt,aoClicar,id,classe="btn") {
@@ -8233,6 +8490,7 @@ function botaoAcao(txt,aoClicar,id,classe="btn") {
    indicação, cuidados ou fonte, que podem mencionar outros fármacos. */
 const normAtivo = s => semAcento(s||"").replace(/[^a-z0-9]+/g," ").trim();
 const termosEquivalentes = {
+  clomipramina:["anafranil","anafranil sr","clo","cloridrato de clomipramina"],
   amendoim:["oleo de amendoim"], lanolina:[], amendoas:["amendoa","oleo de amendoas","oleo de amendoa"],
   dipirona:["metamizol","metamizole"], paracetamol:["acetaminofeno"],
   aas:["acido acetilsalicilico","aspirina"], adrenalina:["epinefrina"], noradrenalina:["norepinefrina"],
@@ -8442,7 +8700,7 @@ function montarFicha() {
   const dc = el("div", "fcampo"), rc = el("label", null, "Conduta — um item por linha (a numeração é automática)"), tc = el("textarea");
   tc.rows = 6; tc.id = "f-cd"; rc.htmlFor = tc.id; tc.value = ficha.cd || "";
   tc.addEventListener("input", () => {editarConduta(tc.value);atualizarFicha();});
-  const db = el("div", "fcampo"), rb = el("label", null, "Adicionar medicamento à conduta"), ib = el("input"), res = el("div");
+  const db = el("div", "fcampo"), rb = el("label", null, "Buscar cartão ou adicionar à conduta"), ib = el("input"), res = el("div");
   ib.type = "search"; ib.id = "f-busca-med"; rb.htmlFor = ib.id; ib.placeholder = "ex.: ondansetrona, náusea, noradrenalina"; ib.setAttribute("autocomplete", "off");
   res.id = "f-res"; ib.value=ficha.buscaMed||"";
   ib.addEventListener("input",()=>{ficha.buscaMed=ib.value;resultadosPS();});
@@ -8574,13 +8832,16 @@ const PRIMEIRO_ADU = [
   ["influenza gripe", ["Oseltamivir"]],["infarto coronariana iam sca", ["AAS"]], ["choque septico sepse", ["Noradrenalina"]], ["anafilaxia", ["Adrenalina — anafilaxia"]], ["parada cardiaca pcr", ["Adrenalina — PCR"]],
   ["convulsao estado de mal epileptico", ["Diazepam — crise convulsiva"]], ["meningite", ["Ceftriaxona"]], ["tep", ["Enoxaparina"]], ["cetoacidose cad", ["Insulina regular — cetoacidose e estado hiperosmolar"]]];
 /* Com a busca digitada, qual item abre: o de nome ou marca que começa pelo texto; depois, a 1ª escolha do problema digitado; depois, o que tem os termos (ou sinônimos) em início de palavra do nome; por fim, o primeiro da lista. */
+function marcaExata(m,termo){return marcasDe(m).some(b=>limpaBusca(b)===termo);}
 function abrirPrimeiro(q, planos, modo = modoApp) {
   const t = limpaBusca(q);
   if (!t) return planos[0];
   const inicio = (x, p) => (" " + limpaBusca(x)).indexOf(" " + p) >= 0, itens = planos.filter(x => x.m), nome = x => x.m ? x.m.nome : x.id;
   const sin = p => Object.prototype.hasOwnProperty.call(APELIDOS, p) ? APELIDOS[p] : [];
   const linhas = (modo === "ped" ? PROBLEMAS_PED : PRIMEIRO_ADU).filter(p => casaBusca(q, "", p[0], ""));
-  return itens.find(x=>limpaBusca(x.m.nome)===t) || itens.filter(x => limpaBusca(x.m.nome).indexOf(t) === 0 && (/\+/.test(q) || !/ \+ /.test(x.m.nome)))[0] || itens.filter(x => limpaBusca(x.m.nome).indexOf(t) === 0)[0] ||
+  return itens.find(x=>limpaBusca(x.m.nome)===t) ||
+    (modo==="adu"&&itens.find(x=>marcaExata(x.m,t))) ||
+    itens.filter(x => limpaBusca(x.m.nome).indexOf(t) === 0 && (/\+/.test(q) || !/ \+ /.test(x.m.nome)))[0] || itens.filter(x => limpaBusca(x.m.nome).indexOf(t) === 0)[0] ||
     (t.length >= 4 ? itens.filter(x => marcasDe(x.m).some(b => limpaBusca(b).indexOf(t) === 0))[0] : null) ||
     linhas.reduce((a, p) => a || p[1].map(n => planos.filter(x => nome(x) === n)[0]).filter(Boolean)[0], null) ||
     itens.filter(x => t.split(" ").filter(p => LIGACAO.indexOf(p) < 0).every(p => inicio(x.m.nome, p) || sin(p).some(y => inicio(x.m.nome, y))))[0] || planos[0];
@@ -8862,6 +9123,7 @@ const MARCAS = {
   "Escitalopram": ["Lexapro", "Exodus", "Reconter"],
   "Amitriptilina": ["Amytril"],
   "Nortriptilina": ["Pamelor"],
+  "Clomipramina": ["Anafranil", "Anafranil SR", "Clo"],
   "Venlafaxina": ["Efexor XR", "Venlift OD"],
   "Trazodona": ["Donaren", "Donaren Retard"],
   "Quetiapina": ["Seroquel"],
@@ -9039,7 +9301,7 @@ function temaClinico(q,modo) {
 function consultarTema(q,modo,med,alvo=med?chave(med):"") {
   navegar(()=>{
     abrePainel(false);
-    if(modoApp!==modo) trocarModo(modo);
+    if(modoApp!==modo) trocarModo(modo,false); // A consulta já traz seu próprio termo e alvo.
     $("busca").value=q; catAtual=med&&!q?med.cat:"Todos";recomecarLista();montarChips();
     if(alvo){selItem[modo]=alvo;aberto=true;focoNaLista=true;}
     render();medirCabecalho();
@@ -9154,7 +9416,31 @@ function roteiroClinico(t) {
   }
   return box;
 }
+/* Só uma apresentação indicada explicitamente na busca pode orientar a abertura do
+   cartão. A escolha da receita continua separada, inclusive em retornos à busca. */
+const apresentacoesPorTermo=new Map();
+for(const m of ADULTO){
+  if(m.nomeSal)apresentacoesPorTermo.set(limpaBusca(m.nomeSal),{m,k:null});
+  m.aps?.forEach((ap,k)=>{
+    for(const nome of ap.termosAp||[]){
+      apresentacoesPorTermo.set(limpaBusca(nome),{m,k});
+      if(m.nomeSal&&nome.startsWith(m.nome))
+        apresentacoesPorTermo.set(limpaBusca(m.nomeSal+nome.slice(m.nome.length)),{m,k});
+    }
+  });
+}
+function apresentacaoSolicitada(q){
+  return apresentacoesPorTermo.get(limpaBusca(q).replace(/(\d)\s*mg(?=(?: sr)?$)/,"$1"));
+}
+function orientarApDaBusca(){
+  if(modoApp!=="adu")return;
+  const pedido=apresentacaoSolicitada($("busca").value);
+  if(pedido?.k!=null&&(!filtroFarmacia||registroFarmacia(pedido.m,pedido.k)))
+    definirAp(chave(pedido.m),pedido.k);
+}
 function correspondeMedicamento(q,m,modo) {
+  const pedido=modo==="adu"&&apresentacaoSolicitada(q);
+  if(pedido?.m===m)return pedido.k==null?permitidoFarmacia(m):!filtroFarmacia||!!registroFarmacia(m,pedido.k);
   const tema=temaClinico(q,modo);
   if(tema?.itens.length) return tema.itens.includes(m.nome);
   return casaBusca(q,m.nome,textoItem(m),marcasDe(m).join(" "));
@@ -9356,6 +9642,24 @@ function seletorReceita(opcoes,atual,rotulo,mudar,aviso) {
   }
   return s;
 }
+/* O seletor nativo mantém teclado, leitor de tela e menu do aparelho.
+   O texto em primeiro plano pode quebrar linha mesmo em telas estreitas. */
+function exibirEscolhasCompletas(card){
+  const campos=[];
+  for(const s of card.querySelectorAll('select[aria-label^="Apresentação de "],.contexto-enox select')){
+    const caixa=el("span","campoInteiro"),valor=el("span","valorSelecionado");
+    valor.setAttribute("aria-hidden","true");
+    s.replaceWith(caixa);caixa.append(s,valor);campos.push({s,valor});
+  }
+  if(!campos.length)return;
+  const sincronizar=()=>{
+    for(const {s,valor} of campos)valor.textContent=s.selectedOptions[0]?.textContent||"";
+  };
+  sincronizar();
+  // Alguns campos de preparo também limpam as escolhas que vêm depois.
+  card.addEventListener("input",sincronizar);
+  card.addEventListener("change",sincronizar);
+}
 function seletor(opcoes, atual, rotulo, aoMudar) {
   const s = el("select");
   s.setAttribute("aria-label", rotulo);
@@ -9365,7 +9669,69 @@ function seletor(opcoes, atual, rotulo, aoMudar) {
   return s;
 }
 
-function botaoRx(nome, habilitado) {
+/* A lista é fechada. Uma nova orientação ou uma segunda opção volta a exigir
+   a conferência separada. A confirmação só é registrada ao incluir. */
+const conferenciaNaInclusao=new Map([
+  ["Simeticona","Confirmar conta-gotas ou cápsula"],
+  ["Olopatadina","Conferir a concentração e o intervalo"],
+  ["Policresuleno + cinchocaína","Confira o local e a apresentação"],
+  ["Benzidamina","Escolha uma única apresentação de uso bucofaríngeo"]
+]);
+function confirmarNaInclusao(m){
+  return !!m.escolhaRx&&m.rx?.opc?.length===1&&conferenciaNaInclusao.get(m.nome)===m.escolhaRx;
+}
+function opcaoAdulto(tipo,nome,indice,texto,marcada,alterar) {
+  const label=el("label","opcaoAdulto"),campo=el("input");
+  campo.type=tipo;campo.name=nome;campo.value=String(indice);campo.checked=marcada;
+  campo.addEventListener("change",()=>alterar(indice,campo.checked));
+  label.append(campo,el("span",null,texto));
+  return label;
+}
+function opcoesDeReceita(b,m,ch,w,i){
+  const op=m.rx.opc||[],noClique=confirmarNaInclusao(m);
+  const atual=opSel[ch]??(m.escolhaRx&&!noClique?null:0);
+  const motivo=motivoReceita(m,false,w,i,ch,atual);
+  const espera=!!m.escolhaRx&&atual==null;
+  // Uma escolha pendente não deve esconder um impedimento independente dela.
+  const bloqueio=espera?(op.length===1?motivoReceita(m,false,w,i,ch,0):impedimento(m,false,w,i)||conflitoReceita(ch)):motivo;
+  const item=motivo?null:itemReceitaAdulto(m,w,ch);
+  b.classList.add("receitaAdulto");
+  const tituloPendente=m.rx.tituloPorPeso?m.nome+" · "+m.apres:m.rx.nome;
+  b.appendChild(el("div","apresentacaoRx",item?.titulo||tituloPendente));
+  if(bloqueio&&!/^informe (a idade|o peso)/i.test(bloqueio)&&impedimento(m,false,w,i))
+    return {noClique:false,item:null,motivo,bloqueio};
+  const mudar=(n,marcada)=>{
+    if(marcada)opSel[ch]=n;else delete opSel[ch];
+    render();
+    const alvo=document.querySelector('#det .receitaAdulto input[value="'+n+'"]');
+    alvo?.focus({preventScroll:true});
+  };
+  if(op.length>1){
+    const opcoes=el("div","opcoesRx");
+    opcoes.setAttribute("role","radiogroup");
+    opcoes.setAttribute("aria-label","Opção da receita");
+    if(m.escolhaRx){
+      const aviso=el("div","alertaRx",m.escolhaRx);aviso.id="criterioRx";
+      b.appendChild(aviso);opcoes.setAttribute("aria-describedby",aviso.id);
+      opcoes.setAttribute("aria-required","true");
+    }
+    op.forEach(([texto],n)=>opcoes.appendChild(opcaoAdulto("radio","opcaoReceita",n,texto,atual===n,mudar)));
+    b.appendChild(opcoes);
+  }else if(op.length===1&&m.escolhaRx){
+    b.appendChild(el("span","resumoRx",op[0][0]));
+    if(noClique){
+      const aviso=el("div","alertaRx",m.escolhaRx);aviso.id="criterioRx";b.appendChild(aviso);
+    }else{
+      const rot=opcaoAdulto("checkbox","conferenciaReceita",0,m.escolhaRx,atual===0,mudar);
+      rot.classList.add("confirmacaoRx");
+      const caixa=rot.querySelector("input");
+      caixa.className="conferirRx";caixa.disabled=espera&&!!bloqueio;
+      b.appendChild(rot);
+    }
+  }
+  return {noClique,item,motivo,bloqueio};
+}
+function botaoRx(nome, habilitado, confirmarOpcao=false) {
   const on = !!selecionados[nome];
   const b = el("button", "btn" + (on ? " on" : ""), on ? "✓ Na receita" : "+ Receita");
   b.type = "button";
@@ -9380,6 +9746,7 @@ function botaoRx(nome, habilitado) {
         if (!window.confirm("A receita já tem " + outros.length + (outros.length === 1 ? " item" : " itens") + " de " + (adulto ? "Pediatria" : "Adulto") + ". Adulto e Pediatria não vão na mesma receita.\n\nOK: retirar " + (outros.length === 1 ? "esse item" : "esses itens") + " e começar a receita de " + (adulto ? "Adulto" : "Pediatria") + ".\nCancelar: manter a receita como está.")) return;
         outros.forEach(k => { delete selecionados[k]; });
       }
+      if(confirmarOpcao)opSel[nome]=0;
       selecionados[nome] = true;
       selecionarPerfil(origem);
     }
@@ -9495,7 +9862,11 @@ function blocoInfusao(m, w, pesoOk, aoMudar) {
   const inf = m.inf, box = el("div", "res inf"), k = chave(m);
   const linha = (a, b, big) => { const ln = el("div", "line" + (big ? " big" : "")); ln.appendChild(el("span", "k", a)); ln.appendChild(el("span", "v", b)); box.appendChild(ln); return ln; };
   linha("Preparo", inf.prep).className += " fx";
-  if (precisaPesoInf(inf) && !pesoOk) { linha("Infusão", (inf.min === inf.max ? fmt(inf.min) : fmt(inf.min) + "–" + fmt(inf.max)) + " " + inf.un); box.appendChild(w != null ? el("span", "tag danger", "Peso fora da faixa de adulto (30 a 300 kg): vazão não calculada") : el("span", "tag warn", "Digite o peso para calcular a vazão")); return box; }
+  if (precisaPesoInf(inf) && !pesoOk) {
+    linha("Infusão",(inf.min===inf.max?fmt(inf.min):fmt(inf.min)+"–"+fmt(inf.max))+" "+inf.un);
+    if(w!=null)box.appendChild(el("span","tag danger","Peso fora da faixa de adulto (30 a 300 kg): vazão não calculada"));
+    return box;
+  }
   const tetoV = inf.tetoH ? inf.tetoH / inf.sol : Infinity;             // teto absoluto por hora, em mL/h
   const vMin = Math.min(vazao(inf, inf.min, w), tetoV), vMax = Math.min(vazao(inf, inf.max, w), tetoV);
   if(inf.insulinaCAD){
@@ -9544,6 +9915,12 @@ function resumoDose(m0, w, i, pesoOk) {
   const m = efetivo(m0), ped = modoApp === "ped";
   if(outroPerfil(ped,i)) return {txt:"Conferir perfil e idade",alerta:true};
   if(m.somenteReferencia)return {txt:"Somente referência · ver restrição",alerta:true};
+  if(!ped){
+    const motivo=impedimento(m,false,w,i);
+    if(motivo)return {txt:motivo.charAt(0).toUpperCase()+motivo.slice(1),alerta:true};
+    // A primeira linha da tabela pode corresponder a outra forma, via ou concentração.
+    if(m.aps?.length>1&&m.fx?.length&&m.fx[0][0]!=="Dose"&&!precisaPeso(m))return {txt:m.apres};
+  }
   if(ped && pesoOk && faltaIdadeCalculo(m,w,i)) return {txt:"Informe a idade para calcular",alerta:true};
   if (m.idadeMin && i != null && i < m.idadeMin) return { txt: "abaixo da idade mínima: " + idadeTxt(m.idadeMin), alerta: true };
   if (m.pesoMin && pesoOk && w < m.pesoMin) return { txt: "abaixo do peso mínimo: " + valorDose(m.pesoMin) + " kg", alerta: true };
@@ -10217,6 +10594,13 @@ const ORIGEM_CATALOGO = {
 /* Revisão documental de medicamentos. Os identificadores de fonte incluem a página do PDF quando disponível.
    O texto da revisão e os destinos dos links fazem parte da cópia offline. A abertura dos links requer conexão. */
 const FONTES_CLINICAS = {
+  "clo10:11": ["EMS Sigma · Clo 10 mg, bula profissional (cópia) · pp. 2 e 11","https://uploads.consultaremedios.com.br/drug_leaflet/pro/Bula-Clo-Profissional-Consulta-Remedios.pdf#page=11"],
+  "anafranil:8": ["Sandoz · Anafranil 25 mg e SR 75 mg, bula profissional de 03/07/2026 (cópia) · pp. 4–9","https://farmacia.salvador.br/bula/documentos/100470657-health_professional-bdb8b880d521117c0d92250017526326.pdf#page=8"],
+  "clomi:toc": ["NICE · TOC em adultos, CG31 · 1.5.4.4 e 1.5.4.11–15","https://www.nice.org.uk/guidance/cg31/chapter/Recommendations"],
+  "clomi:rename": ["MS · RENAME 2024, componente básico · p. 95 do arquivo","https://bvsms.saude.gov.br/bvs/publicacoes/relacao_nacional_medicamentos_2024.pdf#page=95"],
+  "clomi:c1": ["Anvisa · RDC 1.052/2026, lista C1, item 38","https://anvisalegis.datalegis.net/action/ActionDatalegis.php?acao=abrirTextoAto&codTipo=&cod_menu=1696&cod_modulo=134&desItem=&desItemFim=&numeroAto=00001052&orgao=RDC%2FDC%2FANVISA%2FMS&pesquisa=true&seqAto=000&tipo=RDC&valorAno=2026"],
+  "clomi:zyvox": ["Zyvox · bula profissional (cópia), interação com tricíclicos · p. 31","https://uploads.consultaremedios.com.br/drug_leaflet/pro/Bula-Zyvox-Profissional-Consulta-Remedios.pdf#page=31"],
+  "clomi:ciclo": ["Aché · ciclobenzaprina, interação com tricíclicos · p. 3","https://www.ache.com.br/wp-content/uploads/application/pdf/cloridrato-de-ciclobenzaprina.pdf#page=3"],
   "dipsec:5": ["SBP · Abordagem da febre aguda em pediatria, 2025 · p. 5","https://www.sbp.com.br/fileadmin/user_upload/sbp/2025/maio/15/24896e-DC_-Abordag_Febre_Aguda_em_Pediatria_e_Reflexoes_DIGITAL.pdf#page=5"],
   "dipnow": ["Novalgina · bula do paciente, gotas","https://www.novalgina.com.br/produtos/adulto/gotas/bula"],
   "diporal:6-7": ["Novalgina oral · tabela de doses, bula do paciente, cópia histórica Sanofi · pp. 6–7","https://vfarma1.vannon.com.br/BACKOFFICE/Uploads/Bula/novalgina.pdf#page=6"],
@@ -12334,6 +12718,7 @@ const REVISAO_DA_DOSE = {
   "A:Fenticonazol": ["A355","Creme 20 mg/g, 5 g à noite por 7 dias, ou óvulo de 600 mg em dose única. Evitar na gestação.",["fentvc:2-3","fenti:2-3","pcistbis:117"]],
   "A:Moxifloxacino colírio": ["A356","Cloridrato 5,45 mg/mL equivale a 5 mg/mL de moxifloxacino. Uma gota 3 vezes/dia por 7 dias.",["vigam:2","vigam:4","bacteriale"]],
   "A:Tobramicina + dexametasona colírio": ["A357","1–2 gotas de 4/4 a 6/6 h. Intensificação apenas nas primeiras 24–48 h. Até 20 mL inicialmente. Reexame obrigatório antes de repetir.",["tobraxd:10","tobraxd:13-16","tobrc:6","bacteriale"]],
+  "A:Clomipramina": ["A359","Clo 10 mg para o início já orientado no pânico ou na agorafobia. Para manutenção de depressão, TOC ou fobias, o modelo cobre 25 mg duas ou três vezes ao dia ou SR 75 mg à noite. São recortes da bula. O limite de 60 anos para o texto automático é uma precaução do aplicativo. Verificar também os medicamentos em uso fora da receita.",["clo10:11","anafranil:8","clomi:toc","clomi:rename","clomi:c1","clomi:zyvox","tramp:11","clomi:ciclo","bupbr:4"]],
   "A:Cetotifeno colírio": ["A358","Cetotifeno 0,25 mg/mL, 1 gota em cada olho 2 vezes/dia. Máximo de 1 gota 4 vezes/dia.",["octfb:2","octfb:4-5","zaditeb:5"]]
 };
 const FONTES_TOPICOS = {
@@ -12395,7 +12780,7 @@ function referenciaDados(m,id) {
   const [codigo,nota,ids]=REVISAO_DA_DOSE[id];
   d.dataset.codigo=codigo;
   d.append(el("summary",null,"Fontes e critérios da dose · "+codigo),
-    el("strong",null,"Revisão documental · 23/12/2026"),el("p",null,nota));
+    el("strong",null,"Revisão documental · "+(codigo==="A359"?"24/12/2026":"23/12/2026")),el("p",null,nota));
   const dupla=CONFERENCIA_CLINICA[codigo];
   if(dupla){
     const tipo={corrigido:"Correção documentada",delimitado:"Uso condicionado",pendente:"Confirmação pendente"};
@@ -12504,7 +12889,7 @@ function cartao(m0, w, i, pesoOk) {
       d.append(el("summary",null,"Ver referência · "+nomePerfil(modoApp)),box);card.appendChild(d);
     } else card.appendChild(box);
   }
-  if (!m.cargaPendente && !m.nvDose && precisaPeso(m) && !pesoOk && modoApp === "adu") card.appendChild(w != null ? el("span", "tag danger", "Peso fora da faixa de adulto (30 a 300 kg): dose não calculada") : el("span", "tag warn", "Digite o peso para calcular a dose"));
+  if (!m.cargaPendente && !m.nvDose && precisaPeso(m) && !pesoOk && w!=null && modoApp === "adu") card.appendChild(el("span", "tag danger", "Peso fora da faixa de adulto (30 a 300 kg): dose não calculada"));
   if (modoApp === "ped" && !pesoOk && w != null) card.appendChild(el("span", "tag danger", "Peso fora da faixa (3 a 150 kg): dose não calculada"));
   if (m.enox && !cruzado) card.appendChild(blocoEnox(m,w));
   if(m.ccp && !cruzado)card.appendChild(blocoCCP(pesoOk?w:null));
@@ -12570,55 +12955,27 @@ function cartao(m0, w, i, pesoOk) {
     card.appendChild(el("span", "tag " + (so ? "danger" : "warn"), so ? "SÓ IM: não fazer IV em menor de 1 ano ou com menos de 9 kg" : "Menor de 1 ano: só IM")); }
   (m.tags || []).forEach(t => card.appendChild(el("span", "tag warn", t)));
 
-  const pedeIdade=!ped&&!cruzado&&i==null&&(m.checarIdade||m.avaliarIdade);
-  const pedePeso=!ped&&!cruzado&&w==null&&(m.exigirPeso||m.limiteMeto||psPorPeso(m)||typeof m.rx?.txt==="function");
-  if(pedeIdade)card.insertBefore(pedirDado("idade",motivoIdade(m)),card.querySelector(":scope > .res"));
-  if(pedePeso&&!m.enox)card.appendChild(pedirDado("peso","Confira o peso em kg para calcular a dose."));
+  const usaDados=!ped&&!cruzado&&!m.somenteReferencia;
+  const pedeIdade=usaDados&&i==null&&(m.checarIdade||m.avaliarIdade||m.inducaoIdoso||m.idadeInducao);
+  const pedePeso=usaDados&&w==null&&!m.cargaPendente&&!m.nvDose&&
+    (m.exigirPeso||m.limiteMeto||m.ccp||psPorPeso(m)||m.rx?.nome&&typeof instrucaoRx(m,chaveRx(m0))==="function");
+  if(pedeIdade){
+    const aviso=m.inducaoIdoso||m.idadeInducao?"A idade pode mudar a dose de indução.":motivoIdade(m);
+    card.insertBefore(pedirDado("idade",aviso),card.querySelector(":scope > .res"));
+  }
+  if(pedePeso&&!m.enox){
+    const aviso=m.limiteMeto?"O peso permite conferir o máximo de metoclopramida em 24 h.":
+      m.exigirPeso?"O peso permite conferir o limite da apresentação.":
+      m.inf&&precisaPesoInf(m.inf)?"O peso é necessário para calcular a vazão.":
+      psPorPeso(m)&&m.ps?.some(l=>typeof l==="string")?"Outras linhas dependem do peso.":
+      "Confira o peso para calcular a dose.";
+    card.appendChild(pedirDado("peso",aviso+" Adulto de 30 a 300 kg."));
+  }
   /* Ações: o que se faz na unidade (linha para a conduta) e o que vai para casa (receita). */
   const acoes = el("div", "acoes2");
   const bloco = titulo => { const b = el("div", "bloco"); b.appendChild(el("div", "rot", titulo)); acoes.appendChild(b); return b; };
-  if (temPS(m0)) {
-    const b = bloco("Na unidade");
-    const k = chave(m), wPs = pesoAdulto(), pv = el("div", "pslinha"), crianca = impedimento(m,false,w,i);
-    let ls = crianca ? [] : rascunhosPS(m, wPs), sp = null;
-    const escolherDose=m.avaliarIdade&&i>=900&&ls.length>1;
-    const escolha=()=>escolherDose&&psSel[k]==null?-1:Math.min(psSel[k]||0,ls.length-1);
-    const escolhida=()=>ls[escolha()]||"";
-    const bc=el("button","btn","+ Conduta"); bc.type="button";
-    const nota=el("div","tag warn");
-    const atualizaLinha=()=>{
-      ls=crianca?[]:rascunhosPS(m,wPs);
-      if(sp) {
-        ls.forEach((t,n)=>{
-          const pend=restricaoPreparo(m,t)||alertaAlergia(m,t);
-          const o=sp.options[n+(escolherDose?1:0)];
-          o.textContent=pend || t;
-          o.disabled=!!pend;
-        });sp.title=sp.options[sp.selectedIndex]?.textContent||"";
-      }
-      const l=escolhida(), motivo=restricaoPreparo(m,l)||alertaAlergia(m,l);
-      pv.hidden=!l||!!motivo; pv.textContent=pv.hidden ? "" : l;
-      nota.hidden=!motivo||!!crianca; nota.textContent=motivo;
-      bc.disabled=!l||!!crianca||!!motivo;
-    };
-    if (ls.length>1) {
-      sp=seletorReceita(ls,escolha()===-1?null:escolha(),"Linha para a conduta",n=>{psSel[k]=n;atualizaLinha();},escolherDose?"Escolha a dose conforme o protocolo do serviço":"");
-      if(escolherDose)b.appendChild(el("div","alert warn","A partir de 75 anos, confira a dose do protocolo de IAM antes de incluir. A dose integral e a reduzida são excludentes."));
-      sp.className="ps"; b.appendChild(sp);
-    }
-    if(ls.length) b.appendChild(pv);
-    aoInf.f=atualizaLinha; atualizaLinha();
-    bc.onclick=()=>{
-      const l=escolhida(); if (bc.disabled||!l||crianca||restricaoPreparo(m,l)) return;
-      selecionarPerfil("adu"); incluirDoCartao(bc,l,origemPlano(m,"adu",apSel[k]||0,l));
-    };
-    b.append(bc,nota);
-    if (crianca && !(pedeIdade&&crianca.startsWith("informe a idade"))) b.appendChild(el("span", "tag danger", crianca + ". Inclusão de adulto bloqueada."));
-    if (!crianca && !m.enox && !m.ccp && !m.regCorrecao && !m.cargaPendente) {
-      if (wPs == null && psPorPeso(m)) b.appendChild(el("span", "tag warn", ls.length ? "Há linhas por kg: digite o peso (30 a 300 kg)" : "Digite o peso (30 a 300 kg) para gerar a linha da conduta"));
-      else if (!ls.length) b.appendChild(el("span", "tag warn", "Esta apresentação não tem linha de conduta"));
-    }
-  }
+  const naUnidade=temPS(m0)&&temCondutaNestaApresentacao(m);
+  if(naUnidade)condutaDoAdulto(bloco("Na unidade"),card,m,w,i,aoInf,pedeIdade,pedePeso);
   if (modoApp === "ped" && usoUnidadePed(m0)) {
     const b = bloco("Na unidade");
     const trava = impedimento(m,true,w,i);
@@ -12641,7 +12998,8 @@ function cartao(m0, w, i, pesoOk) {
       : "Sem linha de conduta para este peso, idade ou apresentação"));
     else b.appendChild(el("div", "nota", "A linha usa a dose calculada acima; confira e ajuste na Ficha se precisar."));
   }
-  if (m.rx && !m.tabelaConferencia) {
+  const outraNaReceita=!ped&&m0.aps?.some((ap,k)=>k!==(apSel[chave(m0)]||0)&&selecionados[chave(m0)+"|"+k]);
+  if (m.rx && !m.tabelaConferencia && (ped||m.rx.nome||outraNaReceita)) {
     const b = bloco("Para casa");
     if (!m.somenteReferencia && m.rx.alvos)
       b.appendChild(seletorReceita(m.rx.alvos.map(d => "Receita: " + d[1]), alvoSel[m.nome], "Dose na receita", k => escolherAlvo(m,k,w,i),m.escolhaRx));
@@ -12649,8 +13007,7 @@ function cartao(m0, w, i, pesoOk) {
     if (!m.somenteReferencia && m.rx.durs && m.rx.durs.length > 1 && m.rx.nome)
       b.appendChild(seletor(m.rx.durs.map(d => "Receita: " + d[1]), durSel[m.nome] || 0, "Duração na receita", k => { durSel[m.nome] = k; render(); }));
     const ch = chaveRx(m0);
-    if (!m.somenteReferencia && m.rx.opc && (m.rx.opc.length > 1 || m.escolhaRx))
-      b.appendChild(seletorReceita(m.rx.opc.map(o => "Receita: " + o[0]), opSel[ch], "Opção da receita", k => { opSel[ch] = k; render(); },m.escolhaRx));
+    const adulto=!ped&&m.rx.nome&&!m.somenteReferencia?opcoesDeReceita(b,m,ch,w,i):null;
     if (m.rx.nome) {
       const medida=!m.somenteReferencia&&!ehChaveAdulto(ch)&&medidaFracionada(m,w,i);
       if(medida){
@@ -12660,7 +13017,7 @@ function cartao(m0, w, i, pesoOk) {
         label.append(box,document.createTextNode(medida.rotulo||"Confirmei uma seringa oral com marca para "+medida.valor+". Orientar o responsável e conferir a medida."));
         b.appendChild(label);
       }
-      const motivo = motivoReceita(m,!ehChaveAdulto(ch),w,i,ch);
+      const motivo = adulto?adulto.motivo:motivoReceita(m,!ehChaveAdulto(ch),w,i,ch);
       const q=!ehChaveAdulto(ch)&&!motivo&&w?itemReceita(m,w,i).liquido:null;
       if(q){
         const dose=valorDose(q.ml*m.conc)+" "+(m.un||"mg"),unica=q.dias===1&&q.vezes===1;
@@ -12668,7 +13025,8 @@ function cartao(m0, w, i, pesoOk) {
         aviso.append(el("strong",null,"Na receita · "+fmtPeso(q.ml)+" mL ("+dose+")"),unica?" em dose única.":" por tomada, "+q.vezes+(q.vezes===1?" vez":" vezes")+" ao dia por "+q.dias+" dias.");
         b.appendChild(aviso);
       }
-      const incluir=botaoRx(ch,!motivo);
+      const incluir=botaoRx(ch,!motivo,adulto?.noClique);
+      if(adulto?.noClique)incluir.setAttribute("aria-describedby","criterioRx");
       if(m.avisoAntesRx&&m.rx.opc?.length===1) {
         const aviso=el("div","esquemaUnico");
         aviso.id="avisoAntesRx";
@@ -12677,9 +13035,11 @@ function cartao(m0, w, i, pesoOk) {
         incluir.setAttribute("aria-describedby",aviso.id);
         b.appendChild(aviso);
       }
+      if(adulto?.item)b.appendChild(el("div","previaRx",adulto.item.texto));
       b.appendChild(incluir);
       if(q)b.appendChild(calculoFrascos(m,w,i,q));
-      if (motivo && !(pedeIdade&&motivo.startsWith("informe a idade"))) b.appendChild(el("span","tag danger",motivo.charAt(0).toUpperCase()+motivo.slice(1)+". Receita bloqueada."));
+      const trava=adulto?adulto.bloqueio:motivo;
+      if (trava && !((pedeIdade&&trava.startsWith("informe a idade"))||(pedePeso&&trava.startsWith("informe o peso")))) b.appendChild(el("span","tag danger",trava.charAt(0).toUpperCase()+trava.slice(1).replace(/\.$/,"")+". Receita bloqueada."));
     } else b.appendChild(el("div", "nota", "Esta apresentação não tem receita. Escolha outra apresentação."));
     /* Outras apresentações deste item que já estão na receita. */
     if (modoApp !== "ped" && m0.aps) m0.aps.forEach((ap, k) => {
@@ -12687,7 +13047,7 @@ function cartao(m0, w, i, pesoOk) {
     });
   }
   if (acoes.children.length) card.appendChild(acoes);
-  if(temPS(m0)||modoApp==="ped"&&usoUnidadePed(m0)) {
+  if(naUnidade||modoApp==="ped"&&usoUnidadePed(m0)) {
     const revisar=botaoAcao("Revisar ficha",revisarFicha,null,"btn revisarFicha");
     revisar.hidden=!(itensConduta().length||ficha.eventos.length||ficha.revisoes.length);
     card.appendChild(revisar);
@@ -12697,6 +13057,7 @@ function cartao(m0, w, i, pesoOk) {
   if (m.sus || m.fonte || m.nv) card.appendChild(el("div", "fonte", [m.sus ? "SUS: " + m.sus : "", m.fonte ? "Fonte: " + m.fonte : "", m.nv ? "Conferir antes de usar · " + m.nv : ""].filter(Boolean).join(" ")));
   card.appendChild(marcaFarmacia(m0));
   card.appendChild(referenciaDados(m,chave(m0)));
+  if(!ped)exibirEscolhasCompletas(card);
   return arrumarCartao(card, m0);
 }
 /* Número grande, unidade menor: "7,4 – 11,1 mL" vira dois elementos, sem mudar um caractere do texto (o espaço vai junto com a unidade).
@@ -13602,9 +13963,16 @@ function pintarEscalaLista(e) {
   if (rs && res.ok) rs.textContent = (res.tot != null ? (res.exibido ?? fmt(res.tot)) + (res.curta ? " — " : "") : "") + (res.curta || "");
 }
 
-function trocarModo(novo) {
+function trocarModo(novo,usarBuscaAnterior=true) {
+  // A busca ainda agendada pertence à aba de origem. Não a deixar desfazer uma escolha na nova aba.
+  if(esperaBusca!=null){
+    orientarApDaBusca();
+    cancelarBuscaPendente();
+  }
+  const trazerTermo=usarBuscaAnterior&&novo==="adu"&&ultimoMed==="ped";
   if(novo!=="ficha") retornoConsulta=null;
   if (modoApp !== "ficha") buscaDe[modoApp === "esc" ? "esc" : "med"] = $("busca").value; modoApp = novo; if (novo === "ped" || novo === "adu") ultimoMed = novo; catAtual = "Todos"; aberto = recolhido = false; $("busca").value = novo === "ficha" ? "" : buscaDe[novo === "esc" ? "esc" : "med"];
+  if(trazerTermo)orientarApDaBusca();
   $("rotModo").textContent = novo === "ped" ? "Pediatria" : novo === "adu" ? "Adulto" : novo === "esc" ? "Escalas" : "Ficha"; listaNova = true;
   $("modoPed").className = "btn" + (novo === "ped" ? " on" : "");
   $("modoAdu").className = "btn" + (novo === "adu" ? " on" : "");
@@ -13691,12 +14059,17 @@ function concluirBuscaPendente(registrarPasso=true) {
 /* A busca vale para todas as classes: ao digitar, a classe aberta dá lugar a "Todos". */
 $("busca").addEventListener("input", () => {
   cancelarBuscaPendente();
-  esperaBusca = setTimeout(aplicarBusca,150);
+  // Ao refinar a busca ou sair de uma lista, retire as ações anteriores no mesmo evento.
+  // Na tela inicial, que só tem atalhos, agrupe as teclas antes de registrar a navegação.
+  if(modoApp==="esc"||(modoApp==="adu"&&(temBusca||$("rol"))))aplicarBusca();
+  else esperaBusca = setTimeout(aplicarBusca,150);
 });
 function aplicarBusca(registrarPasso=true) {
   esperaBusca = null;
   const muda = () => { if ($("busca").value.trim() && catAtual !== "Todos") { catAtual = "Todos"; montarChips(); medirCabecalho(); }
-  recomecarLista(); render(); };
+    orientarApDaBusca();
+    recomecarLista();render();
+  };
   if (registrarPasso && !temBusca && $("busca").value.trim()) navegar(muda, Object.assign(estadoNav(), { q: false })); else muda();
 }
 $("idadeUn").addEventListener("change", render);
@@ -13767,6 +14140,17 @@ gravaNav(estadoNav());
             <p>As ações variam conforme o cartão e o contexto. Alguns itens só admitem consulta. Se houver um bloqueio, leia a justificativa e confira os dados do caso.</p>
           </details>
           <details>
+            <summary>Como escolher o esquema em Adulto?</summary>
+            <p>Confira a apresentação e a prévia do texto. Quando houver opções, toque na linha desejada. Se houver uma caixa de confirmação, verifique o critério indicado. Para incluir o item, toque em <b>+ Receita</b> ou <b>+ Conduta</b>.</p>
+            <p>Se a lista for longa, use <b>Ver opções de conduta</b>. Para calcular a vazão, use <b>Informar dose da infusão</b> e confira o preparo antes de incluir a linha.</p>
+            <p>Na <b>Ficha</b>, toque no nome do medicamento para consultar o cartão sem acrescentar nada ao plano. Uma busca pelo nome completo pode mostrar também <b>Outros resultados na unidade</b>. Confira o nome de cada medicamento antes de selecionar uma linha.</p>
+          </details>
+          <details>
+            <summary>Onde encontro a clomipramina?</summary>
+            <p>Em <b>Adulto</b>, busque <b>clomipramina</b> ou abra <b>Psiquiatria</b>. Confira se o produto é de 10 ou 25 mg (revestido) ou de 75 mg (liberação prolongada, Anafranil SR). Digite a idade e confira o esquema já orientado e os alertas antes de usar <b>+ Receita</b>.</p>
+            <p>O cartão não faz titulação automática. A checagem entre itens da receita é parcial. Revise também os medicamentos em uso e as trocas recentes.</p>
+          </details>
+          <details>
             <summary>Quando os medicamentos saem na mesma receita?</summary>
             <p>Use <b>+ Receita</b> em cada cartão. O aplicativo reúne os itens compatíveis e numera os medicamentos por via de uso. Por exemplo, se você selecionar tramadol oral em cápsula de 50 mg, dipirona e ibuprofeno, verá os três no mesmo texto, identificado na tela como <b>Controle especial</b>.</p>
             <p>Um antimicrobiano sujeito a retenção pode acompanhar os itens comuns. Se houver também controle especial, o aplicativo separa os dois documentos. Cada <b>Notificação B</b> fica em uma parte própria.</p>
@@ -13796,7 +14180,7 @@ gravaNav(estadoNav());
           </details>
           <details>
             <summary>Como o catálogo foi revisado? Onde estão as fontes?</summary>
-            <p>Os 510 cartões de medicamentos passaram por revisão documental assistida por IA, com consulta a bulas e diretrizes. A cobertura e as limitações variam entre cartões. A revisão não equivale à validação clínica independente.</p>
+            <p>O catálogo tem 511 cartões. A revisão documental assistida por IA abrangeu 510 cartões em 23/12/2026 e a clomipramina em 24/12/2026, com consulta a bulas e diretrizes. A cobertura e as limitações variam entre cartões. A revisão não equivale à validação clínica independente.</p>
             <p>Abra <b>Fontes e critérios da dose</b> no cartão para conferir referências, divergências e restrições. O registro de revisões descreve alterações e pendências por versão.</p>
           </details>
           <details>
