@@ -6687,9 +6687,8 @@ async function testeQuatroAjustes(browser) {
   checa("r4: Ficha copiada como está, sai sem aviso", !(await perde()), await p.innerText("#copiarRx"));
   await p.fill("#f-subj", "ENSAIO FICTÍCIO 2"); await p.waitForTimeout(150);
   checa("r4: Ficha mudou depois da cópia, volta a avisar", await perde());
-  const antesEmail = tipos.length;
-  await p.evaluate(() => { const a = document.getElementById("contato"); a.addEventListener("click", e => e.preventDefault(), { once: true }); a.click(); });
-  checa("r4: abrir o e-mail de contato não conta como sair", await p.evaluate(() => { const e = new Event("beforeunload", { cancelable: true }); window.dispatchEvent(e); return !e.defaultPrevented; }) && tipos.length === antesEmail);
+  const antesEmail = tipos.length; await p.click("#contato"); await p.waitForTimeout(400);
+  checa("r4: abrir o e-mail de contato com a Ficha preenchida não pede para sair", tipos.length === antesEmail && await perde(), tipos.join());
   await p.click("#novoPac"); checa("r4: Novo paciente zera o aviso", !(await perde()));
   /* Linha retida na Ficha depois de mudar o peso; receita que muda depois da cópia; mesmo caso num paciente novo */
   const pac = async (w, i) => { await p.click("#modoPed"); await p.fill("#peso", w); await p.fill("#idade", i); };

@@ -1097,7 +1097,7 @@ html[data-tema="claro"] #exemplo[data-perfil="ped"]{--accent:#00704c;--accent-so
       Confira sempre a concentração do frasco ou da ampola em mãos, a indicação, a função renal e hepática e alergias.
       A calculadora não gera condutas ou receitas para menores de 1 mês. Vários tetos dependem da idade: informe-a sempre que possível.
       Os 511 cartões de medicamentos passaram por revisão documental assistida por IA. Confira fontes, divergências e restrições no cartão. A revisão não equivale à validação clínica independente. Consulte o <a href="https://github.com/DRGFERRARI/urgencia_emergencia/blob/main/REVISAO.md" target="_blank" rel="noopener">registro de revisões</a>.
-      Achou um erro ou tem uma sugestão? Escreva para <a id="contato" href="mailto:gaferrari2707@icloud.com?subject=Dose%20e%20Conduta%3A%20erro%20ou%20sugest%C3%A3o">gaferrari2707@icloud.com</a>, dizendo o medicamento ou a escala, o peso e a idade usados e o que apareceu.
+      Achou um erro ou tem uma sugestão? Escreva para <a id="contato" target="_blank" rel="noopener" href="mailto:gaferrari2707@icloud.com?subject=Dose%20e%20Conduta%3A%20erro%20ou%20sugest%C3%A3o">gaferrari2707@icloud.com</a>, dizendo o medicamento ou a escala, o peso e a idade usados e o que apareceu.
       <div id="copiaLocal">
         <a class="btn" id="baixarOffline" href="./index.html" download="Dose e Conduta - 2026.12.25-r4.html">Baixar para consulta offline</a>
         O arquivo contém o aplicativo sem os dados do atendimento. Substitua a cópia quando a versão publicada mudar.
@@ -14014,7 +14014,6 @@ pintarTema();
 /* Atualizar ou fechar a página apaga o atendimento, que não é gravado. O navegador pergunta antes,
    exceto quando não há nada ou quando a Ficha e todas as partes da receita já foram copiadas como estão. */
 const copiado={partes:new Set()};
-let abriuEmail=0;
 function trabalhoAberto(tipo){
   const g=painelGuardado[tipo], textos=x=>(x||[]).map(p=>p.texto).filter(t=>t.trim()), manual=textos(g?.manual);
   if(tipo==="ficha"){
@@ -14028,9 +14027,8 @@ function perdeAoSair(){
   guardarPainel();
   return transferenciaPreenchida()||["ficha","rx"].some(k=>{const t=trabalhoAberto(k);return !!t&&t!==copiado[k];});
 }
-document.addEventListener("click",ev=>{if(ev.target.closest?.('a[href^="mailto:"]'))abriuEmail=Date.now();},true);
 window.addEventListener("beforeunload",ev=>{
-  if(Date.now()-abriuEmail<1000||!perdeAoSair())return;   // abrir o e-mail não fecha a página
+  if(!perdeAoSair())return;
   ev.preventDefault();ev.returnValue="";
 });
 const temEdicaoPainel = ()=>Object.values(painelGuardado).some(g=>g.manual?.some(p=>p.texto.trim()));
