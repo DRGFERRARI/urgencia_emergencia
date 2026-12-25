@@ -1,5 +1,37 @@
 # Dose e Conduta · 24 de dezembro de 2026
 
+**Versão 2026.12.24-r2** · [Como usar](https://doseeconduta.com.br/#ajuda) · [Tutorial](https://doseeconduta.com.br/#tutorial)
+
+### Prescrição em Adulto
+
+O catálogo passa a 511 cartões. São 359 em Adulto, com 482 apresentações, e 152 em Pediatria. A revisão desta versão cobre o fluxo de uso de todos os cartões de Adulto. As doses e os textos de receita dos 510 cartões anteriores foram preservados.
+
+- **Receita.** O cartão mostra apresentação, esquema e prévia. Em 11 apresentações de simeticona, olopatadina, policresuleno com cinchocaína e benzidamina, o toque em **+ Receita** confirma a opção única. Os cuidados continuam visíveis. Nas 83 apresentações com uma escolha única que exige conferência clínica, há uma caixa desmarcada com o critério. As 114 com múltiplas opções mostram as alternativas. Em 73 delas o médico precisa escolher o esquema antes de incluir.
+- **Conduta.** As 92 apresentações com várias linhas permitem ler e escolher o texto por extenso. Em 11 listas longas, **Ver opções de conduta** mostra o restante e a linha selecionada fica visível. Saíram seis botões sem uma ação disponível. Em 20 apresentações com infusão, o atalho abre o campo de dose. A linha da infusão fica indisponível até haver dose e preparo válidos.
+- **Dados do caso.** Os atalhos de idade e peso levam ao campo correspondente. O app não presume idade, peso ou função renal. Continuam as restrições de perfil, cálculo, alergia, indicação e revisão de esquemas de maior risco.
+- **Busca.** A aba Adulto atualiza os botões junto com o termo digitado. Na Ficha, o nome leva ao cartão sem acrescentar uma linha. Antes, 139 nomes completos não davam resultado e oito retornavam apenas outros medicamentos. O nome exato ganha prioridade e as demais condutas podem ser consultadas à parte. Se uma marca se aplica a várias vias, confira qual delas corresponde ao produto.
+- **Acesso sem internet.** Baixe novamente a cópia no rodapé para receber esta versão. O arquivo já baixado não se atualiza.
+
+### Clomipramina · A359
+
+Em **Adulto → Psiquiatria**, o cartão distingue o comprimido revestido de 10 mg para a etapa inicial já orientada no pânico ou na agorafobia, o de 25 mg e o de liberação prolongada de 75 mg (SR). Os dois últimos modelos são de manutenção já prescrita para depressão, TOC ou fobias. Não há resgate, aumento automático de dose ou inclusão na conduta da unidade. Consulte as bulas profissionais de [Clo, pp. 2 e 11, cópia](https://uploads.consultaremedios.com.br/drug_leaflet/pro/Bula-Clo-Profissional-Consulta-Remedios.pdf#page=11) e [Anafranil e Anafranil SR, pp. 4–9, cópia](https://farmacia.salvador.br/bula/documentos/100470657-health_professional-bdb8b880d521117c0d92250017526326.pdf#page=8), e o [NICE CG31, itens 1.5.4.4 e 1.5.4.11 a 1.5.4.15](https://www.nice.org.uk/guidance/cg31/chapter/Recommendations).
+
+Para a receita, informe a idade e confirme o plano. O corte para individualização a partir dos 60 anos é uma precaução do aplicativo. A classificação de controle especial está na [lista C1 da Anvisa, item 38](https://anvisalegis.datalegis.net/action/ActionDatalegis.php?acao=abrirTextoAto&codTipo=&cod_menu=1696&cod_modulo=134&desItem=&desItemFim=&numeroAto=00001052&orgao=RDC%2FDC%2FANVISA%2FMS&pesquisa=true&seqAto=000&tipo=RDC&valorAno=2026). A [RENAME 2024, p. 95 do arquivo](https://bvsms.saude.gov.br/bvs/publicacoes/relacao_nacional_medicamentos_2024.pdf#page=95) relaciona 10 e 25 mg. A disponibilidade precisa ser conferida na unidade.
+
+Há 24 verificações adicionais entre a clomipramina e outros itens selecionados na mesma receita. O bloqueio da cópia automática indica necessidade de revisão individual. A gravidade e a orientação dependem do par. Confira ainda tratamentos anteriores, medicamentos em uso, condições do paciente e as contraindicações na bula. As verificações não abrangem todas as interações nem interpretam livremente a Ficha ou o texto editado.
+
+Foram consultadas também as bulas de [Tramadon](https://www.cristalia.com.br/produto/277/bula-profissional#page=11), [Zyvox, cópia](https://uploads.consultaremedios.com.br/drug_leaflet/pro/Bula-Zyvox-Profissional-Consulta-Remedios.pdf#page=31), [ciclobenzaprina](https://www.ache.com.br/wp-content/uploads/application/pdf/cloridrato-de-ciclobenzaprina.pdf#page=3) e [Wellbutrin XL](https://br.gsk.com/media/m42jfmk2/wellbutrin-xl.pdf#page=4), além de informações sobre o intervalo QT de [Medsafe](https://www.medsafe.govt.nz/profs/puarticles/DrugInducedQTProlongation.htm) e [EMA](https://www.ema.europa.eu/en/documents/referral/hydroxyzine-article-31-referral-annex-iii_en.pdf).
+
+### Como foi verificado
+
+A varredura usou dados fictícios em Chromium e WebKit. Cobriu os 359 nomes, 526 marcas, sete perfis de idade e peso por apresentação e o percurso da Ficha para o cartão. Incluiu troca de apresentação, navegação por teclado e toque, receitas editadas, cópia simulada, cálculo, ajuda e uso offline. No cenário de 40 anos e 70 kg, 805 ações permitidas no teste corresponderam à prévia e 27 permaneceram bloqueadas, inclusive preparos incompletos. Em 1.890 comparações de receitas individuais, os textos e as restrições dos itens anteriores coincidiram com a versão r1. Os testes de agrupamento e numeração verificam a organização dos documentos. Eles não demonstram que uma associação de medicamentos seja clinicamente apropriada.
+
+A revisão documental foi assistida por IA. A aplicação e os testes de software não substituem a validação clínica independente.
+
+---
+
+# Dose e Conduta · 24 de dezembro de 2026
+
 **Versão 2026.12.24-r1** · [Como usar](https://doseeconduta.com.br/#ajuda) · [Tutorial interativo](https://doseeconduta.com.br/#tutorial)
 
 ### Dados do atendimento

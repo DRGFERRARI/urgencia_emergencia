@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#141618">
 <meta name="robots" content="noindex">
 <meta name="referrer" content="no-referrer">
-<meta name="version" content="2026.12.24-r1">
+<meta name="version" content="2026.12.24-r2">
 <title>Dose e Conduta</title>
 <meta name="application-name" content="Dose e Conduta">
 <meta property="og:type" content="website">
@@ -729,7 +729,7 @@ dialog.caso :is(.alert,.caixa){margin:10px 0;display:flex}
 dialog.caso .btn{white-space:normal;max-width:100%}
 
 
-.campoInteiro{display:grid;grid-template-columns:minmax(0,1fr);min-width:0;margin:2px 0 6px}
+.campoInteiro{display:grid;grid-template-columns:minmax(0,1fr);min-width:0;margin:2px 0 6px;overflow:hidden}
 #det .campoInteiro select,#det .campoInteiro .valorSelecionado{grid-area:1/1;width:100%;min-width:0;margin:0;height:100%}
 #det .campoInteiro .valorSelecionado{display:flex;align-items:center;z-index:1;height:auto;font-weight:500;overflow-wrap:anywhere;white-space:normal;text-transform:none;letter-spacing:normal;pointer-events:none}
 .campoInteiro:focus-within{outline:2px solid var(--accent);border-radius:4px}
@@ -997,7 +997,7 @@ html[data-tema="claro"] #exemplo[data-perfil="ped"]{--accent:#00704c;--accent-so
 <header>
   <div class="wrap">
     <div class="topo">
-      <h1 title="Dose e Conduta"><svg class="logo" aria-hidden="true" focusable="false" width="40" height="26" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 98 64"><rect class="mf" width="98" height="64" rx="5"/><path class="ml" d="M16.38 47.21V16.79Q16.38 16.57 16.54 16.41Q16.7 16.25 16.93 16.25H26.6Q29.62 16.25 31.93 17.38Q34.25 18.5 35.51 20.57Q36.77 22.64 36.77 25.39V38.62Q36.77 41.36 35.51 43.43Q34.25 45.5 31.93 46.62Q29.62 47.75 26.6 47.75H16.93Q16.7 47.75 16.54 47.59Q16.38 47.44 16.38 47.21ZM22.95 42.3 26.64 42.26Q28.31 42.26 29.34 41.07Q30.38 39.88 30.43 37.89V26.11Q30.43 24.08 29.39 22.89Q28.35 21.7 26.64 21.7H22.95Q22.73 21.7 22.73 21.92V42.08Q22.73 42.3 22.95 42.3Z"/><path class="ml mb" d="M40.56 47.12 51.31 16.7Q51.45 16.25 51.9 16.25H57.07Q57.34 16.25 57.48 16.41Q57.61 16.57 57.52 16.88L46.81 47.3Q46.68 47.75 46.23 47.75H41.01Q40.74 47.75 40.6 47.59Q40.47 47.44 40.56 47.12Z"/><path class="ml" d="M62.44 38.21V25.7Q62.44 22.78 63.72 20.55Q65 18.32 67.34 17.11Q69.69 15.89 72.75 15.89Q75.8 15.89 78.14 17.08Q80.48 18.28 81.77 20.44Q83.05 22.6 83.05 25.48V25.7Q83.05 25.93 82.89 26.11Q82.73 26.29 82.51 26.29L77.25 26.51Q76.7 26.51 76.7 26.02V25.43Q76.7 23.59 75.62 22.46Q74.55 21.34 72.75 21.34Q70.94 21.34 69.86 22.46Q68.78 23.59 68.78 25.43V38.62Q68.78 40.46 69.86 41.56Q70.94 42.66 72.75 42.66Q74.55 42.66 75.62 41.56Q76.7 40.46 76.7 38.62V38.03Q76.7 37.53 77.25 37.53L82.51 37.76Q82.73 37.76 82.89 37.92Q83.05 38.08 83.05 38.3V38.44Q83.05 41.31 81.77 43.52Q80.48 45.73 78.14 46.92Q75.8 48.11 72.75 48.11Q69.69 48.11 67.34 46.89Q65 45.68 63.72 43.43Q62.44 41.18 62.44 38.21Z"/></svg><span class="nomeApp">Dose e Conduta</span> <small>Catálogo · 23/12/2026</small></h1>
+      <h1 title="Dose e Conduta"><svg class="logo" aria-hidden="true" focusable="false" width="40" height="26" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 98 64"><rect class="mf" width="98" height="64" rx="5"/><path class="ml" d="M16.38 47.21V16.79Q16.38 16.57 16.54 16.41Q16.7 16.25 16.93 16.25H26.6Q29.62 16.25 31.93 17.38Q34.25 18.5 35.51 20.57Q36.77 22.64 36.77 25.39V38.62Q36.77 41.36 35.51 43.43Q34.25 45.5 31.93 46.62Q29.62 47.75 26.6 47.75H16.93Q16.7 47.75 16.54 47.59Q16.38 47.44 16.38 47.21ZM22.95 42.3 26.64 42.26Q28.31 42.26 29.34 41.07Q30.38 39.88 30.43 37.89V26.11Q30.43 24.08 29.39 22.89Q28.35 21.7 26.64 21.7H22.95Q22.73 21.7 22.73 21.92V42.08Q22.73 42.3 22.95 42.3Z"/><path class="ml mb" d="M40.56 47.12 51.31 16.7Q51.45 16.25 51.9 16.25H57.07Q57.34 16.25 57.48 16.41Q57.61 16.57 57.52 16.88L46.81 47.3Q46.68 47.75 46.23 47.75H41.01Q40.74 47.75 40.6 47.59Q40.47 47.44 40.56 47.12Z"/><path class="ml" d="M62.44 38.21V25.7Q62.44 22.78 63.72 20.55Q65 18.32 67.34 17.11Q69.69 15.89 72.75 15.89Q75.8 15.89 78.14 17.08Q80.48 18.28 81.77 20.44Q83.05 22.6 83.05 25.48V25.7Q83.05 25.93 82.89 26.11Q82.73 26.29 82.51 26.29L77.25 26.51Q76.7 26.51 76.7 26.02V25.43Q76.7 23.59 75.62 22.46Q74.55 21.34 72.75 21.34Q70.94 21.34 69.86 22.46Q68.78 23.59 68.78 25.43V38.62Q68.78 40.46 69.86 41.56Q70.94 42.66 72.75 42.66Q74.55 42.66 75.62 41.56Q76.7 40.46 76.7 38.62V38.03Q76.7 37.53 77.25 37.53L82.51 37.76Q82.73 37.76 82.89 37.92Q83.05 38.08 83.05 38.3V38.44Q83.05 41.31 81.77 43.52Q80.48 45.73 78.14 46.92Q75.8 48.11 72.75 48.11Q69.69 48.11 67.34 46.89Q65 45.68 63.72 43.43Q62.44 41.18 62.44 38.21Z"/></svg><span class="nomeApp">Dose e Conduta</span> <small>Catálogo · 24/12/2026</small></h1>
       <div class="modo" role="group" aria-label="Seção">
         <button class="btn on" id="modoPed" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="4.5"/><path d="M10.4 9.6q1.6 1.4 3.2 0M5 21c0-4 3-6 7-6s7 2 7 6"/></svg><span>Pediatria</span></button>
         <button class="btn" id="modoAdu" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="3.6"/><path d="M4.5 21v-2.5c0-3.3 3-5 7.5-5s7.5 1.7 7.5 5V21"/></svg><span>Adulto</span></button>
@@ -1036,7 +1036,7 @@ html[data-tema="claro"] #exemplo[data-perfil="ped"]{--accent:#00704c;--accent-so
 
 <div class="layout">
   <main>
-    <div id="avisoOffline" role="status" hidden>Versão local 2026.12.24-r1 · catálogo de 23/12/2026. Esta cópia não recebe atualizações. <a href="https://doseeconduta.com.br/" target="_blank" rel="noopener noreferrer">Conferir versão publicada</a></div>
+    <div id="avisoOffline" role="status" hidden>Versão local 2026.12.24-r2 · catálogo de 24/12/2026. Esta cópia não recebe atualizações. <a href="https://doseeconduta.com.br/" target="_blank" rel="noopener noreferrer">Conferir versão publicada</a></div>
     <section id="boasVindas" aria-labelledby="tituloBoasVindas" hidden>
       <div>
         <h2 id="tituloBoasVindas">Bem-vindo ao Dose e Conduta</h2>
@@ -1075,15 +1075,15 @@ html[data-tema="claro"] #exemplo[data-perfil="ped"]{--accent:#00704c;--accent-so
     <div id="lista"></div>
     <footer>
       <button class="btn" id="temaM" type="button" style="display:block;margin:0 0 12px;min-height:44px">Trocar tema claro/escuro</button>
-      <strong>Dose e Conduta</strong> · versão 2026.12.24-r1 · Catálogo de medicamentos · 23/12/2026.
+      <strong>Dose e Conduta</strong> · versão 2026.12.24-r2 · Catálogo de medicamentos · 24/12/2026.
       Ferramenta de apoio para médicos. Não substitui bula, protocolo institucional nem julgamento clínico.
       Na seção de adulto, confira sempre a diluição realmente preparada: a vazão calculada só vale para o preparo indicado no cartão.
       Confira sempre a concentração do frasco ou da ampola em mãos, a indicação, a função renal e hepática e alergias.
       A calculadora não gera condutas ou receitas para menores de 1 mês. Vários tetos dependem da idade: informe-a sempre que possível.
-      Os 510 cartões de medicamentos passaram por revisão documental assistida por IA. Confira fontes, divergências e restrições no cartão. A revisão não equivale à validação clínica independente. Consulte o <a href="https://github.com/DRGFERRARI/urgencia_emergencia/blob/main/REVISAO.md" target="_blank" rel="noopener">registro de revisões</a>.
+      Os 511 cartões de medicamentos passaram por revisão documental assistida por IA. Confira fontes, divergências e restrições no cartão. A revisão não equivale à validação clínica independente. Consulte o <a href="https://github.com/DRGFERRARI/urgencia_emergencia/blob/main/REVISAO.md" target="_blank" rel="noopener">registro de revisões</a>.
       Achou um erro ou tem uma sugestão? Escreva para <a id="contato" href="mailto:gaferrari2707@icloud.com?subject=Dose%20e%20Conduta%3A%20erro%20ou%20sugest%C3%A3o">gaferrari2707@icloud.com</a>, dizendo o medicamento ou a escala, o peso e a idade usados e o que apareceu.
       <div id="copiaLocal">
-        <a class="btn" id="baixarOffline" href="./index.html" download="Dose e Conduta - 2026.12.24-r1.html">Baixar para consulta offline</a>
+        <a class="btn" id="baixarOffline" href="./index.html" download="Dose e Conduta - 2026.12.24-r2.html">Baixar para consulta offline</a>
         O arquivo contém o aplicativo sem os dados do atendimento. Substitua a cópia quando a versão publicada mudar.
       </div>
     </footer>
@@ -5400,7 +5400,7 @@ const ADULTO_PS = [
     fx: [["Adulto","1 gota em cada olho 2×/dia, de manhã e à noite"],["Máximo","1 gota por olho até 4×/dia, apenas se indicado"]],
     obs: "Ardor passageiro ao pingar. Contém cloreto de benzalcônio: retirar as lentes de contato antes e recolocar depois de pelo menos 15 minutos. Compressas frias e lágrima artificial ajudam.",
     rx: { nome: "Fumarato de cetotifeno 0,345 mg/mL (equivale a 0,25 mg/mL de cetotifeno), solução oftálmica", uso: "OFTÁLMICO", opc: [["1 gota 2x/dia", "Pingar 1 gota em cada olho 2 vezes ao dia, pela manhã e à noite, enquanto durarem os sintomas, até o retorno."]] } },
-  { cat: "Psiquiatria", nome: "Clomipramina", via: "VO", checarIdade: true, idosoManual: true,
+  { cat: "Psiquiatria", nome: "Clomipramina", nomeSal: "Cloridrato de clomipramina", via: "VO", checarIdade: true, idosoManual: true,
     apres: "Comprimidos revestidos de 10 e 25 mg e de liberação prolongada de 75 mg (SR)",
     sus: "RENAME 2024, componente básico para 10 e 25 mg. A apresentação SR de 75 mg não consta.",
     fonte: "Clo e Anafranil / Anafranil SR, bulas profissionais. NICE CG31. RENAME 2024. Anvisa, lista C1.",
@@ -5422,7 +5422,7 @@ const ADULTO_PS = [
           ["25 mg 2 vezes ao dia · 50 mg/dia","Tomar 1 comprimido inteiro de 25 mg por via oral 2 vezes ao dia (50 mg por dia), até a reavaliação. Engolir sem mastigar. Não dirigir nem consumir álcool. Não interromper por conta própria."],
           ["25 mg 3 vezes ao dia · 75 mg/dia","Tomar 1 comprimido inteiro de 25 mg por via oral 3 vezes ao dia (75 mg por dia), até a reavaliação. Engolir sem mastigar. Não dirigir nem consumir álcool. Não interromper por conta própria."]
         ] } },
-      { rot: "75 mg · liberação prolongada · Anafranil SR", bulaAp: "Anafranil SR 75 mg", termosAp: ["Anafranil SR","Anafranil 75","Anafranil SR 75","Clomipramina 75","Clomipramina SR"], sus: SUS_N,
+      { rot: "75 mg · liberação prolongada · Anafranil SR", bulaAp: "Anafranil SR 75 mg", termosAp: ["Anafranil SR","Anafranil 75","Anafranil SR 75","Anafranil 75 SR","Clomipramina 75","Clomipramina SR","Clomipramina SR 75","Clomipramina 75 SR"], sus: SUS_N,
         fx: [["Manutenção · depressão, TOC ou fobias","75 mg de liberação prolongada (SR) 1 vez ao dia, preferencialmente à noite"],
              ["Após resposta","Faixa de manutenção de 50–100 mg/dia. Confira a dose diária total. Sem titulação automática"]],
         escolhaRx: "Confirme a manutenção já prescrita com SR para depressão, TOC ou fobias, interações, QT e risco de suicídio",
@@ -8370,10 +8370,10 @@ function cartoesNaFicha(box,texto,achados,res){
   }
   const {pn,ct}=ordenarConsulta(texto,ach,[],"adu"),pedido=apresentacaoSolicitada(texto);
   const nomes=pn.filter(x=>x.nota<=2);
-  const exatos=res.some(r=>limpaBusca(r.item)===q)?[]:nomes.filter(({m})=>limpaBusca(m.nome)===q||q.length>=4&&(pedido?.m===m||marcasDe(m).some(v=>limpaBusca(v)===q)));
+  const exatos=res.some(r=>limpaBusca(r.item)===q)?[]:nomes.filter(({m})=>limpaBusca(m.nome)===q||q.length>=4&&(pedido?.m===m||marcaExata(m,q)));
   const consultas=exatos.length?exatos:(res.length||nomes.length?nomes:ct);
-  // "Clo" também inicia outros nomes. Mostrar a marca sem esconder esses resultados.
-  const primeiro=!res.length||exatos.length>0||pedido&&pedido.m===nomes[0]?.m;
+  // Marcas curtas também iniciam outros nomes. Mostrar a marca sem esconder essas opções.
+  const primeiro=!res.length||exatos.length>0||nomes.some(({m})=>marcaExata(m,q));
   function mostrar(){
     if(!consultas.length)return;
     const d=el("div","cartoesFicha");
@@ -8393,7 +8393,8 @@ function cartoesNaFicha(box,texto,achados,res){
   }
   if(primeiro)mostrar();
   // Uma busca exata para uso domiciliar pode coincidir com outra via ou indicação.
-  if(res.length&&exatos.length)return {destino:outrasCondutas(box,res)};
+  const marcaNaUnidade=achados.some(m=>unidade.has(m.nome)&&marcaExata(m,q));
+  if(res.length&&exatos.length&&!marcaNaUnidade)return {destino:outrasCondutas(box,res)};
   return {destino:box,aoFinal:primeiro?null:mostrar};
 }
 function exibirLinhasDaFicha(destino,res,achados,texto,w,idade,pedidos){
@@ -8816,13 +8817,16 @@ const PRIMEIRO_ADU = [
   ["influenza gripe", ["Oseltamivir"]],["infarto coronariana iam sca", ["AAS"]], ["choque septico sepse", ["Noradrenalina"]], ["anafilaxia", ["Adrenalina — anafilaxia"]], ["parada cardiaca pcr", ["Adrenalina — PCR"]],
   ["convulsao estado de mal epileptico", ["Diazepam — crise convulsiva"]], ["meningite", ["Ceftriaxona"]], ["tep", ["Enoxaparina"]], ["cetoacidose cad", ["Insulina regular — cetoacidose e estado hiperosmolar"]]];
 /* Com a busca digitada, qual item abre: o de nome ou marca que começa pelo texto; depois, a 1ª escolha do problema digitado; depois, o que tem os termos (ou sinônimos) em início de palavra do nome; por fim, o primeiro da lista. */
+function marcaExata(m,termo){return marcasDe(m).some(b=>limpaBusca(b)===termo);}
 function abrirPrimeiro(q, planos, modo = modoApp) {
   const t = limpaBusca(q);
   if (!t) return planos[0];
   const inicio = (x, p) => (" " + limpaBusca(x)).indexOf(" " + p) >= 0, itens = planos.filter(x => x.m), nome = x => x.m ? x.m.nome : x.id;
   const sin = p => Object.prototype.hasOwnProperty.call(APELIDOS, p) ? APELIDOS[p] : [];
   const linhas = (modo === "ped" ? PROBLEMAS_PED : PRIMEIRO_ADU).filter(p => casaBusca(q, "", p[0], ""));
-  return itens.find(x=>limpaBusca(x.m.nome)===t) || itens.filter(x => limpaBusca(x.m.nome).indexOf(t) === 0 && (/\+/.test(q) || !/ \+ /.test(x.m.nome)))[0] || itens.filter(x => limpaBusca(x.m.nome).indexOf(t) === 0)[0] ||
+  return itens.find(x=>limpaBusca(x.m.nome)===t) ||
+    (modo==="adu"&&itens.find(x=>marcaExata(x.m,t))) ||
+    itens.filter(x => limpaBusca(x.m.nome).indexOf(t) === 0 && (/\+/.test(q) || !/ \+ /.test(x.m.nome)))[0] || itens.filter(x => limpaBusca(x.m.nome).indexOf(t) === 0)[0] ||
     (t.length >= 4 ? itens.filter(x => marcasDe(x.m).some(b => limpaBusca(b).indexOf(t) === 0))[0] : null) ||
     linhas.reduce((a, p) => a || p[1].map(n => planos.filter(x => nome(x) === n)[0]).filter(Boolean)[0], null) ||
     itens.filter(x => t.split(" ").filter(p => LIGACAO.indexOf(p) < 0).every(p => inicio(x.m.nome, p) || sin(p).some(y => inicio(x.m.nome, y))))[0] || planos[0];
@@ -9400,15 +9404,22 @@ function roteiroClinico(t) {
 /* Só uma apresentação indicada explicitamente na busca pode orientar a abertura do
    cartão. A escolha da receita continua separada, inclusive em retornos à busca. */
 const apresentacoesPorTermo=new Map();
-for(const m of ADULTO)m.aps?.forEach((ap,k)=>{
-  for(const nome of ap.termosAp||[])apresentacoesPorTermo.set(limpaBusca(nome),{m,k});
-});
+for(const m of ADULTO){
+  if(m.nomeSal)apresentacoesPorTermo.set(limpaBusca(m.nomeSal),{m,k:null});
+  m.aps?.forEach((ap,k)=>{
+    for(const nome of ap.termosAp||[]){
+      apresentacoesPorTermo.set(limpaBusca(nome),{m,k});
+      if(m.nomeSal&&nome.startsWith(m.nome))
+        apresentacoesPorTermo.set(limpaBusca(m.nomeSal+nome.slice(m.nome.length)),{m,k});
+    }
+  });
+}
 function apresentacaoSolicitada(q){
-  return apresentacoesPorTermo.get(limpaBusca(q).replace(/(\d)\s*mg$/,"$1"));
+  return apresentacoesPorTermo.get(limpaBusca(q).replace(/(\d)\s*mg(?=(?: sr)?$)/,"$1"));
 }
 function correspondeMedicamento(q,m,modo) {
   const pedido=modo==="adu"&&apresentacaoSolicitada(q);
-  if(pedido?.m===m)return !filtroFarmacia||!!registroFarmacia(m,pedido.k);
+  if(pedido?.m===m)return pedido.k==null?permitidoFarmacia(m):!filtroFarmacia||!!registroFarmacia(m,pedido.k);
   const tema=temaClinico(q,modo);
   if(tema?.itens.length) return tema.itens.includes(m.nome);
   return casaBusca(q,m.nome,textoItem(m),marcasDe(m).join(" "));
@@ -14019,13 +14030,16 @@ function concluirBuscaPendente(registrarPasso=true) {
 /* A busca vale para todas as classes: ao digitar, a classe aberta dá lugar a "Todos". */
 $("busca").addEventListener("input", () => {
   cancelarBuscaPendente();
-  esperaBusca = setTimeout(aplicarBusca,150);
+  // Ao refinar a busca ou sair de uma lista, retire as ações anteriores no mesmo evento.
+  // Na tela inicial, que só tem atalhos, agrupe as teclas antes de registrar a navegação.
+  if(modoApp==="adu"&&(temBusca||$("rol")))aplicarBusca();
+  else esperaBusca = setTimeout(aplicarBusca,150);
 });
 function aplicarBusca(registrarPasso=true) {
   esperaBusca = null;
   const muda = () => { if ($("busca").value.trim() && catAtual !== "Todos") { catAtual = "Todos"; montarChips(); medirCabecalho(); }
     const pedido=modoApp==="adu"&&apresentacaoSolicitada($("busca").value);
-    if(pedido&&limpaBusca($("busca").value).length>=4&&(!filtroFarmacia||registroFarmacia(pedido.m,pedido.k)))
+    if(pedido?.k!=null&&limpaBusca($("busca").value).length>=4&&(!filtroFarmacia||registroFarmacia(pedido.m,pedido.k)))
       definirAp(chave(pedido.m),pedido.k);
     recomecarLista();render();
   };
@@ -14099,6 +14113,17 @@ gravaNav(estadoNav());
             <p>As ações variam conforme o cartão e o contexto. Alguns itens só admitem consulta. Se houver um bloqueio, leia a justificativa e confira os dados do caso.</p>
           </details>
           <details>
+            <summary>Como escolher o esquema em Adulto?</summary>
+            <p>Confira a apresentação e a prévia do texto. Quando houver opções, toque na linha desejada. Se houver uma caixa de confirmação, verifique o critério indicado. Para incluir o item, toque em <b>+ Receita</b> ou <b>+ Conduta</b>.</p>
+            <p>Se a lista for longa, use <b>Ver opções de conduta</b>. Para calcular a vazão, use <b>Informar dose da infusão</b> e confira o preparo antes de incluir a linha.</p>
+            <p>Na <b>Ficha</b>, toque no nome do medicamento para consultar o cartão sem acrescentar nada ao plano. Uma busca pelo nome completo pode mostrar também <b>Outros resultados na unidade</b>. Confira o nome de cada medicamento antes de selecionar uma linha.</p>
+          </details>
+          <details>
+            <summary>Onde encontro a clomipramina?</summary>
+            <p>Em <b>Adulto</b>, busque <b>clomipramina</b> ou abra <b>Psiquiatria</b>. Confira se o produto é de 10 ou 25 mg (revestido) ou de 75 mg (liberação prolongada, Anafranil SR). Digite a idade e confira o esquema já orientado e os alertas antes de usar <b>+ Receita</b>.</p>
+            <p>O cartão não faz titulação automática. A checagem entre itens da receita é parcial. Revise também os medicamentos em uso e as trocas recentes.</p>
+          </details>
+          <details>
             <summary>Quando os medicamentos saem na mesma receita?</summary>
             <p>Use <b>+ Receita</b> em cada cartão. O aplicativo reúne os itens compatíveis e numera os medicamentos por via de uso. Por exemplo, se você selecionar tramadol oral em cápsula de 50 mg, dipirona e ibuprofeno, verá os três no mesmo texto, identificado na tela como <b>Controle especial</b>.</p>
             <p>Um antimicrobiano sujeito a retenção pode acompanhar os itens comuns. Se houver também controle especial, o aplicativo separa os dois documentos. Cada <b>Notificação B</b> fica em uma parte própria.</p>
@@ -14128,7 +14153,7 @@ gravaNav(estadoNav());
           </details>
           <details>
             <summary>Como o catálogo foi revisado? Onde estão as fontes?</summary>
-            <p>Os 510 cartões de medicamentos passaram por revisão documental assistida por IA, com consulta a bulas e diretrizes. A cobertura e as limitações variam entre cartões. A revisão não equivale à validação clínica independente.</p>
+            <p>O catálogo tem 511 cartões. A revisão documental assistida por IA abrangeu 510 cartões em 23/12/2026 e a clomipramina em 24/12/2026, com consulta a bulas e diretrizes. A cobertura e as limitações variam entre cartões. A revisão não equivale à validação clínica independente.</p>
             <p>Abra <b>Fontes e critérios da dose</b> no cartão para conferir referências, divergências e restrições. O registro de revisões descreve alterações e pendências por versão.</p>
           </details>
           <details>

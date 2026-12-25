@@ -530,6 +530,93 @@ teste("ficha","noradrenalina sem substituição por adrenalina, com preparo e do
   ok(await p.evaluate(()=>ficha.planos.length===1&&ficha.planos[0].ap===1&&ficha.planos[0].id==="A:Noradrenalina"),"linha errada");
 });
 
-
-
+teste("versao","catálogo, revisão por cartão e arquivo offline concordam",390,async p=>{
+  const v=await p.getAttribute('meta[name="version"]',"content");
+  ok(/^\d{4}\.\d{2}\.\d{2}-r\d+$/.test(v)&&v>"2026.12.24-r1","versão anterior");
+  const rodape=await p.textContent("footer"),offline=await p.textContent("#avisoOffline");
+  const n=await p.evaluate(()=>[ADULTO.length,MEDS.length]);
+  assert.deepEqual(n,[359,152]);
+  ok(rodape.includes((n[0]+n[1])+" cartões")&&rodape.includes(v),"resumo do catálogo");
+  ok(/24\/12\/2026/.test(rodape)&&/24\/12\/2026/.test(await p.textContent("h1 small")),"data do catálogo");
+  ok((await p.getAttribute("#baixarOffline","download")).includes(v)&&offline.includes(v)&&offline.includes("24/12/2026"),"versão da cópia local");
+  for(const [nome,data] of [["Clomipramina","24/12/2026"],["Ciclobenzaprina","23/12/2026"]]){
+    await abrir(p,nome);
+    ok((await p.textContent("#det .referenciaDados")).includes("Revisão documental · "+data),"data de "+nome);
+  }
+});
+teste("versao","a apresentação longa não alarga o cartão no limite do layout de computador",980,async p=>{
+  await abrir(p,"Ciprofloxacino otológico",0,70,80);
+  for(const largura of [980,1024]){
+    await p.setViewportSize({width:largura,height:800});
+    const r=await p.evaluate(()=>{
+      const s=document.querySelector("#det .campoInteiro select"),v=s.nextElementSibling;
+      return [document.documentElement.scrollWidth,innerWidth,v.textContent===s.selectedOptions[0].textContent,
+        v.scrollWidth<=v.clientWidth+1&&v.scrollHeight<=v.clientHeight+1];
+    });
+    ok(r[0]<=r[1]+1&&r[2]&&r[3],"nome cortado ou página alargada "+r);
+  }
+  await p.selectOption("#det .campoInteiro select","1");
+  ok(await p.locator("#det .campoInteiro select").evaluate(s=>s.nextElementSibling.textContent===s.selectedOptions[0].textContent),"troca da apresentação");
+});
+for(const largura of [390,1366])teste("busca","uma nova busca retira imediatamente as ações do cartão anterior",largura,async p=>{
+  await abrir(p,"Cefuroxima",0,70,40);
+  const r=await p.evaluate(()=>{
+    const digitar=t=>{$("busca").value=t;$("busca").dispatchEvent(new Event("input",{bubbles:true}));};
+    const botao=()=>[...document.querySelectorAll("#det .acoes2 button")].find(x=>x.textContent==="+ Receita");
+    const anterior=botao();
+    digitar("simeticona");
+    const imediato=[!anterior.isConnected,$("det")?.querySelector("h3")?.textContent];
+    botao()?.click();
+    digitar("Anafranil SR");
+    const novo=botao(),sr=novo?.disabled&&document.querySelector("#det .campoInteiro select")?.value==="2";
+    digitar("qwertyasdfgfdiop");
+    return {imediato,txt:$("rxTexto").value,sr,vazio:!novo?.isConnected&&!botao()};
+  });
+  ok(r.imediato[0]&&/Simeticona/.test(r.imediato[1]),"botão desatualizado "+r.imediato);
+  ok(/simeticona/i.test(r.txt)&&!/cefuroxima|clomipramina/i.test(r.txt),"inclusão incorreta "+r.txt.slice(0,60));
+  ok(r.sr&&r.vazio,"ação antiga, liberação ou força incorreta");
+  await p.fill("#busca","");await p.locator("#busca").pressSequentially("clomipramina 25 mg");
+  ok(await p.inputValue('#det [aria-label="Apresentação de Clomipramina"]')==="1"&&await rx(p).isDisabled(),"digitação progressiva da apresentação");
+  await p.click("#modoFicha");await p.fill("#f-busca-med","cefuroxima");
+  ok(await p.getAttribute("#f-res a","data-id")==="A:Cefuroxima","resultado trocado ao mudar de aba");
+});
+teste("busca","todos os nomes e marcas de Adulto, inclusive marcas de mais de uma via",390,async p=>{
+  await p.fill("#idade","40");await p.fill("#peso","70");
+  const r=await p.evaluate(()=>{
+    const origens=new Map(),erros=[];
+    for(const m of ADULTO)for(const nome of [m.nome,...marcasDe(m)]){
+      if(!origens.has(nome))origens.set(nome,new Set());
+      origens.get(nome).add(chave(m));
+    }
+    const antes=contaSel();
+    for(const [nome,alvos] of origens){
+      $("busca").value=nome;$("busca").dispatchEvent(new Event("input",{bubbles:true}));
+      concluirBuscaPendente(); // O primeiro termo começa na tela de categorias.
+      const itens=[...document.querySelectorAll("#rol .it")].map(e=>e.dataset.id);
+      if(!alvos.has(itens[0])||[...alvos].some(id=>!itens.includes(id))||($("det")?.querySelector("h3")&&!alvos.has(selItem.adu)))
+        erros.push("Adulto "+nome+" · "+itens[0]);
+    }
+    trocarModo("ficha");
+    for(const [nome,alvos] of origens){
+      $("f-busca-med").value=nome;resultadosPS();
+      const itens=[...document.querySelectorAll("#f-res a[data-id]")].filter(a=>!a.closest("details:not([open])")).map(e=>e.dataset.id);
+      if(!alvos.has(itens[0])||[...alvos].some(id=>!itens.includes(id)))erros.push("Ficha "+nome+" · "+itens.join(", "));
+    }
+    return {total:origens.size,erros,semInclusao:contaSel()===antes&&!ficha.cd};
+  });
+  ok(r.total>=880&&r.semInclusao&&!r.erros.length,r.total+" buscas · "+r.erros.join(" | ").slice(0,490));
+});
+teste("busca","nome do sal e posições de SR levam à apresentação correta",390,async p=>{
+  await p.fill("#idade","38");
+  for(const [termo,k] of [["Clomipramina SR 75 mg",2],["Cloridrato de clomipramina 25 mg",1],
+    ["Clomipramina 75mg SR",2],["Cloridrato de clomipramina",2],["Clo 10mg",0],["Anafranil 75 mg SR",2]]){
+    await p.fill("#busca",termo);
+    const campo=p.locator('#det [aria-label="Apresentação de Clomipramina"]');
+    await campo.waitFor();
+    ok(await campo.isVisible()&&await campo.inputValue()===String(k)&&await rx(p).isDisabled(),termo);
+  }
+  await p.click("#modoFicha");await p.fill("#f-busca-med","cloridrato de clomipramina 75 mg SR");
+  const a=p.locator("#f-res a.consultaAdu").first();
+  ok(await a.isVisible()&&await a.getAttribute("data-ap")==="2"&&!await p.evaluate(()=>contaSel()),"sal na Ficha");
+});
 executar().catch(e=>{console.error(e.message);process.exitCode=1;});

@@ -4186,6 +4186,7 @@ async function testeLote7(browser) {
   checa("sulfametoxazol + trimetoprima: o tempo incerto impede gerar linha", !/SULFAMETOXAZOL/.test(await page.evaluate(()=>ficha.cd)));
   await page.fill("#busca", "invanz"); await page.waitForTimeout(250);
   c = await item(page, /^Ertapenem/);
+  await c.locator(".maisPS summary").click(); // Conferir a alternativa IM e a linha IV na lista completa.
   t = await c.innerText();
   checa("ertapenem na tela: achado pela marca, com as duas linhas (IV e IM), ajuste renal e sem botão de receita", (await c.locator(".marcas").innerText()) === "Nomes comerciais: Invanz (confira forma e concentração)." && /ERTAPENEM 1 G \(HALLER, 1 FR COM 10 ML.+RETIRAR 10 ML.+50 ML.+EV EM PELO MENOS 30 MIN A CADA 24 H/.test(t) && /3,2 ML DE LIDOCAÍNA 1% SEM VASOCONSTRITOR\) IM PROFUNDA, NUNCA IV/.test(t) && /500 mg 1 vez ao dia/.test(t) && (await c.locator(".bloco button", { hasText: "+ Receita" }).count()) === 0, t.slice(0, 700));
   await page.fill("#busca", "moxifloxacino"); await page.waitForTimeout(250);
@@ -6390,7 +6391,7 @@ async function testeIdentidade(browser) {
         if (v.children.length > 3 || v.children[0] !== n || v.children[1] !== u || !/^\s[^\d(]+$/.test(u.textContent) || u.textContent.length > 15 || !/^\d(?:[\d.,]*\d)?(?:(?:\s*[–-]\s*|\s+a\s+)\d(?:[\d.,]*\d)?)?$/.test(n.textContent) || (o && (o.className !== "ob" || !/^\s+\([^()\d]*\)$/.test(o.textContent)))) fora.push(m.nome + ": valor mal partido (" + v.textContent + ")"); });
       if (a.textContent !== b.textContent || b.querySelector(".num") || b.querySelector(".kq")) fora.push(m.nome + " " + pw[0] + " kg"); })); });
     limparPaciente(); trocarModo("ped"); return { fora: fora, partidos: partidos, vistos: vistos }; });
-  checa("identidade: o texto de todos os cartões é igual com e sem a divisão do valor e do rótulo (" + dif.vistos + " cartões, " + dif.partidos + " valores partidos)", dif.fora.length === 0 && dif.vistos === 4080 && dif.partidos > 1000, dif.fora.slice(0, 5).join("; ") + " " + dif.vistos + "/" + dif.partidos);
+  checa("identidade: o texto de todos os cartões é igual com e sem a divisão do valor e do rótulo (" + dif.vistos + " cartões, " + dif.partidos + " valores partidos)", dif.fora.length === 0 && dif.vistos === 511 * 8 && dif.partidos > 1000, dif.fora.slice(0, 5).join("; ") + " " + dif.vistos + "/" + dif.partidos);
 
   /* Maiúsculas por CSS só em texto da interface. Dose, unidade e sigla (mcg, mL, mEq, qSOFA, ClCr, fator Xa) ficam como foram escritas:
      o rótulo sobe a caixa só quando é feito de palavras comuns, e só até o parêntese. */
@@ -6417,7 +6418,7 @@ async function testeIdentidade(browser) {
     const regras = {}; const anda = rs => [].forEach.call(rs, r => { if (r.style && r.style.textTransform) r.selectorText.split(/\s*,\s*/).forEach(q => { regras[q + " = " + r.style.textTransform] = 1; }); if (r.cssRules) anda(r.cssRules); });
     [].forEach.call(document.styleSheets, f => { if (!f.ownerNode || f.ownerNode.id !== "__caixa") anda(f.cssRules); });
     return { fora: Object.keys(fora).map(k => k + " [" + fora[k] + "]"), vistos: vistos, kq: kq, sobe: sobe, grande: Object.keys(grande), regras: Object.keys(regras).filter(r => !/= none$/.test(r)).sort() }; });
-  checa("identidade: nenhuma dose, unidade ou sigla de caixa mista aparece em maiúsculas, em nenhum cartão, escala ou tela (" + cx.vistos + " cartões)", cx.fora.length === 0 && cx.vistos === 2550 && cx.kq > 100 && cx.sobe > 5000, cx.fora.length + " textos: " + cx.fora.slice(0, 8).join("; "));
+  checa("identidade: nenhuma dose, unidade ou sigla de caixa mista aparece em maiúsculas, em nenhum cartão, escala ou tela (" + cx.vistos + " cartões)", cx.fora.length === 0 && cx.vistos === 511 * 5 && cx.kq > 100 && cx.sobe > 5000, cx.fora.length + " textos: " + cx.fora.slice(0, 8).join("; "));
   checa("identidade: a linha principal só é gigante quando é número + unidade; texto longo vai em letra menor, em qualquer linha; nenhuma caixa de dose vazia", cx.grande.length === 0, cx.grande.length + ": " + cx.grande.slice(0, 5).join("; "));
   const CAIXA = ["h1", "h2", ".field label", "#rotModo", ".modo .btn", ".modo .btn:first-child", ".modo .btn:last-child", "#novoPac", "#novoM", "#temaM", "#grupos .btn", ".capa .nome", ".casa h2", ".via", ".it .mk",
     ".line.fx .k", ".dose-cx .line .k", ".dose-cx .line.fx .k", ".bloco .rot", ".cuid .rot", ".card .btn.acao", "#painel h2", "#painel .acoes .btn", "#abrirRx", "#rxExtras .btn", ".rxTit", ".escNivel", ".escAcoes .btn", ".ftopo .btn", ".prompt .btn", ".migalha .btn",
