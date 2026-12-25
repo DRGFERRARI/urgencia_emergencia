@@ -22,8 +22,8 @@
   },
   "Macrogol 3350": {
    "ind": "Constipação intestinal funcional; preparo intestinal para exames e cirurgias.",
-   "obs": "Laxante osmótico: retém água nas fezes e não irrita o intestino. Tomar logo depois de dissolver. Contraindicado na obstrução ou perfuração do trato digestivo, na doença inflamatória intestinal grave em atividade, na colite tóxica e na dor abdominal sem causa definida. Em excesso causa diarreia, que cede ao suspender. Cada envelope tem 0,19 g de sódio. As receitas são para constipação, não para preparo de exame. O esquema de preparo exige avaliação clínica, vigilância e orientação do serviço quanto a jejum, hidratação e horário.",
-   "fonte": "Libbs, Muvinlax 14 g, bula profissional.",
+   "obs": "O preparo indicado vale apenas para o envelope de 14 g desta formulação. O registro do Muvinlax de 7 g foi cancelado. Cada envelope de 14 g contém 194 mg de sódio e 24 mg de potássio. Evitar a tomada simultânea de outros medicamentos. Contraindicado em obstrução ou perfuração digestiva, doença inflamatória intestinal grave em atividade, colite tóxica ou dor abdominal sem causa definida. Doses excessivas podem causar diarreia. As receitas são para constipação. O preparo de exame exige avaliação do risco de aspiração e de distúrbios eletrolíticos, supervisão e orientação do serviço quanto a jejum, hidratação e horário.",
+   "fonte": "Libbs, Muvinlax 14 g, bula profissional MLAX V.10-25. Anvisa, RE 3.416 e 3.421/2026.",
    "nv": "",
    "apresPai": "Pó para solução oral com eletrólitos: envelope de 14 g (13,125 g de macrogol 3350)",
    "kg": false,
@@ -100,8 +100,8 @@
   "Macrogol 3350": {
    "ind": "",
    "obs": "Constipação funcional. A indicação da bula começa aos 7 anos. Dissolver cada envelope de 14 g em 125 mL de água e beber logo após misturar. O efeito pode demorar 1–2 dias. Evitar uso simultâneo com outros medicamentos. Cada envelope contém 194 mg de sódio e 24 mg de potássio. Conferir restrições e risco de aspiração. Não usar em obstrução ou perfuração digestiva, doença inflamatória intestinal ativa grave, colite tóxica ou dor abdominal sem causa definida. Em manutenção a SBP cita 0,2–0,8 g/kg/dia e a diretriz internacional de 2026, 0,4–0,8 g/kg/dia. O modelo exige que 1 ou 2 envelopes inteiros por dia atendam a ambas. No limite entre 1 e 2 envelopes, a dose diária dobra. Ajustar com pediatria conforme a resposta, sem aumentar só por mudança no peso. Para desimpactação, a SBP cita 1–1,5 g/kg/dia de PEG por 3 dias ou até esvaziar. A referência internacional limita a 6 dias. Confirmar fecaloma e supervisionar, sem converter automaticamente em envelopes. Não usar preparo de cólon de adulto.",
-   "fonte": "Libbs, Muvinlax MLAX V.10-25. SBP e diretriz ESPGHAN/NASPGHAN de 2026. CMED, Portaria 11/2026.",
-   "nv": "A bula de 14 g não informa o preparo de 7 g. A CMED identifica o envelope menor, mas a listagem não estabelece como diluir ou administrar. Não substituir nem fracionar por conta própria.",
+   "fonte": "Libbs, Muvinlax MLAX V.10-25. Anvisa, RE 3.416 e 3.421/2026. SBP e ESPGHAN/NASPGHAN 2026.",
+   "nv": "Muvinlax de 7 g teve o registro cancelado. Use apenas o envelope de 14 g desta formulação. Não substitua nem fracione.",
    "apresPai": "Muvinlax com eletrólitos, envelope de 14 g contendo 13,125 g de macrogol 3350",
    "kg": true,
    "marcas": "Muvinlax",

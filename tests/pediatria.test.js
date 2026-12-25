@@ -711,4 +711,57 @@ teste("revisao","resumo da lista não destaca outra indicação quando o cartão
     ok(await p.locator("#det .calc .line").count()>1,"perdeu orientações alternativas");
   }
 });
+for(const largura of [320,1366]){
+  teste("pendencias25","cetoprofeno sem dose de outra idade ou pedido inútil de peso",largura,async p=>{
+    const nome="Cetoprofeno gotas";
+    await abrir(p,nome,0,null,144);
+    const checar=async()=>{
+      const t=await p.innerText("#det");
+      ok(/12 a 17 anos/.test(t)&&/bula/i.test(t)&&!/Informe o peso|Conferir a alternativa|\b(?:25|50) gotas/.test(t),"texto no adolescente "+t.slice(0,285));
+      ok(!await p.locator("#det .previaRx,#det .pslinha,#det .dadosPed").count()&&await rx(p).isDisabled(),"ação indevida");
+    };
+    await checar();
+    await p.fill("#peso","24,99");await p.fill("#idade","143");
+    const aviso=p.locator("#det .medidaOral");
+    ok(!/\bou 1 mg\/kg\b/.test(await aviso.innerText())&&await rx(p).isDisabled(),"alerta arredondado para o limite");
+    await aviso.locator("input").check();await rx(p).click();
+    await p.fill("#idade","144");
+    const bloqueio=await p.evaluate(()=>[motivoReceita(MEDS[70],true,24.99,144,MEDS[70].nome),
+      !!medidasConfirmadas[MEDS[70].nome],partesReceita(24.99,144).map(x=>x.texto).join(" ")]);
+    ok(bloqueio[0].includes("12 a 17")&&!bloqueio[1]&&!/Dar 25 gotas/.test(bloqueio[2]),"receita antiga liberada");
+    await p.fill("#idade","143");
+    ok(!await aviso.locator("input").isChecked()&&!await p.locator("#det .previaRx").count(),"confirmação antiga reaproveitada");
+    await novo(p);await abrir(p,nome,0,45,215);await checar();
+    ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),"rolagem horizontal");
+  });
+  teste("pendencias25","macrogol de 7 g sem conversão na busca e na Ficha",largura,async p=>{
+    await abrir(p,"Macrogol 3350",0,28,110);
+    for(const q of ["Muvinlax 7","Muvinlax 7g","macrogol 3350 7 g","macrogol 6,562 g","PEG 3350 7 g","Muvinlax 7 gramas"]){
+      await p.fill("#busca",q);
+      const t=await p.innerText("#lista");
+      ok(/registro cancelado/i.test(t)&&!/125 mL|62[.,]5|Informe o peso/.test(t)&&!await p.locator("#rol .it,#det .med").count(),q+" "+t.slice(0,70));
+    }
+    for(const q of ["Muvinlax 17 g","macrogol 0,7 g","Muvinlax 7 dias","PEG 4000 7 g"]){
+      await p.fill("#busca",q);ok(!/registro cancelado/i.test(await p.innerText("#lista")),"falso positivo "+q);
+    }
+    for(const q of ["PEG 4000","macrogol 3350 sem eletrólitos 7 g","PEG sem sais 14g","PEG 3350 7 g/kg","macrogol 7 g/dia"]){
+      await p.fill("#busca",q);
+      const t=await p.innerText("#lista");
+      ok(!/registro cancelado|Só na aba/i.test(t)&&!await p.locator("#rol .it,#det .med").count(),"formulação ou dose confundida com envelope "+q);
+    }
+    for(const q of ["PEG 3350 14g","Muvinlax14g","Muvinlax 14 g","PEG 3350 com eletrólitos 14 g","Muvinlax sachê de 14 g","Muvinlax 14 gramas"]){
+      await p.fill("#busca",q);
+      ok(await p.locator("#rol .it[data-ap]").count()===1&&/14 g/.test(await p.innerText("#rol")),q+" forma incorreta");
+    }
+    await p.locator("#rol .it[data-ap]").click();
+    ok(/14 g .*125 mL/.test(await p.innerText("#det"))&&await rx(p).isDisabled(),"perdeu o envelope válido ou a confirmação");
+    await p.click("#modoFicha");await p.fill("#f-busca-med","Muvinlax 7 g");
+    ok(/registro cancelado/i.test(await p.innerText("#f-res"))&&!await p.locator("#f-res a.consultaPed,#f-res button").count(),"troca pela Ficha");
+    await p.fill("#f-busca-med","PEG 3350 sem eletrólitos 7g");
+    ok(!/registro cancelado/i.test(await p.innerText("#f-res"))&&!await p.locator("#f-res a,#f-res button").count(),"outra formulação na Ficha");
+    await p.fill("#f-busca-med","Muvinlax 14 g");
+    ok(await p.locator("#f-res a.consultaPed").count()===1,"14 g na Ficha");
+  });
+}
+
 executar().catch(e=>{console.error(e.message);process.exitCode=1;});

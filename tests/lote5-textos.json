@@ -14,9 +14,9 @@
  "ped": {
   "Cetoprofeno gotas": {
    "ind": "",
-   "obs": "Profenid Gotas, 20 gotas/mL. De 1 a 6 anos, 1 gota/kg. Há diferença com o quadro geral de dor da SBP, que descreve 0,5–1 mg/kg a cada 8 h após 6 meses. Para estas gotas, respeitar a faixa da bula. Com peso fracionário, o modelo usa gotas inteiras sem ultrapassar 1 mg/kg. De 7 a 11 anos, 25 gotas por dose. Intervalo de 6 a 8 h. A bula não explicita dose para 12–17 anos, não aplicar a dose adulta automaticamente. Diluir em água filtrada. Evitar em desidratação, disfunção renal, risco de sangramento ou alergia a AINE. Contraindicado na suspeita de dengue. Para febre comum, a SBP lista paracetamol, dipirona e ibuprofeno. Pelo critério de segurança para doses pediátricas por peso, o modelo não extrapola a tomada usual do adulto de 50 gotas. No intervalo de 8 h do modelo, são no máximo 3 tomadas em 24 h. Se a dose fixa de 25 gotas superar 1 mg/kg entre 7 e 11 anos, conferir peso e indicação antes de prescrever. Não extrapolar o máximo diário de adulto para crianças.",
-   "fonte": "Profenid Gotas, Cetofenid e genéricos Eurofarma e Medley, 20 mg/mL. SBP, dor 2024 e febre 2025. Pediatric Pharmacy Association, 2024.",
-   "nv": "As quatro bulas de gotas não definem esquema próprio de 12 a 17 anos. A dose geral de analgesia da SBP não resolve a passagem para a dose de adulto destas marcas.",
+   "obs": "De 1 a 6 anos, 1 gota/kg. Com peso fracionário, o modelo usa gotas inteiras sem ultrapassar 1 mg/kg e não calcula acima de 50 kg nessa faixa. De 7 a 11 anos, a bula indica 25 gotas por dose. Abaixo de 25 kg, essa dose supera 1 mg/kg. Confira o peso e a indicação antes de prescrever. As bulas indicam intervalos de 6 ou 8 horas. A receita usa 8 horas, com até 3 tomadas em 24 horas. Diluir em água filtrada. Não aplicar a dose adulta de 50 gotas à criança ou ao adolescente. Contraindicado na suspeita de dengue. Evitar em desidratação, disfunção renal, risco de sangramento ou alergia a AINE. Não associar outro anti-inflamatório. Para febre comum, a SBP lista paracetamol, dipirona e ibuprofeno.",
+   "fonte": "Bulário da Anvisa, cinco bulas profissionais de gotas 20 mg/mL. SBP, dor 2024 e febre 2025. Pediatric Pharmacy Association, 2024.",
+   "nv": "Confira se o gotejador fornece 1 mg por gota. Não use a dose de outra formulação.",
    "apresPai": "Solução oral 20 mg/mL (20 gotas/mL; 1 gota = 1 mg)",
    "kg": false,
    "marcas": "Profenid | Cetofenid",

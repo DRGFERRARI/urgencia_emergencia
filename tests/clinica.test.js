@@ -120,6 +120,49 @@ grupo("catalogo",()=>{
   verificar(aps===736&&codigos.size===511&&refs===20&&semSaida===34&&confirmacao===196&&esquemaUnico===1,"cobertura",[aps,codigos.size,refs,confirmacao,esquemaUnico]);
   resultadoClinico.totais={cartoes:codigos.size,aps,urls:fontes.size,semSaida,confirmacao,esquemaUnico};
 });
+grupo("pendencias25",()=>{
+  for(const [cod,estado,provas] of [
+    ["A043","delimitado",["3.009","101510116","250.000","reperfusão"]],
+    ["P071","pendente",["1142433269","0800847245","1372092251","1374877255","0630839263","12 a 17"]],
+    ["P125","corrigido",["3.421","3.416","1003301310076","125 mL"]],
+    ["A133",null,["3.421","3.416","1003301310076","125 mL"]]
+  ]){
+    const m=apresentacao(cod),r=referenciaDados(m,chave(m));
+    verificar(r.textContent.includes("25/12/2026")&&provas.every(t=>r.textContent.includes(t)),cod+" evidência e data");
+    if(estado)verificar(CONFERENCIA_CLINICA[cod][0]===estado,cod+" desfecho");
+  }
+  casoClinico("adu",70,500);
+  const adulto=apresentacao("A133");
+  for(const [,texto] of adulto.rx.opc){
+    verificar(/1 envelope de 14 g em 125 mL/.test(texto)&&/outros medicamentos/.test(texto)&&!/meio copo|8 envelopes|62[.,]5/.test(texto),"A133 preparo inequívoco",texto);
+  }
+  const st=apresentacao("A043");
+  verificar(st.somenteReferencia&&!st.fx&&!temPS(st)&&!st.rx&&!st.inf&&
+    /registro.*cancelado/i.test(st.somenteReferencia)&&/reperfusão/i.test(st.somenteReferencia),"A043 decisão de referência");
+  for(const termo of ["Streptase","Ductoquinase","estreptoquinase","estreptoquinase 250.000 UI"]){
+    const a=buscaAdultoNaFicha(termo);
+    verificar(a.length===1&&a[0].nome===st.nome&&!buscarPS(termo,70,a).length,termo+" sem ordem automática");
+  }
+  casoClinico("ped",37,145);
+  const c=apresentacao("P071");
+  for(const i of [144,...Array.from({length:71},(_,k)=>145+k),215.99]){
+    for(const w of [null,15,25,48,50,70,150]){
+      const t=calcular(c,w,i).linhas.flat().join(" ");
+      verificar(/12 a 17 anos/.test(t)&&!/(\d+ gotas|\d+ mg\b)/.test(t)&&!linhasPSped(c,w,i).length&&
+        /12 a 17 anos/.test(motivoReceita(c,true,w,i,c.nome))&&itemReceita(c,w,i).texto.startsWith("["),"P071 sem extrapolação",[w,i]);
+    }
+  }
+  for(const w of [22,24.88,24.9,24.99,25,25.01]){
+    const pend=medidaFracionada(c,w,84);
+    verificar(w>=25?!pend:!!pend&&!/\bou 1 mg\/kg\b/.test(pend.rotulo)&&/1 mg\/kg/.test(pend.rotulo),"P071 arredondamento do alerta",w);
+  }
+  for(const [w,i,g] of [[12,11.99,0],[12,12,12],[24.99,83.99,24],[24.99,84,25],[29,143.99,25],[29,144,0]]){
+    const t=itemReceita(c,w,i).texto;
+    verificar(g?t.startsWith("Dar "+g+" gotas")&&t.includes("água filtrada")&&t.includes("3 tomadas em 24 horas"):t.startsWith("["),"P071 transições",[w,i]);
+  }
+  verificar(!/12 a 17 anos/.test(restricaoPaciente(c,true,63,216)),"P071 fora da pediatria");
+});
+
 grupo("cad",()=>{
   let inicios=0,emCurso=0,bloqueadas=0;
   for(const peso of [3,4.9,5,5.1,10,14.2,20,40,60,99,130,150]){

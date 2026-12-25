@@ -1,5 +1,15 @@
 # Dose e Conduta · 25 de dezembro de 2026
 
+**Versão 2026.12.25-r3** · [Revisão das três pendências e fontes oficiais](docs/revisao-pendencias-2026-12-25.md)
+
+### Estreptoquinase, cetoprofeno em gotas e macrogol
+
+- **A043** permanece como referência histórica. A Anvisa cancelou o registro de Streptase. O cartão orienta acionar a rede de reperfusão de imediato e não gera preparo ou prescrição. As buscas por Streptase e Ductoquinase levam à referência.
+- **P071** continua sem dose automática dos 12 aos 17 anos. As cinco bulas profissionais não esclarecem essa transição. O cartão explica o motivo sem pedir um peso que não liberaria o cálculo. Abaixo de 25 kg, a conferência da dose fixa dos 7 aos 11 anos exibe com mais precisão o valor em mg/kg. A receita de 8 em 8 horas explicita o limite de três tomadas em 24 horas e a diluição em água filtrada.
+- **P125 e A133** distinguem o Muvinlax de 7 g, cujo registro foi cancelado, do envelope de 14 g. A busca e a Ficha sinalizam o cancelamento sem oferecer troca automática. O esquema de constipação usa somente o envelope de 14 g com 13,125 g de macrogol em 125 mL de água. A receita de Adulto explicita esse volume e orienta evitar a tomada simultânea de outros medicamentos. A busca distingue o PEG 4000 e as formulações sem eletrólitos.
+
+O catálogo mantém 511 cartões e 736 apresentações. Houve revisão dirigida dessas três questões, com atualização da mesma formulação em Adulto. Permanecem as limitações da revisão documental assistida por IA e a necessidade de validação clínica independente.
+
 **Versão 2026.12.25-r2** · [Guia rápido em PDF](https://doseeconduta.com.br/guia-rapido.pdf) · [Imagem para WhatsApp](https://doseeconduta.com.br/guia-whatsapp.png) · [Tutorial](https://doseeconduta.com.br/#tutorial)
 
 ### Ficha e guia rápido para o plantão
