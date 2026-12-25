@@ -171,8 +171,8 @@ async function testeMarcar(browser) {
   await page.click("#modoAdu");
   await page.fill("#busca", "tramadol"); await page.waitForTimeout(300);
   const card = (await item(page, /^Tramadol(?! oral)/));
-  checa("cartão tem seletor de linha e botão", (await card.locator("select.ps option").count()) === 2 && (await card.locator(".btn", { hasText: "+ Conduta" }).count()) === 1);
-  await card.locator("select.ps").selectOption("1");
+  checa("cartão tem seletor de linha e botão", (await card.locator(".opcoesPS input[type=radio]").count()) === 2 && (await card.locator(".btn", { hasText: "+ Conduta" }).count()) === 1);
+  await card.locator(".opcoesPS input").nth(1).check();
   await card.locator(".btn", { hasText: "+ Conduta" }).click();
   const cd2 = await page.evaluate(() => ({ cd: ficha.cd, classe: document.body.className, aba: document.getElementById("modoFicha").textContent }));
   checa("botão do cartão acrescenta a linha escolhida", /\nTRAMADOL 100 MG \(2 ML DE 50 MG\/ML\) EM SF 0,9% ATÉ 100 ML FINAIS EV EM 30 MIN$/.test(cd2.cd), JSON.stringify(cd2.cd));
@@ -409,7 +409,9 @@ async function testeRevisaoFinal(browser) {
   await page.fill("#busca", "sulfato de magnésio"); await page.waitForTimeout(300);
   const mg = await cartao(/^Sulfato de magnésio/);
   const p0 = await mg.locator(".pslinha").innerText();
-  await mg.locator("select.ps").selectOption("3");
+  await mg.locator(".maisPS summary").click();
+  await mg.locator(".opcoesPS input").nth(3).check();
+  await mg.locator(".maisPS summary").click();
   const p3 = await mg.locator(".pslinha").innerText();
   checa("prévia da linha de conduta acompanha o seletor", /\(ASMA GRAVE\)$/.test(p0.trim()) && /\(TORSADES RECORRENTE COM PULSO E QT LONGO, ERC\)$/.test(p3.trim()), JSON.stringify([p0, p3]));
   await page.fill("#busca", "deslanosídeo"); await page.waitForTimeout(300);
@@ -535,7 +537,7 @@ async function testeRedesenho(browser) {
   const ceto = await item(page, /^Cetoprofeno/);
   checa("clicar no item troca o detalhe e o destaque", /^Cetoprofeno/.test(await ceto.locator("h3").innerText()) && (await page.locator("#rol .it.on .nm").innerText()) === "Cetoprofeno" && (await page.locator("#rol .it.on").count()) === 1);
   const tx = await ceto.innerText();
-  checa("detalhe separa 'Na unidade', 'Para casa' e 'Cuidados'", /NA UNIDADE/i.test(tx) && /PARA CASA/i.test(tx) && /Cuidados/i.test(tx) && /não tem receita/i.test(tx), JSON.stringify(tx.slice(0, 400)));
+  checa("cetoprofeno IM mantém conduta e cuidados sem bloco de receita indisponível", /NA UNIDADE/i.test(tx) && /Cuidados/i.test(tx) && !/PARA CASA|não tem receita|\+ RECEITA/i.test(tx) && await ceto.locator(".acoes2 button:enabled",{hasText:"+ Conduta"}).count()===1, JSON.stringify(tx.slice(0,400)));
   await page.keyboard.press("ArrowDown");
   checa("seta para baixo escolhe o próximo item", (await page.locator("#rol .it.on .nm").innerText()) === "Diclofenaco" && /^Diclofenaco/.test(await page.locator("#det h3").innerText()));
   const ibu = await item(page, /^Ibuprofeno/);
@@ -613,7 +615,7 @@ async function testeRevisaoRedesenho(browser) {
   const pesoRuim = await page.locator("#rol").innerText();
   await page.fill("#peso", "70");
   const pesoBom = await page.locator("#rol").innerText();
-  checa("Adulto com menos de 30 kg: a lista não mostra dose calculada", semPeso === pesoRuim && pesoBom !== semPeso, JSON.stringify(pesoRuim.slice(0, 160)));
+  checa("Adulto com menos de 30 kg: a lista não mostra dose calculada", /Peso abaixo de 30 kg/i.test(pesoRuim) && !/\d\s*(mg|mcg|mL|microgramas)/i.test(pesoRuim) && pesoBom !== semPeso && /\d\s*(mg|mcg)/i.test(pesoBom), JSON.stringify(pesoRuim.slice(0, 160)));
   const vis = await page.evaluate(() => { const c = document.getElementById("chips"), L = window.innerWidth; return { rola: c.scrollWidth > c.clientWidth + 1, fora: Array.prototype.filter.call(c.children, x => x.getBoundingClientRect().right > L || x.getBoundingClientRect().left < 0).length }; });
   checa("todas as classes do grupo ficam à vista, sem rolagem lateral", !vis.rola && vis.fora === 0, JSON.stringify(vis));
   checa("revisão do redesenho sem erro de JavaScript", erros.length === 0, erros.join(" | "));
@@ -1161,10 +1163,10 @@ async function testeCriticos(browser) {
       apSel[chave(m0)] = k; delete infSel[chaveInf(m0)];
       const m = efetivo(m0); if (!(m.inf && m.inf.ps)) continue;
       n++;
-      const card = cartao(m0, 70, null, true), campo = card.querySelector("input.dose"), pv = card.querySelector(".pslinha"), sel = card.querySelector("select.ps");
+      const card = cartao(m0, 70, null, true), campo = card.querySelector("input.dose"), pv = card.querySelector(".pslinha"), sel = card.querySelectorAll(".opcoesPS label span");
       campo.value = fmt3(m.inf.min); campo.dispatchEvent(new Event("input"));
       const esperado = linhasPS(m, 70), ult = esperado[esperado.length - 1];
-      const mostrado = sel ? sel.options[sel.options.length - 1].textContent : pv.textContent;
+      const mostrado = sel.length ? sel[sel.length - 1].textContent : pv.textContent;
       if (/___/.test(ult) || mostrado !== ult) ruins.push(m0.nome + " ap" + k + ": " + mostrado + " ≠ " + ult);
       delete infSel[chaveInf(m0)];
     } apSel[chave(m0)] = 0; });
@@ -2165,7 +2167,7 @@ async function testeLote2(browser) {
   await page.fill("#peso", "70");
   await page.fill("#busca", "gentamicina"); await page.waitForTimeout(250);
   let c = await item(page, /^Gentamicina/);
-  checa("gentamicina a 70 kg só libera o preparo convencional com 200 mL", /Garamicina/.test(await c.innerText())&&/farmácia/.test(await c.innerText()) && /GENTAMICINA 70 MG \(1,75 ML DE 40 MG\/ML, 1 MG\/KG\) \+ 200 ML DE SF/.test(await c.locator(".pslinha").innerText()) && !(await c.locator("select.ps").count()),(await c.innerText()).slice(-260));
+  checa("gentamicina a 70 kg só libera o preparo convencional com 200 mL", /Garamicina/.test(await c.innerText())&&/farmácia/.test(await c.innerText()) && /GENTAMICINA 70 MG \(1,75 ML DE 40 MG\/ML, 1 MG\/KG\) \+ 200 ML DE SF/.test(await c.locator(".pslinha").innerText()) && !(await c.locator("select.ps,.opcoesPS").count()),(await c.innerText()).slice(-260));
   await c.locator(".bloco button", {hasText:"+ Conduta"}).click();
   checa("gentamicina convencional na conduta inclui monitorização", /GENTAMICINA 70 MG.*8 H.*MONITORAR NÍVEIS/.test(await page.evaluate(()=>ficha.cd)));
   await page.fill("#busca", "glucagon"); await page.waitForTimeout(250);

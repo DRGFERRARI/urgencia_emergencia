@@ -636,7 +636,13 @@ h2{font-family:var(--fc);font-weight:700;letter-spacing:.1em;color:var(--text);f
 .receitaAdulto .alertaRx{margin:5px 0 8px;font-size:15px;line-height:1.35;font-weight:600}
 .receitaAdulto .previaRx{border-left:3px solid var(--accent);padding:8px 11px;margin:10px 0 0;white-space:pre-line;line-height:1.4;font-size:15.5px;background:var(--card-2)}
 .receitaAdulto .resumoRx{display:block;font-size:15.5px;font-weight:600;line-height:1.35;margin-bottom:8px}
-.opcoesRx{display:grid;gap:6px}
+.opcoesRx,.opcoesPS{display:grid;gap:6px;grid-template-columns:minmax(0,1fr)}
+.opcoesPS .opcaoAdulto span{white-space:pre-line;min-width:0}
+.opcoesPS .opcaoAdulto .pslinha{background:none;padding:0;margin:0;border:0;letter-spacing:inherit;font:inherit}
+.maisPS>summary{padding:11px 0;cursor:pointer;min-height:44px;font-weight:600;line-height:1.35;overflow-wrap:anywhere}
+.maisPS[open]+.pslinha{display:none}
+.bloco .irDose:not([hidden]){display:flex;justify-content:center;align-items:center;text-decoration:none;min-height:44px;white-space:normal;text-align:center}
+.bloco .irDose[hidden]{display:none}
 .med .opcaoAdulto{display:flex;align-items:center;gap:10px;cursor:pointer;min-height:44px;line-height:1.32;color:var(--text);background:var(--card);padding:9px 10px;border:1px solid var(--line);border-radius:3px;font-size:15.5px;font-weight:500;overflow-wrap:anywhere}
 .med .opcaoAdulto input{flex:none;width:20px;height:20px;margin:0;accent-color:var(--accent);cursor:pointer}
 .med .opcaoAdulto:has(input:checked){border-color:var(--accent);background:var(--accent-soft);font-weight:600}
@@ -723,7 +729,15 @@ dialog.caso :is(.alert,.caixa){margin:10px 0;display:flex}
 dialog.caso .btn{white-space:normal;max-width:100%}
 
 
-#det select,.ferramenta select,#perfilCaso select{height:46px;min-height:46px;line-height:1.3;-webkit-appearance:none;appearance:none;padding:8px 30px 8px 10px;border:1px solid var(--edge);border-radius:4px;background-color:var(--card);color:var(--text);background-image:linear-gradient(45deg,transparent 50%,var(--text) 50%),linear-gradient(135deg,var(--text) 50%,transparent 50%);background-position:calc(100% - 16px) 51%, calc(100% - 11px) 51%;background-size:5px 5px;background-repeat:no-repeat;font-size:16px;max-width:100%;text-overflow:ellipsis;box-sizing:border-box}
+.campoInteiro{display:grid;grid-template-columns:minmax(0,1fr);min-width:0;margin:2px 0 6px}
+#det .campoInteiro select,#det .campoInteiro .valorSelecionado{grid-area:1/1;width:100%;min-width:0;margin:0;height:100%}
+#det .campoInteiro .valorSelecionado{display:flex;align-items:center;z-index:1;height:auto;font-weight:500;overflow-wrap:anywhere;white-space:normal;text-transform:none;letter-spacing:normal;pointer-events:none}
+.campoInteiro:focus-within{outline:2px solid var(--accent);border-radius:4px}
+#det .campoInteiro select:disabled+.valorSelecionado{color:var(--muted);background-color:var(--card-2)}
+@media(forced-colors:active){#det .campoInteiro .valorSelecionado{display:none}}
+#det .bloco .btn.acao:disabled{background:var(--card-2);color:var(--muted);border:1px solid var(--edge);opacity:1;cursor:not-allowed}
+#det .bloco .irDose.acao{color:var(--accent);background:var(--card);border-color:currentColor}
+#det select,#det .valorSelecionado,.ferramenta select,#perfilCaso select{height:46px;min-height:46px;line-height:1.3;-webkit-appearance:none;appearance:none;padding:8px 30px 8px 10px;border:1px solid var(--edge);border-radius:4px;background-color:var(--card);color:var(--text);background-image:linear-gradient(45deg,transparent 50%,var(--text) 50%),linear-gradient(135deg,var(--text) 50%,transparent 50%);background-position:calc(100% - 16px) 51%, calc(100% - 11px) 51%;background-size:5px 5px;background-repeat:no-repeat;font-size:16px;max-width:100%;text-overflow:ellipsis;box-sizing:border-box}
 
 
 .conferencia{margin:9px 0;border:1px solid var(--line);border-radius:4px;overflow-wrap:anywhere}
@@ -5380,25 +5394,29 @@ const ADULTO_PS = [
     rx: { nome: "Fumarato de cetotifeno 0,345 mg/mL (equivale a 0,25 mg/mL de cetotifeno), solução oftálmica", uso: "OFTÁLMICO", opc: [["1 gota 2x/dia", "Pingar 1 gota em cada olho 2 vezes ao dia, pela manhã e à noite, enquanto durarem os sintomas, até o retorno."]] } },
   { cat: "Psiquiatria", nome: "Clomipramina", via: "VO", checarIdade: true, idosoManual: true,
     apres: "Comprimidos revestidos de 10 e 25 mg e de liberação prolongada de 75 mg (SR)",
+    sus: "RENAME 2024, componente básico para 10 e 25 mg. A apresentação SR de 75 mg não consta.",
     fonte: "Clo e Anafranil / Anafranil SR, bulas profissionais. NICE CG31. RENAME 2024. Anvisa, lista C1.",
     ind: "Antidepressivo tricíclico. Depressão, transtorno obsessivo-compulsivo (TOC), fobias, pânico e agorafobia. No TOC, considerar após resposta inadequada ou intolerância a um ISRS. Sem uso de resgate.",
-    fx: [["Pânico ou agorafobia","Início com 10 mg/dia. Titular conforme resposta e tolerância. Usual 25–100 mg/dia, máximo 150 mg/dia"],
-         ["Depressão, TOC ou fobias","Bula para adultos prevê início com 50–75 mg/dia. Titular gradualmente, se indicado, até 100–150 mg/dia. Máximo de 250 mg/dia em casos graves sob supervisão"],
-         ["Após resposta · depressão, TOC ou fobias","Manutenção de 50–100 mg/dia. Confirmar dose diária e formulação. Sem titulação automática"]],
+    fx: [["Manutenção · depressão, TOC ou fobias","25 mg 2 ou 3 vezes ao dia no modelo. Faixa de manutenção em bula de 50–100 mg/dia após resposta"],
+         ["Referência para adultos · depressão, TOC ou fobias","Início de 50–75 mg/dia. Titular gradualmente, se indicado, até 100–150 mg/dia. Máximo de 250 mg/dia em casos graves sob supervisão"]],
     obs: "Contraindicada com IMAO ou nos 14 dias antes ou depois, no infarto recente e no QT longo congênito. A bula de Anafranil contraindica aleitamento e doação de leite. Conferir trocas de antidepressivos, sobretudo fluoxetina. Rever serotoninérgicos, risco de convulsões, efeitos anticolinérgicos e sedação. Evitar fármacos que prolongam QT e corrigir hipocalemia. Aferir PA e obter ECG se risco cardiovascular relevante. Avaliar bipolaridade e risco de suicídio. Superdose cardiotóxica. Limitar quantidade e avaliar imediatamente se risco atual. Individualizar a partir de 60 anos. Retirada gradual.",
     aps: [
-      { rot: "10 mg · revestido", bulaAp: "Clo 10 mg", sus: SUS_B,
+      { rot: "10 mg · revestido · Clo", bulaAp: "Clo 10 mg", sus: SUS_B,
+        fx: [["Pânico ou agorafobia","Início com 10 mg/dia em acompanhamento. Sem uso de resgate"],
+             ["Após ajuste individual","Titular conforme resposta e tolerância. Usual 25–100 mg/dia, máximo 150 mg/dia"]],
         escolhaRx: "Confirme o início já orientado para pânico ou agorafobia, interações, QT e risco de suicídio",
         rx: { nome: "Cloridrato de clomipramina 10 mg, comprimido revestido", ctrl: "c1", opc: [
           ["10 mg/dia · etapa inicial do plano em acompanhamento","Tomar 1 comprimido de 10 mg por via oral 1 vez ao dia, até a reavaliação programada. Engolir sem mastigar. Não dirigir nem consumir álcool. Não mudar a dose nem interromper por conta própria."]
         ] } },
-      { rot: "25 mg · revestido", bulaAp: "Anafranil 25 mg", sus: SUS_B,
+      { rot: "25 mg · revestido · Anafranil", bulaAp: "Anafranil 25 mg", sus: SUS_B,
         escolhaRx: "Escolha a manutenção já prescrita para depressão, TOC ou fobias após conferir interações, QT e risco de suicídio",
         rx: { nome: "Cloridrato de clomipramina 25 mg, comprimido revestido", ctrl: "c1", opc: [
           ["25 mg 2 vezes ao dia · 50 mg/dia","Tomar 1 comprimido inteiro de 25 mg por via oral 2 vezes ao dia (50 mg por dia), até a reavaliação. Engolir sem mastigar. Não dirigir nem consumir álcool. Não interromper por conta própria."],
           ["25 mg 3 vezes ao dia · 75 mg/dia","Tomar 1 comprimido inteiro de 25 mg por via oral 3 vezes ao dia (75 mg por dia), até a reavaliação. Engolir sem mastigar. Não dirigir nem consumir álcool. Não interromper por conta própria."]
         ] } },
-      { rot: "75 mg · liberação prolongada (SR)", bulaAp: "Anafranil SR 75 mg", sus: SUS_N,
+      { rot: "75 mg · liberação prolongada · Anafranil SR", bulaAp: "Anafranil SR 75 mg", sus: SUS_N,
+        fx: [["Manutenção · depressão, TOC ou fobias","75 mg de liberação prolongada (SR) 1 vez ao dia, preferencialmente à noite"],
+             ["Após resposta","Faixa de manutenção de 50–100 mg/dia. Confira a dose diária total. Sem titulação automática"]],
         escolhaRx: "Confirme a manutenção já prescrita com SR para depressão, TOC ou fobias, interações, QT e risco de suicídio",
         rx: { nome: "Cloridrato de clomipramina 75 mg, comprimido de liberação prolongada (SR)", ctrl: "c1", opc: [
           ["75 mg/dia · liberação prolongada","Tomar 1 comprimido inteiro de 75 mg de liberação prolongada por via oral 1 vez ao dia, à noite, até a reavaliação. Engolir sem mastigar. Não dirigir nem consumir álcool. Não interromper por conta própria."]
@@ -6310,6 +6328,7 @@ function duracaoDoCaso(m,w,i) {
 function textoDias(dias){return dias===1?"1 dia":dias+" dias";}
 
 function definirAp(id,k) {
+  if(ehChaveAdulto(id) && (apSel[id]??0)!==k)delete psSel[id];
   if(!ehChaveAdulto(id) && (apSel[id]??0)!==k) {
     delete alvoSel[id];
     delete confirmacoesPed[id];
@@ -6566,7 +6585,7 @@ function irParaPendencia(o,motivo) {
   const alvo=/dose-alvo/.test(motivo)?document.querySelector("#det input.dose"):
     /apresentação alterada/.test(motivo)?document.querySelector('#det [aria-label^="Apresentação"]'):
     m?.enox?[...document.querySelectorAll("#det select[id^=enox]")].find(s=>!s.value)||$("enoxRim"):
-    o.topico?$("volumeNasal"):document.querySelector("#det .acoes2 .ps, #det .acoes2 button:enabled");
+    o.topico?$("volumeNasal"):document.querySelector("#det .acoes2 .ps, #det .maisPS>summary, #det .opcoesPS input:enabled, #det .receitaAdulto input:enabled, #det .acoes2 button:enabled");
   focarCampo(alvo);
 }
 function encerrarCorrecao() {retornoPendencia=null;$("retomarRevisao").hidden=true;}
@@ -7125,7 +7144,7 @@ function esquemaEnox(m,w) {
   const {i}=contextoPaciente(), op=opcoesEnox(m), {indicacao:ind,rim,fase}=op, prof=m.enox==="profilaxia";
   const erro=impedimento(m,false,w,i);
   if (erro) return {erro};
-  if (!w || i==null) return {erro:"Informe peso e idade no perfil do atendimento."};
+  if (!w || i==null) return {faltamDados:true,erro:!w&&i==null?"Informe o peso e a idade.":!w?"Informe o peso.":"Informe a idade."};
   if (!ind || (prof ? ind!=="prof" : !["tev","sca","iam"].includes(ind))) return {erro:"Confirme a indicação."};
   if (!rim) return {erro:"Confirme o método e a faixa de depuração de creatinina."};
   if (!["ok","ir"].includes(rim) || w>150) return {erro:"Revisão individual. Não há esquema automático para este contexto."};
@@ -7159,14 +7178,16 @@ function blocoEnox(m,w) {
   if (lerEntradas().i==null) {
     box.appendChild(pedirDado("idade","A idade faz parte da conferência deste esquema."));
   }
+  if(w==null)box.appendChild(pedirDado("peso","Confira o peso para definir se o esquema se aplica."));
   campo("enoxRim","ClCr · Cockcroft–Gault conferida, função estável",[
     ["ok","≥ 30 mL/min"],["ir","15 a < 30 mL/min"],["rever","< 15, instável, diálise, extremo de peso ou dúvida"]],"rim");
   box.appendChild(botaoAcao("Calcular ClCr em Escalas",()=>prepararClCr(m),"calcularClCr"));
   if(op.vinculo)box.appendChild(el("div","registro","Resultado conferido · "+op.vinculo.texto));
   box.appendChild(ponteRenal(m,op));
   const x=esquemaEnox(m,w);
-  if (x.erro) box.appendChild(el("div","alert warn",x.erro));
-  else {
+  if (x.erro) {
+    if(!x.faltamDados)box.appendChild(el("div","alert warn",x.erro));
+  }else {
     const d=el("div","res dose-cx calc"), l=el("div","line big");
     l.append(el("span","k","Dose SC"),el("span","v",x.doseTxt)); d.appendChild(l);
     box.append(d,el("div","nota",x.nota+". Conferir graduação da seringa e protocolo antes de administrar."));
@@ -7334,6 +7355,75 @@ function linhasCatalogoPed(m, w, i) {
   return out.map(t => t.toLocaleUpperCase("pt-BR")).filter((t, k, a) => a.indexOf(t) === k);
 }
 /* O item tem alguma linha de prescrição, em qualquer apresentação? */
+function temCondutaNestaApresentacao(m){
+  return !!(m.ps?.length||m.inf?.ps||m.enox||m.regCorrecao||m.cargaPendente);
+}
+function condutaDoAdulto(b,card,m,w,i,aoInf,pedeIdade,pedePeso){
+  const k=chave(m),peso=pesoAdulto(),trava=impedimento(m,false,w,i);
+  const linhas=()=>trava?[]:rascunhosPS(m,peso);
+  let ls=linhas();
+  const obrigatoria=m.avaliarIdade&&i>=900&&ls.length>1;
+  const escolha=()=>obrigatoria&&psSel[k]==null?-1:Math.min(psSel[k]||0,ls.length-1);
+  const restricao=l=>restricaoPreparo(m,l)||alertaAlergia(m,l);
+  const incluir=el("button","btn","+ Conduta"),nota=el("div","tag warn"),previa=el("div","pslinha");
+  incluir.type="button";
+  const dose=card.querySelector("input.dose"),atalho=el("a","btn irDose");
+  if(dose){
+    atalho.href="#"+dose.id;atalho.setAttribute("aria-controls",dose.id);
+    atalho.onclick=ev=>{ev.preventDefault();focarCampo(dose);dose.select();};
+  }
+  // Só recolher listas extensas. A linha selecionada continua à vista, por inteiro.
+  const alternativas=[],longo=ls.length>1&&ls.join("").length>320;
+  const resumo=longo?el("summary"):null;
+  function atualizar(){
+    const n=escolha(),l=ls[n]||"",motivo=restricao(l);
+    alternativas.forEach(({campo,texto},j)=>{
+      const bloqueio=restricao(ls[j]);
+      campo.disabled=!!bloqueio;campo.checked=j===n;
+      texto.textContent=bloqueio||ls[j];
+      texto.classList.toggle("pslinha",!longo&&j===n&&!bloqueio);
+    });
+    if(resumo)resumo.textContent=n<0?"Escolha a linha para a conduta":"Ver opções de conduta · "+(n+1)+" de "+ls.length;
+    previa.hidden=!l||!!motivo;previa.textContent=previa.hidden?"":l;
+    nota.hidden=!motivo||!!trava||!!(alternativas.length&&n>=0&&!longo);
+    nota.textContent=dose&&l.includes("__")?"A vazão depende de uma dose válida.":motivo;
+    incluir.disabled=!l||!!trava||!!motivo;
+    atalho.hidden=!ls.some(t=>t.includes("__"));
+    if(dose)atalho.textContent=dose.value.trim()?"Corrigir dose da infusão":"Informar dose da infusão";
+  }
+  if(ls.length>1){
+    const grupo=el("div","opcoesPS");
+    grupo.setAttribute("role","radiogroup");grupo.setAttribute("aria-label","Linha para a conduta");
+    if(obrigatoria){
+      grupo.setAttribute("aria-required","true");
+      const aviso=el("div","alert warn","A partir de 75 anos, confira a dose do protocolo de IAM antes de incluir. A dose integral e a reduzida são excludentes.");
+      aviso.id="criterioPS";grupo.setAttribute("aria-describedby",aviso.id);b.appendChild(aviso);
+    }
+    ls.forEach((t,n)=>{
+      const rot=opcaoAdulto("radio","opcaoConduta",n,"",false,j=>{psSel[k]=j;atualizar();});
+      alternativas.push({campo:rot.querySelector("input"),texto:rot.querySelector("span")});
+      grupo.appendChild(rot);
+    });
+    if(longo){
+      const mais=el("details","maisPS");
+      mais.append(resumo,grupo);b.append(mais,previa);
+    }else b.appendChild(grupo);
+  }else if(ls.length)b.appendChild(previa);
+  aoInf.f=()=>{ls=linhas();atualizar();};
+  atualizar();
+  incluir.onclick=()=>{
+    const l=ls[escolha()];
+    if(incluir.disabled||!l||trava||restricao(l))return;
+    selecionarPerfil("adu");incluirDoCartao(incluir,l,origemPlano(m,"adu",apSel[k]||0,l));
+  };
+  if(dose)b.appendChild(atalho);
+  b.append(incluir,nota);
+  if(trava&&!((pedeIdade&&trava.startsWith("informe a idade"))||(pedePeso&&trava.startsWith("informe o peso"))))
+    b.appendChild(el("span","tag danger",trava.replace(/\.$/,"")+". Inclusão de adulto bloqueada."));
+  if(!trava&&!pedePeso&&!m.enox&&!m.ccp&&!m.regCorrecao&&!m.cargaPendente&&!ls.length)
+    b.appendChild(el("span","tag warn","Sem linha disponível para os dados atuais."));
+}
+
 function temPS(m0) {
   if (m0.nvDose || m0.somenteReferencia) return false;
   const tem = x => !!(x.ps?.length || (x.inf && x.inf.ps));
@@ -9413,6 +9503,24 @@ function seletorReceita(opcoes,atual,rotulo,mudar,aviso) {
   }
   return s;
 }
+/* O seletor nativo mantém teclado, leitor de tela e menu do aparelho.
+   O texto em primeiro plano pode quebrar linha mesmo em telas estreitas. */
+function exibirEscolhasCompletas(card){
+  const campos=[];
+  for(const s of card.querySelectorAll('select[aria-label^="Apresentação de "],.contexto-enox select')){
+    const caixa=el("span","campoInteiro"),valor=el("span","valorSelecionado");
+    valor.setAttribute("aria-hidden","true");
+    s.replaceWith(caixa);caixa.append(s,valor);campos.push({s,valor});
+  }
+  if(!campos.length)return;
+  const sincronizar=()=>{
+    for(const {s,valor} of campos)valor.textContent=s.selectedOptions[0]?.textContent||"";
+  };
+  sincronizar();
+  // Alguns campos de preparo também limpam as escolhas que vêm depois.
+  card.addEventListener("input",sincronizar);
+  card.addEventListener("change",sincronizar);
+}
 function seletor(opcoes, atual, rotulo, aoMudar) {
   const s = el("select");
   s.setAttribute("aria-label", rotulo);
@@ -9450,6 +9558,8 @@ function opcoesDeReceita(b,m,ch,w,i){
   const item=motivo?null:itemReceitaAdulto(m,w,ch);
   b.classList.add("receitaAdulto");
   b.appendChild(el("div","apresentacaoRx",item?.titulo||m.rx.nome));
+  if(bloqueio&&!/^informe (a idade|o peso)/i.test(bloqueio)&&impedimento(m,false,w,i))
+    return {noClique:false,item:null,motivo,bloqueio};
   const mudar=(n,marcada)=>{
     if(marcada)opSel[ch]=n;else delete opSel[ch];
     render();
@@ -9612,7 +9722,11 @@ function blocoInfusao(m, w, pesoOk, aoMudar) {
   const inf = m.inf, box = el("div", "res inf"), k = chave(m);
   const linha = (a, b, big) => { const ln = el("div", "line" + (big ? " big" : "")); ln.appendChild(el("span", "k", a)); ln.appendChild(el("span", "v", b)); box.appendChild(ln); return ln; };
   linha("Preparo", inf.prep).className += " fx";
-  if (precisaPesoInf(inf) && !pesoOk) { linha("Infusão", (inf.min === inf.max ? fmt(inf.min) : fmt(inf.min) + "–" + fmt(inf.max)) + " " + inf.un); box.appendChild(w != null ? el("span", "tag danger", "Peso fora da faixa de adulto (30 a 300 kg): vazão não calculada") : el("span", "tag warn", "Digite o peso para calcular a vazão")); return box; }
+  if (precisaPesoInf(inf) && !pesoOk) {
+    linha("Infusão",(inf.min===inf.max?fmt(inf.min):fmt(inf.min)+"–"+fmt(inf.max))+" "+inf.un);
+    if(w!=null)box.appendChild(el("span","tag danger","Peso fora da faixa de adulto (30 a 300 kg): vazão não calculada"));
+    return box;
+  }
   const tetoV = inf.tetoH ? inf.tetoH / inf.sol : Infinity;             // teto absoluto por hora, em mL/h
   const vMin = Math.min(vazao(inf, inf.min, w), tetoV), vMax = Math.min(vazao(inf, inf.max, w), tetoV);
   if(inf.insulinaCAD){
@@ -9661,6 +9775,12 @@ function resumoDose(m0, w, i, pesoOk) {
   const m = efetivo(m0), ped = modoApp === "ped";
   if(outroPerfil(ped,i)) return {txt:"Conferir perfil e idade",alerta:true};
   if(m.somenteReferencia)return {txt:"Somente referência · ver restrição",alerta:true};
+  if(!ped){
+    const motivo=impedimento(m,false,w,i);
+    if(motivo)return {txt:motivo.charAt(0).toUpperCase()+motivo.slice(1),alerta:true};
+    // A primeira linha da tabela pode corresponder a outra forma, via ou concentração.
+    if(m.aps?.length>1&&m.fx?.length&&m.fx[0][0]!=="Dose"&&!precisaPeso(m))return {txt:m.apres};
+  }
   if(ped && pesoOk && faltaIdadeCalculo(m,w,i)) return {txt:"Informe a idade para calcular",alerta:true};
   if (m.idadeMin && i != null && i < m.idadeMin) return { txt: "abaixo da idade mínima: " + idadeTxt(m.idadeMin), alerta: true };
   if (m.pesoMin && pesoOk && w < m.pesoMin) return { txt: "abaixo do peso mínimo: " + valorDose(m.pesoMin) + " kg", alerta: true };
@@ -12629,7 +12749,7 @@ function cartao(m0, w, i, pesoOk) {
       d.append(el("summary",null,"Ver referência · "+nomePerfil(modoApp)),box);card.appendChild(d);
     } else card.appendChild(box);
   }
-  if (!m.cargaPendente && !m.nvDose && precisaPeso(m) && !pesoOk && modoApp === "adu") card.appendChild(w != null ? el("span", "tag danger", "Peso fora da faixa de adulto (30 a 300 kg): dose não calculada") : el("span", "tag warn", "Digite o peso para calcular a dose"));
+  if (!m.cargaPendente && !m.nvDose && precisaPeso(m) && !pesoOk && w!=null && modoApp === "adu") card.appendChild(el("span", "tag danger", "Peso fora da faixa de adulto (30 a 300 kg): dose não calculada"));
   if (modoApp === "ped" && !pesoOk && w != null) card.appendChild(el("span", "tag danger", "Peso fora da faixa (3 a 150 kg): dose não calculada"));
   if (m.enox && !cruzado) card.appendChild(blocoEnox(m,w));
   if(m.ccp && !cruzado)card.appendChild(blocoCCP(pesoOk?w:null));
@@ -12695,55 +12815,27 @@ function cartao(m0, w, i, pesoOk) {
     card.appendChild(el("span", "tag " + (so ? "danger" : "warn"), so ? "SÓ IM: não fazer IV em menor de 1 ano ou com menos de 9 kg" : "Menor de 1 ano: só IM")); }
   (m.tags || []).forEach(t => card.appendChild(el("span", "tag warn", t)));
 
-  const pedeIdade=!ped&&!cruzado&&i==null&&(m.checarIdade||m.avaliarIdade);
-  const pedePeso=!ped&&!cruzado&&w==null&&(m.exigirPeso||m.limiteMeto||psPorPeso(m)||m.rx?.nome&&typeof instrucaoRx(m,chaveRx(m0))==="function");
-  if(pedeIdade)card.insertBefore(pedirDado("idade",motivoIdade(m)),card.querySelector(":scope > .res"));
-  if(pedePeso&&!m.enox)card.appendChild(pedirDado("peso","Confira o peso em kg para calcular a dose."));
+  const usaDados=!ped&&!cruzado&&!m.somenteReferencia;
+  const pedeIdade=usaDados&&i==null&&(m.checarIdade||m.avaliarIdade||m.inducaoIdoso||m.idadeInducao);
+  const pedePeso=usaDados&&w==null&&!m.cargaPendente&&!m.nvDose&&
+    (m.exigirPeso||m.limiteMeto||m.ccp||psPorPeso(m)||m.rx?.nome&&typeof instrucaoRx(m,chaveRx(m0))==="function");
+  if(pedeIdade){
+    const aviso=m.inducaoIdoso||m.idadeInducao?"A idade pode mudar a dose de indução.":motivoIdade(m);
+    card.insertBefore(pedirDado("idade",aviso),card.querySelector(":scope > .res"));
+  }
+  if(pedePeso&&!m.enox){
+    const aviso=m.limiteMeto?"O peso permite conferir o máximo de metoclopramida em 24 h.":
+      m.exigirPeso?"O peso permite conferir o limite da apresentação.":
+      m.inf&&precisaPesoInf(m.inf)?"O peso é necessário para calcular a vazão.":
+      psPorPeso(m)&&m.ps?.some(l=>typeof l==="string")?"Outras linhas dependem do peso.":
+      "Confira o peso para calcular a dose.";
+    card.appendChild(pedirDado("peso",aviso+" Adulto de 30 a 300 kg."));
+  }
   /* Ações: o que se faz na unidade (linha para a conduta) e o que vai para casa (receita). */
   const acoes = el("div", "acoes2");
   const bloco = titulo => { const b = el("div", "bloco"); b.appendChild(el("div", "rot", titulo)); acoes.appendChild(b); return b; };
-  if (temPS(m0)) {
-    const b = bloco("Na unidade");
-    const k = chave(m), wPs = pesoAdulto(), pv = el("div", "pslinha"), crianca = impedimento(m,false,w,i);
-    let ls = crianca ? [] : rascunhosPS(m, wPs), sp = null;
-    const escolherDose=m.avaliarIdade&&i>=900&&ls.length>1;
-    const escolha=()=>escolherDose&&psSel[k]==null?-1:Math.min(psSel[k]||0,ls.length-1);
-    const escolhida=()=>ls[escolha()]||"";
-    const bc=el("button","btn","+ Conduta"); bc.type="button";
-    const nota=el("div","tag warn");
-    const atualizaLinha=()=>{
-      ls=crianca?[]:rascunhosPS(m,wPs);
-      if(sp) {
-        ls.forEach((t,n)=>{
-          const pend=restricaoPreparo(m,t)||alertaAlergia(m,t);
-          const o=sp.options[n+(escolherDose?1:0)];
-          o.textContent=pend || t;
-          o.disabled=!!pend;
-        });sp.title=sp.options[sp.selectedIndex]?.textContent||"";
-      }
-      const l=escolhida(), motivo=restricaoPreparo(m,l)||alertaAlergia(m,l);
-      pv.hidden=!l||!!motivo; pv.textContent=pv.hidden ? "" : l;
-      nota.hidden=!motivo||!!crianca; nota.textContent=motivo;
-      bc.disabled=!l||!!crianca||!!motivo;
-    };
-    if (ls.length>1) {
-      sp=seletorReceita(ls,escolha()===-1?null:escolha(),"Linha para a conduta",n=>{psSel[k]=n;atualizaLinha();},escolherDose?"Escolha a dose conforme o protocolo do serviço":"");
-      if(escolherDose)b.appendChild(el("div","alert warn","A partir de 75 anos, confira a dose do protocolo de IAM antes de incluir. A dose integral e a reduzida são excludentes."));
-      sp.className="ps"; b.appendChild(sp);
-    }
-    if(ls.length) b.appendChild(pv);
-    aoInf.f=atualizaLinha; atualizaLinha();
-    bc.onclick=()=>{
-      const l=escolhida(); if (bc.disabled||!l||crianca||restricaoPreparo(m,l)) return;
-      selecionarPerfil("adu"); incluirDoCartao(bc,l,origemPlano(m,"adu",apSel[k]||0,l));
-    };
-    b.append(bc,nota);
-    if (crianca && !(pedeIdade&&crianca.startsWith("informe a idade"))) b.appendChild(el("span", "tag danger", crianca + ". Inclusão de adulto bloqueada."));
-    if (!crianca && !m.enox && !m.ccp && !m.regCorrecao && !m.cargaPendente) {
-      if (wPs == null && psPorPeso(m)) b.appendChild(el("span", "tag warn", ls.length ? "Há linhas por kg: digite o peso (30 a 300 kg)" : "Digite o peso (30 a 300 kg) para gerar a linha da conduta"));
-      else if (!ls.length) b.appendChild(el("span", "tag warn", "Esta apresentação não tem linha de conduta"));
-    }
-  }
+  const naUnidade=temPS(m0)&&temCondutaNestaApresentacao(m);
+  if(naUnidade)condutaDoAdulto(bloco("Na unidade"),card,m,w,i,aoInf,pedeIdade,pedePeso);
   if (modoApp === "ped" && usoUnidadePed(m0)) {
     const b = bloco("Na unidade");
     const trava = impedimento(m,true,w,i);
@@ -12766,7 +12858,8 @@ function cartao(m0, w, i, pesoOk) {
       : "Sem linha de conduta para este peso, idade ou apresentação"));
     else b.appendChild(el("div", "nota", "A linha usa a dose calculada acima; confira e ajuste na Ficha se precisar."));
   }
-  if (m.rx && !m.tabelaConferencia) {
+  const outraNaReceita=!ped&&m0.aps?.some((ap,k)=>k!==(apSel[chave(m0)]||0)&&selecionados[chave(m0)+"|"+k]);
+  if (m.rx && !m.tabelaConferencia && (ped||m.rx.nome||outraNaReceita)) {
     const b = bloco("Para casa");
     if (!m.somenteReferencia && m.rx.alvos)
       b.appendChild(seletorReceita(m.rx.alvos.map(d => "Receita: " + d[1]), alvoSel[m.nome], "Dose na receita", k => escolherAlvo(m,k,w,i),m.escolhaRx));
@@ -12806,7 +12899,7 @@ function cartao(m0, w, i, pesoOk) {
       b.appendChild(incluir);
       if(q)b.appendChild(calculoFrascos(m,w,i,q));
       const trava=adulto?adulto.bloqueio:motivo;
-      if (trava && !(pedeIdade&&trava.startsWith("informe a idade"))) b.appendChild(el("span","tag danger",trava.charAt(0).toUpperCase()+trava.slice(1)+". Receita bloqueada."));
+      if (trava && !((pedeIdade&&trava.startsWith("informe a idade"))||(pedePeso&&trava.startsWith("informe o peso")))) b.appendChild(el("span","tag danger",trava.charAt(0).toUpperCase()+trava.slice(1).replace(/\.$/,"")+". Receita bloqueada."));
     } else b.appendChild(el("div", "nota", "Esta apresentação não tem receita. Escolha outra apresentação."));
     /* Outras apresentações deste item que já estão na receita. */
     if (modoApp !== "ped" && m0.aps) m0.aps.forEach((ap, k) => {
@@ -12814,7 +12907,7 @@ function cartao(m0, w, i, pesoOk) {
     });
   }
   if (acoes.children.length) card.appendChild(acoes);
-  if(temPS(m0)||modoApp==="ped"&&usoUnidadePed(m0)) {
+  if(naUnidade||modoApp==="ped"&&usoUnidadePed(m0)) {
     const revisar=botaoAcao("Revisar ficha",revisarFicha,null,"btn revisarFicha");
     revisar.hidden=!(itensConduta().length||ficha.eventos.length||ficha.revisoes.length);
     card.appendChild(revisar);
@@ -12824,6 +12917,7 @@ function cartao(m0, w, i, pesoOk) {
   if (m.sus || m.fonte || m.nv) card.appendChild(el("div", "fonte", [m.sus ? "SUS: " + m.sus : "", m.fonte ? "Fonte: " + m.fonte : "", m.nv ? "Conferir antes de usar · " + m.nv : ""].filter(Boolean).join(" ")));
   card.appendChild(marcaFarmacia(m0));
   card.appendChild(referenciaDados(m,chave(m0)));
+  if(!ped)exibirEscolhasCompletas(card);
   return arrumarCartao(card, m0);
 }
 /* Número grande, unidade menor: "7,4 – 11,1 mL" vira dois elementos, sem mudar um caractere do texto (o espaço vai junto com a unidade).
