@@ -17,9 +17,9 @@ async function procurar(p,nome){
   await p.locator("#det h3").filter({hasText:nome}).first().waitFor();
 }
 function acao(p,nome){return p.locator("#det button").filter({hasText:nome}).first();}
-async function novo(p){
-  p.once("dialog",d=>d.accept());
+async function novo(p,alvo="Adu"){
   await p.locator("#novoPac:visible,#novoM:visible").click();
+  await p.click("#novo"+alvo);
 }
 async function rodar(){
   const grupo=process.argv[2],tarefas=casos.filter(t=>!grupo||t.grupo===grupo);
@@ -73,8 +73,8 @@ for(const largura of [320,390,980,1366]){
         ok(await p.inputValue("#idade")==="43","correção na faixa do atendimento");
       }else{
         ok(await p.inputValue("#perfil")==="adu"&&await p.inputValue("#idade")==="43","mudar a aba trocou o perfil");
-        await novo(p);
-        ok(await p.inputValue("#idade")===""&&await p.inputValue("#peso")===""&&await p.inputValue("#perfil")==="","dados residuais");
+        await novo(p,"Ped");
+        ok(await p.inputValue("#idade")===""&&await p.inputValue("#peso")===""&&await p.inputValue("#perfil")==="ped","dados residuais ou perfil diferente do escolhido");
       }
     }
     await p.click("#modoEsc");ok(!await p.isVisible("#idade")&&!await p.isVisible("#peso"),"não confundir as entradas próprias das escalas");

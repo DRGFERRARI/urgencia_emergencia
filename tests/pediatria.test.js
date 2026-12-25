@@ -561,7 +561,7 @@ teste("integracao","consulta no celular da embalagem à cópia, edição, mudan�
   ok(await p.inputValue("#rxTexto")===editado&&await p.isDisabled("#copiarRx")&&await p.isVisible("#verDiferencas"),"edição perdida ou cópia antiga");
   await p.evaluate(()=>$("copiarRx").click());
   ok(await p.evaluate(()=>copias.length===1),"copiou edição desatualizada");
-  await p.tap("#fecharRx");p.once("dialog",d=>d.accept());await p.tap("#novoM");
+  await p.tap("#fecharRx");await p.tap("#novoM");await p.tap("#novoPed");
   ok(await p.evaluate(()=>!contaSel()&&!ficha.planos.length&&!$("peso").value&&!$("idade").value&&!$("busca").value&&!$("rxTexto").value&&!Object.keys(psSel).length&&!Object.keys(apSel).length),"resíduo após Novo");
 });
 teste("integracao","conferência da linha vinculada no texto copiado da Ficha",390,async p=>{

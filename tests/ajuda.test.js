@@ -127,6 +127,8 @@ for(const [w,h,cor,perfil] of [[320,568,"light","ped"],[390,740,"dark","adu"],[1
     const proximo=async i=>{await p.click("#avancarTutorial");await conferir(i);};
     await conferir(1);
     await acao(perfil);igual(await p.getAttribute('#exemplo [data-acao="'+perfil+'"]',"aria-pressed"),"true");
+    igual(await p.textContent("#perfilExemplo"),perfil==="ped"?"Perfil Pediatria":"Perfil Adulto");
+    ok(/mudar de aba mantém o perfil/i.test(await p.textContent("#respostaExemplo")),"o exemplo confundiu aba e perfil");
     const corAtiva=await p.locator('#exemplo [aria-pressed=true]').evaluate(async b=>{
       await Promise.all(b.getAnimations().map(a=>a.finished));
       return getComputedStyle(b).color;
@@ -302,6 +304,8 @@ for(const [w,h,cor] of [[320,568,"light"],[430,865,"dark"],[1366,800,"light"]]){
     ok(qtd>=8,"poucos tópicos");
     await dimensoes(p,igual);
     const filtro=p.locator("#buscarAjuda");
+    await filtro.fill("trocar de paciente");
+    ok(/Usar perfil Adulto/.test(await p.innerText("#topicosAjuda"))&&/Cancelar/.test(await p.innerText("#topicosAjuda")),"falta distinguir aba, correção e troca de paciente");
     await filtro.fill("Clomipramina");
     ok(/Anafranil SR/i.test(await p.innerText("#topicosAjuda"))&&/liberação prolongada/i.test(await p.innerText("#topicosAjuda")),"identificação da apresentação");
     await filtro.fill("prévia");

@@ -281,7 +281,7 @@ caso("ficha","preservar versões e simular cópia negada",async({p,ok,ficha})=>{
 
 caso("ficha","revisão do rascunho e bloqueio após trocar o perfil",async({p,ok,abrir,botao,ficha})=>{
   await abrir("Adrenalina — PCR","adu",70);await botao("+ Conduta").click();
-  await ficha();await p.click("#casoAtual");await p.selectOption("#perfil","ped");
+  await ficha();await p.click("#casoAtual");await p.selectOption("#perfil","ped");await p.click("#aplicarPerfil");
   await p.fill("#anosCaso","8"); await p.fill("#peso","32");
   ok(await p.isDisabled("#copiarRx"),"perfil trocado sem invalidar");
   ok(/Pediatria/i.test(await p.locator("#registrosPlano").innerText()),"aviso ignorado");
@@ -362,7 +362,8 @@ caso("ficha","restrições de preparo, princípio ativo e associação",async({p
   const g=await p.locator("#det .pslinha").innerText();
   ok(/70 MG.*1,75 ML.*200 ML.*60 MIN.*CONVENCIONAL.*RENAL NORMAL/.test(g)&&!await botao("+ Conduta").isDisabled(),g);
   await ficha();await p.fill("#f-ale","Lidocaína");
-  await p.evaluate(()=>{ $("perfil").value="ped";$("perfil").dispatchEvent(new Event("change"));});
+  await p.click("#rotModo");await p.selectOption("#perfil","ped");
+  await p.fill("#corrigirIdade","36");await p.fill("#corrigirPeso","15");await p.click("#aplicarPerfil");
   await abrir("Ceftriaxona — dose padrão","ped",15,36,2);
   ok(await botao("+ Conduta").isDisabled()&&await botao("+ Receita").isDisabled(),"diluente IM");
   await abrir("Ceftriaxona — dose padrão","ped",15,36,0);
@@ -665,8 +666,8 @@ caso("integracao","Novo apaga atendimento inclusive após voltar",async({p,ok,bo
   await p.locator("#det input.dose").fill("0,1");await botao("+ Conduta").click();
   await p.locator("#det .revisarFicha").click();await p.click("#editarCampos");await p.fill("#f-subj","DADO-NAO-PERSISTIR");
   await p.click("#abrirTransferencia");await p.fill("#tr-motivo","CASO-SEM-NOME");await p.click("#fecharTransferencia");
-  p.once("dialog",d=>d.accept());await p.click("#novoM");await p.goBack();await p.waitForTimeout(120);
-  const a=await p.evaluate(()=>[textoFicha(),$("peso").value,perfilAtivo,retornoConsulta,bombaAtual,origemRenal,transferenciaPreenchida(),itensConduta().length,contaSel(),$("rxTexto").value]);
+  await p.click("#novoM");await p.click("#novoPed");await p.goBack();await p.waitForTimeout(120);
+  const a=await p.evaluate(()=>[textoFicha(),$("peso").value,perfilAtivo!=="ped",retornoConsulta,bombaAtual,origemRenal,transferenciaPreenchida(),itensConduta().length,contaSel(),$("rxTexto").value]);
   ok(!a.some(Boolean),"Novo restaurou atendimento "+JSON.stringify(a));
   ok(!/DADO-NAO|CASO-SEM|noradrenalina/i.test(await p.evaluate(()=>[location.href,JSON.stringify(localStorage),JSON.stringify(sessionStorage)].join("|"))),"dados em URL ou armazenamento");
 },390);
@@ -737,7 +738,7 @@ caso("revisao","cada solução da busca guarda seu próprio alvo",async({p,ok,ab
 
 caso("revisao","texto só na prévia pede confirmação antes de limpar",async({p,ok,ficha})=>{
   await ficha();await p.fill("#rxTexto","NOTA MANUAL SEM OUTROS CAMPOS");
-  p.on("dialog",d=>d.dismiss());await p.click("#novoPac");
+  p.on("dialog",d=>d.dismiss());await p.click("#novoPac");await p.getByRole("button",{name:"Cancelar",exact:true}).click();
   ok((await p.inputValue("#rxTexto")).includes("NOTA MANUAL"),"Novo apagou rascunho sem perguntar");
   await p.click("#limparRx");ok((await p.inputValue("#rxTexto")).includes("NOTA MANUAL"),"Limpar apagou rascunho sem perguntar");
 });
@@ -751,7 +752,7 @@ caso("revisao2","recuperação, duplicação e mudança de perfil de linhas do p
   await p.locator("[data-acao=remover]").first().click();
   ok((await p.inputValue("#f-cd"))==="ECG","retirada deixou duplicata órfã");
   await p.fill("#f-cd","ECG\n"+original);
-  await p.locator("#casoAtual").click();await p.selectOption("#perfil","ped");
+  await p.locator("#casoAtual").click();await p.selectOption("#perfil","ped");await p.click("#aplicarPerfil");
   ok(await p.isDisabled("#copiarRx")&&!/ML\/H/.test(await p.inputValue("#rxTexto")),"ficou dose adulta restaurada");
   await p.evaluate(()=>limparPaciente());
   ok(!await p.inputValue("#f-cd")&&!await p.inputValue("#rxTexto"),"Novo conservou a linha");
@@ -794,7 +795,7 @@ caso("revisao2","troca de aba e Novo apagam títulos e partes antigas",async({p,
     if(modo==="ficha"){
       await ficha();ok(!(await p.textContent("#rxPartes")),"aviso da receita na ficha");
     } else await p.click("#modoEsc");
-    p.once("dialog",d=>d.accept());await p.click("#novoPac");
+    await p.click("#novoPac");await p.click("#novoPed");
     const texto=await p.evaluate(()=>["rxPartes","rxTit0","rxInfo","copiarRx","rxExtras","revisaoRapida"].map(id=>$(id).textContent).join(" "));
     ok(!/controle especial|2 partes|20 kg|carbamazepina/i.test(texto),"resíduos após Novo "+modo);
   }
@@ -1145,7 +1146,10 @@ caso("consultaPed","quem começa pela Ficha escolhe o perfil, sem inferir idade 
   ok(await p.locator("#f-res a.irPerfil").isVisible()&&await p.isVisible('#f-res a[aria-controls="idade"]')&&!await p.locator("#f-res button").count(),"perfil incompatível sem correção");
   await p.click('#f-res [aria-controls="idade"]');
   ok(await p.evaluate(()=>document.activeElement===$("idade")&&perfilAtivo==="ped"),"atalho da idade trocou o perfil");
-  await p.selectOption("#perfil","adu");await p.fill("#f-busca-med","dipirona");
+  await p.selectOption("#perfil","adu");
+  ok(await p.isDisabled("#aplicarPerfil")&&await p.inputValue("#perfil")==="ped","troca liberada com peso incompatível");
+  await p.fill("#corrigirPeso","70");await p.click("#aplicarPerfil");
+  await p.fill("#peso","14");await p.fill("#f-busca-med","dipirona");
   ok(await p.locator("#f-res a.irPerfil").isVisible()&&/abaixo de 30 kg/.test(await p.innerText("#f-res"))&&await p.isVisible('#f-res a[aria-controls="peso"]')&&!await p.locator("#f-res button").count(),"peso incompatível");
   await p.click('#f-res [aria-controls="peso"]');
   ok(await p.evaluate(()=>document.activeElement===$("peso")&&perfilAtivo==="adu"),"atalho de peso trocou o perfil");
