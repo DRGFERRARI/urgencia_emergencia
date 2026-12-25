@@ -100,7 +100,7 @@ teste("receita","todos os modelos e alternativas de receita",1366,async p=>{
     return {n,e};
   });
   ok(!r.e.length,r.e.length+" divergências "+JSON.stringify(r.e.slice(0,5)));
-  ok(JSON.stringify(r.n)===JSON.stringify({modelos:303,opcoes:446,diretos:11,expressos:81,multi:113,livres:97,referencia:1}),JSON.stringify(r.n));
+  ok(JSON.stringify(r.n)===JSON.stringify({modelos:306,opcoes:450,diretos:11,expressos:83,multi:114,livres:97,referencia:1}),JSON.stringify(r.n));
 });
 for(const largura of [320,390,1366]){
   teste("receita","uma apresentação, um toque e cópia fiel",largura,async p=>{
@@ -176,6 +176,85 @@ teste("receita","teclado preserva foco e escolha",1366,async p=>{
   await p.keyboard.press("Enter");ok(/se dor/i.test(await p.inputValue("#rxTexto")),"não incluiu por teclado");
 });
 
+
+teste("clomi","identificação, busca, formulação, fontes e proteção do cartão A359",390,async p=>{
+  const dados=await p.evaluate(()=>{
+    const m=ADULTO[358];if(m?.nome!=="Clomipramina")return null;
+    const [id,nota,fontes]=REVISAO_DA_DOSE[chave(m)];
+    return {id,cat:m.cat,unico:ADULTO.filter(x=>/clomipramina/i.test(x.nome)).length===1,nota,fontes:fontes.map(k=>FONTES_CLINICAS[k][1]),
+      marcas:["Anafranil","Anafranil SR","Clo","clomipramina"].filter(q=>correspondeMedicamento(q,m,"adu")),
+      modelos:m.aps.map((_,k)=>{
+        const a=efetivo(m,k),ch=chaveRx(m,k);
+        return [a.rx.ctrl,a.rx.nome,a.via,!!a.escolhaRx,temPS(m),[null,215,216,719,720].map(i=>!!motivoReceita(a,false,null,i,ch,0))];
+      })};
+  });
+  ok(dados?.id==="A359"&&dados.cat==="Psiquiatria"&&dados.unico,"cadastro A359 ausente ou duplicado");
+  ok(dados.marcas.length===4,"nome ou marca não localizável "+dados.marcas);
+  ok(/10 mg/.test(dados.nota)&&/75 mg/.test(dados.nota)&&dados.fontes.length>=5,"rastreabilidade por apresentação");
+  ok(dados.modelos.length===3,"apresentações");
+  for(const [k,[ctrl,nome,via,escolha,ps,imp]] of dados.modelos.entries()){
+    ok(ctrl==="c1"&&via==="VO"&&escolha&&!ps&&nome.includes([10,25,75][k]+" mg")&&
+      /liberação prolongada/.test(nome)===(k===2),"controle, concentração, formulação e uso "+k);
+    ok(imp.join()==="true,true,false,false,true","faixa ou idade ausente "+k+" "+imp);
+  }
+  await abrir(p,"Clomipramina",2,null,null);
+  ok(await rx(p).isDisabled()&&await p.isVisible("#det .pedirDado")&&!await ps(p).count(),"idade sem atalho ou uso na unidade indevido");
+  const t=await p.textContent("#det");
+  for(const s of ["IMAO","QT","infarto","suic","convuls","24/12/2026","aleitamento","14 dias","75 mg","SR"])ok(t.toLowerCase().includes(s.toLowerCase()),"alerta ou data "+s);
+  ok(!await p.locator("#det .previaRx").count(),"sugestão com idade ausente");
+});
+teste("clomi","esquemas escritos e cópia idêntica, sem aumento de dose automático",1366,async p=>{
+  for(const [k,j,expressao] of [[0,0,/10 mg.*1 vez ao dia/],[1,0,/25 mg.*2 vezes ao dia/],[1,1,/25 mg.*3 vezes ao dia/],[2,0,/75 mg.*à noite/]]){
+    await novo(p);await abrir(p,"Clomipramina",k,null,35);
+    const op=p.locator("#det .receitaAdulto input");
+    ok(await rx(p).isDisabled()&&!await op.evaluateAll(a=>a.some(b=>b.checked)),"esquema presumido "+k);
+    await op.nth(j).check();
+    ok(!await p.inputValue("#rxTexto")&&await rx(p).isEnabled(),"mudança sem inclusão "+k);
+    const prev=await p.textContent("#det .previaRx");
+    ok(expressao.test(prev)&&!/aumentar|ajustar|depois|titular|___/i.test(prev),"texto incorreto "+prev);
+    if(k===2)ok(/inteiro/.test(prev)&&/prolongada/.test(await p.textContent("#det .apresentacaoRx")),"SR omitido");
+    await rx(p).click();const t=await p.inputValue("#rxTexto");
+    ok(t.endsWith(prev)&&/clomipramina/i.test(t)&&await p.isEnabled("#copiarRx"),"texto na receita "+k);
+    await p.click("#copiarRx");ok(await p.evaluate(()=>copias.at(-1)===$("rxTexto").value),"cópia "+k);
+  }
+  await p.selectOption('#det [aria-label="Apresentação de Clomipramina"]',"1");
+  ok(await rx(p).isDisabled()&&!await p.locator("#det .opcoesRx input:checked").count(),"escolha migrou entre formulações");
+  await p.locator("#det .opcoesRx input").first().check();await rx(p).click();
+  ok(await p.isDisabled("#copiarRx")&&/duas apresentações/.test(await p.innerText("#rxInfo")),"duplicidade");
+});
+teste("clomi","alergias, interações nos dois sentidos e recuperação da receita",390,async p=>{
+  await abrir(p,"Clomipramina",2,null,30);
+  const erros=await p.evaluate(()=>{
+    const m=ADULTO[358],erros=[];
+    for(const nome of ["Clomipramina","Anafranil","Anafranil SR","Clo"]){
+      ficha.ale=nome;ficha.alergiaEstado="referida";ficha.alergiaConferida=true;
+      for(const k of [0,1,2])if(!/alergia referida/i.test(motivoReceita(efetivo(m,k),false,null,360,chaveRx(m,k),0)))erros.push(nome+k);
+    }
+    ficha.ale="";ficha.alergiaEstado="nega";
+    const esperados={"Tramadol oral":/seroton.*convuls/i,"Ciclobenzaprina":/seroton/i,"Linezolida":/seroton/i,
+      "Fluoxetina":/seroton/i,"Escitalopram":/QT/i,"Carbonato de lítio":/seroton/i,"Venlafaxina":/seroton/i,
+      "Amitriptilina":/tricíclic/i,"Hidroxizina":/QT/i,"Moxifloxacino":/QT/i,"Amiodarona oral":/QT/i,"Bupropiona":/convuls/i};
+    for(const [nome,re] of Object.entries({...esperados,"Dipirona oral":null,"Moxifloxacino colírio":null})){
+      const outro=ADULTO.find(x=>x.nome===nome),ch=chaveRx(outro,0);
+      for(const k of [0,1,2]){
+        const c=chaveRx(m,k);selecionados[c]=selecionados[ch]=true;
+        const aviso=conflitoReceita(c);
+        if(aviso!==conflitoReceita(ch)||(re?!re.test(aviso):!!aviso))erros.push(nome+" "+k);
+        delete selecionados[c];delete selecionados[ch];
+      }
+    }
+    return erros;
+  });
+  ok(!erros.length,erros.join(", "));
+  await p.check("#det .conferirRx");await rx(p).click();
+  await abrir(p,"Tramadol oral",0,null,30);
+  const op=p.locator("#det .receitaAdulto input");
+  if(await op.count())await op.first().check();
+  await rx(p).click();
+  ok(await p.isDisabled("#copiarRx")&&/seroton/i.test(await p.innerText("#rxInfo")),"associação de risco liberada");
+  await rx(p).click();
+  ok(await p.isEnabled("#copiarRx")&&/clomipramina/i.test(await p.inputValue("#rxTexto")),"não recuperou a receita");
+});
 
 
 

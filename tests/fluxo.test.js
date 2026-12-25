@@ -254,7 +254,7 @@ caso("receita","conferir todos os modelos com retenção em ambos os catálogos"
     return {total,erros,receitas};
   });
   ok(!erros.length,"classificação da apresentação "+JSON.stringify(erros.slice(0,4)));
-  ok(JSON.stringify(receitas)===JSON.stringify({A:303,P:156,T:13}),"cobertura de modelos "+JSON.stringify(receitas));
+  ok(JSON.stringify(receitas)===JSON.stringify({A:306,P:156,T:13}),"cobertura de modelos "+JSON.stringify(receitas));
   ok(JSON.stringify(total)===JSON.stringify({A:43,P:48,T:2}),"antimicrobianos por grupo "+JSON.stringify(total));
 });
 

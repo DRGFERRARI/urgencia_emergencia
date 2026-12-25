@@ -57,7 +57,7 @@ async function executar() {
 grupo("catalogo",()=>{
   const codigos=new Set(), fontes=new Set();
   let aps=0, refs=0, semSaida=0, confirmacao=0, esquemaUnico=0;
-  verificar(ADULTO.length===358 && MEDS.length===152 && Object.keys(REVISAO_DA_DOSE).length===510,"quantidade de cartões");
+  verificar(ADULTO.length===359 && MEDS.length===152 && Object.keys(REVISAO_DA_DOSE).length===511,"quantidade de cartões");
   for(const [letra,lista,modo,w,i] of [["P",MEDS,"ped",20,72],["A",ADULTO,"adu",70,480]]) {
     casoClinico(modo,w,i);
     lista.forEach((m0,j)=>{
@@ -115,7 +115,7 @@ grupo("catalogo",()=>{
   }
   verificar(TOPICOS.every(t=>!/\bUI?\b/.test(t.join(" "))),"unidades por extenso nos atalhos");
   verificar(TOPICOS.length===13&&TOPICOS.every(t=>FONTES_TOPICOS[t[0]]?.every(k=>!!FONTES_CLINICAS[k])),"fontes dos atalhos");
-  verificar(aps===733&&codigos.size===510&&refs===20&&semSaida===34&&confirmacao===193&&esquemaUnico===1,"cobertura",[aps,codigos.size,refs,confirmacao,esquemaUnico]);
+  verificar(aps===736&&codigos.size===511&&refs===20&&semSaida===34&&confirmacao===196&&esquemaUnico===1,"cobertura",[aps,codigos.size,refs,confirmacao,esquemaUnico]);
   resultadoClinico.totais={cartoes:codigos.size,aps,urls:fontes.size,semSaida,confirmacao,esquemaUnico};
 });
 grupo("cad",()=>{

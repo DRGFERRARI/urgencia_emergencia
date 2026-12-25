@@ -5378,6 +5378,32 @@ const ADULTO_PS = [
     fx: [["Adulto","1 gota em cada olho 2×/dia, de manhã e à noite"],["Máximo","1 gota por olho até 4×/dia, apenas se indicado"]],
     obs: "Ardor passageiro ao pingar. Contém cloreto de benzalcônio: retirar as lentes de contato antes e recolocar depois de pelo menos 15 minutos. Compressas frias e lágrima artificial ajudam.",
     rx: { nome: "Fumarato de cetotifeno 0,345 mg/mL (equivale a 0,25 mg/mL de cetotifeno), solução oftálmica", uso: "OFTÁLMICO", opc: [["1 gota 2x/dia", "Pingar 1 gota em cada olho 2 vezes ao dia, pela manhã e à noite, enquanto durarem os sintomas, até o retorno."]] } },
+  { cat: "Psiquiatria", nome: "Clomipramina", via: "VO", checarIdade: true, idosoManual: true,
+    apres: "Comprimidos revestidos de 10 e 25 mg e de liberação prolongada de 75 mg (SR)",
+    fonte: "Clo e Anafranil / Anafranil SR, bulas profissionais. NICE CG31. RENAME 2024. Anvisa, lista C1.",
+    ind: "Antidepressivo tricíclico. Depressão, transtorno obsessivo-compulsivo (TOC), fobias, pânico e agorafobia. No TOC, considerar após resposta inadequada ou intolerância a um ISRS. Sem uso de resgate.",
+    fx: [["Pânico ou agorafobia","Início com 10 mg/dia. Titular conforme resposta e tolerância. Usual 25–100 mg/dia, máximo 150 mg/dia"],
+         ["Depressão, TOC ou fobias","Bula para adultos prevê início com 50–75 mg/dia. Titular gradualmente, se indicado, até 100–150 mg/dia. Máximo de 250 mg/dia em casos graves sob supervisão"],
+         ["Após resposta · depressão, TOC ou fobias","Manutenção de 50–100 mg/dia. Confirmar dose diária e formulação. Sem titulação automática"]],
+    obs: "Contraindicada com IMAO ou nos 14 dias antes ou depois, no infarto recente e no QT longo congênito. A bula de Anafranil contraindica aleitamento e doação de leite. Conferir trocas de antidepressivos, sobretudo fluoxetina. Rever serotoninérgicos, risco de convulsões, efeitos anticolinérgicos e sedação. Evitar fármacos que prolongam QT e corrigir hipocalemia. Aferir PA e obter ECG se risco cardiovascular relevante. Avaliar bipolaridade e risco de suicídio. Superdose cardiotóxica. Limitar quantidade e avaliar imediatamente se risco atual. Individualizar a partir de 60 anos. Retirada gradual.",
+    aps: [
+      { rot: "10 mg · revestido", bulaAp: "Clo 10 mg", sus: SUS_B,
+        escolhaRx: "Confirme o início já orientado para pânico ou agorafobia, interações, QT e risco de suicídio",
+        rx: { nome: "Cloridrato de clomipramina 10 mg, comprimido revestido", ctrl: "c1", opc: [
+          ["10 mg/dia · etapa inicial do plano em acompanhamento","Tomar 1 comprimido de 10 mg por via oral 1 vez ao dia, até a reavaliação programada. Engolir sem mastigar. Não dirigir nem consumir álcool. Não mudar a dose nem interromper por conta própria."]
+        ] } },
+      { rot: "25 mg · revestido", bulaAp: "Anafranil 25 mg", sus: SUS_B,
+        escolhaRx: "Escolha a manutenção já prescrita para depressão, TOC ou fobias após conferir interações, QT e risco de suicídio",
+        rx: { nome: "Cloridrato de clomipramina 25 mg, comprimido revestido", ctrl: "c1", opc: [
+          ["25 mg 2 vezes ao dia · 50 mg/dia","Tomar 1 comprimido inteiro de 25 mg por via oral 2 vezes ao dia (50 mg por dia), até a reavaliação. Engolir sem mastigar. Não dirigir nem consumir álcool. Não interromper por conta própria."],
+          ["25 mg 3 vezes ao dia · 75 mg/dia","Tomar 1 comprimido inteiro de 25 mg por via oral 3 vezes ao dia (75 mg por dia), até a reavaliação. Engolir sem mastigar. Não dirigir nem consumir álcool. Não interromper por conta própria."]
+        ] } },
+      { rot: "75 mg · liberação prolongada (SR)", bulaAp: "Anafranil SR 75 mg", sus: SUS_N,
+        escolhaRx: "Confirme a manutenção já prescrita com SR para depressão, TOC ou fobias, interações, QT e risco de suicídio",
+        rx: { nome: "Cloridrato de clomipramina 75 mg, comprimido de liberação prolongada (SR)", ctrl: "c1", opc: [
+          ["75 mg/dia · liberação prolongada","Tomar 1 comprimido inteiro de 75 mg de liberação prolongada por via oral 1 vez ao dia, à noite, até a reavaliação. Engolir sem mastigar. Não dirigir nem consumir álcool. Não interromper por conta própria."]
+        ] } }
+    ] },
 ];
 /* FASE2-FIM */
 const CATS_EMERG = ADULTO.map(m => m.cat).filter((c, k, a) => a.indexOf(c) === k);
@@ -6122,6 +6148,16 @@ function impedimento(m, ped, w, i) {
     (c.perfil && c.perfil !== (ped ? "ped" : "adu") ? "perfil " + nomePerfil(c.perfil) + " ativo. Confira o perfil acima ou use Novo" : "");
 }
 const paresEvitarRx=[
+  // Pares que exigem revisão individual antes de usar um modelo pronto, sem orientar suspensão.
+  ["A:Clomipramina","A:Linezolida","Linezolida com clomipramina. Risco de síndrome serotoninérgica. Avaliar alternativa e monitorização com a equipe"],
+  ["A:Clomipramina","A:Tramadol oral","Tramadol com clomipramina. Risco de síndrome serotoninérgica e convulsões. Rever a analgesia"],
+  ["A:Clomipramina","A:Bupropiona","Bupropiona pode elevar a exposição à clomipramina e aumentar o risco de convulsões. Rever o esquema"],
+  ["A:Clomipramina","A:Escitalopram","Escitalopram com clomipramina. Rever risco de prolongamento do QT e síndrome serotoninérgica"],
+  ...["Amitriptilina","Nortriptilina"].map(n=>["A:Clomipramina","A:"+n,n+" com clomipramina. Dois tricíclicos. Rever risco cardíaco e serotoninérgico"]),
+  ...["Sertralina","Fluoxetina","Paroxetina","Venlafaxina","Duloxetina","Carbonato de lítio","Ciclobenzaprina","Trazodona"]
+    .map(n=>["A:Clomipramina","A:"+n,n+" com clomipramina. Risco de síndrome serotoninérgica. Rever a associação e o intervalo em caso de troca"]),
+  ...["Hidroxizina","Amiodarona oral","Haloperidol oral","Clorpromazina oral","Domperidona","Ondansetrona oral","Moxifloxacino","Azitromicina","Claritromicina","Levofloxacino"]
+    .map(n=>["A:Clomipramina","A:"+n,n+" com clomipramina. Evitar a associação pelo risco de prolongamento do QT. Rever alternativa"]),
   ["Aciclovir — varicela","Aciclovir — gengivoestomatite herpética","Há dois esquemas de aciclovir oral. Escolha um conforme a indicação"],
   ["Metronidazol — giardíase","Metronidazol — amebíase","Há dois esquemas de metronidazol oral. Escolha um conforme a indicação"],
   ["Amoxicilina — dose alta","Amoxicilina + clavulanato","Os dois modelos já fornecem amoxicilina. Escolha um único esquema. Se a associação de formas for deliberada, individualize a dose total e o teor de clavulanato"],
@@ -8252,6 +8288,7 @@ function botaoAcao(txt,aoClicar,id,classe="btn") {
    indicação, cuidados ou fonte, que podem mencionar outros fármacos. */
 const normAtivo = s => semAcento(s||"").replace(/[^a-z0-9]+/g," ").trim();
 const termosEquivalentes = {
+  clomipramina:["anafranil","anafranil sr","clo","cloridrato de clomipramina"],
   amendoim:["oleo de amendoim"], lanolina:[], amendoas:["amendoa","oleo de amendoas","oleo de amendoa"],
   dipirona:["metamizol","metamizole"], paracetamol:["acetaminofeno"],
   aas:["acido acetilsalicilico","aspirina"], adrenalina:["epinefrina"], noradrenalina:["norepinefrina"],
@@ -8881,6 +8918,7 @@ const MARCAS = {
   "Escitalopram": ["Lexapro", "Exodus", "Reconter"],
   "Amitriptilina": ["Amytril"],
   "Nortriptilina": ["Pamelor"],
+  "Clomipramina": ["Anafranil", "Anafranil SR", "Clo"],
   "Venlafaxina": ["Efexor XR", "Venlift OD"],
   "Trazodona": ["Donaren", "Donaren Retard"],
   "Quetiapina": ["Seroquel"],
@@ -10296,6 +10334,13 @@ const ORIGEM_CATALOGO = {
 /* Revisão documental de medicamentos. Os identificadores de fonte incluem a página do PDF quando disponível.
    O texto da revisão e os destinos dos links fazem parte da cópia offline. A abertura dos links requer conexão. */
 const FONTES_CLINICAS = {
+  "clo10:11": ["EMS Sigma · Clo 10 mg, bula profissional (cópia) · pp. 2 e 11","https://uploads.consultaremedios.com.br/drug_leaflet/pro/Bula-Clo-Profissional-Consulta-Remedios.pdf#page=11"],
+  "anafranil:8": ["Sandoz · Anafranil 25 mg e SR 75 mg, bula profissional de 03/07/2026 (cópia) · pp. 4–9","https://farmacia.salvador.br/bula/documentos/100470657-health_professional-bdb8b880d521117c0d92250017526326.pdf#page=8"],
+  "clomi:toc": ["NICE · TOC em adultos, CG31 · 1.5.4.4 e 1.5.4.11–15","https://www.nice.org.uk/guidance/cg31/chapter/Recommendations"],
+  "clomi:rename": ["MS · RENAME 2024, componente básico · p. 95 do arquivo","https://bvsms.saude.gov.br/bvs/publicacoes/relacao_nacional_medicamentos_2024.pdf#page=95"],
+  "clomi:c1": ["Anvisa · RDC 1.052/2026, lista C1, item 38","https://anvisalegis.datalegis.net/action/ActionDatalegis.php?acao=abrirTextoAto&codTipo=&cod_menu=1696&cod_modulo=134&desItem=&desItemFim=&numeroAto=00001052&orgao=RDC%2FDC%2FANVISA%2FMS&pesquisa=true&seqAto=000&tipo=RDC&valorAno=2026"],
+  "clomi:zyvox": ["Zyvox · bula profissional (cópia), interação com tricíclicos · p. 31","https://uploads.consultaremedios.com.br/drug_leaflet/pro/Bula-Zyvox-Profissional-Consulta-Remedios.pdf#page=31"],
+  "clomi:ciclo": ["Aché · ciclobenzaprina, interação com tricíclicos · p. 3","https://www.ache.com.br/wp-content/uploads/application/pdf/cloridrato-de-ciclobenzaprina.pdf#page=3"],
   "dipsec:5": ["SBP · Abordagem da febre aguda em pediatria, 2025 · p. 5","https://www.sbp.com.br/fileadmin/user_upload/sbp/2025/maio/15/24896e-DC_-Abordag_Febre_Aguda_em_Pediatria_e_Reflexoes_DIGITAL.pdf#page=5"],
   "dipnow": ["Novalgina · bula do paciente, gotas","https://www.novalgina.com.br/produtos/adulto/gotas/bula"],
   "diporal:6-7": ["Novalgina oral · tabela de doses, bula do paciente, cópia histórica Sanofi · pp. 6–7","https://vfarma1.vannon.com.br/BACKOFFICE/Uploads/Bula/novalgina.pdf#page=6"],
@@ -12413,6 +12458,7 @@ const REVISAO_DA_DOSE = {
   "A:Fenticonazol": ["A355","Creme 20 mg/g, 5 g à noite por 7 dias, ou óvulo de 600 mg em dose única. Evitar na gestação.",["fentvc:2-3","fenti:2-3","pcistbis:117"]],
   "A:Moxifloxacino colírio": ["A356","Cloridrato 5,45 mg/mL equivale a 5 mg/mL de moxifloxacino. Uma gota 3 vezes/dia por 7 dias.",["vigam:2","vigam:4","bacteriale"]],
   "A:Tobramicina + dexametasona colírio": ["A357","1–2 gotas de 4/4 a 6/6 h. Intensificação apenas nas primeiras 24–48 h. Até 20 mL inicialmente. Reexame obrigatório antes de repetir.",["tobraxd:10","tobraxd:13-16","tobrc:6","bacteriale"]],
+  "A:Clomipramina": ["A359","Clo 10 mg para o início já orientado no pânico ou na agorafobia. Para manutenção de depressão, TOC ou fobias, o modelo cobre 25 mg duas ou três vezes ao dia ou SR 75 mg à noite. São recortes da bula. O limite de 60 anos para o texto automático é uma precaução do aplicativo. Verificar também os medicamentos em uso fora da receita.",["clo10:11","anafranil:8","clomi:toc","clomi:rename","clomi:c1","clomi:zyvox","tramp:11","clomi:ciclo","bupbr:4"]],
   "A:Cetotifeno colírio": ["A358","Cetotifeno 0,25 mg/mL, 1 gota em cada olho 2 vezes/dia. Máximo de 1 gota 4 vezes/dia.",["octfb:2","octfb:4-5","zaditeb:5"]]
 };
 const FONTES_TOPICOS = {
@@ -12474,7 +12520,7 @@ function referenciaDados(m,id) {
   const [codigo,nota,ids]=REVISAO_DA_DOSE[id];
   d.dataset.codigo=codigo;
   d.append(el("summary",null,"Fontes e critérios da dose · "+codigo),
-    el("strong",null,"Revisão documental · 23/12/2026"),el("p",null,nota));
+    el("strong",null,"Revisão documental · "+(codigo==="A359"?"24/12/2026":"23/12/2026")),el("p",null,nota));
   const dupla=CONFERENCIA_CLINICA[codigo];
   if(dupla){
     const tipo={corrigido:"Correção documentada",delimitado:"Uso condicionado",pendente:"Confirmação pendente"};
