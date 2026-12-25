@@ -536,7 +536,7 @@ teste("integracao","ajuda e identificação do arquivo acompanham a versão",390
   ok((await p.textContent("#avisoOffline")).includes(versao)&&(await p.textContent("footer")).includes(versao),"versão no rodapé");
   await p.click("#comoUsar");await p.fill("#buscarAjuda","Pediatria");
   const texto=await p.innerText("#topicosAjuda");
-  for(const termo of ["Informar peso","Informar idade","concentração","via","prévia","duração","linha","Novo"])
+  for(const termo of ["Informe o peso","Informe a idade","concentração","via","prévia","duração","linha","Novo"])
     ok(texto.includes(termo),"ajuda de Pediatria sem "+termo);
   await p.fill("#buscarAjuda","50 mg/mL");
   ok(/apresentação/.test(await p.innerText("#topicosAjuda")),"exemplo de busca por concentração");
@@ -574,5 +574,141 @@ teste("integracao","conferência da linha vinculada no texto copiado da Ficha",3
   ok(await p.evaluate(t=>copias.length===1&&copias[0]===$("rxTexto").value&&copias[0].toUpperCase().includes(t.toUpperCase()),t),"linha da Ficha diferente da copiada");
   await p.click("#editarCampos");await p.fill("#idade","35");
   ok(await p.isDisabled("#copiarRx")&&await p.evaluate(()=>pendenciasPlano().some(v=>/idade mudou/.test(v))),"cópia liberada com idade anterior");
+});
+teste("revisao","a volta ao peso anterior preserva a linha mas pede a reconferência",390,async p=>{
+  await abrir(p,"Dipirona injetável");await linha(p,3);await ps(p).tap();
+  const antes=await p.evaluate(()=>ficha.cd);
+  await p.click("#det .revisarFicha");await p.click("#editarCampos");
+  await p.fill("#peso","19");await p.fill("#peso","18");
+  ok(await p.evaluate(t=>ficha.cd===t&&ficha.planos.length===1&&pendenciasPlano().length===1,antes),"voltou a liberar o plano antigo");
+  ok(await p.isDisabled("#copiarRx")&&!(await p.inputValue("#rxTexto")).includes(antes),"linha inválida no documento");
+  await p.evaluate(()=>$("copiarRx").click());ok(await p.evaluate(()=>!copias.length),"copiou o plano antigo");
+  await p.evaluate(()=>$("corrigirPendencia").click());
+  ok(!await p.locator("#det .opcoesPS input:checked").count()&&await ps(p).isDisabled(),"reutilizou a escolha");
+  await linha(p,3);await ps(p).tap();
+  ok(!await p.locator("#compararPlano").count()&&await p.evaluate(t=>ficha.cd===t&&ficha.planos.length===1&&!pendenciasPlano().length&&!ficha.eventos.length,antes),"duplicou ou exigiu comparar linhas idênticas");
+  await p.click("#retomarRevisao");await p.click("#copiarRx");
+  ok(await p.evaluate(t=>copias.length===1&&copias[0].includes(t),antes),"cópia não recuperada");
+});
+teste("revisao","o plano continua pendente ao desfazer a mudança e pode ser retirado",1366,async p=>{
+  for(const campo of ["idade","unidade","perfil","apresentação"]){
+    await novo(p);await abrir(p,"Ceftriaxona — dose padrão",0,10,36);await ps(p).click();
+    if(campo==="idade"){await p.fill("#idade","2,");await p.fill("#idade","36");}
+    if(campo==="unidade"){await p.selectOption("#idadeUn","a");await p.selectOption("#idadeUn","m");}
+    if(campo==="perfil")await p.evaluate(()=>{perfilAtivo="adu";render();perfilAtivo="ped";render()});
+    if(campo==="apresentação")for(const k of ["1","0"])await p.selectOption('#det select[aria-label^="Apresentação"]',k);
+    await p.click("#modoFicha");
+    ok(await p.isDisabled("#copiarRx")&&await p.isVisible("#removerPendente"),"plano reaproveitado "+campo);
+    p.once("dialog",d=>d.accept());await p.click("#removerPendente");
+    ok(await p.evaluate(()=>!ficha.cd&&!ficha.planos.length&&!pendenciasPlano().length),"não retirou "+campo);
+  }
+});
+teste("revisao","apenas navegar não invalida a linha e uma dose diferente exige comparação",390,async p=>{
+  await abrir(p,"Dipirona injetável");await linha(p,2);await ps(p).tap();
+  const anterior=await p.evaluate(()=>ficha.cd);
+  await p.click("#modoEsc");await p.click("#modoPed");
+  ok(await p.evaluate(()=>!pendenciasPlano().length),"pediu confirmação sem alteração");
+  await abrir(p,"Hidrocortisona");await p.fill("#peso","22");await p.fill("#peso","18");
+  await abrir(p,"Dipirona injetável");await linha(p,3);await ps(p).tap();
+  ok(await p.isVisible("#compararPlano")&&!await p.isDisabled("#atualizarPlano"),"não comparou a linha diferente");
+  await p.click("#atualizarPlano");
+  ok(await p.evaluate(t=>!pendenciasPlano().length&&ficha.cd!==t&&ficha.planos.length===1,anterior),"não reconciliou a mudança");
+});
+teste("revisao","a bomba fechada também perde a confirmação ao trocar e voltar",390,async p=>{
+  await abrir(p,"Noradrenalina",0,18,68);
+  await p.click("#conferirBomba > summary");await p.check("#confirmaRotulo");await p.fill("#vazaoBomba","4");
+  await p.waitForFunction(()=>bombaAtual?.aberta);
+  await abrir(p,"Hidrocortisona");await abrir(p,"Noradrenalina");
+  ok(await p.isChecked("#confirmaRotulo")&&await p.inputValue("#vazaoBomba")==="4","perdeu a conferência na consulta do mesmo caso");
+  await abrir(p,"Hidrocortisona");await p.fill("#peso","19");await p.fill("#peso","18");
+  await abrir(p,"Noradrenalina");
+  ok(!await p.isChecked("#confirmaRotulo")&&!await p.inputValue("#vazaoBomba")&&/Confira de novo o rótulo/.test(await p.innerText("#conferirBomba")),"usou a bomba anterior");
+  await p.check("#confirmaRotulo");await p.fill("#vazaoBomba","3");
+  await p.click("#modoFicha");await p.fill("#idade","69");await p.fill("#idade","68");
+  await abrir(p,"Noradrenalina");
+  ok(!await p.isChecked("#confirmaRotulo")&&!await p.inputValue("#vazaoBomba"),"mudança na Ficha ignorada");
+});
+teste("revisao","Corrigir aponta para a conferência ou a duração, sem retirar a Receita",390,async p=>{
+  for(const [nome,controle] of [["Hidroxizina",".conferirRx"],["Fexofenadina",".prazoPed select"]]){
+    await novo(p);await abrir(p,nome);const alvo=p.locator("#det "+controle);
+    if(nome==="Hidroxizina")await alvo.check();
+    else await alvo.selectOption({index:1});
+    await rx(p).click();await p.fill("#peso","19");await p.tap("#abaRx");await p.tap("#corrigirPendencia");
+    ok(await alvo.evaluate(e=>document.activeElement===e)&&await p.evaluate(()=>contaSel()===1),"Corrigir desviou de "+nome);
+  }
+});
+teste("navegacao","busca por nome continua compartilhada ao voltar de Adulto",390,async p=>{
+  await p.fill("#busca","dipirona");await p.locator("#rol .it").filter({hasText:"Dipirona oral"}).first().tap();
+  await p.click("#modoAdu");await p.fill("#busca","ceftriaxona");await p.locator("#rol .it").filter({hasText:"Ceftriaxona"}).first().waitFor();
+  await p.goBack();await p.waitForFunction(()=>modoApp==="ped");
+  ok(await p.inputValue("#busca")==="ceftriaxona"&&!await p.locator("#det .med").count(),"termo antigo reabriu o cartão anterior");
+});
+for(const largura of [320,360,390,1024,1366])teste("navegacao","esquemas longos sem destaque indevido nem colunas estreitas",largura,async p=>{
+  for(const nome of ["Lamotrigina","Topiramato"]){
+    await abrir(p,nome,0,14,36);
+    const linhas=await p.locator("#det .calc .line").evaluateAll(ls=>ls.map(l=>{
+      const v=l.querySelector(".v"),est=getComputedStyle(v),r=v.getBoundingClientRect();
+      return [l.matches(".big"),r.width/l.parentNode.clientWidth,Math.round(r.height/parseFloat(est.lineHeight))];
+    }));
+    ok(linhas.length>1&&linhas.every(([d,w,n])=>!d&&w>.82&&n<=(largura<980?9:largura<1280?8:5)),nome+" "+JSON.stringify(linhas));
+  }
+});
+teste("revisao","Voltar restaura os resultados específicos sem gravar a busca",390,async p=>{
+  await p.fill("#peso","18");await p.fill("#idade","5");await p.fill("#busca","ceftriaxona IM");
+  const itens=p.locator("#rol .formaBusca");await itens.first().tap();
+  ok(await p.inputValue('#det select[aria-label^="Apresentação"]')==="2","forma IM");
+  await p.goBack();await p.waitForFunction(()=>document.querySelectorAll("#rol .formaBusca").length===2);
+  ok(await p.inputValue("#busca")==="ceftriaxona IM"&&await itens.last().getAttribute("data-ap")==="3"&&!await p.locator("#det .med").count(),"perdeu os resultados");
+  await p.goForward();await p.waitForSelector("#det .med");
+  ok(await p.inputValue('#det select[aria-label^="Apresentação"]')==="2","avanço não reencontra o cartão");
+  ok(!/ceftriaxona|mg\/ml/i.test(await p.evaluate(()=>[location.href,JSON.stringify(history.state),JSON.stringify(localStorage),JSON.stringify(sessionStorage)].join(" "))),"vazamento da busca");
+  await novo(p);await p.goBack();await p.waitForFunction(()=>!$("busca").value);
+  ok(await p.evaluate(()=>!$("peso").value&&!$("idade").value&&!JSON.stringify([...navegacaoLocal]).includes("ceftriaxona")),"Novo trouxe dados da busca anterior");
+});
+teste("revisao","problemas, escalas e atalhos de outra aba com siglas, formas ou números",1366,async p=>{
+  const naoEncontrados=await p.evaluate(()=>{
+    const erros=[];
+    for(const [q,termo] of [["candidíase oral","Nistatina"],["sais de reidratação oral","reidratação oral"],["CURB-65","Ver em Escalas"],["curb65","Ver em Escalas"],["ABCD2","Ver em Escalas"],["CHA2DS2-VA","Ver em Escalas"],["PECARN < 2 a","Ver em Escalas"],["PECARN ≥ 2 a","Ver em Escalas"],["Manitol 20%","Só na aba Adulto"],["Tramadol oral","Só na aba Adulto"],["Zitromax IV","Só na aba Adulto"]]){
+      $("busca").value=q;aplicarBusca(false);
+      if(!$("lista").textContent.includes(termo)||contaSel()||ficha.planos.length)erros.push(q);
+    }
+    trocarModo("ficha");perfilAtivo="ped";$("f-busca-med").value="candidíase oral";resultadosPS();
+    if(!$("f-res").textContent.includes("Nistatina"))erros.push("Ficha");
+    return erros;
+  });
+  ok(!naoEncontrados.length,naoEncontrados.join(" / "));
+});
+teste("revisao","início com alvos distintos não usa o primeiro sem escolha",1366,async p=>{
+  for(const [nome,k] of [["Oxcarbazepina",0],["Ácido valproico / valproato de sódio",0],["Ácido valproico / valproato de sódio",1]]){
+    await novo(p);await abrir(p,nome,k,50,156);
+    const semAlvo=async()=>await p.evaluate(nome=>{
+      const m=MEDS.find(m=>m.nome===nome),e=efetivo(m);
+      return !document.querySelector("#det .opcoesRx input:checked,#det .calc,#det .previaRx,#det .medidaOral input")&&
+        ![...document.querySelectorAll("#det .apres")].some(a=>a.textContent.includes(regra(e,156,50)))&&
+        /escolha|selecione/i.test(resumoDose(m,50,156,true).txt);
+    },nome);
+    ok(await semAlvo()&&await rx(p).isDisabled(),"alvo antecipado "+nome+k);
+    const ops=p.locator("#det .opcoesRx input");
+    await ops.nth(1).check();
+    ok(await rx(p).isEnabled()&&await p.isVisible("#det .calc")&&await p.isVisible("#det .previaRx"),"não ativou a segunda opção "+nome+k);
+    const txt=await p.innerText("#det .previaRx");
+    await rx(p).click();ok((await p.inputValue("#rxTexto")).endsWith(txt),"segunda opção não chegou à receita");
+    await p.fill("#peso","51");await p.fill("#peso","50");
+    ok(await semAlvo()&&await p.isDisabled("#copiarRx"),"alvo reapareceu sem escolha "+nome+k);
+    await rx(p).click();ok(await p.evaluate(()=>!contaSel()),"retirada bloqueada");
+    await ops.first().check();ok(await p.isVisible("#det .calc")&&await ops.first().isChecked(),"não recuperou o cálculo");
+  }
+});
+teste("revisao","resumo da lista não destaca outra indicação quando o cartão compara esquemas",390,async p=>{
+  for(const nome of ["Lamotrigina","Topiramato"]){
+    await abrir(p,nome,0,45,156);
+    const ops=p.locator("#det .opcoesRx input");
+    const resumo=()=>p.evaluate(nome=>resumoDose(MEDS.find(m=>m.nome===nome),45,156,true).txt,nome);
+    ok(/escolha|selecione/i.test(await resumo())&&!await p.locator("#det .opcoesRx input:checked").count(),"resumo presumiu a indicação "+nome);
+    await ops.nth(1).check();
+    const rotulo=await ops.nth(1).evaluate(e=>e.closest("label").textContent);
+    ok((await resumo()).includes(rotulo)&&!await p.locator("#det .calc .line.big").count(),"resumo ou destaque divergiu da escolha "+nome);
+    ok(await p.locator("#det .calc .line").count()>1,"perdeu orientações alternativas");
+  }
 });
 executar().catch(e=>{console.error(e.message);process.exitCode=1;});
