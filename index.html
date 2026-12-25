@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#141618">
 <meta name="robots" content="noindex">
 <meta name="referrer" content="no-referrer">
-<meta name="version" content="2026.12.24-r3">
+<meta name="version" content="2026.12.25-r1">
 <title>Dose e Conduta</title>
 <meta name="application-name" content="Dose e Conduta">
 <meta property="og:type" content="website">
@@ -376,6 +376,7 @@
 .dose-cx.calc{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));grid-gap:12px 18px}
 .dose-cx.calc .line{display:block}
 .dose-cx.calc .line.big{grid-column:1/-1;order:-1}
+.dose-cx.calc.compararAlvos{grid-template-columns:minmax(0,1fr)}
 .dose-cx.calc .line.big .v{font-size:32px;line-height:1.1;letter-spacing:-.01em}
 .dose-cx .line.fx+.line.fx{margin-top:9px}
 .dose-cx.inf .line:not(.fx) .v{font-size:19px}.dose-cx.inf .line.big:not(.fx) .v{font-size:24px}
@@ -628,6 +629,8 @@ h2{font-family:var(--fc);font-weight:700;letter-spacing:.1em;color:var(--text);f
 .pedirDado{display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap;border-left:3px solid var(--accent);background:var(--accent-soft);padding:9px 10px;margin:10px 0;font-weight:500}
 .pedirDado span{flex:1 1 170px}
 .pedirDado .btn,#f-res .pedirDado .btn{display:flex;align-items:center;justify-content:center;text-align:center;text-decoration:none;margin:0;min-height:44px;font:700 15px/1.2 var(--fc);padding:9px 14px}
+.pedirDado.dadosPed{gap:8px}
+.pedirDado.dadosPed .btn{padding-inline:8px}
 @media(max-width:520px){.pedirDado .btn{flex-grow:1}}
 .esquemaUnico{font-size:15px;line-height:1.3;margin:0 0 8px}
 .esquemaUnico strong{display:block;margin-bottom:4px}
@@ -639,7 +642,7 @@ h2{font-family:var(--fc);font-weight:700;letter-spacing:.1em;color:var(--text);f
 .opcoesRx,.opcoesPS{display:grid;gap:6px;grid-template-columns:minmax(0,1fr)}
 .opcoesPS .opcaoAdulto span{white-space:pre-line;min-width:0}
 .opcoesPS .opcaoAdulto .pslinha{background:none;padding:0;margin:0;border:0;letter-spacing:inherit;font:inherit}
-.maisPS>summary{padding:11px 0;cursor:pointer;min-height:44px;font-weight:600;line-height:1.35;overflow-wrap:anywhere}
+.maisPS>summary{scroll-margin-top:calc(var(--hh) + 8px);padding:11px 0;cursor:pointer;min-height:44px;font-weight:600;line-height:1.35;overflow-wrap:anywhere}
 .maisPS[open]+.pslinha{display:none}
 .bloco .irDose:not([hidden]){display:flex;justify-content:center;align-items:center;text-decoration:none;min-height:44px;white-space:normal;text-align:center}
 .bloco .irDose[hidden]{display:none}
@@ -650,7 +653,15 @@ h2{font-family:var(--fc);font-weight:700;letter-spacing:.1em;color:var(--text);f
 .med .opcaoAdulto:has(input:disabled){border-style:dashed;color:var(--muted);cursor:default}
 .med .opcaoAdulto input:disabled{cursor:default}
 .med .confirmacaoRx{font-size:15px;margin:7px 0}
-.receitaAdulto .tag.danger{display:block;white-space:normal;line-height:1.35;margin-top:7px}
+.receitaPed{overflow-wrap:anywhere}
+.receitaPed .tituloOpcoes,.receitaPed .alertaRx{font-weight:600;font-size:15px;margin:8px 0 5px}
+.receitaPed .confirmacaoRx small{display:block;line-height:1.35;margin-top:3px;font-size:14px;font-weight:500}
+.receitaPed .opcoesDuracao{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:7px}
+.receitaPed .opcoesDuracao label{flex:1 1 auto;min-width:0}
+.receitaPed .modeloRx{background:var(--card-2);border-left:3px solid var(--accent);padding:8px 11px;margin-top:7px;font-size:15px;line-height:1.35}
+.receitaPed .previaRx{white-space:pre-line;margin-top:4px}
+.receitaPed .modeloRx .nota{margin:4px 0 0}
+.receitaPed .tag.danger,.receitaAdulto .tag.danger{display:block;white-space:normal;line-height:1.35;margin-top:7px}
 #casoAtual,.ferramenta>summary{font:700 14px/1.3 var(--fc);cursor:pointer;letter-spacing:.035em;overflow-wrap:anywhere}
 #casoAtual{padding:9px 2px;border-block:1px solid var(--line)}
 #perfilCaso[open]{flex-basis:100%;padding-bottom:8px}
@@ -829,6 +840,13 @@ ul.ref .alert{margin-top:6px}
 #f-res .outrasCondutas>summary{min-height:44px;cursor:pointer;padding:11px 0;font-weight:600;line-height:1.4}
 #f-res .consultaPed{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px;border-bottom:1px solid var(--line);padding:7px 3px;text-decoration:none;color:var(--accent);font-weight:600;overflow-wrap:anywhere}
 #f-res .consultaPed::after{content:"›";font-size:21px}
+.formaBusca .corpoForma{display:block;width:100%;min-width:0;overflow-wrap:anywhere}
+.formaBusca .l1{display:flex;align-items:center;justify-content:space-between;gap:7px}
+.formaBusca .nm{font-weight:700}
+.formaBusca .rotForma,.formaBusca small{display:block;line-height:1.35;white-space:normal;margin-top:3px}
+.formaBusca .rotForma{font-size:15px}
+#rol.formasBusca .it{padding-block:11px;min-height:48px}
+#rol.formasBusca .it:focus-visible{outline:2px solid var(--accent);outline-offset:-3px}
 #f-res .consultaPed:hover,#f-res .consultaPed:focus-visible{text-decoration:underline;text-underline-offset:3px}
 .doseNaReceita{flex-basis:100%;line-height:1.45;overflow-wrap:anywhere}
 .doseNaReceita strong{color:var(--fg,inherit)}
@@ -1037,7 +1055,7 @@ html[data-tema="claro"] #exemplo[data-perfil="ped"]{--accent:#00704c;--accent-so
 
 <div class="layout">
   <main>
-    <div id="avisoOffline" role="status" hidden>Versão local 2026.12.24-r3 · catálogo de 24/12/2026. Esta cópia não recebe atualizações. <a href="https://doseeconduta.com.br/" target="_blank" rel="noopener noreferrer">Conferir versão publicada</a></div>
+    <div id="avisoOffline" role="status" hidden>Versão local 2026.12.25-r1 · catálogo de 24/12/2026. Esta cópia não recebe atualizações. <a href="https://doseeconduta.com.br/" target="_blank" rel="noopener noreferrer">Conferir versão publicada</a></div>
     <section id="boasVindas" aria-labelledby="tituloBoasVindas" hidden>
       <div>
         <h2 id="tituloBoasVindas">Bem-vindo ao Dose e Conduta</h2>
@@ -1076,7 +1094,7 @@ html[data-tema="claro"] #exemplo[data-perfil="ped"]{--accent:#00704c;--accent-so
     <div id="lista"></div>
     <footer>
       <button class="btn" id="temaM" type="button" style="display:block;margin:0 0 12px;min-height:44px">Trocar tema claro/escuro</button>
-      <strong>Dose e Conduta</strong> · versão 2026.12.24-r3 · Catálogo de medicamentos · 24/12/2026.
+      <strong>Dose e Conduta</strong> · versão 2026.12.25-r1 · Catálogo de medicamentos · 24/12/2026.
       Ferramenta de apoio para médicos. Não substitui bula, protocolo institucional nem julgamento clínico.
       Na seção de adulto, confira sempre a diluição realmente preparada: a vazão calculada só vale para o preparo indicado no cartão.
       Confira sempre a concentração do frasco ou da ampola em mãos, a indicação, a função renal e hepática e alergias.
@@ -1084,7 +1102,7 @@ html[data-tema="claro"] #exemplo[data-perfil="ped"]{--accent:#00704c;--accent-so
       Os 511 cartões de medicamentos passaram por revisão documental assistida por IA. Confira fontes, divergências e restrições no cartão. A revisão não equivale à validação clínica independente. Consulte o <a href="https://github.com/DRGFERRARI/urgencia_emergencia/blob/main/REVISAO.md" target="_blank" rel="noopener">registro de revisões</a>.
       Achou um erro ou tem uma sugestão? Escreva para <a id="contato" href="mailto:gaferrari2707@icloud.com?subject=Dose%20e%20Conduta%3A%20erro%20ou%20sugest%C3%A3o">gaferrari2707@icloud.com</a>, dizendo o medicamento ou a escala, o peso e a idade usados e o que apareceu.
       <div id="copiaLocal">
-        <a class="btn" id="baixarOffline" href="./index.html" download="Dose e Conduta - 2026.12.24-r3.html">Baixar para consulta offline</a>
+        <a class="btn" id="baixarOffline" href="./index.html" download="Dose e Conduta - 2026.12.25-r1.html">Baixar para consulta offline</a>
         O arquivo contém o aplicativo sem os dados do atendimento. Substitua a cópia quando a versão publicada mudar.
       </div>
     </footer>
@@ -5694,7 +5712,14 @@ function dengueReceita(w, crianca) {
 /* Arredonda para um volume que dá para medir na seringa dosadora. */
 function arred(v) { return v < 2 ? Math.max(0.1, Math.round(v * 10) / 10) : Math.round(v * 2) / 2; }
 function idadeTxt(meses) {
-  return meses >= 24 ? fmt(meses / 12) + " anos" : meses === 12 ? "1 ano" : fmt(meses) + (meses === 1 ? " mês" : " meses");
+  if(meses>=216)return fmt(meses/12)+" anos";
+  if(meses===12)return "1 ano";
+  if(meses<24)return fmtPeso(meses)+(meses===1?" mês":" meses");
+  // A entrada aceita centésimos. Um arredondamento em anos pode adiantar a faixa.
+  const centesimos=Math.round(meses*100);
+  if(centesimos%12===0)return fmtPeso(centesimos/1200)+" anos";
+  const resto=centesimos%1200/100;
+  return Math.floor(centesimos/1200)+" anos e "+fmtPeso(resto)+(resto===1?" mês":" meses");
 }
 
 /* ---------- Cálculo ---------- */
@@ -6057,7 +6082,12 @@ const chaveInf = (m,ap) => chave(m) + "|" + (ap ?? apSel[chave(m)] ?? 0);
 /* Texto da dose desejada: o que foi digitado; se nada foi digitado e a infusão tem dose única (mínimo = máximo), essa dose. */
 const doseInf = (m,ap) => { const t = infSel[chaveInf(m,ap)]; return t != null ? t : m.inf.min === m.inf.max ? fmt3(m.inf.min) : ""; };
 const psSel = {};    // chave do medicamento -> origem da linha em Adulto ou índice em Pediatria
-const psAssin = {};  // Pediatria: peso, idade e apresentação em que a linha foi escolhida; se mudarem, a escolha volta à primeira linha
+const psAssin = {};  // Dados vinculados a uma escolha de conduta.
+function invalidarLinhaPed(id){
+  const k="P:"+id;
+  if(psSel[k]!=null)psSel[k]=-1; // houve escolha, mas sua posição já não é segura
+  delete psAssin[k];
+}
 
 /* O alvo digitado não deve mudar entre o campo, o cálculo, o texto e a conferência da bomba. */
 function alvoTexto(n) { return n.toLocaleString("pt-BR",{maximumSignificantDigits:15,useGrouping:false}); }
@@ -6304,8 +6334,13 @@ function conflitoReceita(ch) {
 // Sem duração presumida. O vínculo é invalidado mesmo ao trocar e voltar ao valor inicial.
 const prazosPed=Object.create(null), confirmacoesPed=Object.create(null);
 function escolherAlvo(m,k,w,i) {
-  alvoSel[m.nome]=k;
-  if(m.escolhaRx)confirmacoesPed[m.nome]={w,i};
+  if(k==null){
+    delete alvoSel[m.nome];
+    delete confirmacoesPed[m.nome];
+  }else{
+    alvoSel[m.nome]=k;
+    if(m.escolhaRx)confirmacoesPed[m.nome]={w,i};
+  }
   delete prazosPed[m.nome];
   delete medidasConfirmadas[m.nome];
   render();
@@ -6339,9 +6374,25 @@ function duracaoDoCaso(m,w,i) {
 }
 function textoDias(dias){return dias===1?"1 dia":dias+" dias";}
 
+const temReceitaPed=m=>!!m.rx?.nome&&!m.somenteReferencia;
+function trocarApPed(m,k){
+  const id=chave(m);
+  if(k===(apSel[id]||0))return true;
+  const oferece=temReceitaPed(efetivo(m,k));
+  if(selecionados[id]){
+    const rot=m.aps[k].rot;
+    if(!window.confirm(oferece?
+      "Este item já está na receita. Trocar a receita para “"+rot+"”?\n\nA dose e o volume da receita serão recalculados para essa apresentação. Cancelar mantém a apresentação atual.":
+      "Este item está na receita, e “"+rot+"” não tem receita.\n\nOK: trocar a apresentação e retirar o item da receita. Cancelar mantém a apresentação atual."))return false;
+  }
+  definirAp(id,k);
+  if(!oferece)delete selecionados[id];
+  return true;
+}
 function definirAp(id,k) {
   if(ehChaveAdulto(id) && (apSel[id]??0)!==k)delete psSel[id];
   if(!ehChaveAdulto(id) && (apSel[id]??0)!==k) {
+    invalidarLinhaPed(id);
     delete alvoSel[id];
     delete confirmacoesPed[id];
     delete prazosPed[id];
@@ -6562,18 +6613,48 @@ function focarDado(id) {
   campo.focus({preventScroll:true});
   campo.select();
 }
-function pedirDado(id,explicacao) {
-  const caixa=el("div","pedirDado"),nome=id==="idade"?"idade":"peso";
+function atalhoDado(id,rotulo) {
+  const nome=id==="idade"?"idade":"peso";
   // Como o link de perfil, este atalho só navega. Os botões da Ficha ficam para as condutas.
-  const link=el("a","btn solid",($(id).value.trim()?"Corrigir ":"Informar ")+nome);
+  const link=el("a","btn solid",rotulo||($(id).value.trim()?"Corrigir ":"Informar ")+nome);
   link.href="#"+id;
   link.setAttribute("aria-controls",id);
   link.onclick=ev=>{ev.preventDefault();focarDado(id);};
-  caixa.append(el("span",null,explicacao),link);
+  return link;
+}
+function pedirDado(id,explicacao) {
+  const caixa=el("div","pedirDado");
+  caixa.append(el("span",null,explicacao),atalhoDado(id));
   return caixa;
+}
+// Um único acesso aos campos do atendimento, sem cópia local do peso ou da idade.
+function pedirDadosPed(card,m,w,i,pesoOk,semIdade,invalida) {
+  if(m.somenteReferencia&&!m.tabelaConferencia)return false;
+  const idade=invalida||semIdade||i==null&&(m.cadInfantil||restricaoPaciente(m,true,w,i).startsWith("informe a idade"));
+  if(pesoOk&&!idade)return false;
+  const caixa=el("div","pedirDado dadosPed");
+  if(!pesoOk)caixa.appendChild(atalhoDado("peso",$("peso").value.trim()?"Corrigir peso":"Informe o peso"));
+  if(idade)caixa.appendChild(atalhoDado("idade",invalida?"Corrigir idade":"Informe a idade"));
+  card.appendChild(caixa);
+  return true;
 }
 function motivoIdade(m) {
   return m.idosoManual ? "A partir dos 60 anos, o aplicativo não preenche a dose automaticamente." : "A idade define se este esquema se aplica.";
+}
+function campoPendentePed(plano){
+  const card=$("det");if(!card)return null;
+  const falta=s=>[...card.querySelectorAll(s)].find(e=>!e.disabled&&!e.value);
+  const medida=card.querySelector(".confirmarLactente input:enabled:not(:checked),.confirmarIM input:enabled:not(:checked)");
+  if(plano)return medida||falta("#cadPed select")||card.querySelector("#confirmaCad:enabled:not(:checked),.maisPS:not([open]) summary,.opcoesPS input:enabled,.acoes2 button.acao:not(.on):enabled");
+  const rx=card.querySelector(".receitaPed");
+  const alvo=rx&&!rx.querySelector(".opcoesRx input:checked")&&rx.querySelector(".opcoesRx input:enabled");
+  const campo=medida||rx?.querySelector(".conferirRx:enabled:not(:checked)")||alvo||
+    falta(".prazoPed select")||rx?.querySelector(".medidaOral input:enabled:not(:checked),.opcoesRx input:checked:enabled,.opcoesDuracao input:checked:enabled");
+  if(campo)return campo;
+  // Não deixar o teclado no botão que retiraria o item da receita.
+  const aviso=rx?.querySelector(".tag.danger")||card.querySelector("h3");
+  if(aviso)aviso.tabIndex=-1;
+  return aviso;
 }
 function irParaPendencia(o,motivo) {
   const c=contextoPaciente();
@@ -6597,7 +6678,7 @@ function irParaPendencia(o,motivo) {
   const alvo=/dose-alvo/.test(motivo)?document.querySelector("#det input.dose"):
     /apresentação alterada/.test(motivo)?document.querySelector('#det [aria-label^="Apresentação"]'):
     m?.enox?[...document.querySelectorAll("#det select[id^=enox]")].find(s=>!s.value)||$("enoxRim"):
-    o.topico?$("volumeNasal"):document.querySelector("#det .acoes2 .ps, #det .maisPS>summary, #det .opcoesPS input:enabled, #det .receitaAdulto input:enabled, #det .acoes2 button:enabled");
+    o.topico?$("volumeNasal"):o.modo==="ped"?campoPendentePed(!!o.linha):document.querySelector("#det .acoes2 .ps, #det .maisPS>summary, #det .opcoesPS input:enabled, #det .receitaAdulto input:enabled, #det .acoes2 button:enabled");
   focarCampo(alvo);
 }
 function encerrarCorrecao() {retornoPendencia=null;$("retomarRevisao").hidden=true;}
@@ -7378,18 +7459,34 @@ function linhasCatalogoPed(m, w, i) {
 function temCondutaNestaApresentacao(m){
   return !!(m.ps?.length||m.inf?.ps||m.enox||m.regCorrecao||m.cargaPendente);
 }
-function condutaDoAdulto(b,card,m,w,i,aoInf,pedeIdade,pedePeso){
-  const k=chave(m),peso=pesoAdulto(),trava=impedimento(m,false,w,i);
-  const linhas=()=>trava?[]:opcoesCondutaAdulto(m,peso);
+function condutaDoCartao(b,card,m,w,i,aoInf,{ped,pesoOk,pedeIdade,pedePeso,dadosPendentes,dadoIndicado}){
+  const id=chave(m),k=ped?"P:"+id:id,trava=impedimento(m,ped,w,i);
+  const linhas=()=>{
+    if(trava)return [];
+    if(!ped)return opcoesCondutaAdulto(m,pesoAdulto());
+    return pesoOk?linhasPSped(m,w,i).map((texto,n)=>({texto,origens:[n]})):[];
+  };
   let ops=linhas(),ls=ops.map(o=>o.texto);
-  const obrigatoria=m.avaliarIdade&&i>=900&&ls.length>1;
-  const escolha=()=>psSel[k]==null?(obrigatoria||!ls.length?-1:0):ops.findIndex(o=>o.origens.includes(psSel[k]));
+  const obrigatoria=!ped&&m.avaliarIdade&&i>=900&&ls.length>1;
+  // Uma via digitada orienta a conferência. Não a converter em número de linha.
+  const viaPedida=ped&&typeof psSel[k]==="string"?psSel[k]:"";
+  const escolha=()=>{
+    if(ped&&ls.length===1&&(!viaPedida||ls[0].split(/[^A-Z]+/).includes(viaPedida)))return 0;
+    return psSel[k]==null?(obrigatoria||!ls.length?-1:0):ops.findIndex(o=>o.origens.includes(psSel[k]));
+  };
+  const escolherLinha=n=>{
+    psSel[k]=ops[n].origens[0];
+    if(ped)psAssin[k]={w,i,ap:apSel[id]||0};
+  };
   const mudou=ls.length&&psSel[k]!=null&&escolha()<0;
-  const rever=mudou?el("div","alert warn","A linha escolhida está indisponível com os dados atuais. Confira os dados ou selecione outra linha."):null;
+  const avisoPed=viaPedida?"Busca pela via "+viaPedida+". "+(ls.length===1?
+    "A linha disponível usa outra via. Confirme se deseja usá-la.":"Confira a via e escolha a linha para a conduta."):
+    "Os dados mudaram. Escolha a linha para a conduta.";
+  const rever=mudou?el("div","alert warn",ped?avisoPed:"A linha escolhida está indisponível com os dados atuais. Confira os dados ou selecione outra linha."):null;
   const restricao=l=>restricaoPreparo(m,l)||alertaAlergia(m,l);
   const incluir=el("button","btn","+ Conduta"),nota=el("div","tag warn"),previa=el("div","pslinha");
   incluir.type="button";
-  const dose=card.querySelector("input.dose"),atalho=el("a","btn irDose");
+  const dose=!ped&&card.querySelector("input.dose"),atalho=el("a","btn irDose");
   if(dose){
     atalho.href="#"+dose.id;atalho.setAttribute("aria-controls",dose.id);
     atalho.onclick=ev=>{ev.preventDefault();focarCampo(dose);dose.select();};
@@ -7427,16 +7524,32 @@ function condutaDoAdulto(b,card,m,w,i,aoInf,pedeIdade,pedePeso){
       grupo.setAttribute("aria-describedby",rever.id);b.appendChild(rever);
     }
     ls.forEach((t,n)=>{
-      const escolher=()=>{psSel[k]=ops[n].origens[0];atualizar();};
-      const rot=opcaoAdulto("radio","opcaoConduta",n,"",false,escolher);
+      const escolher=()=>{escolherLinha(n);atualizar();};
+      const rot=opcaoCartao("radio","opcaoConduta",n,"",false,escolher);
       const campo=rot.querySelector("input");
       // Tocar na opção já destacada também expressa uma escolha, sem disparar change.
-      campo.addEventListener("click",()=>{if(campo.checked)psSel[k]=ops[n].origens[0];});
+      let apontou=false;
+      if(ped&&longo){
+        rot.addEventListener("pointerdown",()=>{apontou=true;});
+        rot.addEventListener("pointercancel",()=>{apontou=false;});
+        campo.addEventListener("keydown",()=>{apontou=false;});
+      }
+      campo.addEventListener("click",()=>{
+        if(!campo.checked)return;
+        escolherLinha(n);
+        // Após um toque, mostrar a linha e o botão juntos. Setas continuam no grupo.
+        if(apontou){
+          apontou=false;atualizar();resumo.parentElement.open=false;
+          resumo.focus({preventScroll:true});
+          resumo.scrollIntoView({block:"start",inline:"nearest"});
+        }
+      });
       alternativas.push({campo,texto:rot.querySelector("span")});
       grupo.appendChild(rot);
     });
     if(longo){
       const mais=el("details","maisPS");
+      if(ped&&mudou)mais.open=true;
       mais.append(resumo,grupo);b.append(mais,previa);
     }else b.appendChild(grupo);
   }else if(ls.length)b.appendChild(previa);
@@ -7445,10 +7558,24 @@ function condutaDoAdulto(b,card,m,w,i,aoInf,pedeIdade,pedePeso){
   incluir.onclick=()=>{
     const l=ls[escolha()];
     if(incluir.disabled||!l||trava||restricao(l))return;
-    selecionarPerfil("adu");incluirDoCartao(incluir,l,origemPlano(m,"adu",apSel[k]||0,l));
+    const modo=ped?"ped":"adu";
+    if(ped){
+      const atual=contextoPaciente();
+      if(!incluir.isConnected||atual.w!==w||atual.i!==i||impedimento(m,true,w,i)){render();return;}
+      if(ls.length>1)escolherLinha(escolha());
+    }
+    selecionarPerfil(modo);incluirDoCartao(incluir,l,origemPlano(m,modo,apSel[id]||0,l));
   };
   if(dose)b.appendChild(atalho);
   b.append(incluir,nota);
+  if(ped){
+    if(trava&&!dadoIndicado(trava))b.appendChild(el("span","tag danger",trava.charAt(0).toUpperCase()+trava.slice(1)));
+    if(!trava&&!ls.length&&!dadosPendentes)b.appendChild(el("span","tag warn",m.fr?
+      "A dose não cabe neste frasco ou está fora da idade ou do peso mínimos. Sem linha de conduta.":
+      "Sem linha de conduta para este peso, idade ou apresentação."));
+    if(ls.length===1&&psSel[k]===-1)b.appendChild(el("div","nota","Os dados mudaram. Confira a única linha disponível."));
+    return;
+  }
   if(trava&&!((pedeIdade&&trava.startsWith("informe a idade"))||(pedePeso&&trava.startsWith("informe o peso"))))
     b.appendChild(el("span","tag danger",trava.replace(/\.$/,"")+". Inclusão de adulto bloqueada."));
   if(!trava&&!pedePeso&&!m.enox&&!m.ccp&&!m.regCorrecao&&!m.cargaPendente&&!ls.length)
@@ -7621,6 +7748,11 @@ function itemReceitaAdulto(m,w,ch) {
 
 /* Agrupar os itens só após avaliar os bloqueios no conjunto da seleção.
    O texto individual para o sistema do hospital não leva avisos administrativos. */
+function modeloReceitaPed(m,w,i) {
+  const it=itemReceita(m,w,i),frasco=frascoConfirmado(m,w,i,it.liquido);
+  if(frasco)it.titulo+=" · "+rotuloFrascos(it.liquido,frasco.v,frasco.prazo);
+  return it;
+}
 function partesReceita(w, i, bloqueios = []) {
   const ordem = ["ORAL", "INALATÓRIO", "NASAL", "OFTÁLMICO", "OTOLÓGICO", "TÓPICO", "VAGINAL", "RETAL", "INJETÁVEL"], comuns = [], c1 = [], b1 = [];
   let temAtm=false;
@@ -7639,9 +7771,8 @@ function partesReceita(w, i, bloqueios = []) {
     const m = efetivo(m0);
     if (!m.rx.nome) return;   // apresentação sem receita (frasco de uso venoso)
     const motivo = motivoReceita(m,true,w,i,m0.nome);
-    const it = motivo ? { titulo:m.rx.nome, texto:avisoRx(motivo) } : itemReceita(m,w,i);
-    const frasco=frascoConfirmado(m,w,i,it.liquido);
-    if(frasco)it.titulo+=" · "+rotuloFrascos(it.liquido,frasco.v,frasco.prazo);
+    if(motivo)frascoConfirmado(m,w,i,null);
+    const it = motivo ? { titulo:m.rx.nome, texto:avisoRx(motivo) } : modeloReceitaPed(m,w,i);
     if (motivo) bloqueios.push(m.nome + " — " + motivo);
     it.uso = m.rx.uso || "ORAL";
     incluir(it,m.rx.ctrl,m0.nome);
@@ -7821,7 +7952,7 @@ function abrirOrigem(o) {
   abrePainel(false);
   if(modoApp!==o.modo) trocarModo(o.modo);
   const q=$("busca").value.trim();
-  if(q&&!correspondeMedicamento(semAcento(q),m,modoApp))$("busca").value="";
+  if(q&&(modoApp==="ped"&&buscaFormaPed(q)||!correspondeMedicamento(semAcento(q),m,modoApp)))$("busca").value="";
   if(o.ap!=null) definirAp(o.id,o.ap);
   abrirItem(m);
   const card=$("det"); if(card) card.scrollIntoView({block:"nearest"});
@@ -7982,6 +8113,7 @@ function origemPlano(m,modo,ap,linha) {
     indicacao:m.enox ? JSON.stringify(opcoesEnox(m)) : m.cadInfantil ? JSON.stringify(cadPed) : "",
     rot:m.nome,apres:m.apres||""};
 }
+const REVER_PLANO_PED="dados do atendimento ou apresentação alterados. Reconfira a linha no cartão e toque em + Conduta";
 function validarPlano(o) {
   const m0=doCatalogo(o), m=efetivo(m0,o.ap), ped=o.modo==="ped", {w,i}=contextoPaciente();
   const trava=impedimento(m,ped,w,i)||alertaAlergia(m,o.linha)||restricaoPreparo(m,o.linha);
@@ -8003,7 +8135,7 @@ function validarPlano(o) {
   if (m.enox && o.indicacao!==JSON.stringify(opcoesEnox(m))) return "contexto da anticoagulação alterado";
   if (o.alvo!=null && o.alvo!==num(doseInf(m,o.ap))) return "dose-alvo alterada";
   if (!(ped ? linhasPSped(m,w,i) : linhasPS(m,w,o.ap)).includes(o.linha)) return "dose ou preparo mudou";
-  return "";
+  return ped&&o.reverCaso?REVER_PLANO_PED:"";
 }
 function pendenciasPlano() {
   const avisos=[];
@@ -8012,7 +8144,11 @@ function pendenciasPlano() {
     if(msg) avisos.push(o.rot+" — "+msg);
   }
   for (const l of itensConduta()) {
-    const alerta=restricaoPreparo(null,l)||alertaAlergia(null,l);
+    // A linha original já foi conferida acima com a sua via e os componentes.
+    // Conferir o texto livre separadamente, sem lhe atribuir a apresentação de um cartão.
+    const origem=ficha.planos.find(o=>o.modo==="ped"&&!o.edicao&&o.linha===l);
+    const produto=origem?efetivo(doCatalogo(origem),origem.ap):null;
+    const alerta=restricaoPreparo(null,l)||alertaAlergia(produto,l);
     if (alerta && !avisos.includes(alerta)) avisos.push(alerta);
   }
   return avisos;
@@ -8111,8 +8247,18 @@ function addConduta(texto,origem) {
       d.showModal();return false;
     }
     const anterior=ficha.planos.find(o=>o.ref===origem.ref);
-    if(anterior && (!igualTexto(anterior.linha,texto)||validarPlano(anterior))) {
-      compararPlano(anterior,origem); return true;
+    if(anterior){
+      const pendencia=validarPlano(anterior);
+      // O toque em + Conduta reconfirma a mesma proposta, sem comparar duas linhas idênticas.
+      // Qualquer outra pendência, edição ou mudança real segue o fluxo de comparação.
+      if(pendencia===REVER_PLANO_PED&&origem.modo==="ped"&&origem.id===anterior.id&&
+         origem.ap===anterior.ap&&origem.linha===anterior.linha&&origem.indicacao===anterior.indicacao&&
+         origem.w===anterior.w&&origem.i===anterior.i&&origem.conc===anterior.conc&&origem.un===anterior.un){
+        delete anterior.reverCaso;sincronizarPlano();return true;
+      }
+      if(!igualTexto(anterior.linha,texto)||pendencia){
+        compararPlano(anterior,origem);return true;
+      }
     }
   }
   if(itensConduta().some(l=>igualTexto(l,texto))) return false;
@@ -8338,6 +8484,8 @@ function consultaPedNaFicha(box,texto){
   const q=semAcento(texto.trim());
   const {w,i}=lerEntradas(),motivo=impedimento(null,true,w,i);
   if(motivo)conferirPerfilNaBusca(box,motivo);
+  const formas=buscaFormaPed(q);
+  if(formas){mostrarFormasPed(box,formas,true);return;}
   const ach=MEDS.filter(m=>permitidoFarmacia(m)&&correspondeMedicamento(q,m,"ped")).map(m=>({id:chave(m),m}));
   const topicos=filtroFarmacia?[]:topicosDaBusca(q);
   if(topicos.length)ach.push({id:"__topicos"});
@@ -8353,7 +8501,9 @@ function consultaPedNaFicha(box,texto){
     const nome=m?m.nome:topicos.length===1?topicos[0][0]:"Tópicos · "+topicos.length+" resultados";
     const link=el("a","consultaPed",nome);
     link.href="#det";link.tabIndex=0;link.dataset.id=id;
-    link.setAttribute("aria-label","Abrir em Pediatria · "+nome);
+    const vias=m&&lista.length>1?[...new Set((m.aps||[m]).map(a=>a.via||m.via))].join(" · "):"";
+    if(vias)link.appendChild(el("span","via "+viaClasse(vias),vias));
+    link.setAttribute("aria-label","Abrir em Pediatria · "+nome+(vias?" · "+vias:""));
     link.onclick=ev=>{ev.preventDefault();consultarTema(texto,"ped",m,id);};
     box.appendChild(link);
   }
@@ -8535,6 +8685,9 @@ function alertaAlergia(m,linha="") {
   if(ficha.alergiaEstado!=="nega" && /\b(aplv|proteinas? (?:do |de )?leite|leite de vaca)\b/.test(normAtivo(ficha.ale)) &&
     (m?.nome==="Desonida creme"||m?.nome==="Desonida"||/Diskus|Ellipta|Turbuhaler/i.test(m?.apres||"")))
     return "Alergia à proteína do leite informada. Confira excipientes e selecione apresentação compatível";
+  // Apenas a advertência fixa do gerador de Rocefin IV é uma negação.
+  // Manter a conferência da apresentação, de qualquer outra menção e do texto livre.
+  if(m?.cef&&m.via==="IV"&&linha)linha=linha.replace(". USAR TABELA IV DE ROCEFIN POR PESO, SEM LIDOCAÍNA",". USAR TABELA IV DE ROCEFIN POR PESO");
   const texto=" "+normAtivo([m?.nome?.split(" — ")[0],m?.rx?.nome,m?.apres,m?.componentes,linha].filter(Boolean).join(" "))+" ";
   for (const ativo of ativos) {
     const familia=Object.entries(termosEquivalentes).filter(([a,x])=>a===ativo||x.includes(ativo)).flatMap(([a,x])=>[a,...x]);
@@ -8845,7 +8998,7 @@ function abrirPrimeiro(q, planos, modo = modoApp) {
   const sin = p => Object.prototype.hasOwnProperty.call(APELIDOS, p) ? APELIDOS[p] : [];
   const linhas = (modo === "ped" ? PROBLEMAS_PED : PRIMEIRO_ADU).filter(p => casaBusca(q, "", p[0], ""));
   return itens.find(x=>limpaBusca(x.m.nome)===t) ||
-    (modo==="adu"&&itens.find(x=>marcaExata(x.m,t))) ||
+    itens.find(x=>marcaExata(x.m,t)) ||
     itens.filter(x => limpaBusca(x.m.nome).indexOf(t) === 0 && (/\+/.test(q) || !/ \+ /.test(x.m.nome)))[0] || itens.filter(x => limpaBusca(x.m.nome).indexOf(t) === 0)[0] ||
     (t.length >= 4 ? itens.filter(x => marcasDe(x.m).some(b => limpaBusca(b).indexOf(t) === 0))[0] : null) ||
     linhas.reduce((a, p) => a || p[1].map(n => planos.filter(x => nome(x) === n)[0]).filter(Boolean)[0], null) ||
@@ -9435,6 +9588,135 @@ for(const m of ADULTO){
     }
   });
 }
+/* Quando o pedido distingue frasco, via ou formulação, procurar cada apresentação
+   separadamente. Nunca usar a posição anterior como resposta a um número digitado. */
+function termosFormaPed(s){
+  return semAcento(s||"").replace(/(\d)[.,](?=\d)/g,"$1,")
+    .replace(/\b([12])[ªa]?\s+dose\b/g,(_,n)=>n==="1"?"primeira":"segunda")
+    .replace(/([a-z])(?=\d)|(\d)(?=[a-z])/g,"$1$2 ")
+    .replace(/[^a-z0-9,%]+/g," ").replace(/\s*%/g,"%")
+    .replace(/\b(ev|endovenosa|intravenosa)\b/g,"iv").replace(/\bintramuscular\b/g,"im")
+    .replace(/\b(cp|comprimidos)\b/g,"comprimido").replace(/\bcapsulas\b/g,"capsula")
+    .replace(/\bgota\b/g,"gotas").trim();
+}
+const contemForma=(texto,parte)=>(" "+texto+" ").includes(" "+parte+" ");
+const viasBuscaPed=new Set("im iv vo io sc in sng inalatoria nasal retal topica oftalmica otologica".split(" "));
+const formasPed=new Set("gotas bebe crianca comprimido capsula suspensao xarope ampola granulado sache solucao spray mastigavel furoato propionato central periferica racemica inducao procedimento prevencao tratamento prematuridade primeira segunda influenzae meningococica".split(" "));
+// Números e siglas integrantes da marca (como B6 ou CP) fazem parte do nome.
+const marcasComUnidadePed=[...new Set(MEDS.flatMap(m=>marcasDe(m)).map(limpaBusca)
+  .filter(s=>/\d|\bcp\b/.test(s)))].sort((a,b)=>b.length-a.length);
+let indiceFormasPed;
+function indiceDaBuscaPed(){
+  if(indiceFormasPed)return indiceFormasPed;
+  indiceFormasPed=MEDS.map(m=>{
+    const opcoes=(m.aps||[m]).map((a,k)=>{
+      const rot=a.rot||m.apres||"",via=a.via||m.via;
+      const texto=termosFormaPed([rot,a.bulaAp||m.bulaAp].join(" "));
+      // Não procurar números de idade, diluição, dose máxima ou equivalência por gota.
+      const rotulo=rot.replace(/^(Indução|Procedimento) · /,"").replace(/\([^()\d]+\) (?=\d)/,"");
+      const principal=/^\dª dose/.test(rotulo)?"":rotulo.split(/[(·—=]| para diluir | após | (?:\+|em|com) \d+(?:[.,]\d+)?\s*mL\b/i)[0];
+      // Aceitar também o teor equivalente explícito na suspensão, sem converter ou arredondar.
+      const equivalente=via==="VO"&&/mg\s*\/\s*(?:\d+\s*)?ml/i.test(principal)?
+        rot.match(/\((\d+(?:[.,]\d+)?\s*mg\s*\/\s*(?:\d+\s*)?ml)(?=\)|,|;)/i)?.[1]:"";
+      return {m,k,rot,via,texto,forma:termosFormaPed(principal),equivalente:termosFormaPed(equivalente),vias:termosFormaPed(via)};
+    });
+    const especificos=new Set();
+    if(opcoes.length>1){
+      const nomes=m.nome.includes(" / ")?m.nome.split(" / "):[];
+      for(const t of marcasDe(m).concat(nomes,["escetamina","dextrocetamina"]).map(termosFormaPed)){
+        const n=opcoes.filter(o=>contemForma(o.texto,t)).length;
+        if(n&&n<opcoes.length)especificos.add(t);
+      }
+    }
+    return {m,opcoes,especificos};
+  });
+  return indiceFormasPed;
+}
+function escalasPeloNome(q){
+  const t=limpaBusca(q);
+  return t.length<3?[]:ESCALAS.filter(e=>(" "+limpaBusca(e.nome+" "+e.sigla)).includes(" "+t));
+}
+function buscaFormaPed(q){
+  if(!q)return null;
+  const termo=limpaBusca(q);
+  if(MEDS.some(m=>limpaBusca(m.nome)===termo)||TOPICOS.some(t=>[t[0],...(MARCAS[t[0]]||[])].some(n=>limpaBusca(n)===termo)))return null;
+  if(PROBLEMAS_PED.some(([t])=>t===termo))return null;
+  const marca=marcasComUnidadePed.find(t=>termo===t||termo.startsWith(t+" "));
+  if(marca===termo)return null;
+  const numeros=[],formas=[],vias=[];
+  const restante=termosFormaPed(marca?termo.slice(marca.length):q)
+    .replace(/\d+(?:,\d+)?%?(?: (?:mg|mcg|g|ml|ui)\b(?: (?:\d+(?:,\d+)? )?ml\b)?)?/g,x=>{numeros.push(x);return " ";})
+    .split(" ").filter(t=>{
+      if(t==="oral")t="vo";
+      if(viasBuscaPed.has(t)){vias.push(t);return false;}
+      if(formasPed.has(t)){formas.push(t);return false;}
+      return t&&!LIGACAO.includes(t);
+    }).join(" ");
+  const base=[marca,restante].filter(Boolean).join(" ").replace(/^sais reidratacao$/,"soro reidratacao");
+  if(!base)return numeros.length?[]:null;
+  let especifica=false;
+  const filtrada=numeros.length||formas.length||vias.length;
+  const candidatas=[];
+  for(const {m,opcoes,especificos} of indiceDaBuscaPed()){
+    const exclusiva=especificos.has(base);
+    if(!exclusiva&&!filtrada)continue;
+    if(!exclusiva){
+      const marcas=marcasDe(m).join(" ");
+      // Uma busca de apresentação não pode trocar loratadina por desloratadina
+      // ou adrenalina por noradrenalina só porque o nome contém o outro.
+      if(!casaBusca(base,m.nome,"",marcas)||notaBusca(base,m.nome,marcas)>2)continue;
+    }
+    if(exclusiva)especifica=true;
+    for(const op of opcoes){
+      if(filtroFarmacia&&!registroFarmacia(m,op.k))continue;
+      if(exclusiva&&!contemForma(op.texto,base))continue;
+      if(!numeros.every(x=>contemForma(op.forma,x)||op.equivalente===x))continue;
+      if(!vias.every(t=>contemForma(op.vias,t)))continue;
+      if(!formas.every(t=>contemForma(op.texto,t)||contemForma(termosFormaPed(m.nome),t)))continue;
+      candidatas.push({...op,viaPedida:vias.join(" / ").toUpperCase()});
+    }
+  }
+  if(!especifica&&!filtrada)return null;
+  if(!candidatas.length){
+    // Um número pode fazer parte da sigla da escala, assim como a via pode integrar um nome.
+    if(escalasPeloNome(q).length||ESCALAS.some(e=>siglaEsc(q,e)))return null;
+    const outro=!filtroFarmacia&&ADULTO.some(m=>limpaBusca(m.nome)===termo||marcaExata(m,termo));
+    if((outro||topicosDaBusca(q).length)&&!MEDS.some(m=>correspondeMedicamento(q,m,"ped")))return null;
+  }
+  return candidatas;
+}
+function mostrarFormasPed(destino,opcoes,naFicha=false){
+  const d=naFicha?destino:el("div","formasBusca");
+  if(!naFicha){d.id="rol";destino.appendChild(d);}
+  if(!opcoes.length){
+    d.appendChild(el("div",naFicha?"apres":"empty",filtroFarmacia?
+      "Nenhuma apresentação conferida para esta busca. Confira o filtro da farmácia.":
+      "Não encontrei essa apresentação. Confira a concentração e a via ou busque apenas pelo nome."));
+    return;
+  }
+  d.appendChild(el(naFicha?"div":"h2",naFicha?"fgrupo":null,"Escolha a apresentação da embalagem"));
+  for(const {m,k,rot,via,viaPedida} of opcoes){
+    const link=el(naFicha?"a":"button",naFicha?"consultaPed formaBusca":"it formaBusca");
+    if(naFicha)link.href="#det";else link.type="button";
+    link.dataset.id=chave(m);link.dataset.ap=String(k);
+    const corpo=el("span","corpoForma"),linha=el("span","l1");
+    linha.append(el("strong","nm",m.nome),el("span","via "+viaClasse(via),via));
+    corpo.append(linha,el("span","rotForma",rot));
+    if(m.aps?.[k]?.bulaAp)corpo.appendChild(el("small",null,m.aps[k].bulaAp));
+    if(m.somenteReferencia||m.aps?.[k]?.somenteReferencia)corpo.appendChild(el("strong","rotForma","Somente referência"));
+    link.appendChild(corpo);
+    link.onclick=ev=>{
+      ev.preventDefault();
+      if(filtroFarmacia&&!registroFarmacia(m,k)){render();return;}
+      if(!trocarApPed(m,k))return;
+      // Abrir um cartão nunca escolhe entre duas vias de administração.
+      if(viaPedida&&via.includes("/")){invalidarLinhaPed(m.nome);psSel["P:"+m.nome]=viaPedida;}
+      cancelarBuscaPendente();
+      consultarTema(m.nome,"ped",m);
+    };
+    d.appendChild(link);
+  }
+}
 function apresentacaoSolicitada(q){
   const t=limpaBusca(q);
   // Clo identifica três apresentações. Só uma expressão reconhecida por inteiro
@@ -9611,12 +9893,8 @@ function escolherConferida(m) {
   d.append(el("strong",null,m.nome),el("p",null,"Escolha a apresentação conferida em "+unidadeFarmacia+". Confirme o estoque atual."));
   for (const r of lista) {
     d.appendChild(botaoAcao((m.aps?.[r.k]?.rot||m.apres)+" · "+r.data.split("-").reverse().join("/"),()=>{
-      if(modoApp==="ped"&&selecionados[m.nome]&&!confirm("Alterar a apresentação recalcula a receita pediátrica. Continuar?"))return;
-      definirAp(chave(m),r.k);
-      if(modoApp==="ped") {
-        durSel[m.nome]=0;
-        if(selecionados[m.nome]&&!efetivo(m).rx?.nome)delete selecionados[m.nome];
-      }
+      if(modoApp==="ped"){if(!trocarApPed(m,r.k))return;}
+      else definirAp(chave(m),r.k);
       render();
     },null,"btn abrirConferida"));
   }
@@ -9669,19 +9947,11 @@ function montarChips() {
   });
 }
 
-function seletorReceita(opcoes,atual,rotulo,mudar,aviso) {
-  const s=seletor(opcoes,atual??0,rotulo,mudar);
-  if(aviso) {
-    const o=el("option",null,aviso);o.value="-1";o.disabled=true;s.prepend(o);
-    if(atual==null){s.value="-1";s.title=aviso;}
-  }
-  return s;
-}
 /* O seletor nativo mantém teclado, leitor de tela e menu do aparelho.
    O texto em primeiro plano pode quebrar linha mesmo em telas estreitas. */
 function exibirEscolhasCompletas(card){
   const campos=[];
-  for(const s of card.querySelectorAll('select[aria-label^="Apresentação de "],.contexto-enox select')){
+  for(const s of card.querySelectorAll('select[aria-label^="Apresentação de "],.contexto-enox select,.prazoPed select')){
     const caixa=el("span","campoInteiro"),valor=el("span","valorSelecionado");
     valor.setAttribute("aria-hidden","true");
     s.replaceWith(caixa);caixa.append(s,valor);campos.push({s,valor});
@@ -9715,12 +9985,67 @@ const conferenciaNaInclusao=new Map([
 function confirmarNaInclusao(m){
   return !!m.escolhaRx&&m.rx?.opc?.length===1&&conferenciaNaInclusao.get(m.nome)===m.escolhaRx;
 }
-function opcaoAdulto(tipo,nome,indice,texto,marcada,alterar) {
+function opcaoCartao(tipo,nome,indice,texto,marcada,alterar) {
   const label=el("label","opcaoAdulto"),campo=el("input");
   campo.type=tipo;campo.name=nome;campo.value=String(indice);campo.checked=marcada;
   campo.addEventListener("change",()=>alterar(indice,campo.checked));
   label.append(campo,el("span",null,texto));
   return label;
+}
+// Evitar ler a mesma confirmação duas vezes. Se qualquer texto do catálogo
+// mudar, voltar ao rótulo integral até que se confira a nova redação.
+const complementosPed=new Map([
+  ["Conferidos QT, interações, indicação e duração",["Confira QT, medicamentos e duração","Inclua as interações e a indicação."]],
+  ["Indicação de corticoide confirmada",["Confirmar necessidade de corticoide sistêmico",""]],
+  ["Confirmar indicação e orientação sobre humor e sono",["Conferir indicação e risco neuropsiquiátrico","Orientar sobre humor e sono."]],
+  ["Tratamento · anemia confirmada e 1 mg de ferro/gota",["Confirme anemia ferropriva e gotejador de 1 mg de ferro por gota","Tratamento da anemia."]],
+  ["Ciclo devido · nascido a termo, peso adequado, sem NutriSUS, 1 mg/gota",["Confirme termo, peso adequado ao nascer, ciclo devido, sem outra suplementação e 1 mg/gota","Sem NutriSUS."]],
+  ["Confirmei manutenção e envelope de 14 g",["Confirmar manutenção, não desimpactação","Envelope de 14 g."]],
+  ["Cólica sem diarreia ou sinal de alarme",["Confirmar causa da dor, sem diarreia","Cólica sem sinais de alarme."]],
+  ["Gotejador e apresentação conferidos",["Confirmar marca e gotas por mL do frasco","Verifique o gotejador desta apresentação."]]
+]);
+// A confirmação é do caso atual. Nenhum destes controles inclui o item.
+function opcoesReceitaPed(b,m,w,i,bloquearConfirmacao){
+  b.classList.add("receitaPed");
+  const {alvos=[],durs=[]}=m.rx, atual=alvoSel[m.nome]??(m.escolhaRx?null:0);
+  const grupo=(classe,nome,titulo,opcoes,sel,mudar,obrigatorio=false)=>{
+    const d=el("div",classe);
+    d.setAttribute("role","radiogroup");d.setAttribute("aria-label",titulo);
+    if(obrigatorio){
+      const aviso=el("div","alertaRx",m.escolhaRx);aviso.id="criterioPed";
+      b.appendChild(aviso);d.setAttribute("aria-describedby",aviso.id);
+      d.setAttribute("aria-required","true");
+    }
+    opcoes.forEach(([,texto],k)=>{
+      const rot=opcaoCartao("radio",nome,k,texto,sel===k,mudar);
+      rot.querySelector("input").disabled=obrigatorio&&bloquearConfirmacao;
+      d.appendChild(rot);
+    });
+    b.appendChild(d);
+  };
+  if(alvos.length>1)grupo("opcoesRx","alvoPed","Dose na receita",alvos,atual,k=>escolherAlvo(m,k,w,i),!!m.escolhaRx);
+  if(durs.length>1){
+    b.appendChild(el("div","tituloOpcoes","Duração"));
+    grupo("opcoesDuracao","duracaoPed","Duração na receita",durs,durSel[m.nome]||0,k=>{
+      durSel[m.nome]=k;
+      // Na hidroxizina, o prazo faz parte da conferência de segurança.
+      if(m.escolhaRx)escolherAlvo(m,null,w,i);
+      else render();
+    });
+  }
+  if(alvos.length===1&&m.escolhaRx){
+    const rot=opcaoCartao("checkbox","alvoPed",0,m.escolhaRx,atual===0,(_,sim)=>escolherAlvo(m,sim?0:null,w,i));
+    rot.classList.add("confirmacaoRx");
+    const campo=rot.querySelector("input");
+    campo.className="conferirRx";
+    campo.disabled=atual==null&&bloquearConfirmacao;
+    const texto=alvos[0][1],par=complementosPed.get(texto);
+    rot.title=texto;
+    const detalhe=par?.[0]===m.escolhaRx?par[1]:texto;
+    if(detalhe)rot.querySelector("span").appendChild(el("small",null,detalhe));
+    b.appendChild(rot);
+  }
+  if(m.prazoPed)b.appendChild(duracaoDoCaso(m,w,i));
 }
 function opcoesDeReceita(b,m,ch,w,i){
   const op=m.rx.opc||[],noClique=confirmarNaInclusao(m);
@@ -9750,14 +10075,14 @@ function opcoesDeReceita(b,m,ch,w,i){
       b.appendChild(aviso);opcoes.setAttribute("aria-describedby",aviso.id);
       opcoes.setAttribute("aria-required","true");
     }
-    op.forEach(([texto],n)=>opcoes.appendChild(opcaoAdulto("radio","opcaoReceita",n,texto,atual===n,mudar)));
+    op.forEach(([texto],n)=>opcoes.appendChild(opcaoCartao("radio","opcaoReceita",n,texto,atual===n,mudar)));
     b.appendChild(opcoes);
   }else if(op.length===1&&m.escolhaRx){
     b.appendChild(el("span","resumoRx",op[0][0]));
     if(noClique){
       const aviso=el("div","alertaRx",m.escolhaRx);aviso.id="criterioRx";b.appendChild(aviso);
     }else{
-      const rot=opcaoAdulto("checkbox","conferenciaReceita",0,m.escolhaRx,atual===0,mudar);
+      const rot=opcaoCartao("checkbox","conferenciaReceita",0,m.escolhaRx,atual===0,mudar);
       rot.classList.add("confirmacaoRx");
       const caixa=rot.querySelector("input");
       caixa.className="conferirRx";caixa.disabled=espera&&!!bloqueio;
@@ -9832,7 +10157,9 @@ function painelBomba(m,w,i) {
   const motivo=impedimento(m,ped,w,i)||(!perfilAtivo&&"Confirme o perfil do atendimento.")||
     (porKg&&(!w||!f)&&"Confira o peso no atendimento.");
   const mudou=bombaAtual?.assin!==chaveEstado, mesma=bombaAtual?.med===chave(m);
-  const novo=()=>({med:chave(m),assin:chaveEstado,conf:false,passo:"",v:"",vol:"",alvo:"",aviso:mesma&&bombaAtual.aberta,aberta:mesma&&bombaAtual.aberta});
+  const novo=()=>({med:chave(m),assin:chaveEstado,conf:false,passo:"",v:"",vol:"",alvo:"",
+    pacientePed:ped?idPacienteRenal():null,ap:apSel[chave(m)]||0,
+    aviso:mesma&&bombaAtual.aberta,aberta:mesma&&bombaAtual.aberta});
   const st=mudou||motivo?novo():bombaAtual;
   if(mesma)bombaAtual=st;
   const d=el("details","ferramenta conferencia");
@@ -9946,9 +10273,14 @@ function outroPerfil(ped,i) {
   return !!perfilAtivo&&perfilAtivo!==(ped?"ped":"adu") ||
     i!=null&&(i<1||i>=1440||ped!==(i<216));
 }
+const requerAlvoPed=m=>!!m.escolhaRx&&m.rx?.alvos?.length>1;
 function resumoDose(m0, w, i, pesoOk) {
   const m = efetivo(m0), ped = modoApp === "ped";
   if(outroPerfil(ped,i)) return {txt:"Conferir perfil e idade",alerta:true};
+  if(ped){
+    const {idadeRuim,pesoRuim}=contextoPaciente();
+    if(idadeRuim||pesoRuim)return {txt:pesoRuim?"Corrigir peso":"Corrigir idade",alerta:true};
+  }
   if(m.somenteReferencia)return {txt:"Somente referência · ver restrição",alerta:true};
   if(!ped){
     const motivo=impedimento(m,false,w,i);
@@ -9964,6 +10296,11 @@ function resumoDose(m0, w, i, pesoOk) {
   if (ped && pesoOk && i!=null && m.condicaoPed?.(w,i))return {txt:m.condicaoPed(w,i),alerta:true};
   if(m.conferenciaAtb)return {txt:"Conferir indicação, preparo e função renal",alerta:true};
   if(m.conferenciaIV)return {txt:"Conferir "+({fenitoina:"carga prévia e protocolo",manitol:"regime de resgate",azul:"produto injetável e concentração",oxima:"indicação e sal com o CIATox"})[m.conferenciaIV],alerta:true};
+  if(ped&&requerAlvoPed(m)){
+    const alvo=m.rx.alvos[alvoSel[m.nome]];
+    if(!alvo)return {txt:"Escolha o esquema no cartão",alerta:true};
+    if(!m.ajusteInicio)return {txt:"Esquema · "+alvo[1]};
+  }
   if(m.cadInfantil)return {txt:"Conferir diagnóstico, fase e potássio",alerta:true};
   if (m.cargaPendente)return {txt:"Conferir o protocolo de ataque IV",alerta:true};
   if (m.enox) return {txt:"Conferir indicação, idade e ClCr"};
@@ -12884,10 +13221,15 @@ function cartao(m0, w, i, pesoOk) {
   h.appendChild(el("span", "via " + viaClasse(m.via), m.via));
   card.appendChild(h);
   if(m.restricaoBula)card.appendChild(el("div","alert danger restricaoBula",m.restricaoBula));
-  const r = m.cargaPendente || (i!=null&&m.idadeMax!=null&&Math.floor(i)>m.idadeMax) || (w&&m.pesoMax!=null&&w>m.pesoMax) || (m.condicaoPed && w && i!=null && m.condicaoPed(w,i)) ? "" : regra(m,i, pesoOk?w:1);
   const ped=modoApp==="ped", cruzado=outroPerfil(ped,i);
-  const semIdade=ped && faltaIdadeCalculo(m,w,i);
-  const limite=cruzado||semIdade||ped&&((i!=null&&i<m.idadeMin)||(w!=null&&w<m.pesoMin));
+  const casoPed=ped&&contextoPaciente();
+  const invalido=ped&&(casoPed.idadeRuim||casoPed.pesoRuim||!pesoOk&&w!=null);
+  // Em alguns cartões só um alvo alimenta o cálculo. A primeira alternativa não é uma escolha.
+  const compararAlvos=ped&&requerAlvoPed(m)&&!m.ajusteInicio;
+  const aguardaAlvo=ped&&m.ajusteInicio&&requerAlvoPed(m)&&!m.rx.alvos[alvoSel[m.nome]];
+  const r = invalido || aguardaAlvo || m.cargaPendente || (i!=null&&m.idadeMax!=null&&Math.floor(i)>m.idadeMax) || (w&&m.pesoMax!=null&&w>m.pesoMax) || (m.condicaoPed && w && i!=null && m.condicaoPed(w,i)) ? "" : regra(m,i, pesoOk?w:1);
+  const semIdade=ped && (faltaIdadeCalculo(m,w,i)||m.cadInfantil&&i==null);
+  const limite=invalido||cruzado||semIdade||ped&&((i!=null&&i<m.idadeMin)||(w!=null&&w<m.pesoMin));
   if(cruzado) {
     const aviso=el("div","alert danger avisoPerfil","Referência de "+nomePerfil(modoApp)+" incompatível com o atendimento. "+impedimento(m,ped,w,i)+".");
     const a=el("a","irPerfil","Conferir perfil e idade");
@@ -12896,18 +13238,19 @@ function cartao(m0, w, i, pesoOk) {
   }
   if (m0.aps && m0.aps.length > 1) {
     card.appendChild(seletor(m0.aps.map(a => a.rot), apSel[chave(m)] || 0, "Apresentação de " + m.nome, k => {
-      /* Na Pediatria a receita é marcada pelo medicamento: trocar a apresentação trocaria o texto da receita sem aviso. */
-      if (modoApp === "ped" && selecionados[m0.nome] && k !== (apSel[chave(m)] || 0) &&
-          !window.confirm(efetivo(m0, k).rx?.nome ? "Este item já está na receita. Trocar a receita para “" + m0.aps[k].rot + "”?\n\nA dose e o volume da receita serão recalculados para essa apresentação. Cancelar mantém a apresentação atual."
-            : "Este item está na receita, e “" + m0.aps[k].rot + "” não tem receita.\n\nOK: trocar a apresentação e retirar o item da receita. Cancelar mantém a apresentação atual.")) { render(); return; }
-      definirAp(chave(m),k);
-      if (modoApp === "ped" && selecionados[m0.nome] && !efetivo(m0).rx?.nome) delete selecionados[m0.nome];   // a apresentação nova não tem receita
+      if(ped)trocarApPed(m0,k);
+      else definirAp(chave(m),k);
       render(); }));
     if (r) card.appendChild(el("div", "apres", r));
   } else card.appendChild(el("div", "apres", m.apres + (r ? " — " + r : "")));
   if (m.bulaAp) card.appendChild(el("div","apres bulaAp","Referência da apresentação · "+m.bulaAp+"."));
   else if (marcasDe(m0).length) card.appendChild(el("div", "apres marcas", "Nomes comerciais: " + marcasDe(m0).join(", ") + " (confira forma e concentração)."));
 
+  const dadosPendentes=ped&&!cruzado&&pedirDadosPed(card,m,w,i,pesoOk,semIdade,casoPed.idadeRuim);
+  const dadoIndicado=motivo=>ped&&(
+    dadosPendentes&&/^(?:informe (?:a idade|o peso|peso e idade)|corrija o peso ou a idade|peso fora da faixa)/i.test(motivo)||
+    i!=null&&i<m.idadeMin&&motivo.startsWith("abaixo da idade mínima")||
+    w!=null&&w<m.pesoMin&&motivo.startsWith("abaixo do peso mínimo"));
   if(m.somenteReferencia)card.appendChild(el("div","alert danger",m.somenteReferencia));
   if(!ped&&!m.somenteReferencia&&!m.cargaPendente&&!m.rx?.nome&&!m.enox&&!m.regCorrecao&&!m.inf?.ps&&!m.ps?.length)
     card.appendChild(el("div","tag warn","Somente consulta · sem prescrição automática nesta apresentação"));
@@ -12930,12 +13273,12 @@ function cartao(m0, w, i, pesoOk) {
   if (m.enox && !cruzado) card.appendChild(blocoEnox(m,w));
   if(m.ccp && !cruzado)card.appendChild(blocoCCP(pesoOk?w:null));
   if(m.regCorrecao&&!cruzado&&!limite)card.appendChild(blocoCorrecaoSC());
-  if (!limite && !m.enox && !m.conferenciaIV && !m.conferenciaAtb && !m.cadInfantil && !m.cargaPendente && pesoOk && (modoApp === "ped" || precisaPeso(m))) {
+  if (!limite && !aguardaAlvo && !(ped&&m.somenteReferencia&&!m.tabelaConferencia) && !m.enox && !m.conferenciaIV && !m.conferenciaAtb && !m.cadInfantil && !m.cargaPendente && pesoOk && (modoApp === "ped" || precisaPeso(m))) {
     const res = calcular(m, w, i);
-    const box = el("div", "res");
+    const box = el("div", compararAlvos ? "res compararAlvos" : "res");
     const temVol = res.linhas.some(l => l[0].startsWith("Volume") || l[0] === "Unidades");
     res.linhas.forEach((l, k) => {
-      const principal = l[0].startsWith("Volume") || l[0] === "Unidades" || (k === 0 && !temVol);
+      const principal = !compararAlvos&&(l[0].startsWith("Volume") || l[0] === "Unidades" || (k === 0 && !temVol));
       const ln = el("div", "line" + (principal ? " big" : ""));
       ln.appendChild(el("span", "k", l[0]));
       ln.appendChild(el("span", "v", l[1]));
@@ -12981,7 +13324,6 @@ function cartao(m0, w, i, pesoOk) {
   }
   if (m.inf && !cruzado) card.appendChild(blocoInfusao(m, w, pesoOk, () => { if (aoInf.f) aoInf.f(); bomba?.recalcular?.(); }));
   if(bomba)card.appendChild(bomba);
-  if (semIdade && !m.idadeMin) card.appendChild(el("span", "tag warn", "Informe a idade para calcular"));
   if (m.idadeMin) {
     const abaixo = i != null && i < m.idadeMin;
     card.appendChild(el("span", "tag " + (abaixo ? "danger" : "warn"), (abaixo ? "ABAIXO da idade mínima: " : "Idade mínima: ") + idadeTxt(m.idadeMin)));
@@ -12989,7 +13331,7 @@ function cartao(m0, w, i, pesoOk) {
   if (m.pesoMin && w != null && w < m.pesoMin) card.appendChild(el("span", "tag danger", "ABAIXO do peso mínimo: " + valorDose(m.pesoMin) + " kg"));
   if (m.soIM) { const so = (i != null && i < m.soIM) || (w != null && w < 9);   // dipirona injetável: lactente só recebe por via IM
     card.appendChild(el("span", "tag " + (so ? "danger" : "warn"), so ? "SÓ IM: não fazer IV em menor de 1 ano ou com menos de 9 kg" : "Menor de 1 ano: só IM")); }
-  (m.tags || []).forEach(t => card.appendChild(el("span", "tag warn", t)));
+  (m.tags || []).forEach(t => card.appendChild(el("span", "tag warn", ped&&!cruzado?t.replace(/ \(informe a idade\)$/i,""):t)));
 
   const usaDados=!ped&&!cruzado&&!m.somenteReferencia;
   const pedeIdade=usaDados&&i==null&&(m.checarIdade||m.avaliarIdade||m.inducaoIdoso||m.idadeInducao);
@@ -13010,42 +13352,23 @@ function cartao(m0, w, i, pesoOk) {
   /* Ações: o que se faz na unidade (linha para a conduta) e o que vai para casa (receita). */
   const acoes = el("div", "acoes2");
   const bloco = titulo => { const b = el("div", "bloco"); b.appendChild(el("div", "rot", titulo)); acoes.appendChild(b); return b; };
-  const naUnidade=temPS(m0)&&temCondutaNestaApresentacao(m);
-  if(naUnidade)condutaDoAdulto(bloco("Na unidade"),card,m,w,i,aoInf,pedeIdade,pedePeso);
-  if (modoApp === "ped" && usoUnidadePed(m0)) {
-    const b = bloco("Na unidade");
-    const trava = impedimento(m,true,w,i);
-    const k = "P:" + chave(m), ls = pesoOk && !trava ? linhasPSped(m, w, i) : [], pv = el("div", "pslinha");
-    /* A escolha é guardada por posição: com outro peso, idade ou apresentação a mesma posição seria outra dose ou outra via. */
-    const assin = w + "|" + i + "|" + (apSel[chave(m)] || 0);
-    if (psAssin[k] !== assin) { psAssin[k] = assin; delete psSel[k]; }
-    const escolhida = () => ls[Math.min(psSel[k] || 0, ls.length - 1)] || "";
-    /* Infusão contínua: as linhas só diferem no fim (vazão e dose), que a caixa corta no celular; a caixa mostra só essa parte e a linha inteira fica logo abaixo. */
-    const rotPs = m.psInf ? ls.map(l => l.slice(l.indexOf(" EV EM BIC A ") + 13)) : ls;
-    if (ls.length > 1) { const sp = seletor(rotPs, Math.min(psSel[k] || 0, ls.length - 1), "Linha para a conduta", n => { psSel[k] = n; pv.textContent = escolhida(); }); sp.className = "ps"; b.appendChild(sp); }
-    if (ls.length) { pv.textContent = escolhida(); b.appendChild(pv); }
-    const bc = el("button", "btn", "+ Conduta"); bc.type = "button"; bc.disabled = !ls.length;
-    bc.onclick = () => { const l=escolhida(); if(!l||trava)return; selecionarPerfil("ped"); incluirDoCartao(bc,l,origemPlano(m,"ped",apSel[chave(m)]||0,l)); };
-    b.appendChild(bc);
-    if (trava) b.appendChild(el("span","tag danger",trava.startsWith("informe a idade") ? "Informe a idade para gerar a linha da conduta" : trava.charAt(0).toUpperCase() + trava.slice(1)));
-    else if (!ls.length) b.appendChild(el("span", "tag warn", !pesoOk ? "Digite o peso (3 a 150 kg) para gerar a linha da conduta"
-      : i == null && psPedIdade(m, w) ? "Informe a idade para gerar a linha da conduta"
-      : m.fr ? "A dose não cabe neste frasco ou está fora da idade ou do peso mínimos: sem linha de conduta"
-      : "Sem linha de conduta para este peso, idade ou apresentação"));
-    else b.appendChild(el("div", "nota", "A linha usa a dose calculada acima; confira e ajuste na Ficha se precisar."));
-  }
+  const naUnidade=ped?usoUnidadePed(m0)&&!m.somenteReferencia&&!m.estimativa&&!m.semPS:
+    temPS(m0)&&temCondutaNestaApresentacao(m);
+  if(naUnidade)condutaDoCartao(bloco("Na unidade"),card,m,w,i,aoInf,
+    {ped,pesoOk,pedeIdade,pedePeso,dadosPendentes,dadoIndicado});
   const outraNaReceita=!ped&&m0.aps?.some((ap,k)=>k!==(apSel[chave(m0)]||0)&&selecionados[chave(m0)+"|"+k]);
-  if (m.rx && !m.tabelaConferencia && (ped||m.rx.nome||outraNaReceita)) {
+  if(ped&&m.rx&&!m.rx.nome&&!m.somenteReferencia)
+    card.appendChild(el("div","apres semReceita","Uso na unidade. Esta apresentação não tem receita para casa."));
+  if (m.rx && !m.tabelaConferencia && (ped?temReceitaPed(m)||selecionados[m.nome]:m.rx.nome||outraNaReceita)) {
     const b = bloco("Para casa");
-    if (!m.somenteReferencia && m.rx.alvos)
-      b.appendChild(seletorReceita(m.rx.alvos.map(d => "Receita: " + d[1]), alvoSel[m.nome], "Dose na receita", k => escolherAlvo(m,k,w,i),m.escolhaRx));
-    if (m.prazoPed&&!m.somenteReferencia&&m.rx.nome)b.appendChild(duracaoDoCaso(m,w,i));
-    if (!m.somenteReferencia && m.rx.durs && m.rx.durs.length > 1 && m.rx.nome)
-      b.appendChild(seletor(m.rx.durs.map(d => "Receita: " + d[1]), durSel[m.nome] || 0, "Duração na receita", k => { durSel[m.nome] = k; render(); }));
+    if(ped&&!m.somenteReferencia){
+      const travar=!pesoOk||limite||!!restricaoPaciente(m,true,w,i)||!!alertaAlergia(m);
+      opcoesReceitaPed(b,m,w,i,travar);
+    }
     const ch = chaveRx(m0);
     const adulto=!ped&&m.rx.nome&&!m.somenteReferencia?opcoesDeReceita(b,m,ch,w,i):null;
     if (m.rx.nome) {
-      const medida=!m.somenteReferencia&&!ehChaveAdulto(ch)&&medidaFracionada(m,w,i);
+      const medida=!m.somenteReferencia&&!ehChaveAdulto(ch)&&!limite&&!aguardaAlvo&&pesoOk&&medidaFracionada(m,w,i);
       if(medida){
         const label=el("label","medidaOral"),box=el("input");
         box.type="checkbox";box.checked=medidasConfirmadas[m.nome]===medida.id;
@@ -13054,12 +13377,18 @@ function cartao(m0, w, i, pesoOk) {
         b.appendChild(label);
       }
       const motivo = adulto?adulto.motivo:motivoReceita(m,!ehChaveAdulto(ch),w,i,ch);
-      const q=!ehChaveAdulto(ch)&&!motivo&&w?itemReceita(m,w,i).liquido:null;
+      const item=ped&&!motivo&&w?modeloReceitaPed(m,w,i):null;
+      const q=item?.liquido;
+      const previa=item?el("div","modeloRx"):null;
+      if(item){
+        previa.append(el("strong","apresentacaoRx",item.titulo),el("div","previaRx",item.texto));
+        b.appendChild(previa);
+      }
       if(q){
         const dose=valorDose(q.ml*m.conc)+" "+(m.un||"mg"),unica=q.dias===1&&q.vezes===1;
         const aviso=el("div","nota doseNaReceita");
         aviso.append(el("strong",null,"Na receita · "+fmtPeso(q.ml)+" mL ("+dose+")"),unica?" em dose única.":" por tomada, "+q.vezes+(q.vezes===1?" vez":" vezes")+" ao dia por "+q.dias+" dias.");
-        b.appendChild(aviso);
+        previa.appendChild(aviso);
       }
       const incluir=botaoRx(ch,!motivo,adulto?.noClique);
       if(adulto?.noClique)incluir.setAttribute("aria-describedby","criterioRx");
@@ -13074,8 +13403,9 @@ function cartao(m0, w, i, pesoOk) {
       if(adulto?.item)b.appendChild(el("div","previaRx",adulto.item.texto));
       b.appendChild(incluir);
       if(q)b.appendChild(calculoFrascos(m,w,i,q));
-      const trava=adulto?adulto.bloqueio:motivo;
-      if (trava && !((pedeIdade&&trava.startsWith("informe a idade"))||(pedePeso&&trava.startsWith("informe o peso")))) b.appendChild(el("span","tag danger",trava.charAt(0).toUpperCase()+trava.slice(1).replace(/\.$/,"")+". Receita bloqueada."));
+      const pendente=ped&&m.escolhaRx&&alvoSel[m.nome]==null;
+      const trava=adulto?adulto.bloqueio:pendente?impedimento(m,true,w,i)||conflitoReceita(ch):motivo;
+      if (trava && !dadoIndicado(trava) && !((pedeIdade&&trava.startsWith("informe a idade"))||(pedePeso&&trava.startsWith("informe o peso")))) b.appendChild(el("span","tag danger",trava.charAt(0).toUpperCase()+trava.slice(1).replace(/\.$/,"")+". Receita bloqueada."));
     } else b.appendChild(el("div", "nota", "Esta apresentação não tem receita. Escolha outra apresentação."));
     /* Outras apresentações deste item que já estão na receita. */
     if (modoApp !== "ped" && m0.aps) m0.aps.forEach((ap, k) => {
@@ -13083,7 +13413,7 @@ function cartao(m0, w, i, pesoOk) {
     });
   }
   if (acoes.children.length) card.appendChild(acoes);
-  if(naUnidade||modoApp==="ped"&&usoUnidadePed(m0)) {
+  if(naUnidade) {
     const revisar=botaoAcao("Revisar ficha",revisarFicha,null,"btn revisarFicha");
     revisar.hidden=!(itensConduta().length||ficha.eventos.length||ficha.revisoes.length);
     card.appendChild(revisar);
@@ -13093,7 +13423,7 @@ function cartao(m0, w, i, pesoOk) {
   if (m.sus || m.fonte || m.nv) card.appendChild(el("div", "fonte", [m.sus ? "SUS: " + m.sus : "", m.fonte ? "Fonte: " + m.fonte : "", m.nv ? "Conferir antes de usar · " + m.nv : ""].filter(Boolean).join(" ")));
   card.appendChild(marcaFarmacia(m0));
   card.appendChild(referenciaDados(m,chave(m0)));
-  if(!ped)exibirEscolhasCompletas(card);
+  exibirEscolhasCompletas(card);
   return arrumarCartao(card, m0);
 }
 /* Número grande, unidade menor: "7,4 – 11,1 mL" vira dois elementos, sem mudar um caractere do texto (o espaço vai junto com a unidade).
@@ -13235,11 +13565,13 @@ const telaEstreita = () => window.innerWidth < 980;
 function teclaLista(ev) {
   if (ev.key !== "ArrowDown" && ev.key !== "ArrowUp") return;
   const a = document.activeElement;
-  if (a && a.id === "busca" && ev.key === "ArrowDown") { const on = document.querySelector("#rol .it.on"); if (on) { ev.preventDefault(); on.focus(); } return; }
+  if (a && a.id === "busca" && ev.key === "ArrowDown") { const on = document.querySelector("#rol .it.on,#rol .formaBusca"); if (on) { ev.preventDefault(); on.focus(); } return; }
   if (!a || !a.classList || !a.classList.contains("it")) return;
   const its = Array.prototype.slice.call(document.querySelectorAll("#rol .it")), k = its.indexOf(a) + (ev.key === "ArrowDown" ? 1 : -1);
   if (k < 0 || k >= its.length) return;
-  ev.preventDefault(); aberto = true;
+  ev.preventDefault();
+  if(a.classList.contains("formaBusca")){its[k].focus();return;}
+  aberto = true;
   selItem[modoApp] = its[k].getAttribute("data-id"); focoNaLista = true; render();
 }
 
@@ -13247,6 +13579,19 @@ function render() {
   // Uma escolha explícita pode mudar a dose, mesmo se o nome do medicamento permanecer igual.
   const atual=contextoPaciente();
   const mudouCaso=(w,i)=>atual.w!==w||atual.i!==i||atual.idadeRuim||atual.pesoRuim||atual.perfil==="adu";
+  // A correção pode ser feita na Ficha ou em outro cartão, inclusive com volta ao valor inicial.
+  for(const o of ficha.planos){
+    if(o.modo==="ped"&&(mudouCaso(o.w,o.i)||(apSel[o.id]||0)!==o.ap))o.reverCaso=true;
+  }
+  if(bombaAtual?.pacientePed&&(bombaAtual.pacientePed!==idPacienteRenal()||(apSel[bombaAtual.med]||0)!==bombaAtual.ap)){
+    // Preservar apenas a posição do painel para mostrar o aviso ao retornar.
+    bombaAtual={med:bombaAtual.med,aberta:bombaAtual.aberta};
+  }
+  for(const k of Object.keys(psAssin)){
+    if(!k.startsWith("P:"))continue;
+    const {w,i,ap}=psAssin[k],id=k.slice(2);
+    if(mudouCaso(w,i)||ap!==(apSel[id]||0))invalidarLinhaPed(id);
+  }
   for(const [id,v] of Object.entries(confirmacoesPed)) {
     if(mudouCaso(v.w,v.i)){
       delete confirmacoesPed[id];
@@ -13295,7 +13640,6 @@ function render() {
   if (ped && w != null && w >= 40 && w <= 150) alertas.appendChild(el("div", "alert warn", "Peso ≥ 40 kg. Confira idade, indicação e teto pediátrico antes de definir a dose. Confira também os limites por dia, a concentração das infusões contínuas e a tolerância ao volume total de soro."));
   if (!ped && w != null && w < 30) alertas.appendChild(el("div", "alert danger", "Modo adulto com peso < 30 kg: confira o peso. Para crianças, use o modo Pediatria."));
   const pesoOk = w != null && w >= (ped ? 3 : 30) && w <= (ped ? 150 : 300);   // fora da faixa do modo, nada é calculado
-  if (ped && pesoOk && i == null) alertas.appendChild(el("div", "alert warn", "Informe a idade: vários tetos e doses dependem dela (oseltamivir, prednisolona, adrenalina, anti-histamínicos e outros)."));
 
   const lista = $("lista");
   rolagemLista = listaNova || !$("rol") ? 0 : $("rol").scrollTop;
@@ -13330,7 +13674,9 @@ function render() {
   }
   /* Lista à esquerda (um item por medicamento) e, à direita, o cartão do item escolhido. */
   const grupos = [];
-  if (!soCategorias) catsMed().forEach(cat => {
+  const formas=ped&&q&&!tema?buscaFormaPed(q):null;
+  if(formas)mostrarFormasPed(lista,formas);
+  if (!soCategorias&&!formas) catsMed().forEach(cat => {
     if (catAtual !== "Todos" && catAtual !== DOMI && catAtual !== cat) return;
     const itens = listaAtual().filter(m => m.cat === cat && (permitidoFarmacia(m)||!q&&fixados[chave(m)]||aberto&&selItem[modoApp]===chave(m)) && (catAtual !== DOMI || (m.rx && m.rx.uso !== "INJETÁVEL")) &&
       (!q || correspondeMedicamento(q,m,modoApp,pedido)));
@@ -13342,11 +13688,11 @@ function render() {
     for (let k = grupos.length - 1; k >= 0; k--) if (!grupos[k].itens.length) grupos.splice(k, 1);
     if (f.length) grupos.unshift({ cat: "Fixados", itens: f });
   }
-  const topicos = !filtroFarmacia && ped && !soCategorias && (catAtual === "Todos" || catAtual === DOMI || catAtual === "Tópicos") ? topicosDaBusca(q) : [];
+  const topicos = !formas && !filtroFarmacia && ped && !soCategorias && (catAtual === "Todos" || catAtual === DOMI || catAtual === "Tópicos") ? topicosDaBusca(q) : [];
   if (topicos.length) grupos.push({ cat: "Tópicos", itens: [{ id: "__topicos" }] });
   /* Busca: primeiro o que tem o nome digitado, depois o que só o cita. */
   let nNome = 0, aprox = false, preferido = null;
-  if (q) {
+  if (q&&!formas) {
     let ach = grupos.reduce((a, g) => a.concat(g.itens), []);
     const outra = ach.length||filtroFarmacia ? [] : (ped ? ADULTO : MEDS).filter(m => notaBusca(q, m.nome, marcasDe(m).join(" ")) <= 2);
     if (outra.length) { const b = el("button", "btn atalho", "Só na aba " + (ped ? "Adulto (dose de adulto)" : "Pediatria (dose por peso)") + ": " + outra.slice(0, 3).map(m => m.nome).join(", ") + " ›"); b.type = "button"; b.onclick = () => navegar(() => trocarModo(ped ? "adu" : "ped")); lista.appendChild(b); total++; }
@@ -13357,7 +13703,7 @@ function render() {
     if (pn.length) grupos.push({ cat: "Resultados", itens: pn, nome: true });
     if (ct.length) grupos.push({ cat: aprox ? "Nomes parecidos" : pn.length ? "Também citam “" + $("busca").value.trim() + "”" : "Indicação ou classe com “" + $("busca").value.trim() + "”", itens: ct, menor: true });
     if (aprox) lista.appendChild(el("div", "alert warn", "Nada com “" + $("busca").value.trim() + "”. Confira se é um destes nomes parecidos."));
-    let es = ESCALAS.filter(e => limpaBusca(q).length >= 3 && (" " + limpaBusca(e.nome + " " + e.sigla)).indexOf(" " + limpaBusca(q)) >= 0);
+    let es = escalasPeloNome(q);
     if (!es.length && !pn.length && !ct.length) es = ESCALAS.filter(e => siglaEsc(q, e));   // sigla colada: só se nenhum medicamento apareceu
     if (es.length) { const b = el("button", "btn atalho", "Ver em Escalas: " + es.map(e => e.sigla || e.nome).slice(0, 3).join(", ") + " ›"); b.type = "button"; b.onclick = () => navegar(() => { buscaDe.esc = $("busca").value; trocarModo("esc"); }); lista.appendChild(b); total++; }
   }
@@ -13372,7 +13718,8 @@ function render() {
     const atual = escolhido || preferido;
     /* Nome parecido nunca abre sozinho. No celular, só abre sozinho quando há um único medicamento com o nome digitado;
        com dois ou mais, o cartão abre logo abaixo da linha tocada, para não parecer de outro item. */
-    const mostra = !esperarPerfil && (aberto || (!tema?.escolher && !aprox && (!telaEstreita() || (!recolhido && ((planos.length === 1 && !q) || (nNome === 1 && atual.nota <= 2))))));
+    const marcaAmbigua=ped&&nNome>1&&preferido.m&&marcaExata(preferido.m,limpaBusca(q));
+    const mostra = !esperarPerfil && (aberto || (!marcaAmbigua && !tema?.escolher && !aprox && (!telaEstreita() || (!recolhido && ((planos.length === 1 && !q) || (nNome === 1 && atual.nota <= 2))))));
     selItem[modoApp] = atual.id;
     const md = el("div", "md"), rol = el("div"), det = el("div"); rol.id = "rol"; det.id = "det";
     const marcado = m0 => !!selecionados[chave(m0)] || (m0.aps || []).some((ap, k) => selecionados[chave(m0) + "|" + k]);
@@ -13388,7 +13735,7 @@ function render() {
         l1.appendChild(esq);
         if (x.m) { const v = efetivo(x.m).via; l1.appendChild(el("span", "via " + viaClasse(v), v)); }
         b.appendChild(l1);
-        const rd = esperarPerfil ? {txt:"Escolha o perfil"} : tema?.escolher && !aberto ? {txt:"Conferir cartão"} : pedido?.escolher&&pedido.m===x.m ? {txt:"Conferir apresentação"} : x.m ? resumoDose(x.m, w, i, pesoOk) : { txt: "sem cálculo por peso" }, rs = el("span", "rs" + (rd.alerta ? " alerta" : ""), rd.txt);
+        const rd = esperarPerfil ? {txt:"Escolha o perfil"} : marcaAmbigua && !aberto ? {txt:"Escolha pela indicação"} : tema?.escolher && !aberto ? {txt:"Conferir cartão"} : pedido?.escolher&&pedido.m===x.m ? {txt:"Conferir apresentação"} : x.m ? resumoDose(x.m, w, i, pesoOk) : { txt: "sem cálculo por peso" }, rs = el("span", "rs" + (rd.alerta ? " alerta" : ""), rd.txt);
         rs.title = rd.txt; if (q && x.m && !rd.alerta) rs.appendChild(el("span", "cl", " · " + x.m.cat)); b.appendChild(rs);
         b.tabIndex = x === atual ? 0 : -1;   // só o item escolhido entra na ordem do Tab; as setas percorrem os demais
         b.onclick = () => { if (telaEstreita() && mostra && x.id === selItem[modoApp]) { aberto = false; recolhido = true; render(); return; } const abre = () => { selItem[modoApp] = x.id; aberto = true; focoNaLista = true; render(); }; if (telaEstreita()) navegar(abre); else abre(); };
@@ -13421,6 +13768,11 @@ function render() {
       });
       card.appendChild(ul); det.appendChild(card);
     }
+    // No celular a linha ativa e o cartão são contíguos. O atalho já traz o pedido.
+    if(ped&&mostra&&telaEstreita()&&det.querySelector(".dadosPed,.med>.tag.danger")){
+      const resumo=linhaAtual.querySelector(".rs.alerta");
+      if(resumo&&/^(Informe a idade|Corrigir (idade|peso)|abaixo (da idade|do peso) mínim)/i.test(resumo.textContent))resumo.remove();
+    }
     md.appendChild(rol);
     /* Em tela estreita o detalhe abre logo abaixo do item escolhido; no computador, ao lado da lista. */
     if (telaEstreita()) { if (mostra) rol.insertBefore(det, linhaAtual.nextSibling); } else { if (!mostra) { det.textContent = ""; det.appendChild(el("div", "card vazio", "Escolha na lista o medicamento certo.")); } md.appendChild(det); }
@@ -13441,8 +13793,11 @@ function render() {
   }
 
   medirCabecalho();
-  if (!total&&!tema) lista.appendChild(el("div", "empty", filtroFarmacia?"Sem apresentação conferida para esta busca. Desative o filtro para consultar a biblioteca.":"Nenhum medicamento encontrado."));
-  else if (ped && !pesoOk && (!topicos.length||grupos.some(g=>g.itens.some(x=>x.m))) && !alertas.children.length) alertas.appendChild(el("div", "alert warn", "Digite o peso para calcular as doses."));
+  if (!total&&!tema&&!formas) lista.appendChild(el("div", "empty", filtroFarmacia?"Sem apresentação conferida para esta busca. Desative o filtro para consultar a biblioteca.":"Nenhum medicamento encontrado."));
+  else if(ped&&!formas&&!$("det")?.querySelector(".med")&&(!topicos.length||grupos.some(g=>g.itens.some(x=>x.m)))){
+    if(!pesoOk&&!alertas.children.length)alertas.appendChild(el("div","alert warn","Digite o peso para calcular as doses."));
+    if(pesoOk&&i==null&&!e.idadeRuim)alertas.appendChild(el("div","alert warn","Informe a idade para conferir as doses e os limites que dependem dela."));
+  }
 
   /* Receita: sempre refeita a partir dos itens marcados. */
   const n = contaSel();
@@ -14026,14 +14381,21 @@ function trocarModo(novo,usarBuscaAnterior=true) {
    Fechar pelo botão ou tocando na linha não mexe no histórico: o "voltar" seguinte pula os passos que não mudariam nada na tela. */
 let voltando = false, nNav = 0, atendimento = Date.now(), temBusca = false;
 const painelAberto = () => /aberto/.test($("painel").className);
-function estadoNav() { return { m: modoApp, c: catAtual, q: modoApp !== "ficha" && !!$("busca").value.trim(), s: aberto ? selItem[modoApp] || null : null, a: aberto, p: painelAberto(), t: atendimento, n: nNav, y: window.pageYOffset }; }
-const telaNav = e => [e.m, e.c, e.q, e.a && telaEstreita() ? e.s : "", e.p].join("|");   // no computador há sempre um cartão ao lado da lista: ele não conta como passo
+function estadoNav() {
+  return {m:modoApp,c:catAtual,q:modoApp!=="ficha"&&!!$("busca").value.trim(),
+    formas:modoApp==="ped"&&!!document.querySelector("#rol.formasBusca"),
+    s:aberto?selItem[modoApp]||null:null,a:aberto,p:painelAberto(),t:atendimento,n:nNav,y:window.pageYOffset};
+}
+const telaNav = e => [e.m, e.c, e.q, !!e.formas, e.a && telaEstreita() ? e.s : "", e.p].join("|");   // no computador há sempre um cartão ao lado da lista: ele não conta como passo
 const navegacaoLocal=new Map();
 function gravaNav(e,novo) {
   try {
     const {m,t,n}=e;
     window.history[novo?"pushState":"replaceState"]({m,t,n},"");
-    navegacaoLocal.set(n,{...e});
+    // Guarda a busca específica e o nome no passo de abertura da apresentação.
+    // A busca comum segue compartilhada entre Pediatria e Adulto. Novo esvazia o mapa.
+    const porForma=m==="ped"&&e.q&&(e.formas||(e.a&&navegacaoLocal.get(n-1)?.formas));
+    navegacaoLocal.set(n,{...e,termoPed:porForma?$("busca").value:""});
   }catch(_){}
 }
 /* Faz a mudança de tela `muda`: antes, regrava o passo atual como a tela está; depois, acrescenta um passo se a tela mudou.
@@ -14061,6 +14423,7 @@ window.addEventListener("popstate", ev => {
     if (e.m !== modoApp) trocarModo(e.m);
     if (e.m !== "ficha") {
       if (!e.q || outro) $("busca").value = "";
+      else if(e.m==="ped"&&e.termoPed)$("busca").value=e.termoPed;
       if (e.c !== catAtual) { catAtual = e.c; if (modoApp === "adu" && e.c !== "Todos") grupoAdu = ehEmerg(e.c) ? "emerg" : "geral"; montarChips(); }
       recolhido = !outro && mesma && (aberto || recolhido); aberto = e.a && !outro; if (aberto) selItem[modoApp] = e.s;
       render(); medirCabecalho();
@@ -14099,7 +14462,7 @@ $("busca").addEventListener("input", () => {
   cancelarBuscaPendente();
   // Ao refinar a busca ou sair de uma lista, retire as ações anteriores no mesmo evento.
   // Na tela inicial, que só tem atalhos, agrupe as teclas antes de registrar a navegação.
-  if(modoApp==="esc"||(modoApp==="adu"&&(temBusca||$("rol"))))aplicarBusca();
+  if(modoApp==="esc"||temBusca||$("rol"))aplicarBusca();
   else esperaBusca = setTimeout(aplicarBusca,150);
 });
 function aplicarBusca(registrarPasso=true) {
@@ -14176,6 +14539,13 @@ gravaNav(estadoNav());
             <summary>Qual a diferença entre + Conduta e + Receita?</summary>
             <p><b>+ Conduta</b> leva um item ao plano da Ficha para o atendimento. <b>+ Receita</b> reúne os itens de uso domiciliar. No celular, abra a aba Receita para revisá-los.</p>
             <p>As ações variam conforme o cartão e o contexto. Alguns itens só admitem consulta. Se houver um bloqueio, leia a justificativa e confira os dados do caso.</p>
+          </details>
+          <details>
+            <summary>Como prescrever mais rápido em Pediatria?</summary>
+            <p>No cartão, toque em <b>Informe o peso</b> ou <b>Informe a idade</b> para ir ao campo que falta. Confira kg e a unidade da idade. A Ficha usa os mesmos dados.</p>
+            <p>Para localizar uma apresentação, digite o nome com a concentração ou a via, como <b>dipirona 50 mg/mL</b> ou <b>ceftriaxona IM</b>. Compare o rótulo com a embalagem e toque na opção correta. Se ela não aparecer, procure pelo nome e confira as apresentações do cartão.</p>
+            <p>Na <b>Receita</b>, escolha o esquema e a duração quando necessário. Confira os critérios indicados e leia a prévia antes de tocar em <b>+ Receita</b>. Na <b>Conduta</b>, confira a linha completa e a via antes de tocar em <b>+ Conduta</b>.</p>
+            <p>Se corrigir peso, idade ou apresentação, use <b>Corrigir</b> para voltar à pendência. Confira de novo as linhas da Ficha antes de copiar. Para outro paciente, salve o registro no prontuário e use <b>Novo</b>.</p>
           </details>
           <details>
             <summary>Como escolher o esquema em Adulto?</summary>

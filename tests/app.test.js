@@ -1761,13 +1761,16 @@ async function testeLote1(browser) {
   checa("ceftriaxona IV 14 kg: linha de conduta com dose, volume e concentração do frasco IV", (await c.locator(".pslinha").innerText()) === L1, await c.locator(".pslinha").innerText());
   await c.locator(".bloco button", { hasText: "+ Conduta" }).click();
   checa("ceftriaxona IV: a linha entra na conduta da Ficha", (await page.evaluate(() => ficha.cd)).split("\n").pop() === L1, await page.evaluate(() => ficha.cd));
-  await c.locator("select.ps").selectOption({ index: 1 });
+  await c.locator(".maisPS summary").click();
+  await c.locator(".opcoesPS input").nth(1).check();
   checa("escolher a segunda linha muda o visor (dois frascos para a segunda dose IV)", (await c.locator(".pslinha").innerText()) === L2, await c.locator(".pslinha").innerText());
   await c.locator(".bloco button", { hasText: "+ Conduta" }).click();
   await page.click("#atualizarPlano");
   checa("o botão atualiza para a linha escolhida, não a primeira", (await page.evaluate(() => ficha.cd)).split("\n").pop() === L2, await page.evaluate(() => ficha.cd));
   await page.fill("#peso", "9");
-  checa("mudar o peso devolve a escolha à primeira linha (a posição guardada seria outra dose)", (await page.locator("#det .card.med .pslinha").innerText()) === "CEFTRIAXONA 450 MG (4,5 ML DA SOLUÇÃO DE 100 MG/ML) IV, 1X/DIA — COMPLETAR COM SF 0,9% ATÉ 22,5 ML"+fimIV, await page.locator("#det .card.med .pslinha").innerText());
+  checa("mudar o peso invalida a escolha anterior sem aceitar outra dose", await page.locator("#det .opcoesPS input:checked").count()===0&&await page.locator("#det .bloco button",{hasText:"+ Conduta"}).isDisabled());
+  await page.locator("#det .opcoesPS input").first().check();
+  checa("a primeira linha é recalculada e pode ser selecionada", (await page.locator("#det .card.med .pslinha").innerText()) === "CEFTRIAXONA 450 MG (4,5 ML DA SOLUÇÃO DE 100 MG/ML) IV, 1X/DIA — COMPLETAR COM SF 0,9% ATÉ 22,5 ML"+fimIV, await page.locator("#det .card.med .pslinha").innerText());
   await page.fill("#peso", "14");
   c = page.locator("#det .card.med");
   await c.locator("select").first().selectOption({index:2});
@@ -1776,11 +1779,11 @@ async function testeLote1(browser) {
   await c.locator(".confirmarIM input").check();
   const unica=await c.locator(".pslinha").innerText();
   checa("ceftriaxona IM por otite em 14 kg usa 700 mg do frasco de 1 g e não oferece a dose venosa de 75 mg/kg",
-    /^CEFTRIAXONA 700 MG \(≈ 2,46 ML A 285 MG\/ML NA TABELA DE DOSES PARCIAIS\) IM,/.test(unica)&&/NUNCA IV/.test(unica)&&!(await c.locator("select.ps").count()),unica);
+    /^CEFTRIAXONA 700 MG \(≈ 2,46 ML A 285 MG\/ML NA TABELA DE DOSES PARCIAIS\) IM,/.test(unica)&&/NUNCA IV/.test(unica)&&!(await c.locator("select.ps,.opcoesPS").count()),unica);
   await c.locator(".bloco button", { hasText: "+ Receita" }).click();
   let rx = await page.inputValue("#rxTexto");
   checa("ceftriaxona IM na receita: uso injetável, 50 mg/kg por 3 dias", rx === "USO INJETÁVEL\n\n1) Ceftriaxona 1 g, pó para solução injetável intramuscular (com diluente de lidocaína 1%)\n   Aplicar 700 mg (≈ 2,46 mL a 285 mg/mL, referência Rocefin 1 g em 2,9 mL de lidocaína 1%, nunca IV) por via intramuscular profunda, 1 vez ao dia, por 3 dias (3 frascos). Aplicar em serviço de saúde, conferindo o volume por local.", JSON.stringify(rx));
-  await page.locator("#det .card.med .bloco select[aria-label='Duração na receita']").selectOption({ index: 1 });
+  await page.locator("#det .opcoesDuracao input").nth(1).check();
   rx = await page.inputValue("#rxTexto");
   checa("duração “dose única” muda o texto da receita", /intramuscular profunda, em dose única\. Aplicar em serviço de saúde, conferindo o volume por local\.$/.test(rx) && !/3 dias/.test(rx), JSON.stringify(rx));
   let aviso = "";
@@ -1790,7 +1793,9 @@ async function testeLote1(browser) {
   checa("trocar para o frasco IV avisa que ele não tem receita", /não tem receita/.test(aviso) && /retirar o item da receita/.test(aviso), aviso);
   checa("trocar para o frasco IV tira a ceftriaxona da receita e não deixa item sem nome", !/undefined/.test(rx) && !/Ceftriaxona/.test(rx) && !(await page.evaluate(() => !!selecionados["Ceftriaxona — dose padrão"])), JSON.stringify(rx));
   c = page.locator("#det .card.med");
-  checa("frasco IV: linha de conduta venosa, e o bloco de receita sem seletor de duração", (await c.locator(".pslinha").innerText()) === L1 && (await c.locator("select[aria-label='Duração na receita']").count()) === 0 && /não tem receita/.test(await c.innerText()), await c.locator(".pslinha").innerText());
+  checa("voltar ao frasco IV requer escolher de novo a linha venosa", await c.locator(".opcoesPS input:checked").count()===0&&await c.locator(".bloco button",{hasText:"+ Conduta"}).isDisabled());
+  await c.locator(".opcoesPS input").first().check();
+  checa("frasco IV: linha de conduta venosa, sem bloco de receita ou duração", (await c.locator(".pslinha").innerText()) === L1 && (await c.locator(".opcoesDuracao,.receitaPed,[aria-label='Duração na receita']").count()) === 0 && /não tem receita/.test(await c.innerText()), await c.locator(".pslinha").innerText());
   /* Ampola de uso adulto, sem linha de prescrição em crianças. */
   await page.fill("#idade", "");
   c = await item(page, /^Prometazina/);
@@ -3201,7 +3206,7 @@ async function testeLote5(browser) {
   await page.fill("#busca", "singulair"); await page.waitForTimeout(250);
   let c = await item(page, /^Montelucaste/);
   checa("montelucaste na tela (20 kg, 5 anos): achado pela marca, com dose do sachê, nomes comerciais e botão de receita", /1 sachê \(4 mg\)/.test(await c.innerText()) && (await c.locator(".marcas").innerText()) === "Nomes comerciais: Singulair, Montelair, Piemonte (confira forma e concentração)." && (await c.locator("button", { hasText: "+ Receita" }).count()) === 1, (await c.innerText()).slice(0, 500));
-  await c.locator('select[aria-label="Dose na receita"]').selectOption("0");
+  await c.locator(".conferirRx").check();
   await c.locator("button", { hasText: "+ Receita" }).click();
   let rx = await page.inputValue("#rxTexto");
   checa("montelucaste: a receita sai como uso oral, com 1 sachê à noite", /^USO ORAL\n\n1\) Montelucaste de sódio 4 mg, granulado \(sachê\)[^\n]*\n   Dar o conteúdo de 1 sachê por via oral 1 vez ao dia, à noite/.test(rx), JSON.stringify(rx));
@@ -3787,7 +3792,7 @@ async function testeLote6(browser) {
   checa("aciclovir injetável exige idade",await c.locator(".bloco button",{hasText:"+ Conduta"}).isDisabled()&&/Informe a idade/.test(await c.innerText())&&/12 anos/.test(await c.innerText()));
   await page.fill("#idade", "13"); await page.waitForTimeout(250);
   c = page.locator("#det .card.med");
-  checa("aciclovir IV em 13 anos e 20 kg usa 100 mg para HSV mucocutâneo e 200 mg na encefalite",/^ACICLOVIR 100 MG \(4 ML .*HSV MUCOCUTÂNEO.*20 ML FINAIS.*60 MIN/.test(await c.locator(".pslinha").innerText())&&/200 MG \(8 ML .*ENCEFALITE.*40 ML FINAIS.*60 MIN/.test((await c.locator("select.ps option").allTextContents()).join()),await c.innerText());
+  checa("aciclovir IV em 13 anos e 20 kg usa 100 mg para HSV mucocutâneo e 200 mg na encefalite",/^ACICLOVIR 100 MG \(4 ML .*HSV MUCOCUTÂNEO.*20 ML FINAIS.*60 MIN/.test(await c.locator(".pslinha").innerText())&&/200 MG \(8 ML .*ENCEFALITE.*40 ML FINAIS.*60 MIN/.test((await c.locator(".opcoesPS label").allTextContents()).join()),await c.innerText());
   await page.fill("#idade", "1"); await page.fill("#busca", "tazocin"); await page.waitForTimeout(250);
   c = await item(page, /^Piperacilina \+ tazobactam/);
   checa("piperacilina + tazobactam na tela com 1 ano: etiqueta vermelha de idade mínima de 2 anos e botão de conduta desligado", (await c.locator(".tag.danger").allInnerTexts()).join(" | ").includes("ABAIXO da idade mínima: 2 anos") && (await c.locator(".bloco button", { hasText: "+ Conduta" }).isDisabled()), (await c.locator(".tag").allInnerTexts()).join(" | "));
@@ -3800,11 +3805,11 @@ async function testeLote6(browser) {
   checa("doxiciclina na receita com o volume de Campinas, descarte e reavaliação",/^USO ORAL\n\n1\) Doxiciclina 100 mg, comprimido solúvel\n   Usar apenas.*100 mg em 10 mL.*4,4 mL \(44 mg\).*12 horas.*3 dias após o fim da febre.*Descartar o restante/.test(rx),rx);
   await page.fill("#busca", "ceclor"); await page.waitForTimeout(250);
   c = await item(page, /^Cefaclor/);
-  const selDose = c.locator("select", { has: page.locator("option", { hasText: "Receita: 20 mg/kg/dia — demais infecções" }) }), selDur = c.locator("select", { has: page.locator("option", { hasText: "Receita: 7 dias" }) });
-  checa("cefaclor na tela: seletores de dose (40 ou 20 mg/kg/dia) e de duração (10 ou 7 dias) da receita", (await selDose.count()) === 1 && (await selDur.count()) === 1 && (await selDose.locator("option").allInnerTexts()).join(" | ") === "Receita: 40 mg/kg/dia — otite e casos graves | Receita: 20 mg/kg/dia — demais infecções", (await c.locator("select option").allInnerTexts()).join(" | "));
-  await selDose.selectOption({ index: 1 }); await page.waitForTimeout(150);
-  c = page.locator("#det .card.med");
-  await c.locator("select", { has: page.locator("option", { hasText: "Receita: 7 dias" }) }).selectOption({ index: 1 }); await page.waitForTimeout(150);
+  const selDose=c.locator(".opcoesRx label"),selDur=c.locator(".opcoesDuracao label");
+  checa("cefaclor na tela: dose e duração disponíveis por toque", (await selDose.allTextContents()).join(" | ") === "40 mg/kg/dia — otite e casos graves | 20 mg/kg/dia — demais infecções" &&
+    (await selDur.allTextContents()).join(" | ")==="10 dias | 7 dias", (await selDose.allInnerTexts()).join(" | "));
+  await selDose.nth(1).click();
+  await selDur.nth(1).click();
   await page.locator("#det .card.med .bloco button", { hasText: "+ Receita" }).click();
   const rx2 = await page.inputValue("#rxTexto");
   checa("cefaclor (20 kg): escolher 20 mg/kg/dia e 7 dias muda a receita para 2,7 mL de 8/8 h, 56,7 mL no total", /^USO ORAL\n\n1\) Cefaclor 250 mg\/5 mL, suspensão oral — 56,7 mL no total\n   Dar 2,7 mL por via oral de 8 em 8 horas, 1 hora antes ou 2 horas depois das refeições, por 7 dias\./.test(rx2), JSON.stringify(rx2));
@@ -5138,7 +5143,7 @@ async function testeLote9(browser) {
   let c = await item(page, /^Noradrenalina/);
   let t = await c.innerText();
   checa("noradrenalina, 10 kg, por veia periférica, concentração em base e vigilância", (await c.locator(".marcas").innerText())==="Nomes comerciais: Hyponor (confira forma e concentração)."&&/1 mg \(1 mL da ampola de 4 mg\/4 mL\) \+ 130 mL de SG 5% = 131 mL/.test(t)&&/3,93 a 7,86 mL\/h/.test(t)&&(await c.locator(".pslinha").innerText())==="NORADRENALINA BASE 1 MG (1 ML) + SG 5% 130 ML (7,63 MCG/ML) EV EM BIC A 3,93 ML/H (0,05 MCG/KG/MIN; 10 KG) — PERIFÉRICO TEMPORÁRIO EM VEIA CALIBROSA, VIGIAR EXTRAVASAMENTO"&&!await c.locator(".bloco button",{hasText:"+ Receita"}).count(),t.slice(0,500));
-  const ops = await c.locator("select.ps option").allInnerTexts();
+  const ops = await c.locator(".opcoesPS label").allTextContents();
   checa("noradrenalina, via e dose em cada escolha",ops.length===2&&/3,93 ML\/H \(0,05 MCG\/KG\/MIN; 10 KG\)/.test(ops[0])&&/7,86 ML\/H \(0,1 MCG\/KG\/MIN; 10 KG\)/.test(ops[1]),ops.join(" | "));
   await c.locator(".bloco button", { hasText: "+ Conduta" }).click();
   const cond=await page.evaluate(()=>ficha.cd);
@@ -5591,7 +5596,7 @@ async function testeLote10(browser) {
   await page.evaluate(()=>editarPerfil());await page.fill("#idade","12");
   c=await item(page,/^Ácido valproico/);
   checa("valproato sem escolha automática da dose",await c.locator(".bloco button",{hasText:"+ Receita"}).isDisabled());
-  await c.locator('select[aria-label="Dose na receita"]').selectOption("0");
+  await c.locator(".opcoesRx input").first().check();
   t=await c.innerText();
   checa("valproato, início aos 12 anos: 150 mg por tomada, 300 mg por dia e alerta de controle especial", /controle especial/i.test(t)&&/3 mL \(150 mg\)/.test(t)&&/300 mg\/dia/.test(t),t.slice(0,380));
   await c.locator(".bloco button", { hasText: "+ Receita" }).click();
@@ -6518,13 +6523,13 @@ async function testeIdentidade(browser) {
     const cart = await q.evaluate(() => { const v = document.querySelector("#det .dose-cx.calc .line.big .v"), h = document.querySelector("#det h3"), c = document.querySelector("#det .card.med").getBoundingClientRect(); return { sw: document.documentElement.scrollWidth, h3: h ? h.childNodes[0].data : null, px: v && v.querySelector(".num") ? parseFloat(getComputedStyle(v.querySelector(".num")).fontSize) : 0, dentro: v ? v.getBoundingClientRect().right <= c.right + 0.5 : false }; });
     checa("identidade: cartão de nome longo sem estouro lateral em " + larg + " px, com a dose dentro do cartão", cart.sw <= larg && /^Sulfametoxazol/.test(cart.h3 || "") && cart.dentro, JSON.stringify(cart));
     if (larg < 980) checa("identidade: no celular (" + larg + " px) a dose tem 52 px ou mais", cart.px >= 52, String(cart.px));
-    /* valor principal que é um texto longo: cabe no cartão, em poucas linhas, sem empurrar os avisos para fora da tela */
+    /* Os três esquemas longos precisam caber no cartão sem destacar uma escolha ainda não feita. */
     await q.evaluate(() => abrirItem(MEDS.filter(x => /^Lamotrigina/.test(x.nome))[0])); await q.waitForTimeout(200);
-    const longo = await q.evaluate(() => { const c = document.querySelector("#det .card.med").getBoundingClientRect(); let pior = null;
-      [].forEach.call(document.querySelectorAll("#det .dose-cx .line.big .v"), v => { const r = v.getBoundingClientRect(), cs = getComputedStyle(v), lh = parseFloat(cs.lineHeight) || parseFloat(cs.fontSize) * 1.2, tx = document.createRange(); tx.selectNodeContents(v);   // o texto em si, para pegar o que vazar ou for cortado
-        const x = { n: v.textContent.length, px: parseFloat(cs.fontSize), linhas: Math.round(r.height / lh), dentro: r.right <= c.right + 0.5 && tx.getBoundingClientRect().right <= c.right + 0.5 }; if (!pior || x.n > pior.n) pior = x; });
-      return { sw: document.documentElement.scrollWidth, pior: pior }; });
-    checa("identidade: valor principal longo (lamotrigina) em " + larg + " px: letra de até 24 px, até " + (larg < 980 ? 9 : larg < 1280 ? 8 : 5) + " linhas, dentro do cartão", !!longo.pior && longo.pior.n > 100 && longo.pior.px <= 24 && longo.pior.linhas <= (larg < 980 ? 9 : larg < 1280 ? 8 : 5) && longo.pior.dentro && longo.sw <= larg, JSON.stringify(longo));
+    const longo = await q.evaluate(() => { const c = document.querySelector("#det .card.med").getBoundingClientRect(), linhas = [];
+      document.querySelectorAll("#det .dose-cx.calc .line .v").forEach(v => { const r = v.getBoundingClientRect(), cs = getComputedStyle(v), lh = parseFloat(cs.lineHeight) || parseFloat(cs.fontSize) * 1.2, tx = document.createRange(); tx.selectNodeContents(v);   // o texto em si, para pegar o que vazar ou for cortado
+        const x = { n: v.textContent.length, px: parseFloat(cs.fontSize), linhas: Math.round(r.height / lh), dentro: r.right <= c.right + 0.5 && tx.getBoundingClientRect().right <= c.right + 0.5 }; linhas.push(x); });
+      return { sw: document.documentElement.scrollWidth, linhas, destaque: !!document.querySelector("#det .dose-cx.calc .line.big") }; });
+    checa("identidade: três esquemas longos (lamotrigina) em " + larg + " px: letra de até 24 px, até " + (larg < 980 ? 9 : larg < 1280 ? 8 : 5) + " linhas, dentro do cartão", !longo.destaque && longo.linhas.length === 3 && longo.linhas.every(x => x.n > 100 && x.px <= 24 && x.linhas <= (larg < 980 ? 9 : larg < 1280 ? 8 : 5) && x.dentro) && longo.sw <= larg, JSON.stringify(longo));
     /* A marca "✓ na receita" da lista aparece inteira: dentro da coluna do nome e sem ficar atrás da etiqueta da via (Clonazepam tem a etiqueta mais larga) */
     if (larg === 320 || larg === 1366) {
       await q.evaluate(() => { limparPaciente(); trocarModo("adu"); }); await q.waitForTimeout(120); await q.fill("#peso", "70"); await q.evaluate(() => abrirItem(ADULTO.filter(x => /^Clonazepam/.test(x.nome))[0])); await q.waitForTimeout(230);
