@@ -36,6 +36,15 @@ async function estado(p){
     escala:JSON.stringify(escSel),infusao:JSON.stringify(infSel)
   }));
 }
+async function conferirToque(p){
+  const controles=p.locator("dialog.perfilDialogo[open] :is(input,select,button)");
+  const n=await controles.count();
+  ok(n>=2,"controles do diálogo ausentes");
+  for(let i=0;i<n;i++){
+    const campo=controles.nth(i),caixa=await campo.boundingBox();
+    ok(caixa&&caixa.width>=44&&caixa.height>=44,"área de toque pequena em "+await campo.evaluate(el=>el.id||el.textContent));
+  }
+}
 async function bloqueado(p){
   for(const t of ["+ Conduta","+ Receita"])ok(await acao(p,t).isDisabled(),t+" disponível no perfil errado");
   ok(!await p.locator("#det .dose-cx:visible,#det .pslinha:visible").count(),"prévia personalizada no perfil errado");
@@ -94,10 +103,7 @@ caso("Dados conflitantes só mudam após validação e confirmação",320,async 
   await comando(p,/perfil Adulto/i).click();
   ok(await p.isVisible("#trocarPerfil")&&await p.isDisabled("#aplicarPerfil"),"idade e peso incompatíveis ignorados");
   igual(await p.inputValue("#corrigirUn"),"m","converteu meses silenciosamente");
-  for(const id of ["corrigirPeso","corrigirIdade","corrigirUn"]){
-    const caixa=await p.locator("#"+id).boundingBox();
-    ok(caixa&&caixa.width>=44&&caixa.height>=44,"área de toque pequena no campo "+id);
-  }
+  await conferirToque(p);
   await p.fill("#corrigirPeso","70");await p.fill("#corrigirIdade","35");
   ok(await p.isDisabled("#aplicarPerfil"),"35 meses liberados");
   await p.keyboard.press("Escape");igual(await estado(p),antes,"Esc alterou o paciente");
@@ -139,6 +145,7 @@ caso("Novo protege até dados isolados e começa no perfil escolhido",390,async 
   const antes=await estado(p);
   await novo(p).click();
   ok(/peso/i.test(await p.innerText("#novoAtendimento")),"risco de limpeza invisível");
+  await conferirToque(p);
   await p.keyboard.press("Escape");igual(await estado(p),antes,"Esc não preservou o caso");
   await comando(p,/Novo paciente adulto/i).click();
   ok(await p.isVisible("#novoAdu")&&!await p.isVisible("#novoPed"),"pedido explícito exigiu escolher de novo");
