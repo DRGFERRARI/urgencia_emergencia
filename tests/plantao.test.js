@@ -982,6 +982,8 @@ caso("coerencia","tópico e referência não pedem peso desnecessário",async({p
 
 caso("auditoria","repetir a auditoria de vazões, entradas inválidas e equivalência de massa e volume",async({p,ok})=>{
   const r=await p.evaluate(()=>{
+    // Compara o cálculo interno. O arredondamento da exibição tem teste próprio em app.test.js (testeQuatroAjustes).
+    const enxugar=enxugarNumeros;enxugarNumeros=t=>t;
     // Preparos, unidades e limites da amostra original. Não derivar os valores esperados de inf.sol.
     // Esta comparação testa aritmética e formatação. Não certifica a adequação clínica do preparo.
     const adultos={
@@ -1063,10 +1065,11 @@ caso("auditoria","repetir a auditoria de vazões, entradas inválidas e equival�
         if(c)delete medidasConfirmadas[c.chave];
       }
     }
+    enxugarNumeros=enxugar;
     return {ad,ped,invalidos,pares,erros:erros.slice(0,20)};
   });
   ok(!r.erros.length,JSON.stringify(r));
-  ok(r.ad===708&&r.ped===401&&r.invalidos===146&&r.pares===4550,JSON.stringify(r));
+  ok(r.ad===708&&r.ped===401&&r.invalidos===146&&r.pares===4561,JSON.stringify(r));
 });
 
 caso("consultaPed","Ficha encaminha a apresentação pediátrica e não insere dose por conta própria",async({p,ok,ficha,botao})=>{

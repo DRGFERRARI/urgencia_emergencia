@@ -421,7 +421,7 @@ grupo("im",()=>{
   casoClinico("ped",20,72);
   const amostras=[[3.5,1],[4.5,2],[5,3],[5.5,4],[6,5],[7,6],[8,8],[9,9],[10,12],[11,18],[12,24],[14,36],[16,48],[18,60],[20,72],[22,84],[25,96],[30,108],[32,108],[36,120],[40,132],[45,144],[50,156],[55,168],[60,180],[70,192],[80,204],[3,1],[4.99,2],[6.01,4],[7.49,6],[8.6,6],[10.1,18],[12.7,23],[13.9,33],[16.5,36],[19.95,59],[22.3,65],[33.3,92],[41.9,145],[49.9,165],[80.1,211]];
   let retiradas=0, mantidas=0, outras=0;
-  const ids=["P002","P027","P039","P052","P058","P060","P082"];
+  const ids=["P002","P027","P039","P049","P052","P058","P060","P082"];
   verificar(MEDS.filter(m=>m.triagemIM).length===ids.length,"grupos de triagem");
   for(const id of ids) {
     const base=MEDS[+id.slice(1)-1];
@@ -474,7 +474,7 @@ grupo("im",()=>{
     verificar(esperado.test(gerarReceita(w,72)),id+" após conferência "+w,gerarReceita(w,72));
     verificar(/confirme o preparo IM/i.test(gerarReceita(w-0.1,72))&&/confirme o preparo IM/i.test(gerarReceita(w,73)),id+" trava com novo peso ou idade "+w);
   }
-  verificar(outras>0&&mantidas>0&&retiradas===404,"via IM");
+  verificar(outras>0&&mantidas>0&&retiradas===415,"via IM");
   resultadoClinico.totais={mantidas,retiradas,outras};
 });
 grupo("insulina",()=>{
@@ -706,11 +706,11 @@ grupo("vazao",()=>{
 });
 grupo("volumes",()=>{
   const casos=[
-    ["P055",0,12.5,36,/15,625 MG \(5,2083 ML DA AMPOLA DL 3 MG\/ML COM PIRIDOXINA 5 MG\/ML\) IV.*10 ML.*2 MIN/,true],
+    ["P055",0,12.5,36,/15,6 MG \(5,2 ML DA AMPOLA DL 3 MG\/ML COM PIRIDOXINA 5 MG\/ML\) IV.*10 ML.*2 MIN/,true],
     ["P055",0,24,72,/30 MG \(10 ML DA AMPOLA DL 3 MG\/ML COM PIRIDOXINA 5 MG\/ML\) IV/,false],
     ["P087",0,3.5,2,/0,035 MG \(0,035 ML.*1 MG\/ML\) IM.*SEM DILUIR.*GRADUAÇÃO/,true],
     ["P088",0,3.5,2,/0,035 MG \(0,35 ML.*0,1 MG\/ML\) IV/,false],
-    ["P097",0,7,10,/0,2333 ML/,true],
+    ["P097",0,7,10,/0,233 ML/,true],
     ["A035",0,70,540,/DIMENIDRINATO 30 MG.*DL.*3 MG\/ML.*10 ML.*EV.*2 MIN/,false],
     ["A122",1,70,540,/DIMENIDRINATO 50 MG.*PIRIDOXINA 50 MG.*1 ML.*IM PROFUNDA/,false],
     ["A122",0,70,540,/DIMENIDRINATO 50 MG.*PIRIDOXINA 10 MG.*VO/,false],

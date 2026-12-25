@@ -1,5 +1,19 @@
 # Dose e Conduta · 25 de dezembro de 2026
 
+**Versão 2026.12.25-r4**
+
+### Vômitos na criança, números que se medem, aviso ao sair e buscas
+
+- **P049, ondansetrona injetável.** Passa a atender a gastroenterite no pronto-socorro, com linhas IV e IM de 0,15 mg/kg em dose única, máximo de 8 mg. O uso é fora de bula e o cartão avisa. A linha **IV** vale a partir de 6 meses e segue o [protocolo do Nationwide Children's Hospital, 2024, pp. 6 e 10](https://www.nationwidechildrens.org/-/media/nch/for-medical-professionals/clinical-pathways/ed-acute-gastroenteritis-clinical-pathway.pdf#page=6). O preparo (25 mL de SF 0,9% em 20 min) respeita a bula, que pede de 25 a 50 mL em pelo menos 15 min. A linha **IM** só aparece de 1 a 12 anos, faixa do [ensaio brasileiro de Santa Maria, J Pediatr (Rio J) 2018](https://www.jped.com.br/en-download-pdf-S2255553617300915), com 175 crianças.
+- **Divergência entre fontes.** O Ministério da Saúde e a Sociedade Brasileira de Pediatria descrevem a dose única por via **oral**. Não foi encontrada diretriz brasileira que recomende a via IV ou IM na gastroenterite. O cartão mantém a via oral como primeira escolha se a criança aceitar. A dose antes de quimioterapia, que era a única do cartão, continua descrita nos cuidados.
+- **P050, ondansetrona oral.** Pode ir para a **Conduta**, além da receita.
+- **Números da Pediatria.** Volumes orais aparecem na marca da seringa (4,6 mL no lugar de 4,6667 mL), sempre dentro da faixa e sem passar do máximo, e a dose em mg da linha corresponde ao volume medido. Nos demais textos, as casas decimais excedentes saem com diferença de até 1%. O cálculo interno não mudou. Vazões, concentrações, doses por kg e valores abaixo de 0,1 ficam como estavam. O levetiracetam oral conserva o volume teórico.
+- **Frascos de gotas.** O destaque do cartão passa a ser o número de gotas, não o volume em mL.
+- **Aviso ao sair.** Atualizar ou fechar a página com Ficha, receita ou transferência preenchida pede confirmação. Nada do atendimento é gravado. O aviso não aparece se o texto já foi copiado e não mudou. Em alguns celulares o navegador pode não mostrar esse aviso.
+- **Busca no Adulto.** Erisipela, faringite, TPSV, TSV e Toradol passam a encontrar os itens que já existiam. "Toradol" é apenas termo de busca.
+
+**Limites.** A linha IM da ondansetrona não aparece acima de 1 mL antes dos 3 anos, ou de 1,5 mL dos 3 aos 11 anos (cerca de 20 kg), pela regra de volume por local que o app já usava. Nesses casos fica a linha IV. O catálogo mantém 511 cartões e 736 apresentações. Continua necessária a validação clínica independente.
+
 **Versão 2026.12.25-r3** · [Revisão das três pendências e fontes oficiais](docs/revisao-pendencias-2026-12-25.md)
 
 ### Estreptoquinase, cetoprofeno em gotas e macrogol
