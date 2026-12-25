@@ -346,7 +346,7 @@ async function testeFase2Emergencia(browser) {
     const ls = (nome, w, ap) => linhasPS(item(nome, ap), w);
     return {
       semLinha: ADULTO.filter(m => CATS_EMERG.indexOf(m.cat) >= 0 && !temPS(m)).map(m => m.nome),
-      eto: ls("Etomidato", 70), feno120: ls("Fenobarbital", 120), feno70: ls("Fenobarbital", 70),
+      eto: ls("Etomidato", 70), feno120: ls("Fenobarbital", 120), feno70: ls("Fenobarbital", 70), feno180: ls("Fenobarbital", 180),
       feni70: rascunhosPS(item("Fenitoína"), 70), feni45: rascunhosPS(item("Fenitoína"), 45), enox: ls("Enoxaparina", 64),
       altIam: ls("Alteplase — IAM com supra", 65), altCard: calcular(item("Alteplase — IAM com supra"), 65, null).linhas.map(l => l[1]).join(" | "),
       mg: ls("Sulfato de magnésio", 70, 0), kcl: ls("Cloreto de potássio", 70, 0), dip: ls("Dipirona injetável", 70),
@@ -357,7 +357,7 @@ async function testeFase2Emergencia(browser) {
   checa("sem linha para doses variáveis ou dependentes de confirmação e produto", r.semLinha.sort().join("|") === ["Azul de metileno","Bicarbonato de sódio 8,4%","Estreptoquinase — IAM com supra","Fenoterol","Manitol 20%","Poliestirenossulfonato de cálcio","Pralidoxima","Protamina"].join("|"), r.semLinha.join(", "));
   checa("etomidato: dose exata e tempo da bula", r.eto[0] === "ETOMIDATO 21 MG (10,5 ML DE 2 MG/ML, 0,3 MG/KG) EV EM 30–60 S PARA INDUÇÃO" && r.eto.length === 2, JSON.stringify(r.eto));
   checa("linha por kg não aparece sem peso", r.semPeso.length === 0, JSON.stringify(r.semPeso));
-  checa("fenobarbital até 1 g em pelo menos 20 min", [r.feno120,r.feno70].every(a=>a.length===1&&/^FENOBARBITAL 1\.000 MG \(10 ML DA SOLUÇÃO DE 100 MG\/ML\).*100 ML FINAIS \(10 MG\/ML\).*20 MIN OU MAIS/.test(a[0])),JSON.stringify([r.feno120,r.feno70]));
+  checa("fenobarbital 15 mg/kg em linha única, até 2.500 mg e 50 mg/min", [[r.feno70,"1\\.050","10,5","105","21"],[r.feno120,"1\\.800","18","180","36"],[r.feno180,"2\\.500","25","250","50"]].every(([a,mg,ml,fim,min])=>a.length===1&&new RegExp("^FENOBARBITAL "+mg+" MG \\("+ml+" ML DA SOLUÇÃO DE 100 MG/ML\\).* "+fim+" ML FINAIS \\(10 MG/ML\\).* "+min+" MIN OU MAIS").test(a[0])),JSON.stringify([r.feno70,r.feno120,r.feno180]));
   checa("fenitoína IV com ataque pendente de revisão fica fora até dos rascunhos", r.feni70.length===0 && r.feni45.length===0, JSON.stringify([r.feni70,r.feni45]));
   checa("sem indicação, idade e função renal a enoxaparina não gera linha", r.enox.length===0, JSON.stringify(r.enox));
   checa("alteplase no IAM: dose cheia a partir de 65 kg, na linha e no cartão", r.altIam[1] === "ALTEPLASE 50 MG (50 ML A 1 MG/ML) EV EM BIC A 100 ML/H POR 30 MIN APÓS BÓLUS, IAM ATÉ 6 H" && r.altIam[2] === "ALTEPLASE 35 MG (35 ML A 1 MG/ML) EV EM BIC A 35 ML/H POR 60 MIN APÓS A ETAPA DE 30 MIN, IAM ATÉ 6 H" && /50 mg, a 100 mL\/h/.test(r.altCard) && /35 mg, a 35 mL\/h/.test(r.altCard), JSON.stringify([r.altIam, r.altCard]));
@@ -5253,8 +5253,9 @@ const LOTE10_CONTAS = [
   ["Aciclovir — varicela",1,10,24,0,"rx","Aciclovir 200 mg, comprimido => [apresentação fora da faixa deste esquema ou somente para referência]"],
   ["Aciclovir — varicela",2,20,72,0,"rx","Aciclovir 400 mg, comprimido — 20 comprimidos => Tomar 1 comprimido por via oral de 6 em 6 horas por 5 dias."],
   ["Aciclovir — varicela",2,45,150,0,"rx","Aciclovir 400 mg, comprimido — 40 comprimidos => Tomar 2 comprimidos por via oral de 6 em 6 horas por 5 dias."],
-  ["Aciclovir — gengivoestomatite herpética",0,12,36,0,"c","Dose: 120 mg | Volume: 3 mL | Frequência: 5x/dia por 7 dias | Total/dia: 600 mg"],
-  ["Aciclovir — gengivoestomatite herpética",0,12,36,0,"rx","Aciclovir 40 mg/mL, suspensão oral — 105 mL no total => Dar 3 mL (120 mg) com seringa oral por via oral 5 vezes ao dia (a cada 4 horas, sem a dose da madrugada), por 7 dias."],
+  ["Aciclovir — gengivoestomatite herpética",0,12,36,0,"c","Dose: 180 mg | Volume: 4,5 mL | Frequência: 5x/dia por 7 dias | Total/dia: 900 mg"],
+  ["Aciclovir — gengivoestomatite herpética",0,12,36,0,"rx","Aciclovir 40 mg/mL, suspensão oral — 157,5 mL no total => Dar 4,5 mL (180 mg) com seringa oral por via oral 5 vezes ao dia (a cada 4 horas, sem a dose da madrugada), por 7 dias."],
+  ["Aciclovir — gengivoestomatite herpética",0,8.5,14,0,"rx","Aciclovir 40 mg/mL, suspensão oral — 108,5 mL no total => Dar 3,1 mL (124 mg) com seringa oral por via oral 5 vezes ao dia (a cada 4 horas, sem a dose da madrugada), por 7 dias."],
   ["Aciclovir — gengivoestomatite herpética",0,20,72,0,"rx","Aciclovir 40 mg/mL, suspensão oral — 175 mL no total => Dar 5 mL (200 mg) com seringa oral por via oral 5 vezes ao dia (a cada 4 horas, sem a dose da madrugada), por 7 dias."],
   ["Aciclovir — gengivoestomatite herpética",1,20,72,0,"rx","Aciclovir 200 mg, comprimido — 35 comprimidos => Tomar 1 comprimido por via oral 5 vezes ao dia (a cada 4 horas, sem a dose da madrugada), por 7 dias."],
   ["Secnidazol",null,12,36,0,"c","Dose: 360 mg | Volume: 12 mL | Frequência: dose única | Total/dia: 360 mg"],
@@ -5349,12 +5350,12 @@ const LOTE10_LIQ = [
   ["Carbamazepina", null, 20, 4, [5], 25, false, null],
   ["Oxcarbazepina", null, 60, 2, [8, 10], 300, false, null],
   ["Aciclovir — varicela", 0, 40, 4, [80], 800, true, 5],
-  ["Aciclovir — gengivoestomatite herpética", 0, 40, 5, [50], 200, true, 7],
+  ["Aciclovir — gengivoestomatite herpética", 0, 40, 5, [75], 200, true, 7],
   ["Secnidazol", null, 30, 1, [30], 2000, true, 1],
 ];
 const LOTE10_OBS = {
   "Aciclovir — varicela": ["Não usar de rotina na criança saudável com varicela típica. Segundo o CDC, considerar via oral em pessoas com maior risco, como maiores de 12 anos ou com doença cutânea ou pulmonar crônica, nas primeiras 24 h do exantema. O cálculo segue a bula dos EUA a partir de 2 anos, 20 mg/kg por tomada a cada 6 h, máximo de 800 mg por tomada e 3.200 mg/dia, por 5 dias. O guia do MS descreve 5 tomadas e teto de 800 mg ao dia. Não associar as instruções. A varicela não consta das indicações das bulas brasileiras consultadas, que descrevem uso acima de 6 anos. Com imunossupressão, doença grave ou via oral inviável, avaliação hospitalar urgente para terapia IV. Manter hidratação e rever função renal. Agitar a suspensão antes de medir."],
-  "Aciclovir — gengivoestomatite herpética": ["Priorizar analgesia e hidratação. Na primoinfecção em imunocompetente, considerar nas primeiras 72 h se houver dor intensa ou desidratação e a via oral for viável. ChAMP, março de 2026, 10 mg/kg por tomada até 200 mg, 5 vezes ao dia por 7 dias. Máximo de 1.000 mg/dia neste esquema. Melbourne admite 400 mg por dose até cessarem novas lesões. Não combinar os protocolos. Agitar a suspensão. Reavaliar ingestão e função renal. Sem automatismo para ajuste renal. Se imunossupressão, desidratação grave, incapacidade de ingerir ou complicações oculares ou neurológicas, encaminhar com urgência para avaliação hospitalar."],
+  "Aciclovir — gengivoestomatite herpética": ["Priorizar analgesia e hidratação. Na primoinfecção em imunocompetente, considerar nas primeiras 72 h se houver dor intensa ou desidratação e a via oral for viável. Dose de 15 mg/kg por tomada até 200 mg, 5 vezes ao dia, do protocolo do Einstein de 2025, que admite início em até 96 h. Os 7 dias são do ensaio controlado de 1997, também com 15 mg/kg. Máximo de 1.000 mg/dia neste esquema. O volume é ajustado para baixo, à marca da seringa. Perth (ChAMP, 2026) usa 10 mg/kg com o mesmo teto. Melbourne usa 10 mg/kg e admite 400 mg por dose. Não combinar os protocolos. Agitar a suspensão. Reavaliar ingestão e função renal. Sem automatismo para ajuste renal. Se imunossupressão, desidratação grave, incapacidade de ingerir ou complicações oculares ou neurológicas, encaminhar com urgência para avaliação hospitalar."],
   "Secnidazol": ["Giardíase ou amebíase intestinal leve a moderada. Este cartão adota o esquema da suspensão EMS, 30 mg/kg em uma única tomada, máximo de 2 g. Não repetir na noite seguinte. A SBP descreve dois dias na giardíase. São esquemas distintos. Utilizar somente a suspensão de 30 mg/mL. Reconstituir cada frasco até a marca, agitar por 1 minuto e administrar em seguida após refeição. Descartar sobras. Se o volume exceder um frasco, conferir a quantidade total necessária. Não substituir por comprimidos de uso adulto. A dose única não trata a forma hepática. Na amebíase invasiva, avaliar complemento luminal. Evitar álcool durante e por 4 dias após, inclusive em medicamentos. A bula da suspensão contraindica em alergia a imidazólicos, no primeiro trimestre, na suspeita de gravidez e na amamentação. Não usar na gestação sem avaliação especializada, as restrições variam por produto. Usar o copo-medida fornecido, conforme a bula consultada. Sem marca compatível, individualizar com a farmácia. A formulação consultada contém aspartamo (fonte de fenilalanina) e sacarose. Confirmar o frasco e a disponibilidade."],
   "Fenobarbital oral": ["Manutenção pediátrica da epilepsia. Gardenal gotas, 3–4 mg/kg/dia em uma ou mais tomadas. O modelo à noite usa a extremidade inferior da faixa em gotas inteiras, limitado a 300 mg/dia pelo PCDT. O esquema de início do PCDT é diferente, 50 mg/dia com aumento semanal de 50 mg. A bula orienta reavaliar ajuste apenas após 15 dias. Não iniciar nem escalar pelo modelo de manutenção. Confirmar 40 gotas/mL e 1 mg por gota. Diluir em água. Sedação e depressão respiratória, sobretudo com outros depressores. Não retirar abruptamente. Contraindicado ainda em porfiria, alergia a barbitúricos, lactação e insuficiência respiratória, hepática ou renal graves. Rever interações, inclusive com contraceptivos. No uso prolongado, a bula orienta profilaxia do raquitismo. Avaliar vitamina D com a pediatria. Acima de 100 kg, o teto de 300 mg por dia fica abaixo de 3 mg/kg/dia. Individualizar."],
   "Ácido valproico / valproato de sódio": ["Epilepsia. O cálculo segue a bula Depakene em equivalentes de ácido valproico, início de 10 a 15 mg/kg/dia, 15 mg/kg/dia em ausência. Aumentos semanais de 5–10 mg/kg/dia se indicado. Máximo de 60 mg/kg/dia, limitado ainda a 3 g/dia pelo PCDT. O PCDT parte de 250 mg/dia em 2 tomadas e aumenta 250 mg/dia a cada 3 dias. A receita usa o alvo por peso da bula, sem fazer a escalada. A bula de Depakene contraindica abaixo de 10 anos. Em menores de 2 anos o risco hepático é maior. Evitar em meninas e adolescentes com potencial de engravidar salvo ausência de opção eficaz, com avaliação especializada e prevenção de gravidez. Contraindicações incluem hepatopatia, distúrbios do ciclo da ureia e porfiria, doença mitocondrial por POLG ou suspeita dela antes de 2 anos e deficiência primária sistêmica de carnitina com hipocarnitinemia não corrigida. Rever hemograma e fígado. Riscos de pancreatite e hiperamonemia. Evitar carbapenêmicos. Lamotrigina exige esquema próprio. Não suspender abruptamente. No xarope, o modelo de início usa a medida de 0,1 mL mais próxima dentro da faixa inicial. Confirmar a graduação disponível. Para pacientes do sexo masculino com potencial reprodutivo, a bula orienta discutir contracepção do casal e não doar esperma durante o uso e por 3 meses após a suspensão."],
@@ -5364,7 +5365,7 @@ const LOTE10_OBS = {
 };
 const LOTE10_NV = {
   "Aciclovir — varicela": ["DailyMed, suspensão oral. Zovirax Suspension, Reino Unido. CDC. Guia de Vigilância do MS. HPMix, Zovirax Brasil e aciclovir 400 mg.","Uso fora das bulas brasileiras consultadas. Confirmar indicação, janela, função renal e opção pelo esquema de quatro tomadas. O teto desta conta é por tomada."],
-  "Aciclovir — gengivoestomatite herpética": ["ChAMP, monografia de aciclovir, março de 2026. Royal Children’s Hospital, 2025. HPMix e Zovirax, bulas profissionais. Amir, BMJ.","A conta adota exclusivamente o esquema ChAMP de 2026 para primoinfecção. As bulas brasileiras consultadas descrevem uso acima de 6 anos e não especificam esse esquema pediátrico por peso."],
+  "Aciclovir — gengivoestomatite herpética": ["Einstein, gengivoestomatite herpética, 2025. Amir, BMJ 1997. ChAMP, 2026. Royal Children’s Hospital, 2025. HPMix e Zovirax, bulas profissionais.","A conta adota exclusivamente 15 mg/kg por tomada, até 200 mg, para primoinfecção. As bulas brasileiras consultadas descrevem uso acima de 6 anos e não especificam esse esquema pediátrico por peso."],
   "Secnidazol": ["EMS, secnidazol 30 mg/mL, 1.0235.0670, cópia sem data de revisão confirmada. MS, SES-SP e SBP.","A cópia de bula da suspensão EMS não define idade mínima. O site começa em 2 anos por precaução. Não localizei a versão dessa apresentação no Bulário. Confirmar a bula do produto dispensado."],
   "Fenobarbital oral": ["Bula Gardenal. Cristália, Fenocris comprimido. PCDT de epilepsia.",""],
   "Ácido valproico / valproato de sódio": ["Abbott, Depakene. MS, PCDT de epilepsia.",""],
@@ -5374,7 +5375,7 @@ const LOTE10_NV = {
 };
 const LOTE10_FONTE = {
   "Aciclovir — varicela": ["DailyMed, suspensão oral. Zovirax Suspension, Reino Unido. CDC. Guia de Vigilância do MS. HPMix, Zovirax Brasil e aciclovir 400 mg."],
-  "Aciclovir — gengivoestomatite herpética": ["ChAMP, monografia de aciclovir, março de 2026. Royal Children’s Hospital, 2025. HPMix e Zovirax, bulas profissionais. Amir, BMJ."],
+  "Aciclovir — gengivoestomatite herpética": ["Einstein, gengivoestomatite herpética, 2025. Amir, BMJ 1997. ChAMP, 2026. Royal Children’s Hospital, 2025. HPMix e Zovirax, bulas profissionais."],
   "Secnidazol": ["EMS, secnidazol 30 mg/mL, 1.0235.0670, cópia sem data de revisão confirmada. MS, SES-SP e SBP."],
   "Fenobarbital oral": ["Bula Gardenal. Cristália, Fenocris comprimido. PCDT de epilepsia."],
   "Ácido valproico / valproato de sódio": ["Abbott, Depakene. MS, PCDT de epilepsia."],
@@ -5445,7 +5446,9 @@ async function testeLote10(browser) {
     sai.var=[];sai.nVar=0;
     for(const [n,k,conc,div,alvos,teto,fixa,dias] of LIQ)for(const [a,mgkg] of alvos.entries())for(const w of PESOS)for(const i of [24,150]){
       sai.nVar++;
-      const t=rx(n,k,w,i,a),ch=[n,w,i,a].join(" / "),alvo=Math.min(w*mgkg/div,teto);
+      const t=rx(n,k,w,i,a),ch=[n,w,i,a].join(" / "),cheio=Math.min(w*mgkg/div,teto);
+      // Gengivoestomatite: marca de 0,1 mL abaixo do alvo, ou 0,05 mL se faltar mais de 5%.
+      const marca=Math.floor(cheio/4+1e-9)*4,alvo=!n.includes("gengivoestomatite")?cheio:marca>=cheio*.95?marca:Math.floor(cheio/2+1e-9)*2;
       let esp=alvo/conc,ok=false;
       if(n==="Fenobarbital oral"){
         const g=t.match(/Dar (\d+) gotas \((\d+) mg, dose total em gotas\) por via oral/);
@@ -5576,7 +5579,7 @@ async function testeLote10(browser) {
   checa("lote 10: os 8 itens existem, uma vez cada", r.faltam.length === 0, r.faltam.join(", "));
   if (r.faltam.length) { await page.close(); return; }
   checa("lote 10: classe, via, apresentações, nomes comerciais, etiquetas, idade mínima e tipo de receita iguais ao escrito à mão", r.ped.length === 0 && r.nPed === 8, r.ped.slice(0, 4).join(" || "));
-  checa("lote 10: cartões e receitas iguais aos casos de regressão (62 casos)", r.contas.length === 0 && r.nContas === 62, r.nContas + " casos; " + r.contas.slice(0, 3).join(" || "));
+  checa("lote 10: cartões e receitas iguais aos casos de regressão (63 casos)", r.contas.length === 0 && r.nContas === 63, r.nContas + " casos; " + r.contas.slice(0, 3).join(" || "));
   checa("lote 10: conferência independente de líquidos, bloqueios, faixas, intervalos e volumes totais de 3 a 100 kg",r.var.length===0&&r.nVar===4485,r.nVar+" contas "+r.var.slice(0,5).join(" || "));
   checa("lote 10: comprimido adulto bloqueado e valproato em cápsulas inteiras só quando atende ao alvo de início",r.sol.length===0&&r.nSol===585&&r.nSolOk===3, r.nSolOk+" "+r.sol.slice(0,3).join(" || "));
   checa("lote 10: doses, contraindicações e avisos de bula seguem nos cuidados dos 8 itens", r.obs.length === 0 && r.nObs === 8 && r.semObs.length === 0, r.nObs + " trechos; " + r.obs.slice(0, 5).join(" || ") + " / " + r.semObs.join(", "));

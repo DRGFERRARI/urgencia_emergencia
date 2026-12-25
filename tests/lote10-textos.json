@@ -85,16 +85,16 @@
   },
   "Aciclovir — gengivoestomatite herpética": {
    "ind": "",
-   "obs": "Priorizar analgesia e hidratação. Na primoinfecção em imunocompetente, considerar nas primeiras 72 h se houver dor intensa ou desidratação e a via oral for viável. ChAMP, março de 2026, 10 mg/kg por tomada até 200 mg, 5 vezes ao dia por 7 dias. Máximo de 1.000 mg/dia neste esquema. Melbourne admite 400 mg por dose até cessarem novas lesões. Não combinar os protocolos. Agitar a suspensão. Reavaliar ingestão e função renal. Sem automatismo para ajuste renal. Se imunossupressão, desidratação grave, incapacidade de ingerir ou complicações oculares ou neurológicas, encaminhar com urgência para avaliação hospitalar.",
-   "fonte": "ChAMP, monografia de aciclovir, março de 2026. Royal Children’s Hospital, 2025. HPMix e Zovirax, bulas profissionais. Amir, BMJ.",
-   "nv": "A conta adota exclusivamente o esquema ChAMP de 2026 para primoinfecção. As bulas brasileiras consultadas descrevem uso acima de 6 anos e não especificam esse esquema pediátrico por peso.",
+   "obs": "Priorizar analgesia e hidratação. Na primoinfecção em imunocompetente, considerar nas primeiras 72 h se houver dor intensa ou desidratação e a via oral for viável. Dose de 15 mg/kg por tomada até 200 mg, 5 vezes ao dia, do protocolo do Einstein de 2025, que admite início em até 96 h. Os 7 dias são do ensaio controlado de 1997, também com 15 mg/kg. Máximo de 1.000 mg/dia neste esquema. O volume é ajustado para baixo, à marca da seringa. Perth (ChAMP, 2026) usa 10 mg/kg com o mesmo teto. Melbourne usa 10 mg/kg e admite 400 mg por dose. Não combinar os protocolos. Agitar a suspensão. Reavaliar ingestão e função renal. Sem automatismo para ajuste renal. Se imunossupressão, desidratação grave, incapacidade de ingerir ou complicações oculares ou neurológicas, encaminhar com urgência para avaliação hospitalar.",
+   "fonte": "Einstein, gengivoestomatite herpética, 2025. Amir, BMJ 1997. ChAMP, 2026. Royal Children’s Hospital, 2025. HPMix e Zovirax, bulas profissionais.",
+   "nv": "A conta adota exclusivamente 15 mg/kg por tomada, até 200 mg, para primoinfecção. As bulas brasileiras consultadas descrevem uso acima de 6 anos e não especificam esse esquema pediátrico por peso.",
    "apresPai": "",
    "kg": false,
    "marcas": "HPMix | Zovirax",
    "obsAp": " | ",
    "regra": [
-    "50 mg/kg/dia ÷ 5 · máx. 200 mg/dose / 50 mg/kg/dia ÷ 5 · máx. 200 mg/dose / 50 mg/kg/dia ÷ 5 · máx. 200 mg/dose",
-    "50 mg/kg/dia ÷ 5 · máx. 200 mg/dose / 50 mg/kg/dia ÷ 5 · máx. 200 mg/dose / 50 mg/kg/dia ÷ 5 · máx. 200 mg/dose"
+    "75 mg/kg/dia ÷ 5 · máx. 200 mg/dose / 75 mg/kg/dia ÷ 5 · máx. 200 mg/dose / 75 mg/kg/dia ÷ 5 · máx. 200 mg/dose",
+    "75 mg/kg/dia ÷ 5 · máx. 200 mg/dose / 75 mg/kg/dia ÷ 5 · máx. 200 mg/dose / 75 mg/kg/dia ÷ 5 · máx. 200 mg/dose"
    ]
   },
   "Secnidazol": {

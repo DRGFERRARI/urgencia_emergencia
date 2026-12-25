@@ -872,13 +872,14 @@ grupo("orais",()=>{
     const t=itemReceita(sec,w,48),x=medidaFracionada(sec,w,48);
     verificar(t.liquido.dias===1&&t.liquido.vezes===1&&t.liquido.total===Math.min(66.6,w)&&t.liquido.total*30<=2000&&/dose única/.test(t.texto)&&/copo/.test(x.rotulo),"secnidazol",t);
   }
-  for(const [id,kg,cap,div,dias,min] of [["P126",20,800,4,5,24],["P127",10,200,5,7,12]]){
+  for(const [id,kg,cap,div,dias,min] of [["P126",20,800,4,5,24],["P127",15,200,5,7,12]]){
     const m=apresentacao(id);
     verificar(itemReceita(m,20,48).texto.startsWith("[")&&!!motivoReceita(m,true,20,48,m.nome),"sem esquema implícito",id);
     alvoSel[m.nome]=0;
     for(const w of [3,3.1,3.4,8,10,12,12.5,15,19.96,20,20.1,24,28,30,35,39.9,40,40.1,50,100]){
-      const x=apresentacao(id),mg=Math.min(w*kg,cap),ml=mg/40,f=faixaDose(x,w,120),rx=itemReceita(x,w,120),med=medidaFracionada(x,w,120);
+      const alvo=Math.min(w*kg,cap),x=apresentacao(id),marca=Math.floor(alvo/4+1e-9)*4,mg=id!=="P127"?alvo:marca>=alvo*0.95?marca:Math.floor(alvo/2+1e-9)*2,ml=mg/40,f=faixaDose(x,w,120),rx=itemReceita(x,w,120),med=medidaFracionada(x,w,120);
       verificar(perto(f.a,mg)&&perto(f.b,mg)&&x.div===div&&x.maxDose===cap&&x.div*mg<=(id==="P126"?3200:1000),id+" teto",[w,f]);
+      if(id==="P127")verificar(mg<=alvo+1e-9&&mg>=alvo*0.95&&perto(ml*20,Math.round(ml*20))&&f.teto===(w*kg>cap)&&!rx.texto.startsWith("["),"gengivoestomatite na marca da seringa, nunca acima do alvo",[w,mg,rx.texto]);
       verificar([null,min-0.1].every(i=>itemReceita(x,w,i).texto.startsWith("[")),id+" idade mínima",w);
       if(!perto(ml*100,Math.round(ml*100))){
         verificar(!med&&rx.texto.startsWith("[")&&!!motivoReceita(x,true,w,120,x.nome),id+" medida não expressa",[w,rx]);
@@ -899,6 +900,26 @@ grupo("orais",()=>{
     }
     delete alvoSel[m.nome];
   }
+});
+
+grupo("quatroDoses",()=>{
+  const perto=(a,b)=>Math.abs(a-b)<1e-7;
+  const nota=id=>{const m=apresentacao(id);return m.obs+" "+m.fonte;};
+  casoClinico("ped",21,72);
+  verificar(/SBP \(2024\) usa corte de 20 kg/.test(nota("P022")),"benzatina registra a divergência da SBP");
+  verificar(/0,5 g\/kg \(5 mL\/kg a 10%\)/.test(nota("P105"))&&/sulfonilureia.*0,5–1 g\/kg.*infusão contínua.*octreotida/.test(nota("P105")),"glicose registra o limite e a exceção");
+  for(const [w,ml,g] of [[3,"6","0,6"],[10,"20","2"],[60,"120","12"],[126,"250","25"]]){
+    const x=glicosePed(apresentacao("P105"),w);
+    verificar(x.final===ml+" mL de glicose 10%"&&x.dose===g+" g","glicose mantém 2 mL/kg",[w,x]);
+  }
+  const f=apresentacao("A051");
+  for(const w of [40,50,66.7,70,100,120,166,167,200]){
+    const x=faixaDose(f,w,480),l=linhasPS(f,w);
+    verificar(perto(x.a,Math.min(15*w,2500))&&perto(x.a,x.b)&&l.length===1&&!/20 MG\/KG/.test(l[0]),"fenobarbital 15 mg/kg até 2.500 mg",[w,x.a,l]);
+    const min=+l[0].match(/EM ([\d.,]+) MIN OU MAIS/)[1];
+    verificar(x.a/min<=50+1e-9,"fenobarbital até 50 mg/min",[w,min]);
+  }
+  verificar(/HUWC-UFC usa 15–20 mg\/kg, limita a 1\.000 mg/.test(nota("A051")),"fenobarbital registra a divergência do HUWC");
 });
 
 grupo("epilepsia",()=>{

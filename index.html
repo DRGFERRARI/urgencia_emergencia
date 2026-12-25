@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#141618">
 <meta name="robots" content="noindex">
 <meta name="referrer" content="no-referrer">
-<meta name="version" content="2026.12.25-r4">
+<meta name="version" content="2026.12.25-r5">
 <title>Dose e Conduta</title>
 <meta name="application-name" content="Dose e Conduta">
 <meta property="og:type" content="website">
@@ -1052,7 +1052,7 @@ html[data-tema="claro"] #exemplo[data-perfil="ped"]{--accent:#00704c;--accent-so
 
 <div class="layout">
   <main>
-    <div id="avisoOffline" role="status" hidden>Versão local 2026.12.25-r4 · catálogo de 25/12/2026. Esta cópia não recebe atualizações. <a href="https://doseeconduta.com.br/" target="_blank" rel="noopener noreferrer">Conferir versão publicada</a></div>
+    <div id="avisoOffline" role="status" hidden>Versão local 2026.12.25-r5 · catálogo de 25/12/2026. Esta cópia não recebe atualizações. <a href="https://doseeconduta.com.br/" target="_blank" rel="noopener noreferrer">Conferir versão publicada</a></div>
     <section id="boasVindas" aria-labelledby="tituloBoasVindas" hidden>
       <div>
         <h2 id="tituloBoasVindas">Bem-vindo ao Dose e Conduta</h2>
@@ -1091,7 +1091,7 @@ html[data-tema="claro"] #exemplo[data-perfil="ped"]{--accent:#00704c;--accent-so
     <div id="lista"></div>
     <footer>
       <button class="btn" id="temaM" type="button" style="display:block;margin:0 0 12px;min-height:44px">Trocar tema claro/escuro</button>
-      <strong>Dose e Conduta</strong> · versão 2026.12.25-r4 · Catálogo de medicamentos · 25/12/2026.
+      <strong>Dose e Conduta</strong> · versão 2026.12.25-r5 · Catálogo de medicamentos · 25/12/2026.
       Ferramenta de apoio para médicos. Não substitui bula, protocolo institucional nem julgamento clínico.
       Na seção de adulto, confira sempre a diluição realmente preparada: a vazão calculada só vale para o preparo indicado no cartão.
       Confira sempre a concentração do frasco ou da ampola em mãos, a indicação, a função renal e hepática e alergias.
@@ -1099,7 +1099,7 @@ html[data-tema="claro"] #exemplo[data-perfil="ped"]{--accent:#00704c;--accent-so
       Os 511 cartões de medicamentos passaram por revisão documental assistida por IA. Confira fontes, divergências e restrições no cartão. A revisão não equivale à validação clínica independente. Consulte o <a href="https://github.com/DRGFERRARI/urgencia_emergencia/blob/main/REVISAO.md" target="_blank" rel="noopener">registro de revisões</a>.
       Achou um erro ou tem uma sugestão? Escreva para <a id="contato" target="_blank" rel="noopener" href="mailto:gaferrari2707@icloud.com?subject=Dose%20e%20Conduta%3A%20erro%20ou%20sugest%C3%A3o">gaferrari2707@icloud.com</a>, dizendo o medicamento ou a escala, o peso e a idade usados e o que apareceu.
       <div id="copiaLocal">
-        <a class="btn" id="baixarOffline" href="./index.html" download="Dose e Conduta - 2026.12.25-r4.html">Baixar para consulta offline</a>
+        <a class="btn" id="baixarOffline" href="./index.html" download="Dose e Conduta - 2026.12.25-r5.html">Baixar para consulta offline</a>
         O arquivo contém o aplicativo sem os dados do atendimento. Substitua a cópia quando a versão publicada mudar.
       </div>
     </footer>
@@ -1588,8 +1588,8 @@ const MEDS = [
     faixas: [ { ate: 27, inclusivo: true, txt: "600.000 unidades internacionais" }, { ate: Infinity, txt: "1.200.000 unidades internacionais" } ], freq: "dose única",
     rx: { ctrl: "atm", uso: "INJETÁVEL", nome: "Benzilpenicilina benzatina 1.200.000 unidades internacionais, frasco-ampola",
       txt: w => "Aplicar " + (w <= 27 ? "600.000 unidades internacionais (2 mL se suspensão de 1.200.000 unidades internacionais em 4 mL)" : "1.200.000 unidades internacionais (4 mL se suspensão de 300.000 unidades internacionais/mL)") + " por via intramuscular profunda, em dose única para faringite estreptocócica. Nunca aplicar na veia. Aplicar em serviço de saúde, conferindo o volume por local." },
-    obs: "Faringoamigdalite estreptocócica, profilaxia primária da febre reumática. Até 27 kg inclusive, 600.000 unidades internacionais (2 mL). Acima de 27 kg, 1.200.000 unidades internacionais (4 mL) conforme quadro 77 da SBC 2026. A bula cita também 900.000 unidades internacionais para crianças maiores. Agitar bem. IM profunda e lenta, nunca IV. Conferir volume por local e condições para tratar anafilaxia. Não usar esta conta para sífilis.",
-    fonte: "Diretriz Brasileira de Valvopatias, 2026. Benzetacil, bula profissional." },
+    obs: "Faringoamigdalite estreptocócica, profilaxia primária da febre reumática. Até 27 kg inclusive, 600.000 unidades internacionais (2 mL). Acima de 27 kg, 1.200.000 unidades internacionais (4 mL) conforme quadro 77 da SBC 2026. A SBP (2024) usa corte de 20 kg. Entre 20 e 27 kg as duas divergem e a conta segue a SBC. A bula cita também 900.000 unidades internacionais para crianças maiores. Agitar bem. IM profunda e lenta, nunca IV. Conferir volume por local e condições para tratar anafilaxia. Não usar esta conta para sífilis.",
+    fonte: "Diretriz Brasileira de Valvopatias, 2026. SBP, documento 175, 2024. Benzetacil, bula profissional." },
   { cat: "Antibióticos IV/IM", nome: "Ceftriaxona — dose padrão", precisa: true, idadeMin: 1, via: "IV / IM",
     condicaoPed:(w,i)=>w>=50||i>=156?"Rocefin a partir de 50 kg ou de 13 anos. Conferir a posologia de adulto conforme a indicação e a via. Não usar o esquema automático de otite nessa faixa. Manter o perfil pediátrico e individualizar.":"", modo: "dose", min: 50, max: 75, maxDose: 2000, freq: "1x/dia",
     tags: ["Frasco IM (com lidocaína) nunca vai na veia", "Dose fracionada por peso · confirme a tabela do produto. O volume corresponde à solução reconstituída antes da diluição final."],
@@ -2286,8 +2286,8 @@ const MEDS = [
     fonte: "Centre antipoison du Québec e Ministério da Saúde, intoxicações por agrotóxicos." },
   { cat: "Emergência", nome: "Glicose — hipoglicemia", glicemiaPed: true, via: "IV / IO", un: "mL", modo: "dose",
     freq: "em alguns minutos. Reavaliar imediatamente se piora, repetir glicemia em 10–15 min",
-    obs: "Hipoglicemia grave. A dose inicial aqui é 0,2 g/kg, equivalente a 2 mL/kg de glicose a 10%, máximo de 25 g. Preferir solução pronta a 10%. Se partir de 25%, usar a diluição indicada com água estéril para injetáveis. Não administrar a 25% pelo volume calculado para 10%. Via IO se IV indisponível ou demorada. Evitar glicose 50% pura. Após corrigir, oferecer carboidrato quando for seguro ou manter aporte IV conforme a causa. Não usar esta ferramenta em neonatos.",
-    fonte: "ISPAD, hipoglicemia, RCH, CEPCP e SES-DF.",
+    obs: "Hipoglicemia grave. A dose inicial aqui é 0,2 g/kg, equivalente a 2 mL/kg de glicose a 10%, máximo de 25 g. A ISPAD (2022) admite até 0,5 g/kg (5 mL/kg a 10%). Repetir só depois de nova glicemia. Na intoxicação por sulfonilureia (glibenclamida, glimepirida), esta conta não basta. A SBTox (2025) usa 0,5–1 g/kg, com infusão contínua e internação nos casos sintomáticos, e muda a concentração conforme a idade. Pode ser necessária octreotida. Definir com o CIATox. Preferir solução pronta a 10%. Se partir de 25%, usar a diluição indicada com água estéril para injetáveis. Não administrar a 25% pelo volume calculado para 10%. Via IO se IV indisponível ou demorada. Evitar glicose 50% pura. Após corrigir, oferecer carboidrato quando for seguro ou manter aporte IV conforme a causa. Não usar esta ferramenta em neonatos.",
+    fonte: "ISPAD, hipoglicemia, RCH, CEPCP, SBTox e SES-DF.",
     aps: [
       { rot: "SG 10% (0,1 g/mL)", min: 2, max: 2, maxDose: 250, psNome: "Glicose 10%" },
       { rot: "SG 25% (0,25 g/mL) para diluir a 10%", min: 2, max: 2, maxDose: 250, prepararG10: true, psNome: "Glicose 10%" },
@@ -2491,12 +2491,13 @@ const MEDS = [
       { rot: "Comprimido 400 mg", bulaAp: "Aciclovir Novartis · comprimido de 400 mg", forma: "comprimido", mg: 400, idadeMin: 72, rx: { nome: "Aciclovir 400 mg, comprimido" } },
     ] },
   { cat: "Outros", nome: "Aciclovir — gengivoestomatite herpética", medirAlvo: true, conferirAcv: "gengivo", escolhaRx: "Confirme indicação e protocolo para gengivoestomatite", exigirIdade: true, oralAtb: true, precisa: true, estrita: true, via: "VO", idadeMin: 12,
-    modo: "dia", min: 50, max: 50, div: 5, maxDose: 200, freq: "5x/dia por 7 dias",
+    modo: "dia", min: 75, max: 75, div: 5, maxDose: 200, freq: "5x/dia por 7 dias",
+    fixaFaixa: w=>15*w>200?15*w:volumeOral(15*w/40)*40,   // suspensão de 40 mg/mL na marca da seringa, sempre para baixo
     tags: ["Começar nas primeiras 72 horas"],
-    obs: "Priorizar analgesia e hidratação. Na primoinfecção em imunocompetente, considerar nas primeiras 72 h se houver dor intensa ou desidratação e a via oral for viável. ChAMP, março de 2026, 10 mg/kg por tomada até 200 mg, 5 vezes ao dia por 7 dias. Máximo de 1.000 mg/dia neste esquema. Melbourne admite 400 mg por dose até cessarem novas lesões. Não combinar os protocolos. Agitar a suspensão. Reavaliar ingestão e função renal. Sem automatismo para ajuste renal. Se imunossupressão, desidratação grave, incapacidade de ingerir ou complicações oculares ou neurológicas, encaminhar com urgência para avaliação hospitalar.",
-    fonte: "ChAMP, monografia de aciclovir, março de 2026. Royal Children’s Hospital, 2025. HPMix e Zovirax, bulas profissionais. Amir, BMJ.",
-    nv: "A conta adota exclusivamente o esquema ChAMP de 2026 para primoinfecção. As bulas brasileiras consultadas descrevem uso acima de 6 anos e não especificam esse esquema pediátrico por peso.",
-    rx: { alvos: [[50,"ChAMP 2026 · 10 mg/kg, máximo de 200 mg"]], int: "5 vezes ao dia (a cada 4 horas, sem a dose da madrugada)", durs: [[7, "7 dias"]] },
+    obs: "Priorizar analgesia e hidratação. Na primoinfecção em imunocompetente, considerar nas primeiras 72 h se houver dor intensa ou desidratação e a via oral for viável. Dose de 15 mg/kg por tomada até 200 mg, 5 vezes ao dia, do protocolo do Einstein de 2025, que admite início em até 96 h. Os 7 dias são do ensaio controlado de 1997, também com 15 mg/kg. Máximo de 1.000 mg/dia neste esquema. O volume é ajustado para baixo, à marca da seringa. Perth (ChAMP, 2026) usa 10 mg/kg com o mesmo teto. Melbourne usa 10 mg/kg e admite 400 mg por dose. Não combinar os protocolos. Agitar a suspensão. Reavaliar ingestão e função renal. Sem automatismo para ajuste renal. Se imunossupressão, desidratação grave, incapacidade de ingerir ou complicações oculares ou neurológicas, encaminhar com urgência para avaliação hospitalar.",
+    fonte: "Einstein, gengivoestomatite herpética, 2025. Amir, BMJ 1997. ChAMP, 2026. Royal Children’s Hospital, 2025. HPMix e Zovirax, bulas profissionais.",
+    nv: "A conta adota exclusivamente 15 mg/kg por tomada, até 200 mg, para primoinfecção. As bulas brasileiras consultadas descrevem uso acima de 6 anos e não especificam esse esquema pediátrico por peso.",
+    rx: { alvos: [[75,"Einstein 2025 · 15 mg/kg, máximo de 200 mg"]], int: "5 vezes ao dia (a cada 4 horas, sem a dose da madrugada)", durs: [[7, "7 dias"]] },
     aps: [
       { rot: "Suspensão 40 mg/mL (200 mg/5 mL)", bulaAp: "HPMix · suspensão da Aché", conc: 40, rx: { nome: "Aciclovir 40 mg/mL, suspensão oral" } },
       { rot: "Comprimido 200 mg", bulaAp: "Zovirax · comprimido de 200 mg", forma: "comprimido", mg: 200, idadeMin: 72, rx: { nome: "Aciclovir 200 mg, comprimido" } },
@@ -3112,11 +3113,11 @@ const ADULTO = [
     ind: "Estado de mal epiléptico, após benzodiazepínico (2ª linha).",
     obs: "Fenital, seção 8 da bula brasileira, indica 10–15 mg/kg. O protocolo HUWC-UFC e a Liga Brasileira de Epilepsia usam 20 mg/kg. Só o esquema HUWC aqui exibido tem teto de 1.500 mg. Confirmar história de uso, nível sérico se pertinente e protocolo do serviço. Na obesidade, a bula do Fenital usa o peso ideal mais 1,33 vezes a diferença entre peso atual e ideal. Individualizar fora desta conta. Não substituir o peso do paciente por um peso ajustado no cabeçalho. Com hipoalbuminemia ou disfunção renal ou hepática, preferir nível livre. Se a crise persistir, não atrasar as outras medidas de emergência. Monitorar continuamente ECG, pressão e respiração durante e após. Máximo de 50 mg/min. Em idosos ou cardiopatas, considerar 20 mg/min conforme a SES-DF. Preferir veia calibrosa, confirmar permeabilidade e lavar com SF 0,9% antes e depois. A bula desaconselha diluição rotineira pelo risco de precipitação. Se o serviço adotar infusão diluída, usar somente SF 0,9% e filtro de 0,22 µm. A concentração final mínima de 5 mg/mL é da referência americana. Conferir o protocolo local. Não usar glicose. Inspecionar cristais e o acesso. Contraindicada em bradicardia sinusal, bloqueio sinoatrial, BAV de 2º ou 3º grau ou síndrome de Adams-Stokes.",
     sus: SUS_B, fonte: "Fenital, bula profissional, seção 8. HUWC-UFC, Liga Brasileira de Epilepsia e SES-DF.", nv: "Carga inicial exclusiva de um esquema. Não somar com carga prévia ou com fosfenitoína." },
-  { cat: "Neurológico", nome: "Fenobarbital", restricaoBula: "Fenocris injetável é contraindicado em meninas, mulheres em idade fértil, gestantes e lactantes. Ver restrições em Cuidados e seguir o protocolo de emergência.", carga: "fenobarbital", precisa: true, maxDose: 1000, via: "IV", apres: "Ampola 200 mg/2 mL (100 mg/mL)",
-    modo: "dose", min: 15, max: 20, conc: 100, freq: "carga IV até 1.000 mg, máximo de 50 mg/min",
+  { cat: "Neurológico", nome: "Fenobarbital", restricaoBula: "Fenocris injetável é contraindicado em meninas, mulheres em idade fértil, gestantes e lactantes. Ver restrições em Cuidados e seguir o protocolo de emergência.", carga: "fenobarbital", precisa: true, maxDose: 2500, via: "IV", apres: "Ampola 200 mg/2 mL (100 mg/mL)",
+    modo: "dose", min: 15, max: 15, conc: 100, freq: "carga IV única até 2.500 mg, máximo de 50 mg/min",
     ind: "Estado de mal epiléptico (2ª linha, alternativa à fenitoína).",
-    obs: "Esquema de estado de mal convulsivo do HUWC. A solução de 100 mg/mL é diluída a 10 mg/mL em SF 0,9%. Infundir sob monitorização de PA, ECG e ventilação. Risco de hipotensão e depressão respiratória, sobretudo após benzodiazepínico. Preparar suporte de via aérea. A dose e o volume usam o teor nominal de fenobarbital sódico, 100 mg/mL, equivalente a 91,35 mg/mL de fenobarbital. A bula contraindica também no recém-nascido, porfiria, alergia a barbitúricos e insuficiência respiratória, hepática ou renal graves. A seção de advertências admite exceção antes da menarca somente se as alternativas forem ineficazes ou não toleradas. Avaliar imediatamente outra opção quando houver contraindicação.",
-    sus: SUS_B, fonte: "HUWC-UFC 2025, Fenocris e SES-DF 2025." },
+    obs: "Dose de 15 mg/kg até 2.500 mg, da Liga Brasileira de Epilepsia (2024). Entre as fontes consultadas, o teto de 2.500 mg consta só nessa. Na obesidade, individualizar. A American Epilepsy Society usa a mesma dose, sem teto, mas só quando fosfenitoína, valproato e levetiracetam não estão disponíveis. A Neurocritical Care Society (2012) usa 20 mg/kg. O HUWC-UFC usa 15–20 mg/kg, limita a 1.000 mg e indica até 50 mg/min, velocidade adotada aqui. Se esse for o protocolo do serviço, respeitar o teto dele. A bula do Fenocris descreve no adulto 200–320 mg IV a cada 6 h se necessário, esquema diferente que não deve ser somado a este. A solução de 100 mg/mL é diluída a 10 mg/mL em SF 0,9%. Infundir sob monitorização de PA, ECG e ventilação. Risco de hipotensão e depressão respiratória, sobretudo após benzodiazepínico. Preparar suporte de via aérea. A dose e o volume usam o teor nominal de fenobarbital sódico, 100 mg/mL, equivalente a 91,35 mg/mL de fenobarbital. A bula contraindica também no recém-nascido, porfiria, alergia a barbitúricos e insuficiência respiratória, hepática ou renal graves. A seção de advertências admite exceção antes da menarca somente se as alternativas forem ineficazes ou não toleradas. Avaliar imediatamente outra opção quando houver contraindicação.",
+    sus: SUS_B, fonte: "Liga Brasileira de Epilepsia 2024, AES 2016, NCS 2012, HUWC-UFC 2025, Fenocris e SES-DF 2025." },
   { cat: "Neurológico", nome: "Manitol 20%", conferenciaIV: "manitol", precisa: true, nvDose: true, via: "IV", un: "g", apres: "Solução pronta a 20% (0,2 g/mL). Frasco ou bolsa de 250 mL = 50 g.",
     kg: false, freq: "Dose de resgate. Não programar repetição.",
     ind: "Hipertensão intracraniana com herniação iminente. Acionar a equipe de neuroemergência e tratar a causa.",
@@ -5489,7 +5490,7 @@ const psSux = (k,conc) => w => {
   return psExata("Succinilcolina",w,k,conc,"EV em bólus após indução. Garantir ventilação. Preparo com "+n+(n===1?" frasco":" frascos")+" de "+conc*10+" mg, 10 mL de água para injetáveis por frasco. Aspirar só o volume calculado");
 };
 const psRoc = k => w => psExata("Rocurônio",w,k,10,"EV em bólus após indução. Conferir peso ideal no obeso e manter sedoanalgesia");
-const psFeno = k => w => linhaCarga("Fenobarbital","fenobarbital",Math.min(k*w,1000));
+const psFeno = k => w => linhaCarga("Fenobarbital","fenobarbital",Math.min(k*w,2500));
 // Actilyse 1 mg/mL. No AVC, a tabela de bula expressa cada etapa em décimos.
 function altAvc(w) {
   const d=Math.min(w*0.9,90), t=Math.round(d*10+1e-8), b=Math.round(d+1e-8);
@@ -5554,7 +5555,7 @@ const PS_ADULTO = {
     w => { const {b}=altAvc(w); return "Alteplase "+valorDose(b)+" mg ("+valorDose(b)+" mL a 1 mg/mL) EV em bólus em 1 min, AVC isquêmico"; },
     w => { const {r}=altAvc(w); return "Alteplase "+valorDose(r)+" mg ("+valorDose(r)+" mL a 1 mg/mL) EV em BIC a "+valorDose(r)+" mL/h por 60 min após bólus, AVC isquêmico"; }],
   "Fenitoína": [w => null],
-  "Fenobarbital": [psFeno(15), psFeno(20)],
+  "Fenobarbital": [psFeno(15)],
   "Metilprednisolona": ["Metilprednisolona (succinato) 40 mg (0,64 mL a 62,5 mg/mL) EV em no mínimo 5 min para asma sem via oral","Metilprednisolona (succinato) aproximadamente 32 mg (0,51 mL a 62,5 mg/mL) EV em no mínimo 5 min para DPOC sem via oral"],
   "Prednisona|0": ["Prednisona 40 mg (2 cp de 20 mg) VO"],
   "Cloreto de potássio|0": ["KCl 19,1% (2,56 mEq/mL) 15,6 mL (≈ 40 mEq), completar com SF 0,9% até 1.000 mL finais, EV periférico em BIC. Limite 250 mL/h (≈ 10 mEq/h). Nunca em bólus. Dupla conferência"],
@@ -6528,7 +6529,7 @@ function medidaFracionada(m,w,i) {
   if(m.conferirAcv&&w&&i!=null){
     const t=itemReceita(m,w,i).texto;
     if(t.startsWith("["))return null;
-    const indicacao=m.conferirAcv==="varicela"?"varicela de maior risco nas primeiras 24 h, esquema dos EUA":"primoinfecção com dor intensa ou desidratação nas primeiras 72 h, esquema ChAMP";
+    const indicacao=m.conferirAcv==="varicela"?"varicela de maior risco nas primeiras 24 h, esquema dos EUA":"primoinfecção com dor intensa ou desidratação nas primeiras 72 h (até 96 h pelo Einstein), esquema de 15 mg/kg";
     const medida=m.mg?"":" Confirmei a seringa oral para "+t.match(/^Dar ([\d,]+ mL)/)?.[1]+".";
     return {id:JSON.stringify([w,i,apSel[m.nome]||0,t]),rotulo:"Confirmei "+indicacao+", imunocompetência, via oral viável, uso fora de bula e função renal sem ajuste."+medida,motivo:"Confirme indicação, janela, via oral e ausência de necessidade de ajuste renal"};
   }
@@ -11137,6 +11138,7 @@ const FONTES_CLINICAS = {
   "rifams:4": ["FURP · rifampicina, suspensão oral de 20 mg/mL (cópia) · p. 4","https://uploads.consultaremedios.com.br/drug_leaflet/pro/Bula-Rifampicina-Suspensao-Oral-FURP-Profissional-Consulta-Remedios.pdf#page=4"],
   "rifdisc": ["Sanofi · comunicado de descontinuação de Rifaldin, 2026","https://www.sanofi.com.br/pt/noticias/informacoes-de-produtos/2026-08-19-comunicado-sobre-a-descontinuacao-definitiva-do-medicamento-rifaldin"],
   "microdose4": ["AAP · unidades e medida de medicamentos líquidos por via oral","https://publications.aap.org/pediatrics/article/135/4/e20150072/33600/Metric-Units-and-the-Preferred-Dosing-of-Orally?autologincheck=redirected"],
+  "sbpfr:7": ["SBP · Febre reumática, documento científico 175, outubro de 2024, tabela 1 · p. 7","https://sbp.com.br/fileadmin/user_upload/24640b-DC_-_Febre_reumatica-diagn_tratam_profilaxia.pdf#page=7"],
   "penbr": ["SBC · Diretriz Brasileira de Valvopatias, 2026, quadros 77 e seguintes","https://pmc.ncbi.nlm.nih.gov/articles/PMC13862469/"],
   "benze2:6-7": ["Benzetacil · bula profissional Eurofarma (cópia) · pp. 6–7","https://uploads.consultaremedios.com.br/drug_leaflet/pro/Bula-Benzetacil-Profissional-Consulta-Remedios.pdf#page=6"],
   "ceftr:12-14": ["Rocefin IM e IV · bula profissional (cópia) · pp. 12–14","https://uploads.consultaremedios.com.br/drug_leaflet/pro/Bula-Rocefin-Profissional-Consulta-Remedios.pdf#page=12"],
@@ -11457,6 +11459,7 @@ const FONTES_CLINICAS = {
   "rcch": ["Royal Children’s Hospital · uso de carvão ativado","https://www.rch.org.au/clinicalguide/guideline_index/Use_of_Activated_Charcoal_in_Poisonings/"],
   "ispad:10": ["ISPAD 2022 · hipoglicemia em crianças e adolescentes com diabetes · p. 10","https://www.ispad.org/static/f61c3d00-8344-4c30-a7b5e142b14737fe/2022CGCh12-PediatricDiabetes.pdf#page=10"],
   "g10": ["Royal Children’s Hospital · hipoglicemia","https://www.rch.org.au/clinicalguide/guideline_index/Hypoglycaemia/"],
+  "sbtox:27": ["SBTox e ABRACIT · recomendações de antídotos, 2025, glicose · pp. 27–28 do PDF","https://abracit.org.br/wp/wp-content/uploads/2025/03/Recomendacoes_Antidotos_SBTox_ABRACIT_final.pdf#page=27"],
   "gluped:103": ["CEPCP · guia de atendimento pré-hospitalar, 2025 · p. 103","https://cepcp.myobh.ca/images/ACP5.4UpdatedJuly232025.pdf#page=103"],
   "glic:2": ["Hypofarma · glicose 25% e 50%, bula profissional (cópia) · p. 2","https://uploads.consultaremedios.com.br/drug_leaflet/pro/Bula-Glicose-Hypofarma-Profissional-Consulta-Remedios.pdf#page=2"],
   "ses25:170-171": ["SES-DF · Manual de injetáveis 2025 · pp. 170–171","https://www.saude.df.gov.br/documents/37101/0/Formatacao_Manual_Injetaveis_FINAL_ABRIL2025-07-05-25.pdf/cfce3f0e-a8c0-88e8-e71f-9ded9e052835?t=1746619798361#page=170"],
@@ -11534,6 +11537,7 @@ const FONTES_CLINICAS = {
   "acvp2": ["Royal Children’s Hospital · gengivoestomatite por HSV","https://www.rch.org.au/clinicalguide/guideline_index/HSV_Gingivostomatitis/"],
   "acvper": ["Perth Children’s Hospital · estomatite herpética, protocolo de emergência","https://pch.health.wa.gov.au/for-health-professionals/emergency-department-guidelines/herpes-stomatitis"],
   "acvbr:4-5": ["GSK · Zovirax, comprimidos de 200 mg · pp. 4–5","https://br.gsk.com/media/ksak0zo3/zovirax-comprimidos.pdf#page=4"],
+  "eingeng": ["Einstein · gengivoestomatite herpética em crianças e adolescentes, versão 3, junho de 2025","https://medicalsuite.einstein.br/pratica-medica/Pathways/Gengivoestomatite%20v.3.pdf"],
   "xamirg": ["Amir et al. · ensaio de aciclovir na gengivoestomatite, BMJ 1997","https://pubmed.ncbi.nlm.nih.gov/9224082/"],
   "secnisusp": ["EMS · secnidazol, suspensão de 30 mg/mL, parte técnica (cópia sem data de revisão confirmada) · p. 1","https://product-data.raiadrogasil.io/documents/3814196.pdf#page=1"],
   "q27parasp:162": ["SES-SP · Manual de acompanhamento da criança, 2018, tabela de parasitoses · p. 162","https://saude.sp.gov.br/resources/ses/perfil/gestor/atencao-basica/linha-de-cuidado-ses-sp/crianca/manual_acompanhamento_crianca_linha_cuidado.pdf#page=162"],
@@ -11794,6 +11798,8 @@ const FONTES_CLINICAS = {
   "midiv:2": ["Cristália · Dormire injetável · p. 2","https://www.cristalia.com.br/produto/334/bula-profissional#page=2"],
   "avFen": ["Anvisa · Cristália · Fenital injetável, bula profissional de 17/04/2026, pp. 12–14 · expediente 0380179261","https://consultas.anvisa.gov.br/#/bulario/q/?numeroRegistro=102980015"],
   "fenp:14": ["Cristália · Fenital, bula profissional · p. 14","https://cristalia.com.br/produto/191/bula-profissional#page=14"],
+  "ncs12": ["Neurocritical Care Society · avaliação e manejo do estado de mal epiléptico, 2012, tabela de doses","https://doi.org/10.1007/s12028-012-9695-z"],
+  "aes16": ["American Epilepsy Society · tratamento do estado de mal epiléptico convulsivo, 2016","https://pmc.ncbi.nlm.nih.gov/articles/PMC4749120/"],
   "q27lep:96": ["Liga Brasileira de Epilepsia · manejo do estado de mal epiléptico · p. 96","https://epilepsia.org.br/wp-content/uploads/2025/04/LIVRO_EPILEPSIA_PRATICA_2024_CY.pdf#page=96"],
   "q27acella": ["DailyMed · fenitoína sódica injetável, Acella, versão 8 de dezembro de 2026","https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=6922f32f-8bed-4c09-8103-27987bcbd104"],
   "fenp:3": ["Cristália · Fenital, bula profissional · p. 3","https://cristalia.com.br/produto/191/bula-profissional#page=3"],
@@ -12668,7 +12674,7 @@ const REVISAO_DA_DOSE = {
   "Cefaclor": ["P019","20–40 mg/kg/dia conforme indicação, máximo de 1 g/dia. As suspensões de 250 e 375 mg/5 mL têm intervalos diferentes.",["cefaclo:2","cefaclo:8","uscefqa"]],
   "Doxiciclina — febre maculosa": ["P020","A Nota Técnica 49/2026 mantém a doxiciclina em todas as idades para suspeita clínica. A Nota Conjunta 9/2023 e o POP 18 sustentam 2,2 mg/kg por tomada abaixo de 45 kg. O POP usa 100 mg em 10 mL para medir uma fração. A bula profissional da Pfizer de agosto de 2026, publicada no Bulário em setembro, descreve dissolução em 50 mL, sem orientar a retirada de alíquotas.",["avVib","dox49b:4","doxcr:2-3","doxibr:8","doxibr:11","doxprep:95","doxgr"]],
   "Rifampicina — contato de meningite": ["P021","Meningococo e Hib diferem na dose e na duração. Profilaxia imediata, idealmente nas primeiras 24 h. A nota do MS substitui os quadros antigos.",["menbr26:3-5","menatt","rifams:2","rifams:4","rifdisc","microdose4"]],
-  "Penicilina benzatina": ["P022","A SBC em 2026 orienta 600.000 unidades internacionais até 27 kg inclusive e 1.200.000 unidades internacionais acima desse peso para faringoamigdalite estreptocócica. A bula admite 900.000 unidades internacionais para crianças maiores.",["penbr","benze2:6-7","imcor2:5","imcor:4","imrch","sigunid:7-8"]],
+  "Penicilina benzatina": ["P022","A SBC em 2026 orienta 600.000 unidades internacionais até 27 kg inclusive e 1.200.000 unidades internacionais acima desse peso para faringoamigdalite estreptocócica. O documento 175 da SBP, de outubro de 2024, usa corte de 20 kg. Foi mantida a diretriz mais recente. A bula admite 900.000 unidades internacionais para crianças maiores.",["penbr","sbpfr:7","benze2:6-7","imcor2:5","imcor:4","imrch","sigunid:7-8"]],
   "Ceftriaxona — dose padrão": ["P023","Conferidas quatro reconstituições de Rocefin por peso. A tabela de doses parciais difere do preparo de frasco completo. Otite, 50 mg/kg IM até 1 g. Rocefin padrão segue a posologia de adulto a partir de 50 kg ou dos 13 anos. A dose pediátrica não é extrapolada.",["ceftr:12-14","ses25:96","otcef:9","otcef2:3","imcor2:5","imcor:4","imrch","ceftr:9"]],
   "Ceftriaxona — meningite / infecção grave": ["P024","Para meningite em maiores de 1 mês, MS usa ceftriaxona 100 mg/kg/dia divididos a cada 12 h, até 4 g/dia. Bula admite dose única diária.",["ceftr:12-14","ses25:96","meningbr:129","ceftr:9"]],
   "Ampicilina": ["P025","Cilinon 500 mg ou 1 g com 3 mL rende 3,4 mL, cerca de 147 ou 294 mg/mL. Para o esquema do HC-UFTM na meningite são 300–400 mg/kg/dia de 4/4 h, acima dos 100–200 da bula.",["amp3:4","uftm:8","ses25:56"]],
@@ -12751,7 +12757,7 @@ const REVISAO_DA_DOSE = {
   "Bicarbonato de sódio 8,4%": ["P102","Cardiotoxicidade grave por tricíclico. Perth permite 1–2 mEq/kg até 100 mEq, com limite cumulativo e avaliação de QRS e pH. Aqui a primeira dose é de 1 mEq/kg.",["bicarbped","bica5","bicarb2:2-3","ses25:77"]],
   "Furosemida": ["P103","Até os 14 anos, 1 mg/kg IV com limite de 20 mg no dia pela bula. A partir de 15 anos, 20–40 mg iniciais na bula. Mantido o limite inferior no cartão.",["lasix:6-7","ses25:161","lasix:4","sm164:21-22"]],
   "Carvão ativado": ["P104","1 g/kg até 50 g por via oral ou sonda, preferencialmente em até 1 h, apenas se indicado para o agente e com via aérea protegida. Québec descreve relação de 1 para 5 entre carvão em pó e líquido.",["atroporg:10","carcan","chtox:545","rcch"]],
-  "Glicose — hipoglicemia": ["P105","Hipoglicemia grave. Dose inicial IV de 0,2 g/kg a 10% conforme ISPAD 2022 e RCH. O teto de 25 g é do CEPCP. A dose inicial de 0,5–1 g/kg do cartão anterior excedia a opção selecionada. Do capítulo de hipoglicemia de 2026 foi consultado o resumo, sem extrapolar condutas de sistemas automatizados.",["ispad:10","g10","gluped:103","glic:2","ses25:170-171","caphipo","hip26pub"]],
+  "Glicose — hipoglicemia": ["P105","Hipoglicemia grave. Dose inicial IV de 0,2 g/kg a 10% conforme ISPAD 2022 e RCH. O teto de 25 g é do CEPCP. A ISPAD admite até 0,5 g/kg. A dose de 0,5–1 g/kg da SBTox é específica da intoxicação por sulfonilureia, que pode exigir octreotida. Do capítulo de hipoglicemia de 2026 foi consultado o resumo, sem extrapolar condutas de sistemas automatizados.",["ispad:10","g10","gluped:103","glic:2","ses25:170-171","sbtox:27","caphipo","hip26pub"]],
   "Adrenalina — infusão contínua": ["P106","Volume periférico de 122 mL para 2 mg. Para acesso central, 1, 4 ou 8 mg em 50 mL por peso segundo Birmingham. Titular com monitorização.",["sepsep","adr:8-9","ufmg:6","birm:1","ses25:136","exsite:1","exvas"]],
   "Noradrenalina": ["P107","Doses em base. 1 mg em 131 mL finais no acesso periférico. Em acesso central, 1, 4 ou 8 mg em 50 mL. Uso pediátrico fora da bula consultada.",["sepsep","nora:2-5","ufmg:6","birm:2","exsite:1","exvas"]],
   "Dopamina": ["P108","160 mg em 50 mL, a 3,2 mg/mL. Início de 5 mcg/kg/min, faixa de 5–20 segundo Birmingham. Uso pediátrico fora da bula consultada.",["dopa:10","ses25:130","birm:1","sepsep"]],
@@ -12773,7 +12779,7 @@ const REVISAO_DA_DOSE = {
   "Sulfato ferroso gotas": ["P124","FURP 25 mg/mL e 1 mg/gota. Tratamento respeita 3–6 mg/kg/dia, teto de 60 mg e faixa etária de bula. Na prevenção, a dose fixa de PNSF e SBP difere da tabela da bula. Separar as situações.",["sfgbr:5-6","msanem:10","anemsbp:11-14","dismen:27-29"]],
   "Macrogol 3350": ["P125","A RE 3.421/2026 cancelou o registro 1003301310076 do Muvinlax de 7 g. A RE 3.416/2026 renovou as três apresentações de 14 g sabor limão. Cada envelope de 14 g contém 13,125 g de macrogol 3350. Para constipação, dissolver o envelope inteiro em 125 mL de água e tomar logo após o preparo. A manutenção exige 1 ou 2 envelopes inteiros dentro das faixas da SBP e da diretriz ESPGHAN/NASPGHAN de 2026. O peso isolado não justifica dobrar a dose.",["avMuv","avMuvReg","reMuv7","reMuv14","muvinb:1","muvinb:4-6","constsbp:6","constesp"]],
   "Aciclovir — varicela": ["P126","A bula americana e a seção 4.2 do documento britânico sustentam 20 mg/kg por tomada, até 800 mg, quatro vezes ao dia por cinco dias. A idade mínima da conta é a da bula americana. O Guia de Vigilância em Saúde do MS, página 352, descreve frequência e teto diário diferentes. O site não tenta harmonizar os números. O esquema para herpes-zóster não se aplica à varicela. A bula brasileira de Zovirax 200 mg em comprimidos, para adultos e crianças acima de 6 anos, não descreve esse esquema com suspensão de 40 mg/mL.",["avHpm","avZov","usacvpo","q27acUKZ","acvcc","meningbr:352","acvp","q27hpmaV:1","q27hpmaV:3-4","acvbr:1","acv400:12"]],
-  "Aciclovir — gengivoestomatite herpética": ["P127","A monografia pediátrica de Perth de março de 2026 especifica teto de 200 mg por tomada para gengivoestomatite, confirmado na tabela de infecções orais. A emergência de Perth e Melbourne admitem 400 mg. A conta seleciona a monografia específica do medicamento e conserva o recorte do site a partir de 1 ano. Em herpes simples oral com TFGe abaixo de 10 mL/min/1,73 m², a monografia espaça para 12 h. Não aplicar esse intervalo à varicela nem confundir com o ajuste IV. A bula brasileira de Zovirax 200 mg em comprimidos, para adultos e crianças acima de 6 anos, não descreve esse esquema com suspensão de 40 mg/mL.",["avHpm","avZov","q27acWA:3","q27acWA:6","xgems:7","acvp2","acvper","q27hpmaV:1","q27hpmaV:3-4","acvbr:4-5","xamirg"]],
+  "Aciclovir — gengivoestomatite herpética": ["P127","A conta usa 15 mg/kg por tomada, máximo de 200 mg, 5 vezes ao dia, dose do protocolo do Einstein de junho de 2025 (início em até 96 h). O ensaio controlado de Amir, de 1997, com crianças de 1 a 6 anos, usou 15 mg/kg por 7 dias, com lesões por 4 dias contra 10 no placebo. Os autores pedem estudos sobre a dose ideal. A duração de 7 dias vem do ensaio. A monografia de Perth de março de 2026 orienta 10 mg/kg, com o mesmo teto. A emergência de Perth e Melbourne usam 10 mg/kg e admitem 400 mg. A partir de 20 kg as duas doses coincidem em 200 mg. O recorte do site a partir de 1 ano foi conservado. Em herpes simples oral com TFGe abaixo de 10 mL/min/1,73 m², a monografia espaça para 12 h. Não aplicar esse intervalo à varicela nem confundir com o ajuste IV. A bula brasileira de Zovirax 200 mg em comprimidos, para adultos e crianças acima de 6 anos, não descreve esse esquema com suspensão de 40 mg/mL.",["eingeng","xamirg","avHpm","avZov","q27acWA:3","q27acWA:6","xgems:7","acvp2","acvper","q27hpmaV:1","q27hpmaV:3-4","acvbr:4-5"]],
   "Secnidazol": ["P128","O registro 1.0235.0670 e a lista CMED identificam a suspensão EMS de 15 e 30 mL. A parte técnica da cópia consultada descreve 1 mL/kg de suspensão reconstituída, até 2 g, em uma tomada. O manual paulista também indica uma tomada para giardíase. A SBP de 2020 descreve duas noites para essa indicação. Um estudo da suspensão incluiu crianças de 2 a 11 anos e não resolve o limite abaixo dessa idade.",["secnisusp","q27parasp:162","q27sbppara:4","secnig:186","q27pid","amebcdc","q27idx","q27cmedindex","q27bel"]],
   "Ivermectina": ["P129","Tabela de bula até 79 kg. A partir de 80 kg, 200 mcg/kg. Respeitar simultaneamente 5 anos e 15 kg. O vinco e os meios comprimidos constam na bula da apresentação.",["ivermb:5","ivermb:7-8","ivermc","iverPed","iverestr"]],
   "Albendazol": ["P130","200 mg de 12 a 23 meses em situações definidas. Para 2 anos ou mais, 400 mg. Dose única não se aplica a todas as parasitoses.",["albenb:3","zenliq:10","zenliq:12","alb1224:4","albWHO","albenc","trichsoil","sp7:4-5"]],
@@ -12849,7 +12855,7 @@ const REVISAO_DA_DOSE = {
   "A:Diazepam — crise convulsiva": ["A048","Dose de 0,2 mg/kg limitada a 10 mg. IV sem diluir, até 5 mg/min. O protocolo de crise persistente admite reavaliar em 5 min, a bula traz intervalo de 10–15 min.",["aest:25","diazep:16","diazep:19-20","mal:5-7","ses25:122"]],
   "A:Midazolam IM — crise convulsiva": ["A049","Midazolam IM em crise prolongada, 5 mg de 13 a 40 kg e 10 mg acima disso. Regime de emergência específico.",["aest:25","midiv:2","ses25:210"]],
   "A:Fenitoína": ["A050","O texto de eficácia de Fenital menciona esquemas de outras fontes. A seção 8 e a bula injetável americana indicam 10–15 mg/kg, enquanto o HUWC usa 20 mg/kg até 1.500 mg. O tempo é o mínimo aritmético para o limite selecionado. A velocidade pode precisar de redução. Não há cálculo de complemento. A bula brasileira especifica um peso de carga na obesidade. A ferramenta não calcula para esse cenário.",["avFen","fenp:13","fenp:14","mal:5-7","q27lep:96","ses25:147","q27acella","fenp:3","fenp:4-5","leeds:1"]],
-  "A:Fenobarbital": ["A051","HUWC indica 15–20 mg/kg até 1 g, máximo de 50 mg/min. Para 100 mg/mL, completar a 10 mg/mL. A bula do Fenocris injetável identifica grupos com contraindicação que o peso e a idade não permitem excluir. Conferir também o sal.",["mal:5-7","fenobp:6","ses25:149","fenobp:2-3"]],
+  "A:Fenobarbital": ["A051","15 mg/kg até 2.500 mg conforme a Liga Brasileira de Epilepsia (2024). A AES (2016) indica 15 mg/kg em dose única, só na falta de fosfenitoína, valproato e levetiracetam. A Neurocritical Care Society (2012) usa 20 mg/kg. O HUWC indica 15–20 mg/kg até 1 g, máximo de 50 mg/min, velocidade adotada aqui. Com o teto de 1 g, um adulto acima de 67 kg recebe menos que 15 mg/kg. A bula do Fenocris descreve 200–320 mg a cada 6 h, se necessário, no adulto. Para 100 mg/mL, completar a 10 mg/mL. A bula do Fenocris injetável identifica grupos com contraindicação que o peso e a idade não permitem excluir. Conferir também o sal.",["q27lep:96","aes16","ncs12","mal:5-7","fenobp:6","ses25:149","fenobp:2-3"]],
   "A:Manitol 20%": ["A052","O ENLS descreve resgate de 0,5–1 g/kg em 5–15 min. O ACS aceita 0,25–1 g/kg em bólus no TCE, sem infusão contínua ou programada. A BTF não estabelece superioridade de um regime. Nas bulas brasileiras, os 30–60 min se referem a 1,5–2 g/kg para redução imediata da pressão. As bulas também descrevem 0,25 g/kg para redução de pressão intracraniana. Não juntar intervalos ou velocidades de regimes distintos.",["avManF","avManH","q27kelV:6","q27acs:26-27","manit:4","q27mans:6","manit:2-3","q27NCS","btf","ses25:197"]],
   "A:Haloperidol": ["A053","IM para agitação, reavaliar após 1 h, até 20 mg/dia. No delirium iniciar pela menor dose e ajustar de 2 em 2 a 4 em 4 h, máximo 10 mg/dia. Em idosos, máximo usual 5 mg/dia.",["halop:14","halema:24","agitbr"]],
   "A:Dexametasona injetável": ["A054","Separados meningite bacteriana, edema cerebral tumoral e covid-19 com necessidade de oxigênio. Conferidos 10 mg IV a cada 6 h, 10 mg IV seguidos de 4 mg IM e 6 mg por dia, respectivamente.",["dexain:7-8","dexamen","dexad10:9-10","dexcov","ses25:119"]],
@@ -13187,7 +13193,7 @@ const CONFERENCIA_CLINICA = {
   "P020": ["delimitado","Para doses parciais, confirmar que a farmácia do serviço adota esse preparo e que a seringa permite a medida. Não atrasar a terapia."],
   "P128": ["delimitado","Abaixo de 2 anos, ou se o copo não permitir a medida exata, individualizar. A suspensão da marca precisa corresponder à referência."],
   "P126": ["delimitado","A indicação e o regime são externos às bulas nacionais consultadas. Se o serviço adota outra referência, não transcrever esta conta."],
-  "P127": ["corrigido","O esquema é identificado como ChAMP. Confirmar indicação, tolerância oral e função renal. Uso pediátrico por peso fora do esquema brasileiro consultado."],
+  "P127": ["corrigido","Dose de 15 mg/kg por tomada, máximo de 200 mg. Confirmar indicação, tolerância oral e função renal. Uso pediátrico por peso fora do esquema das bulas brasileiras consultadas."],
   "P142": ["corrigido","Apresentação documentada. O prescritor ainda confirma concentração, disponibilidade e esquema. Se não houver dose inicial compatível, individualizar com neurologia."],
   "P144": ["delimitado","A restrição de fracionamento foi confirmada. Para 5 mg, discutir uma formulação adequada com neurologia e farmácia. Não adaptar os comprimidos."],
   "P071": ["pendente","Dos 12 aos 17 anos, falta posologia inequívoca para estas gotas. O bloqueio do cálculo não significa contraindicação por idade. Dos 7 aos 11 anos, confira a dose fixa se o peso for inferior a 25 kg."],
