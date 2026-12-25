@@ -90,8 +90,10 @@ grupo("catalogo",()=>{
           const op=letra==="P"?m.rx.alvos:m.rx.opc;
           const pendente=!!motivoReceita(m,letra==="P",w,i,ch);
           if(letra==="P"){
-            const s=card.querySelector('select[aria-label="Dose na receita"]');
-            verificar(op?.length>0&&s?.value==="-1"&&pendente,nome+" exige escolha",m.nome);
+            const campos=[...card.querySelectorAll(".receitaPed .conferirRx,.receitaPed .opcoesRx input")];
+            verificar(op?.length>0&&campos.length===op.length&&campos.every(x=>!x.checked)&&pendente&&
+              card.querySelector(".receitaPed button.acao")?.disabled&&card.querySelector(".receitaPed")?.textContent.includes(m.escolhaRx),
+              nome+" exige escolha",m.nome);
           }else{
             const b=card.querySelector(".receitaAdulto"),v=b?.querySelectorAll("input");
             const direta=["A128","A193","A308","A341"].includes(codigo)&&op.length===1;

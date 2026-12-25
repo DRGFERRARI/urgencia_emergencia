@@ -365,6 +365,9 @@ caso("ajuda","links internos e externos na cópia local",{w:1024,h:740},async(p,
 });
 caso("ajuda","tela larga sem deslocar o alerta de peso",{w:1024,h:720},async(p,ok,igual)=>{
   await p.click("#irDireto");
+  ok(await p.isVisible('#det .pedirDado [aria-controls="peso"]')&&!await p.isVisible("#alertas .alert"),"pedido de peso ausente ou duplicado");
+  await p.fill("#busca","PCR");
+  await p.waitForSelector("#alertas .alert");
   const y=await p.evaluate(()=>[$("alertas").firstElementChild,$("atalhosAjuda")].map(e=>e.getBoundingClientRect().top));
   ok(Math.abs(y[0]-y[1])<3,"espaço entre os atalhos e o alerta");
   await p.fill("#peso","188");

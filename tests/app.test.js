@@ -1780,7 +1780,7 @@ async function testeLote1(browser) {
   await c.locator(".bloco button", { hasText: "+ Receita" }).click();
   let rx = await page.inputValue("#rxTexto");
   checa("ceftriaxona IM na receita: uso injetável, 50 mg/kg por 3 dias", rx === "USO INJETÁVEL\n\n1) Ceftriaxona 1 g, pó para solução injetável intramuscular (com diluente de lidocaína 1%)\n   Aplicar 700 mg (≈ 2,46 mL a 285 mg/mL, referência Rocefin 1 g em 2,9 mL de lidocaína 1%, nunca IV) por via intramuscular profunda, 1 vez ao dia, por 3 dias (3 frascos). Aplicar em serviço de saúde, conferindo o volume por local.", JSON.stringify(rx));
-  await page.locator("#det .card.med .bloco select[aria-label='Duração na receita']").selectOption({ index: 1 });
+  await page.locator("#det .opcoesDuracao input").nth(1).check();
   rx = await page.inputValue("#rxTexto");
   checa("duração “dose única” muda o texto da receita", /intramuscular profunda, em dose única\. Aplicar em serviço de saúde, conferindo o volume por local\.$/.test(rx) && !/3 dias/.test(rx), JSON.stringify(rx));
   let aviso = "";
@@ -1790,7 +1790,7 @@ async function testeLote1(browser) {
   checa("trocar para o frasco IV avisa que ele não tem receita", /não tem receita/.test(aviso) && /retirar o item da receita/.test(aviso), aviso);
   checa("trocar para o frasco IV tira a ceftriaxona da receita e não deixa item sem nome", !/undefined/.test(rx) && !/Ceftriaxona/.test(rx) && !(await page.evaluate(() => !!selecionados["Ceftriaxona — dose padrão"])), JSON.stringify(rx));
   c = page.locator("#det .card.med");
-  checa("frasco IV: linha de conduta venosa, e o bloco de receita sem seletor de duração", (await c.locator(".pslinha").innerText()) === L1 && (await c.locator("select[aria-label='Duração na receita']").count()) === 0 && /não tem receita/.test(await c.innerText()), await c.locator(".pslinha").innerText());
+  checa("frasco IV: linha de conduta venosa, sem bloco de receita ou duração", (await c.locator(".pslinha").innerText()) === L1 && (await c.locator(".opcoesDuracao,.receitaPed,[aria-label='Duração na receita']").count()) === 0 && /não tem receita/.test(await c.innerText()), await c.locator(".pslinha").innerText());
   /* Ampola de uso adulto, sem linha de prescrição em crianças. */
   await page.fill("#idade", "");
   c = await item(page, /^Prometazina/);
@@ -3201,7 +3201,7 @@ async function testeLote5(browser) {
   await page.fill("#busca", "singulair"); await page.waitForTimeout(250);
   let c = await item(page, /^Montelucaste/);
   checa("montelucaste na tela (20 kg, 5 anos): achado pela marca, com dose do sachê, nomes comerciais e botão de receita", /1 sachê \(4 mg\)/.test(await c.innerText()) && (await c.locator(".marcas").innerText()) === "Nomes comerciais: Singulair, Montelair, Piemonte (confira forma e concentração)." && (await c.locator("button", { hasText: "+ Receita" }).count()) === 1, (await c.innerText()).slice(0, 500));
-  await c.locator('select[aria-label="Dose na receita"]').selectOption("0");
+  await c.locator(".conferirRx").check();
   await c.locator("button", { hasText: "+ Receita" }).click();
   let rx = await page.inputValue("#rxTexto");
   checa("montelucaste: a receita sai como uso oral, com 1 sachê à noite", /^USO ORAL\n\n1\) Montelucaste de sódio 4 mg, granulado \(sachê\)[^\n]*\n   Dar o conteúdo de 1 sachê por via oral 1 vez ao dia, à noite/.test(rx), JSON.stringify(rx));
@@ -5591,7 +5591,7 @@ async function testeLote10(browser) {
   await page.evaluate(()=>editarPerfil());await page.fill("#idade","12");
   c=await item(page,/^Ácido valproico/);
   checa("valproato sem escolha automática da dose",await c.locator(".bloco button",{hasText:"+ Receita"}).isDisabled());
-  await c.locator('select[aria-label="Dose na receita"]').selectOption("0");
+  await c.locator(".opcoesRx input").first().check();
   t=await c.innerText();
   checa("valproato, início aos 12 anos: 150 mg por tomada, 300 mg por dia e alerta de controle especial", /controle especial/i.test(t)&&/3 mL \(150 mg\)/.test(t)&&/300 mg\/dia/.test(t),t.slice(0,380));
   await c.locator(".bloco button", { hasText: "+ Receita" }).click();

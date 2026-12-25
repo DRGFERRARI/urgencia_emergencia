@@ -34,9 +34,9 @@
 
 **Files:** index.html, tests/pediatria.test.js e testes de regressão dos controles modificados
 
-- [ ] Testar alternativa única, múltiplas escolhas, texto integral, invalidação e receita sem ação.
-- [ ] Substituir o menu de uma opção por conferência visível. Exibir alternativas, apresentação e prévia, mantendo restrições, frascos e medidas.
-- [ ] Rodar `node tests/pediatria.test.js receita` nos dois motores. Expected: escolha explícita, prévia equivalente e proteção na troca.
+- [x] Testar alternativa única, múltiplas escolhas, texto integral, invalidação e receita sem ação.
+- [x] Substituir o menu de uma opção por conferência visível. Exibir alternativas, apresentação e prévia, mantendo restrições, frascos e medidas.
+- [x] Rodar `node tests/pediatria.test.js receita` nos dois motores. Expected: escolha explícita, prévia equivalente e proteção na troca.
 
 ### Task 3: Conduta na unidade
 

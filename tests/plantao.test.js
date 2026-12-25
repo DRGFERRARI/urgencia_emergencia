@@ -77,7 +77,7 @@ caso("perfil","restrições em todas as apresentações",async({p,ok})=>{
       const i=m.idadeMin-1, w=i<6?5:i<12?9:i<60?14:40;
       $("idade").value=String(i);$("peso").value=String(w);n++;
       const b=[...cartao(m0,w,i,true).querySelectorAll("button")].find(x=>x.textContent==="+ Receita");
-      if(!b?.disabled)erros.push(m.nome);
+      if(m.somenteReferencia?!!b:!b?.disabled)erros.push(m.nome);
       selecionados[m0.nome]=true;
       if(/(?:dar |tomar |aplicar |pingar |inalar )\d/i.test(gerarReceita(w,i)))erros.push("texto "+m.nome);
       delete selecionados[m0.nome];
@@ -541,8 +541,10 @@ caso("recursos","frascos apenas após conferir reconstituição e estabilidade",
   ok(!/2 frascos/.test(await resultado())&&/105 mL/.test(await resultado()),"calculou antes de confirmar");
   await p.check("#frascoConferido");ok(!/2 frascos/.test(await resultado()),"ignorou estabilidade");
   await p.check("#frascoEstavel");ok(/2 frascos/.test(await resultado())&&/5 mL × 3 × 7/.test(await resultado()),"quantidade");
-  await p.click("#aplicarFrascos");await botao("+ Receita").click();ok(/2 FRASCOS DE 60 ML/i.test(await p.inputValue("#rxTexto")),"não chegou à receita");
-  await p.selectOption('#det [aria-label="Duração na receita"]',"1");
+  await p.click("#aplicarFrascos");
+  ok(/2 frascos de 60 mL/i.test(await p.innerText("#det .apresentacaoRx")),"faltou na prévia");
+  await botao("+ Receita").click();ok(/2 FRASCOS DE 60 ML/i.test(await p.inputValue("#rxTexto")),"não chegou à receita");
+  await p.locator("#det .opcoesDuracao input").nth(1).check();
   ok(!/2 FRASCOS/i.test(await p.inputValue("#rxTexto")),"manteve a confirmação após trocar duração");
   if(!await p.locator("#frascos").evaluate(x=>x.open))await p.locator("#frascos summary").click();
   await p.fill("#volumeUtil","0");await p.check("#frascoConferido");await p.check("#frascoEstavel");
@@ -1212,7 +1214,7 @@ caso("lactente","chiado no lactente não indica automaticamente tratamento de as
 
 caso("lactente","prematuridade em Luftal e conferência de outro gotejador",async({p,ok,abrir,botao})=>{
   await abrir("Simeticona","ped",5,2);
-  await p.selectOption('#det [aria-label="Dose na receita"]',"0");
+  await p.check("#det .conferirRx");
   ok(await botao("+ Receita").isDisabled()&&/44 semanas/.test(await p.innerText(".confirmarLactente")),"faltou a idade pós-menstrual");
   await p.check(".confirmarLactente input");
   ok(!await botao("+ Receita").isDisabled(),"confirmações de gotejador e prematuridade");
@@ -1232,7 +1234,7 @@ caso("lactente","dose por tomada realmente dispensada",async({p,ok,abrir,botao})
 
 caso("preparo","clavulanato BD, o volume do frasco cobre o curso, a estabilidade não",async({p,ok,abrir,botao})=>{
   await abrir("Amoxicilina + clavulanato","ped",7.5,14,1);
-  await p.selectOption('#det [aria-label="Duração na receita"]',"1");
+  await p.locator("#det .opcoesDuracao input").nth(1).check();
   await p.locator("#frascos summary").click();
   await p.fill("#volumeUtil","70");await p.check("#frascoConferido");await p.check("#frascoEstavel");
   const resultado=()=>p.locator("#totalFrascos").innerText();
@@ -1246,7 +1248,7 @@ caso("preparo","clavulanato BD, o volume do frasco cobre o curso, a estabilidade
   await botao("+ Receita").click();
   const t=await p.inputValue("#rxTexto");
   ok(/2 frascos de 70 mL úteis · usar cada frasco por até 7 dias/i.test(t)&&/preparar um frasco por vez/i.test(t),t);
-  await p.selectOption('#det [aria-label="Duração na receita"]',"0");
+  await p.locator("#det .opcoesDuracao input").nth(0).check();
   ok(!/2 frascos de 70/i.test(await p.inputValue("#rxTexto")),"confirmação preservada indevidamente");
 },390);
 
@@ -1416,9 +1418,9 @@ caso("orais","aciclovir oral, indicação e teto por tomada",async({p,ok,abrir,b
   const box=p.locator("#det .medidaOral input");
   for(const [n,mg,dias] of [["Aciclovir — gengivoestomatite herpética",200,7],["Aciclovir — varicela",800,5]]){
     await p.evaluate(()=>limparPaciente());await abrir(n,"ped",45,160);
-    const dose=p.locator('#det select[aria-label="Dose na receita"]');
-    ok(await dose.inputValue()==="-1"&&await botao("+ Receita").isDisabled(),"pré-seleção "+n);
-    await dose.selectOption("0");
+    const dose=p.locator("#det .conferirRx");
+    ok(!await dose.isChecked()&&await botao("+ Receita").isDisabled(),"pré-seleção "+n);
+    await dose.check();
     ok(await botao("+ Receita").isDisabled()&&/função renal/.test(await p.innerText("#det .medidaOral")),"contraindicações");
     await box.check();await botao("+ Receita").click();
     const t=await p.inputValue("#rxTexto");
@@ -1431,7 +1433,7 @@ caso("orais","aciclovir oral, indicação e teto por tomada",async({p,ok,abrir,b
 
 caso("epilepsia","lamotrigina, comprimido disponível, idade e ajuste por peso",async({p,ok,abrir,botao})=>{
   await abrir("Lamotrigina","ped",40,100);
-  const escolher=()=>p.selectOption('#det [aria-label="Dose na receita"]',"0");
+  const escolher=()=>p.locator("#det .opcoesRx input").first().check();
   const box=p.locator('#det .medidaOral input');
   await escolher();
   ok(await botao("+ Receita").isDisabled()&&/Alvo por peso de 6 mg.*5 mg por tomada/.test(await p.innerText("#det .medidaOral")),"dispersível de 5 mg");
@@ -1495,7 +1497,7 @@ caso("inalacao","propionato nasal aos 12, diretriz e frasco",async({p,abrir,bota
 caso("inalacao","manutenção aos 5 anos exige técnica e plano",async({p,abrir,botao,ok})=>{
   for(const [n,expr] of [["Formoterol + budesonida 6 + 100 mcg","Turbuhaler 6/100 de 12 em 12 horas"],["Beclometasona spray — manutenção","1 jato (50 mcg)"]]){
     await p.evaluate(()=>limparPaciente());await abrir(n,"ped",19,60);
-    await p.locator('#det select[aria-label="Dose na receita"]').selectOption("0");
+    await p.locator("#det .conferirRx").check();
     ok(await botao("+ Receita").isDisabled(),"dispositivo sem confirmação");
     await p.locator("#det .medidaOral input").check();
     await botao("+ Receita").click();
@@ -1514,13 +1516,13 @@ caso("digestivo","racecadotrila sem botão de prescrição e sem marca de adulto
 },320);
 caso("digestivo","macrogol não duplica o regime sem nova decisão",async({p,ok,abrir,botao})=>{
   await abrir("Macrogol 3350","ped",32.81,112);
-  await p.locator('#det select[aria-label="Dose na receita"]').selectOption("0");await botao("+ Receita").click();
+  await p.locator("#det .conferirRx").check();await botao("+ Receita").click();
   const t=()=>p.inputValue("#rxTexto");
   ok(/14 g em 125 mL.*1 vez ao dia/.test(await t()),"1 envelope");
   await p.fill("#peso","32.82");
-  const escolha=p.locator('#det select[aria-label="Dose na receita"]');
-  ok(await escolha.inputValue()==="-1"&&await p.evaluate(()=>travasRx.length===1),"mudança de manutenção sem confirmar");
-  await escolha.selectOption("0");
+  const escolha=p.locator("#det .conferirRx");
+  ok(!await escolha.isChecked()&&await p.evaluate(()=>travasRx.length===1),"mudança de manutenção sem confirmar");
+  await escolha.check();
   ok(!/12 em 12 horas/.test(await t())&&/2 envelopes/.test(await p.innerText("#det .medidaOral")),"sem duplicar");
   await p.check("#det .medidaOral input");
   ok(/14 g em 125 mL.*12 em 12 horas/.test(await t()),"2 envelopes");
@@ -1528,7 +1530,7 @@ caso("digestivo","macrogol não duplica o regime sem nova decisão",async({p,ok,
 },320);
 caso("digestivo","escopolamina em gotas e diarreia",async({p,ok,abrir,botao})=>{
   await abrir("Escopolamina gotas","ped",20,72);
-  await p.locator('#det select[aria-label="Dose na receita"]').selectOption("0");
+  await p.locator("#det .conferirRx").check();
   ok(await botao("+ Receita").isDisabled(),"sem duração predefinida");
   await p.selectOption("#det #dias-P135","1");await botao("+ Receita").click();
   ok(/12 gotas \(6 mg\).*1 dia\..*diarreia/.test(await p.inputValue("#rxTexto")),"menor dose inteira do intervalo e alerta");
@@ -1552,17 +1554,17 @@ caso("vinculo","recusar peso ou idade inválida sem reaproveitar a conferência 
   }
 },320);
 caso("vinculo","troca de faixa etária depois de emitir receita de manutenção",async({p,abrir,ok,botao})=>{
-  const texto=()=>p.inputValue("#rxTexto"),s=p.locator('#det [aria-label="Dose na receita"]');
+  const texto=()=>p.inputValue("#rxTexto"),s=p.locator("#det .conferirRx");
   for(const n of ["Beclometasona spray — manutenção","Formoterol + budesonida 6 + 100 mcg"]){
     await p.evaluate(()=>limparPaciente());await abrir(n,"ped",19,71);
-    await s.selectOption("0");await p.check("#det .medidaOral input");await botao("+ Receita").click();
+    await s.check();await p.check("#det .medidaOral input");await botao("+ Receita").click();
     ok(/Aplicar 1 jato|Fazer 1 inalação/.test(await texto()),"sem linha inicial "+n);
     await p.fill("#idade","72");
-    ok(await s.inputValue()==="-1"&&!/Aplicar|Fazer/.test(await texto())&&await p.evaluate(()=>travasRx.length===1),"trocou a conduta sem nova confirmação "+n);
-    await s.selectOption("0");
+    ok(!await s.isChecked()&&!/Aplicar|Fazer/.test(await texto())&&await p.evaluate(()=>travasRx.length===1),"trocou a conduta sem nova confirmação "+n);
+    await s.check();
     ok(/Aplicar 2 jatos|Fazer 1 inalação/.test(await texto())&&await p.evaluate(()=>!travasRx.length),"nova linha "+n);
     await p.fill("#peso","20");await p.fill("#peso","19");
-    ok(await s.inputValue()==="-1"&&!/Aplicar|Fazer/.test(await texto())&&await p.evaluate(()=>travasRx.length===1),"reutilizou escolha anterior "+n);
+    ok(!await s.isChecked()&&!/Aplicar|Fazer/.test(await texto())&&await p.evaluate(()=>travasRx.length===1),"reutilizou escolha anterior "+n);
   }
 },320);
 

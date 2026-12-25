@@ -124,4 +124,103 @@ teste("dados","sem barreira global de idade e sem ação antiga ao redigitar",13
   await abrir(p,"Hidrocortisona",0,18,"2,");
   ok(await ps(p).isDisabled()&&!await p.locator("#det .calc").count(),"confundiu entrada incompleta com campo vazio");
 });
+teste("receita","uma confirmação por critério e prévia fiel em todo o catálogo",1366,async p=>{
+  const r=await p.evaluate(()=>{
+    perfilAtivo="ped";$("idadeUn").value="m";
+    const erros=[];let n=0,unicas=0,multiplas=0,travas=0,previas=0,duracoes=0;
+    for(const m0 of MEDS)for(const [k] of (m0.aps||[m0]).entries()){
+      const id=REVISAO_DA_DOSE[m0.nome][0]+"."+k;
+      const confere=(x,msg)=>{if(!x)erros.push(id+" "+msg);};
+      definirAp(m0.nome,k);const m=efetivo(m0);
+      for(const [w,i] of [[18,68],[5.5,2],[45,156]]){
+        $("peso").value=w;$("idade").value=i;
+        const c=cartao(m0,w,i,true),um=s=>c.querySelector(s);
+        const a=um('select[aria-label^="Apresentação"]');
+        if(a)confere(a.nextElementSibling?.textContent===a.selectedOptions[0].textContent,"apresentação cortada");
+        const receita=Array.from(c.querySelectorAll(".bloco")).find(b=>b.querySelector(".rot")?.textContent==="Para casa");
+        if(!m.rx?.nome||m.somenteReferencia){confere(!receita,"bloco vazio ou referência");continue;}
+        if(i===68)n++;
+        confere(!um('select[aria-label="Dose na receita"]'),"menu de dose");
+        const op=m.rx.alvos||[],ds=m.rx.durs||[];
+        if(op.length===1){
+          const x=um(".conferirRx");
+          confere(m.escolhaRx&&x?.type==="checkbox"&&!x.checked&&x.closest("label").textContent.includes(m.escolhaRx)&&x.closest("label").title===op[0][1],"conferência única");
+          if(i===68)unicas++;
+        }
+        if(op.length>1){
+          const itens=[...c.querySelectorAll(".opcoesRx input")];
+          confere(itens.length===op.length&&itens.every((x,j)=>x.type==="radio"&&x.closest("label").textContent===op[j][1]&&x.checked===(!m.escolhaRx&&j===0)),"alternativas de dose");
+          if(i===68)multiplas++;
+        }
+        if(ds.length>1){
+          const itens=[...c.querySelectorAll(".opcoesDuracao input")];
+          confere(itens.length===ds.length&&itens.every((x,j)=>x.closest("label").textContent===ds[j][1]&&x.checked===(j===0)),"durações");
+          if(i===68)duracoes++;
+        }
+        const motivo=motivoReceita(m,true,w,i,m.nome);
+        if(motivo){
+          travas++;
+          confere(!um(".previaRx")&&receita?.querySelector("button.acao")?.disabled,"liberou "+motivo);
+        }else{
+          const it=itemReceita(m,w,i);previas++;
+          confere(um(".previaRx")?.textContent===it.texto&&um(".apresentacaoRx")?.textContent===it.titulo&&!receita?.querySelector("button.acao")?.disabled,"modelo divergente");
+        }
+      }
+    }
+    return {n,unicas,multiplas,previas,travas,duracoes,erros};
+  });
+  ok(!r.erros.length,JSON.stringify(r.erros.slice(0,9)));
+  ok(r.n===146&&r.unicas===24&&r.multiplas===13&&r.previas>100&&r.travas>100&&r.duracoes>30,JSON.stringify(r));
+});
+teste("receita","hidroxizina vincula a duração e permite desfazer e retirar mesmo bloqueada",390,async p=>{
+  await abrir(p,"Hidroxizina",0,"","");
+  const x=p.locator("#det .conferirRx"),dur=p.locator("#det .opcoesDuracao input"),prev=p.locator("#det .previaRx");
+  ok(await x.count()===1&&await x.isDisabled()&&await rx(p).isDisabled(),"confirmação antes dos dados");
+  await p.fill("#peso","18");await p.fill("#idade","68");
+  const rotulo=await x.evaluate(e=>e.closest("label").textContent);
+  ok(/interações/i.test(rotulo)&&/indicação/i.test(rotulo)&&rotulo.match(/QT/g)?.length===1,"critério repetido ou incompleto");
+  ok(!await x.isChecked()&&!await prev.count()&&await rx(p).isDisabled(),"presumiu conferência");
+  await x.check();
+  ok(await rx(p).isEnabled()&&/5 dias/.test(await prev.innerText())&&await p.evaluate(()=>contaSel()===0),"confirmar incluiu ou não atualizou");
+  await x.uncheck();ok(await rx(p).isDisabled()&&!await prev.count(),"desmarcar");
+  await x.check();await dur.nth(1).check();
+  ok(!await x.isChecked()&&await rx(p).isDisabled()&&!await prev.count(),"conferência anterior sobreviveu ao novo prazo");
+  await x.check();await rx(p).click();
+  ok(/7 dias/.test(await p.inputValue("#rxTexto"))&&(await p.inputValue("#rxTexto")).includes(await prev.innerText()),"prévia");
+  await p.fill("#peso","19");await p.fill("#peso","18");
+  ok(!await x.isChecked()&&!await prev.count()&&await p.evaluate(()=>travasRx.length>0),"reaproveitou a conferência");
+  await rx(p).click();
+  ok(await p.evaluate(()=>contaSel()===0),"não permitiu retirada");
+});
+teste("receita","seleção de regime com teclado e troca de apresentação cancelada",360,async p=>{
+  await abrir(p,"Amoxicilina — dose padrão");
+  const ds=p.locator("#det .opcoesDuracao input");
+  ok(await ds.count()===4,"faltou regime");
+  await ds.first().focus();await p.keyboard.press("ArrowDown");
+  ok(await ds.nth(1).isChecked()&&await ds.nth(1).evaluate(x=>x===document.activeElement),"foco após seleção");
+  const t=await p.innerText("#det .previaRx");
+  ok(/10 dias/.test(t)&&/12 em 12 horas/.test(t),"indicação trocada");
+  await rx(p).click();const antes=await p.inputValue("#rxTexto");
+  ok(antes.includes(t),"divergiu da prévia");
+  let avisou=false;
+  p.once("dialog",d=>{avisou=true;return d.dismiss();});
+  const ap=p.locator('#det select[aria-label^="Apresentação"]');
+  await ap.selectOption("1");
+  ok(avisou&&await ap.inputValue()==="0"&&await ds.nth(1).isChecked()&&antes===await p.inputValue("#rxTexto"),"cancelamento");
+  p.once("dialog",d=>d.accept());await ap.selectOption("1");
+  ok(await ds.first().isChecked()&&await ap.inputValue()==="1"&&antes!==await p.inputValue("#rxTexto"),"nova apresentação reteve dados");
+});
+teste("receita","confirmações de indicação e de medida independentes, sem herança",320,async p=>{
+  await abrir(p,"Aciclovir — varicela",0,18,68);
+  const x=p.locator("#det .conferirRx"),medida=p.locator("#det .medidaOral input");
+  ok(await x.count()===1&&!await medida.count(),"pré-seleção");
+  await x.check();
+  ok(await rx(p).isDisabled()&&await medida.count()===1,"faltou revisão renal");
+  await medida.check();
+  ok(await rx(p).isEnabled(),"conferência");
+  await x.uncheck();await x.check();
+  ok(!await medida.isChecked()&&await rx(p).isDisabled(),"medida de outro regime");
+  await medida.check();await p.selectOption('#det select[aria-label^="Apresentação"]',"1");
+  ok(!await x.isChecked()&&!await medida.count()&&await rx(p).isDisabled(),"troca de formulação");
+});
 executar().catch(e=>{console.error(e.message);process.exitCode=1;});
