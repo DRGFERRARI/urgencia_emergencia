@@ -413,6 +413,123 @@ teste("conduta","o resumo respeita a formulação e os impedimentos de Adulto",3
 });
 
 
+async function naFicha(p,idade=43,peso=71){
+  if(idade!=null)await p.fill("#idade",String(idade));
+  if(peso!=null)await p.fill("#peso",String(peso));
+  await p.click("#modoFicha");
+}
+teste("ficha","359 nomes exatos na Ficha, sem confundir vias, inserir ou repetir ações",390,async p=>{
+  await naFicha(p);
+  const r=await p.evaluate(()=>{
+    let n=0,semLinhas=0,outros=0,comLinhas=0,mistos=0;const e=[];
+    for(const m of ADULTO){
+      const id=chave(m),q=m.nome,s=$("f-res");$("f-busca-med").value=q;resultadosPS();n++;
+      const links=[...s.querySelectorAll("a.consultaAdu")],primeiro=links[0];
+      if(primeiro?.dataset.id!==id||!primeiro?.textContent.includes(m.nome)||!primeiro?.getAttribute("aria-label")?.includes("Adulto"))
+        e.push([id,primeiro?.dataset.id]);
+      if(new Set(links.map(a=>a.dataset.id+"|"+a.dataset.ap)).size!==links.length)e.push([id,"link duplicado"]);
+      if(links.some(a=>a.getAttribute("href")!=="#det"))e.push([id,"destino"]);
+      const ps=buscarPS(q,71);
+      if(!ps.length){
+        semLinhas++;if(s.querySelector("button")||!s.textContent.trim())e.push([id,"sem linha"]);
+      }else if(!ps.some(x=>x.item===q)){
+        outros++;if(!s.querySelector(".outrasCondutas")||s.querySelector("button")?.compareDocumentPosition(primeiro)&4)e.push([id,"outra via antes"]);
+      }else{
+        comLinhas++;
+        if(ps.some(x=>x.item!==m.nome)){
+          mistos++;
+          if(!s.querySelector("details.outrasCondutas:not([open])")||[...s.querySelectorAll(":scope > .fgrupo")].some(x=>x.dataset.id!==id))e.push([id,"misturou nomes"]);
+        }
+        for(const x of ps.filter(x=>x.linha)){
+          if(![...s.querySelectorAll("button")].some(b=>b.textContent===x.linha))e.push([id,"atalho perdido"]);
+        }
+      }
+    }
+    return {n,semLinhas,outros,comLinhas,mistos,e,limpo:!ficha.planos.length&&!contaSel()&&!ficha.cd};
+  });
+  ok(!r.e.length,r.e.length+" falhas "+JSON.stringify(r.e.slice(0,5)));
+  ok(r.n===359&&r.semLinhas===140&&r.outros===8&&r.comLinhas===211&&r.mistos===47&&r.limpo,JSON.stringify(r));
+});
+for(const largura of [320,390,1366]){
+  teste("ficha","consulta pelo nome comercial, volta ao rascunho e receita sem inclusão na unidade",largura,async p=>{
+    await naFicha(p);await p.fill("#f-cd","Reavaliar resposta do caso de teste");
+    const link=p.locator("#f-res a.consultaAdu").first();
+    await p.fill("#f-busca-med","Anafranil SR");
+    ok(await link.isVisible()&&!await p.locator("#f-res button").count(),"não há cartão de consulta ou há ação indevida");
+    if(largura<980)await link.tap();else await link.press("Enter");
+    ok(await p.isVisible("#det .referenciaDados[data-codigo=A359]")&&await p.inputValue('#det [aria-label="Apresentação de Clomipramina"]')==="2","não abriu SR");
+    ok(await p.evaluate(()=>modoApp==="adu"&&perfilAtivo==="adu"&&!contaSel()&&!ficha.planos.length&&ficha.cd.startsWith("Reavaliar")),"alterou caso");
+    ok(await rx(p).isDisabled()&&await p.inputValue("#idade")==="43"&&await p.inputValue("#peso")==="71","falta confirmação ou dados perdidos");
+    await p.check("#det .conferirRx");await rx(p).click();ok(/prolongada/.test(await p.inputValue("#rxTexto")),"receita SR");
+    await p.goBack();await p.waitForSelector("#f-busca-med");
+    ok(await p.inputValue("#f-busca-med")==="Anafranil SR"&&await p.inputValue("#f-cd")==="Reavaliar resposta do caso de teste"&&
+      await p.evaluate(()=>!ficha.planos.length&&contaSel()===1),"volta apagou alterações ou incluiu");
+    await p.fill("#f-busca-med","Cefuroxima");
+    ok(await link.getAttribute("data-id")==="A:Cefuroxima"&&await p.isVisible("#f-res .outrasCondutas"),"só a injetável foi exibida");
+    await link.click();
+    ok(await p.evaluate(()=>selItem.adu==="A:Cefuroxima"&&!ficha.planos.length)&&await rx(p).isVisible(),"abriu outra via");
+    await p.click("#modoFicha");await novo(p);
+    ok(!await p.inputValue("#f-busca-med")&&!await link.count()&&!await p.inputValue("#f-cd")&&!await p.evaluate(()=>contaSel()),"Novo preservou conteúdo");
+  });
+}
+teste("ficha","pesquisa exata de apresentação, troca deliberada e consulta sem dose pronta",390,async p=>{
+  for(const [q,k] of [["Anafranil SR",2],["Anafranil",1],["Clo 10 mg",0],["clomipramina 75mg",2],["Clomipramina 25",1]]){
+    await p.fill("#busca",q);
+    await p.waitForFunction(k=>document.querySelector('#det [aria-label="Apresentação de Clomipramina"]')?.value===String(k),k,{timeout:2800});
+    ok(await rx(p).isDisabled()&&!await p.locator("#det .previaRx").count()&&await p.evaluate(()=>!contaSel()),"presumiu indicação "+q);
+  }
+  await p.selectOption('#det [aria-label="Apresentação de Clomipramina"]',"2");
+  await p.fill("#idade","45");
+  ok(await p.inputValue('#det [aria-label="Apresentação de Clomipramina"]')==="2"&&await rx(p).isDisabled(),"busca sobrepôs a troca manual");
+  await p.click("#modoFicha");await p.fill("#f-busca-med","Norfloxacino");
+  ok(await p.locator("#f-res .consultaAdu").count()===1&&/consulta/i.test(await p.innerText("#f-res")),"consulta sem identificação");
+  await p.click("#f-res .consultaAdu");
+  ok(await p.isVisible("#det .referenciaDados[data-codigo=A147]")&&await rx(p).isDisabled(),"referência passou a permitir prescrição");
+});
+teste("ficha","perfil, filtro da unidade, idade ausente, nome inexistente e refinamento",390,async p=>{
+  await p.click("#modoFicha");await p.fill("#f-busca-med","clomipramina");
+  const link=p.locator("#f-res .consultaAdu");
+  ok(!await link.count()&&await p.isVisible("#f-res .irPerfil"),"perfil não escolhido");
+  await p.evaluate(()=>{perfilAtivo="ped";resultadosPS();});
+  ok(!await link.count(),"perfil pediátrico");
+  await p.evaluate(()=>{perfilAtivo="adu";resultadosPS();});
+  ok(await link.count()===1,"consulta sem idade deveria permitir abrir o cartão");
+  await p.fill("#idade","12");ok(!await link.count()&&await p.isVisible("#f-res .irPerfil"),"idade incompatível");
+  await p.fill("#idade","33");
+  await p.evaluate(()=>{
+    const m=ADULTO[358];unidadeFarmacia="Teste local";
+    farmacia=[{id:chave(m),k:1,assin:assinaturaFarmacia(m,1),unidade:unidadeFarmacia,data:"2026-12-24"}];
+    filtroFarmacia=true;resultadosPS();
+  });
+  await p.fill("#f-busca-med","Anafranil SR");
+  ok(!await link.count()&&/conferida/i.test(await p.innerText("#f-res")),"SR não conferida apareceu como 25 mg");
+  await p.fill("#f-busca-med","Anafranil");
+  ok(await link.count()===1,"apresentação confirmada perdida");
+  await p.evaluate(()=>{filtroFarmacia=false;farmacia=[];unidadeFarmacia="";});
+  await p.fill("#f-busca-med","xzxyqqq");
+  ok(!await link.count()&&/grafia/i.test(await p.innerText("#f-res")),"busca sem resposta ou com dose por aproximação");
+  await p.fill("#f-busca-med","Clo");
+  ok(await link.first().getAttribute("data-id")==="A:Clomipramina"&&await p.locator('#f-res .consultaAdu[data-id="A:Clomipramina"]').count()===1&&
+    await p.locator('#f-res .consultaAdu[data-id="A:Clopidogrel"]').first().isVisible()&&!await p.evaluate(()=>contaSel()),"nome curto, outros resultados ou vínculo indevido");
+  await p.fill("#f-busca-med","Ciclobenzaprina");await p.fill("#idade","");
+  ok(await p.locator('#f-res [aria-controls="idade"]').count()===1&&!await p.locator("#f-res button:enabled").count(),"atalho de idade repetido ou ignorado");
+});
+teste("ficha","noradrenalina sem substituição por adrenalina, com preparo e dose acessíveis",390,async p=>{
+  await naFicha(p);
+  await p.fill("#f-busca-med","noradrenalina");
+  const caixa=p.locator("#f-res"),extras=caixa.locator("details.outrasCondutas");
+  ok(await extras.count()===1&&!await extras.evaluate(d=>d.open)&&
+    await caixa.locator(':scope > a.consultaAdu[data-id="A:Noradrenalina"]').count()===2,"apresentações misturadas");
+  ok(!await caixa.locator('a[data-id="A:Adrenalina — infusão"]').first().isVisible(),"outra droga oferecida como equivalente");
+  await extras.locator("summary").click();
+  ok(await caixa.locator('a[data-id="A:Adrenalina — infusão"]').first().isVisible(),"demais cartões inalcançáveis");
+  await caixa.locator('a[data-id="A:Noradrenalina"][data-ap="1"]').first().click();
+  ok(await p.inputValue('#det [aria-label="Apresentação de Noradrenalina"]')==="1"&&await ps(p).isDisabled(),"preparo não preservado");
+  ok(await p.locator("#det input.dose").evaluate(s=>document.activeElement===s&&!s.value),"não chegou à dose solicitada");
+  await p.fill("#det input.dose","0,2");await ps(p).click();await p.click("#modoFicha");
+  ok(await p.evaluate(()=>ficha.planos.length===1&&ficha.planos[0].ap===1&&ficha.planos[0].id==="A:Noradrenalina"),"linha errada");
+});
+
 
 
 executar().catch(e=>{console.error(e.message);process.exitCode=1;});

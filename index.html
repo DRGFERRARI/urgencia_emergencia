@@ -818,6 +818,14 @@ ul.ref .alert{margin-top:6px}
 #f-res .irPerfil{color:var(--accent)}
 .biblioteca{padding:6px}
 .biblioteca summary{font-weight:700;cursor:pointer;min-height:44px;padding:10px 4px}
+#f-res .consultaAdu{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px;line-height:1.3;padding:7px 2px;font-size:16px;font-weight:650;color:var(--accent);overflow-wrap:anywhere;text-decoration:none}
+#f-res .consultaAdu::after{content:"›";font-size:22px}
+#f-res .consultaAdu small{display:block;margin-top:3px;font-size:14px;font-weight:500;color:var(--text)}
+#f-res .consultaAdu:hover,#f-res .consultaAdu:focus-visible{text-decoration:underline;text-underline-offset:3px}
+#f-res .cartoesFicha{border-left:3px solid var(--accent);padding:10px 12px 6px;margin:10px 0 6px;background:var(--card-2)}
+#f-res .cartoesFicha strong{color:var(--muted);font-size:14px}
+#f-res .cartoesFicha a+a{border-top:1px solid var(--line)}
+#f-res .outrasCondutas>summary{min-height:44px;cursor:pointer;padding:11px 0;font-weight:600;line-height:1.4}
 #f-res .consultaPed{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px;border-bottom:1px solid var(--line);padding:7px 3px;text-decoration:none;color:var(--accent);font-weight:600;overflow-wrap:anywhere}
 #f-res .consultaPed::after{content:"›";font-size:21px}
 #f-res .consultaPed:hover,#f-res .consultaPed:focus-visible{text-decoration:underline;text-underline-offset:3px}
@@ -5401,20 +5409,20 @@ const ADULTO_PS = [
          ["Referência para adultos · depressão, TOC ou fobias","Início de 50–75 mg/dia. Titular gradualmente, se indicado, até 100–150 mg/dia. Máximo de 250 mg/dia em casos graves sob supervisão"]],
     obs: "Contraindicada com IMAO ou nos 14 dias antes ou depois, no infarto recente e no QT longo congênito. A bula de Anafranil contraindica aleitamento e doação de leite. Conferir trocas de antidepressivos, sobretudo fluoxetina. Rever serotoninérgicos, risco de convulsões, efeitos anticolinérgicos e sedação. Evitar fármacos que prolongam QT e corrigir hipocalemia. Aferir PA e obter ECG se risco cardiovascular relevante. Avaliar bipolaridade e risco de suicídio. Superdose cardiotóxica. Limitar quantidade e avaliar imediatamente se risco atual. Individualizar a partir de 60 anos. Retirada gradual.",
     aps: [
-      { rot: "10 mg · revestido · Clo", bulaAp: "Clo 10 mg", sus: SUS_B,
+      { rot: "10 mg · revestido · Clo", bulaAp: "Clo 10 mg", termosAp: ["Clo","Clo 10","Clomipramina 10"], sus: SUS_B,
         fx: [["Pânico ou agorafobia","Início com 10 mg/dia em acompanhamento. Sem uso de resgate"],
              ["Após ajuste individual","Titular conforme resposta e tolerância. Usual 25–100 mg/dia, máximo 150 mg/dia"]],
         escolhaRx: "Confirme o início já orientado para pânico ou agorafobia, interações, QT e risco de suicídio",
         rx: { nome: "Cloridrato de clomipramina 10 mg, comprimido revestido", ctrl: "c1", opc: [
           ["10 mg/dia · etapa inicial do plano em acompanhamento","Tomar 1 comprimido de 10 mg por via oral 1 vez ao dia, até a reavaliação programada. Engolir sem mastigar. Não dirigir nem consumir álcool. Não mudar a dose nem interromper por conta própria."]
         ] } },
-      { rot: "25 mg · revestido · Anafranil", bulaAp: "Anafranil 25 mg", sus: SUS_B,
+      { rot: "25 mg · revestido · Anafranil", bulaAp: "Anafranil 25 mg", termosAp: ["Anafranil","Anafranil 25","Clomipramina 25"], sus: SUS_B,
         escolhaRx: "Escolha a manutenção já prescrita para depressão, TOC ou fobias após conferir interações, QT e risco de suicídio",
         rx: { nome: "Cloridrato de clomipramina 25 mg, comprimido revestido", ctrl: "c1", opc: [
           ["25 mg 2 vezes ao dia · 50 mg/dia","Tomar 1 comprimido inteiro de 25 mg por via oral 2 vezes ao dia (50 mg por dia), até a reavaliação. Engolir sem mastigar. Não dirigir nem consumir álcool. Não interromper por conta própria."],
           ["25 mg 3 vezes ao dia · 75 mg/dia","Tomar 1 comprimido inteiro de 25 mg por via oral 3 vezes ao dia (75 mg por dia), até a reavaliação. Engolir sem mastigar. Não dirigir nem consumir álcool. Não interromper por conta própria."]
         ] } },
-      { rot: "75 mg · liberação prolongada · Anafranil SR", bulaAp: "Anafranil SR 75 mg", sus: SUS_N,
+      { rot: "75 mg · liberação prolongada · Anafranil SR", bulaAp: "Anafranil SR 75 mg", termosAp: ["Anafranil SR","Anafranil 75","Anafranil SR 75","Clomipramina 75","Clomipramina SR"], sus: SUS_N,
         fx: [["Manutenção · depressão, TOC ou fobias","75 mg de liberação prolongada (SR) 1 vez ao dia, preferencialmente à noite"],
              ["Após resposta","Faixa de manutenção de 50–100 mg/dia. Confira a dose diária total. Sem titulação automática"]],
         escolhaRx: "Confirme a manutenção já prescrita com SR para depressão, TOC ou fobias, interações, QT e risco de suicídio",
@@ -8146,10 +8154,14 @@ function rotuloFicha() {
   $("modoFicha").lastElementChild.textContent = n > 0 ? "Ficha (" + n + ")" : "Ficha";
 }
 /* Uma linha nula na busca aponta o dado que falta ou abre o cartão com o motivo da restrição. */
-function buscarPS(texto, w) {
+function buscaAdultoNaFicha(texto){
+  const q=semAcento(texto.trim());
+  return ADULTO.filter(m=>permitidoFarmacia(m)&&correspondeMedicamento(q,m,"adu"));
+}
+function buscarPS(texto, w, candidatos) {
   const q = semAcento((texto || "").trim()), out = [];
   if (q.length < 2) return out;
-  const achados=ADULTO.filter(m=>temPS(m)&&permitidoFarmacia(m)&&correspondeMedicamento(q,m,"adu"))
+  const achados=(candidatos||buscaAdultoNaFicha(q)).filter(temPS)
     .map(m=>({m,nota:notaBusca(q,m.nome,marcasDe(m).join(" "))})).sort((a,b)=>a.nota-b.nota);
   const primeiro=abrirPrimeiro(q,achados,"adu");
   if(primeiro) achados.unshift(achados.splice(achados.indexOf(primeiro),1)[0]);
@@ -8266,15 +8278,15 @@ function topicosDaBusca(q){
 }
 /* Mesma prioridade na biblioteca e nos atalhos da Ficha. Só a biblioteca sugere grafias semelhantes. */
 function ordenarConsulta(q,ach,topicos,modo,aprox=false){
-  const termo=limpaBusca(q);
+  const termo=limpaBusca(q),pedido=modo==="adu"?apresentacaoSolicitada(q):null;
   const topicoExato=topicos.some(t=>limpaBusca(t[0]).includes(termo)||
     (termo.length>=4&&(" "+limpaBusca((MARCAS[t[0]]||[]).join(" "))).includes(" "+termo)));
   for(const x of ach){
-    x.nota=aprox?4:x.m?notaBusca(q,x.m.nome,marcasDe(x.m).join(" ")):topicoExato?2:5;
+    x.nota=aprox?4:x.m&&x.m===pedido?.m?-0.5:x.m?notaBusca(q,x.m.nome,marcasDe(x.m).join(" ")):topicoExato?2:5;
   }
   ach.sort((a,b)=>a.nota-b.nota);
   const pn=ach.filter(x=>x.nota<=2),ct=ach.filter(x=>x.nota>2),nomes=pn.length;
-  const primeiro=aprox||!ach.length?null:abrirPrimeiro(q,ach,modo);
+  const primeiro=aprox||!ach.length?null:ach.find(x=>x.m&&x.m===pedido?.m)||abrirPrimeiro(q,ach,modo);
   if(primeiro){
     const origem=primeiro.nota<=2?pn:ct;
     origem.splice(origem.indexOf(primeiro),1);
@@ -8324,24 +8336,73 @@ function consultaPedNaFicha(box,texto){
   }
   if(lista.length>6)box.appendChild(el("div","apres","Há mais resultados. Digite mais letras para refinar a busca."));
 }
-/* Desenha os resultados da busca de medicamento dentro da aba Ficha. */
-function resultadosPS() {
-  const box=$("f-res"),texto=$("f-busca-med").value;
-  box.replaceChildren();
-  const rotulo=document.querySelector('label[for="f-busca-med"]');
-  if(rotulo)rotulo.textContent=perfilAtivo==="ped"?"Consultar medicamento em Pediatria":"Adicionar medicamento à conduta";
-  const tema=temaClinico(texto,perfilAtivo||"adu");
-  if(tema) {box.appendChild(roteiroClinico(tema));return;}
-  if(texto.trim().length<2)return;
-  if(!perfilAtivo){conferirPerfilNaBusca(box,"Escolha o perfil do atendimento antes de consultar as apresentações");return;}
-  if(perfilAtivo==="ped"){consultaPedNaFicha(box,texto);return;}
-  const {w:bruto,i:idade}=lerEntradas(),trava=impedimento(null,false,bruto,idade);
-  if(trava){conferirPerfilNaBusca(box,trava);return;}
-  const w=pesoAdulto(),res=buscarPS(texto,w);
-  if(!res.length)return;
-  if(w!=null&&res.some(r=>r.porPeso))box.appendChild(el("div","apres","Linhas por kg calculadas para "+fmt(w)+" kg."));
+function linkAdulto(texto,m,nome,k,nota,irDose=false){
+  const id=chave(m),a=el("a","consultaAdu"),rot=el("span",null,nome);
+  if(nota)rot.appendChild(el("small",null,nota));
+  a.href="#det";a.dataset.id=id;
+  if(k!=null)a.dataset.ap=String(k);
+  a.setAttribute("aria-label","Abrir em Adulto · "+nome+(nota?" · "+nota:""));
+  a.appendChild(rot);
+  a.onclick=ev=>{
+    ev.preventDefault();
+    if(k!=null)definirAp(id,k);
+    consultarTema(texto,"adu",m,id);
+    if(irDose){
+      const dose=document.querySelector("#det input.dose");
+      if(dose){focarCampo(dose);dose.select();}
+    }
+  };
+  return a;
+}
+function outrasCondutas(box,res){
+  const nomes=[...new Set(res.map(r=>r.item))];
+  const grupo=el("details","outrasCondutas");
+  grupo.appendChild(el("summary",null,"Outros resultados na unidade · "+(nomes.length<=2?nomes.join(" e "):nomes.length+" cartões")));
+  box.appendChild(grupo);
+  return grupo;
+}
+function cartoesNaFicha(box,texto,achados,res){
+  const unidade=new Set(res.map(x=>x.item)),q=limpaBusca(texto);
+  const ach=achados.filter(m=>!unidade.has(m.nome)).map(m=>({m,id:chave(m)}));
+  if(!ach.length&&!res.length){
+    box.appendChild(el("div","apres",filtroFarmacia?"Nenhuma apresentação de Adulto conferida para esta busca.":"Nenhum cartão de Adulto encontrado. Confira a grafia."));
+    return {destino:box};
+  }
+  const {pn,ct}=ordenarConsulta(texto,ach,[],"adu"),pedido=apresentacaoSolicitada(texto);
+  const nomes=pn.filter(x=>x.nota<=2);
+  const exatos=res.some(r=>limpaBusca(r.item)===q)?[]:nomes.filter(({m})=>limpaBusca(m.nome)===q||q.length>=4&&(pedido?.m===m||marcasDe(m).some(v=>limpaBusca(v)===q)));
+  const consultas=exatos.length?exatos:(res.length||nomes.length?nomes:ct);
+  // "Clo" também inicia outros nomes. Mostrar a marca sem esconder esses resultados.
+  const primeiro=!res.length||exatos.length>0||pedido&&pedido.m===nomes[0]?.m;
+  function mostrar(){
+    if(!consultas.length)return;
+    const d=el("div","cartoesFicha");
+    d.appendChild(el("strong",null,"Abrir cartão em Adulto"));
+    for(const {m} of consultas.slice(0,6)){
+      const k=pedido?.m===m?pedido.k:null;
+      const aps=k==null?(m.aps||[m]).map((_,j)=>j):[k];
+      const temModelo=aps.some(j=>{
+        const a=efetivo(m,j);
+        return (!filtroFarmacia||registroFarmacia(m,j))&&a.rx?.nome&&!a.somenteReferencia;
+      });
+      const nota=(k==null?m.via:m.aps[k].rot)+" · "+(temModelo?"Ver receita":"Somente consulta");
+      d.appendChild(linkAdulto(texto,m,m.nome,k,nota));
+    }
+    if(consultas.length>6)d.appendChild(el("div","apres","Há mais resultados. Digite mais letras para refinar a busca."));
+    box.appendChild(d);
+  }
+  if(primeiro)mostrar();
+  // Uma busca exata para uso domiciliar pode coincidir com outra via ou indicação.
+  if(res.length&&exatos.length)return {destino:outrasCondutas(box,res)};
+  return {destino:box,aoFinal:primeiro?null:mostrar};
+}
+function exibirLinhasDaFicha(destino,res,achados,texto,w,idade,pedidos){
+  if(w!=null&&res.some(r=>r.porPeso))destino.appendChild(el("div","apres","Linhas por kg calculadas para "+fmt(w)+" kg."));
   // Um único atalho por dado, mesmo quando a busca encontra várias apresentações.
-  for(const r of res)r.m=efetivo(r.abrir||ADULTO.find(x=>x.nome===r.item),r.ap);
+  for(const r of res){
+    r.cartao=r.abrir||achados.find(x=>x.nome===r.item);
+    r.m=efetivo(r.cartao,r.ap);
+  }
   const porIdade=res.filter(r=>idade==null&&(r.m.checarIdade||r.m.avaliarIdade));
   const porPeso=res.filter(r=>!porIdade.includes(r)&&w==null&&(r.m.exigirPeso||r.linha===null&&!r.abrir));
   let ultimo = null;
@@ -8349,25 +8410,60 @@ function resultadosPS() {
     const grupo=porIdade.includes(r)?porIdade:porPeso.includes(r)?porPeso:null;
     if(grupo&&r!==grupo[0])return;
     const nome=grupo?.length>1?[...new Set(grupo.map(x=>x.item))].join(" · "):r.nome;
-    if (nome !== ultimo) { box.appendChild(el("div", "fgrupo", nome)); ultimo = nome; }
+    if(nome!==ultimo){
+      if(grupo?.length>1)destino.appendChild(el("div","fgrupo",nome));
+      else{
+        const revisar=res.find(x=>x.nome===r.nome&&x.abrir);
+        const nota=revisar&&!grupo?(revisar.rot||(r.m.regCorrecao?"Conferir glicemia e indicação":"Conferir indicação, idade e ClCr")):"";
+        const link=linkAdulto(texto,r.cartao,nome,r.ap,nota,!!(revisar&&!grupo&&r.m.inf?.ps));
+        link.classList.add("fgrupo");destino.appendChild(link);
+      }
+      ultimo=nome;
+    }
     if(grupo){
       const aviso=grupo===porPeso?"Informe o peso de 30 a 300 kg para conferir a dose e os limites.":
         grupo.length>1?"Informe a idade para conferir as apresentações.":motivoIdade(r.m);
-      box.appendChild(pedirDado(grupo===porPeso?"peso":"idade",aviso));return;
+      const dado=grupo===porPeso?"peso":"idade";
+      if(!pedidos.has(dado)){
+        destino.appendChild(pedirDado(dado,aviso));pedidos.add(dado);
+      }
+      return;
     }
-    if (r.abrir) {
-      const abrir=el("button","btn",r.rot || "Conferir indicação, idade e ClCr");
-      abrir.type="button"; abrir.onclick=()=>abrirOrigem({id:chave(r.abrir),ap:r.ap||0,modo:"adu"});
-      box.appendChild(abrir); return;
-    }
+    if(r.abrir)return;
     const b = el("button", "btn", r.linha); b.type = "button"; b.title = r.nome;
     const m=r.m;
     const bloqueio=impedimento(m,false,w,idade)||alertaAlergia(m,r.linha);
-    if (bloqueio) { box.appendChild(el("div","alert danger",bloqueio)); return; }
+    if (bloqueio) { destino.appendChild(el("div","alert danger",bloqueio)); return; }
     b.onclick = () => { if (!addConduta(r.linha,origemPlano(m,"adu",r.ap,r.linha))) { b.textContent = "Já está na conduta"; setTimeout(() => { b.textContent = r.linha; }, 2000); } };
-    box.appendChild(b);
+    destino.appendChild(b);
   });
-  if (res.mais) box.appendChild(el("div", "apres", "Há mais resultados: digite mais letras para refinar a busca."));
+}
+/* Desenha os resultados da busca de medicamento dentro da aba Ficha. */
+function resultadosPS() {
+  const box=$("f-res"),texto=$("f-busca-med").value;
+  box.replaceChildren();
+  const rotulo=document.querySelector('label[for="f-busca-med"]');
+  if(rotulo)rotulo.textContent=perfilAtivo==="ped"?"Consultar medicamento em Pediatria":"Buscar cartão ou adicionar à conduta";
+  const tema=temaClinico(texto,perfilAtivo||"adu");
+  if(tema) {box.appendChild(roteiroClinico(tema));return;}
+  if(texto.trim().length<2)return;
+  if(!perfilAtivo){conferirPerfilNaBusca(box,"Escolha o perfil do atendimento antes de consultar as apresentações");return;}
+  if(perfilAtivo==="ped"){consultaPedNaFicha(box,texto);return;}
+  const {w:bruto,i:idade}=lerEntradas(),trava=impedimento(null,false,bruto,idade);
+  if(trava){conferirPerfilNaBusca(box,trava);return;}
+  const w=pesoAdulto(),achados=buscaAdultoNaFicha(texto),res=buscarPS(texto,w,achados);
+  const {destino,aoFinal}=cartoesNaFicha(box,texto,achados,res);
+  if(!res.length)return;
+  const termo=limpaBusca(texto),exato=res.find(r=>limpaBusca(r.item)===termo)?.item;
+  const principal=res.filter(r=>!exato||r.item===exato),demais=res.filter(r=>exato&&r.item!==exato);
+  const pedidos=new Set();
+  exibirLinhasDaFicha(destino,principal,achados,texto,w,idade,pedidos);
+  if(demais.length){
+    const outros=outrasCondutas(destino,demais);
+    exibirLinhasDaFicha(outros,demais,achados,texto,w,idade,pedidos);
+  }
+  if (res.mais) destino.appendChild(el("div", "apres", "Há mais resultados: digite mais letras para refinar a busca."));
+  aoFinal?.();
 }
 
 function botaoAcao(txt,aoClicar,id,classe="btn") {
@@ -8588,7 +8684,7 @@ function montarFicha() {
   const dc = el("div", "fcampo"), rc = el("label", null, "Conduta — um item por linha (a numeração é automática)"), tc = el("textarea");
   tc.rows = 6; tc.id = "f-cd"; rc.htmlFor = tc.id; tc.value = ficha.cd || "";
   tc.addEventListener("input", () => {editarConduta(tc.value);atualizarFicha();});
-  const db = el("div", "fcampo"), rb = el("label", null, "Adicionar medicamento à conduta"), ib = el("input"), res = el("div");
+  const db = el("div", "fcampo"), rb = el("label", null, "Buscar cartão ou adicionar à conduta"), ib = el("input"), res = el("div");
   ib.type = "search"; ib.id = "f-busca-med"; rb.htmlFor = ib.id; ib.placeholder = "ex.: ondansetrona, náusea, noradrenalina"; ib.setAttribute("autocomplete", "off");
   res.id = "f-res"; ib.value=ficha.buscaMed||"";
   ib.addEventListener("input",()=>{ficha.buscaMed=ib.value;resultadosPS();});
@@ -9301,7 +9397,18 @@ function roteiroClinico(t) {
   }
   return box;
 }
+/* Só uma apresentação indicada explicitamente na busca pode orientar a abertura do
+   cartão. A escolha da receita continua separada, inclusive em retornos à busca. */
+const apresentacoesPorTermo=new Map();
+for(const m of ADULTO)m.aps?.forEach((ap,k)=>{
+  for(const nome of ap.termosAp||[])apresentacoesPorTermo.set(limpaBusca(nome),{m,k});
+});
+function apresentacaoSolicitada(q){
+  return apresentacoesPorTermo.get(limpaBusca(q).replace(/(\d)\s*mg$/,"$1"));
+}
 function correspondeMedicamento(q,m,modo) {
+  const pedido=modo==="adu"&&apresentacaoSolicitada(q);
+  if(pedido?.m===m)return !filtroFarmacia||!!registroFarmacia(m,pedido.k);
   const tema=temaClinico(q,modo);
   if(tema?.itens.length) return tema.itens.includes(m.nome);
   return casaBusca(q,m.nome,textoItem(m),marcasDe(m).join(" "));
@@ -13917,7 +14024,11 @@ $("busca").addEventListener("input", () => {
 function aplicarBusca(registrarPasso=true) {
   esperaBusca = null;
   const muda = () => { if ($("busca").value.trim() && catAtual !== "Todos") { catAtual = "Todos"; montarChips(); medirCabecalho(); }
-  recomecarLista(); render(); };
+    const pedido=modoApp==="adu"&&apresentacaoSolicitada($("busca").value);
+    if(pedido&&limpaBusca($("busca").value).length>=4&&(!filtroFarmacia||registroFarmacia(pedido.m,pedido.k)))
+      definirAp(chave(pedido.m),pedido.k);
+    recomecarLista();render();
+  };
   if (registrarPasso && !temBusca && $("busca").value.trim()) navegar(muda, Object.assign(estadoNav(), { q: false })); else muda();
 }
 $("idadeUn").addEventListener("change", render);
