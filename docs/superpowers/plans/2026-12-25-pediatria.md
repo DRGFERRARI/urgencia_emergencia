@@ -26,9 +26,9 @@
 
 **Files:** index.html, tests/pediatria.test.js
 
-- [ ] Reproduzir falta de atalho, duplicação, dose durante digitação inválida e ação residual na busca.
-- [ ] Tornar os campos necessários acessíveis no cartão e sincronizar o resumo, os resultados e as ações com os dados digitados.
-- [ ] Rodar `node tests/pediatria.test.js dados` nos dois motores. Expected: nenhum resultado calculado com dados inválidos e um atalho por dado necessário.
+- [x] Reproduzir falta de atalho, duplicação, dose durante digitação inválida e ação residual na busca.
+- [x] Tornar os campos necessários acessíveis no cartão e sincronizar o resumo, os resultados e as ações com os dados digitados.
+- [x] Rodar `node tests/pediatria.test.js dados` nos dois motores. Expected: nenhum resultado calculado com dados inválidos e um atalho por dado necessário.
 
 ### Task 2: Receita pediátrica
 
