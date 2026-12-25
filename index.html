@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#141618">
 <meta name="robots" content="noindex">
 <meta name="referrer" content="no-referrer">
-<meta name="version" content="2026.12.25-r3">
+<meta name="version" content="2026.12.25-r4">
 <title>Dose e Conduta</title>
 <meta name="application-name" content="Dose e Conduta">
 <meta property="og:type" content="website">
@@ -1052,7 +1052,7 @@ html[data-tema="claro"] #exemplo[data-perfil="ped"]{--accent:#00704c;--accent-so
 
 <div class="layout">
   <main>
-    <div id="avisoOffline" role="status" hidden>Versão local 2026.12.25-r3 · catálogo de 25/12/2026. Esta cópia não recebe atualizações. <a href="https://doseeconduta.com.br/" target="_blank" rel="noopener noreferrer">Conferir versão publicada</a></div>
+    <div id="avisoOffline" role="status" hidden>Versão local 2026.12.25-r4 · catálogo de 25/12/2026. Esta cópia não recebe atualizações. <a href="https://doseeconduta.com.br/" target="_blank" rel="noopener noreferrer">Conferir versão publicada</a></div>
     <section id="boasVindas" aria-labelledby="tituloBoasVindas" hidden>
       <div>
         <h2 id="tituloBoasVindas">Bem-vindo ao Dose e Conduta</h2>
@@ -1091,15 +1091,15 @@ html[data-tema="claro"] #exemplo[data-perfil="ped"]{--accent:#00704c;--accent-so
     <div id="lista"></div>
     <footer>
       <button class="btn" id="temaM" type="button" style="display:block;margin:0 0 12px;min-height:44px">Trocar tema claro/escuro</button>
-      <strong>Dose e Conduta</strong> · versão 2026.12.25-r3 · Catálogo de medicamentos · 25/12/2026.
+      <strong>Dose e Conduta</strong> · versão 2026.12.25-r4 · Catálogo de medicamentos · 25/12/2026.
       Ferramenta de apoio para médicos. Não substitui bula, protocolo institucional nem julgamento clínico.
       Na seção de adulto, confira sempre a diluição realmente preparada: a vazão calculada só vale para o preparo indicado no cartão.
       Confira sempre a concentração do frasco ou da ampola em mãos, a indicação, a função renal e hepática e alergias.
       A calculadora não gera condutas ou receitas para menores de 1 mês. Vários tetos dependem da idade: informe-a sempre que possível.
       Os 511 cartões de medicamentos passaram por revisão documental assistida por IA. Confira fontes, divergências e restrições no cartão. A revisão não equivale à validação clínica independente. Consulte o <a href="https://github.com/DRGFERRARI/urgencia_emergencia/blob/main/REVISAO.md" target="_blank" rel="noopener">registro de revisões</a>.
-      Achou um erro ou tem uma sugestão? Escreva para <a id="contato" href="mailto:gaferrari2707@icloud.com?subject=Dose%20e%20Conduta%3A%20erro%20ou%20sugest%C3%A3o">gaferrari2707@icloud.com</a>, dizendo o medicamento ou a escala, o peso e a idade usados e o que apareceu.
+      Achou um erro ou tem uma sugestão? Escreva para <a id="contato" target="_blank" rel="noopener" href="mailto:gaferrari2707@icloud.com?subject=Dose%20e%20Conduta%3A%20erro%20ou%20sugest%C3%A3o">gaferrari2707@icloud.com</a>, dizendo o medicamento ou a escala, o peso e a idade usados e o que apareceu.
       <div id="copiaLocal">
-        <a class="btn" id="baixarOffline" href="./index.html" download="Dose e Conduta - 2026.12.25-r3.html">Baixar para consulta offline</a>
+        <a class="btn" id="baixarOffline" href="./index.html" download="Dose e Conduta - 2026.12.25-r4.html">Baixar para consulta offline</a>
         O arquivo contém o aplicativo sem os dados do atendimento. Substitua a cópia quando a versão publicada mudar.
       </div>
     </footer>
@@ -1813,13 +1813,13 @@ const MEDS = [
     ] },
 
   /* ---------- Antieméticos ---------- */
-  { cat: "Antieméticos", nome: "Ondansetrona injetável", volSuf: " da ampola. Diluir em 25 mL de SF 0,9% e infundir em 20 min", psFim: "diluir em 25 mL de SF 0,9% e infundir em 20 min", psNome: "Ondansetrona pré-quimioterapia", precisa: true, via: "IV", apres: "Ampola 2 mg/mL (2 mL = 4 mg; 4 mL = 8 mg)",
-    modo: "dose", min: 0.15, max: 0.15, conc: 2, maxDose: 8, freq: "dose inicial antes da quimioterapia. Repetição somente no protocolo oncológico", idadeMin: 6,
-    tags: ["Prevenção antes da quimioterapia · primeira dose"],
-    obs: "A dose por peso deste cálculo é para quimioterapia a partir de 6 meses. Em pós-operatório, o esquema de bula é outro (0,1 mg/kg IV lento até 4 mg). Para vômitos durante reidratação oral, ver o cartão oral. Prolongamento do QT, atenção a hipocalemia e hipomagnesemia. Na disfunção hepática moderada a grave, máximo total de 8 mg/dia.",
-    fonte: "Bula de Nausedron injetável (Cristália) e manual SES-DF 2025." },
+  { cat: "Antieméticos", nome: "Ondansetrona injetável", ondaPed: true, triagemIM: true, volSuf: " da ampola", psNome: "Ondansetrona", precisa: true, via: "IV / IM", apres: "Ampola 2 mg/mL (2 mL = 4 mg; 4 mL = 8 mg)",
+    modo: "dose", min: 0.15, max: 0.15, conc: 2, maxDose: 8, freq: "dose única", idadeMin: 6,
+    tags: ["Gastroenterite: fora de bula"],
+    obs: "Vômitos que impedem a reidratação oral na gastroenterite. O Ministério da Saúde e a SBP descrevem a dose única por via oral, que é a primeira escolha se a criança aceitar. A dose IV segue protocolo hospitalar dos Estados Unidos. A dose IM vem de um ensaio brasileiro em crianças de 1 a 12 anos com vômitos agudos, sem desidratação grave nem doença cardíaca, por isso a linha IM só aparece nessa faixa. Não repetir de rotina. Iniciar a reidratação oral 15 a 30 min depois. Não usar com suspeita de obstrução intestinal ou abdome agudo, nem se o quadro for só de diarreia. Prolonga o QT, atenção a cardiopatia, hipocalemia, hipomagnesemia e outros medicamentos com o mesmo efeito. Na disfunção hepática moderada a grave, máximo total de 8 mg/dia. Antes de quimioterapia, a dose inicial IV por peso é a mesma e a repetição segue o protocolo oncológico. Em pós-operatório, o esquema de bula é outro (0,1 mg/kg IV lento até 4 mg). O site retém linhas IM acima de 1 mL antes dos 3 anos, 1,5 mL dos 3 aos 11 anos e 2 mL aos 12 anos. São limites de triagem do modelo, não máximos universais.",
+    fonte: "Nationwide Children's Hospital, protocolo de gastroenterite na emergência (2024). Ensaio da UFSM, J Pediatr (Rio J) 2018. Preparo IV conforme a bula de Nausedron injetável (Cristália)." },
   { cat: "Antieméticos", nome: "Ondansetrona oral", via: "VO", idadeMin: 6,
-    planoB: true,
+    planoB: true, unid: true,
     fn: (w,i,m) => {
       const p=ondansetronaB(m,w,i);
       if(p.erro)return [["Conferir no serviço",p.erro]];
@@ -5846,6 +5846,37 @@ function parAdrenalina(m,d) {
   const str = x => x.toLocaleString("pt-BR",{maximumFractionDigits:5});
   return { dose:str(ml*m.conc), volume:str(ml) };
 }
+/* Volume que a seringa oral mede: o maior passo (0,1, 0,05 ou 0,01 mL) que não tira mais de 5% da dose. Nunca passa do valor calculado. */
+function volumeOral(v) {
+  for(const n of [10,20,100]){const x=Math.floor(v*n+1e-9)/n;if(x>=v*0.95-1e-9)return x;}
+  return v;
+}
+/* Volumes mínimo e máximo por via oral. O mínimo sobe para a próxima marca, também sem mudar mais de 5%. */
+function faixaOral(a,b) {
+  const hi=volumeOral(b);
+  if(a===b)return [hi,hi];
+  for(const n of [10,20,100]){const x=Math.ceil(a*n-1e-9)/n;if(x<=a*1.05+1e-9&&x<=hi)return [x,hi];}
+  return [hi,hi];
+}
+const liquidoOral=m=>m.via==="VO"&&m.nome!=="Levetiracetam"&&m.precisa&&!!m.conc&&!m.mg&&!m.gotas&&!m.passoMg&&!m.ajusteInicio&&!m.medirAlvo&&!m.medirLimite;
+/* Só na exibição: tira casas decimais que ninguém mede (4,6667 mL, 233,3333 mg). O cálculo interno não muda.
+   Arredonda para baixo; o mínimo de uma faixa e o volume final de diluição, para cima.
+   Vazão (mL/h), concentração, dose por kg e valores abaixo de 0,1 ficam como estão. */
+function enxugarNumeros(t) {
+  const N="\\d+(?:\\.\\d{3})*(?:,\\d+)?",un="(?:mL|mg|mcg|unidades(?:\\s+internacionais|(?!\\s+internacionais)))(?![\\wÀ-ú])(?!\\s*\\/)(?!\\s+de\\s+[\\wÀ-ú]+\\/)";
+  const ler=x=>Number(x.replace(/\./g,"").replace(",","."));
+  const corta=(x,u,cima)=>{
+    if((x.split(",")[1]||"").length<3)return x;
+    const v=ler(x);if(v<0.1)return x;
+    const k=/ml/i.test(u)?(v<1&&Math.abs((cima?Math.ceil(v*100-1e-9):Math.floor(v*100+1e-9))/100-v)>v*0.01?1000:100):v>=100?1:v>=10?10:v>=1?100:1000;   // nunca muda o número em mais de 1%
+    return ((cima?Math.ceil(v*k-1e-9):Math.floor(v*k+1e-9))/k).toLocaleString("pt-BR",{maximumFractionDigits:3,useGrouping:x.includes(".")});
+  };
+  return String(t).replace(new RegExp("(?<![\\d.,])("+N+")(\\s*–\\s*)("+N+")(\\s*)("+un+")(\\s*finais)?","gi"),(_,a,traco,b,e,u,f)=>{
+    let x=corta(a,u,true),y=corta(b,u,!!f);
+    if(ler(x)>ler(y))x=corta(a,u,false);
+    return (x===y?y:x+traco+y)+e+u+(f||"");
+  }).replace(new RegExp("(?<![\\d.,–]|–\\s)("+N+")(\\s*)("+un+")(\\s*finais)?","gi"),(_,x,e,u,f)=>corta(x,u,!!f)+e+u+(f||""));
+}
 /* Devolve { linhas: [[rótulo, valor]], teto, piso } */
 function preparoAdenosina(m,w,i) {
   const d=faixaDose(m,w,i).a, diluir=d<0.6-1e-10;
@@ -6007,6 +6038,10 @@ function calcular(m, w, i) {
     linhas[0][1]=intervaloExato(f.a,f.b)+" "+un;
     linhas[1][1]=m.cef&&m.fr?(f.a===m.fr?"Frasco IM inteiro, reconstituir com "+(m.fr===1000?"3,5":"2")+" mL de lidocaína 1%":"≈ "+fmtPeso(f.a/m.conc)+" mL · tabela de dose parcial"):intervaloExato(f.a/m.conc,f.b/m.conc)+" mL"+(m.volSuf||"");
   }
+  if(liquidoOral(m)){
+    const [lo,hi]=faixaOral(f.a/m.conc,f.b/m.conc);
+    linhas[1][1]=intervaloExato(lo,hi)+" mL"+(m.volSuf||"");
+  }
   if(m.nome==="Levetiracetam"&&w&&i!=null){
     const x=inicioLevetiracetam(w,i);
     linhas[1][0]="Volume teórico";
@@ -6032,6 +6067,10 @@ function calcular(m, w, i) {
     }
     const nomeDose=(k)=>m.indAtb?indicacaoAtb(m,i,k,f):f.a===f.b?"Preparo IV":"IV · "+(k?"maior dose":"menor dose");
     [f.a,...(f.a===f.b?[]:[f.b])].forEach((d,k)=>linhas.push([nomeDose(k),valorDose(d)+" "+un+", "+preparoAtbPed(m,d,i,"IV")]));
+  }
+  if(m.ondaPed) {
+    linhas.push(["IV","Diluir em 25 mL de SF 0,9% e infundir em 20 min"]);
+    if(i>=12&&i<156&&f.b/m.conc<=triagemVolumeIM(i)+1e-9)linhas.push(["IM","Sem diluição, 1 a 12 anos"]);
   }
   if(m.dipIV) {
     linhas[1][1]+=" da ampola de 500 mg/mL";
@@ -7370,7 +7409,7 @@ function linhasPSped(m, w, i) {
   const lactente=conferirLactente(m,w,i);
   if(lactente&&!lactente.ok)return [];
   const linhas=linhasCatalogoPed(m,w,i);
-  if(!m.cadInfantil)return linhas.map(t=>sinalizarMedida(m,t));
+  if(!m.cadInfantil)return linhas.map(t=>enxugarNumeros(sinalizarMedida(m,t)));   // o aviso de graduação olha o volume exato
   if(motivoCad(w,i)||linhas.length!==2)return [];
   const aviso=cadPed.etapa==="inicio"?"INÍCIO APÓS 1–2 H DE FLUIDOS E K ≥ 3,5 MMOL/L":"INFUSÃO EM CURSO";
   return [linhas[cadPed.dose==="padrao"?1:0]+" · "+aviso+". PAUSAR SE K < 3,0 MMOL/L DURANTE O TRATAMENTO."];
@@ -7410,6 +7449,7 @@ function linhasCatalogoPed(m, w, i) {
     return vias.map(v=>("Amiodarona na PCR, 1ª dose "+valorDose(d)+" mg ("+valorDose(d/50)+" mL da ampola de 50 mg/mL) "+v+" em bólus. Reavaliar. Até 2 repetições de "+repeticaoPCR(d)+". Conferir preparo local antes do uso").toLocaleUpperCase("pt-BR"));
   }
   if (m.soIM && (i < m.soIM || w < 9)) vias = vias.filter(v => v === "IM");
+  if (m.ondaPed && (i < 12 || i >= 156)) vias = vias.filter(v => v !== "IM");   // o ensaio da via IM incluiu de 1 a 12 anos
   if (m.fn || m.faixas || m.min == null) {
     const ls = calcular(m, w, i).linhas, d = ls.filter(l => l[0] === "Dose")[0], fq = ls.filter(l => l[0] === "Frequência")[0], freq = fq ? fq[1] : m.freq;
     if (d && /não usar/.test(d[1])) return [];
@@ -7434,6 +7474,7 @@ function linhasCatalogoPed(m, w, i) {
           const lo=Math.ceil(f.a/m.passoMg-1e-9)*m.passoMg,hi=Math.floor(f.b/m.passoMg+1e-9)*m.passoMg;
           doses=lo>hi?[]:lo===hi?[lo]:[lo,hi];
         }
+        if(liquidoOral(m))doses=[...new Set(faixaOral(f.a/m.conc,f.b/m.conc))].map(x=>x*m.conc);   // mg do volume que se mede
         if(v==="IM"&&m.triagemIM&&mv.conc)doses=doses.filter(d=>d/mv.conc<=triagemVolumeIM(i)+1e-9);
         if (m.fr) doses = doses.filter(d => d <= m.fr * 1.0001);   // a dose tem de caber no frasco escolhido
         dosesIV = doses;
@@ -7450,6 +7491,7 @@ function linhasCatalogoPed(m, w, i) {
           if(emb)detalhe+=" · "+emb;
         }
         if(m.dexCrupe) detalhe=" — crupe grave"+(v==="IV"?", em pelo menos 1 min":", conferir volume por local de aplicação");
+        if(m.ondaPed)detalhe=v==="IM"?" — IM profunda, sem diluir":" — diluir em 25 mL de SF 0,9% e infundir em 20 min";
         if(m.bromIV)detalhe=v==="IM"?" — IM profunda, sem diluir":" — completar com SF 0,9% até 20 mL e infundir em 5 min";
         if(m.dipIV) detalhe=v==="IM"?" — sem diluição":" — completar com SF 0,9% até "+valorDose(dosesIV[k]/50)+" mL finais (50 mg/mL), IV lenta, máximo de 500 mg/min, monitorar PA";
         if(m.mgAsma) detalhe=" — antes da infusão completar com SF 0,9% até "+valorDose(f.a/40)+" mL finais";
@@ -8955,6 +8997,7 @@ const PROBLEMAS_PED = [
   ["vomito vomitos nausea nauseas enjoo", ["Ondansetrona injetável", "Ondansetrona oral", "Bromoprida oral", "Bromoprida injetável", "Metoclopramida injetável", "Dimenidrinato gotas", "Dimenidrinato injetável (DL)", "Domperidona"]],
   ["tosse catarro mucolitico expectorante", ["Acetilcisteína", "Acebrofilina", "Ambroxol"]],
   ["diarreia gastroenterite", ["Soro de reidratação oral — Plano A (domicílio)", "Soro de reidratação oral — Plano B", "Plano C — desidratação grave", "Zinco", "Saccharomyces boulardii", "Racecadotrila"]],
+  ["gastroenterite", ["Ondansetrona injetável", "Ondansetrona oral"]],
   ["desidratacao", ["Soro de reidratação oral — Plano B", "Plano C — desidratação grave", "Soro de reidratação oral — Plano A (domicílio)"]],
   ["constipacao intestino preso", ["Lactulose", "Macrogol 3350"]],
   ["verme vermes verminose parasitose oxiuros ascaris", ["Albendazol", "Mebendazol", "Nitazoxanida", "Ivermectina"]],
@@ -9007,6 +9050,7 @@ function abrirPrimeiro(q, planos, modo = modoApp) {
     itens.filter(x => t.split(" ").filter(p => LIGACAO.indexOf(p) < 0).every(p => inicio(x.m.nome, p) || sin(p).some(y => inicio(x.m.nome, y))))[0] || planos[0];
 }
 const problemasPed = nome => PROBLEMAS_PED.filter(p => p[1].indexOf(nome) >= 0).map(p => p[0]).join(" ");
+Object.assign(APELIDOS, { erisipela: ["celulite"], faringite: ["amigdalite"], tpsv: ["supraventricular"], tsv: ["supraventricular"], toradol: ["cetorolaco"] });
 Object.assign(APELIDOS, { peg: ["macrogol"], iot: ["intubacao"], hnf: ["heparina"], gripe: ["gripal"], influenza: ["gripal"] });
 Object.assign(APELIDOS, { hda: ["hemorragia digestiva"], corrimento: ["vaginose", "tricomoniase", "candidiase vulvovaginal"], gastrite: ["dispepsia"] });
 /* "fibrilação atrial" soma os itens que citam FA aos que escrevem por extenso; "fibrilação" sozinha não ganha sinônimo (traria verapamil em "fibrilação ventricular"). */
@@ -10318,7 +10362,7 @@ function resumoDose(m0, w, i, pesoOk) {
   if (m.enox) return {txt:"Conferir indicação, idade e ClCr"};
   if (pesoOk && w >= (ped ? 3 : 30) && (ped || precisaPeso(m))) {
     const ls = calcular(m, w, i).linhas, d = ls.filter(l => l[0] === "Dose")[0];
-    if (d && d[1]) return { txt: d[1] };
+    if (d && d[1]) return { txt: ped ? enxugarNumeros(d[1]) : d[1] };
     const p = ls.filter(l => l[0] !== "Volume" && l[0] !== "Unidades" && l[0] !== "Gotas")[0];
     if (p && p[1]) return { txt: p[0] + ": " + p[1] };
   }
@@ -11182,6 +11226,8 @@ const FONTES_CLINICAS = {
   "q27koide:6": ["Kóide D · xarope, bula profissional com padrão de 18/12/2025 · p. 6","https://bulas.momentafarma.com.br/storage/media/1885/avgAP6rtp0HrxYrcMA6Xp8iPcb2iuXLyyo1DKU1E.pdf#page=6"],
   "urtig:38": ["Diretriz internacional de urticária · 2026 · p. 38","https://www.allergologie.at/fileadmin/user_upload/dokumente/Urticariaguidelines2026.pdf#page=38"],
   "urtig:40": ["Diretriz internacional de urticária · 2026 · p. 40","https://www.allergologie.at/fileadmin/user_upload/dokumente/Urticariaguidelines2026.pdf#page=40"],
+  "ondnch:6": ["Nationwide Children's Hospital · gastroenterite aguda na emergência, dose de ondansetrona, 2024 · pp. 6 e 10","https://www.nationwidechildrens.org/-/media/nch/for-medical-professionals/clinical-pathways/ed-acute-gastroenteritis-clinical-pathway.pdf#page=6"],
+  "ondjped:3": ["J Pediatr (Rio J) 2018 · bromoprida, metoclopramida ou ondansetrona IM na emergência pediátrica · p. 3","https://www.jped.com.br/en-download-pdf-S2255553617300915"],
   "ondanset:9-10": ["Nausedron · bula profissional Cristália (cópia) · pp. 9–10","https://uploads.consultaremedios.com.br/drug_leaflet/pro/Bula-Nausedron-Injetavel-Profissional-Consulta-Remedios.pdf#page=9"],
   "ses25:227": ["SES-DF · Manual de injetáveis 2025 · p. 227","https://www.saude.df.gov.br/documents/37101/0/Formatacao_Manual_Injetaveis_FINAL_ABRIL2025-07-05-25.pdf/cfce3f0e-a8c0-88e8-e71f-9ded9e052835?t=1746619798361#page=227"],
   "ondbr": ["Ministério da Saúde · Manejo do paciente com diarreia · p. 1","https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/d/dtha/publicacoes/manejo-do-paciente-com-diarreia-cartaz#page=1"],
@@ -12649,7 +12695,7 @@ const REVISAO_DA_DOSE = {
   "Cetirizina": ["P046","Prevalece Zyrtec em solução, 2,5 mg a cada 12 h aos 2–5 anos, sobre a tabela de rinite que cita 2 mg.",["zyrn:5-6","cetx:5","rhino:44"]],
   "Prometazina": ["P047","A bula brasileira da ampola de 25 mg/mL é de uso adulto, via IM profunda. Há contraindicação expressa abaixo de 2 anos.",["fener:2-7","sup047"]],
   "Dexclorfeniramina + betametasona": ["P048","As bulas dos dois xaropes concordam nas doses e tetos. Aos 6 anos há superposição. A tomada de 2,5 mL três vezes ao dia cabe nas duas faixas. A diretriz de urticária recomenda restringir fortemente o corticoide de resgate em crianças. Não há curso fixo para a associação nem indicação de cinco dias por rotina.",["avCele","celestb:6-7","q27koide:6","urtig:34","urtig:38","urtig:40","microdose1:4"]],
-  "Ondansetrona injetável": ["P049","Na prevenção antes de quimioterapia, 0,15 mg/kg IV até 8 mg a partir de 6 meses. Em pós-operatório são 0,1 mg/kg até 4 mg.",["ondanset:9-10","ses25:227"]],
+  "Ondansetrona injetável": ["P049","Na gastroenterite, uso fora de bula em dose única de 0,15 mg/kg até 8 mg. IV conforme o Nationwide Children's e IM conforme ensaio brasileiro de 1 a 12 anos. MS e SBP descrevem a via oral. Na prevenção antes de quimioterapia, 0,15 mg/kg IV até 8 mg a partir de 6 meses. Em pós-operatório são 0,1 mg/kg até 4 mg.",["ondnch:6","ondjped:3","ondbr","sbpdi","ondanset:9-10","ses25:227"]],
   "Ondansetrona oral": ["P050","O Plano B do MS usa dose única. O esquema por peso canadense e o estudo de múltiplas doses após a alta têm contextos diferentes.",["ondbr","ondrv:2-8","ondcps","ondoro","xondog","sm199:7-9"]],
   "Bromoprida oral": ["P051","Solução de 1 mg/mL e gotas de 4 mg/mL com 24 gotas/mL. Divisão da dose diária por três e limite conservador de 10 mg por tomada.",["bromsol:18-21","bromka:5","sm120:13-21"]],
   "Bromoprida injetável": ["P052","Faixa de 0,5–1 mg/kg ao dia. Divisão em três segue a forma oral. IM profunda sem diluir e IV com diluição obrigatória.",["bromide:4-5","bromsol:21","ses25:86","imcor2:5","imcor:4","imrch","sm120:13-21"]],
@@ -13299,12 +13345,13 @@ function cartao(m0, w, i, pesoOk) {
   if (!limite && !aguardaAlvo && !(ped&&m.somenteReferencia&&!m.tabelaConferencia) && !m.enox && !m.conferenciaIV && !m.conferenciaAtb && !m.cadInfantil && !m.cargaPendente && pesoOk && (modoApp === "ped" || precisaPeso(m))) {
     const res = calcular(m, w, i);
     const box = el("div", compararAlvos ? "res compararAlvos" : "res");
+    const temGotas = res.linhas.some(l => l[0] === "Gotas");   // frasco de gotas: o que se conta é a gota, não o mL
     const temVol = res.linhas.some(l => l[0].startsWith("Volume") || l[0] === "Unidades");
     res.linhas.forEach((l, k) => {
-      const principal = !compararAlvos&&(l[0].startsWith("Volume") || l[0] === "Unidades" || (k === 0 && !temVol));
+      const principal = !compararAlvos&&(temGotas ? l[0] === "Gotas" : l[0].startsWith("Volume") || l[0] === "Unidades" || (k === 0 && !temVol));
       const ln = el("div", "line" + (principal ? " big" : ""));
       ln.appendChild(el("span", "k", l[0]));
-      ln.appendChild(el("span", "v", l[1]));
+      ln.appendChild(el("span", "v", ped ? enxugarNumeros(l[1]) : l[1]));
       box.appendChild(ln);
     });
     card.appendChild(box);
@@ -13317,10 +13364,10 @@ function cartao(m0, w, i, pesoOk) {
     if (res.teto) card.appendChild(el("span", "tag warn", "Dose máxima atingida"));
     if (res.piso) card.appendChild(el("span", "tag warn", "Dose mínima aplicada"));
   }
-  if(ped&&!limite&&pesoOk&&m.triagemIM&&viasDose(m).includes("IM")) {
+  if(ped&&!limite&&pesoOk&&m.triagemIM&&viasDose(m).includes("IM")&&!(m.ondaPed&&(i<12||i>=156))) {
     const x=m.doseVia?dadosVia(m,"IM",w):m;
     const f=faixaDose(x,w,i), corte=triagemVolumeIM(i);
-    if(x.conc&&f.b/x.conc>corte+1e-9)card.appendChild(el("div","alert warn","Via IM · "+intervaloExato(f.a/x.conc,f.b/x.conc)+" mL no total. Para volumes acima de "+valorDose(corte)+" mL, sem linha IM automática neste cartão. Conferir músculo, idade, via e volume por local."));
+    if(x.conc&&f.b/x.conc>corte+1e-9)card.appendChild(el("div","alert warn","Via IM · "+enxugarNumeros(intervaloExato(f.a/x.conc,f.b/x.conc)+" mL")+" no total. Para volumes acima de "+valorDose(corte)+" mL, sem linha IM automática neste cartão. Conferir músculo, idade, via e volume por local."));
   }
   if(ped&&!limite&&pesoOk&&m.cadInfantil&&!alertaAlergia(m))card.appendChild(blocoCadPed(m,w,i));
   const lactente=ped&&!limite&&pesoOk&&conferirLactente(m,w,i);
@@ -13921,6 +13968,11 @@ async function copiarDe(t,botao) {
     if(sucesso&&painel&&modoApp==="ficha"&&texto===textoFicha()){
       for (const o of ficha.planos) o.revisado=true;
     }
+    if(sucesso&&painel){
+      const caixas=caixasTexto().map(c=>c.value);
+      (conjunto?caixas:[texto]).forEach(x=>copiado.partes.add(x));
+      if(caixas.every(x=>!x.trim()||copiado.partes.has(x)))copiado[tipoPainel()]=trabalhoAberto(tipoPainel());
+    }
     botao.textContent=sucesso?"Copiado ✓":"Copie manualmente";
     if(!sucesso){t.focus();t.select();}
   }
@@ -13959,9 +14011,30 @@ $("tema").onclick = () => {
 };
 pintarTema();
 
-/* Novo paciente: limpa tudo o que é do atendimento (peso, idade, busca, receita, ficha e escolhas), mantendo modo, grupo e tema. */
+/* Atualizar ou fechar a página apaga o atendimento, que não é gravado. O navegador pergunta antes,
+   exceto quando não há nada ou quando a Ficha e todas as partes da receita já foram copiadas como estão. */
+const copiado={partes:new Set()};
+function trabalhoAberto(tipo){
+  const g=painelGuardado[tipo], textos=x=>(x||[]).map(p=>p.texto).filter(t=>t.trim()), manual=textos(g?.manual);
+  if(tipo==="ficha"){
+    const t=[textoFicha(),ficha.cd||"",...manual];   // a linha bloqueada sai do texto, mas continua na Ficha
+    return t.some(x=>x.trim())?JSON.stringify(t):"";
+  }
+  const itens=Object.keys(selecionados);
+  return itens.length||manual.length?JSON.stringify([itens,textos(g?.geradas),manual,$("peso").value,$("idade").value,$("idadeUn").value]):"";
+}
+function perdeAoSair(){
+  guardarPainel();
+  return transferenciaPreenchida()||["ficha","rx"].some(k=>{const t=trabalhoAberto(k);return !!t&&t!==copiado[k];});
+}
+window.addEventListener("beforeunload",ev=>{
+  if(!perdeAoSair())return;
+  ev.preventDefault();ev.returnValue="";
+});
 const temEdicaoPainel = ()=>Object.values(painelGuardado).some(g=>g.manual?.some(p=>p.texto.trim()));
+/* Novo paciente: limpa tudo o que é do atendimento (peso, idade, busca, receita, ficha e escolhas), mantendo modo, grupo e tema. */
 function limparPaciente() {
+  copiado.partes.clear(); delete copiado.ficha; delete copiado.rx;
   origemRenal=null;
   frascosConfirmados.clear();
   bombaAtual=null;

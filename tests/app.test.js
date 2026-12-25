@@ -1873,7 +1873,7 @@ async function testeLote1(browser) {
   checa("Dimorf em crianças sem automação em ambas as concentrações", !r.morf.length && !r.morf1.length, JSON.stringify([r.morf,r.morf1]));
   checa("midazolam a 5 mg/mL permite IM e IN a 0,2 mg/kg e IV a 0,1 mg/kg. A 1 mg/mL apenas IV", r.mida.filter(l => / I[MN],/.test(l)).length === 2 && r.mida.filter(l => / I[MN],/.test(l)).every(l => /^MIDAZOLAM 4 MG \(0,8 ML/.test(l)) && r.mida.length===3&&r.mida.some(l=>/^MIDAZOLAM 2 MG \(0,4 ML .* IV,/.test(l))&&r.mida1.length===1&&/^MIDAZOLAM 2 MG \(2 ML .* IV,/.test(r.mida1[0]), r.mida.join(" | "));
   checa("paracetamol usa o gotejador do produto, sem equivalência fixa de 15 gotas/mL", r.gotas.length === 1 && /^PARACETAMOL 4 GOTAS DA SOLUÇÃO DE 200 MG\/ML COM 14–16 GOTAS\/ML/.test(r.gotas[0]) && 4/14*200<=r.gotasMax, r.gotas.join(" | "));
-  checa("prednisona em comprimido e prednisolona em solução saem com o nome certo", /^PREDNISONA 20 MG \(1 COMPRIMIDO\) VO/.test(r.pred[0]) && /^PREDNISOLONA 14 MG \(4,6667 ML DA SOLUÇÃO DE 3 MG\/ML\) VO/.test(r.pred[1]), r.pred.join(" | "));
+  checa("prednisona em comprimido e prednisolona em solução saem com o nome certo", /^PREDNISONA 20 MG \(1 COMPRIMIDO\) VO/.test(r.pred[0]) && /^PREDNISOLONA 14,1 MG \(4,7 ML DA SOLUÇÃO DE 3 MG\/ML\) VO/.test(r.pred[1]), r.pred.join(" | "));
   checa("ipratrópio spray aos 6 anos, com espaçador e intervalo. Sem spray aos 3 anos", !r.ipra.length && /^IPRATRÓPIO 4 JATOS DE 20 MCG COM ESPAÇADOR, UM POR VEZ INALATÓRIA, ATÉ 3X, A CADA 20–30 MIN, JUNTO DO Β2$/.test(r.ipra6[0]), r.ipra6.join(" | "));
   checa("peso fora da faixa pediátrica não gera linha", r.fora === 0);
   checa("sulfato de magnésio 14 kg: 700 mg = 7 mL a 10%", r.mg14.length === 1 && r.mg14[0] === "SULFATO DE MAGNÉSIO 700 MG (7 ML DA SOLUÇÃO DE 100 MG/ML) IV, DOSE ÚNICA IV EM 20 MIN, COM CONTROLE DA PRESSÃO ARTERIAL — ANTES DA INFUSÃO COMPLETAR COM SF 0,9% ATÉ 17,5 ML FINAIS", r.mg14.join(" | "));
@@ -2257,6 +2257,8 @@ async function testeLote3(browser) {
   const pt = plano(textosEsp, "", {}), pv = plano(textos, "", {});
   const difT = Object.keys(pt).filter(k => pt[k] !== pv[k]).map(k => k + ": esperado «" + pt[k].slice(0, 80) + "», veio «" + String(pv[k]).slice(0, 80) + "»").concat(Object.keys(pv).filter(k => !(k in pt)).map(k => k + ": a mais"));
   checa("lote 3: indicação, cuidados, fonte, não verificado, nomes comerciais e regra do cartão batem com tests/lote3-textos.json", difT.length === 0 && Object.keys(pt).length > 300, difT.length + " diferença(s) em " + Object.keys(pt).length + ": " + difT.slice(0, 4).join(" || "));
+  // A conta refeita compara o cálculo interno. O arredondamento da exibição tem teste próprio (testeQuatroAjustes).
+  await page.evaluate(()=>{window.enxugarOriginal=enxugarNumeros;enxugarNumeros=t=>t;});
   const r = await page.evaluate(L => {
     const sai = {};
     const adu = n => ADULTO.filter(x => x.nome === n)[0], ped = n => MEDS.filter(x => x.nome === n)[0];
@@ -2470,6 +2472,7 @@ async function testeLote3(browser) {
     SEL.forEach(k => delete selecionados[k]);
     return sai;
   }, LOTE3);
+  await page.evaluate(()=>{enxugarNumeros=window.enxugarOriginal;});
   checa("lote 3: os 25 itens de adulto e os 17 de Pediatria existem, uma vez cada", r.faltam.length === 0, r.faltam.join(", "));
   if (r.faltam.length) { await page.close(); return; }
   checa("lote 3: sem nome comercial só os vendidos como genérico ou solução hospitalar e os dois sem produto registrado (nimodipino, pralidoxima)", r.semMarca === "Nimodipino; Pralidoxima; Azul de metileno; Digoxina; ped: Gluconato de cálcio 10%; ped: Bicarbonato de sódio 8,4%; ped: Carvão ativado", r.semMarca);
@@ -3341,11 +3344,11 @@ const LOTE6_EXATO = [
   ["Cefaclor",0,3,0,"Apresentação: Fora da faixa deste esquema.","","Cefaclor 250 mg/5 mL, suspensão oral","[apresentação fora da faixa deste esquema ou somente para referência]"],
   ["Cefaclor",0,3,1,"Dose: 20 – 40 mg | Volume: 0,4 – 0,8 mL | Frequência: 8/8 h | Total/dia: 60 – 120 mg","CEFACLOR 20 MG (0,4 ML DA SOLUÇÃO DE 50 MG/ML) VO, 8/8 H || CEFACLOR 40 MG (0,8 ML DA SOLUÇÃO DE 50 MG/ML) VO, 8/8 H","Cefaclor 250 mg/5 mL, suspensão oral — 24 mL no total","Dar 0,8 mL por via oral de 8 em 8 horas, 1 hora antes ou 2 horas depois das refeições, por 10 dias."],
   ["Cefaclor",0,12,24,"Dose: 80 – 160 mg | Volume: 1,6 – 3,2 mL | Frequência: 8/8 h | Total/dia: 240 – 480 mg","CEFACLOR 80 MG (1,6 ML DA SOLUÇÃO DE 50 MG/ML) VO, 8/8 H || CEFACLOR 160 MG (3,2 ML DA SOLUÇÃO DE 50 MG/ML) VO, 8/8 H","Cefaclor 250 mg/5 mL, suspensão oral — 96 mL no total","Dar 3,2 mL por via oral de 8 em 8 horas, 1 hora antes ou 2 horas depois das refeições, por 10 dias."],
-  ["Cefaclor",0,25,96,"Dose: 166,6667 – 333,3333 mg | Volume: 3,3333 – 6,6667 mL | Frequência: 8/8 h | Total/dia: 500 – 1.000 mg","CEFACLOR 166,6667 MG (3,3333 ML DA SOLUÇÃO DE 50 MG/ML) VO, 8/8 H || CEFACLOR 333,3333 MG (6,6667 ML DA SOLUÇÃO DE 50 MG/ML) VO, 8/8 H","Cefaclor 250 mg/5 mL, suspensão oral — 198 mL no total","Dar 6,6 mL por via oral de 8 em 8 horas, 1 hora antes ou 2 horas depois das refeições, por 10 dias."],
-  ["Cefaclor",0,60,180,"Dose: 333,3333 mg | Volume: 6,6667 mL | Frequência: 8/8 h | Total/dia: 1.000 mg","CEFACLOR 333,3333 MG (6,6667 ML DA SOLUÇÃO DE 50 MG/ML) VO, 8/8 H","Cefaclor 250 mg/5 mL, suspensão oral — 198 mL no total","Dar 6,6 mL por via oral de 8 em 8 horas, 1 hora antes ou 2 horas depois das refeições, por 10 dias."],
+  ["Cefaclor",0,25,96,"Dose: 166,6667 – 333,3333 mg | Volume: 3,4 – 6,6 mL | Frequência: 8/8 h | Total/dia: 500 – 1.000 mg","CEFACLOR 170 MG (3,4 ML DA SOLUÇÃO DE 50 MG/ML) VO, 8/8 H || CEFACLOR 330 MG (6,6 ML DA SOLUÇÃO DE 50 MG/ML) VO, 8/8 H","Cefaclor 250 mg/5 mL, suspensão oral — 198 mL no total","Dar 6,6 mL por via oral de 8 em 8 horas, 1 hora antes ou 2 horas depois das refeições, por 10 dias."],
+  ["Cefaclor",0,60,180,"Dose: 333,3333 mg | Volume: 6,6 mL | Frequência: 8/8 h | Total/dia: 1.000 mg","CEFACLOR 330 MG (6,6 ML DA SOLUÇÃO DE 50 MG/ML) VO, 8/8 H","Cefaclor 250 mg/5 mL, suspensão oral — 198 mL no total","Dar 6,6 mL por via oral de 8 em 8 horas, 1 hora antes ou 2 horas depois das refeições, por 10 dias."],
   ["Cefaclor",0,12,null,"Idade: Informe a idade para calcular.","","Cefaclor 250 mg/5 mL, suspensão oral","[informe a idade para conferir o esquema]"],
   ["Cefaclor",1,12,24,"Dose: 120 – 240 mg | Volume: 1,6 – 3,2 mL | Frequência: 12/12 h | Total/dia: 240 – 480 mg","CEFACLOR 120 MG (1,6 ML DA SOLUÇÃO DE 75 MG/ML) VO, 12/12 H || CEFACLOR 240 MG (3,2 ML DA SOLUÇÃO DE 75 MG/ML) VO, 12/12 H","Cefaclor 375 mg/5 mL, suspensão oral — 64 mL no total","Dar 3,2 mL por via oral de 12 em 12 horas, 1 hora antes ou 2 horas depois das refeições, por 10 dias."],
-  ["Cefaclor",1,60,180,"Dose: 500 mg | Volume: 6,6667 mL | Frequência: 12/12 h | Total/dia: 1.000 mg","CEFACLOR 500 MG (6,6667 ML DA SOLUÇÃO DE 75 MG/ML) VO, 12/12 H","Cefaclor 375 mg/5 mL, suspensão oral — 132 mL no total","Dar 6,6 mL por via oral de 12 em 12 horas, 1 hora antes ou 2 horas depois das refeições, por 10 dias."],
+  ["Cefaclor",1,60,180,"Dose: 500 mg | Volume: 6,6 mL | Frequência: 12/12 h | Total/dia: 1.000 mg","CEFACLOR 495 MG (6,6 ML DA SOLUÇÃO DE 75 MG/ML) VO, 12/12 H","Cefaclor 375 mg/5 mL, suspensão oral — 132 mL no total","Dar 6,6 mL por via oral de 12 em 12 horas, 1 hora antes ou 2 horas depois das refeições, por 10 dias."],
   ["Doxiciclina — febre maculosa",0,10,24,"Dose: 22 mg (2,2 mg/kg) | Frequência: 12/12 h | Preparo · POP Campinas: Somente comprimido solúvel de 100 mg em 10 mL de água, concentração de 10 mg/mL. Uso fora da bula. Não usar esse volume com outra diluição. | Volume calculado: 2,2 mL. Conferir graduação da seringa antes de administrar. | Duração: Em geral 7 dias. Manter até pelo menos 3 dias após o fim da febre, com melhora clínica.","DOXICICLINA 22 MG (2,2 MG/KG) VO, 12/12 H","Doxiciclina 100 mg, comprimido solúvel","Usar apenas comprimido SOLÚVEL. Para cada tomada, dissolver 1 comprimido solúvel de 100 mg em 10 mL de água filtrada (10 mg/mL, preparo de Campinas). Misturar bem e dar imediatamente 2,2 mL (22 mg) com seringa oral por via oral, a cada 12 horas, em geral por 7 dias. Manter por pelo menos 3 dias após o fim da febre e reavaliar com o médico. Descartar o restante. Preparar novamente a cada dose."],
   ["Doxiciclina — febre maculosa",0,44.9,130,"Dose: 98,78 mg (2,2 mg/kg) | Frequência: 12/12 h | Preparo · POP Campinas: Somente comprimido solúvel de 100 mg em 10 mL de água, concentração de 10 mg/mL. Uso fora da bula. Não usar esse volume com outra diluição. | Volume calculado: 9,878 mL. Conferir graduação da seringa antes de administrar. | Duração: Em geral 7 dias. Manter até pelo menos 3 dias após o fim da febre, com melhora clínica.","DOXICICLINA 98,78 MG (2,2 MG/KG) VO, 12/12 H","Doxiciclina 100 mg, comprimido solúvel","Usar apenas comprimido SOLÚVEL. Para cada tomada, dissolver 1 comprimido solúvel de 100 mg em 10 mL de água filtrada (10 mg/mL, preparo de Campinas). Misturar bem e dar imediatamente 9,9 mL (99 mg) com seringa oral por via oral, a cada 12 horas, em geral por 7 dias. Manter por pelo menos 3 dias após o fim da febre e reavaliar com o médico. Descartar o restante. Preparar novamente a cada dose."],
   ["Doxiciclina — febre maculosa",0,45,130,"Dose: 100 mg (1 comprimido, peso ≥ 45 kg) | Frequência: 12/12 h | Duração: Em geral 7 dias. Manter até pelo menos 3 dias após o fim da febre, com melhora clínica.","DOXICICLINA 100 MG (1 COMPRIMIDO, PESO ≥ 45 KG) VO, 12/12 H","Doxiciclina 100 mg, comprimido solúvel","Tomar 1 comprimido (100 mg) por via oral, a cada 12 horas, em geral por 7 dias. Manter por pelo menos 3 dias após o fim da febre e reavaliar com o médico."],
@@ -3559,6 +3562,8 @@ async function testeLote6(browser) {
   compara("lote6-esperado.json", await page.evaluate(fotoLote2, LOTE6), 300, "lote 6: classe, via, idade mínima, apresentações, doses, linhas de conduta e receitas dos 15 itens batem com o conteúdo revisado");
   compara("lote6-textos.json", await page.evaluate(fotoTextosLote3, LOTE6), 120, "lote 6: cuidados, fonte, não verificado, nomes comerciais e regra de dose batem com o conteúdo revisado");
 
+  // A conta refeita compara o cálculo interno. O arredondamento da exibição tem teste próprio (testeQuatroAjustes).
+  await page.evaluate(()=>{window.enxugarOriginal=enxugarNumeros;enxugarNumeros=t=>t;});
   const r = await page.evaluate(arg => {
     const L = arg.L, sai = {};
     const ped = n => MEDS.filter(x => x.nome === n)[0];
@@ -3765,6 +3770,7 @@ async function testeLote6(browser) {
     ORAIS.forEach(k => delete selecionados[k]);
     return sai;
   }, { L: LOTE6, EXATO: LOTE6_EXATO, FIXO: LOTE6_FIXO, OBS: LOTE6_OBS, TAB: LOTE6_TAB, DEGRAUS: LOTE6_DEGRAUS, MADU: LOTE6_MARCAS_ADULTO });
+  await page.evaluate(()=>{enxugarNumeros=window.enxugarOriginal;});
   checa("lote 6: " + LOTE6_EXATO.length + " cenários de regressão (cartão, linha da conduta, título e texto da receita; idade mínima, tetos e casos sem idade)", r.exato.length === 0 && r.nExato === 84, r.nExato + " linhas; " + r.exato.slice(0, 4).join(" || "));
   checa("lote 6: classe, via, apresentação, avisos, nomes comerciais, idade mínima, título da receita, frases dos cuidados e fonte iguais às listas escritas à mão; marcas do adulto sem registro inativo", r.fixo.length === 0, r.fixo.slice(0, 6).join(" || "));
   checa("lote 6: dose, volume, frequência, linha da conduta, total do dia, volume final, velocidade e intervalo alternativo conferem com a conta refeita no teste pela tabela escrita à mão, de 3 a 150 kg e nas idades dos degraus (doxiciclina e rifampicina incluídas)", r.conta.length === 0 && r.nConta === 78753, r.nConta + " contas, " + r.conta.length + " erradas: " + r.conta.slice(0, 5).join(" || "));
@@ -3783,8 +3789,8 @@ async function testeLote6(browser) {
   await page.click("#modoPed"); await page.fill("#peso", "20"); await page.selectOption("#idadeUn", "a"); await page.fill("#idade", "6");
   await page.fill("#busca", "kefadim"); await page.waitForTimeout(250);
   let c = await item(page, /^Ceftazidima/);
-  const L1 = "CEFTAZIDIMA 666,6667 MG (7,4074 ML DA SOLUÇÃO DE 90 MG/ML) IV, 8/8 H — COMPLETAR COM SF 0,9% ATÉ 33,3333 ML FINAIS (20 MG/ML), INFUNDIR EM PELO MENOS 30 MIN · VOLUME TEÓRICO. CONFERIR GRADUAÇÃO DO DISPOSITIVO E DOSE EFETIVA";
-  checa("ceftazidima na tela (20 kg, 6 anos): achada pela marca, com dose, nomes comerciais, botão de conduta e sem botão de receita", /666,6667 – 1\.000 mg/.test(await c.innerText()) && (await c.locator(".marcas").innerText()) === "Nomes comerciais: Kefadim, Ceftazidon, Cefazima (confira forma e concentração)." && (await c.locator(".pslinha").innerText()) === L1 && (await c.locator(".bloco button", { hasText: "+ Conduta" }).isEnabled()) && (await c.locator(".bloco button", { hasText: "+ Receita" }).count()) === 0, (await c.innerText()).slice(0, 600));
+  const L1 = "CEFTAZIDIMA 666 MG (7,4 ML DA SOLUÇÃO DE 90 MG/ML) IV, 8/8 H — COMPLETAR COM SF 0,9% ATÉ 33,34 ML FINAIS (20 MG/ML), INFUNDIR EM PELO MENOS 30 MIN · VOLUME TEÓRICO. CONFERIR GRADUAÇÃO DO DISPOSITIVO E DOSE EFETIVA";
+  checa("ceftazidima na tela (20 kg, 6 anos): achada pela marca, com dose, nomes comerciais, botão de conduta e sem botão de receita", /667 – 1\.000 mg/.test(await c.innerText()) && (await c.locator(".marcas").innerText()) === "Nomes comerciais: Kefadim, Ceftazidon, Cefazima (confira forma e concentração)." && (await c.locator(".pslinha").innerText()) === L1 && (await c.locator(".bloco button", { hasText: "+ Conduta" }).isEnabled()) && (await c.locator(".bloco button", { hasText: "+ Receita" }).count()) === 0, (await c.innerText()).slice(0, 600));
   await c.locator(".bloco button", { hasText: "+ Conduta" }).click();
   checa("ceftazidima: a linha entra na conduta da Ficha", (await page.evaluate(() => ficha.cd)).split("\n").pop() === L1, await page.evaluate(() => ficha.cd));
   await page.fill("#idade", ""); await page.fill("#busca", "uni-vir"); await page.waitForTimeout(250);
@@ -4708,7 +4714,7 @@ async function testeLote8(browser) {
   await page.fill("#busca", "pen-ve-oral"); await page.waitForTimeout(250);
   c = await item(page, /^Penicilina V/);
   t = await c.innerText();
-  checa("penicilina V na tela (20 kg, 6 anos): achada pela marca, com dose em unidades internacionais, volume e aviso de bula sobre a idade", (await c.locator(".marcas").innerText()) === "Nomes comerciais: Pen-Ve-Oral (confira forma e concentração)." && /166\.666,6667 – 500\.000 unidades internacionais/.test(t) && /2,0833 – 6,25 mL/.test(t) && /contraindica a solução em menores de 5 anos/.test(t), t.slice(0, 500));
+  checa("penicilina V na tela (20 kg, 6 anos): achada pela marca, com dose em unidades internacionais, volume e aviso de bula sobre a idade", (await c.locator(".marcas").innerText()) === "Nomes comerciais: Pen-Ve-Oral (confira forma e concentração)." && /166\.667 – 500\.000 unidades internacionais/.test(t) && /2,09 – 6,25 mL/.test(t) && /contraindica a solução em menores de 5 anos/.test(t), t.slice(0, 500));
   await page.fill("#busca", "furp"); await page.waitForTimeout(250);
   c = await item(page, /^Sulfato ferroso gotas/);
   t = await c.innerText();
@@ -6604,7 +6610,118 @@ async function testeColegas(browser) {
   await p.close();
 }
 
-const testes = [testeBase, testePS, testeConduta, testeMarcar, testeReceitaAdulto, testeDesempenho, testeFase2Dados, testeFase2Tela, testeFase2Emergencia, testeRevisaoFinal, testeDengue, testeRedesenho, testeRevisaoRedesenho, testeGruposAdulto, testeTema, testeReceitaPartes, testeNovoPaciente, testePendencias, testeMarcas, testeRevisaoE1, testeEscalas, testeMedsE2, testeRevisaoE2, testeNomeIcone, testeCriticos, testeEntradas, testeInfusoesTeto, testeEscalasCoerencia, testeDosesMedias, testeReceitaEditada, testeRevisao2, testeLote1, testeLote2, testeLote3, testeLote4, testeLote5, testeLote6, testeLote7, testeLote8, testeLote9, testeLote10, testeLote11, testeLote12, testeRevisaoGeral, testeInterface, testeVoltar, testeColegas, testeIdentidade]
+/* ---------- 25/12/2026 (r4): ondansetrona IV/IM na gastroenterite, números que se medem, aviso ao sair e buscas do adulto ---------- */
+async function testeQuatroAjustes(browser) {
+  const { page: p, erros } = await abrir(browser, 1366);
+  const pular = async () => { if (await p.locator("#irDireto").isVisible()) await p.click("#irDireto"); };
+  await pular();
+  const r = await p.evaluate(() => {
+    const s = { onda: [], casas: [], muda: [], dose: [], receita: [], n: 0, nr: 0, no: 0 };
+    const num = x => Number(x.replace(/\./g, "").replace(",", "."));
+    modoApp = "ped";
+    /* 1) Ondansetrona: conta refeita aqui, 0,15 mg/kg até 8 mg, a 2 mg/mL */
+    const o = MEDS.find(m => m.nome === "Ondansetrona injetável");
+    for (const [w, i] of [[5, 5], [8, 6], [9, 11], [10, 12], [13.3, 30], [13.4, 30], [14, 36], [20, 72], [20.1, 72], [26, 143], [26, 144], [26, 155], [26, 156], [53, 180], [54, 180], [80, 200], [14, null]]) {
+      const l = linhasPSped(o, w, i), d = Math.min(w * 0.15, 8), iv = l.filter(x => / IV,/.test(x)), im = l.filter(x => / IM,/.test(x));
+      const lim = i <= 35 ? 1 : i <= 143 ? 1.5 : 2, querIV = i != null && i >= 6 ? 1 : 0, querIM = querIV && i >= 12 && i < 156 && d / 2 <= lim + 1e-9 ? 1 : 0;
+      if (iv.length !== querIV || im.length !== querIM || l.length !== querIV + querIM) s.onda.push(["linhas", w, i, l]);
+      for (const x of l) {
+        const q = x.match(/^ONDANSETRONA ([\d,]+) MG \(([\d,]+) ML DA AMPOLA|^ONDANSETRONA ([\d,]+) MG \(([\d,]+) ML DA SOLUÇÃO/), mg = q && num(q[1] || q[3]), ml = q && num(q[2] || q[4]);
+        if (!q || mg > 8 || mg > d + 1e-9 || mg < d * 0.98 || ml > d / 2 + 1e-9 || ml < d / 2 * 0.98 || !/DOSE ÚNICA/.test(x)) s.onda.push(["conta", w, i, x]);
+      }
+      if (iv.some(x => !/DILUIR EM 25 ML DE SF 0,9% E INFUNDIR EM 20 MIN/.test(x)) || im.some(x => !/IM PROFUNDA, SEM DILUIR/.test(x) || /25 ML/.test(x))) s.onda.push(["preparo", w, i, l]);
+    }
+    s.tags = o.tags.join(); s.obs = o.obs;
+    /* 2) Exibição da Pediatria inteira: ninguém mede quatro casas, e o número mostrado não se afasta do calculado */
+    const N = /\d+(?:\.\d{3})*(?:,\d+)?/g;
+    const olha = (nome, w, i, antes) => {
+      const depois = enxugarNumeros(antes); s.n++;
+      if (/(?<![\d.,])(?!0,0)\d+(?:\.\d{3})*,\d{4,}\s*(?:mL|mg|mcg)(?![\wÀ-ú])(?!\s*\/)/i.test(depois)) s.casas.push([nome, w, i, depois]);
+      const a = (antes.match(N) || []).map(num), b = (depois.match(N) || []).map(num);
+      if (a.length === b.length) a.forEach((x, k) => { if (Math.abs(x - b[k]) > x * 0.0101 + 1e-9) s.muda.push([nome, w, i, antes, depois]); });
+      else if (a.length < b.length) s.muda.push([nome, w, i, antes, depois]);
+    };
+    for (const m0 of MEDS) for (let j = 0; j < (m0.aps?.length || 1); j++) {
+      const m = efetivo(m0, j);
+      for (const [w, i] of [[3.5, 1], [7.3, 7], [10.1, 18], [14, 36], [17.3, 55], [23.3, 84], [41.9, 145], [70, 200]]) {
+        const ls = calcular(m, w, i).linhas; ls.forEach(l => olha(m.nome, w, i, String(l[1])));
+        if (usoUnidadePed(m0) && !m.cadInfantil) linhasCatalogoPed(m, w, i).forEach(l => olha(m.nome, w, i, l));
+        /* Oral líquido: o volume do cartão cabe na faixa calculada, e a receita cabe no volume do cartão */
+        if (!liquidoOral(m) || m.idadeMin && i < m.idadeMin) continue;
+        const v = ls.find(l => l[0] === "Volume"), f = faixaDose(m, w, i); if (!v || !f) continue;
+        const [a, b = a] = v[1].match(N).slice(0, / – /.test(v[1]) ? 2 : 1).map(num); s.no++;
+        if (b > f.b / m.conc + 1e-9 || b < f.b / m.conc * 0.95 - 1e-9 || a > b || f.a !== f.b && a < b && a < f.a / m.conc - 1e-9) s.dose.push([m.nome, w, i, v[1], f.a / m.conc, f.b / m.conc]);
+        if (m.rx?.nome) { const x = itemReceita(m, w, i).texto.match(/^Dar ([\d,]+) mL/); if (x) { s.nr++; const y = num(x[1]); if (y > b + 1e-9 || y < a - 1e-9) s.receita.push([m.nome, w, i, v[1], x[1]]); } }
+      }
+    }
+    s.txt = [["233,3333 mg", "233 mg"], ["4,6667 mL", "4,66 mL"], ["166,6667 – 333,3333 mg", "167 – 333 mg"], ["33,3333 mL finais", "33,34 mL finais"], ["1,0667 – 2,1333 mL", "1,07 – 2,13 mL"],
+      ["0,0375 mL", "0,0375 mL"], ["4,6667 mL/h", "4,6667 mL/h"], ["0,1234 mg/kg", "0,1234 mg/kg"], ["1.234,5678 mg", "1.234 mg"], ["1.050 mg", "1.050 mg"], ["12,5 mg", "12,5 mg"], ["0,2333 mL", "0,233 mL"], ["0,5025 mL", "0,5 mL"]].filter(x => enxugarNumeros(x[0]) !== x[1]).map(x => x[0] + " → " + enxugarNumeros(x[0]));
+    return s;
+  });
+  checa("r4: ondansetrona injetável com linha IV a partir de 6 meses e IM de 1 a 12 anos, 0,15 mg/kg até 8 mg", !r.onda.length, JSON.stringify(r.onda.slice(0, 3)));
+  checa("r4: ondansetrona injetável avisa que o uso é fora de bula e que a via oral vem primeiro", /fora de bula/.test(r.tags) && /primeira escolha se a criança aceitar/.test(r.obs), r.tags);
+  checa("r4: enxugarNumeros nos casos escritos à mão", !r.txt.length, r.txt.join(" | "));
+  checa("r4: Pediatria sem quatro casas decimais em mg, mcg ou mL (" + r.n + " textos)", r.n > 5000 && !r.casas.length, r.casas.length + " " + JSON.stringify(r.casas.slice(0, 3)));
+  checa("r4: o número mostrado fica a até 1% do calculado", !r.muda.length, r.muda.length + " " + JSON.stringify(r.muda.slice(0, 3)));
+  checa("r4: volume oral dentro da faixa calculada, sem passar do máximo", r.no > 150 && !r.dose.length, r.no + " " + JSON.stringify(r.dose.slice(0, 3)));
+  checa("r4: volume da receita dentro do que o cartão mostra", r.nr > 100 && !r.receita.length, r.nr + " " + JSON.stringify(r.receita.slice(0, 3)));
+  /* Na tela */
+  const busca = async t => { await p.fill("#busca", t); await p.waitForTimeout(350); return p.locator("#det").innerText(); };
+  await p.click("#modoPed"); await p.fill("#peso", "14"); await p.fill("#idade", "3");
+  let t = await busca("vomito");
+  checa("r4: “vomito” na Pediatria abre a ondansetrona com as linhas IV e IM", /ONDANSETRONA 2,1 MG \(1,05 ML[^\n]*IV, DOSE ÚNICA/.test(t) && /ONDANSETRONA 2,1 MG \(1,05 ML[^\n]*IM, DOSE ÚNICA/.test(t) && !/PRÉ-QUIMIOTERAPIA/.test(t), t.slice(0, 500));
+  await busca("ondansetrona oral");
+  checa("r4: ondansetrona oral vai para a conduta e para a receita", await p.locator("#det button", { hasText: "+ Conduta" }).count() > 0 && await p.locator("#det button", { hasText: "+ Receita" }).count() > 0);
+  await busca("dipirona oral");
+  const g = await p.locator("#det .res .line.big").allInnerTexts();
+  checa("r4: em frasco de gotas o destaque são as gotas", g.length === 1 && /^Gotas\s+6 – 8 gotas/.test(g[0]), JSON.stringify(g));
+  /* Aviso ao sair */
+  const perde = () => p.evaluate(() => perdeAoSair());
+  await p.click("#novoPac"); checa("r4: sem atendimento aberto, sai sem aviso", !(await perde()));
+  await p.click("#modoFicha"); await p.fill("#f-subj", "ENSAIO FICTÍCIO"); await p.waitForTimeout(150);
+  const tipos = []; p.on("dialog", d => { tipos.push(d.type()); (d.type() === "confirm" ? d.accept() : d.dismiss()).catch(() => {}); });
+  await p.evaluate(() => { setTimeout(() => location.reload(), 0); }); await p.waitForTimeout(600);
+  checa("r4: atualizar com a Ficha preenchida pede confirmação e, se a pessoa fica, nada se perde", tipos.join() === "beforeunload" && await p.inputValue("#f-subj") === "ENSAIO FICTÍCIO", tipos.join());
+  checa("r4: o aviso não grava o atendimento no navegador", !(await p.evaluate(() => JSON.stringify(Object.assign({}, localStorage)) + JSON.stringify(Object.assign({}, sessionStorage)) + document.cookie)).includes("FICTÍCIO"));
+  await p.click("#copiarRx"); await p.waitForTimeout(300);
+  checa("r4: Ficha copiada como está, sai sem aviso", !(await perde()), await p.innerText("#copiarRx"));
+  await p.fill("#f-subj", "ENSAIO FICTÍCIO 2"); await p.waitForTimeout(150);
+  checa("r4: Ficha mudou depois da cópia, volta a avisar", await perde());
+  const antesEmail = tipos.length; await p.click("#contato"); await p.waitForTimeout(400);
+  checa("r4: abrir o e-mail de contato com a Ficha preenchida não pede para sair", tipos.length === antesEmail && await perde(), tipos.join());
+  await p.click("#novoPac"); checa("r4: Novo paciente zera o aviso", !(await perde()));
+  /* Linha retida na Ficha depois de mudar o peso; receita que muda depois da cópia; mesmo caso num paciente novo */
+  const pac = async (w, i) => { await p.click("#modoPed"); await p.fill("#peso", w); await p.fill("#idade", i); };
+  await pac("14", "3"); await busca("vomito"); await p.locator("#det button", { hasText: "+ Conduta" }).first().click();
+  await p.fill("#peso", "25"); await p.waitForTimeout(200);
+  checa("r4: linha de conduta retida por mudança de peso continua avisando ao sair", await perde() && /ONDANSETRONA/.test(await p.evaluate(() => ficha.cd)));
+  await p.click("#novoPac");
+  const copiaRx = async () => { await pac("14", "3"); await busca("amoxicilina"); await p.locator("#det button", { hasText: "+ Receita" }).first().click(); await p.waitForTimeout(150); const antes = await perde(); await p.click("#copiarRx"); await p.waitForTimeout(300); return [antes, await perde()]; };
+  const c1 = await copiaRx(); checa("r4: receita avisa antes da cópia e não depois", c1[0] && !c1[1], JSON.stringify(c1));
+  await p.locator("#det select").first().selectOption({ index: 2 }); await p.waitForTimeout(200);
+  checa("r4: trocar a apresentação depois da cópia volta a avisar", await perde(), await p.inputValue("#rxTexto"));
+  await p.click("#novoPac"); const c2 = await copiaRx();
+  checa("r4: o mesmo caso num paciente novo avisa de novo até ser copiado", c2[0] && !c2[1], JSON.stringify(c2));
+  await p.click("#novoPac");
+  /* Mensagens da via IM */
+  await pac("25", "8"); t = await busca("ondansetrona injetavel");
+  checa("r4: com volume acima do limite, o cartão não anuncia preparo IM e explica", !/Sem diluição/.test(t) && /Via IM · 1,87 mL no total/.test(t), t.slice(0, 700));
+  await p.fill("#peso", "60"); await p.fill("#idade", "15"); t = await busca("ondansetrona injetavel");
+  checa("r4: fora de 1 a 12 anos não culpa o volume pela falta da via IM", !/Via IM ·/.test(t) && !/Sem diluição/.test(t), t.slice(0, 700));
+  await p.fill("#peso", "14"); await p.fill("#idade", "3"); t = await busca("gastroenterite");
+  const gl = await p.locator("#lista").innerText();
+  checa("r4: “gastroenterite” lista a ondansetrona sem tirar a reidratação do primeiro lugar", /Ondansetrona injetável/.test(gl) && /Soro de reidratação oral|Plano/.test(t.slice(0, 80)), t.slice(0, 80));
+  await p.click("#novoPac");
+  /* Buscas do adulto */
+  await p.click("#modoAdu"); await p.fill("#peso", "70"); await p.fill("#idade", "40");
+  for (const [q, re] of [["erisipela", /^Cefalexina/], ["faringite", /^Amoxicilina/], ["tpsv", /^Adenosina/], ["tsv", /^Adenosina/], ["toradol", /^Cetorolaco/]]) {
+    t = await busca(q); checa("r4: “" + q + "” no Adulto abre o item certo", re.test(t.trim()), t.slice(0, 60));
+  }
+  checa("r4: sem erro de JavaScript", !erros.length, erros.join(" | "));
+  await p.close({ runBeforeUnload: false });
+}
+
+const testes = [testeBase, testePS, testeConduta, testeMarcar, testeReceitaAdulto, testeDesempenho, testeFase2Dados, testeFase2Tela, testeFase2Emergencia, testeRevisaoFinal, testeDengue, testeRedesenho, testeRevisaoRedesenho, testeGruposAdulto, testeTema, testeReceitaPartes, testeNovoPaciente, testePendencias, testeMarcas, testeRevisaoE1, testeEscalas, testeMedsE2, testeRevisaoE2, testeNomeIcone, testeCriticos, testeEntradas, testeInfusoesTeto, testeEscalasCoerencia, testeDosesMedias, testeReceitaEditada, testeRevisao2, testeLote1, testeLote2, testeLote3, testeLote4, testeLote5, testeLote6, testeLote7, testeLote8, testeLote9, testeLote10, testeLote11, testeLote12, testeRevisaoGeral, testeInterface, testeVoltar, testeColegas, testeIdentidade, testeQuatroAjustes]
   .filter(t => !process.env.SO || process.env.SO.split(",").indexOf(t.name) >= 0);   // SO=testeX,testeY roda só esses
 
 /* Os testes conferem o que está escrito, não a caixa que o CSS aplica: rótulos e botões em maiúsculas são só aparência

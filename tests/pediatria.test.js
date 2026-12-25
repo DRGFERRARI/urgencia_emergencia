@@ -260,7 +260,7 @@ teste("conduta","via, dose e preparo legíveis em todas as apresentações",1366
     return {erros,unidade:unidade.size,multi:multi.size,semAcao:semAcao.size,alternativas};
   });
   ok(!r.erros.length,JSON.stringify(r.erros.slice(0,9)));
-  ok(r.unidade===112&&r.semAcao===7&&r.multi>=60&&r.alternativas>300,JSON.stringify(r));
+  ok(r.unidade===114&&r.semAcao===7&&r.multi>=60&&r.alternativas>300,JSON.stringify(r));
 });
 teste("conduta","troca de dados com cartão fechado não reaproveita via ou posição",390,async p=>{
   await abrir(p,"Dipirona injetável");

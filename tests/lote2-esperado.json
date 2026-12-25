@@ -967,11 +967,11 @@
     },
     {
      "14 kg, 36 m": {
-      "cartao": "Dose: 175 – 350 mg | Volume: 1,75 – 3,5 mL | Frequência: 12/12 h | Total/dia: 350 – 700 mg",
+      "cartao": "Dose: 175 – 350 mg | Volume: 1,8 – 3,5 mL | Frequência: 12/12 h | Total/dia: 350 – 700 mg",
       "receita": "1) Cefadroxila 500 mg/5 mL, suspensão oral — 42 mL no total //    Dar 2,1 mL por via oral de 12 em 12 horas por 10 dias."
      },
      "30 kg, 100 m": {
-      "cartao": "Dose: 375 – 750 mg | Volume: 3,75 – 7,5 mL | Frequência: 12/12 h | Total/dia: 750 – 1.500 mg",
+      "cartao": "Dose: 375 – 750 mg | Volume: 3,8 – 7,5 mL | Frequência: 12/12 h | Total/dia: 750 – 1.500 mg",
       "receita": "1) Cefadroxila 500 mg/5 mL, suspensão oral — 90 mL no total //    Dar 4,5 mL por via oral de 12 em 12 horas por 10 dias."
      },
      "48 kg, 150 m": {
@@ -979,7 +979,7 @@
       "receita": "1) Cefadroxila 500 mg/5 mL, suspensão oral — 144 mL no total //    Dar 7,2 mL por via oral de 12 em 12 horas por 10 dias."
      },
      "50 kg, 150 m": {
-      "cartao": "Dose: 625 – 1.000 mg | Volume: 6,25 – 10 mL | Frequência: 12/12 h | Total/dia: 1.250 – 2.000 mg",
+      "cartao": "Dose: 625 – 1.000 mg | Volume: 6,3 – 10 mL | Frequência: 12/12 h | Total/dia: 1.250 – 2.000 mg",
       "receita": "1) Cefadroxila 500 mg/5 mL, suspensão oral — 150 mL no total //    Dar 7,5 mL por via oral de 12 em 12 horas por 10 dias."
      },
      "14 kg, sem idade": {
@@ -1296,15 +1296,15 @@
       "receita": "1) Nitazoxanida 20 mg/mL, pó para suspensão oral //    [apresentação fora da faixa deste esquema ou somente para referência] //    [ATENÇÃO: abaixo da idade mínima (1 ano)]"
      },
      "14 kg, 36 m": {
-      "cartao": "Dose: 105 mg | Volume: 5,25 mL | Frequência: 12/12 h por 3 dias",
+      "cartao": "Dose: 105 mg | Volume: 5,2 mL | Frequência: 12/12 h por 3 dias",
       "receita": "1) Nitazoxanida 20 mg/mL, pó para suspensão oral //    Dar 5,2 mL por via oral de 12 em 12 horas, junto das refeições, por 3 dias."
      },
      "50 kg, 143 m": {
-      "cartao": "Dose: 375 mg | Volume: 18,75 mL | Frequência: 12/12 h por 3 dias",
+      "cartao": "Dose: 375 mg | Volume: 18,7 mL | Frequência: 12/12 h por 3 dias",
       "receita": "1) Nitazoxanida 20 mg/mL, pó para suspensão oral //    Dar 18,7 mL por via oral de 12 em 12 horas, junto das refeições, por 3 dias."
      },
      "50 kg, 144 m": {
-      "cartao": "Dose: 375 mg | Volume: 18,75 mL | Frequência: 12/12 h por 3 dias",
+      "cartao": "Dose: 375 mg | Volume: 18,7 mL | Frequência: 12/12 h por 3 dias",
       "receita": "1) Nitazoxanida 20 mg/mL, pó para suspensão oral //    Dar 18,7 mL por via oral de 12 em 12 horas, junto das refeições, por 3 dias."
      },
      "80 kg, 170 m": {

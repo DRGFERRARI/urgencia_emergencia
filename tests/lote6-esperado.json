@@ -19,7 +19,7 @@
       "receita": "1) Cefaclor 250 mg/5 mL, suspensão oral — 24 mL no total //    Dar 0,8 mL por via oral de 8 em 8 horas, 1 hora antes ou 2 horas depois das refeições, por 10 dias."
      },
      "8 kg, 10 m": {
-      "cartao": "Dose: 53,3333 – 106,6667 mg | Volume: 1,0667 – 2,1333 mL | Frequência: 8/8 h | Total/dia: 160 – 320 mg",
+      "cartao": "Dose: 53,3333 – 106,6667 mg | Volume: 1,1 – 2,1 mL | Frequência: 8/8 h | Total/dia: 160 – 320 mg",
       "receita": "1) Cefaclor 250 mg/5 mL, suspensão oral — 63 mL no total //    Dar 2,1 mL por via oral de 8 em 8 horas, 1 hora antes ou 2 horas depois das refeições, por 10 dias."
      },
      "12 kg, 24 m": {
@@ -27,23 +27,23 @@
       "receita": "1) Cefaclor 250 mg/5 mL, suspensão oral — 96 mL no total //    Dar 3,2 mL por via oral de 8 em 8 horas, 1 hora antes ou 2 horas depois das refeições, por 10 dias."
      },
      "20 kg, 72 m": {
-      "cartao": "Dose: 133,3333 – 266,6667 mg | Volume: 2,6667 – 5,3333 mL | Frequência: 8/8 h | Total/dia: 400 – 800 mg",
+      "cartao": "Dose: 133,3333 – 266,6667 mg | Volume: 2,7 – 5,3 mL | Frequência: 8/8 h | Total/dia: 400 – 800 mg",
       "receita": "1) Cefaclor 250 mg/5 mL, suspensão oral — 159 mL no total //    Dar 5,3 mL por via oral de 8 em 8 horas, 1 hora antes ou 2 horas depois das refeições, por 10 dias."
      },
      "25 kg, 96 m": {
-      "cartao": "Dose: 166,6667 – 333,3333 mg | Volume: 3,3333 – 6,6667 mL | Frequência: 8/8 h | Total/dia: 500 – 1.000 mg",
+      "cartao": "Dose: 166,6667 – 333,3333 mg | Volume: 3,4 – 6,6 mL | Frequência: 8/8 h | Total/dia: 500 – 1.000 mg",
       "receita": "1) Cefaclor 250 mg/5 mL, suspensão oral — 198 mL no total //    Dar 6,6 mL por via oral de 8 em 8 horas, 1 hora antes ou 2 horas depois das refeições, por 10 dias."
      },
      "26 kg, 96 m": {
-      "cartao": "Dose: 173,3333 – 333,3333 mg | Volume: 3,4667 – 6,6667 mL | Frequência: 8/8 h | Total/dia: 520 – 1.000 mg",
+      "cartao": "Dose: 173,3333 – 333,3333 mg | Volume: 3,5 – 6,6 mL | Frequência: 8/8 h | Total/dia: 520 – 1.000 mg",
       "receita": "1) Cefaclor 250 mg/5 mL, suspensão oral — 198 mL no total //    Dar 6,6 mL por via oral de 8 em 8 horas, 1 hora antes ou 2 horas depois das refeições, por 10 dias."
      },
      "40 kg, 144 m": {
-      "cartao": "Dose: 266,6667 – 333,3333 mg | Volume: 5,3333 – 6,6667 mL | Frequência: 8/8 h | Total/dia: 800 – 1.000 mg",
+      "cartao": "Dose: 266,6667 – 333,3333 mg | Volume: 5,4 – 6,6 mL | Frequência: 8/8 h | Total/dia: 800 – 1.000 mg",
       "receita": "1) Cefaclor 250 mg/5 mL, suspensão oral — 198 mL no total //    Dar 6,6 mL por via oral de 8 em 8 horas, 1 hora antes ou 2 horas depois das refeições, por 10 dias."
      },
      "60 kg, 180 m": {
-      "cartao": "Dose: 333,3333 mg | Volume: 6,6667 mL | Frequência: 8/8 h | Total/dia: 1.000 mg",
+      "cartao": "Dose: 333,3333 mg | Volume: 6,6 mL | Frequência: 8/8 h | Total/dia: 1.000 mg",
       "receita": "1) Cefaclor 250 mg/5 mL, suspensão oral — 198 mL no total //    Dar 6,6 mL por via oral de 8 em 8 horas, 1 hora antes ou 2 horas depois das refeições, por 10 dias."
      },
      "12 kg, sem idade": {
@@ -61,7 +61,7 @@
       "receita": "1) Cefaclor 375 mg/5 mL, suspensão oral — 16 mL no total //    Dar 0,8 mL por via oral de 12 em 12 horas, 1 hora antes ou 2 horas depois das refeições, por 10 dias."
      },
      "8 kg, 10 m": {
-      "cartao": "Dose: 80 – 160 mg | Volume: 1,0667 – 2,1333 mL | Frequência: 12/12 h | Total/dia: 160 – 320 mg",
+      "cartao": "Dose: 80 – 160 mg | Volume: 1,1 – 2,1 mL | Frequência: 12/12 h | Total/dia: 160 – 320 mg",
       "receita": "1) Cefaclor 375 mg/5 mL, suspensão oral — 42 mL no total //    Dar 2,1 mL por via oral de 12 em 12 horas, 1 hora antes ou 2 horas depois das refeições, por 10 dias."
      },
      "12 kg, 24 m": {
@@ -69,23 +69,23 @@
       "receita": "1) Cefaclor 375 mg/5 mL, suspensão oral — 64 mL no total //    Dar 3,2 mL por via oral de 12 em 12 horas, 1 hora antes ou 2 horas depois das refeições, por 10 dias."
      },
      "20 kg, 72 m": {
-      "cartao": "Dose: 200 – 400 mg | Volume: 2,6667 – 5,3333 mL | Frequência: 12/12 h | Total/dia: 400 – 800 mg",
+      "cartao": "Dose: 200 – 400 mg | Volume: 2,7 – 5,3 mL | Frequência: 12/12 h | Total/dia: 400 – 800 mg",
       "receita": "1) Cefaclor 375 mg/5 mL, suspensão oral — 106 mL no total //    Dar 5,3 mL por via oral de 12 em 12 horas, 1 hora antes ou 2 horas depois das refeições, por 10 dias."
      },
      "25 kg, 96 m": {
-      "cartao": "Dose: 250 – 500 mg | Volume: 3,3333 – 6,6667 mL | Frequência: 12/12 h | Total/dia: 500 – 1.000 mg",
+      "cartao": "Dose: 250 – 500 mg | Volume: 3,4 – 6,6 mL | Frequência: 12/12 h | Total/dia: 500 – 1.000 mg",
       "receita": "1) Cefaclor 375 mg/5 mL, suspensão oral — 132 mL no total //    Dar 6,6 mL por via oral de 12 em 12 horas, 1 hora antes ou 2 horas depois das refeições, por 10 dias."
      },
      "26 kg, 96 m": {
-      "cartao": "Dose: 260 – 500 mg | Volume: 3,4667 – 6,6667 mL | Frequência: 12/12 h | Total/dia: 520 – 1.000 mg",
+      "cartao": "Dose: 260 – 500 mg | Volume: 3,5 – 6,6 mL | Frequência: 12/12 h | Total/dia: 520 – 1.000 mg",
       "receita": "1) Cefaclor 375 mg/5 mL, suspensão oral — 132 mL no total //    Dar 6,6 mL por via oral de 12 em 12 horas, 1 hora antes ou 2 horas depois das refeições, por 10 dias."
      },
      "40 kg, 144 m": {
-      "cartao": "Dose: 400 – 500 mg | Volume: 5,3333 – 6,6667 mL | Frequência: 12/12 h | Total/dia: 800 – 1.000 mg",
+      "cartao": "Dose: 400 – 500 mg | Volume: 5,4 – 6,6 mL | Frequência: 12/12 h | Total/dia: 800 – 1.000 mg",
       "receita": "1) Cefaclor 375 mg/5 mL, suspensão oral — 132 mL no total //    Dar 6,6 mL por via oral de 12 em 12 horas, 1 hora antes ou 2 horas depois das refeições, por 10 dias."
      },
      "60 kg, 180 m": {
-      "cartao": "Dose: 500 mg | Volume: 6,6667 mL | Frequência: 12/12 h | Total/dia: 1.000 mg",
+      "cartao": "Dose: 500 mg | Volume: 6,6 mL | Frequência: 12/12 h | Total/dia: 1.000 mg",
       "receita": "1) Cefaclor 375 mg/5 mL, suspensão oral — 132 mL no total //    Dar 6,6 mL por via oral de 12 em 12 horas, 1 hora antes ou 2 horas depois das refeições, por 10 dias."
      },
      "12 kg, sem idade": {
