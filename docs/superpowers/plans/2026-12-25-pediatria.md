@@ -58,9 +58,9 @@
 
 **Files:** index.html, REVISAO.md, tests/pediatria.test.js e testes de integração
 
-- [ ] Conferir ajuda e versão e testar o percurso integrado.
-- [ ] Atualizar instruções, registro de revisão e identificação da versão, preservando a data da revisão clínica.
-- [ ] Rodar `node tests/pediatria.test.js` nos dois motores. Expected: todos os cenários passam.
+- [x] Conferir ajuda e versão e testar o percurso integrado.
+- [x] Atualizar instruções, registro de revisão e identificação da versão, preservando a data da revisão clínica.
+- [x] Rodar `node tests/pediatria.test.js` nos dois motores. Expected: todos os cenários passam.
 
 ## Validação da versão
 

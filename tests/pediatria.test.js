@@ -530,4 +530,49 @@ teste("busca","via pedida no cartão com mais de uma via, sem presumir a linha",
   await p.fill("#busca","amicacina 50 mg/ml IV");await p.tap("#rol .formaBusca");
   ok(await ps(p).isEnabled()&&/ IV\b/.test(await p.innerText("#det .pslinha")),"exigiu confirmar uma única via compatível");
 });
+teste("integracao","ajuda e identificação do arquivo acompanham a versão",390,async p=>{
+  const versao=await p.getAttribute("meta[name=version]","content");
+  ok(versao>"2026.12.24-r3"&&(await p.getAttribute("#baixarOffline","download")).endsWith(versao+".html"),"versão ou nome do arquivo");
+  ok((await p.textContent("#avisoOffline")).includes(versao)&&(await p.textContent("footer")).includes(versao),"versão no rodapé");
+  await p.click("#comoUsar");await p.fill("#buscarAjuda","Pediatria");
+  const texto=await p.innerText("#topicosAjuda");
+  for(const termo of ["Informar peso","Informar idade","concentração","via","prévia","duração","linha","Novo"])
+    ok(texto.includes(termo),"ajuda de Pediatria sem "+termo);
+  await p.fill("#buscarAjuda","50 mg/mL");
+  ok(/apresentação/.test(await p.innerText("#topicosAjuda")),"exemplo de busca por concentração");
+});
+teste("integracao","consulta no celular da embalagem à cópia, edição, mudança de dados e Novo",390,async p=>{
+  await p.fill("#busca","dipirona 50mg/ml");await p.tap("#rol .formaBusca");
+  for(const [campo,v] of [["peso","18"],["idade","68"]]){
+    await p.tap('#det .pedirDado [aria-controls="'+campo+'"]');
+    if(campo==="idade")await p.selectOption("#idadeUn","m");
+    await p.fill("#"+campo,v);
+  }
+  const texto=await p.innerText("#det .previaRx");
+  ok(!!texto&&/mL/.test(texto)&&!/gotas/.test(texto),"unidade da solução");
+  await rx(p).tap();await p.tap("#abaRx");
+  const receita=await p.inputValue("#rxTexto");
+  ok(receita.endsWith(texto)&&/50 mg\/mL/.test(receita)&&!/500 mg\/mL/.test(receita),"prescrição diferente da escolha");
+  await p.tap("#copiarRx");
+  ok(await p.evaluate(t=>copias.length===1&&copias[0]===t,receita),"cópia diferente do que foi revisto");
+  const editado=receita+"\nOBSERVAÇÃO SIMULADA.";
+  await p.fill("#rxTexto",editado);await p.tap("#fecharRx");
+  await p.fill("#peso","19");await p.tap("#abaRx");
+  ok(await p.inputValue("#rxTexto")===editado&&await p.isDisabled("#copiarRx")&&await p.isVisible("#verDiferencas"),"edição perdida ou cópia antiga");
+  await p.evaluate(()=>$("copiarRx").click());
+  ok(await p.evaluate(()=>copias.length===1),"copiou edição desatualizada");
+  await p.tap("#fecharRx");p.once("dialog",d=>d.accept());await p.tap("#novoM");
+  ok(await p.evaluate(()=>!contaSel()&&!ficha.planos.length&&!$("peso").value&&!$("idade").value&&!$("busca").value&&!$("rxTexto").value&&!Object.keys(psSel).length&&!Object.keys(apSel).length),"resíduo após Novo");
+});
+teste("integracao","conferência da linha vinculada no texto copiado da Ficha",390,async p=>{
+  await abrir(p,"Ceftriaxona — dose padrão",1,10,36);
+  await p.evaluate(()=>{ficha.alergiaEstado="referida";ficha.ale="Lidocaína";ficha.alergiaConferida=true;render()});
+  const t=await p.innerText("#det .pslinha");
+  await ps(p).click();await p.click("#det .revisarFicha");
+  ok(/SEM LIDOCAÍNA/.test(t)&&await p.isEnabled("#copiarRx"),"bloqueio da advertência ou falta dela");
+  await p.click("#copiarRx");
+  ok(await p.evaluate(t=>copias.length===1&&copias[0]===$("rxTexto").value&&copias[0].toUpperCase().includes(t.toUpperCase()),t),"linha da Ficha diferente da copiada");
+  await p.click("#editarCampos");await p.fill("#idade","35");
+  ok(await p.isDisabled("#copiarRx")&&await p.evaluate(()=>pendenciasPlano().some(v=>/idade mudou/.test(v))),"cópia liberada com idade anterior");
+});
 executar().catch(e=>{console.error(e.message);process.exitCode=1;});

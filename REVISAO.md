@@ -1,3 +1,25 @@
+# Dose e Conduta · 25 de dezembro de 2026
+
+**Versão 2026.12.25-r1** · [Como usar](https://doseeconduta.com.br/#ajuda) · [Tutorial](https://doseeconduta.com.br/#tutorial)
+
+### Pediatria no pronto-socorro
+
+**Se você usou uma versão anterior**, confira a apresentação, a via e o volume das prescrições em que pesquisou uma concentração ou via específica. A busca podia localizar o medicamento e deixar outra apresentação aberta, por exemplo, a de 500 mg/mL ao pesquisar dipirona 50 mg/mL. Substitua a cópia offline pelo arquivo atualizado no rodapé.
+
+- A busca específica em **Pediatria** e na **Ficha** permite abrir a apresentação pelo rótulo e pela via. Buscar não inclui um medicamento. Confira a embalagem. Se a apresentação não for reconhecida, busque pelo nome e confira as opções do cartão.
+- **Informar peso** e **Informar idade** levam ao campo necessário. O cartão evita repetir o pedido. Uma digitação incompleta interrompe a exibição do cálculo e a inclusão. Os limites em meses aparecem sem arredondamento para outra faixa.
+- Na **Receita**, o cartão mostra a apresentação e a prévia do texto liberado. Os 24 menus de opção única viraram conferências explícitas. Os esquemas e as durações curtas aparecem por extenso. Se a duração mudar na hidroxizina, a conferência anterior perde a validade.
+- Em **Conduta**, escolha a linha completa. Se o peso, a idade ou a apresentação mudar depois de uma escolha, reveja as alternativas. Uma busca por via não escolhe uma linha entre várias. A Ficha revalida as linhas antes da cópia.
+- A checagem de alergia diferencia a advertência “sem lidocaína” da linha IV original de Rocefin do preparo IM com esse diluente. A advertência continua no texto. A exceção é limitada à frase gerada na linha IV vinculada. Menções adicionais e texto livre continuam sujeitos à checagem. Veja a [bula da Roche, p. 13](https://dialogoroche.com.br/content/dam/roche-dialogo/dialogo-brazil-assets/downloadable-assets/produtos/bulas/rocefin/Rocefin_Bula_Pacientes.pdf#page=13) e a [bula profissional, cópia, p. 9](https://uploads.consultaremedios.com.br/drug_leaflet/pro/Bula-Rocefin-Profissional-Consulta-Remedios.pdf#page=9).
+
+### Escopo e conferência
+
+A revisão do fluxo cobriu 152 cartões e 254 apresentações. Os testes no Chromium e no WebKit usaram pacientes fictícios, inclusive nos limites, percorreram a busca e as ações e verificaram a cópia sem acessar o prontuário. A comparação com a versão anterior abrangeu 293.150 combinações por navegador. Os resultados numéricos e os bloqueios por peso e idade foram preservados. Em quatro apresentações, a descrição da idade mínima ficou mais precisa.
+
+O catálogo segue datado de 24/12/2026. Esta atualização de software não equivale a uma nova validação clínica independente. Para a conferência de peso, dose, concentração e volume, consulte o [protocolo do Ministério da Saúde e da Anvisa](https://www.gov.br/anvisa/pt-br/centraisdeconteudo/publicacoes/servicosdesaude/publicacoes/protocolo-de-seguranca-na-prescricao-uso-e-administracao-de-medicamentos/%40%40download/file#page=11) e o [boletim do ISMP Brasil sobre pediatria](https://ismp-brasil.org/wp-content/uploads/2026/02/Boletim_ismp_prevencao_de_erros_pediatria-1.pdf#page=5).
+
+---
+
 # Dose e Conduta · 24 de dezembro de 2026
 
 **Versão 2026.12.24-r3** · [Como usar](https://doseeconduta.com.br/#ajuda) · [Tutorial](https://doseeconduta.com.br/#tutorial)
