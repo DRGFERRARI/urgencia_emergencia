@@ -532,13 +532,13 @@ teste("ficha","noradrenalina sem substituição por adrenalina, com preparo e do
 
 teste("versao","catálogo, revisão por cartão e arquivo offline concordam",390,async p=>{
   const v=await p.getAttribute('meta[name="version"]',"content");
-  ok(/^\d{4}\.\d{2}\.\d{2}-r\d+$/.test(v)&&v>"2026.12.24-r1","versão anterior");
+  ok(/^\d{4}\.\d{2}\.\d{2}-r\d+$/.test(v)&&v>="2026.12.25-r3","versão anterior");
   const rodape=await p.textContent("footer"),offline=await p.textContent("#avisoOffline");
   const n=await p.evaluate(()=>[ADULTO.length,MEDS.length]);
   assert.deepEqual(n,[359,152]);
   ok(rodape.includes((n[0]+n[1])+" cartões")&&rodape.includes(v),"resumo do catálogo");
-  ok(/24\/12\/2026/.test(rodape)&&/24\/12\/2026/.test(await p.textContent("h1 small")),"data do catálogo");
-  ok((await p.getAttribute("#baixarOffline","download")).includes(v)&&offline.includes(v)&&offline.includes("24/12/2026"),"versão da cópia local");
+  ok(/25\/12\/2026/.test(rodape)&&/25\/12\/2026/.test(await p.textContent("h1 small")),"data do catálogo");
+  ok((await p.getAttribute("#baixarOffline","download")).includes(v)&&offline.includes(v)&&offline.includes("25/12/2026"),"versão da cópia local");
   for(const [nome,data] of [["Clomipramina","24/12/2026"],["Ciclobenzaprina","23/12/2026"]]){
     await abrir(p,nome);
     ok((await p.textContent("#det .referenciaDados")).includes("Revisão documental · "+data),"data de "+nome);
@@ -816,4 +816,43 @@ teste("marca","com filtro da farmácia só a concentração conferida pode apare
   await p.fill("#f-busca-med","Clo 25");
   ok(await p.locator("#f-res a.consultaAdu").count()===1,"perdeu a opção de 25 mg");
 });
+for(const largura of [390,1280]){
+  teste("pendencias25","buscas específicas e referências históricas na Ficha",largura,async p=>{
+    await abrir(p,"Macrogol 3350");
+    for(const q of ["Muvinlax 7","Muvinlax7g","Muvinlax 7 g","Macrogol 3350 7g","Muvinlax 6,562 g"]){
+      await p.fill("#busca",q);
+      ok(/registro cancelado/i.test(await p.innerText("#lista"))&&!await p.locator("#det .med,#rol .it").count(),q);
+    }
+    for(const q of ["PEG 4000","macrogol 3350 sem eletrólitos 7 g","PEG sem sais 14g","PEG 3350 7 g/kg","macrogol 7 g/dia"]){
+      await p.fill("#busca",q);
+      const t=await p.innerText("#lista");
+      ok(!/registro cancelado|Só na aba/i.test(t)&&!await p.locator("#rol .it,#det .med").count(),"formulação ou dose confundida com envelope "+q);
+    }
+    for(const q of ["Muvinlax","Muvinlax 14g","Muvinlax14g","PEG 3350 14 g","macrogol 3350 14g","PEG 3350 com eletrólitos 14 g","Muvinlax sachê de 14 g","Muvinlax 14 gramas"]){
+      await p.fill("#busca",q);
+      ok(/14 g/.test(await p.innerText("#det"))&&/125 mL/.test(await p.innerText("#det")),"14 g não localizado "+q);
+    }
+    for(const q of ["macrogol 3350 sem eletrólitos","PEG 4000 7 g","Muvinlax 0,7 g"]){
+      await p.fill("#busca",q);
+      ok(!await p.locator("#det .med").count()&&!/registro cancelado/i.test(await p.innerText("#lista")),"mistura de apresentações "+q);
+    }
+    for(const q of ["Streptase","Ductoquinase","estreptoquinase 250.000 UI"]){
+      await p.fill("#busca",q);
+      const texto=await p.innerText("#det");
+      ok(/registro.*cancelado/i.test(texto)&&/reperfusão/.test(texto)&&!/mL\/h|\+ (Conduta|Receita)/i.test(texto),q+" registro");
+    }
+    await p.click("#modoFicha");
+    for(const q of ["Muvinlax 7g","PEG 3350 7 g"]){
+      await p.fill("#f-busca-med",q);
+      ok(/registro cancelado/i.test(await p.innerText("#f-res"))&&!await p.locator("#f-res .consultaAdu,#f-res button").count(),"receita adulto de outra apresentação");
+    }
+    await p.fill("#f-busca-med","PEG 3350 sem eletrólitos 7g");
+    ok(!/registro cancelado/i.test(await p.innerText("#f-res"))&&!await p.locator("#f-res a,#f-res button").count(),"outra formulação na Ficha");
+    await p.fill("#f-busca-med","Muvinlax 14g");
+    ok(await p.locator("#f-res .consultaAdu").count()===1,"Ficha de Adulto sem 14 g");
+    await p.fill("#f-busca-med","Streptase");
+    ok(/Estreptoquinase/i.test(await p.innerText("#f-res"))&&!await p.locator("#f-res button:enabled").filter({hasText:/mL\/h|1\.500\.000|\+ Conduta/i}).count(),"Ficha histórica");
+  });
+}
+
 executar().catch(e=>{console.error(e.message);process.exitCode=1;});

@@ -2,6 +2,8 @@
 
 [Dose e Conduta](https://doseeconduta.com.br/) · [Histórico](../REVISAO.md) · [Primeira revisão dos 510 cartões](revisao-clinica-2026-12-23.md)
 
+> **Atualização de 25/12/2026** · A [revisão das três pendências](revisao-pendencias-2026-12-25.md) esclareceu os registros de Streptase e Muvinlax de 7 g. O cetoprofeno em gotas dos 12 aos 17 anos segue sem esquema específico confirmado. Os resultados abaixo correspondem à versão de 23/12.
+
 **Versão 2026.12.23-r2 · 23 de dezembro de 2026**
 
 A revisão abrangeu os 27 cartões com ressalva explícita da versão anterior, com 39 apresentações. Começou pelas seis situações de maior risco. O catálogo mantém 510 cartões e 733 apresentações. Os dados clínicos dos outros 483 cartões permaneceram iguais.
