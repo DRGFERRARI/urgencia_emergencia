@@ -88,8 +88,17 @@ grupo("catalogo",()=>{
         if(m.somenteReferencia)verificar(!card.querySelector(".acoes2 select"),nome+" sem seletores de receita para consulta");
         if(!m.somenteReferencia && m.escolhaRx && m.rx?.nome) {
           const op=letra==="P"?m.rx.alvos:m.rx.opc;
-          const s=card.querySelector('select[aria-label="Dose na receita"],select[aria-label="Opção da receita"]');
-          verificar(op?.length>0 && s?.value==="-1" && !!motivoReceita(m,letra==="P",w,i,ch),nome+" exige escolha",m.nome);
+          const pendente=!!motivoReceita(m,letra==="P",w,i,ch);
+          if(letra==="P"){
+            const s=card.querySelector('select[aria-label="Dose na receita"]');
+            verificar(op?.length>0&&s?.value==="-1"&&pendente,nome+" exige escolha",m.nome);
+          }else{
+            const b=card.querySelector(".receitaAdulto"),v=b?.querySelectorAll("input");
+            const direta=["A128","A193","A308","A341"].includes(codigo)&&op.length===1;
+            verificar(op?.length>0&&pendente&&b?.textContent.includes(m.escolhaRx)&&
+              v?.length===(direta?0:op.length)&&![...v].some(x=>x.checked)&&
+              b.querySelector("button").disabled!==direta,nome+" conferência antes de prescrever",m.nome);
+          }
           confirmacao++;
         }
         if(m.avisoAntesRx||codigo==="A112"){

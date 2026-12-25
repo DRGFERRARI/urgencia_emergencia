@@ -312,12 +312,12 @@ async function testeFase2Tela(browser) {
   await ibu.locator(".btn", { hasText: "+ Receita" }).click();
   const r1 = await page.inputValue("#rxTexto");
   checa("receita de item novo usa a primeira opção", r1 === "USO ORAL\n\n1) Ibuprofeno 600 mg, comprimido\n   Tomar 1 comprimido por via oral de 8 em 8 horas, após as refeições, por 5 dias.", JSON.stringify(r1));
-  await ibu.locator("select[aria-label='Opção da receita']").selectOption("1");
+  await ibu.locator('.opcoesRx input[value="1"]').check();
   const r2 = await page.inputValue("#rxTexto");
   checa("trocar a opção muda o texto da receita", /após as refeições, se dor\.$/.test(r2), JSON.stringify(r2));
   await ibu.locator("select").first().selectOption("2");
   const r3 = await page.inputValue("#rxTexto");
-  checa("a receita guarda a apresentação e a opção marcadas", r3 === r2 && (await ibu.locator("select[aria-label='Opção da receita']").count()) === 0, JSON.stringify(r3));
+  checa("a receita guarda a apresentação e a opção marcadas", r3 === r2 && (await ibu.locator(".opcoesRx input, .conferirRx").count()) === 0, JSON.stringify(r3));
 
   /* Receituários próprios, na ordem: comum, antimicrobiano, controle especial, notificação B. */
   const r4 = await page.evaluate(() => { ["Amoxicilina|0", "Tramadol oral|0", "Diazepam oral"].forEach(n => { selecionados["A:" + n] = true; }); return gerarReceita(null, null); });
@@ -381,13 +381,13 @@ async function testeRevisaoFinal(browser) {
   await page.locator(".abrecat", { hasText: /^Cardiovascular oral/ }).click();
   const riva = await cartao(/^Rivaroxabana/);
   checa("rivaroxabana exige confirmar a fase antes de prescrever",await riva.locator(".btn",{hasText:"+ Receita"}).isDisabled());
-  await riva.locator('select[aria-label="Opção da receita"]').selectOption("0");
+  await riva.locator('input.conferirRx').check();
   await riva.locator(".btn", { hasText: "+ Receita" }).click();
   await riva.locator("select").first().selectOption("1");
   const a1 = await page.inputValue("#rxTexto");
   checa("rivaroxabana: trocar para 20 mg não tira os 21 dias de 15 mg da receita", /Rivaroxabana 15 mg/.test(a1) && !/Rivaroxabana 20 mg/.test(a1), JSON.stringify(a1));
   checa("rivaroxabana exige confirmar a fase antes de prescrever",await riva.locator(".btn",{hasText:"+ Receita"}).isDisabled());
-  await riva.locator('select[aria-label="Opção da receita"]').selectOption("0");
+  await riva.locator('input.conferirRx').check();
   await riva.locator(".btn", { hasText: "+ Receita" }).click();
   const a2 = await page.inputValue("#rxTexto");
   checa("rivaroxabana: as duas apresentações entram na receita", /1\) Rivaroxabana 15 mg[\s\S]*2\) Rivaroxabana 20 mg/.test(a2) && (await page.locator("#abrirRx").textContent()) === "Ver receita (2)", JSON.stringify(a2));
@@ -2173,7 +2173,7 @@ async function testeLote2(browser) {
   checa("glucagon na tela: item de emergência com linha de conduta", /GlucaGen/.test(await c.innerText()) && /GLUCAGON 1 MG \(1 FR \+ DILUENTE\) IM/.test(await c.locator(".pslinha").innerText()), (await c.innerText()).slice(0, 300));
   await page.fill("#busca", "duloxetina"); await page.waitForTimeout(250);
   c = await item(page, /^Duloxetina/);
-  await c.locator('select[aria-label="Opção da receita"]').selectOption("0");
+  await c.locator('.opcoesRx input[value="0"]').check();
   await c.locator(".bloco button", { hasText: "+ Receita" }).click();
   let rx = await page.inputValue("#rxTexto");
   checa("duloxetina: botão de receita gera o texto", /Cloridrato de duloxetina 30 mg[^\n]*\n   Tomar 1 cápsula \(30 mg\)/.test(rx), JSON.stringify(rx));
@@ -2505,7 +2505,7 @@ async function testeLote3(browser) {
   await page.fill("#busca", "atenolol"); await page.waitForTimeout(250);
   c = await item(page, /^Atenolol/);
   checa("atenolol na tela: nome comercial e botão de receita", (await c.locator(".marcas").innerText()) === "Nomes comerciais: Angipress (confira forma e concentração)." && (await c.locator(".bloco button", { hasText: "+ Receita" }).count()) === 1, (await c.innerText()).slice(0, 400));
-  await c.locator('select[aria-label="Opção da receita"]').selectOption("0");
+  await c.locator('.opcoesRx input[value="0"]').check();
   await c.locator(".bloco button", { hasText: "+ Receita" }).click();
   const rx = await page.inputValue("#rxTexto");
   checa("atenolol: botão de receita gera o texto de uso oral", /^USO ORAL\n\n1\) Atenolol \d+ mg[^\n]*\n   Tomar 1 comprimido/.test(rx), JSON.stringify(rx));
@@ -2643,7 +2643,7 @@ async function testeLote4(browser) {
   await page.fill("#busca", "seretide"); await page.waitForTimeout(250);
   let c = await item(page, /^Salmeterol \+ fluticasona/);
   checa("salmeterol + fluticasona na tela: achado pela marca, com nome comercial e botão de receita", (await c.locator(".marcas").innerText()) === "Nomes comerciais: Seretide, Combiwave (confira forma e concentração)." && (await c.locator(".bloco button", { hasText: "+ Receita" }).count()) === 1, (await c.innerText()).slice(0, 400));
-  await c.locator('select[aria-label="Opção da receita"]').selectOption("0");
+  await c.locator('input.conferirRx').check();
   await c.locator(".bloco button", { hasText: "+ Receita" }).click();
   let rx = await page.inputValue("#rxTexto");
   checa("salmeterol + fluticasona: a receita sai como uso inalatório, com a primeira apresentação (25 + 125 mcg)", /^USO INALATÓRIO\n\n1\) Salmeterol \(como xinafoato\) 25 mcg \+ propionato de fluticasona 125 mcg por dose[^\n]*\n   Aplicar 2 jatos, de preferência com espaçador, de 12 em 12 horas/.test(rx), JSON.stringify(rx));
@@ -6525,7 +6525,7 @@ async function testeIdentidade(browser) {
     /* A marca "✓ na receita" da lista aparece inteira: dentro da coluna do nome e sem ficar atrás da etiqueta da via (Clonazepam tem a etiqueta mais larga) */
     if (larg === 320 || larg === 1366) {
       await q.evaluate(() => { limparPaciente(); trocarModo("adu"); }); await q.waitForTimeout(120); await q.fill("#peso", "70"); await q.evaluate(() => abrirItem(ADULTO.filter(x => /^Clonazepam/.test(x.nome))[0])); await q.waitForTimeout(230);
-      await q.evaluate(()=>editarPerfil()); await q.fill("#anosCaso","40"); await q.locator('#det select[aria-label="Opção da receita"]').selectOption('0');
+      await q.evaluate(()=>editarPerfil()); await q.fill("#anosCaso","40"); await q.locator('#det input.conferirRx').check();
       await q.evaluate(() => [].forEach.call(document.querySelectorAll("#det .bloco .btn"), b => { if (/Receita/.test(b.textContent)) b.click(); })); await q.waitForTimeout(230);
       const mk = await q.evaluate(() => { const it = document.querySelector("#rol .it.on"), m = it && it.querySelector(".mk"), v = it && it.querySelector(".via"); if (!m || !v) return null; const a = m.getBoundingClientRect(), b = v.getBoundingClientRect(), p = m.parentElement.getBoundingClientRect();
         return { nome: it.textContent.slice(0, 10), txt: m.textContent, sobre: a.right > b.left + 0.5 && a.left < b.right - 0.5 && a.bottom > b.top + 0.5 && a.top < b.bottom - 0.5, dentro: a.right <= p.right + 0.5 && a.left >= p.left - 0.5, linhas: m.getClientRects().length }; });

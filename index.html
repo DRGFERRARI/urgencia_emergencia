@@ -631,6 +631,20 @@ h2{font-family:var(--fc);font-weight:700;letter-spacing:.1em;color:var(--text);f
 @media(max-width:520px){.pedirDado .btn{flex-grow:1}}
 .esquemaUnico{font-size:15px;line-height:1.3;margin:0 0 8px}
 .esquemaUnico strong{display:block;margin-bottom:4px}
+.receitaAdulto{overflow-wrap:anywhere}
+.receitaAdulto .apresentacaoRx{font-size:16px;line-height:1.3;font-weight:700;margin:0 0 8px}
+.receitaAdulto .alertaRx{margin:5px 0 8px;font-size:15px;line-height:1.35;font-weight:600}
+.receitaAdulto .previaRx{border-left:3px solid var(--accent);padding:8px 11px;margin:10px 0 0;white-space:pre-line;line-height:1.4;font-size:15.5px;background:var(--card-2)}
+.receitaAdulto .resumoRx{display:block;font-size:15.5px;font-weight:600;line-height:1.35;margin-bottom:8px}
+.opcoesRx{display:grid;gap:6px}
+.med .opcaoAdulto{display:flex;align-items:center;gap:10px;cursor:pointer;min-height:44px;line-height:1.32;color:var(--text);background:var(--card);padding:9px 10px;border:1px solid var(--line);border-radius:3px;font-size:15.5px;font-weight:500;overflow-wrap:anywhere}
+.med .opcaoAdulto input{flex:none;width:20px;height:20px;margin:0;accent-color:var(--accent);cursor:pointer}
+.med .opcaoAdulto:has(input:checked){border-color:var(--accent);background:var(--accent-soft);font-weight:600}
+.med .opcaoAdulto:focus-within{outline:2px solid var(--accent);outline-offset:2px}
+.med .opcaoAdulto:has(input:disabled){border-style:dashed;color:var(--muted);cursor:default}
+.med .opcaoAdulto input:disabled{cursor:default}
+.med .confirmacaoRx{font-size:15px;margin:7px 0}
+.receitaAdulto .tag.danger{display:block;white-space:normal;line-height:1.35;margin-top:7px}
 #casoAtual,.ferramenta>summary{font:700 14px/1.3 var(--fc);cursor:pointer;letter-spacing:.035em;overflow-wrap:anywhere}
 #casoAtual{padding:9px 2px;border-block:1px solid var(--line)}
 #perfilCaso[open]{flex-basis:100%;padding-bottom:8px}
@@ -6270,9 +6284,9 @@ function definirAp(id,k) {
   }
   apSel[id]=k;
 }
-function conferirTitulacao(m,ped,ch) {
+function conferirTitulacao(m,ped,ch,opcao=opSel[ch]) {
   if(!m.escolhaRx)return "";
-  const n=ped?alvoSel[m.nome]:opSel[ch];
+  const n=ped?alvoSel[m.nome]:opcao;
   if(n==null||!(ped?m.rx.alvos:m.rx.opc)?.[n])return m.escolhaRx;
   if(m.nome==="Lamotrigina"){
     const grupo=ped?n:[1,0,2][n];
@@ -6370,8 +6384,8 @@ function conferirSeringa(m,w,i) {
   const x=medidaFracionada(m,w,i);
   return x&&medidasConfirmadas[m.nome]!==x.id?(x.motivo||"Confirme a seringa oral para medir "+x.valor+" sem estimar entre as marcas"):"";
 }
-function motivoReceita(m, ped, w, i, ch) {
-  const escolha=conferirTitulacao(m,ped,ch);
+function motivoReceita(m, ped, w, i, ch, opcao=opSel[ch]) {
+  const escolha=conferirTitulacao(m,ped,ch,opcao);
   if(escolha)return escolha;
   const par=conflitoReceita(ch);
   if(par)return par;
@@ -6382,7 +6396,7 @@ function motivoReceita(m, ped, w, i, ch) {
     if(w<60)return "o esquema de até 30 mg de metoclopramida supera 0,5 mg/kg/dia neste peso (máximo de "+valorDose(w/2)+" mg/dia). Individualizar";
   }
   if(!ped&&m.paracetamolAdu&&w!=null&&w<50)return "abaixo de 50 kg, individualizar a dose diária de paracetamol e avaliar risco hepático";
-  if(!ped&&m.apixa&&opSel[ch]===0) {
+  if(!ped&&m.apixa&&opcao===0) {
     // A creatinina precisa ser confirmada no caso. Nunca importar a de uma escala sem vínculo.
     const n=Number(i>=960)+Number(w<=60),reduzida=m.rx.nome.includes("2,5 mg");
     if(n===2&&!reduzida)return "Na FA, peso ≤60 kg e idade ≥80 anos já indicam 2,5 mg de 12/12 h. Troque a apresentação";
@@ -7442,6 +7456,11 @@ const opSel = {};          // chave do medicamento -> índice da opção de rece
 function chaveRx(m0, k) { return chave(m0) + (modoApp !== "ped" && m0.aps ? "|" + (k != null ? k : apSel[chave(m0)] || 0) : ""); }
 /* Instrução da receita do item (já fundido por `efetivo`): opção escolhida, texto fixo ou função do peso. */
 function instrucaoRx(m, ch) { const rx = m.rx; return rx.opc ? (rx.opc[opSel[ch] || 0] || rx.opc[0])[1] : rx.txt; }
+function itemReceitaAdulto(m,w,ch) {
+  const rx=m.rx,t=instrucaoRx(m,ch);
+  return {titulo:rx.tituloPorPeso?.(w,opSel[ch]||0)||rx.nome,
+    texto:typeof t==="function"?(w?t(w):"[informe o peso para calcular]"):t,uso:rx.uso||"ORAL"};
+}
 
 /* Agrupar os itens só após avaliar os bloqueios no conjunto da seleção.
    O texto individual para o sistema do hospital não leva avisos administrativos. */
@@ -7483,7 +7502,7 @@ function partesReceita(w, i, bloqueios = []) {
       if (!selecionados[ch]) return;
       const m = efetivo(m0, k), rx = m.rx;
       if (!rx.nome) return;
-      const t = instrucaoRx(m, ch), it = { titulo: rx.tituloPorPeso?.(w,opSel[ch]||0)||rx.nome, texto: typeof t === "function" ? (w ? t(w) : "[informe o peso para calcular]") : t, uso: rx.uso || "ORAL" };
+      const it=itemReceitaAdulto(m,w,ch);
       const motivo = motivoReceita(m,false,w,i,ch);
       if (motivo) { it.texto = "[ATENÇÃO: " + motivo + "]"; bloqueios.push("ADULTO · " + m.nome + " — " + motivo); }
       incluir(it,rx.ctrl,m0.nome);
@@ -9365,7 +9384,66 @@ function seletor(opcoes, atual, rotulo, aoMudar) {
   return s;
 }
 
-function botaoRx(nome, habilitado) {
+/* A lista é fechada. Uma nova orientação ou uma segunda opção volta a exigir
+   a conferência separada. A confirmação só é registrada ao incluir. */
+const conferenciaNaInclusao=new Map([
+  ["Simeticona","Confirmar conta-gotas ou cápsula"],
+  ["Olopatadina","Conferir a concentração e o intervalo"],
+  ["Policresuleno + cinchocaína","Confira o local e a apresentação"],
+  ["Benzidamina","Escolha uma única apresentação de uso bucofaríngeo"]
+]);
+function confirmarNaInclusao(m){
+  return !!m.escolhaRx&&m.rx?.opc?.length===1&&conferenciaNaInclusao.get(m.nome)===m.escolhaRx;
+}
+function opcaoAdulto(tipo,nome,indice,texto,marcada,alterar) {
+  const label=el("label","opcaoAdulto"),campo=el("input");
+  campo.type=tipo;campo.name=nome;campo.value=String(indice);campo.checked=marcada;
+  campo.addEventListener("change",()=>alterar(indice,campo.checked));
+  label.append(campo,el("span",null,texto));
+  return label;
+}
+function opcoesDeReceita(b,m,ch,w,i){
+  const op=m.rx.opc||[],noClique=confirmarNaInclusao(m);
+  const atual=opSel[ch]??(m.escolhaRx&&!noClique?null:0);
+  const motivo=motivoReceita(m,false,w,i,ch,atual);
+  const espera=!!m.escolhaRx&&atual==null;
+  // Uma escolha pendente não deve esconder um impedimento independente dela.
+  const bloqueio=espera?(op.length===1?motivoReceita(m,false,w,i,ch,0):impedimento(m,false,w,i)||conflitoReceita(ch)):motivo;
+  const item=motivo?null:itemReceitaAdulto(m,w,ch);
+  b.classList.add("receitaAdulto");
+  b.appendChild(el("div","apresentacaoRx",item?.titulo||m.rx.nome));
+  const mudar=(n,marcada)=>{
+    if(marcada)opSel[ch]=n;else delete opSel[ch];
+    render();
+    const alvo=document.querySelector('#det .receitaAdulto input[value="'+n+'"]');
+    alvo?.focus({preventScroll:true});
+  };
+  if(op.length>1){
+    const opcoes=el("div","opcoesRx");
+    opcoes.setAttribute("role","radiogroup");
+    opcoes.setAttribute("aria-label","Opção da receita");
+    if(m.escolhaRx){
+      const aviso=el("div","alertaRx",m.escolhaRx);aviso.id="criterioRx";
+      b.appendChild(aviso);opcoes.setAttribute("aria-describedby",aviso.id);
+      opcoes.setAttribute("aria-required","true");
+    }
+    op.forEach(([texto],n)=>opcoes.appendChild(opcaoAdulto("radio","opcaoReceita",n,texto,atual===n,mudar)));
+    b.appendChild(opcoes);
+  }else if(op.length===1&&m.escolhaRx){
+    b.appendChild(el("span","resumoRx",op[0][0]));
+    if(noClique){
+      const aviso=el("div","alertaRx",m.escolhaRx);aviso.id="criterioRx";b.appendChild(aviso);
+    }else{
+      const rot=opcaoAdulto("checkbox","conferenciaReceita",0,m.escolhaRx,atual===0,mudar);
+      rot.classList.add("confirmacaoRx");
+      const caixa=rot.querySelector("input");
+      caixa.className="conferirRx";caixa.disabled=espera&&!!bloqueio;
+      b.appendChild(rot);
+    }
+  }
+  return {noClique,item,motivo,bloqueio};
+}
+function botaoRx(nome, habilitado, confirmarOpcao=false) {
   const on = !!selecionados[nome];
   const b = el("button", "btn" + (on ? " on" : ""), on ? "✓ Na receita" : "+ Receita");
   b.type = "button";
@@ -9380,6 +9458,7 @@ function botaoRx(nome, habilitado) {
         if (!window.confirm("A receita já tem " + outros.length + (outros.length === 1 ? " item" : " itens") + " de " + (adulto ? "Pediatria" : "Adulto") + ". Adulto e Pediatria não vão na mesma receita.\n\nOK: retirar " + (outros.length === 1 ? "esse item" : "esses itens") + " e começar a receita de " + (adulto ? "Adulto" : "Pediatria") + ".\nCancelar: manter a receita como está.")) return;
         outros.forEach(k => { delete selecionados[k]; });
       }
+      if(confirmarOpcao)opSel[nome]=0;
       selecionados[nome] = true;
       selecionarPerfil(origem);
     }
@@ -12571,7 +12650,7 @@ function cartao(m0, w, i, pesoOk) {
   (m.tags || []).forEach(t => card.appendChild(el("span", "tag warn", t)));
 
   const pedeIdade=!ped&&!cruzado&&i==null&&(m.checarIdade||m.avaliarIdade);
-  const pedePeso=!ped&&!cruzado&&w==null&&(m.exigirPeso||m.limiteMeto||psPorPeso(m)||typeof m.rx?.txt==="function");
+  const pedePeso=!ped&&!cruzado&&w==null&&(m.exigirPeso||m.limiteMeto||psPorPeso(m)||m.rx?.nome&&typeof instrucaoRx(m,chaveRx(m0))==="function");
   if(pedeIdade)card.insertBefore(pedirDado("idade",motivoIdade(m)),card.querySelector(":scope > .res"));
   if(pedePeso&&!m.enox)card.appendChild(pedirDado("peso","Confira o peso em kg para calcular a dose."));
   /* Ações: o que se faz na unidade (linha para a conduta) e o que vai para casa (receita). */
@@ -12649,8 +12728,7 @@ function cartao(m0, w, i, pesoOk) {
     if (!m.somenteReferencia && m.rx.durs && m.rx.durs.length > 1 && m.rx.nome)
       b.appendChild(seletor(m.rx.durs.map(d => "Receita: " + d[1]), durSel[m.nome] || 0, "Duração na receita", k => { durSel[m.nome] = k; render(); }));
     const ch = chaveRx(m0);
-    if (!m.somenteReferencia && m.rx.opc && (m.rx.opc.length > 1 || m.escolhaRx))
-      b.appendChild(seletorReceita(m.rx.opc.map(o => "Receita: " + o[0]), opSel[ch], "Opção da receita", k => { opSel[ch] = k; render(); },m.escolhaRx));
+    const adulto=!ped&&m.rx.nome&&!m.somenteReferencia?opcoesDeReceita(b,m,ch,w,i):null;
     if (m.rx.nome) {
       const medida=!m.somenteReferencia&&!ehChaveAdulto(ch)&&medidaFracionada(m,w,i);
       if(medida){
@@ -12660,7 +12738,7 @@ function cartao(m0, w, i, pesoOk) {
         label.append(box,document.createTextNode(medida.rotulo||"Confirmei uma seringa oral com marca para "+medida.valor+". Orientar o responsável e conferir a medida."));
         b.appendChild(label);
       }
-      const motivo = motivoReceita(m,!ehChaveAdulto(ch),w,i,ch);
+      const motivo = adulto?adulto.motivo:motivoReceita(m,!ehChaveAdulto(ch),w,i,ch);
       const q=!ehChaveAdulto(ch)&&!motivo&&w?itemReceita(m,w,i).liquido:null;
       if(q){
         const dose=valorDose(q.ml*m.conc)+" "+(m.un||"mg"),unica=q.dias===1&&q.vezes===1;
@@ -12668,7 +12746,8 @@ function cartao(m0, w, i, pesoOk) {
         aviso.append(el("strong",null,"Na receita · "+fmtPeso(q.ml)+" mL ("+dose+")"),unica?" em dose única.":" por tomada, "+q.vezes+(q.vezes===1?" vez":" vezes")+" ao dia por "+q.dias+" dias.");
         b.appendChild(aviso);
       }
-      const incluir=botaoRx(ch,!motivo);
+      const incluir=botaoRx(ch,!motivo,adulto?.noClique);
+      if(adulto?.noClique)incluir.setAttribute("aria-describedby","criterioRx");
       if(m.avisoAntesRx&&m.rx.opc?.length===1) {
         const aviso=el("div","esquemaUnico");
         aviso.id="avisoAntesRx";
@@ -12677,9 +12756,11 @@ function cartao(m0, w, i, pesoOk) {
         incluir.setAttribute("aria-describedby",aviso.id);
         b.appendChild(aviso);
       }
+      if(adulto?.item)b.appendChild(el("div","previaRx",adulto.item.texto));
       b.appendChild(incluir);
       if(q)b.appendChild(calculoFrascos(m,w,i,q));
-      if (motivo && !(pedeIdade&&motivo.startsWith("informe a idade"))) b.appendChild(el("span","tag danger",motivo.charAt(0).toUpperCase()+motivo.slice(1)+". Receita bloqueada."));
+      const trava=adulto?adulto.bloqueio:motivo;
+      if (trava && !(pedeIdade&&trava.startsWith("informe a idade"))) b.appendChild(el("span","tag danger",trava.charAt(0).toUpperCase()+trava.slice(1)+". Receita bloqueada."));
     } else b.appendChild(el("div", "nota", "Esta apresentação não tem receita. Escolha outra apresentação."));
     /* Outras apresentações deste item que já estão na receita. */
     if (modoApp !== "ped" && m0.aps) m0.aps.forEach((ap, k) => {
