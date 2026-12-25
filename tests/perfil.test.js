@@ -444,6 +444,91 @@ caso("Revalidar uma escolha obrigatória sem pressupor a primeira opção",390,a
   igual(await p.inputValue("#rxTexto"),original,"regime original não recuperado");
 });
 
+for(const largura of [390,1366]){
+  caso("Enter repetido não retira item reconfirmado de uma receita",largura,async p=>{
+    await p.click("#modoAdu");await abrir(p);await acao(p,"+ Receita").click();
+    await abrir(p,"Cefalexina");await p.locator("#det .receitaAdulto .opcoesRx input").nth(1).check();
+    await acao(p,"+ Receita").click();const original=await p.inputValue("#rxTexto");
+    for(const aba of ["Ped","Adu"]){
+      await p.click("#modo"+aba);await p.click("#usarPerfil");await p.click("#aplicarPerfil");
+    }
+    for(let n=0;n<2;n++){
+      if(largura<980)await p.tap("#abaRx");
+      await p.click("#corrigirPendencia");
+      ok(await p.evaluate(()=>document.activeElement.matches("[data-reconfirmar]")),"foco na ação incorreta");
+      await p.keyboard.down("Enter");await p.keyboard.down("Enter");await p.keyboard.up("Enter");
+      igual(await p.evaluate(()=>[contaSel(),itensConduta().length]),[2,0],"auto-repetição mudou a receita");
+      igual(await p.isDisabled("#copiarRx"),n===0,"liberação da cópia fora de hora");
+    }
+    igual(await p.inputValue("#rxTexto"),original,"receita recomposta sem os dois itens");
+    if(largura<980)await p.tap("#abaRx");
+    await p.click("#copiarRx");igual(await p.evaluate(()=>copias),[original],"cópia com item ausente");
+  });
+}
+caso("Enter repetido em Pediatria e Tópicos não remove o item revisto",1366,async p=>{
+  await p.fill("#peso","43");await p.fill("#idade","12");await abrir(p);
+  await acao(p,"+ Receita").click();
+  await p.fill("#busca","");await p.locator("#chips .chip",{hasText:"Tópicos"}).click();
+  await p.locator("#det li[data-topico^=Dexpantenol] button").first().click();
+  const anterior=await p.inputValue("#rxTexto");
+  for(const [aba,idade] of [["Adu","30"],["Ped","12"]]){
+    await p.click("#modo"+aba);await p.click("#usarPerfil");await p.fill("#corrigirIdade",idade);await p.click("#aplicarPerfil");
+  }
+  for(let n=0;n<2;n++){
+    await p.click("#corrigirPendencia");
+    ok(await p.evaluate(()=>document.activeElement.matches("[data-reconfirmar]")),"foco na ação errada");
+    await p.keyboard.down("Enter");await p.keyboard.down("Enter");await p.keyboard.up("Enter");
+    igual(await p.evaluate(()=>contaSel()),2,"teclado retirou item da receita pediátrica");
+  }
+  igual(await p.inputValue("#rxTexto"),anterior,"não manteve a receita de origem");
+});
+
+caso("Horário opcional da escala permanece no atendimento atual",1366,async p=>{
+  await selecionar(p,"adu");await p.click("#modoEsc");await p.fill("#busca","CURB-65");
+  await p.waitForFunction(()=>$("escNenhum"));await p.fill("#horaMedida","14:35");
+  await novo(p).click();ok(/escalas/.test(await p.innerText("#novoAtendimento")),"horário isolado não protegido");
+  await p.keyboard.press("Escape");igual(await p.inputValue("#horaMedida"),"14:35","cancelar apagou a hora");
+  await p.click("#escNenhum");await selecionar(p,"ped");await p.click("#aplicarPerfil");
+  igual(await p.inputValue("#horaMedida"),"14:35","correção perdeu a hora");
+  await p.click("#modoFicha");await p.click("#modoEsc");igual(await p.inputValue("#horaMedida"),"14:35","consultar outra aba perdeu a hora");
+  await p.click("#escFicha");igual(await p.inputValue("#horaMedida"),"","reutilizou a hora após envio");
+  ok(await p.evaluate(()=>ficha.esc.includes("14:35")),"não registrou a hora");
+  await p.fill("#horaMedida","15:00");await p.click("#escLimpar");igual(await p.inputValue("#horaMedida"),"","limpar conservou a medida");
+  await p.fill("#horaMedida","16:30");await novo(p).click();await p.click("#novoAdu");
+  await p.click("#modoEsc");await p.fill("#busca","CURB-65");await p.waitForFunction(()=>$("escNenhum"));
+  igual(await p.inputValue("#horaMedida"),"","horário de outro paciente");
+});
+caso("Duplo clique na reconfirmação não descarta o item",1366,async p=>{
+  await p.click("#modoAdu");await abrir(p);await acao(p,"+ Receita").click();
+  await abrir(p,"Cefalexina");await p.locator("#det .receitaAdulto .opcoesRx input").nth(1).check();await acao(p,"+ Receita").click();
+  const original=await p.inputValue("#rxTexto");
+  for(const aba of ["Ped","Adu"]){
+    await p.click("#modo"+aba);await p.click("#usarPerfil");await p.click("#aplicarPerfil");
+  }
+  await p.click("#corrigirPendencia");await p.locator("#det [data-reconfirmar]").click();
+  await p.click("#corrigirPendencia");await p.locator("#det [data-reconfirmar]").dblclick();
+  igual(await p.evaluate(()=>contaSel()),2,"duplo clique retirou a seleção");
+  igual(await p.inputValue("#rxTexto"),original,"liberou cópia parcial");
+});
+
+caso("Duplo toque na tela não remove a receita reconfirmada",390,async p=>{
+  await p.tap("#modoAdu");await abrir(p);await acao(p,"+ Receita").tap();
+  const original=await p.inputValue("#rxTexto");
+  for(const aba of ["Ped","Adu"]){
+    await p.tap("#modo"+aba);await p.tap("#usarPerfil");await p.tap("#aplicarPerfil");
+  }
+  await p.tap("#abaRx");await p.tap("#corrigirPendencia");
+  const b=p.locator("#det [data-reconfirmar]");
+  await b.scrollIntoViewIfNeeded();
+  const pos=await b.boundingBox(),x=pos.x+pos.width/2,y=pos.y+pos.height/2;
+  await p.touchscreen.tap(x,y);await p.touchscreen.tap(x,y);
+  igual(await p.evaluate(()=>contaSel()),1,"toque repetido retirou o item");
+  await p.tap("#abaRx");await p.tap("#copiarRx");
+  igual(await p.evaluate(()=>copias),[original],"receita incompleta após toque repetido");
+  await p.tap("#fecharRx");await p.waitForFunction(()=>performance.now()-ultimaReconfirmacao.instante>=500);
+  await acao(p,"Na receita").tap();igual(await p.evaluate(()=>contaSel()),0,"impossível retirar deliberadamente");
+});
+
 async function executar(){
   const b=await motor.launch();let falhas=0;
   try{

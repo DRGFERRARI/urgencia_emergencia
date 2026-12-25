@@ -6228,6 +6228,7 @@ let perfilAtivo = "";
 const nomePerfil = x => x === "adu" ? "Adulto" : x === "ped" ? "Pediatria" : "Escolher perfil";
 let revisaoPerfil=0;
 const reverReceitas=new Set();
+let ultimaReconfirmacao=null;
 function contextoPaciente() {
   const { w, i, idadeRuim } = lerEntradas();
   return { w, i, idadeRuim, pesoRuim: !!$("peso").value.trim() && w == null, perfil: perfilAtivo };
@@ -10305,12 +10306,19 @@ function botaoRx(nome, habilitado, confirmarOpcao=false) {
   b.type = "button";
   if(rever)b.dataset.reconfirmar="receita";
   b.disabled = !habilitado && (!on||rever);
+  // A ação de inclusão vira retirada no mesmo lugar. Segurar Enter não é um segundo pedido.
+  b.onkeydown=ev=>{if(ev.repeat&&(ev.key==="Enter"||ev.key===" "))ev.preventDefault();};
   const origem = modoApp;
-  b.onclick = () => {
+  b.onclick = ev => {
+    // O segundo toque pode chegar ao botão de retirada recém-desenhado.
+    if(on&&!rever&&ultimaReconfirmacao?.nome===nome&&
+       (ev?.detail>1||performance.now()-ultimaReconfirmacao.instante<500))return;
+    const devolverFoco=rever&&document.activeElement===b;
     if(rever){
       if(!habilitado||origem!==perfilAtivo||!b.isConnected)return;
       if(confirmarOpcao)opSel[nome]=0;
       reverReceitas.delete(nome);
+      ultimaReconfirmacao={nome,instante:performance.now()};
     }else if (on) delete selecionados[nome];
     else {
       /* Adulto e Pediatria não vão na mesma receita: o peso e a idade do topo valem para um paciente só. */
@@ -10324,6 +10332,11 @@ function botaoRx(nome, habilitado, confirmarOpcao=false) {
       selecionarPerfil(origem);
     }
     render();
+    if(devolverFoco){
+      const topico=[...document.querySelectorAll("#det [data-topico]")].find(li=>li.dataset.topico===nome);
+      const rotulo=topico||document.querySelector("#det .med h3");
+      if(rotulo){rotulo.tabIndex=-1;rotulo.focus({preventScroll:true});}
+    }
   };
   return b;
 }
@@ -13895,7 +13908,7 @@ function render() {
   /* Guarda onde estava o foco dentro do cartão, para devolvê-lo depois de redesenhar. */
   const controles = d => Array.prototype.slice.call(d.querySelectorAll("button, select, input"));
   const focado=document.activeElement;
-  const posFoco=$("det")?.contains(focado)&&!focado.closest(".consultaPerfil")?controles($("det")).indexOf(focado):-1;
+  const posFoco=$("det")?.contains(focado)&&!focado.closest(".consultaPerfil,[data-reconfirmar]")?controles($("det")).indexOf(focado):-1;
   lista.textContent = "";
   let total = 0;
 
@@ -14230,7 +14243,8 @@ function resumoAtendimento(){
   if(rx)registros.push("receita ("+rx+")");
   if(temEdicaoPainel())registros.push("edições manuais");
   if(transferenciaPreenchida())registros.push("transferência");
-  if(Object.values(escSel).some(r=>Object.keys(r).length)||Object.keys(escNada).length)registros.push("escalas");
+  if(Object.values(escSel).some(r=>Object.keys(r).length)||Object.keys(escNada).length||Object.keys(escHora).length)
+    registros.push("escalas");
   const escolhas=Object.keys(opSel).length||Object.keys(alvoSel).length||Object.values(durSel).some(Boolean)||
     Object.values(psSel).some(n=>Number.isInteger(n)&&n>=0);
   if(escolhas&&!n&&!rx)registros.push("escolhas nos cartões");
@@ -14367,7 +14381,7 @@ function novoAtendimento(alvo){
 }
 /* Novo paciente: limpa tudo o que é do atendimento (peso, idade, busca, receita, ficha e escolhas), mantendo modo, grupo e tema. */
 function limparPaciente() {
-  revisaoPerfil=0;reverReceitas.clear();
+  revisaoPerfil=0;reverReceitas.clear();ultimaReconfirmacao=null;
   copiado.partes.clear(); delete copiado.ficha; delete copiado.rx;
   origemRenal=null;
   frascosConfirmados.clear();
@@ -14384,7 +14398,7 @@ function limparPaciente() {
   $("copiarRx").disabled=true;
   $("mudancaTexto").replaceChildren(); $("mudancaTexto").hidden=true; $("rxTexto").value=""; $("rxExtras").replaceChildren();
   $("peso").value = ""; $("idade").value = ""; $("idadeUn").value = "a"; $("busca").value = ""; buscaDe.med = buscaDe.esc = ""; aberto = recolhido = false; atendimento++;
-  [selecionados, apSel, durSel, alvoSel, prazosPed, confirmacoesPed, medidasConfirmadas, infSel, psSel, psAssin, opSel, selItem, escSel, escNada, painelGuardado, enoxOp, ccpOp, correcaoSC, cadPed].forEach(o => { Object.keys(o).forEach(k => { delete o[k]; }); });
+  [selecionados, apSel, durSel, alvoSel, prazosPed, confirmacoesPed, medidasConfirmadas, infSel, psSel, psAssin, opSel, selItem, escSel, escNada, escHora, painelGuardado, enoxOp, ccpOp, correcaoSC, cadPed].forEach(o => { Object.keys(o).forEach(k => { delete o[k]; }); });
   ficha = fichaNova(ficha.caixa); catAtual = "Todos"; listaNova = true; $("painel").className = ""; painelAssin = null;
   if (modoApp === "ficha") montarFicha(); else montarChips();
   rotuloFicha(); render(); medirCabecalho(); pintaAbaRx();
@@ -14446,6 +14460,7 @@ const ESCALAS = [
 /* ESCALAS-FIM */
 const escSel = {};   // respostas por escala: { id: { posição do item: valor } }
 const escNada = {};  // confirmação explícita de ausência dos critérios não marcados
+const escHora = {};  // horário ainda não enviado, por escala e só neste atendimento
 /* Escala só de caixas de marcar: sem nada marcado, não dá para saber se foi avaliada ou só aberta. */
 const escSoCaixas = e => e.modo !== "calc" && e.itens.every(it => it.tipo === "check");
 /* Aceita decimais e milhares explícitos com vírgula. Não colar algarismos separados
@@ -14604,6 +14619,7 @@ function enviarEscala(e,linha,finalizar) {
     else linhas.push(texto);
     env[e.id]={texto,hora:h};
     ficha.esc=linhas.join("\n");
+    delete escHora[e.id];
     if($("horaMedida"))$("horaMedida").value="";
     finalizar?.();
   };
@@ -14703,7 +14719,9 @@ function cartaoEscala(e) {
   const res = el("div"); res.id = "escRes"; res.setAttribute("role", "status"); card.appendChild(res);
   const ac = el("div", "escAcoes"), bf = el("button", "btn solid", "Enviar para a Ficha"), bc = el("button", "btn", "Copiar linha"), bl = el("button", "btn", "Limpar escala");
   bf.id = "escFicha"; bc.id = "escCopiar"; bl.id = "escLimpar"; bf.type = bc.type = bl.type = "button";
-  const hora=campoSessao("horaMedida","Horário da medida · opcional","",{tipo:"time"});
+  const hora=campoSessao("horaMedida","Horário da medida · opcional",escHora[e.id],{tipo:"time",mudar:h=>{
+    if(h)escHora[e.id]=h;else delete escHora[e.id];
+  }});
   hora.className="hora-medida";card.appendChild(hora);
   bf.onclick = () => {
     const x=escResultado(e); if(x.ok) enviarEscala(e,x.linha,()=>{rotuloFicha();bf.textContent="Enviado ✓";});
@@ -14716,7 +14734,7 @@ function cartaoEscala(e) {
     if(await copiarDe(t,bc) || !bc.isConnected || t.value!==(ficha.caixa?escResultado(e).linha?.toLocaleUpperCase("pt-BR"):escResultado(e).linha)) t.remove();
     else { t.removeAttribute("style"); t.className="copiaManual";ac.after(t);t.focus();t.select(); }
   };
-  bl.onclick = () => { delete escSel[e.id]; delete escNada[e.id]; render(); };
+  bl.onclick = () => { delete escSel[e.id]; delete escNada[e.id]; delete escHora[e.id]; render(); };
   if (escSoCaixas(e)) {
     for (const id of ["escNenhum","escRestantes"]) {
       const bn = el("button","btn"); bn.id=id; bn.type="button";
