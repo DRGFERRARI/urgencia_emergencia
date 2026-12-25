@@ -641,7 +641,7 @@ h2{font-family:var(--fc);font-weight:700;letter-spacing:.1em;color:var(--text);f
 .opcoesRx,.opcoesPS{display:grid;gap:6px;grid-template-columns:minmax(0,1fr)}
 .opcoesPS .opcaoAdulto span{white-space:pre-line;min-width:0}
 .opcoesPS .opcaoAdulto .pslinha{background:none;padding:0;margin:0;border:0;letter-spacing:inherit;font:inherit}
-.maisPS>summary{padding:11px 0;cursor:pointer;min-height:44px;font-weight:600;line-height:1.35;overflow-wrap:anywhere}
+.maisPS>summary{scroll-margin-top:calc(var(--hh) + 8px);padding:11px 0;cursor:pointer;min-height:44px;font-weight:600;line-height:1.35;overflow-wrap:anywhere}
 .maisPS[open]+.pslinha{display:none}
 .bloco .irDose:not([hidden]){display:flex;justify-content:center;align-items:center;text-decoration:none;min-height:44px;white-space:normal;text-align:center}
 .bloco .irDose[hidden]{display:none}
@@ -6067,7 +6067,12 @@ const chaveInf = (m,ap) => chave(m) + "|" + (ap ?? apSel[chave(m)] ?? 0);
 /* Texto da dose desejada: o que foi digitado; se nada foi digitado e a infusão tem dose única (mínimo = máximo), essa dose. */
 const doseInf = (m,ap) => { const t = infSel[chaveInf(m,ap)]; return t != null ? t : m.inf.min === m.inf.max ? fmt3(m.inf.min) : ""; };
 const psSel = {};    // chave do medicamento -> origem da linha em Adulto ou índice em Pediatria
-const psAssin = {};  // Pediatria: peso, idade e apresentação em que a linha foi escolhida; se mudarem, a escolha volta à primeira linha
+const psAssin = {};  // Dados vinculados a uma escolha de conduta.
+function invalidarLinhaPed(id){
+  const k="P:"+id;
+  if(psSel[k]!=null)psSel[k]=-1; // houve escolha, mas sua posição já não é segura
+  delete psAssin[k];
+}
 
 /* O alvo digitado não deve mudar entre o campo, o cálculo, o texto e a conferência da bomba. */
 function alvoTexto(n) { return n.toLocaleString("pt-BR",{maximumSignificantDigits:15,useGrouping:false}); }
@@ -6358,6 +6363,7 @@ const temReceitaPed=m=>!!m.rx?.nome&&!m.somenteReferencia;
 function definirAp(id,k) {
   if(ehChaveAdulto(id) && (apSel[id]??0)!==k)delete psSel[id];
   if(!ehChaveAdulto(id) && (apSel[id]??0)!==k) {
+    invalidarLinhaPed(id);
     delete alvoSel[id];
     delete confirmacoesPed[id];
     delete prazosPed[id];
@@ -7409,18 +7415,29 @@ function linhasCatalogoPed(m, w, i) {
 function temCondutaNestaApresentacao(m){
   return !!(m.ps?.length||m.inf?.ps||m.enox||m.regCorrecao||m.cargaPendente);
 }
-function condutaDoAdulto(b,card,m,w,i,aoInf,pedeIdade,pedePeso){
-  const k=chave(m),peso=pesoAdulto(),trava=impedimento(m,false,w,i);
-  const linhas=()=>trava?[]:opcoesCondutaAdulto(m,peso);
+function condutaDoCartao(b,card,m,w,i,aoInf,{ped,pesoOk,pedeIdade,pedePeso,dadosPendentes,dadoIndicado}){
+  const id=chave(m),k=ped?"P:"+id:id,trava=impedimento(m,ped,w,i);
+  const linhas=()=>{
+    if(trava)return [];
+    if(!ped)return opcoesCondutaAdulto(m,pesoAdulto());
+    return pesoOk?linhasPSped(m,w,i).map((texto,n)=>({texto,origens:[n]})):[];
+  };
   let ops=linhas(),ls=ops.map(o=>o.texto);
-  const obrigatoria=m.avaliarIdade&&i>=900&&ls.length>1;
-  const escolha=()=>psSel[k]==null?(obrigatoria||!ls.length?-1:0):ops.findIndex(o=>o.origens.includes(psSel[k]));
+  const obrigatoria=!ped&&m.avaliarIdade&&i>=900&&ls.length>1;
+  const escolha=()=>{
+    if(ped&&ls.length===1)return 0;
+    return psSel[k]==null?(obrigatoria||!ls.length?-1:0):ops.findIndex(o=>o.origens.includes(psSel[k]));
+  };
+  const escolherLinha=n=>{
+    psSel[k]=ops[n].origens[0];
+    if(ped)psAssin[k]={w,i,ap:apSel[id]||0};
+  };
   const mudou=ls.length&&psSel[k]!=null&&escolha()<0;
-  const rever=mudou?el("div","alert warn","A linha escolhida está indisponível com os dados atuais. Confira os dados ou selecione outra linha."):null;
+  const rever=mudou?el("div","alert warn",ped?"Os dados mudaram. Escolha a linha para a conduta.":"A linha escolhida está indisponível com os dados atuais. Confira os dados ou selecione outra linha."):null;
   const restricao=l=>restricaoPreparo(m,l)||alertaAlergia(m,l);
   const incluir=el("button","btn","+ Conduta"),nota=el("div","tag warn"),previa=el("div","pslinha");
   incluir.type="button";
-  const dose=card.querySelector("input.dose"),atalho=el("a","btn irDose");
+  const dose=!ped&&card.querySelector("input.dose"),atalho=el("a","btn irDose");
   if(dose){
     atalho.href="#"+dose.id;atalho.setAttribute("aria-controls",dose.id);
     atalho.onclick=ev=>{ev.preventDefault();focarCampo(dose);dose.select();};
@@ -7458,16 +7475,32 @@ function condutaDoAdulto(b,card,m,w,i,aoInf,pedeIdade,pedePeso){
       grupo.setAttribute("aria-describedby",rever.id);b.appendChild(rever);
     }
     ls.forEach((t,n)=>{
-      const escolher=()=>{psSel[k]=ops[n].origens[0];atualizar();};
+      const escolher=()=>{escolherLinha(n);atualizar();};
       const rot=opcaoCartao("radio","opcaoConduta",n,"",false,escolher);
       const campo=rot.querySelector("input");
       // Tocar na opção já destacada também expressa uma escolha, sem disparar change.
-      campo.addEventListener("click",()=>{if(campo.checked)psSel[k]=ops[n].origens[0];});
+      let apontou=false;
+      if(ped&&longo){
+        rot.addEventListener("pointerdown",()=>{apontou=true;});
+        rot.addEventListener("pointercancel",()=>{apontou=false;});
+        campo.addEventListener("keydown",()=>{apontou=false;});
+      }
+      campo.addEventListener("click",()=>{
+        if(!campo.checked)return;
+        escolherLinha(n);
+        // Após um toque, mostrar a linha e o botão juntos. Setas continuam no grupo.
+        if(apontou){
+          apontou=false;atualizar();resumo.parentElement.open=false;
+          resumo.focus({preventScroll:true});
+          resumo.scrollIntoView({block:"start",inline:"nearest"});
+        }
+      });
       alternativas.push({campo,texto:rot.querySelector("span")});
       grupo.appendChild(rot);
     });
     if(longo){
       const mais=el("details","maisPS");
+      if(ped&&mudou)mais.open=true;
       mais.append(resumo,grupo);b.append(mais,previa);
     }else b.appendChild(grupo);
   }else if(ls.length)b.appendChild(previa);
@@ -7476,10 +7509,24 @@ function condutaDoAdulto(b,card,m,w,i,aoInf,pedeIdade,pedePeso){
   incluir.onclick=()=>{
     const l=ls[escolha()];
     if(incluir.disabled||!l||trava||restricao(l))return;
-    selecionarPerfil("adu");incluirDoCartao(incluir,l,origemPlano(m,"adu",apSel[k]||0,l));
+    const modo=ped?"ped":"adu";
+    if(ped){
+      const atual=contextoPaciente();
+      if(!incluir.isConnected||atual.w!==w||atual.i!==i||impedimento(m,true,w,i)){render();return;}
+      if(ls.length>1)escolherLinha(escolha());
+    }
+    selecionarPerfil(modo);incluirDoCartao(incluir,l,origemPlano(m,modo,apSel[id]||0,l));
   };
   if(dose)b.appendChild(atalho);
   b.append(incluir,nota);
+  if(ped){
+    if(trava&&!dadoIndicado(trava))b.appendChild(el("span","tag danger",trava.charAt(0).toUpperCase()+trava.slice(1)));
+    if(!trava&&!ls.length&&!dadosPendentes)b.appendChild(el("span","tag warn",m.fr?
+      "A dose não cabe neste frasco ou está fora da idade ou do peso mínimos. Sem linha de conduta.":
+      "Sem linha de conduta para este peso, idade ou apresentação."));
+    if(ls.length===1&&psSel[k]===-1)b.appendChild(el("div","nota","Os dados mudaram. Confira a única linha disponível."));
+    return;
+  }
   if(trava&&!((pedeIdade&&trava.startsWith("informe a idade"))||(pedePeso&&trava.startsWith("informe o peso"))))
     b.appendChild(el("span","tag danger",trava.replace(/\.$/,"")+". Inclusão de adulto bloqueada."));
   if(!trava&&!pedePeso&&!m.enox&&!m.ccp&&!m.regCorrecao&&!m.cargaPendente&&!ls.length)
@@ -13101,29 +13148,10 @@ function cartao(m0, w, i, pesoOk) {
   /* Ações: o que se faz na unidade (linha para a conduta) e o que vai para casa (receita). */
   const acoes = el("div", "acoes2");
   const bloco = titulo => { const b = el("div", "bloco"); b.appendChild(el("div", "rot", titulo)); acoes.appendChild(b); return b; };
-  const naUnidade=temPS(m0)&&temCondutaNestaApresentacao(m);
-  if(naUnidade)condutaDoAdulto(bloco("Na unidade"),card,m,w,i,aoInf,pedeIdade,pedePeso);
-  if (modoApp === "ped" && usoUnidadePed(m0)) {
-    const b = bloco("Na unidade");
-    const trava = impedimento(m,true,w,i);
-    const k = "P:" + chave(m), ls = pesoOk && !trava ? linhasPSped(m, w, i) : [], pv = el("div", "pslinha");
-    /* A escolha é guardada por posição: com outro peso, idade ou apresentação a mesma posição seria outra dose ou outra via. */
-    const assin = w + "|" + i + "|" + (apSel[chave(m)] || 0);
-    if (psAssin[k] !== assin) { psAssin[k] = assin; delete psSel[k]; }
-    const escolhida = () => ls[Math.min(psSel[k] || 0, ls.length - 1)] || "";
-    /* Infusão contínua: as linhas só diferem no fim (vazão e dose), que a caixa corta no celular; a caixa mostra só essa parte e a linha inteira fica logo abaixo. */
-    const rotPs = m.psInf ? ls.map(l => l.slice(l.indexOf(" EV EM BIC A ") + 13)) : ls;
-    if (ls.length > 1) { const sp = seletor(rotPs, Math.min(psSel[k] || 0, ls.length - 1), "Linha para a conduta", n => { psSel[k] = n; pv.textContent = escolhida(); }); sp.className = "ps"; b.appendChild(sp); }
-    if (ls.length) { pv.textContent = escolhida(); b.appendChild(pv); }
-    const bc = el("button", "btn", "+ Conduta"); bc.type = "button"; bc.disabled = !ls.length;
-    bc.onclick = () => { const l=escolhida(); if(!l||trava)return; selecionarPerfil("ped"); incluirDoCartao(bc,l,origemPlano(m,"ped",apSel[chave(m)]||0,l)); };
-    b.appendChild(bc);
-    if (trava) {
-      if(!dadoIndicado(trava))b.appendChild(el("span","tag danger",trava.charAt(0).toUpperCase()+trava.slice(1)));
-    } else if (!ls.length&&!dadosPendentes) b.appendChild(el("span", "tag warn", m.fr ? "A dose não cabe neste frasco ou está fora da idade ou do peso mínimos: sem linha de conduta"
-      : "Sem linha de conduta para este peso, idade ou apresentação"));
-    else if(ls.length)b.appendChild(el("div", "nota", "Confira a linha e ajuste na Ficha se precisar."));
-  }
+  const naUnidade=ped?usoUnidadePed(m0)&&!m.somenteReferencia&&!m.estimativa&&!m.semPS:
+    temPS(m0)&&temCondutaNestaApresentacao(m);
+  if(naUnidade)condutaDoCartao(bloco("Na unidade"),card,m,w,i,aoInf,
+    {ped,pesoOk,pedeIdade,pedePeso,dadosPendentes,dadoIndicado});
   const outraNaReceita=!ped&&m0.aps?.some((ap,k)=>k!==(apSel[chave(m0)]||0)&&selecionados[chave(m0)+"|"+k]);
   if(ped&&m.rx&&!m.rx.nome&&!m.somenteReferencia)
     card.appendChild(el("div","apres semReceita","Uso na unidade. Esta apresentação não tem receita para casa."));
@@ -13181,7 +13209,7 @@ function cartao(m0, w, i, pesoOk) {
     });
   }
   if (acoes.children.length) card.appendChild(acoes);
-  if(naUnidade||modoApp==="ped"&&usoUnidadePed(m0)) {
+  if(naUnidade) {
     const revisar=botaoAcao("Revisar ficha",revisarFicha,null,"btn revisarFicha");
     revisar.hidden=!(itensConduta().length||ficha.eventos.length||ficha.revisoes.length);
     card.appendChild(revisar);
@@ -13345,6 +13373,12 @@ function render() {
   // Uma escolha explícita pode mudar a dose, mesmo se o nome do medicamento permanecer igual.
   const atual=contextoPaciente();
   const mudouCaso=(w,i)=>atual.w!==w||atual.i!==i||atual.idadeRuim||atual.pesoRuim||atual.perfil==="adu";
+  // A correção pode ser feita na Ficha ou em outro cartão, inclusive com volta ao valor inicial.
+  for(const k of Object.keys(psAssin)){
+    if(!k.startsWith("P:"))continue;
+    const {w,i,ap}=psAssin[k],id=k.slice(2);
+    if(mudouCaso(w,i)||ap!==(apSel[id]||0))invalidarLinhaPed(id);
+  }
   for(const [id,v] of Object.entries(confirmacoesPed)) {
     if(mudouCaso(v.w,v.i)){
       delete confirmacoesPed[id];

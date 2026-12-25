@@ -42,9 +42,9 @@
 
 **Files:** index.html, tests/pediatria.test.js e testes de regressão dos controles modificados
 
-- [ ] Reproduzir linhas ilegíveis, escolhas antigas e blocos sem ação.
-- [ ] Apresentar opções completas sem perder via, preparo e dose. Garantir que só a alternativa visível possa entrar na Ficha e que a troca de paciente invalide o vínculo.
-- [ ] Rodar `node tests/pediatria.test.js conduta` nos dois motores. Expected: texto completo, sem opção obsoleta e sem linha indevida.
+- [x] Reproduzir linhas ilegíveis, escolhas antigas e blocos sem ação.
+- [x] Apresentar opções completas sem perder via, preparo e dose. Garantir que só a alternativa visível possa entrar na Ficha e que a troca de paciente invalide o vínculo.
+- [x] Rodar `node tests/pediatria.test.js conduta` nos dois motores. Expected: texto completo, sem opção obsoleta e sem linha indevida.
 
 ### Task 4: Busca e retorno à Ficha
 

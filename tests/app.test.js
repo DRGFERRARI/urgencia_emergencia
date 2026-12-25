@@ -1761,13 +1761,16 @@ async function testeLote1(browser) {
   checa("ceftriaxona IV 14 kg: linha de conduta com dose, volume e concentração do frasco IV", (await c.locator(".pslinha").innerText()) === L1, await c.locator(".pslinha").innerText());
   await c.locator(".bloco button", { hasText: "+ Conduta" }).click();
   checa("ceftriaxona IV: a linha entra na conduta da Ficha", (await page.evaluate(() => ficha.cd)).split("\n").pop() === L1, await page.evaluate(() => ficha.cd));
-  await c.locator("select.ps").selectOption({ index: 1 });
+  await c.locator(".maisPS summary").click();
+  await c.locator(".opcoesPS input").nth(1).check();
   checa("escolher a segunda linha muda o visor (dois frascos para a segunda dose IV)", (await c.locator(".pslinha").innerText()) === L2, await c.locator(".pslinha").innerText());
   await c.locator(".bloco button", { hasText: "+ Conduta" }).click();
   await page.click("#atualizarPlano");
   checa("o botão atualiza para a linha escolhida, não a primeira", (await page.evaluate(() => ficha.cd)).split("\n").pop() === L2, await page.evaluate(() => ficha.cd));
   await page.fill("#peso", "9");
-  checa("mudar o peso devolve a escolha à primeira linha (a posição guardada seria outra dose)", (await page.locator("#det .card.med .pslinha").innerText()) === "CEFTRIAXONA 450 MG (4,5 ML DA SOLUÇÃO DE 100 MG/ML) IV, 1X/DIA — COMPLETAR COM SF 0,9% ATÉ 22,5 ML"+fimIV, await page.locator("#det .card.med .pslinha").innerText());
+  checa("mudar o peso invalida a escolha anterior sem aceitar outra dose", await page.locator("#det .opcoesPS input:checked").count()===0&&await page.locator("#det .bloco button",{hasText:"+ Conduta"}).isDisabled());
+  await page.locator("#det .opcoesPS input").first().check();
+  checa("a primeira linha é recalculada e pode ser selecionada", (await page.locator("#det .card.med .pslinha").innerText()) === "CEFTRIAXONA 450 MG (4,5 ML DA SOLUÇÃO DE 100 MG/ML) IV, 1X/DIA — COMPLETAR COM SF 0,9% ATÉ 22,5 ML"+fimIV, await page.locator("#det .card.med .pslinha").innerText());
   await page.fill("#peso", "14");
   c = page.locator("#det .card.med");
   await c.locator("select").first().selectOption({index:2});
@@ -1776,7 +1779,7 @@ async function testeLote1(browser) {
   await c.locator(".confirmarIM input").check();
   const unica=await c.locator(".pslinha").innerText();
   checa("ceftriaxona IM por otite em 14 kg usa 700 mg do frasco de 1 g e não oferece a dose venosa de 75 mg/kg",
-    /^CEFTRIAXONA 700 MG \(≈ 2,46 ML A 285 MG\/ML NA TABELA DE DOSES PARCIAIS\) IM,/.test(unica)&&/NUNCA IV/.test(unica)&&!(await c.locator("select.ps").count()),unica);
+    /^CEFTRIAXONA 700 MG \(≈ 2,46 ML A 285 MG\/ML NA TABELA DE DOSES PARCIAIS\) IM,/.test(unica)&&/NUNCA IV/.test(unica)&&!(await c.locator("select.ps,.opcoesPS").count()),unica);
   await c.locator(".bloco button", { hasText: "+ Receita" }).click();
   let rx = await page.inputValue("#rxTexto");
   checa("ceftriaxona IM na receita: uso injetável, 50 mg/kg por 3 dias", rx === "USO INJETÁVEL\n\n1) Ceftriaxona 1 g, pó para solução injetável intramuscular (com diluente de lidocaína 1%)\n   Aplicar 700 mg (≈ 2,46 mL a 285 mg/mL, referência Rocefin 1 g em 2,9 mL de lidocaína 1%, nunca IV) por via intramuscular profunda, 1 vez ao dia, por 3 dias (3 frascos). Aplicar em serviço de saúde, conferindo o volume por local.", JSON.stringify(rx));
@@ -1790,6 +1793,8 @@ async function testeLote1(browser) {
   checa("trocar para o frasco IV avisa que ele não tem receita", /não tem receita/.test(aviso) && /retirar o item da receita/.test(aviso), aviso);
   checa("trocar para o frasco IV tira a ceftriaxona da receita e não deixa item sem nome", !/undefined/.test(rx) && !/Ceftriaxona/.test(rx) && !(await page.evaluate(() => !!selecionados["Ceftriaxona — dose padrão"])), JSON.stringify(rx));
   c = page.locator("#det .card.med");
+  checa("voltar ao frasco IV requer escolher de novo a linha venosa", await c.locator(".opcoesPS input:checked").count()===0&&await c.locator(".bloco button",{hasText:"+ Conduta"}).isDisabled());
+  await c.locator(".opcoesPS input").first().check();
   checa("frasco IV: linha de conduta venosa, sem bloco de receita ou duração", (await c.locator(".pslinha").innerText()) === L1 && (await c.locator(".opcoesDuracao,.receitaPed,[aria-label='Duração na receita']").count()) === 0 && /não tem receita/.test(await c.innerText()), await c.locator(".pslinha").innerText());
   /* Ampola de uso adulto, sem linha de prescrição em crianças. */
   await page.fill("#idade", "");
@@ -3787,7 +3792,7 @@ async function testeLote6(browser) {
   checa("aciclovir injetável exige idade",await c.locator(".bloco button",{hasText:"+ Conduta"}).isDisabled()&&/Informe a idade/.test(await c.innerText())&&/12 anos/.test(await c.innerText()));
   await page.fill("#idade", "13"); await page.waitForTimeout(250);
   c = page.locator("#det .card.med");
-  checa("aciclovir IV em 13 anos e 20 kg usa 100 mg para HSV mucocutâneo e 200 mg na encefalite",/^ACICLOVIR 100 MG \(4 ML .*HSV MUCOCUTÂNEO.*20 ML FINAIS.*60 MIN/.test(await c.locator(".pslinha").innerText())&&/200 MG \(8 ML .*ENCEFALITE.*40 ML FINAIS.*60 MIN/.test((await c.locator("select.ps option").allTextContents()).join()),await c.innerText());
+  checa("aciclovir IV em 13 anos e 20 kg usa 100 mg para HSV mucocutâneo e 200 mg na encefalite",/^ACICLOVIR 100 MG \(4 ML .*HSV MUCOCUTÂNEO.*20 ML FINAIS.*60 MIN/.test(await c.locator(".pslinha").innerText())&&/200 MG \(8 ML .*ENCEFALITE.*40 ML FINAIS.*60 MIN/.test((await c.locator(".opcoesPS label").allTextContents()).join()),await c.innerText());
   await page.fill("#idade", "1"); await page.fill("#busca", "tazocin"); await page.waitForTimeout(250);
   c = await item(page, /^Piperacilina \+ tazobactam/);
   checa("piperacilina + tazobactam na tela com 1 ano: etiqueta vermelha de idade mínima de 2 anos e botão de conduta desligado", (await c.locator(".tag.danger").allInnerTexts()).join(" | ").includes("ABAIXO da idade mínima: 2 anos") && (await c.locator(".bloco button", { hasText: "+ Conduta" }).isDisabled()), (await c.locator(".tag").allInnerTexts()).join(" | "));
@@ -3800,11 +3805,11 @@ async function testeLote6(browser) {
   checa("doxiciclina na receita com o volume de Campinas, descarte e reavaliação",/^USO ORAL\n\n1\) Doxiciclina 100 mg, comprimido solúvel\n   Usar apenas.*100 mg em 10 mL.*4,4 mL \(44 mg\).*12 horas.*3 dias após o fim da febre.*Descartar o restante/.test(rx),rx);
   await page.fill("#busca", "ceclor"); await page.waitForTimeout(250);
   c = await item(page, /^Cefaclor/);
-  const selDose = c.locator("select", { has: page.locator("option", { hasText: "Receita: 20 mg/kg/dia — demais infecções" }) }), selDur = c.locator("select", { has: page.locator("option", { hasText: "Receita: 7 dias" }) });
-  checa("cefaclor na tela: seletores de dose (40 ou 20 mg/kg/dia) e de duração (10 ou 7 dias) da receita", (await selDose.count()) === 1 && (await selDur.count()) === 1 && (await selDose.locator("option").allInnerTexts()).join(" | ") === "Receita: 40 mg/kg/dia — otite e casos graves | Receita: 20 mg/kg/dia — demais infecções", (await c.locator("select option").allInnerTexts()).join(" | "));
-  await selDose.selectOption({ index: 1 }); await page.waitForTimeout(150);
-  c = page.locator("#det .card.med");
-  await c.locator("select", { has: page.locator("option", { hasText: "Receita: 7 dias" }) }).selectOption({ index: 1 }); await page.waitForTimeout(150);
+  const selDose=c.locator(".opcoesRx label"),selDur=c.locator(".opcoesDuracao label");
+  checa("cefaclor na tela: dose e duração disponíveis por toque", (await selDose.allTextContents()).join(" | ") === "40 mg/kg/dia — otite e casos graves | 20 mg/kg/dia — demais infecções" &&
+    (await selDur.allTextContents()).join(" | ")==="10 dias | 7 dias", (await selDose.allInnerTexts()).join(" | "));
+  await selDose.nth(1).click();
+  await selDur.nth(1).click();
   await page.locator("#det .card.med .bloco button", { hasText: "+ Receita" }).click();
   const rx2 = await page.inputValue("#rxTexto");
   checa("cefaclor (20 kg): escolher 20 mg/kg/dia e 7 dias muda a receita para 2,7 mL de 8/8 h, 56,7 mL no total", /^USO ORAL\n\n1\) Cefaclor 250 mg\/5 mL, suspensão oral — 56,7 mL no total\n   Dar 2,7 mL por via oral de 8 em 8 horas, 1 hora antes ou 2 horas depois das refeições, por 7 dias\./.test(rx2), JSON.stringify(rx2));
@@ -5138,7 +5143,7 @@ async function testeLote9(browser) {
   let c = await item(page, /^Noradrenalina/);
   let t = await c.innerText();
   checa("noradrenalina, 10 kg, por veia periférica, concentração em base e vigilância", (await c.locator(".marcas").innerText())==="Nomes comerciais: Hyponor (confira forma e concentração)."&&/1 mg \(1 mL da ampola de 4 mg\/4 mL\) \+ 130 mL de SG 5% = 131 mL/.test(t)&&/3,93 a 7,86 mL\/h/.test(t)&&(await c.locator(".pslinha").innerText())==="NORADRENALINA BASE 1 MG (1 ML) + SG 5% 130 ML (7,63 MCG/ML) EV EM BIC A 3,93 ML/H (0,05 MCG/KG/MIN; 10 KG) — PERIFÉRICO TEMPORÁRIO EM VEIA CALIBROSA, VIGIAR EXTRAVASAMENTO"&&!await c.locator(".bloco button",{hasText:"+ Receita"}).count(),t.slice(0,500));
-  const ops = await c.locator("select.ps option").allInnerTexts();
+  const ops = await c.locator(".opcoesPS label").allTextContents();
   checa("noradrenalina, via e dose em cada escolha",ops.length===2&&/3,93 ML\/H \(0,05 MCG\/KG\/MIN; 10 KG\)/.test(ops[0])&&/7,86 ML\/H \(0,1 MCG\/KG\/MIN; 10 KG\)/.test(ops[1]),ops.join(" | "));
   await c.locator(".bloco button", { hasText: "+ Conduta" }).click();
   const cond=await page.evaluate(()=>ficha.cd);

@@ -223,4 +223,102 @@ teste("receita","confirmações de indicação e de medida independentes, sem he
   await medida.check();await p.selectOption('#det select[aria-label^="Apresentação"]',"1");
   ok(!await x.isChecked()&&!await medida.count()&&await rx(p).isDisabled(),"troca de formulação");
 });
+async function linha(p,k){
+  const expandir=p.locator("#det .maisPS:not([open]) summary");
+  if(await expandir.count())await expandir.click();
+  await p.locator("#det .opcoesPS input").nth(k).check();
+}
+teste("conduta","via, dose e preparo legíveis em todas as apresentações",1366,async p=>{
+  const r=await p.evaluate(()=>{
+    const erros=[],unidade=new Set(),multi=new Set(),semAcao=new Set();let alternativas=0;
+    perfilAtivo="ped";$("idadeUn").value="m";
+    for(const m0 of MEDS)for(const [k] of (m0.aps||[m0]).entries()){
+      definirAp(m0.nome,k);const m=efetivo(m0),id=REVISAO_DA_DOSE[m0.nome][0]+"."+k;
+      const confere=(x,t)=>{if(!x)erros.push(id+" "+t);};
+      for(const [w,i] of [[5,4],[18,68],[42,144],[75,215]]){
+        $("peso").value=w;$("idade").value=i;
+        const c=cartao(m0,w,i,true),b=[...c.querySelectorAll(".bloco")].find(x=>x.querySelector(".rot")?.textContent==="Na unidade");
+        if(!usoUnidadePed(m0)||m.semPS||m.estimativa||m.somenteReferencia){
+          confere(!b,"ação impossível");
+          if(usoUnidadePed(m0))semAcao.add(id);
+          continue;
+        }
+        unidade.add(id);
+        const ls=impedimento(m,true,w,i)?[]:linhasPSped(m,w,i);
+        const op=[...c.querySelectorAll(".opcoesPS label")];
+        confere(b&&!c.querySelector("select.ps"),"menu de conduta");
+        const acao=b?.querySelector(".acao"),texto=b?.querySelector(".pslinha")?.textContent;
+        confere(acao&&acao.disabled===!ls.length,"ação divergente");
+        if(ls.length)confere(texto===ls[0],"prévia");
+        if(ls.length>1){
+          multi.add(id);alternativas+=ls.length;
+          confere(op.length===ls.length&&op.every((l,j)=>l.textContent===ls[j]&&l.querySelector("input")?.checked===(j===0)),"alternativas divergentes");
+          confere(c.querySelector(".opcoesPS")?.getAttribute("role")==="radiogroup","grupo");
+        }else confere(!op.length,"opção sem escolha");
+      }
+    }
+    return {erros,unidade:unidade.size,multi:multi.size,semAcao:semAcao.size,alternativas};
+  });
+  ok(!r.erros.length,JSON.stringify(r.erros.slice(0,9)));
+  ok(r.unidade===112&&r.semAcao===7&&r.multi>=60&&r.alternativas>300,JSON.stringify(r));
+});
+teste("conduta","troca de dados com cartão fechado não reaproveita via ou posição",390,async p=>{
+  await abrir(p,"Dipirona injetável");
+  const ops=p.locator("#det .opcoesPS input");
+  ok(await ops.count()===4,"faltaram opções IV e IM");
+  await linha(p,3);
+  const escolhida=await p.locator("#det .opcoesPS label").nth(3).textContent();
+  ok(/\bIM\b/.test(escolhida)&&await p.evaluate(()=>!ficha.planos.length),"escolha ou inclusão");
+  await abrir(p,"Hidrocortisona");
+  await p.fill("#peso","19");await p.fill("#peso","18");
+  await abrir(p,"Dipirona injetável");
+  ok(!await p.locator("#det .opcoesPS input:checked").count()&&await ps(p).isDisabled()&&await p.isVisible("#reverLinhaPS"),"escolha antiga após voltar");
+  await linha(p,2);await ps(p).click();
+  const via=await p.locator("#det .opcoesPS label").nth(2).textContent();
+  ok(/\bIM\b/.test(via)&&await p.evaluate(t=>ficha.planos.length===1&&ficha.cd===t&&ficha.planos[0].linha===t,via),"linha não corresponde");
+  await p.fill("#idade","8");
+  ok(await ps(p).isDisabled()&&await p.evaluate(()=>pendenciasPlano().length>0),"não invalidou a via anterior");
+  ok((await p.locator("#det .opcoesPS label").allTextContents()).every(s=>/\bIM\b/.test(s)),"ofereceu linha IV a lactente");
+  await novo(p);await abrir(p,"Dipirona injetável");
+  ok(await ops.first().isChecked()&&await p.evaluate(()=>!ficha.cd&&!ficha.planos.length),"Novo não limpou a escolha");
+});
+teste("conduta","vazão escolhida, correção de peso e abertura da Ficha",320,async p=>{
+  await abrir(p,"Noradrenalina",0,10,36);
+  const ops=p.locator("#det .opcoesPS label");
+  ok(await ops.count()===2,"duas linhas de infusão");
+  await linha(p,1);
+  const t=await ops.nth(1).textContent();
+  ok(/7,86 ML\/H/.test(t)&&/10 KG/.test(t),"linha ou peso da infusão");
+  await ps(p).click();await p.click("#modoFicha");
+  ok((await p.inputValue("#f-cd")).includes(t),"linha divergente na Ficha");
+  await p.fill("#peso","11");await p.getByRole("button",{name:"Voltar ao cartão"}).click();
+  ok(await ps(p).isDisabled()&&!await p.locator("#det .opcoesPS input:checked").count(),"passou para a primeira vazão sem aviso");
+  await linha(p,0);
+  ok(await ps(p).isEnabled()&&/11 KG/.test(await ops.first().textContent())&&await p.evaluate(()=>pendenciasPlano().length===1),"reavaliação ou edição implícita");
+});
+teste("conduta","troca da apresentação solta a escolha e respeita o preparo IM",360,async p=>{
+  await abrir(p,"Ceftriaxona — dose padrão",0,14,36);
+  const ap=p.locator('#det select[aria-label^="Apresentação"]');
+  ok(await p.locator("#det .opcoesPS input").count()===2,"alternativas de dose");
+  await linha(p,1);await ap.selectOption("2");
+  ok(await ps(p).isDisabled()&&await rx(p).isDisabled(),"IM sem conferir preparo");
+  await p.check("#det .confirmarIM input");
+  ok(await ps(p).isEnabled()&&!await p.locator("#det .opcoesPS").count()&&/\bIM\b/.test(await p.innerText("#det .pslinha")),"IM liberou opção incorreta");
+  await ap.selectOption("0");
+  ok(await ps(p).isDisabled()&&!await p.locator("#det .opcoesPS input:checked").count(),"ao voltar à IV, assumiu a dose");
+  await linha(p,0);await ps(p).click();
+  ok(await p.evaluate(()=>/\bIV\b/.test(ficha.cd)&&!/\bIM\b/.test(ficha.cd)),"via trocada");
+});
+teste("conduta","lista longa recolhe no toque e permanece aberta com as setas",360,async p=>{
+  await abrir(p,"Dipirona injetável");
+  const painel=p.locator("#det .maisPS"),op= painel.locator("label");
+  await painel.locator("summary").tap();
+  const t=await op.last().textContent();
+  await op.last().tap();
+  ok(!await painel.evaluate(e=>e.open)&&await p.locator("#det .pslinha").isVisible()&&await p.innerText("#det .pslinha")===t,"linha não ficou à vista");
+  ok(await p.locator("#det .pslinha").evaluate(e=>e.getBoundingClientRect().top>=document.querySelector("header").getBoundingClientRect().bottom-1),"cabeçalho encobriu o preparo");
+  await painel.locator("summary").click();await painel.locator("input").last().focus();
+  await p.keyboard.press("ArrowUp");
+  ok(await painel.evaluate(e=>e.open)&&await painel.locator("input").nth(2).isChecked(),"lista fechou durante navegação por teclado");
+});
 executar().catch(e=>{console.error(e.message);process.exitCode=1;});
