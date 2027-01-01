@@ -1,6 +1,6 @@
 # Dose e Conduta · 1º de janeiro de 2027
 
-**Versão 2027.01.01-r2** · Calculadoras e gasometria arterial · Prévia local
+**Versão 2027.01.01-r2** · Calculadoras e gasometria arterial
 
 ### Calculadoras
 
@@ -23,7 +23,7 @@ Na Ficha, a tabela compara registros íntegros do campo **Escalas e cálculos**,
 
 As faixas arteriais e a conferência de coerência seguem o [guia de interpretação de gasometrias de 2025](https://safpj.co.za/index.php/safpj/article/download/6058/pdf#page=2). As estimativas de compensação seguem a [tabela do Manual MSD](https://www.msdmanuals.com/pt/profissional/multimedia/table/altera%C3%A7%C3%B5es-e-compensa%C3%A7%C3%B5es-prim%C3%A1rias-em-dist%C3%BArbios-%C3%A1cidos-base-simples). Para o AG e a correção pela albumina, consulte o [painel de especialistas publicado em Annals of Intensive Care](https://link.springer.com/article/10.1186/s13613-019-0563-2) e o [estudo sobre intervalos laboratoriais de referência](https://onlinelibrary.wiley.com/doi/10.1111/imj.15396). Para as particularidades da gestação, veja a [revisão de fisiologia materna](https://pmc.ncbi.nlm.nih.gov/articles/PMC4928162/).
 
-Catálogo e esquemas de dose preservados. A restrição de receita automática de P071 permanece ativa dos 12 aos 17 anos. A prévia foi desenvolvida para avaliação com dados fictícios. Revisão técnica e testes de software não substituem validação clínica independente.
+Catálogo e esquemas de dose preservados. A restrição de receita automática de P071 permanece ativa dos 12 aos 17 anos. A ferramenta passou por testes de software com dados fictícios e revisão técnica. A validação clínica independente continua pendente.
 
 **Versão 2027.01.01-r1** · Atualização 1 · Ferramentas de plantão
 
