@@ -995,7 +995,7 @@ async function testeEscalas(browser) {
     });
     return { n: ESCALAS.length, ruins: ruins };
   });
-  checa("dados das escalas íntegros (campos, níveis e interpretação para todo total possível)", d.ruins.length === 0 && d.n === 31, d.n + " escalas; " + d.ruins.slice(0, 6).join(" | "));
+  checa("dados das escalas íntegros (campos, níveis e interpretação para todo total possível)", d.ruins.length === 0 && d.n === 32, d.n + " escalas; " + d.ruins.slice(0, 6).join(" | "));
   checa("escalas sem erro de JavaScript", erros.length === 0, erros.join(" | "));
   await page.close();
 }
