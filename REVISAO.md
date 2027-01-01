@@ -1,5 +1,30 @@
 # Dose e Conduta · 1º de janeiro de 2027
 
+**Versão 2027.01.01-r4** · Dicionário CID-10
+
+### Consulta no plantão
+
+Na **Ficha**, toque em **CID-10** ao lado da hipótese diagnóstica. O dicionário também aparece nos atalhos de Pediatria, Adulto e Calculadoras. Use a estrela para fixá-lo. Procure um código com ou sem ponto, um termo com ou sem acento ou uma sigla. Na busca geral, digite um código ou escreva “CID” antes do termo. Na busca de medicamentos da Ficha pediátrica, use o próprio código ou o prefixo “CID” para abrir o dicionário. É possível navegar pelos 22 capítulos e pelos grupos.
+
+- **Consultar e copiar.** Abra uma entrada para conferir o título, a edição de origem, os alertas e as subdivisões. **Copiar código** copia apenas o identificador com a pontuação. Se o navegador recusar a cópia, o campo permite selecionar o código manualmente.
+- **Acrescentar à Ficha.** Confira a prévia e marque a confirmação. O código e a descrição são acrescentados ao texto da hipótese, sem substituir o que já foi escrito. A inclusão é bloqueada se o código já estiver no campo, se o perfil estiver incoerente ou se o atendimento mudar durante a conferência. A consulta não cria conduta, prescrição nem evento.
+- **Limites.** As siglas e as descrições anteriores ajudam na localização. A escolha é sempre do profissional. Não há sugestão automática de diagnóstico nem verificação de todas as regras de inclusão, exclusão, óbito ou faturamento. Confira a versão que o serviço utiliza.
+- **Privacidade.** A base está dentro do HTML. A busca e a navegação funcionam sem rede. O favorito guarda apenas o atalho do dicionário. Abrir os links das fontes exige conexão.
+
+### Base brasileira e referências
+
+A [tabela eletrônica de 2019 do CC BR-FIC, Ministério da Saúde](http://plataforma.saude.gov.br/cc-br-fic/#cid10Tabelas-2019) determina a presença e a situação dos **14.446 registros brasileiros**. São 14.364 ativos e 82 inativos. Ambos os totais incluem categorias. As 10 entradas adicionais dos [metadados da OMS de 2019](https://icdcdn.who.int/icd10/index.html) que não aparecem nessa tabela ficam restritas à consulta. Duas têm título na lista nacional de atualizações e oito conservam o título original em inglês.
+
+- Os nomes completos e a hierarquia partem das [tabelas do DATASUS de 2008](http://www2.datasus.gov.br/cid10/V2008/descrcsv.htm). Na escolha do título, prevalecem as [descrições atualizadas pelo Ministério da Saúde, páginas 17 a 24](https://dive.saude.sc.gov.br/phocadownload/06-sistemas-informacoes/sim/manuais-protocolos/LISTA-ATUALIZACAO-CODIGOS-CID-10.pdf#page=17) e uma seleção da [lista de alterações de 2019/2020](http://plataforma.saude.gov.br/cc-br-fic/CID10-v2019-lista-codigos.xlsx). O gerador preserva a descrição anterior para comparação. A origem indicada em cada entrada se refere ao título. As faixas de navegação abrangem as categorias posteriores, inclusive O93 e U92.
+- O [SIGTAP de dezembro de 2026](http://sigtap.datasus.gov.br/tabela-unificada/app/download.jsp) informa exclusivamente se o identificador consta nessa competência. A presença no SIGTAP pode coexistir com a inativação em outra tabela.
+- Os registros inativos, as referências externas à tabela brasileira, O93 e suas subdivisões, U99 e as divergências de situação entre as tabelas brasileiras (I84, U06, U06.9, U80, U81 e U89) ficam apenas para consulta. Em Z91.7 há divergência de significado entre a lista de alterações brasileira e a OMS. O botão para consultar uma categoria relacionada nunca efetua uma troca de código.
+- A Ficha tem um campo único de hipótese. Por segurança, o app permite consultar e copiar, sem inserir ali, as [manifestações com asterisco](https://dive.saude.sc.gov.br/phocadownload/06-sistemas-informacoes/sim/manuais-protocolos/CID%2010%20volume%202.pdf#page=33) e os códigos adicionais de [B95–B98](https://icd.who.int/browse10/2019/en/GetConcept?ConceptId=B95), [R65](https://icd.who.int/browse10/2019/en/GetConcept?ConceptId=R52), [U82–U85](https://icd.who.int/browse10/2019/en/GetConcept?ConceptId=U82), [Y90–Y98](https://icd.who.int/browse10/2019/en/GetConcept?ConceptId=Y95) e [U12.9](https://cdn.who.int/media/docs/default-source/classification/icd/covid-19/covid-19-coding-updates-3-4-combined.pdf?download=true#page=2). Quando há subdivisões nacionais, escolha o nível específico.
+- **Créditos.** International Classification of Diseases, Tenth Revision (ICD-10), Sixth Edition, 2019. Geneva, World Health Organization, 2019. © OMS. [CC BY-ND 3.0 IGO](https://creativecommons.org/licenses/by-nd/3.0/igo/). Tradução da edição brasileira de 2008 pelo Centro Colaborador da OMS para a Classificação de Doenças em Português, FSP-USP, Edusp. A OMS não endossa o aplicativo.
+
+O script `tools/gerar_cid10.py` registra os seis arquivos de origem e seus resumos SHA-256. Para conferir o HTML sem alterá-lo, use `python3 tools/gerar_cid10.py PASTA_DAS_FONTES --check` com as versões das dependências indicadas no script. A planilha principal é [PREVISAO_TABELA_CID10.xlsx](http://plataforma.saude.gov.br/cc-br-fic/PREVISAO_TABELA_CID10.xlsx). Os arquivos de preparação não são necessários para usar a versão offline.
+
+O catálogo, as 32 calculadoras, os alertas e as proteções de dose, inclusive o bloqueio de receita automática de P071 entre 12 e 17 anos, foram preservados. Testes de software com dados fictícios e revisão técnica independente. Permanecem pendentes a validação clínica independente e o teste em iPhone físico.
+
 **Versão 2027.01.01-r3** · Sódio corrigido e osmolaridade sérica
 
 ### Cálculos e registro
