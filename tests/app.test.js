@@ -995,7 +995,7 @@ async function testeEscalas(browser) {
     });
     return { n: ESCALAS.length, ruins: ruins };
   });
-  checa("dados das escalas íntegros (campos, níveis e interpretação para todo total possível)", d.ruins.length === 0 && d.n === 30, d.n + " escalas; " + d.ruins.slice(0, 6).join(" | "));
+  checa("dados das escalas íntegros (campos, níveis e interpretação para todo total possível)", d.ruins.length === 0 && d.n === 31, d.n + " escalas; " + d.ruins.slice(0, 6).join(" | "));
   checa("escalas sem erro de JavaScript", erros.length === 0, erros.join(" | "));
   await page.close();
 }
@@ -6192,7 +6192,7 @@ async function testeInterface(browser) {
   await page.locator("#rol .it").first().click();
   checa("tocar no nome parecido abre o cartão dele", (e = await estado(page)).h3 !== null && e.h3 === e.on, JSON.stringify(e));
   e = await busca(page, "glasgow");
-  checa("nome de escala no Adulto oferece a aba Escalas", e.atalhos.length === 1 && /Escalas/.test(e.atalhos[0]), e.atalhos.join());
+  checa("nome de escala no Adulto oferece a aba Calculadoras", e.atalhos.length === 1 && /Calculadoras/.test(e.atalhos[0]), e.atalhos.join());
   await page.locator(".atalho").click();
   checa("o atalho abre as Escalas com a mesma busca", (await page.evaluate(() => modoApp)) === "esc" && (await page.locator("#rol .it").count()) >= 1);
   await page.click("#modoPed"); await page.fill("#peso", "14"); await page.fill("#idade", "3");
@@ -6591,7 +6591,7 @@ async function testeColegas(browser) {
   await tem("refluxo", "Omeprazol oral"); await tem("gastrite","Hidróxido de alumínio + hidróxido de magnésio"); await tem("corrimento", "Metronidazol"); await tem("taquiarritmia", "Amiodarona — taquiarritmia com pulso"); await tem("fibrilação atrial", "Varfarina"); await tem("fibrilação atrial", "Digoxina"); await tem("fibrilação", "Varfarina");
   await tem("dor precordial", "AAS"); await tem("corrimento vaginal", "Metronidazol"); await tem("corrimento vaginal", "Secnidazol");
   const fv = await busca("fibrilação ventricular"); checa("colegas: “fibrilação ventricular” não traz verapamil", fv.indexOf("Verapamil injetável") < 0, fv.join(" | "));
-  for (const q of ["ator", "dopa", "aden", "atro", "imip", "prev", "preve"]) { await busca(q); checa("colegas: “" + q + "” não oferece atalho de escala", !/Ver em Escalas/.test(await p.evaluate(() => document.querySelector("#lista").innerText))); }
+  for (const q of ["ator", "dopa", "aden", "atro", "imip", "prev", "preve"]) { await busca(q); checa("colegas: “" + q + "” não oferece atalho de escala", !/Ver em Calculadoras/.test(await p.evaluate(() => document.querySelector("#lista").innerText))); }
   const gas = await p.evaluate(() => document.querySelector("#lista").innerText); await busca("gastrite");
   checa("colegas: “gastrite” não cai mais em nomes parecidos", !/Nomes parecidos/i.test(await p.evaluate(() => document.querySelector("#lista").innerText)), gas.slice(0, 80));
   /* Não trazer lixo: os sinônimos novos não mudam buscas vizinhas */
@@ -6603,7 +6603,7 @@ async function testeColegas(browser) {
   for (const par of [["ECG-P", 1], ["CHA2DS2-VA", 1], ["abcd", 1], ["heart", 1], ["chadsvasc", 1], ["wellstep", 1]]) { const l = await busca(par[0]); checa("colegas: “" + par[0] + "” em Escalas traz " + par[1], l.length === par[1], l.join(" | ")); }
   const nada = await busca("xyzw"); checa("colegas: sigla inexistente continua sem achar escala", nada.length === 0, nada.join(" | "));
   await p.click("#modoAdu"); await busca("curb65");
-  checa("colegas: “curb65” no Adulto oferece o atalho para Escalas", /Ver em Escalas: CURB-65/.test(await p.evaluate(() => document.querySelector("#lista").innerText)));
+  checa("colegas: “curb65” no Adulto oferece o atalho para Escalas", /Ver em Calculadoras · CURB-65/.test(await p.evaluate(() => document.querySelector("#lista").innerText)));
   /* Rodapé */
   const rod = await p.evaluate(() => { const f = document.querySelector("footer"), a = f.querySelector("a"); return { t: f.innerText, href: a && a.getAttribute("href"), alvo: a && a.target, vis: f.getBoundingClientRect().height > 0, cab: (document.querySelector("h1 small") || {}).textContent }; });
   checa("colegas: o rodapé mostra o nome, a data da revisão (a mesma do cabeçalho) e o link do registro", rod.vis && /Dose e Conduta/.test(rod.t) && rod.href === "https://github.com/DRGFERRARI/urgencia_emergencia/blob/main/REVISAO.md" && rod.alvo === "_blank" && /Catálogo de medicamentos · (\d\d\/\d\d\/\d{4})/.test(rod.t) && rod.t.match(/Catálogo de medicamentos · (\d\d\/\d\d\/\d{4})/)[1] === (rod.cab.match(/(\d\d\/\d\d\/\d{4})/) || [])[1], JSON.stringify(rod).slice(0, 300));

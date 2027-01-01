@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#141618">
 <meta name="robots" content="noindex">
 <meta name="referrer" content="no-referrer">
-<meta name="version" content="2027.01.01-r1">
+<meta name="version" content="2027.01.01-r2">
 <title>Dose e Conduta</title>
 <meta name="application-name" content="Dose e Conduta">
 <meta property="og:type" content="website">
@@ -18,7 +18,7 @@
 <meta property="og:image" content="https://doseeconduta.com.br/compartilhar.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Dose e Conduta. Apoio para médicos no plantão. Pediatria, Adulto, Ficha e Escalas.">
+<meta property="og:image:alt" content="Dose e Conduta. Apoio para médicos no plantão. Pediatria, Adulto, Ficha e Calculadoras.">
 <meta name="apple-mobile-web-app-title" content="Dose e Conduta">
 <meta name="description" content="Doses, receita, ficha e escalas para o plantão de pronto-socorro, adulto e pediátrico.">
 <!-- Ícone: a marca D/C, como etiqueta. Na aba vai embutido (e inverte no tema escuro do navegador); o PNG serve ao atalho no celular e no Mac. -->
@@ -269,7 +269,7 @@
   #rxTexto { font: 14px/1.45 Menlo, Consolas, monospace; flex: 1 1 auto; min-height: 42vh; resize: none; }
   #painel .acoes { display: flex; margin: 6px -4px 0; flex-wrap: wrap; }
   #painel .acoes .btn { flex: 1 1 auto; margin: 4px; }
-  /* Aba Escalas: cada item é um grupo de opções ou um critério de sim/não; o resultado fica num quadro à parte. */
+  /* Aba Calculadoras: cada item é um grupo de opções ou um critério de sim/não; o resultado fica num quadro à parte. */
   .escItem { margin: 12px 0 0; }
   .escRot { font-size: 13.5px; font-weight: 600; margin-bottom: 4px; }
   .escAjuda { font-size: 12.5px; color: var(--muted); margin: -2px 0 4px; }
@@ -672,7 +672,7 @@ dialog.caso.perfilDialogo .btn{margin:0;min-height:44px;flex:1 1 auto}
  #campoPeso,#campoIdade{padding-inline:4px 1px}
  #campoPeso input,#campoIdade input{padding-inline:2px}
 }
-@media(min-width:980px) and (max-width:1199px){
+@media(min-width:980px) and (max-width:1279px){
  #campoPeso,#campoIdade{display:block;position:relative;padding:15px 3px 0}
  #campoPeso label,#campoIdade label{position:absolute;left:8px;top:3px;line-height:1.1}
  #campoPeso input,#campoIdade input,#campoIdade select{padding-block:0}
@@ -1136,6 +1136,95 @@ dialog.utilModal .pendenciaTurno .caixa,dialog.utilModal .pendenciaTurno button{
   .doseSRI{display:flex;align-items:baseline;gap:6px 12px;flex-wrap:wrap}
   .casa .utilPlantao .btn{padding-inline:5px;flex-basis:116px}
 }
+/* Gasometria usa os mesmos cartões e controles da biblioteca. */
+@media(min-width:980px) and (max-width:1050px){
+  .inputs{margin-inline:2px}
+  .modo .btn{padding-inline:5px}
+  .extras{margin-left:0}
+  #rotModo{padding-inline:6px}
+}
+@media(min-width:1440px) and (max-width:1500px){
+  .inputs{margin-inline:5px}
+}
+@media(min-width:980px) and (pointer:coarse){
+  .modo .btn{min-height:44px}
+}
+@media(max-width:979px){
+  .modo #modoEsc{flex-grow:1.5;letter-spacing:.025em}
+  #abrirGasometria,#gasAbrirFicha,[data-fixo="esc:gasometria"],.gasometria :is(summary,input,button,select){
+    scroll-margin-top:calc(var(--hh) + 4px);
+    scroll-margin-bottom:calc(68px + env(safe-area-inset-bottom));
+  }
+}
+@media(max-width:374px){
+  .modo .btn,.modo .btn:first-child,.modo .btn:last-child{font-size:11.5px;letter-spacing:.01em}
+  .modo #modoPed{flex-grow:1.12}
+  .modo #modoEsc{flex-grow:1.62;letter-spacing:0}
+  .modo #modoFicha{flex-grow:.80}
+}
+.gasometria .gasCampos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:12px 0 8px}
+.gasometria .gasOpcionais{grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:14px}
+.gasCampos label{display:flex;flex-direction:column;align-items:flex-start;min-width:0;font:650 16px/1.2 var(--fc)}
+.gasCampos label span{display:block;font:500 14px/1.3 var(--f);color:var(--muted);margin-bottom:5px}
+#det .gasCampos input{width:100%;min-width:0;min-height:46px;margin:auto 0 0;padding:7px 9px;font:600 20px/1.25 var(--fc);font-variant-numeric:tabular-nums}
+.gasCampos label:focus-within{color:var(--accent)}
+.gasCampos input[aria-invalid=true]{border-color:var(--danger-text)}
+.gasMais,.gasSaida{font-size:15px;line-height:1.32;margin-top:10px;border-top:1px solid var(--line);overflow-wrap:anywhere}
+.gasMais summary,.gasSaida summary{font:650 16px/1.25 var(--fc);padding:12px 0;min-height:44px;cursor:pointer;color:var(--accent)}
+.gasMais .nota{margin:0;font-size:14px;line-height:1.3}
+.gasMais[open] #gasDadosAtivos,#gasDadosAtivos:empty{display:none}
+#gasDadosAtivos:not(:empty){font:550 14px/1.35 var(--f);color:var(--text);margin:5px 0 1px}
+#gasComplemento:not([open]) #gasDadosAtivos:not(:empty){display:block}
+#limparGasOpcionais{margin:0 0 10px;min-height:44px}
+@media(min-width:980px){
+  .gasometria .gasOpcionais{grid-template-columns:repeat(auto-fit,minmax(min(100%,141px),1fr))}
+  .gasometria .hora-medida input{width:154px}
+}
+.gasMais p{margin:0 0 10px}
+.gasMais a{display:block;padding:11px 0;min-height:44px}
+.gasometria #escRes{position:static;margin:2px 0 10px;padding:12px 13px 0;box-shadow:none;font-variant-numeric:tabular-nums}
+.gasometria #escRes.falta{padding:10px 12px;line-height:1.35}
+.gasometria #escRes.gasInvalida{background:var(--danger-bg);color:var(--danger-text);border-color:currentColor}
+.gasometria #escRes .curta{display:block;font:700 19px/1.22 var(--fc)}
+.gasometria #escRes .txt,.gasCoerencia{font:500 15px/1.38 var(--f)}
+.gasCoerencia{font-size:14px;margin-top:8px}
+.gasSaida{border-color:var(--accent)}
+.gasometria #escLinha:not(:empty){margin:0 0 10px;max-height:none;padding:9px;font:500 15px/1.36 var(--f)}
+.gasPares{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,117px),1fr));gap:8px;padding:10px 0 2px}
+.gasPares div{display:grid;gap:3px;background:var(--card);border-radius:3px;padding:8px 10px;font-weight:550;font-size:14px}
+.gasPares strong{font:700 20px/1.12 var(--fc);overflow-wrap:anywhere}
+.gasConfere{display:flex;align-items:center;min-height:48px;gap:10px;font-weight:550;font-size:15px;line-height:1.26;cursor:pointer;padding:5px 0}
+.gasConfere input{accent-color:var(--accent);flex:none;width:21px;height:21px;margin:0}
+.gasConfere:has(input:disabled){color:var(--muted);cursor:default}
+.gasometria .escAcoes .btn{min-height:44px;white-space:normal}
+.gasometria .escAcoes .btn.solid{flex-grow:1}
+.gasSerie{color:var(--text);background:var(--card);border:1px solid var(--line);padding:9px 12px;margin:10px 0;border-radius:3px;overflow-wrap:anywhere}
+.gasSerie[hidden]{display:none}
+#gasComparar{margin:0 -5px 8px;padding:10px}
+.gasSerie strong{font:700 18px/1.2 var(--fc)}
+.gasSerieTopo{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.gasSerie .btn{margin:0;min-height:44px}
+.gasSerie label{display:block;margin-top:7px;font-weight:600}
+.gasSerie select{min-height:44px;font-size:16px;max-width:100%;margin-top:4px}
+.gasSerie table{width:100%;table-layout:fixed;border-collapse:collapse;margin:10px 0;font:550 16px/1.16 var(--fc);font-variant-numeric:tabular-nums}
+.gasSerie td,.gasSerie th{padding:7px 3px;text-align:right;border-bottom:1px solid var(--line);vertical-align:middle}
+.gasSerie th:first-child{text-align:left;width:28%}
+.gasSerie th{font-size:15px;font-weight:650}
+.gasSerie th span{display:block;color:var(--muted);font:500 13px/1.2 var(--f)}
+.gasSerie td:last-child{background:var(--accent-soft);font-weight:650}
+.gasSerie .nota{font-size:14px;line-height:1.35;margin:7px 0 2px}
+@media(max-width:374px){
+  .gasSerie,#gasComparar{padding:7px}
+  .gasSerie table{font-size:15px}
+  .gasSerie td,.gasSerie th{padding-inline:2px}
+  .gasSerie th{font-size:14px}
+}
+@media(max-width:540px){
+  .gasometria .escAcoes .btn{flex:1 1 110px}
+  .gasometria .escAcoes .btn.solid{flex-basis:100%}
+  .gasCampos label{font-size:15px}
+}
+
 </style>
 </head>
 <body class="ped">
@@ -1147,7 +1236,7 @@ dialog.utilModal .pendenciaTurno .caixa,dialog.utilModal .pendenciaTurno button{
         <button class="btn on" id="modoPed" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="4.5"/><path d="M10.4 9.6q1.6 1.4 3.2 0M5 21c0-4 3-6 7-6s7 2 7 6"/></svg><span>Pediatria</span></button>
         <button class="btn" id="modoAdu" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="3.6"/><path d="M4.5 21v-2.5c0-3.3 3-5 7.5-5s7.5 1.7 7.5 5V21"/></svg><span>Adulto</span></button>
         <button class="btn" id="modoFicha" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM9.5 11h6M9.5 15h6"/></svg><span>Ficha</span></button>
-        <button class="btn" id="modoEsc" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18a8.5 8.5 0 1 1 16 0M12 16l4-5"/></svg><span>Escalas</span></button><button class="btn" id="abaRx" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4H5v17h14V4h-2M8.5 2.5h7v3.5h-7zM9 11h6M9 15h4"/></svg><span>Receita</span></button>
+        <button class="btn" id="modoEsc" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18a8.5 8.5 0 1 1 16 0M12 16l4-5"/></svg><span>Calculadoras</span></button><button class="btn" id="abaRx" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4H5v17h14V4h-2M8.5 2.5h7v3.5h-7zM9 11h6M9 15h4"/></svg><span>Receita</span></button>
       </div>
       <div class="extras">
         <button class="btn" id="novoPac" type="button" aria-haspopup="dialog" title="Iniciar outro atendimento em Adulto ou Pediatria"><span class="lg">Novo paciente</span><span class="ct">Novo</span></button>
@@ -1186,7 +1275,7 @@ dialog.utilModal .pendenciaTurno .caixa,dialog.utilModal .pendenciaTurno button{
 
 <div class="layout">
   <main>
-    <div id="avisoOffline" role="status" hidden>Versão local 2027.01.01-r1 · catálogo de 25/12/2026. Esta cópia não recebe atualizações. <a href="https://doseeconduta.com.br/" target="_blank" rel="noopener noreferrer">Conferir versão publicada</a></div>
+    <div id="avisoOffline" role="status" hidden>Versão local 2027.01.01-r2 · catálogo de 25/12/2026. Esta cópia não recebe atualizações. <a href="https://doseeconduta.com.br/" target="_blank" rel="noopener noreferrer">Conferir versão publicada</a></div>
     <section id="boasVindas" aria-labelledby="tituloBoasVindas" hidden>
       <div>
         <h2 id="tituloBoasVindas">Bem-vindo ao Dose e Conduta</h2>
@@ -1225,7 +1314,7 @@ dialog.utilModal .pendenciaTurno .caixa,dialog.utilModal .pendenciaTurno button{
     <div id="lista"></div>
     <footer>
       <button class="btn" id="temaM" type="button" style="display:block;margin:0 0 12px;min-height:44px">Trocar tema claro/escuro</button>
-      <strong>Dose e Conduta</strong> · versão 2027.01.01-r1 · Catálogo de medicamentos · 25/12/2026.
+      <strong>Dose e Conduta</strong> · versão 2027.01.01-r2 · Catálogo de medicamentos · 25/12/2026.
       Ferramenta de apoio para médicos. Não substitui bula, protocolo institucional nem julgamento clínico.
       Na seção de adulto, confira sempre a diluição realmente preparada: a vazão calculada só vale para o preparo indicado no cartão.
       Confira sempre a concentração do frasco ou da ampola em mãos, a indicação, a função renal e hepática e alergias.
@@ -1233,7 +1322,7 @@ dialog.utilModal .pendenciaTurno .caixa,dialog.utilModal .pendenciaTurno button{
       Os 511 cartões de medicamentos passaram por revisão documental assistida por IA. Confira fontes, divergências e restrições no cartão. A revisão não equivale à validação clínica independente. Consulte o <a href="https://github.com/DRGFERRARI/urgencia_emergencia/blob/main/REVISAO.md" target="_blank" rel="noopener">registro de revisões</a>.
       Achou um erro ou tem uma sugestão? Escreva para <a id="contato" target="_blank" rel="noopener" href="mailto:gaferrari2707@icloud.com?subject=Dose%20e%20Conduta%3A%20erro%20ou%20sugest%C3%A3o">gaferrari2707@icloud.com</a>, dizendo o medicamento ou a escala, o peso e a idade usados e o que apareceu.
       <div id="copiaLocal">
-        <a class="btn" id="baixarOffline" href="./index.html" download="Dose e Conduta - 2027.01.01-r1.html">Baixar para consulta offline</a>
+        <a class="btn" id="baixarOffline" href="./index.html" download="Dose e Conduta - 2027.01.01-r2.html">Baixar para consulta offline</a>
         O arquivo contém o aplicativo sem os dados do atendimento. Substitua a cópia quando a versão publicada mudar.
       </div>
     </footer>
@@ -7192,7 +7281,7 @@ function prepararClCr(m) {
 }
 function ponteRenal(m,op) {
   const d=el("details","conferencia ferramenta"),res=resultadoRenal();
-  d.id="ponteRenal";d.appendChild(el("summary",null,"Conferir ClCr de Escalas"));
+  d.id="ponteRenal";d.appendChild(el("summary",null,"Conferir ClCr de Calculadoras"));
   d.appendChild(el("p","nota","ClCr em mL/min · Clexane Brasil e restrição europeia abaixo de 15. Usar o valor sem arredondar. Não transferir a TFGe indexada em mL/min/1,73 m²."));
   if(!res) { d.appendChild(el("p","nota","Preencha a escala de Cockcroft–Gault para conferir o resultado."));return d; }
   d.append(el("strong",null,res.texto),
@@ -7536,7 +7625,7 @@ function blocoEnox(m,w) {
   if(w==null)box.appendChild(pedirDado("peso","Confira o peso para definir se o esquema se aplica."));
   campo("enoxRim","ClCr · Cockcroft–Gault conferida, função estável",[
     ["ok","≥ 30 mL/min"],["ir","15 a < 30 mL/min"],["rever","< 15, instável, diálise, extremo de peso ou dúvida"]],"rim");
-  box.appendChild(botaoAcao("Calcular ClCr em Escalas",()=>prepararClCr(m),"calcularClCr"));
+  box.appendChild(botaoAcao("Calcular ClCr em Calculadoras",()=>prepararClCr(m),"calcularClCr"));
   if(op.vinculo)box.appendChild(el("div","registro","Resultado conferido · "+op.vinculo.texto));
   box.appendChild(ponteRenal(m,op));
   const x=esquemaEnox(m,w);
@@ -8118,7 +8207,7 @@ const FICHA_EXAME = [
   { id: "oto", pre: "OTOSCOPIA", rot: "Otoscopia (se avaliada)", normal: "CONDUTOS AUDITIVOS EXTERNOS PÉRVIOS, SEM HIPEREMIA, EDEMA OU SECREÇÃO; MEMBRANAS TIMPÂNICAS ÍNTEGRAS, TRANSLÚCIDAS E BRILHANTES, COM TRIÂNGULO LUMINOSO PRESENTE, SEM ABAULAMENTO OU RETRAÇÃO, BILATERALMENTE" },
 ];
 const FICHA_FIM = [
-  { id: "esc", sig: "ESCORES", rot: "Escalas e escores (opcional; a aba Escalas envia para cá)", area: 2 },
+  { id: "esc", sig: "ESCORES", rot: "Escalas e cálculos · resultados da aba Calculadoras", area: 2 },
   { id: "hd", sig: "HD", rot: "Hipótese diagnóstica (opcional)" },
 ];
 /* Ações do plano aparecem apenas por inclusão explícita. */
@@ -8631,7 +8720,7 @@ function textoFicha() {
   const cx = t => ficha.caixa ? t.toLocaleUpperCase("pt-BR") : t;
   const v = id => (ficha[id] || "").trim();
   const ponto = t => /[.!?]$/.test(t) ? t : t + ".";
-  const item = c => { const t = v(c.id); if (t) out.push(c.sig + ":" + (t.indexOf("\n") >= 0 ? "\n" : " ") + (c.semCaixa ? t : cx(t))); };
+  const item = c => { const t = v(c.id); if (t) out.push((c.id==="esc"&&/gasometria arterial/i.test(t)?"ESCALAS E CÁLCULOS":c.sig) + ":" + (t.indexOf("\n") >= 0 ? "\n" : " ") + (c.semCaixa ? t : cx(t))); };
   const out = [];
   FICHA_ANAMNESE.filter(c=>c.id!=="ale").forEach(item);
   if (ficha.alergiaEstado==="nega") out.push("ALERGIAS: "+cx("Nega alergias medicamentosas"));
@@ -8707,6 +8796,7 @@ function atualizarFicha() {
   rotuloFicha(); painelPlano(); serieRevisoes();
   const alerta=$("avisoMedidasFicha");
   if(alerta){alerta.textContent=pendenciaMedidas();alerta.hidden=!alerta.textContent;}
+  serieGasFicha();
   exibirContexto(); validarSaidas(); destacarRevisao();
   if ($("f-busca-med")) resultadosPS();
 }
@@ -9077,7 +9167,7 @@ function resumoTransferencia(t) {
   acrescentar("Alergias",ficha.alergiaEstado==="nega"?"Nega alergias medicamentosas":
     [ficha.ale,ficha.reacao].filter(Boolean).join(" · ")||(ficha.alergiaEstado==="referida"?"Referida, confirmar agente":"Não informadas"));
   acrescentar("Evolução",t.evolucao);
-  acrescentar("Escalas",pendenciaMedidas()||ficha.esc);
+  acrescentar("Escalas e cálculos",pendenciaMedidas()||ficha.esc);
   if(ficha.revisoes.length)trechos.push("Reavaliações\n"+ficha.revisoes.map(textoReavaliacao).join("\n"));
   acrescentar("Suporte atual",t.suporte);
   const feitos=ficha.eventos.filter(ev=>ev.tipo==="Administração confirmada");
@@ -9103,7 +9193,7 @@ function resumoPassagem(t){
   incluir("Alergias",ficha.alergiaEstado==="nega"?"Nega alergias medicamentosas":
     [ficha.ale,ficha.reacao].filter(Boolean).join(" · ")||(ficha.alergiaEstado==="referida"?"Referida, confirmar agente":"Não informadas"));
   incluir("Sinais vitais da Ficha",sinaisVitaisFicha().join(", "));
-  incluir("Escalas",pendenciaMedidas()||ficha.esc);
+  incluir("Escalas e cálculos",pendenciaMedidas()||ficha.esc);
   // Uma linha da conduta, uma prescrição ou uma hora isolada não atestam administração.
   const feitos=ficha.eventos.filter(x=>x.tipo==="Administração confirmada");
   if(feitos.length)linhas.push("Administrações confirmadas\n"+feitos.map(x=>x.horario+" · "+x.texto).join("\n"));
@@ -9265,7 +9355,7 @@ function montarFicha() {
   acompanhamento.append(botaoAcao("Nova reavaliação",()=>abrirReavaliacao(),"novaReavaliacao"),
     botaoAcao("Resumo para transferência",abrirTransferencia,"abrirTransferencia"),
     botaoAcao("Passagem de plantão",abrirPassagem,"abrirPassagem"),botaoUtil("preparo"),
-    botaoAcao("Escalas",()=>{
+    botaoAcao("Calculadoras",()=>{
       origemEscala={y:window.scrollY,retorno:retornoConsulta,foco:"escalasFicha"};
       navegar(()=>{abrePainel(false);trocarModo("esc");});
     },"escalasFicha"));
@@ -9294,12 +9384,13 @@ function montarFicha() {
   const c3 = el("div", "card"); c3.appendChild(el("h3", null, "Conclusão"));
   FICHA_FIM.forEach(c => c3.appendChild(campoFicha(c)));
   const alertaEscala=el("div","alert warn");alertaEscala.id="avisoMedidasFicha";alertaEscala.hidden=true;
-  c3.querySelector("#f-esc").after(alertaEscala);
+  const gas=el("div","gasSerie");gas.id="gasSerieFicha";gas.hidden=true;
+  c3.querySelector("#f-esc").after(alertaEscala,gas);
   const dc = el("div", "fcampo"), rc = el("label", null, "Conduta — um item por linha (a numeração é automática)"), tc = el("textarea");
   tc.rows = 6; tc.id = "f-cd"; rc.htmlFor = tc.id; tc.value = ficha.cd || "";
   tc.addEventListener("input", () => {editarConduta(tc.value);atualizarFicha();});
   const db = el("div", "fcampo"), rb = el("label", null, "Buscar cartão ou adicionar à conduta"), ib = el("input"), res = el("div");
-  ib.type = "search"; ib.id = "f-busca-med"; rb.htmlFor = ib.id; ib.placeholder = "Medicamento, problema, escala ou ferramenta"; ib.setAttribute("autocomplete", "off");
+  ib.type = "search"; ib.id = "f-busca-med"; rb.htmlFor = ib.id; ib.placeholder = "Medicamento, escala ou cálculo"; ib.setAttribute("autocomplete", "off");
   res.id = "f-res"; ib.value=ficha.buscaMed||"";
   ib.addEventListener("input",()=>{ficha.buscaMed=ib.value;resultadosPS();});
   db.appendChild(rb); db.appendChild(ib); db.appendChild(res); c3.appendChild(db);
@@ -10487,9 +10578,10 @@ function botaoUtil(k){
   b.dataset.util=k;if(k!=="intubacao")b.setAttribute("aria-haspopup","dialog");
   return b;
 }
-function barraPlantao(alvo,chaves){
-  if(!chaves.length)return;
+function barraPlantao(alvo,chaves,inicio){
+  if(!chaves.length&&!inicio)return;
   const barra=el("div","utilPlantao");
+  if(inicio)barra.appendChild(inicio);
   for(const k of chaves)barra.appendChild(botaoUtil(k));
   alvo.appendChild(barra);
 }
@@ -10578,7 +10670,12 @@ function pintarAtalhos(alvo){
     if(b){b.dataset.fixo=k;d.appendChild(b);}
   }
   d.hidden=!d.children.length;
-  barraPlantao(alvo,["preparo","plantao"].filter(k=>!atalhosPessoais.has("util:"+k)));
+  let gas;
+  if(modoApp==="esc"&&perfilAtivo!=="ped"&&!atalhosPessoais.has("esc:gasometria")){
+    const e=ESCALAS.find(x=>x.id==="gasometria");
+    gas=botaoAcao(e.nome,()=>consultarEscala(e),"abrirGasometria");
+  }
+  barraPlantao(alvo,["preparo","plantao"].filter(k=>!atalhosPessoais.has("util:"+k)),gas);
 }
 function atalhosPlantao(destino){
   const alvo=el("div");alvo.id="atalhosPlantao";
@@ -10609,9 +10706,12 @@ function buscaEmEscalas(lista,q){
   return !!(utils.length||d.children.length);
 }
 
+function correspondeGasometria(e,t){
+  return e.id==="gasometria" && t.length>=3 && e.atalhos.some(x=>x.startsWith(t));
+}
 function escalasPeloNome(q){
   const t=limpaBusca(q);
-  return t.length<3?[]:ESCALAS.filter(e=>(" "+limpaBusca(e.nome+" "+e.sigla)).includes(" "+t));
+  return t.length<3?[]:ESCALAS.filter(e=>(" "+limpaBusca(e.nome+" "+e.sigla)).includes(" "+t)||correspondeGasometria(e,t));
 }
 function buscaFormaPed(q){
   if(!q)return null;
@@ -14764,7 +14864,7 @@ function render() {
     const es=escalasRelacionadas(q,modoApp,!pn.length&&!ct.length);
     if(es.length){
       if(es.length>1&&associadas(q,modoApp).length)atalhosEscalas(lista,es);
-      else lista.appendChild(botaoAcao("Ver em Escalas: "+es.map(rotuloEscala).slice(0,3).join(", ")+" ›",
+      else lista.appendChild(botaoAcao("Ver em Calculadoras · "+es.map(rotuloEscala).slice(0,3).join(", ")+" ›",
         ()=>consultarEscala(es[0],q),null,"btn atalho"));
       total++;
     }
@@ -15223,7 +15323,7 @@ document.addEventListener("keydown", ev => { const a = document.activeElement, c
   if (ev.key === "/" && !campo && modoApp !== "ficha") { ev.preventDefault(); $("busca").focus(); $("busca").select(); }
   else if (ev.key === "Escape" && a && a.id === "busca" && a.value) { a.value = ""; catAtual = "Todos"; montarChips(); recomecarLista(); render(); } });
 
-/* ===== Aba Escalas =====
+/* ===== Aba Calculadoras =====
    Cada escala é um objeto de dados. modo "soma": soma os pontos dos itens e lê a faixa em interp;
    modo "regra": critérios de sim/não, e o resultado é o primeiro nível com algum critério marcado (ou "negativo");
    modo "calc": fórmula em CALC_ESC. Os critérios, pontos e faixas foram conferidos na fonte citada em cada escala. */
@@ -15258,7 +15358,8 @@ const ESCALAS = [
   {"id": "glasgow_pediatrico", "nome": "Escala de coma de Glasgow pediátrica (lactente / pré-verbal)", "sigla": "ECG pediátrica", "grupo": "Pediatria", "quando": "Lactente ou criança pré-verbal (< 2 anos) com trauma craniano ou rebaixamento do nível de consciência: quantifica o nível de consciência.", "modo": "soma", "itens": [{"rot": "Abertura ocular", "tipo": "radio", "abrev": "AO", "opcoes": [["Espontânea", 4], ["Ao estímulo verbal", 3], ["Somente à dor", 2], ["Ausente", 1]]}, {"rot": "Resposta verbal", "tipo": "radio", "abrev": "RV", "opcoes": [["Balbucia, emite sons (arrulha)", 5], ["Choro irritado", 4], ["Chora à dor", 3], ["Geme à dor", 2], ["Ausente", 1]]}, {"rot": "Resposta motora", "tipo": "radio", "abrev": "RM", "opcoes": [["Movimentos espontâneos e intencionais", 6], ["Retira ao toque", 5], ["Retira à dor", 4], ["Flexão anormal à dor (decorticação)", 3], ["Extensão anormal à dor (descerebração)", 2], ["Ausente", 1]]}], "interp": [{"min": 13, "max": 15, "curta": "", "txt": "Se for trauma craniano: sem critério de gravidade pela nota da tabela-fonte. No trauma craniano com 14–15, aplicar a regra PECARN para decidir tomografia."}, {"min": 9, "max": 12, "curta": "", "txt": "Se for trauma craniano: escore ≤ 12 sugere traumatismo craniano grave (nota da tabela do Manual MSD). Na classificação usual do adulto, 9 a 12 é moderado."}, {"min": 3, "max": 8, "curta": "", "txt": "Se for trauma craniano: escore ≤ 8 sugere possível necessidade de intubação e ventilação e de monitorização da pressão intracraniana."}], "busca": "gcs coma tce criança lactente", "obs": "No paciente intubado, inconsciente ou pré-verbal, a resposta motora é a parte mais importante e deve ser avaliada com cuidado. Para crianças que já falam, usar os descritores verbais do adulto (5 orientado; 4 confuso; 3 palavras inapropriadas; 2 sons incompreensíveis; 1 ausente) e motor 6 = obedece a comandos, 5 = localiza a dor. Existem várias versões pediátricas com redações ligeiramente diferentes.", "fonte": "Tabela 'Modified Glasgow Coma Scale for Infants and Children', Manual MSD (versão para profissionais), adaptada de James H et al. 1985, Morray JP et al. Crit Care Med 1984;12:1018 e outros. Referências históricas: James HE. Pediatr Ann 1986;15:16-22 (PMID 3951884; doi:10.3928/0090-4481-19860101-05); Reilly PL et al. Childs Nerv Syst 1988;4:30-3 (PMID 3135935; doi:10.1007/BF00274080).", "nv": "descritores lidos na tabela do Manual MSD (adaptada de James e de Morray), não no ATLS nem no PALS; a tradução é própria."},
   {"id": "pecarn_menor2", "nome": "PECARN — TCE leve em menores de 2 anos", "sigla": "PECARN < 2 a", "grupo": "Pediatria", "quando": "Criança com menos de 2 anos, até 24 h após trauma craniano fechado, com Glasgow 14–15: decide entre tomografia de crânio, observação ou alta sem imagem.", "modo": "regra", "itens": [{"rot": "Glasgow 14", "tipo": "check", "nivel": "alto"}, {"rot": "Outros sinais de alteração do estado mental", "tipo": "check", "nivel": "alto", "ajuda": "Agitação, sonolência, perguntas repetitivas ou resposta lenta à comunicação verbal."}, {"rot": "Fratura de crânio palpável", "tipo": "check", "nivel": "alto", "ajuda": "Inclui exame duvidoso por edema ou deformidade do couro cabeludo."}, {"rot": "Hematoma de couro cabeludo occipital, parietal ou temporal", "tipo": "check", "nivel": "intermediario", "ajuda": "Hematoma frontal isolado não pontua."}, {"rot": "Perda de consciência por 5 segundos ou mais", "tipo": "check", "nivel": "intermediario"}, {"rot": "Mecanismo grave de trauma", "tipo": "check", "nivel": "intermediario", "ajuda": "Mecanismo grave: acidente automobilístico com ejeção, morte de outro ocupante ou capotamento; pedestre ou ciclista sem capacete atingido por veículo motorizado; queda de mais de 0,9 m; ou cabeça atingida por objeto de alto impacto."}, {"rot": "Não está agindo normalmente, segundo os pais", "tipo": "check", "nivel": "intermediario"}], "niveis": [{"nivel": "alto", "curta": "TC de crânio recomendada", "txt": "Risco de lesão intracraniana clinicamente importante de 4,4% (13,9% das crianças ficam neste ramo).", "titulo": "Risco alto"}, {"nivel": "intermediario", "curta": "Observação × TC", "txt": "Risco de 0,9% (32,6% das crianças). Decidir entre observar no pronto-socorro ou fazer TC conforme: experiência do médico; achados múltiplos × isolados; piora dos sinais ou sintomas durante a observação; idade menor que 3 meses; preferência dos pais.", "titulo": "Risco intermediário"}], "negativo": {"curta": "TC não recomendada", "txt": "Risco < 0,02% (53,5% das crianças), em geral menor que o risco de câncer induzido pela TC. Na validação: valor preditivo negativo 100% (IC 95% 99,7–100) e sensibilidade 100% (86,3–100)."}, "busca": "tce tomografia criança lactente", "obs": "Aplicar só a crianças com Glasgow 14–15 atendidas até 24 h após o trauma. Não se aplica a: mecanismo trivial (queda da própria altura ou choque contra objeto parado) sem sinais além de escoriação/laceração do couro cabeludo; trauma penetrante; tumor cerebral conhecido; doença neurológica prévia que dificulte a avaliação; derivação ventricular; distúrbio de coagulação; Glasgow < 14 (nesse caso o risco de lesão na TC passa de 20% e a TC é indicada). Desfecho (lesão clinicamente importante): morte por TCE, neurocirurgia, intubação por mais de 24 h ou internação por 2 noites ou mais. Achados ISOLADOS do ramo intermediário (perda de consciência, cefaleia ou vômito isolados; alguns hematomas isolados em maiores de 3 meses) têm risco bem abaixo de 1%.", "fonte": "Kuppermann N et al. (PECARN). Lancet 2009;374:1160-70; PMID 19758692; doi:10.1016/S0140-6736(09)61558-0."},
   {"id": "pecarn_2oumais", "nome": "PECARN — TCE leve em crianças de 2 anos ou mais", "sigla": "PECARN ≥ 2 a", "grupo": "Pediatria", "quando": "Criança ou adolescente de 2 a 17 anos, até 24 h após trauma craniano fechado, com Glasgow 14–15: decide entre tomografia de crânio, observação ou alta sem imagem.", "modo": "regra", "itens": [{"rot": "Glasgow 14", "tipo": "check", "nivel": "alto"}, {"rot": "Outros sinais de alteração do estado mental", "tipo": "check", "nivel": "alto", "ajuda": "Agitação, sonolência, perguntas repetitivas ou resposta lenta à comunicação verbal."}, {"rot": "Sinais de fratura de base de crânio", "tipo": "check", "nivel": "alto", "ajuda": "Equimose retroauricular (Battle), equimose periorbitária (guaxinim), hemotímpano, otorreia ou rinorreia de líquor."}, {"rot": "História de perda de consciência", "tipo": "check", "nivel": "intermediario"}, {"rot": "História de vômitos", "tipo": "check", "nivel": "intermediario"}, {"rot": "Mecanismo grave de trauma", "tipo": "check", "nivel": "intermediario", "ajuda": "Mecanismo grave: acidente automobilístico com ejeção, morte de outro ocupante ou capotamento; pedestre ou ciclista sem capacete atingido por veículo motorizado; queda de mais de 1,5 m; ou cabeça atingida por objeto de alto impacto."}, {"rot": "Cefaleia intensa", "tipo": "check", "nivel": "intermediario"}], "niveis": [{"nivel": "alto", "curta": "TC de crânio recomendada", "txt": "Risco de lesão intracraniana clinicamente importante de 4,3% (14,0% das crianças ficam neste ramo).", "titulo": "Risco alto"}, {"nivel": "intermediario", "curta": "Observação × TC", "txt": "Risco de 0,9% (27,7% das crianças). Decidir entre observar no pronto-socorro ou fazer TC conforme: experiência do médico; achados múltiplos × isolados; piora dos sinais ou sintomas durante a observação; preferência dos pais.", "titulo": "Risco intermediário"}], "negativo": {"curta": "TC não recomendada", "txt": "Risco < 0,05% (58,3% das crianças), em geral menor que o risco de câncer induzido pela TC. Na validação: valor preditivo negativo 99,95% (IC 95% 99,81–99,99) e sensibilidade 96,8% (89,0–99,6)."}, "busca": "tce tomografia criança", "obs": "Aplicar só a crianças com Glasgow 14–15 atendidas até 24 h após o trauma. Não se aplica a: mecanismo trivial (queda da própria altura ou choque contra objeto parado) sem sinais além de escoriação/laceração do couro cabeludo; trauma penetrante; tumor cerebral conhecido; doença neurológica prévia que dificulte a avaliação; derivação ventricular; distúrbio de coagulação; Glasgow < 14 (nesse caso o risco de lesão na TC passa de 20% e a TC é indicada). Desfecho (lesão clinicamente importante): morte por TCE, neurocirurgia, intubação por mais de 24 h ou internação por 2 noites ou mais. Achados ISOLADOS do ramo intermediário (perda de consciência, cefaleia ou vômito isolados; alguns hematomas isolados em maiores de 3 meses) têm risco bem abaixo de 1%.", "fonte": "Kuppermann N et al. (PECARN). Lancet 2009;374:1160-70; PMID 19758692; doi:10.1016/S0140-6736(09)61558-0."},
-  {"id": "ciwa_ar", "nome": "CIWA-Ar — abstinência alcoólica", "sigla": "CIWA-Ar", "grupo": "Álcool e drogas", "quando": "Paciente com síndrome de abstinência alcoólica já diagnosticada e capaz de responder: quantifica a gravidade e guia a medicação (esquema guiado por sintomas).", "modo": "soma", "itens": [{"rot": "Náuseas e vômitos", "tipo": "radio", "ajuda": "Perguntar: 'Sente enjoo? Vomitou?' e observar.", "opcoes": [["sem náusea nem vômito", 0], ["náusea leve, sem vômito", 1], ["entre 1 e 4", 2], ["entre 1 e 4", 3], ["náusea intermitente com ânsia de vômito", 4], ["entre 4 e 7", 5], ["entre 4 e 7", 6], ["náusea constante, ânsias frequentes e vômitos", 7]]}, {"rot": "Tremor", "tipo": "radio", "ajuda": "Braços estendidos e dedos afastados.", "opcoes": [["sem tremor", 0], ["não visível, mas sentido ao tocar a ponta dos dedos", 1], ["entre 1 e 4", 2], ["entre 1 e 4", 3], ["moderado, com os braços estendidos", 4], ["entre 4 e 7", 5], ["entre 4 e 7", 6], ["intenso, mesmo sem estender os braços", 7]]}, {"rot": "Sudorese paroxística", "tipo": "radio", "ajuda": "Observação.", "opcoes": [["sem suor visível", 0], ["suor quase imperceptível, palmas úmidas", 1], ["entre 1 e 4", 2], ["entre 1 e 4", 3], ["gotas de suor evidentes na testa", 4], ["entre 4 e 7", 5], ["entre 4 e 7", 6], ["sudorese profusa (encharcado)", 7]]}, {"rot": "Ansiedade", "tipo": "radio", "ajuda": "Perguntar: 'Está nervoso?' e observar.", "opcoes": [["sem ansiedade, tranquilo", 0], ["levemente ansioso", 1], ["entre 1 e 4", 2], ["entre 1 e 4", 3], ["moderadamente ansioso, ou na defensiva (ansiedade inferida)", 4], ["entre 4 e 7", 5], ["entre 4 e 7", 6], ["equivalente a pânico agudo, como no delirium grave ou em reação esquizofrênica aguda", 7]]}, {"rot": "Agitação", "tipo": "radio", "ajuda": "Observação.", "opcoes": [["atividade normal", 0], ["atividade um pouco acima do normal", 1], ["entre 1 e 4", 2], ["entre 1 e 4", 3], ["moderadamente inquieto", 4], ["entre 4 e 7", 5], ["entre 4 e 7", 6], ["anda de um lado para outro durante quase toda a entrevista ou se debate o tempo todo", 7]]}, {"rot": "Distúrbios táteis", "tipo": "radio", "ajuda": "Perguntar por coceira, formigamento, queimação, dormência ou sensação de insetos andando sobre ou sob a pele.", "opcoes": [["nenhum", 0], ["coceira, formigamento, queimação ou dormência muito leves", 1], ["coceira, formigamento, queimação ou dormência leves", 2], ["coceira, formigamento, queimação ou dormência moderados", 3], ["alucinações moderadamente graves", 4], ["alucinações graves", 5], ["alucinações extremamente graves", 6], ["alucinações contínuas", 7]]}, {"rot": "Distúrbios auditivos", "tipo": "radio", "ajuda": "Perguntar: 'Os sons parecem mais altos ou ásperos? Assustam? Ouve algo que o perturba ou que sabe não existir?'", "opcoes": [["ausentes", 0], ["sons muito levemente ásperos ou assustadores", 1], ["sons levemente ásperos ou assustadores", 2], ["sons moderadamente ásperos ou assustadores", 3], ["alucinações moderadamente graves", 4], ["alucinações graves", 5], ["alucinações extremamente graves", 6], ["alucinações contínuas", 7]]}, {"rot": "Distúrbios visuais", "tipo": "radio", "ajuda": "Perguntar: 'A luz parece forte demais? A cor está diferente? Incomoda os olhos? Vê algo que o perturba ou que sabe não existir?'", "opcoes": [["ausentes", 0], ["sensibilidade à luz muito leve", 1], ["sensibilidade à luz leve", 2], ["sensibilidade à luz moderada", 3], ["alucinações moderadamente graves", 4], ["alucinações graves", 5], ["alucinações extremamente graves", 6], ["alucinações contínuas", 7]]}, {"rot": "Cefaleia ou sensação de cabeça cheia", "tipo": "radio", "ajuda": "Perguntar: 'Sente a cabeça diferente? Como uma faixa apertando?' Não pontuar tontura.", "opcoes": [["ausente", 0], ["muito leve", 1], ["leve", 2], ["moderada", 3], ["moderadamente intensa", 4], ["intensa", 5], ["muito intensa", 6], ["extremamente intensa", 7]]}, {"rot": "Orientação e turvação do sensório", "tipo": "radio", "ajuda": "Perguntar: 'Que dia é hoje? Onde você está? Quem sou eu?'", "opcoes": [["orientado e faz somas seriadas", 0], ["não faz somas seriadas ou tem dúvida sobre a data", 1], ["erra a data em até 2 dias", 2], ["erra a data em mais de 2 dias", 3], ["desorientado quanto ao lugar e/ou à pessoa", 4]]}], "interp": [{"min": 0, "max": 9, "curta": "abstinência leve", "txt": "Leve (ASAM 2020: < 10; revisão NIAAA 1998: ≤ 8). Em geral não precisa de medicação adicional (nota da própria escala); suporte, ambiente calmo e reavaliação — p. ex., a cada 4–8 h até manter escore < 8–10 por 24 h. Se houver risco de piora, pode-se medicar."}, {"min": 10, "max": 18, "curta": "abstinência moderada", "txt": "Moderada (ASAM 2020: 10–18): tratar com medicação; benzodiazepínico é a primeira linha. No esquema guiado por sintomas, medicar quando o escore for ≥ 8–10 e reavaliar a cada hora. Escore ≥ 15 já indica risco aumentado de confusão e convulsões (NIAAA 1998)."}, {"min": 19, "max": 67, "curta": "abstinência grave", "txt": "Grave (ASAM 2020: ≥ 19; os autores da escala sugeriam > 20): benzodiazepínico (primeira linha) e ambiente com monitorização. Convulsão, alucinação de início recente ou sinais de delirium = abstinência complicada, qualquer que seja o escore."}], "busca": "álcool abstinência etilismo", "obs": "Total de 0 a 67 (nove itens de 0–7 e orientação de 0–4); leva cerca de 5 minutos; domínio público. A escala não faz o diagnóstico de abstinência e depende de o paciente conseguir responder. Segundo a ASAM, a CIWA-Ar em si não define faixas de gravidade: os cortes variam entre fontes (leve ≤ 8 a < 10; grave ≥ 15 a > 20). Nas opções 2, 3, 5 e 6 dos cinco primeiros itens o instrumento original não traz descritor (valores intermediários).", "fonte": "Sullivan JT et al. Br J Addict 1989;84:1353-7; PMID 2597811; doi:10.1111/j.1360-0443.1989.tb00737.x. Faixas: The ASAM Clinical Practice Guideline on Alcohol Withdrawal Management, 2020 (Tabela 1); Saitz R. Introduction to alcohol withdrawal. Alcohol Health Res World 1998;22:5-12; PMID 15706727.", "nv": "descritores lidos em reprodução do instrumento, não no artigo de 1989; a tradução é própria."}
+  {"id": "ciwa_ar", "nome": "CIWA-Ar — abstinência alcoólica", "sigla": "CIWA-Ar", "grupo": "Álcool e drogas", "quando": "Paciente com síndrome de abstinência alcoólica já diagnosticada e capaz de responder: quantifica a gravidade e guia a medicação (esquema guiado por sintomas).", "modo": "soma", "itens": [{"rot": "Náuseas e vômitos", "tipo": "radio", "ajuda": "Perguntar: 'Sente enjoo? Vomitou?' e observar.", "opcoes": [["sem náusea nem vômito", 0], ["náusea leve, sem vômito", 1], ["entre 1 e 4", 2], ["entre 1 e 4", 3], ["náusea intermitente com ânsia de vômito", 4], ["entre 4 e 7", 5], ["entre 4 e 7", 6], ["náusea constante, ânsias frequentes e vômitos", 7]]}, {"rot": "Tremor", "tipo": "radio", "ajuda": "Braços estendidos e dedos afastados.", "opcoes": [["sem tremor", 0], ["não visível, mas sentido ao tocar a ponta dos dedos", 1], ["entre 1 e 4", 2], ["entre 1 e 4", 3], ["moderado, com os braços estendidos", 4], ["entre 4 e 7", 5], ["entre 4 e 7", 6], ["intenso, mesmo sem estender os braços", 7]]}, {"rot": "Sudorese paroxística", "tipo": "radio", "ajuda": "Observação.", "opcoes": [["sem suor visível", 0], ["suor quase imperceptível, palmas úmidas", 1], ["entre 1 e 4", 2], ["entre 1 e 4", 3], ["gotas de suor evidentes na testa", 4], ["entre 4 e 7", 5], ["entre 4 e 7", 6], ["sudorese profusa (encharcado)", 7]]}, {"rot": "Ansiedade", "tipo": "radio", "ajuda": "Perguntar: 'Está nervoso?' e observar.", "opcoes": [["sem ansiedade, tranquilo", 0], ["levemente ansioso", 1], ["entre 1 e 4", 2], ["entre 1 e 4", 3], ["moderadamente ansioso, ou na defensiva (ansiedade inferida)", 4], ["entre 4 e 7", 5], ["entre 4 e 7", 6], ["equivalente a pânico agudo, como no delirium grave ou em reação esquizofrênica aguda", 7]]}, {"rot": "Agitação", "tipo": "radio", "ajuda": "Observação.", "opcoes": [["atividade normal", 0], ["atividade um pouco acima do normal", 1], ["entre 1 e 4", 2], ["entre 1 e 4", 3], ["moderadamente inquieto", 4], ["entre 4 e 7", 5], ["entre 4 e 7", 6], ["anda de um lado para outro durante quase toda a entrevista ou se debate o tempo todo", 7]]}, {"rot": "Distúrbios táteis", "tipo": "radio", "ajuda": "Perguntar por coceira, formigamento, queimação, dormência ou sensação de insetos andando sobre ou sob a pele.", "opcoes": [["nenhum", 0], ["coceira, formigamento, queimação ou dormência muito leves", 1], ["coceira, formigamento, queimação ou dormência leves", 2], ["coceira, formigamento, queimação ou dormência moderados", 3], ["alucinações moderadamente graves", 4], ["alucinações graves", 5], ["alucinações extremamente graves", 6], ["alucinações contínuas", 7]]}, {"rot": "Distúrbios auditivos", "tipo": "radio", "ajuda": "Perguntar: 'Os sons parecem mais altos ou ásperos? Assustam? Ouve algo que o perturba ou que sabe não existir?'", "opcoes": [["ausentes", 0], ["sons muito levemente ásperos ou assustadores", 1], ["sons levemente ásperos ou assustadores", 2], ["sons moderadamente ásperos ou assustadores", 3], ["alucinações moderadamente graves", 4], ["alucinações graves", 5], ["alucinações extremamente graves", 6], ["alucinações contínuas", 7]]}, {"rot": "Distúrbios visuais", "tipo": "radio", "ajuda": "Perguntar: 'A luz parece forte demais? A cor está diferente? Incomoda os olhos? Vê algo que o perturba ou que sabe não existir?'", "opcoes": [["ausentes", 0], ["sensibilidade à luz muito leve", 1], ["sensibilidade à luz leve", 2], ["sensibilidade à luz moderada", 3], ["alucinações moderadamente graves", 4], ["alucinações graves", 5], ["alucinações extremamente graves", 6], ["alucinações contínuas", 7]]}, {"rot": "Cefaleia ou sensação de cabeça cheia", "tipo": "radio", "ajuda": "Perguntar: 'Sente a cabeça diferente? Como uma faixa apertando?' Não pontuar tontura.", "opcoes": [["ausente", 0], ["muito leve", 1], ["leve", 2], ["moderada", 3], ["moderadamente intensa", 4], ["intensa", 5], ["muito intensa", 6], ["extremamente intensa", 7]]}, {"rot": "Orientação e turvação do sensório", "tipo": "radio", "ajuda": "Perguntar: 'Que dia é hoje? Onde você está? Quem sou eu?'", "opcoes": [["orientado e faz somas seriadas", 0], ["não faz somas seriadas ou tem dúvida sobre a data", 1], ["erra a data em até 2 dias", 2], ["erra a data em mais de 2 dias", 3], ["desorientado quanto ao lugar e/ou à pessoa", 4]]}], "interp": [{"min": 0, "max": 9, "curta": "abstinência leve", "txt": "Leve (ASAM 2020: < 10; revisão NIAAA 1998: ≤ 8). Em geral não precisa de medicação adicional (nota da própria escala); suporte, ambiente calmo e reavaliação — p. ex., a cada 4–8 h até manter escore < 8–10 por 24 h. Se houver risco de piora, pode-se medicar."}, {"min": 10, "max": 18, "curta": "abstinência moderada", "txt": "Moderada (ASAM 2020: 10–18): tratar com medicação; benzodiazepínico é a primeira linha. No esquema guiado por sintomas, medicar quando o escore for ≥ 8–10 e reavaliar a cada hora. Escore ≥ 15 já indica risco aumentado de confusão e convulsões (NIAAA 1998)."}, {"min": 19, "max": 67, "curta": "abstinência grave", "txt": "Grave (ASAM 2020: ≥ 19; os autores da escala sugeriam > 20): benzodiazepínico (primeira linha) e ambiente com monitorização. Convulsão, alucinação de início recente ou sinais de delirium = abstinência complicada, qualquer que seja o escore."}], "busca": "álcool abstinência etilismo", "obs": "Total de 0 a 67 (nove itens de 0–7 e orientação de 0–4); leva cerca de 5 minutos; domínio público. A escala não faz o diagnóstico de abstinência e depende de o paciente conseguir responder. Segundo a ASAM, a CIWA-Ar em si não define faixas de gravidade: os cortes variam entre fontes (leve ≤ 8 a < 10; grave ≥ 15 a > 20). Nas opções 2, 3, 5 e 6 dos cinco primeiros itens o instrumento original não traz descritor (valores intermediários).", "fonte": "Sullivan JT et al. Br J Addict 1989;84:1353-7; PMID 2597811; doi:10.1111/j.1360-0443.1989.tb00737.x. Faixas: The ASAM Clinical Practice Guideline on Alcohol Withdrawal Management, 2020 (Tabela 1); Saitz R. Introduction to alcohol withdrawal. Alcohol Health Res World 1998;22:5-12; PMID 15706727.", "nv": "descritores lidos em reprodução do instrumento, não no artigo de 1989; a tradução é própria."},
+  {"id": "gasometria", "nome": "Gasometria arterial", "sigla": "Gasometria arterial", "grupo": "Equilíbrio ácido-base", "quando": "Adultos não gestantes. Use pH, PaCO₂ e HCO₃⁻ atual da mesma amostra arterial.", "modo": "calc", "busca": "gasometria arterial gaso arterial gas arterial abg bicarbonato anion gap gap anionico hiato anionico acidemia alcalemia acidose metabolica acidose respiratoria alcalose respiratoria alcalose metabolica albumina winter paco2 pco2 hco3 equilibrio acido base disturbio acido base disturbio acidobasico", "itens": [{"id": "ph", "rot": "pH", "un": "", "tipo": "num", "min": 6, "max": 8}, {"id": "pco2", "rot": "PaCO₂", "un": "mmHg", "tipo": "num", "min": 5, "max": 250}, {"id": "hco3", "rot": "HCO₃⁻ atual", "un": "mEq/L", "tipo": "num", "min": 1, "max": 100}, {"id": "na", "rot": "Na⁺", "un": "mEq/L", "tipo": "num", "min": 60, "max": 220, "opcional": true}, {"id": "cl", "rot": "Cl⁻", "un": "mEq/L", "tipo": "num", "min": 30, "max": 200, "opcional": true}, {"id": "alb", "rot": "Albumina", "un": "g/dL", "tipo": "num", "min": 0.1, "max": 8, "opcional": true}, {"id": "co2", "rot": "CO₂ total sérico", "un": "mmol/L", "tipo": "num", "min": 1, "max": 100, "opcional": true}], "obs": "Leitura aproximada do equilíbrio ácido-base em adultos não gestantes. Não usar gasometria venosa nem bicarbonato padrão. A interpretação depende da evolução, do laboratório, da função renal e da ventilação. Um pH na faixa não exclui distúrbios mistos. Este cálculo não avalia oxigenação nem define conduta.", "fonte": "Manual MSD Profissional, distúrbios ácido-base. Mastering blood gas interpretation, 2025. Jung et al., Ann Intensive Care, 2019.", "atalhos": ["gasometria arterial", "gaso arterial", "gas arterial", "abg", "bicarbonato", "anion gap", "gap anionico", "hiato anionico", "acidemia", "alcalemia", "acidose metabolica", "acidose respiratoria", "alcalose respiratoria", "alcalose metabolica", "albumina", "winter", "paco2", "pco2", "hco3", "equilibrio acido base", "disturbio acido base", "disturbio acidobasico"]}
 ];
 /* ESCALAS-FIM */
 const escSel = {};   // respostas por escala: { id: { posição do item: valor } }
@@ -15274,10 +15375,91 @@ const numEsc = t => {
   const v = Number(x.includes(",") ? x.replace(/\./g,"").replace(",",".") : x);
   return Number.isFinite(v) ? v : null;
 };
+/* Gasometria arterial. Referências e limites na própria calculadora.
+   O pH calculado confere a transcrição. Nunca corrige o valor informado.
+   As comparações usam valores sem arredondamento de exibição. */
+const gasNumero = (n,casas=3) => n.toLocaleString("pt-BR",{maximumFractionDigits:casas,useGrouping:false});
+const gasFaixa = (a,b) => gasNumero(a,5)+"–"+gasNumero(b,5);
+function compensacaoGas(ph,pco2,hco3){
+  const acido=ph<7.35, alcalino=ph>7.45;
+  if(!acido&&!alcalino){
+    const alterado=pco2<35||pco2>45||hco3<22||hco3>26;
+    return {curta:"pH na faixa de referência",comp:null,
+      txt:alterado?"PaCO₂ ou HCO₃⁻ fora da faixa. Avaliar compensação e distúrbio misto, sem assumir um processo primário isolado.":
+        "PaCO₂ e HCO₃⁻ nas faixas de referência. O conjunto não exclui distúrbio misto. Confira também o ânion gap."};
+  }
+  const estado=acido?"Acidemia":"Alcalemia";
+  const metabolico=acido?hco3<22:hco3>26;
+  const respiratorio=acido?pco2>45:pco2<35;
+  if(metabolico){
+    const curta=estado+(acido?" · padrão de acidose metabólica":" · padrão de alcalose metabólica");
+    const min=acido?1.5*hco3+6:40+0.6*(hco3-24);
+    const max=acido?1.5*hco3+10:Math.min(55,40+0.75*(hco3-24));
+    // Acima do teto a aproximação de alcalose não fornece uma faixa válida.
+    if(min>max)return {curta,comp:null,txt:"Estimativa de PaCO₂ ultrapassa o limite de 55 mmHg. Rever os dados e avaliar distúrbio misto."};
+    const posicao=pco2<min-1e-9?"abaixo":pco2>max+1e-9?"acima":"dentro";
+    const rot=acido?"Winter":"Compensação estimada";
+    const txt=rot+" · PaCO₂ esperada "+gasFaixa(min,max)+" mmHg. "+
+      (posicao==="dentro"?"PaCO₂ na faixa esperada.":
+       posicao==="acima"?"PaCO₂ acima da faixa. Considerar acidose respiratória associada.":
+       "PaCO₂ abaixo da faixa. Considerar alcalose respiratória associada.");
+    return {curta,comp:{min,max,posicao},txt};
+  }
+  if(respiratorio){
+    const curta=estado+(acido?" · padrão de acidose respiratória":" · padrão de alcalose respiratória");
+    const d=Math.abs(pco2-40)/10;
+    const aguda=acido?[24+d,24+2*d]:[24-2*d,24-d];
+    const cronica=acido?[24+3*d,24+4*d]:[24-5*d,24-4*d];
+    const txt="HCO₃⁻ esperado em mEq/L · aguda "+gasFaixa(...aguda)+" · crônica "+gasFaixa(...cronica)+
+      ". Correlacione com o tempo de evolução e avalie componente metabólico associado.";
+    return {curta,comp:{aguda,cronica},txt};
+  }
+  return {curta:estado,comp:null,txt:"Sem componente primário inequívoco pelas faixas adotadas. Rever amostra e contexto."};
+}
+function interpretarGasometria(v,e,bruto={}){
+  const faltam=e.itens.filter(it=>!it.opcional&&v[it.id]==null);
+  if(faltam.length)return {ok:false,aviso:"Para a leitura inicial, informe "+faltam.map(it=>it.rot).join(", ")+"."};
+  for(const it of e.itens){
+    const valor=v[it.id];
+    if(valor==null)continue;
+    if(!Number.isFinite(valor)||valor<it.min||valor>it.max)
+      return {ok:false,campo:it.id,aviso:"Confira "+it.rot+". Entrada aceita nesta ferramenta de "+gasNumero(it.min)+" a "+gasNumero(it.max)+(it.un?" "+it.un:"")+"."};
+    if(bruto[it.id]&&!/^\d{1,3}(?:[,.]\d{1,3})?$/.test(bruto[it.id]))
+      return {ok:false,campo:it.id,aviso:"Revise "+it.rot+". Use até três dígitos inteiros e três casas decimais, sem separador de milhar."};
+  }
+  const {ph,pco2,hco3,na,cl,alb,co2}=v;
+  const conferido=6.1+Math.log10(hco3/(0.03*pco2));
+  if(Math.abs(ph-conferido)>0.05+1e-9)return {ok:false,incoerente:true,
+    aviso:"Valores incoerentes. O pH estimado é "+gasNumero(conferido,4)+". A diferença ultrapassa 0,05 antes do arredondamento. Reveja a amostra, a PaCO₂ em mmHg e o HCO₃⁻ atual."};
+  const leitura=compensacaoGas(ph,pco2,hco3);
+  const algum=[na,cl,alb,co2].some(x=>x!=null);
+  if(algum&&(na==null||cl==null))return {ok:false,
+    aviso:"Para o ânion gap, informe "+[na==null?"Na⁺":"",cl==null?"Cl⁻":""].filter(Boolean).join(" e ")+" ou apague os dados opcionais."};
+  let gap=null;
+  const exibe=id=>comoDigitado(bruto[id],v[id]);
+  let linha="Gasometria arterial · pH "+exibe("ph")+" · PaCO₂ "+exibe("pco2")+" mmHg · HCO₃⁻ atual "+exibe("hco3")+" mEq/L. "+leitura.curta+". "+leitura.txt;
+  if(algum){
+    // O CO₂ total é usado apenas para o gap quando fornecido.
+    // Até três casas por entrada. Escalar antes da subtração para que
+    // resíduos de ponto flutuante não transformem um gap zero em negativo.
+    const mil=x=>Math.round(x*1000),m=mil(na)-mil(cl)-mil(co2??hco3);
+    const valor=m/1000, corrigido=alb==null?null:(10*m+25*(4000-mil(alb)))/10000;
+    const origem=co2==null?"HCO₃⁻ da gasometria":"CO₂ total sérico";
+    const aviso=valor<0||corrigido!=null&&corrigido<0?"Gap negativo. Rever amostra, unidades e resultados.":"";
+    gap={valor,corrigido,origem,aviso};
+    linha+=" Na⁺ "+exibe("na")+" e Cl⁻ "+exibe("cl")+" mEq/L. "+origem+(co2==null?"":" "+exibe("co2")+" mmol/L")+
+      " · AG sem K⁺ "+gasNumero(valor)+" mEq/L"+
+      (corrigido==null?"":" · albumina "+exibe("alb")+" g/dL · AG corrigido "+gasNumero(corrigido,4)+" mEq/L")+
+      ". "+(aviso?aviso+" ":"")+"Conferir referência do laboratório.";
+  }
+  return {ok:true,...leitura,conferido,gap,linha,valores:{...v}};
+}
+
 /* Fórmulas das escalas de cálculo: recebem os valores por id do item e devolvem { ok, tot, curta, txt, linha }. */
 /* Valor como foi digitado, com vírgula decimal: 1,44 e 1,40 não podem aparecer os dois como "1,4". */
 const comoDigitado = (t, v) => t ? String(t).trim().replace(/\.(?=\d+$)/, ",") : fmt(v);
 const CALC_ESC = {
+  gasometria: interpretarGasometria,
   cockcroft_gault: (v, e, bruto) => {
     if (!(v.idade >= 18 && v.idade < 120 && v.peso >= 30 && v.peso <= 300 && v.cr > 0 && v.cr < 30 && v.sexo)) return null;
     const brutoCl = (140 - v.idade) * v.peso / (72 * v.cr) * v.sexo, c = Math.round(brutoCl * 10) / 10;
@@ -15368,6 +15550,8 @@ function pontuarEscala(e) {
     const v = {};
     e.itens.forEach((it, k) => { const j = r[k] == null ? it.padrao : r[k]; v[it.id || k] = it.tipo === "num" ? numEsc(r[k]) : it.tipo === "radio" ? (j == null ? null : it.opcoes[j][1]) : !!r[k]; });
     const bruto = {}; e.itens.forEach((it, k) => { if (it.tipo === "num") bruto[it.id || k] = String(r[k] == null ? "" : r[k]).trim(); });
+    // Em pH, 7.400 só pode ser decimal. Preserve a regra de milhares dos outros campos.
+    if(e.id==="gasometria" && /^[678]\.\d{3}$/.test(bruto.ph))v.ph=Number(bruto.ph);
     const ruim = e.itens.find((it,k) => it.tipo === "num" && bruto[it.id || k] && v[it.id || k] == null);
     if (ruim) return { ok:false, aviso:ruim.rot + " inválido. Use vírgula decimal e digite os milhares sem espaços ou pontos." };
     return CALC_ESC[e.id](v, e, bruto) || { ok: false, falta: 1 };
@@ -15412,13 +15596,15 @@ function pontuarEscala(e) {
 /* Escalas seriadas. Só corrigir a última linha exata, após escolha explícita. */
 // A população já é descrita nos cartões. Preservar a consulta nominal e
 // impedir que uma referência incompatível se transforme em linha do caso.
-const escalasAdulto=new Set(["curb65","qsofa","blatchford","cockcroft_gault","ckd_epi_2021",
+const escalasAdulto=new Set(["gasometria","curb65","qsofa","blatchford","cockcroft_gault","ckd_epi_2021",
   "ottawa_tornozelo","ottawa_pe","ottawa_joelho","wells_tep","wells_tvp","perc"]);
 function restricaoEscala(e){
   const {perfil,i,idadeRuim}=contextoPaciente();
+  if(e.id==="gasometria"&&!perfil)return "Selecione o perfil Adulto para interpretar a gasometria.";
   if(!perfil)return origemEscala?"Escolha o perfil na Ficha para registrar a medida.":"";
   if(idadeRuim||i!=null&&(i<1||i>=1440||(i<216)!==(perfil==="ped")))return "Confira o perfil e a idade do atendimento.";
   const ped=perfil==="ped";
+  if(ped&&e.id==="gasometria")return "A gasometria desta versão se aplica apenas a adultos não gestantes.";
   if(ped&&escalasAdulto.has(e.id))return "Esta versão da escala é para adultos.";
   if(ped&&e.id==="tc_cranio_canadense"&&(i==null||i<192))return "A regra canadense exige idade a partir de 16 anos.";
   if(e.id==="mcisaac"&&ped&&(i==null||i<36))return "Confira a idade mínima de 3 anos.";
@@ -15436,7 +15622,7 @@ function pendenciaMedidas(texto=ficha.esc){
   for(const [linha,id] of ficha.medidasEnviadas){
     if(!atual.includes(linha))continue;
     const e=ESCALAS.find(x=>x.id===id);
-    if(e&&restricaoEscala(e))return "Revise "+rotuloEscala(e)+" no campo Escalas da Ficha. A medida é incompatível com o perfil ou a idade atual.";
+    if(e&&restricaoEscala(e))return "Revise "+rotuloEscala(e)+" no campo Escalas e cálculos da Ficha. A medida é incompatível com o perfil ou a idade atual.";
   }
   return "";
 }
@@ -15446,32 +15632,52 @@ function reverMedidas(){
   focarCampo($("f-esc"));
 }
 function enviarEscala(e,linha,finalizar) {
-  if(restricaoEscala(e))return;
+  const gas=e.id==="gasometria";
+  if(restricaoEscala(e)||gas&&!$("conferirGas")?.checked)return;
   const env=ficha.escEnv||(ficha.escEnv={}),ultima=env[e.id];
   const linhas=ficha.esc?ficha.esc.split("\n"):[];
   const pos=ultima?linhas.indexOf(ultima.texto):-1;
   const manter=pos>=0&&linhas.lastIndexOf(ultima.texto)===pos;
   const hora=$("horaMedida")?.value||"";
   const gravar=(corrigir,h)=>{
-    if(restricaoEscala(e))return;
+    if(restricaoEscala(e))return false;
     const texto=linha+(h?" · "+h:"");
-    if(corrigir){ if(!manter)return;linhas[pos]=texto; }
+    const leitura=gas?escResultado(e):null;
+    if(gas){
+      if(!$("conferirGas")?.checked||!leitura.ok||leitura.linha!==linha)return false;
+      const repetida=gasometriasDaFicha().some(m=>m.hora===h&&(!corrigir||m.texto!==ultima.texto)&&
+        e.itens.every(it=>m.valores[it.id]===leitura.valores[it.id]));
+      if(repetida||linhas.some((s,i)=>s===texto&&(!corrigir||i!==pos))){
+        const aviso=$("gasDuplicada");
+        if(aviso){aviso.hidden=false;aviso.focus();}
+        return false;
+      }
+    }
+    if(corrigir){ if(!manter)return false;linhas[pos]=texto; }
     else linhas.push(texto);
     env[e.id]={texto,hora:h};
+    if(gas){
+      // Reinscrever uma linha apagada cria um novo vínculo no fim da série.
+      const serie=ficha.gasometrias=(ficha.gasometrias||[]).filter(m=>m.texto!==texto&&(!corrigir||m.texto!==ultima.texto));
+      serie.push({texto,hora:h,valores:leitura.valores,gap:leitura.gap});
+      delete ficha.gasRefAtual;
+      if(!corrigir)delete ficha.gasRefFicha;
+      delete escSel.gasometria;
+    }
     (ficha.medidasEnviadas??=new Map()).set(chaveLinha(linha),e.id);
     ficha.esc=linhas.join("\n");
     delete escHora[e.id];
     if($("horaMedida"))$("horaMedida").value="";
-    finalizar?.();
+    finalizar?.();return true;
   };
   if(!ultima){gravar(false,hora);return;}
   const d=dialogoCaso("decisaoEscala","Atualizar "+e.sigla+" na Ficha");
   d.classList.add("ferramenta");
   const campo=campoHora("horaEscala");
-  if(hora)campo.querySelector("input").value=hora;
+  if(hora||gas)campo.querySelector("input").value=hora;
   const corrigir=botaoAcao("Corrigir registro",()=>{
     if(!manter)return;
-    gravar(true,hora||ultima.hora); d.close();
+    if(gravar(true,hora||ultima.hora))d.close();
   },"corrigirMedida");
   corrigir.disabled=!manter;
   d.append(el("strong",null,"Último envio"),el("p","pslinha",ultima.texto),
@@ -15479,12 +15685,219 @@ function enviarEscala(e,linha,finalizar) {
   if(!manter)d.appendChild(el("div","alert warn","A linha foi editada, removida ou duplicada. Confira o texto na Ficha. Nenhuma anotação será substituída."));
   else d.append(el("p","nota","Corrigir substitui só o último envio"+(hora?" com o horário indicado na escala ("+hora+").":", mantendo o horário original.")),corrigir);
   if(!manter)d.appendChild(corrigir);
+  if(gas){
+    const aviso=el("div","alert warn","Essa gasometria já existe com o mesmo horário. Confira a hora ou corrija o registro anterior.");
+    aviso.id="gasDuplicada";aviso.hidden=true;aviso.tabIndex=-1;aviso.setAttribute("role","alert");
+    campo.addEventListener("input",()=>{aviso.hidden=true;});d.appendChild(aviso);
+  }
   d.append(el("p",null,"Para manter os dois registros, confira o horário da nova medida."),campo,
     botaoAcao("Nova medida",()=>{
       if(!$("horaEscala").reportValidity())return;
-      gravar(false,$("horaEscala").value); d.close();
+      if(gravar(false,$("horaEscala").value))d.close();
     },"novaMedida","btn solid"),botaoAcao("Cancelar",()=>d.close()));
   d.showModal();
+}
+// Não extrair valores de texto livre. Só comparar registros íntegros e
+// identificáveis da Ficha atual, na ordem de inclusão, mesmo após meia-noite.
+function gasometriasDaFicha(){
+  if(!ficha.gasometrias?.length||!ficha.esc)return [];
+  const linhas=ficha.esc.split("\n");
+  return ficha.gasometrias.filter(m=>{
+    const pos=linhas.indexOf(m.texto);
+    return pos>=0&&pos===linhas.lastIndexOf(m.texto);
+  });
+}
+function tabelaGasometria(a,b){
+  const bloco=el("div"),tabela=el("table"),corpo=el("tbody");
+  const hora=x=>x.rascunho?"Atual":x.hora||"Sem hora";
+  const fontesDistintas=a.gap&&b.gap&&a.gap.origem!==b.gap.origem;
+  const cab=tabela.createTHead().insertRow();
+  for(const nome of ["Medida",hora(a),hora(b),"Variação"]){
+    const th=el("th",null,nome);th.scope="col";cab.appendChild(th);
+  }
+  tabela.appendChild(corpo);
+  for(const [id,rot,un] of [["ph","pH",""],["pco2","PaCO₂","mmHg"],["hco3","HCO₃⁻","mEq/L"],
+    ["na","Na⁺","mEq/L"],["cl","Cl⁻","mEq/L"],["alb","Albumina","g/dL"],["co2","CO₂ total","mmol/L"],
+    ["ag","AG","mEq/L"],["agc","AG corr.","mEq/L"]]){
+    const ler=x=>id==="ag"?x.gap?.valor:id==="agc"?x.gap?.corrigido:x.valores[id];
+    const x=ler(a),y=ler(b);
+    if(x==null&&y==null)continue;
+    const l=corpo.insertRow();l.dataset.valor=id;
+    const th=el("th",null,rot);th.scope="row";
+    if(un)th.appendChild(el("span",null,un));l.appendChild(th);
+    const comparavel=x!=null&&y!=null&&!(fontesDistintas&&(id==="ag"||id==="agc"));
+    const dif=comparavel?Math.round((y-x)*1e4)/1e4:null;
+    const delta=dif==null?"—":(dif>0?"+":dif<0?"−":"")+gasNumero(Math.abs(dif),4);
+    const mostrar=v=>v==null?"—":id==="ph"?v.toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:3}):gasNumero(v,4);
+    l.append(el("td",null,mostrar(x)),el("td",null,mostrar(y)),el("td",null,delta));
+  }
+  bloco.appendChild(tabela);
+  if(fontesDistintas)bloco.appendChild(el("p","nota","AG com bases diferentes. Não calculamos a variação entre CO₂ total e HCO₃⁻ da gasometria."));
+  return bloco;
+}
+function compararGasometrias(alvo,serie,atual){
+  const fichaAberta=!atual;
+  const b=atual?{...atual,rascunho:true}:serie.at(-1);
+  const anteriores=atual?serie:serie.slice(0,-1);
+  if(!b||!anteriores.length)return;
+  // As duas comparações são independentes. A referência pertence à coleta,
+  // não à posição na lista, que pode mudar após uma edição da Ficha.
+  const chave=atual?"gasRefAtual":"gasRefFicha";
+  const ref=anteriores.includes(ficha[chave])?ficha[chave]:anteriores.at(-1);
+  const tabela=el("div");
+  if(anteriores.length>1){
+    const l=el("label",null,"Comparar com "),s=el("select");
+    s.id="gasReferencia";
+    anteriores.forEach((registro,k)=>s.add(new Option((k+1)+"ª coleta · "+(registro.hora||"sem hora"),String(k))));
+    s.value=String(anteriores.indexOf(ref));
+    s.onchange=()=>{
+      ficha[chave]=anteriores[s.selectedIndex];
+      tabela.replaceChildren(tabelaGasometria(ficha[chave],b));
+    };
+    l.appendChild(s);alvo.appendChild(l);
+  }
+  tabela.appendChild(tabelaGasometria(ref,b));alvo.appendChild(tabela);
+  alvo.appendChild(el("p","nota",fichaAberta?"Comparação por ordem de registro em Escalas e cálculos. Edições feitas apenas no texto para copiar não alteram a tabela.":"A coluna Atual usa os dados em edição. A comparação não altera a Ficha."));
+}
+function serieGasFicha(){
+  const alvo=$("gasSerieFicha");
+  if(!alvo)return;
+  const e=ESCALAS.find(x=>x.id==="gasometria");
+  const serie=restricaoEscala(e)?[]:gasometriasDaFicha();
+  if(ficha.gasRefFicha&&!serie.slice(0,-1).includes(ficha.gasRefFicha))delete ficha.gasRefFicha;
+  if(ficha.gasRefAtual&&!serie.includes(ficha.gasRefAtual))delete ficha.gasRefAtual;
+  alvo.hidden=!serie.length;alvo.replaceChildren();
+  if(!serie.length)return;
+  const titulo=el("div","gasSerieTopo");
+  const nome=serie.length===1?"Gasometria · "+(serie[0].hora||"sem hora"):"Gasometrias · "+serie.length+" registros";
+  const rascunho=Object.keys(escSel.gasometria||{}).length||escHora.gasometria;
+  titulo.append(el("strong",null,nome),botaoAcao(rascunho?"Retomar cálculo":"Nova coleta",()=>consultarEscala(e),"gasAbrirFicha"));
+  alvo.appendChild(titulo);compararGasometrias(alvo,serie);
+  if(serie.length!==ficha.gasometrias.length)alvo.appendChild(el("p","nota","Só entram na comparação os registros íntegros, sem edição ou duplicação na Ficha."));
+}
+
+function camposGasometria(card,e,r){
+  card.classList.add("gasometria");
+  if(!perfilAtivo){
+    card.appendChild(botaoAcao("Usar perfil Adulto",()=>{
+      if(perfilAtivo)return;
+      solicitarPerfil("adu");focarCampo($("gas-ph"));
+    },"gasUsarAdulto","btn solid"));
+  }
+  const base=el("div","gasCampos"),mais=el("details","gasMais"),extras=el("div","gasCampos gasOpcionais");
+  mais.id="gasComplemento";
+  const rotulo=el("summary",null,"Ânion gap e albumina · opcional"),ativos=el("span");
+  ativos.id="gasDadosAtivos";rotulo.appendChild(ativos);
+  mais.append(rotulo,
+    el("p","nota","Use Na⁺ e Cl⁻ da mesma coleta. Para o gap do painel sérico, informe também o CO₂ total desse painel. Sem ele, o cálculo usa o HCO₃⁻ da gasometria."),extras);
+  e.itens.forEach((it,k)=>{
+    const l=el("label",null,it.rot),c=el("input");
+    if(it.un)l.appendChild(el("span",null,it.un));
+    c.type="text";c.inputMode="decimal";c.spellcheck=false;c.id="gas-"+it.id;c.dataset.id=it.id;
+    c.value=r[k]??"";c.setAttribute("aria-label",it.rot+(it.un?" em "+it.un:""));
+    if(!it.opcional)c.required=true;
+    if(it.opcional&&c.value)mais.open=true;
+    c.oninput=()=>{
+      if(c.value.trim())r[k]=c.value;else delete r[k];
+      pintarEscala(e);
+    };
+    l.appendChild(c);(it.opcional?extras:base).appendChild(l);
+  });
+  mais.appendChild(botaoAcao("Limpar opcionais",()=>{
+    e.itens.forEach((it,k)=>{
+      if(it.opcional){delete r[k];$("gas-"+it.id).value="";}
+    });
+    mais.open=false;rotulo.focus({preventScroll:true});pintarEscala(e);
+  },"limparGasOpcionais"));
+  card.append(base,mais);
+}
+function formulasGasometria(){
+  const d=el("details","gasMais referencias");
+  d.id="gasFormulas";d.appendChild(el("summary",null,"Fórmulas, referências e limites"));
+  const nota=(nome,txt)=>{
+    const p=el("p");p.append(el("strong",null,nome+" "),txt);d.appendChild(p);
+  };
+  nota("Faixas de leitura.","pH de 7,35 a 7,45, PaCO₂ de 35 a 45 mmHg e HCO₃⁻ de 22 a 26 mEq/L. Compare com o laudo. Uma alteração isolada ou um pH na faixa não determina o processo primário.");
+  nota("Henderson–Hasselbalch.","pH ≈ 6,1 + log₁₀[HCO₃⁻ ÷ (0,03 × PaCO₂)]. Diferença absoluta maior que 0,05 interrompe a leitura. A conta confere coerência aritmética, sem validar a coleta.");
+  nota("Acidose metabólica.","Fórmula de Winter. PaCO₂ esperada = 1,5 × HCO₃⁻ + 8 ± 2 mmHg.");
+  nota("Alcalose metabólica.","Para cada mEq/L de HCO₃⁻ acima de 24, some 0,6 a 0,75 mmHg à PaCO₂ de 40. Limite de compensação de 55 mmHg. As faixas são aproximações.");
+  nota("Distúrbio respiratório.","Partindo de 40 mmHg e 24 mEq/L, a cada aumento de 10 mmHg na PaCO₂, o HCO₃⁻ sobe 1–2 na fase aguda e 3–4 na crônica. A cada queda de 10 mmHg, cai 1–2 na aguda e 4–5 na crônica. Uma coleta isolada não define a duração.");
+  nota("Ânion gap.","AG = Na⁺ − (Cl⁻ + HCO₃⁻), sem potássio. O CO₂ total sérico, quando informado, substitui o bicarbonato apenas nesta conta. AG corrigido = AG + 2,5 × (4 − albumina em g/dL). Se a albumina estiver em g/L, divida por 10 antes de digitar. A referência varia conforme o método do laboratório.");
+  const e=ESCALAS.find(x=>x.id==="gasometria");
+  nota("Limites de entrada da ferramenta.",e.itens.map(it=>it.rot+" "+gasFaixa(it.min,it.max)+(it.un?" "+it.un:"")).join(" · ")+". São filtros de digitação. Valores fora desses limites exigem avaliação direta.");
+  for(const [rot,href] of [
+    ["Manual MSD · compensações","https://www.msdmanuals.com/pt/profissional/multimedia/table/altera%C3%A7%C3%B5es-e-compensa%C3%A7%C3%B5es-prim%C3%A1rias-em-dist%C3%BArbios-%C3%A1cidos-base-simples"],
+    ["South African Family Practice · gasometria, 2025","https://safpj.co.za/index.php/safpj/article/download/6058/pdf#page=2"],
+    ["Jung et al. · acidose e correção do AG, 2019","https://link.springer.com/article/10.1186/s13613-019-0563-2"],
+    ["Intervalos de referência do AG · estudo laboratorial","https://onlinelibrary.wiley.com/doi/10.1111/imj.15396"]
+  ]){
+    const a=el("a",null,rot);a.href=href;a.target="_blank";a.rel="noopener noreferrer";d.appendChild(a);
+  }
+  return d;
+}
+function conferirGasometria(){
+  const l=el("label","gasConfere"),c=el("input");
+  c.id="conferirGas";c.type="checkbox";c.disabled=true;
+  l.append(c,el("span",null,"Conferi a amostra arterial, o contexto de adulto não gestante, os valores e as unidades."));
+  c.onchange=()=>{
+    const e=ESCALAS.find(x=>x.id==="gasometria");
+    const liberada=c.checked&&escResultado(e).ok&&!restricaoEscala(e);
+    $("escFicha").disabled=$("escCopiar").disabled=!liberada;
+  };
+  return l;
+}
+function pintarGasometria(e,res,box){
+  const motivo=restricaoEscala(e),c=$("conferirGas"),ln=el("div");
+  ln.id="escLinha";
+  $("escFicha").textContent="Enviar para a Ficha";$("escCopiar").textContent="Copiar linha";
+  $("escFicha").disabled=$("escCopiar").disabled=true;
+  c.disabled=!!motivo||!res.ok;c.checked=false;
+  const ativos=[];
+  e.itens.forEach(it=>{
+    const campo=$("gas-"+it.id);
+    if(it.opcional&&campo.value.trim()){
+      const valor=campo.value.trim();
+      ativos.push(it.rot+" "+(/^\d{1,3}(?:[,.]\d{1,3})?$/.test(valor)?valor+" "+it.un:"· revisar"));
+    }
+    campo.setAttribute("aria-invalid",String(res.campo===it.id||!!res.incoerente&&!it.opcional));
+  });
+  $("gasDadosAtivos").textContent=ativos.join(" · ");
+  const rs=document.querySelector('#rol .it[data-id="gasometria"] .rs');
+  if(rs)rs.textContent=(!motivo&&res.ok)?res.curta:e.quando;
+  if(motivo||!res.ok){
+    box.className="falta"+(res.incoerente||res.campo?" gasInvalida":"");
+    box.append(el("span",null,motivo?"Somente consulta. "+motivo:res.aviso),ln);return;
+  }
+  box.append(el("strong","curta",res.curta),el("div","txt",res.txt));
+  if(res.gap){
+    const {valor,corrigido,origem,aviso}=res.gap;
+    const bloco=el("div");bloco.id="gasGap";
+    const dados=el("div","gasPares");
+    for(const [nome,x] of [["AG sem K⁺",valor],["AG corrigido",corrigido]]){
+      if(x==null)continue;
+      const z=el("div");
+      z.append(el("span",null,nome),el("strong",null,gasNumero(x,4)+" mEq/L"));dados.appendChild(z);
+    }
+    bloco.append(dados,el("div","txt","Com "+origem+". Confira a referência do laboratório."));
+    if(aviso)bloco.appendChild(el("div","alert warn",aviso));
+    box.appendChild(bloco);
+  }
+  const det=el("details","gasSaida");
+  det.append(el("summary",null,"Conferir texto da Ficha"),ln);
+  ln.textContent=linhaParaCopiar(e,res);
+  box.append(el("div","gasCoerencia","pH estimado "+gasNumero(res.conferido)+" · diferença de até 0,05"),det);
+  const serie=gasometriasDaFicha();
+  if(serie.length){
+    const cmp=el("div","gasSerie");cmp.id="gasComparar";
+    cmp.appendChild(el("strong",null,"Comparar com a Ficha"));
+    compararGasometrias(cmp,serie,res);box.appendChild(cmp);
+  }
+}
+
+function linhaParaCopiar(e,res){
+  if(!res.ok)return "";
+  if(e.id==="gasometria")return res.linha+(escHora[e.id]?" · "+escHora[e.id]:"");
+  return ficha.caixa?res.linha.toLocaleUpperCase("pt-BR"):res.linha;
 }
 function pintarEscala(e) {
   if(e.id==="cockcroft_gault")conferirVinculosRenais();
@@ -15492,6 +15905,7 @@ function pintarEscala(e) {
   if (!box) return;
   box.textContent = ""; box.className = res.ok ? "" : "falta";
   document.querySelectorAll(".copiaManual,.copiaEscalaPendente").forEach(t=>t.remove());
+  if(e.id==="gasometria")return pintarGasometria(e,res,box);
   if ($("escNenhum")) {
     const n = Object.values(escSel[e.id] || {}).filter(Boolean).length;
     for (const [id,mostrar,rot] of [["escNenhum",!n,"Nenhum critério presente"],["escRestantes",n>0 && n<e.itens.length,"Demais critérios ausentes"]]) {
@@ -15517,13 +15931,15 @@ function pintarEscala(e) {
 }
 function cartaoEscala(e) {
   const card = el("div", "card esc"), r = escResp(e);
+  const gas=e.id==="gasometria";
   const cab=el("div","tituloPlantao");
   cab.append(el("h3",null,e.nome),fixarAtalho("esc:"+e.id,e.nome));card.appendChild(cab);
   card.appendChild(el("div", "apres", e.quando));
   const motivo=restricaoEscala(e);
   if(motivo)card.appendChild(el("div","alert warn","Somente consulta. "+motivo+" Envio e cópia bloqueados."));
   let nivelAnt = null;
-  e.itens.forEach((it, k) => {
+  if(gas)camposGasometria(card,e,r);
+  else e.itens.forEach((it, k) => {
     if (e.modo === "regra" && e.niveis.length > 1 && it.nivel !== nivelAnt) {
       nivelAnt = it.nivel; const n = e.niveis.filter(x => x.nivel === it.nivel)[0];
       card.appendChild(el("div", "escNivel", n ? (n.titulo || n.curta) : it.nivel));
@@ -15565,22 +15981,39 @@ function cartaoEscala(e) {
   const res = el("div"); res.id = "escRes"; res.setAttribute("role", "status"); card.appendChild(res);
   const ac = el("div", "escAcoes"), bf = el("button", "btn solid", "Enviar para a Ficha"), bc = el("button", "btn", "Copiar linha"), bl = el("button", "btn", "Limpar escala");
   bf.id = "escFicha"; bc.id = "escCopiar"; bl.id = "escLimpar"; bf.type = bc.type = bl.type = "button";
-  const hora=campoSessao("horaMedida","Horário da medida · opcional",escHora[e.id],{tipo:"time",mudar:h=>{
+  const hora=campoSessao("horaMedida",gas?"Horário da coleta":"Horário da medida · opcional",escHora[e.id],{tipo:"time",mudar:h=>{
     if(h)escHora[e.id]=h;else delete escHora[e.id];
+    if(gas)pintarEscala(e);
   }});
   hora.className="hora-medida";card.appendChild(hora);
+  if(gas){
+    bl.textContent="Limpar campos";
+    card.appendChild(conferirGasometria());
+    card.appendChild(el("p","nota","Ao enviar, os campos ficam livres para a próxima coleta."));
+  }
   bf.onclick = () => {
-    const x=escResultado(e); if(x.ok) enviarEscala(e,x.linha,()=>{rotuloFicha();bf.textContent="Enviado ✓";if(origemEscala)voltarBuscaFicha(true);});
+    const x=escResultado(e); if(x.ok) enviarEscala(e,x.linha,()=>{
+      rotuloFicha();
+      if(origemEscala){voltarBuscaFicha(true);return;}
+      if(gas){
+        render();
+        const c=$("gas-ph");
+        if(c){
+          $("escFicha").textContent="Enviado ✓";
+          focarCampo(c);
+        }
+      }else bf.textContent="Enviado ✓";
+    });
   };
   bc.onclick = async () => {
-    const x=escResultado(e); if(!x.ok||restricaoEscala(e))return;
-    const t=el("textarea","copiaEscalaPendente");t.value=ficha.caixa?x.linha.toLocaleUpperCase("pt-BR"):x.linha;t.readOnly=true;
+    const x=escResultado(e); if(!x.ok||restricaoEscala(e)||gas&&!$("conferirGas").checked)return;
+    const t=el("textarea","copiaEscalaPendente");t.value=linhaParaCopiar(e,x);t.readOnly=true;
     t.setAttribute("aria-label","Linha da escala para cópia manual");
     t.style.position="fixed";t.style.opacity="0";card.appendChild(t);
-    if(await copiarDe(t,bc) || !bc.isConnected || t.value!==(ficha.caixa?escResultado(e).linha?.toLocaleUpperCase("pt-BR"):escResultado(e).linha)) t.remove();
+    if(await copiarDe(t,bc) || !bc.isConnected || bc.disabled || t.value!==linhaParaCopiar(e,escResultado(e))) t.remove();
     else { t.removeAttribute("style"); t.className="copiaManual";ac.after(t);t.focus();t.select(); }
   };
-  bl.onclick = () => { delete escSel[e.id]; delete escNada[e.id]; delete escHora[e.id]; render(); };
+  bl.onclick = () => { if(gas)delete ficha.gasRefAtual;delete escSel[e.id]; delete escNada[e.id]; delete escHora[e.id]; render(); };
   if (escSoCaixas(e)) {
     for (const id of ["escNenhum","escRestantes"]) {
       const bn = el("button","btn"); bn.id=id; bn.type="button";
@@ -15601,6 +16034,7 @@ function cartaoEscala(e) {
   }
   ac.appendChild(bf); ac.appendChild(bc); ac.appendChild(bl); card.appendChild(ac);
   if (e.obs) { const o = el("div", "cuid"); o.appendChild(el("div", "rot", "Limites de uso")); o.appendChild(el("div", "obs", e.obs)); card.appendChild(o); }
+  if(gas)card.appendChild(formulasGasometria());
   if (e.formula) card.appendChild(el("div", "apres", "Fórmula: " + e.formula));
   card.appendChild(el("div", "fonte", "Fonte: " + e.fonte.replace(/[.\s]*$/, ".") + (e.nv ? " Não verificado em fonte: " + e.nv : "")));
   if(e.id==="cockcroft_gault"&&origemRenal) {
@@ -15626,9 +16060,9 @@ function renderEscalas() {
   const daCat = ESCALAS.filter(e => catAtual === "Todos" || e.grupo === catAtual);
   // Em uma busca por problema, evitar que uma palavra da descrição
   // reintroduza escalas da outra população. A busca nominal segue disponível.
-  let vis = daCat.filter(e => ids.includes(e.id)||!problema&&(limpaBusca(q)===limpaBusca(e.nome)||casaBusca(q, "", e.nome + " " + e.sigla + " " + e.grupo + " " + e.quando + " " + (e.busca || ""), "")));
+  let vis = daCat.filter(e => ids.includes(e.id)||!problema&&(correspondeGasometria(e,limpaBusca(q))||limpaBusca(q)===limpaBusca(e.nome)||casaBusca(q, "", e.nome + " " + e.sigla + " " + e.grupo + " " + e.quando + " " + (e.busca || ""), "")));
   if (!vis.length&&!problema) vis = daCat.filter(e => siglaEsc(q, e));   // só quando a busca comum não acha nada
-  if (!vis.length) { aberto = false; if(!outras)lista.appendChild(el("div", "card", "Nenhuma escala encontrada.")); return; }
+  if (!vis.length) { aberto = false; if(!outras)lista.appendChild(el("div", "card", "Nenhuma calculadora encontrada.")); return; }
   if (!vis.some(e => e.id === selItem.esc)) aberto = false;
   const atual=vis.find(e=>e.id===selItem.esc)||(problema&&vis.find(e=>!restricaoEscala(e)))||vis[0];
   const mostra=!telaEstreita()||aberto||(vis.length===1&&!recolhido);
@@ -15662,6 +16096,7 @@ function renderEscalas() {
 }
 /* Resumo do resultado na linha da lista, para as escalas já respondidas. */
 function pintarEscalaLista(e) {
+  if(e.id==="gasometria"&&restricaoEscala(e))return;
   if (!Object.keys(escSel[e.id] || {}).length && !escNada[e.id]) return;
   const rs = document.querySelector('#rol .it[data-id="' + e.id + '"] .rs'), res = escResultado(e);
   if (rs && res.ok) rs.textContent = (res.tot != null ? (res.exibido ?? fmt(res.tot)) + (res.curta ? " — " : "") : "") + (res.curta || "");
@@ -15684,8 +16119,8 @@ function trocarModo(novo,usarBuscaAnterior=true) {
   $("modoAdu").className = "btn" + (novo === "adu" ? " on" : "");
   $("modoFicha").className = "btn" + (novo === "ficha" ? " on" : "");
   $("modoEsc").className = "btn" + (novo === "esc" ? " on" : "");
-  document.querySelector('label[for="busca"]').textContent = novo === "esc" ? "Buscar escala, problema ou ferramenta" : "Buscar medicamento, problema, escala ou ferramenta";
-  $("busca").placeholder = novo === "esc" ? "Escala, problema, diluição…" : "Medicamento, problema, escala…";
+  document.querySelector('label[for="busca"]').textContent = novo === "esc" ? "Buscar calculadora, escala ou problema" : "Buscar medicamento, problema, escala ou ferramenta";
+  $("busca").placeholder = novo === "esc" ? "Gasometria, Glasgow, diluição…" : "Medicamento, problema, escala…";
   if (novo === "ficha") montarFicha(); else montarChips();
   render(); medirCabecalho(); window.scrollTo(0, 0);
 }
@@ -15921,10 +16356,11 @@ gravaNav(estadoNav());
             <p>Use <b>Copiar</b> e confira o texto no prontuário correto. Finalize o registro antes de usar Novo, fechar a aba ou atualizar a página.</p>
           </details>
           <details>
-            <summary>Como consultar e registrar uma escala?</summary>
-            <p>Na <b>Ficha</b>, toque em <b>Escalas</b> ou digite o nome da escala na busca de cartões. Ao enviar o resultado, você retorna à Ficha. Use <b>Voltar à Ficha</b> para retornar sem incluir nada.</p>
-            <p>Na aba <b>Escalas</b>, pesquise por nome ou sigla, como Glasgow. Confira a população, os critérios, as unidades dos dados e a referência da escala. Revise as respostas antes de enviar o resultado à Ficha.</p>
-            <p>Algumas escalas têm restrições explícitas de perfil e idade. Quando o cartão indicar <b>Somente consulta</b>, confira o atendimento e a população da escala. A cópia e o envio ficam bloqueados. Se corrigir o perfil ou a idade depois do envio, revise também as medidas anteriores no campo Escalas da Ficha. A ausência de um alerta não garante que a escala se aplique ao caso.</p>
+            <summary>Como usar as calculadoras e registrar uma escala?</summary>
+            <p>Para <b>Gasometria arterial</b>, use o perfil Adulto e a mesma coleta. Informe pH, PaCO₂ em mmHg e HCO₃⁻ atual. Confira a amostra, as unidades e os dados opcionais antes de enviar ou copiar. A leitura é destinada a adultos não gestantes.</p>
+            <p>Na <b>Ficha</b>, toque em <b>Calculadoras</b> ou digite o nome da escala na busca de cartões. Ao enviar o resultado, você retorna à Ficha. Use <b>Voltar à Ficha</b> para retornar sem incluir nada.</p>
+            <p>Na aba <b>Calculadoras</b>, pesquise por nome ou sigla, como Glasgow. Confira a população, os critérios, as unidades dos dados e a referência da escala. Revise as respostas antes de enviar o resultado à Ficha.</p>
+            <p>Algumas escalas têm restrições explícitas de perfil e idade. Quando o cartão indicar <b>Somente consulta</b>, confira o atendimento e a população da escala. A cópia e o envio ficam bloqueados. Se corrigir o perfil ou a idade depois do envio, revise também as medidas anteriores no campo Escalas e cálculos da Ficha. A ausência de um alerta não garante que a escala se aplique ao caso.</p>
             <p>Quando houver medidas em série, diferencie uma nova avaliação da correção de um registro anterior.</p>
           </details>
           <details>
@@ -16417,7 +16853,7 @@ gravaNav(estadoNav());
       ["Leia o cartão",()=> "Troque a apresentação. Confira via, dose, volume, limites e alertas. Nos injetáveis, verifique também diluição e velocidade.",cartao],
       ["Conduta ou receita?",()=> "Experimente os dois botões. O último que você selecionar será usado no próximo passo.",acoes],
       ["Revise antes de copiar",()=> "Abra a revisão do exemplo e simule a cópia. Os dados da demonstração não vão para o prontuário.",revisao],
-      ["Consulte uma escala",()=> "Em Escalas, busque pelo nome ou pela sigla. Teste com Glasgow.",escala],
+      ["Consulte uma escala",()=> "Em Calculadoras, busque pelo nome ou pela sigla. Teste com Glasgow.",escala],
       ["Atalhos para o plantão",()=> "Explore os atalhos. Ao trocar de paciente, lembre-se de usar Novo.",atalhos]
     ];
     function mostrarPasso() {
