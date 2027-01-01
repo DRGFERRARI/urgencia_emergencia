@@ -1,5 +1,25 @@
 # Dose e Conduta · 1º de janeiro de 2027
 
+**Versão 2027.01.01-r5** · Déficit de água livre em adultos
+
+### Consulta e registro
+
+Em **Calculadoras**, abra **Déficit de água livre** ou procure “água livre” ou “hipernatremia”. A ferramenta também está na busca da Ficha. É possível fixá-la pela estrela. Funciona sem rede.
+
+- Informe o **Na⁺ medido**, o **peso atual** e escolha o fator de água corporal. Use o botão com o peso do atendimento para evitar redigitá-lo. A calculadora não altera o peso das prescrições. Se houver um peso inválido ou divergente, confira os dados na aba Adulto.
+- Para copiar ou enviar, confira os dados e o contexto. A linha contém a estimativa, os valores de entrada, a referência, o fator, a água corporal total (ACT) e o horário, se informado. O envio libera os campos para uma nova coleta. Também é possível corrigir o último envio íntegro. Se o peso do atendimento mudar, a Ficha, a passagem e a transferência bloqueiam a cópia de linhas vinculadas com peso divergente. Confira o peso ou revise as medidas anteriores. O app reconhece as linhas enviadas ou copiadas nesta sessão enquanto o texto original está presente. Não interpreta alterações livres. A conduta e as prescrições permanecem intactas.
+- Perfil Adulto obrigatório. A ferramenta destina-se a adultos não gestantes com hipernatremia por perda de água, sem ganho de sódio ou hiperglicemia relevante. Confira a glicemia antes de usar. A faixa de entrada é de 30 a 300 kg e o Na⁺ deve ser superior a 145 e no máximo 230 mEq/L. Os limites superiores são filtros de digitação.
+
+### Como interpretar a estimativa
+
+O déficit em litros corresponde à ACT × (Na⁺ medido ÷ 140 − 1). A referência teórica de **140 mEq/L** não é uma meta imediata. A estimativa exclui perdas insensíveis e perdas em curso. Não indica solução, volume a infundir, velocidade ou prazo de correção. Avalie causa, duração, hemodinâmica e função renal. Monitore o sódio em série. Veja a [equação 5 e as limitações discutidas por Yun, Baek e Kim](https://pmc.ncbi.nlm.nih.gov/articles/PMC10175862/).
+
+A ACT em litros é o peso em kg multiplicado pelo fator escolhido. Adotamos os fatores da [revisão de Szczech no MDCalc](https://mdcalc.scholasticahq.com/article/154432-update-review-of-free-water-deficit-in-hypernatremia) de 0,60 para homens e 0,50 para mulheres, com 0,50 e 0,45, respectivamente, em idosos. Yun e colaboradores descrevem uma redução de cinco pontos percentuais com a idade, que resultaria em 0,55 para homens idosos. O app não deduz o fator pela idade. A composição corporal, o edema e a depleção importante podem reduzir a precisão. O arredondamento para até duas casas ocorre apenas na exibição.
+
+A versão reúne 33 calculadoras. Os testes de software usam dados fictícios. A revisão técnica e as simulações de tela não substituem validação clínica independente ou teste em aparelho físico.
+
+---
+
 **Versão 2027.01.01-r4** · Dicionário CID-10
 
 ### Consulta no plantão
