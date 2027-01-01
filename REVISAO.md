@@ -1,5 +1,19 @@
 # Dose e Conduta · 1º de janeiro de 2027
 
+**Versão 2027.01.01-r3** · Sódio corrigido e osmolaridade sérica
+
+### Cálculos e registro
+
+Na aba **Calculadoras**, na busca de Adulto ou na Ficha, procure “sódio corrigido”, “osmolaridade”, “osmolalidade” ou “tonicidade”. Use a estrela para fixar o cartão.
+
+- Use o Na⁺ **medido** em mEq/L e a glicemia em mg/dL da mesma coleta. Para glicemia acima de 100 mg/dL, o cartão apresenta lado a lado as estimativas pelos fatores 1,6 e 2,4 por 100 mg/dL de glicose acima dessa referência. Até 100 mg/dL o cartão não aplica uma correção negativa.
+- A [Sociedade Brasileira de Diabetes](https://diretriz.diabetes.org.br/manejo-da-sindrome-hiperglicemica-hiperosmolar-nao-cetotica-shhnc/) admite 1,6 em elevações menores e destaca 2,4 nas mais intensas. A [revisão de Ing e colaboradores](https://www.frontiersin.org/journals/medicine/articles/10.3389/fmed.2020.00477/full) discute o modelo de Katz. No [estudo de Hillier](https://pubmed.ncbi.nlm.nih.gov/10225241/), 2,4 foi a estimativa média e a relação foi não linear, sobretudo acima de 400 mg/dL. Mostramos as duas estimativas com o fator ao lado de cada valor e sem troca automática em um ponto de corte.
+- Usamos a convenção clínica de **osmolalidade sérica estimada** em mOsm/kg. A efetiva equivale a 2 × Na⁺ medido + glicemia ÷ 18. Para estimar a total, some a ureia em mmol/L. O sódio corrigido não entra nessas contas. Consulte as [fórmulas da ADA](https://diabetesjournals.org/care/article/49/Supplement_1/S339/163925/16-Diabetes-Care-in-the-Hospital-Standards-of).
+- **Ureia e BUN.** O texto brasileiro sobre hiperglicemia hiperosmolar apresenta a expressão “ureia” com o divisor 2,8. Em mg/dL esse divisor corresponde ao nitrogênio ureico (BUN). Para converter ureia em mg/dL para mmol/L, usamos o divisor aproximado 6. A seleção segue o nome no laudo. Trocar o exame limpa o valor anterior. Consulte a [conversão de ureia do fabricante](https://www.monlab.es/document/Bioquimica/Bioquimica%20rutina/Substratos/IFU%20Urea%20monlabtest.pdf#page=2) e a [conversão de BUN da rede de laboratórios da Nova Zelândia](https://northernlabstestguide.health.nz/test/blood-urea-nitrogen-calculated-from-urea-measurement/).
+- A conferência perde a validade ao editar dados, exame ou horário no cartão. O registro distingue correção do último envio e nova coleta. Nenhuma linha de prescrição é criada. A ferramenta destina-se a adultos e não estabelece diagnóstico ou tratamento. O resultado calculado pode divergir da osmolalidade medida.
+
+O catálogo, as verificações de dose e o bloqueio de receita automática de P071 dos 12 aos 17 anos foram mantidos. Foram usados dados fictícios. A validação clínica independente continua pendente.
+
 **Versão 2027.01.01-r2** · Calculadoras e gasometria arterial
 
 ### Calculadoras
