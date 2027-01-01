@@ -1,6 +1,6 @@
 # Dose e Conduta · 1º de janeiro de 2027
 
-**Versão 2027.01.01-r1** · Atualização 1 · Prévia local para avaliação
+**Versão 2027.01.01-r1** · Atualização 1 · Ferramentas de plantão
 
 ### Busca, Ficha e fixados
 
