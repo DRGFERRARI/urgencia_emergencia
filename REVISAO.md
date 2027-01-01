@@ -1,3 +1,38 @@
+# Dose e Conduta · 1º de janeiro de 2027
+
+**Versão 2027.01.01-r1** · Atualização 1 · Prévia local para avaliação
+
+### Busca, Ficha e fixados
+
+- Em Adulto e Pediatria, a busca mostra os cartões, as escalas relacionadas a problemas cadastrados e as ferramentas de plantão. A partir de Escalas também é possível consultar os cartões. Um atalho de busca não determina indicação clínica.
+- Na Ficha, abra Escalas pela barra de ações ou procure pelo nome. É possível voltar à Ficha sem enviar ou registrar o resultado depois das conferências habituais. Os dados preenchidos e a busca são mantidos.
+- A busca por problema respeita os vínculos cadastrados para o perfil. A busca nominal mantém a escala acessível para consulta. Quando há incompatibilidade com os limites de idade ou perfil verificados pelo app, o envio para a Ficha e a cópia da linha ficam bloqueados. Confira sempre a população e os critérios do cartão. Depois de corrigir o perfil ou a idade, reveja também as medidas anteriores no campo Escalas da Ficha. A Ficha, a passagem e a transferência preservam o histórico e bloqueiam a cópia de resultados reconhecidos como incompatíveis. Essa verificação é parcial e não interpreta reformulações livres do texto.
+- A estrela fixa também escalas, roteiros e as ferramentas de preparo e passagem. Cada roteiro fica na sua biblioteca. O navegador guarda apenas os identificadores dos atalhos.
+
+Entre as referências de população estão a [coorte de adultos do CURB-65](https://pubmed.ncbi.nlm.nih.gov/12728155/), as [regras pediátricas do PECARN](https://pubmed.ncbi.nlm.nih.gov/19758692/) e as [recomendações do NICE para doença tromboembólica em adultos](https://www.nice.org.uk/guidance/ng158/resources/venous-thromboembolic-diseases-diagnosis-management-and-thrombophilia-testing-pdf-66141847001797#page=4). Para o uso do qSOFA, mantenha as ressalvas do cartão e confira a [Surviving Sepsis Campaign de 2026 em adultos](https://sccm.org/clinical-resources/guidelines/guidelines/surviving-sepsis-campaign-international-guidelines-for-management-of-sepsis-and-septic-shock-2026).
+
+### Sequência rápida de intubação
+
+O roteiro SRI reúne preparo, indução, bloqueio e pós-intubação. No celular, os atalhos permitem ir diretamente à etapa desejada sem marcar o preparo. A comparação usa as apresentações selecionadas, o perfil, o peso e a idade do atendimento. Abra o cartão para conferir via, limites e cuidados. No pós-intubação, confira a infusão separadamente da dose de indução. Marcar o preparo não registra administrações. A comparação não escolhe um fármaco nem inclui condutas em lote. A opção pediátrica de cetamina para procedimento pode ser consultada pelo cartão fora da SRI. Ela permanece separada da indução e das confirmações do roteiro.
+
+O conteúdo de referência do roteiro permanece vinculado às fontes dos cartões, à [SCCM para adultos](https://sccm.org/clinical-resources/guidelines/guidelines/guidelines-rapid-sequence-intubation) e ao [Royal Children’s Hospital para pediatria](https://www.rch.org.au/clinicalguide/guideline_index/Emergency_airway_management/).
+
+### Preparo e diluição
+
+Cinco contas avulsas permitem converter dose em volume, obter a concentração final pelas ampolas, calcular volumes para uma concentração alvo, conferir a dose pela vazão observada ou calcular vazão e gotejamento. O volume final inclui o produto. Ao informar só o diluente, a soma considera volumes aditivos e exige conferência do volume final real. O fator de gotas é informado pelo usuário. O cálculo por kg usa o peso do atendimento.
+
+A ferramenta trabalha com massa e volume de soluções de concentração conhecida. Não converte UI ou mEq. Valores aproximados são sinalizados. Não valida compatibilidade, estabilidade, indicação, dose prescrita ou precisão do dispositivo. Nenhum resultado é incorporado automaticamente ao atendimento. Confira o rótulo, a via, o preparo real e o protocolo local.
+
+As referências de cálculo são o [Science Workbook da University of Nottingham, pp. 13–20](https://www.nottingham.ac.uk/studentservices/welcome/documents/gem-science-workbook-2025.pdf#page=13) e os capítulos do Open RN sobre [gotejamento](https://wtcs.pressbooks.pub/nursingskills/chapter/5-14-iv-infusion-by-gravity/) e [conversões em várias etapas](https://wtcs.pressbooks.pub/nursingskills/chapter/5-17-multi-step-calculations/). Consulte também o [protocolo de segurança da Anvisa](https://www.gov.br/anvisa/pt-br/centraisdeconteudo/publicacoes/servicosdesaude/publicacoes/protocolo-de-seguranca-na-prescricao-uso-e-administracao-de-medicamentos/%40%40download/file).
+
+### Passagem de plantão
+
+A prévia usa os campos da Ficha e reúne situação atual, síntese, alergias, escalas, sinais vitais documentados, última reavaliação, suporte, exames da transferência, tarefas em aberto e plano de contingência. Somente os eventos confirmados aparecem em administrações. Tarefas resolvidas saem da lista de pendências. A conferência das tarefas abertas inclui as linhas de medicamento removidas ou repetidas que o aplicativo reconhece. Os registros históricos são preservados.
+
+Revise também as edições manuais do texto da Ficha, que não substituem os campos originais da passagem. Confira o resumo antes de copiar, sem identificadores, e confirme o plano com quem assume. A ferramenta não envia dados. O rascunho é temporário e se perde ao fechar a página ou iniciar outro atendimento. A estrutura se inspira nas práticas de [passagem de cuidados da AHRQ](https://psnet.ahrq.gov/primer/handoffs).
+
+**Escopo e limites.** O catálogo permanece na revisão de 25/12/2026. Os esquemas de dose e os critérios das escalas permanecem os mesmos. A pendência P071 continua com receita automática bloqueada na faixa de 12 a 17 anos. Os testes de software não substituem a validação clínica independente.
+
 # Dose e Conduta · 25 de dezembro de 2026
 
 **Versão 2026.12.25-r6**
