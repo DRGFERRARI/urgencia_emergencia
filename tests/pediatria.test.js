@@ -668,7 +668,7 @@ teste("revisao","Voltar restaura os resultados específicos sem gravar a busca",
 teste("revisao","problemas, escalas e atalhos de outra aba com siglas, formas ou números",1366,async p=>{
   const naoEncontrados=await p.evaluate(()=>{
     const erros=[];
-    for(const [q,termo] of [["candidíase oral","Nistatina"],["sais de reidratação oral","reidratação oral"],["CURB-65","Ver em Escalas"],["curb65","Ver em Escalas"],["ABCD2","Ver em Escalas"],["CHA2DS2-VA","Ver em Escalas"],["PECARN < 2 a","Ver em Escalas"],["PECARN ≥ 2 a","Ver em Escalas"],["Manitol 20%","Só na aba Adulto"],["Tramadol oral","Só na aba Adulto"],["Zitromax IV","Só na aba Adulto"]]){
+    for(const [q,termo] of [["candidíase oral","Nistatina"],["sais de reidratação oral","reidratação oral"],["CURB-65","Ver em Calculadoras"],["curb65","Ver em Calculadoras"],["ABCD2","Ver em Calculadoras"],["CHA2DS2-VA","Ver em Calculadoras"],["PECARN < 2 a","Ver em Calculadoras"],["PECARN ≥ 2 a","Ver em Calculadoras"],["Manitol 20%","Só na aba Adulto"],["Tramadol oral","Só na aba Adulto"],["Zitromax IV","Só na aba Adulto"]]){
       $("busca").value=q;aplicarBusca(false);
       if(!$("lista").textContent.includes(termo)||contaSel()||ficha.planos.length)erros.push(q);
     }
