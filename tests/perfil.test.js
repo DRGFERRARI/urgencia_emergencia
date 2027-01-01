@@ -502,6 +502,12 @@ caso("Horário opcional da escala permanece no atendimento atual",1366,async p=>
   await p.click("#escNenhum");await selecionar(p,"ped");await p.click("#aplicarPerfil");
   igual(await p.inputValue("#horaMedida"),"14:35","correção perdeu a hora");
   await p.click("#modoFicha");await p.click("#modoEsc");igual(await p.inputValue("#horaMedida"),"14:35","consultar outra aba perdeu a hora");
+  // A correção de perfil não apaga a medida. CURB-65 só pode ser enviado
+  // quando o perfil voltar a ser compatível com a população do cartão.
+  ok(await p.isDisabled("#escFicha")&&await p.isDisabled("#escCopiar"),"CURB-65 exportável em Pediatria");
+  ok(!await p.evaluate(()=>ficha.esc),"registrou medida em perfil incompatível");
+  await selecionar(p,"adu");await p.click("#aplicarPerfil");
+  igual(await p.inputValue("#horaMedida"),"14:35","retorno ao perfil de adulto perdeu a hora");
   await p.click("#escFicha");igual(await p.inputValue("#horaMedida"),"","reutilizou a hora após envio");
   ok(await p.evaluate(()=>ficha.esc.includes("14:35")),"não registrou a hora");
   await p.fill("#horaMedida","15:00");await p.click("#escLimpar");igual(await p.inputValue("#horaMedida"),"","limpar conservou a medida");
