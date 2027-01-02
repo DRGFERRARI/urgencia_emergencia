@@ -1,5 +1,37 @@
 # Dose e Conduta · 1º de janeiro de 2027
 
+**Versão 2027.01.01-r7** · QT corrigido (QTc) em adultos
+
+### Uso no plantão
+
+Em **Calculadoras**, abra **QTc** ou procure por “QT”, “QT corrigido”, “intervalo QT”, “QTc prolongado” ou pelo nome da fórmula. O cartão fica em **Cardiologia**, funciona sem rede e pode ser fixado pela estrela. A busca da Ficha também dá acesso ao cálculo.
+
+- Use o **QT medido em ms** antes da correção e escolha uma das três entradas do mesmo ECG. Informe a frequência em bpm ou o intervalo RR que precede o complexo em ms ou segundos. Ao trocar a entrada, o cartão limpa só o segundo valor. Nenhuma frequência é importada dos sinais vitais.
+- Para usar o cartão, confira o ritmo sinusal regular e estável, o QRS abaixo de 120 ms e o fim da onda T nítido. Não use em fibrilação atrial, variação importante do RR, QRS largo ou estimulação ventricular. O aplicativo não analisa o traçado. Cabe ao profissional conferir essas condições e a medida manual. [AHA, ACCF e HRS sobre a medição do QT](https://doi.org/10.1161/CIRCULATIONAHA.108.191096).
+- A confirmação libera as quatro estimativas, a cópia e o envio explícito à Ficha, com horário opcional do ECG. Editar uma medida, o modo de entrada ou o horário exige nova conferência. O envio limpa o cartão. Uma segunda medida permite corrigir o último registro íntegro ou acrescentar um ECG. A verificação de duplicatas considera entradas equivalentes exatas com o mesmo horário. Texto livre exige revisão manual.
+- O registro discrimina o QT medido, a FC ou o RR informado, os métodos e os alertas. A troca para um perfil incompatível bloqueia a cópia de registros vinculados e íntegros na sessão. O cartão não libera medicamentos nem altera a conduta ou a prescrição.
+
+### Cálculo e referências
+
+Com QT e QTc em ms, RR em segundos e FC em bpm, RR = 60 ÷ FC. Para RR medido em ms, o cartão divide a entrada por 1000. As fórmulas são as de [Bazett, Fridericia, Framingham e Hodges](https://doi.org/10.1161/JAHA.116.003264), conforme a [errata de Hodges publicada em 2018](https://pmc.ncbi.nlm.nih.gov/articles/PMC6201387/).
+
+| Método | QTc em ms |
+| --- | --- |
+| Bazett | QT ÷ √RR |
+| Fridericia | QT ÷ ∛RR |
+| Framingham | QT + 154 × (1 − RR) |
+| Hodges | QT + 1,75 × (FC − 60) |
+
+A [SBC, seção 9.1.1.5](https://www.scielo.br/j/abc/a/4QcQvX3T6kZBjNQLzrt5cXj/?lang=pt), orienta preferir métodos lineares abaixo de 60 ou acima de 90 bpm. Nessas frequências, Framingham e Hodges ficam destacados, com uma ressalva sobre Bazett. O cartão mostra como referência os limites superiores da SBC de 450 ms em homens e 470 ms em mulheres. Para comparar traçados, mantenha o mesmo método e a mesma derivação, conforme as [recomendações da AHA para monitorização hospitalar](https://doi.org/10.1161/CIR.0000000000000527).
+
+O cartão sinaliza os métodos que produziram QTc inferior a 340 ms ou de pelo menos 500 ms. O segundo alerta segue a [atualização da Canadian Cardiovascular Society](https://pubmed.ncbi.nlm.nih.gov/37827588/). O valor isolado não confirma uma síndrome e a ausência de alerta não indica normalidade. Os alertas são decididos antes do arredondamento. A tela usa até uma casa decimal e indica quando esse arredondamento ocultaria a passagem por um limite de referência.
+
+Os filtros de digitação cobrem QT de 180 a 1000 ms, FC de 30 a 200 bpm ou RR de 300 a 2000 ms (0,3 a 2 s). O cartão exige QT menor que o RR. São limites de uso desta ferramenta. Medidas fora desse escopo requerem avaliação direta do traçado.
+
+A versão reúne 35 escalas e calculadoras. Os testes de software usam dados fictícios e telas emuladas. A revisão técnica independente não equivale a uma validação clínica ou a um teste em aparelho físico.
+
+---
+
 **Versão 2027.01.01-r6** · Cálcio corrigido pela albumina
 
 ### Consulta e registro

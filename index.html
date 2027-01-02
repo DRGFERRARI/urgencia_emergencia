@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#141618">
 <meta name="robots" content="noindex">
 <meta name="referrer" content="no-referrer">
-<meta name="version" content="2027.01.01-r6">
+<meta name="version" content="2027.01.01-r7">
 <title>Dose e Conduta</title>
 <meta name="application-name" content="Dose e Conduta">
 <meta property="og:type" content="website">
@@ -1151,7 +1151,7 @@ dialog.utilModal .pendenciaTurno .caixa,dialog.utilModal .pendenciaTurno button{
 }
 @media(max-width:979px){
   .modo #modoEsc{flex-grow:1.5;letter-spacing:.025em}
-  #abrirGasometria,#abrirSodio,#abrirAgua,#abrirCalcio,#gasAbrirFicha,[data-fixo="esc:gasometria"],[data-fixo="esc:sodio"],[data-fixo="esc:agua"],[data-fixo="esc:calcio"],.coleta :is(summary,input,button,select){
+  #abrirGasometria,#abrirSodio,#abrirAgua,#abrirCalcio,#abrirQTc,#gasAbrirFicha,[data-fixo="esc:gasometria"],[data-fixo="esc:sodio"],[data-fixo="esc:agua"],[data-fixo="esc:calcio"],[data-fixo="esc:qtc"],.coleta :is(summary,input,button,select){
     scroll-margin-top:calc(var(--hh) + 4px);
     scroll-margin-bottom:calc(68px + env(safe-area-inset-bottom));
   }
@@ -1239,6 +1239,21 @@ dialog.utilModal .pendenciaTurno .caixa,dialog.utilModal .pendenciaTurno button{
 .aguaPerfil input{flex:none;width:17px;height:17px;margin:0;accent-color:var(--accent)}
 .aguaPerfil b{display:block;font-variant-numeric:tabular-nums}
 @media(max-width:374px){.aguaPerfil label{font-size:14px;gap:5px;padding:6px}.agua .gasPares div{padding:7px}}
+.qtc .gasCampos,.qtc .gasPares{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(min-width:1080px){.qtc .gasPares{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.qtc .qtModos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:12px 0 0}
+.qtc .qtModos .btn{margin:0;padding:6px 2px;font:650 16px/1.2 var(--fc);text-transform:none;letter-spacing:0}
+.qtc .btn,.qtc .hora-medida input{min-height:44px}
+.qtc #qtAviso,.qtc #escRes .alert{margin:6px 0;line-height:1.32}
+.qtc #qtTroca:empty{display:none}
+.qtc .gasPares{padding:8px 0}
+.qtc .gasPares div{min-width:0;overflow-wrap:anywhere;align-content:space-between;border:1px solid transparent}
+.qtc .gasPares div.linear{border-color:var(--accent)}
+.qtc .gasPares strong{font-size:20px}
+.qtc .gasPares .rever{color:var(--danger-text);background:var(--danger-bg)}
+.qtc .gasPares .rever strong{color:inherit}
+.qtc .gasPares div span{font:650 16px/1.2 var(--fc)}
+@media(max-width:374px){.qtc .gasPares div{padding:7px}.qtc .gasPares strong{font-size:18px}}
 .calcio .gasCampos,.calcio .gasPares{grid-template-columns:repeat(2,minmax(0,1fr))}
 .calcio .calCampo{display:flex;flex-direction:column;min-width:0;gap:5px}
 .calcio .calCampo select{width:100%;min-width:0;min-height:44px;color:var(--text);background:var(--bg);font:600 17px var(--fc);padding:5px 7px;border:1px solid var(--line);border-radius:3px}
@@ -16136,7 +16151,7 @@ dialog.utilModal .pendenciaTurno .caixa,dialog.utilModal .pendenciaTurno button{
 
 <div class="layout">
   <main>
-    <div id="avisoOffline" role="status" hidden>Versão local 2027.01.01-r6 · catálogo de 25/12/2026. Esta cópia não recebe atualizações. <a href="https://doseeconduta.com.br/" target="_blank" rel="noopener noreferrer">Conferir versão publicada</a></div>
+    <div id="avisoOffline" role="status" hidden>Versão local 2027.01.01-r7 · catálogo de 25/12/2026. Esta cópia não recebe atualizações. <a href="https://doseeconduta.com.br/" target="_blank" rel="noopener noreferrer">Conferir versão publicada</a></div>
     <section id="boasVindas" aria-labelledby="tituloBoasVindas" hidden>
       <div>
         <h2 id="tituloBoasVindas">Bem-vindo ao Dose e Conduta</h2>
@@ -16175,7 +16190,7 @@ dialog.utilModal .pendenciaTurno .caixa,dialog.utilModal .pendenciaTurno button{
     <div id="lista"></div>
     <footer>
       <button class="btn" id="temaM" type="button" style="display:block;margin:0 0 12px;min-height:44px">Trocar tema claro/escuro</button>
-      <strong>Dose e Conduta</strong> · versão 2027.01.01-r6 · Catálogo de medicamentos · 25/12/2026.
+      <strong>Dose e Conduta</strong> · versão 2027.01.01-r7 · Catálogo de medicamentos · 25/12/2026.
       Ferramenta de apoio para médicos. Não substitui bula, protocolo institucional nem julgamento clínico.
       Na seção de adulto, confira sempre a diluição realmente preparada: a vazão calculada só vale para o preparo indicado no cartão.
       Confira sempre a concentração do frasco ou da ampola em mãos, a indicação, a função renal e hepática e alergias.
@@ -16183,7 +16198,7 @@ dialog.utilModal .pendenciaTurno .caixa,dialog.utilModal .pendenciaTurno button{
       Os 511 cartões de medicamentos passaram por revisão documental assistida por IA. Confira fontes, divergências e restrições no cartão. A revisão não equivale à validação clínica independente. Consulte o <a href="https://github.com/DRGFERRARI/urgencia_emergencia/blob/main/REVISAO.md" target="_blank" rel="noopener">registro de revisões</a>.
       Achou um erro ou tem uma sugestão? Escreva para <a id="contato" target="_blank" rel="noopener" href="mailto:gaferrari2707@icloud.com?subject=Dose%20e%20Conduta%3A%20erro%20ou%20sugest%C3%A3o">gaferrari2707@icloud.com</a>, dizendo o medicamento ou a escala, o peso e a idade usados e o que apareceu.
       <div id="copiaLocal">
-        <a class="btn" id="baixarOffline" href="./index.html" download="Dose e Conduta - 2027.01.01-r6.html">Baixar para consulta offline</a>
+        <a class="btn" id="baixarOffline" href="./index.html" download="Dose e Conduta - 2027.01.01-r7.html">Baixar para consulta offline</a>
         O arquivo contém o aplicativo sem os dados do atendimento. Substitua a cópia quando a versão publicada mudar.
       </div>
     </footer>
@@ -23581,7 +23596,7 @@ function textoFicha() {
   const cx = t => ficha.caixa ? t.toLocaleUpperCase("pt-BR") : t;
   const v = id => (ficha[id] || "").trim();
   const ponto = t => /[.!?]$/.test(t) ? t : t + ".";
-  const item = c => { const t = v(c.id); if (t) out.push((c.id==="esc"&&/gasometria arterial|sódio e osmolaridade|déficit de água livre|cálcio total medido/i.test(t)?"ESCALAS E CÁLCULOS":c.sig) + ":" + (t.indexOf("\n") >= 0 ? "\n" : " ") + (c.semCaixa ? t : cx(t))); };
+  const item = c => { const t = v(c.id); if (t) out.push((c.id==="esc"&&/gasometria arterial|sódio e osmolaridade|déficit de água livre|cálcio total medido|qt medido/i.test(t)?"ESCALAS E CÁLCULOS":c.sig) + ":" + (t.indexOf("\n") >= 0 ? "\n" : " ") + (c.semCaixa ? t : cx(t))); };
   const out = [];
   FICHA_ANAMNESE.filter(c=>c.id!=="ale").forEach(item);
   if (ficha.alergiaEstado==="nega") out.push("ALERGIAS: "+cx("Nega alergias medicamentosas"));
@@ -25846,7 +25861,7 @@ function pintarAtalhos(alvo){
   d.hidden=!d.children.length;
   let coletas;
   if(modoApp==="esc"&&perfilAtivo!=="ped"){
-    for(const [id,botao] of [["gasometria","abrirGasometria"],["sodio","abrirSodio"],["agua","abrirAgua"],["calcio","abrirCalcio"]]){
+    for(const [id,botao] of [["gasometria","abrirGasometria"],["sodio","abrirSodio"],["agua","abrirAgua"],["calcio","abrirCalcio"],["qtc","abrirQTc"]]){
       if(atalhosPessoais.has("esc:"+id))continue;
       const e=ESCALAS.find(x=>x.id===id);
       coletas??=document.createDocumentFragment();
@@ -25889,6 +25904,7 @@ function correspondeAtalhoCalculo(e,t){
 }
 function escalasPeloNome(q){
   const t=limpaBusca(q);
+  if(t==="qt")return ESCALAS.filter(e=>e.id==="qtc");
   return t.length<3?[]:ESCALAS.filter(e=>(" "+limpaBusca(e.nome+" "+e.sigla)).includes(" "+t)||correspondeAtalhoCalculo(e,t));
 }
 function buscaFormaPed(q){
@@ -30032,8 +30048,8 @@ function render() {
     let ach = grupos.reduce((a, g) => a.concat(g.itens), []);
     const outra = ach.length||filtroFarmacia ? [] : (ped ? ADULTO : MEDS).filter(m => notaBusca(q, m.nome, marcasDe(m).join(" ")) <= 2);
     if (outra.length) { const b = el("button", "btn atalho", "Só na aba " + (ped ? "Adulto (dose de adulto)" : "Pediatria (dose por peso)") + ": " + outra.slice(0, 3).map(m => m.nome).join(", ") + " ›"); b.type = "button"; b.onclick = () => navegar(() => trocarModo(ped ? "adu" : "ped")); lista.appendChild(b); total++; }
-    // Uma consulta de albumina não deve sugerir nalbufina por aproximação.
-    if(!filtroFarmacia&&!ach.length&&!outra.length&&!escalasPeloNome(q).some(e=>e.id==="calcio")){
+    // Evitar fármacos por aproximação nas buscas de albumina e QTc.
+    if(!filtroFarmacia&&!ach.length&&!outra.length&&!escalasPeloNome(q).some(e=>e.id==="calcio"||e.id==="qtc")){
       ach=parecidos(q).map(m=>({id:chave(m),m}));aprox=ach.length>0;
     }
     const {pn,ct,primeiro,nomes}=ordenarConsulta(q,ach,topicos,modoApp,aprox);
@@ -30044,7 +30060,7 @@ function render() {
     if (aprox) lista.appendChild(el("div", "alert warn", "Nada com “" + $("busca").value.trim() + "”. Confira se é um destes nomes parecidos."));
     const es=escalasRelacionadas(q,modoApp,!pn.length&&!ct.length);
     if(es.length){
-      if(es.length>1&&(associadas(q,modoApp).length||es.some(e=>e.id==="calcio")))atalhosEscalas(lista,es);
+      if(es.length>1&&(associadas(q,modoApp).length||es.some(e=>e.id==="calcio"||e.id==="qtc")))atalhosEscalas(lista,es);
       else lista.appendChild(botaoAcao("Ver em Calculadoras · "+es.map(rotuloEscala).slice(0,3).join(", ")+" ›",
         ()=>consultarEscala(es[0],q),null,"btn atalho"));
       total++;
@@ -30520,6 +30536,7 @@ const ESCALAS = [
   {"id": "cha2ds2_va", "nome": "CHA₂DS₂-VA", "sigla": "CHA2DS2-VA", "grupo": "Cardiologia", "quando": "Fibrilação ou flutter atrial sem prótese valvar mecânica nem estenose mitral moderada a grave: estima o risco tromboembólico para decidir anticoagulação oral (versão sem sexo, adotada pela ESC 2024 e pela SBC 2025).", "modo": "soma", "itens": [{"rot": "Insuficiência cardíaca", "tipo": "check", "pts": 1, "ajuda": "Insuficiência cardíaca clínica ou disfunção ventricular esquerda moderada a grave."}, {"rot": "Hipertensão arterial", "tipo": "check", "pts": 1, "ajuda": "Hipertensão ou uso de anti-hipertensivo."}, {"rot": "Idade", "tipo": "radio", "opcoes": [["< 65 anos", 0], ["65–74 anos", 1], ["≥ 75 anos", 2]]}, {"rot": "Diabetes melito", "tipo": "check", "pts": 1}, {"rot": "AVC, AIT ou tromboembolismo arterial prévio", "tipo": "check", "pts": 2}, {"rot": "Doença vascular", "tipo": "check", "pts": 1, "ajuda": "Infarto prévio, doença arterial periférica, placa aórtica ou doença coronariana significativa na angiografia."}], "interp": [{"min": 0, "max": 0, "curta": "baixo risco — sem anticoagulação", "txt": "SBC 2025: sem indicação de terapia antitrombótica (classe I, nível A). ESC 2024: só os pacientes com escore 0 ficam sem anticoagulação."}, {"min": 1, "max": 1, "curta": "considerar anticoagulação", "txt": "ESC 2024: considerar anticoagulação oral (classe IIa). SBC 2025: pode ser instituída, pesando benefício clínico, risco de sangramento, forma de apresentação da FA e preferência do paciente (classe IIa, nível B)."}, {"min": 2, "max": 8, "curta": "anticoagulação recomendada", "txt": "ESC 2024 e SBC 2025 (classe I, nível A): anticoagulação oral recomendada; preferir anticoagulante oral direto a antagonista da vitamina K, exceto com prótese valvar mecânica ou estenose mitral moderada a grave."}], "busca": "fa fibrilação atrial avc anticoagulação", "obs": "A indicação depende dos fatores de risco, não do tipo de FA (paroxística, persistente ou permanente) nem do retorno ao ritmo sinusal. Anticoagular independentemente do escore: cardiomiopatia hipertrófica e amiloidose cardíaca (ESC 2024 e SBC 2025); a SBC inclui também hipertireoidismo. Após cardioversão: anticoagular por no mínimo 4 semanas em todos, qualquer que seja o escore (SBC 2025). Escore de sangramento alto não contraindica anticoagulação. Reavaliar o risco periodicamente. Não validado em gestantes.", "fonte": "Van Gelder IC et al. 2024 ESC Guidelines for AF. Eur Heart J 2024;45:3314-3414; PMID 39210723. Cintra FD et al. Diretriz Brasileira de Fibrilação Atrial – 2025. Arq Bras Cardiol 2025;122(9):e20250618; PMID 41294177", "nv": "texto integral da diretriz ESC 2024 (lido o artigo-resumo dos próprios autores)."},
   {"id": "cha2ds2_vasc", "nome": "CHA₂DS₂-VASc (versão original, com sexo)", "sigla": "CHA2DS2-VASc", "grupo": "Cardiologia", "quando": "Fibrilação atrial não valvar: escore original de risco tromboembólico (Lip 2010), ainda usado em serviços e diretrizes que não migraram para o CHA₂DS₂-VA.", "modo": "soma", "itens": [{"rot": "Insuficiência cardíaca", "tipo": "check", "pts": 1, "ajuda": "Insuficiência cardíaca clínica ou disfunção ventricular esquerda moderada a grave."}, {"rot": "Hipertensão arterial", "tipo": "check", "pts": 1, "ajuda": "Hipertensão ou uso de anti-hipertensivo."}, {"rot": "Idade", "tipo": "radio", "opcoes": [["< 65 anos", 0], ["65–74 anos", 1], ["≥ 75 anos", 2]]}, {"rot": "Diabetes melito", "tipo": "check", "pts": 1}, {"rot": "AVC, AIT ou tromboembolismo arterial prévio", "tipo": "check", "pts": 2}, {"rot": "Doença vascular", "tipo": "check", "pts": 1, "ajuda": "Infarto prévio, doença arterial periférica, placa aórtica ou doença coronariana significativa na angiografia."}, {"rot": "Sexo feminino", "tipo": "check", "pts": 1}], "interp": [{"min": 0, "max": 0, "curta": "baixo risco", "txt": "Categoria de baixo risco no estudo original: nenhum evento tromboembólico (0%) na coorte de validação (Euro Heart Survey)."}, {"min": 1, "max": 1, "curta": "risco intermediário", "txt": "Categoria intermediária no estudo original: 0,6% de eventos tromboembólicos na coorte de validação. Se o único ponto for sexo feminino, o risco é semelhante ao de homem com escore 0."}, {"min": 2, "max": 9, "curta": "alto risco", "txt": "Categoria de alto risco no estudo original: 3,0% de eventos tromboembólicos na coorte de validação. Em mulher, descontar o ponto do sexo antes de decidir (equivale a usar o CHA₂DS₂-VA)."}], "busca": "fa fibrilação atrial avc anticoagulação", "obs": "ESC 2024 e SBC 2025 substituíram este escore pelo CHA₂DS₂-VA: o sexo feminino é modificador de risco dependente da idade, não fator de risco independente, e sua inclusão criava limiares diferentes para homens e mulheres. Para decidir anticoagulação, usar o CHA₂DS₂-VA (0 = não; 1 = considerar; ≥ 2 = anticoagular).", "fonte": "Lip GYH et al. Chest 2010;137(2):263-72; PMID 19762550", "nv": "texto integral de Lip 2010 (lida revisão do mesmo grupo)."},
   {"id": "has_bled", "nome": "HAS-BLED", "sigla": "HAS-BLED", "grupo": "Cardiologia", "quando": "Fibrilação atrial com indicação de anticoagulação: estima o risco de sangramento maior em 1 ano e aponta fatores de risco corrigíveis.", "modo": "soma", "itens": [{"rot": "H — Hipertensão não controlada (PAS > 160 mmHg)", "tipo": "check", "pts": 1}, {"rot": "A — Função renal alterada", "tipo": "check", "pts": 1, "ajuda": "Diálise crônica, transplante renal ou creatinina ≥ 2,26 mg/dL (200 µmol/L); a SBC 2025 inclui clearance de creatinina ≤ 50 mL/min."}, {"rot": "A — Função hepática alterada", "tipo": "check", "pts": 1, "ajuda": "Cirrose, ou bilirrubina > 2× o limite superior com AST, ALT ou fosfatase alcalina > 3× o limite superior."}, {"rot": "S — AVC prévio", "tipo": "check", "pts": 1}, {"rot": "B — Sangramento maior prévio ou predisposição a sangramento", "tipo": "check", "pts": 1, "ajuda": "Predisposição: anemia e/ou trombocitopenia grave. AVC hemorrágico prévio também pontua aqui."}, {"rot": "L — INR lábil (tempo na faixa terapêutica < 60%)", "tipo": "check", "pts": 1, "ajuda": "Só pontua em uso de antagonista da vitamina K (varfarina)."}, {"rot": "E — Idade > 65 anos", "tipo": "check", "pts": 1}, {"rot": "D — Fármacos: antiagregante plaquetário ou anti-inflamatório não esteroide em uso", "tipo": "check", "pts": 1}, {"rot": "D — Abuso de álcool", "tipo": "check", "pts": 1}], "interp": [{"min": 0, "max": 2, "curta": "sem alto risco de sangramento", "txt": "Escore < 3: sem critério de alto risco. Manter controle dos fatores modificáveis e reavaliar periodicamente."}, {"min": 3, "max": 9, "curta": "alto risco de sangramento", "txt": "Escore ≥ 3: alto risco, mas NÃO contraindica anticoagulação. Corrigir o que for modificável (controlar a pressão, suspender anti-inflamatório e álcool, trocar varfarina por anticoagulante oral direto) e acompanhar mais de perto."}], "busca": "fa fibrilação atrial sangramento anticoagulação", "obs": "Serve para identificar e corrigir fatores de risco, não para negar anticoagulante. O risco é dinâmico: reavaliar. Divergência: a SBC 2025 mantém o HAS-BLED (pode ser considerado; classe IIa, nível B); a ESC 2024 não endossa nenhum escore de sangramento específico e recomenda não suspender a anticoagulação apenas por fatores de risco de sangramento.", "fonte": "Pisters R et al. Chest 2010;138(5):1093-100; PMID 20299623", "nv": "texto integral de Pisters 2010 (definições lidas na diretriz SBC 2025)."},
+  {"id": "qtc", "nome": "QT corrigido (QTc)", "sigla": "QTc", "grupo": "Cardiologia", "quando": "Adultos. Informe o QT medido, antes da correção, e a FC ou o RR do mesmo ECG. Use apenas em ritmo sinusal regular e estável, sem estimulação ventricular.", "modo": "calc", "busca": "eletrocardiograma intervalo qt qt longo prolongado qt curto qtc correcao frequencia cardiaca bazett fridericia framingham hodges torsades de pointes", "atalhos": ["intervalo qt", "intervalo qt corrigido", "intervalo qtc", "intervalo qt longo", "qt longo", "qt prolongado", "qt curto", "qt c", "qt ajustado", "correcao do qt", "correcao de qt", "calculo qtc", "calculo do qt", "qtc bazett", "qtc fridericia", "qtc framingham", "qtc hodges", "qtcb", "qtcf", "bazett", "bazzet", "fridericia", "fredericia", "framingham", "hodges", "torsades de pointes", "torsade de pointes", "prolongamento do qt", "intervalo qtc corrigido", "qtc longo", "qtc prolongado", "qtc curto", "qtc de bazett", "qtc de fridericia", "qtc de framingham", "qtc de hodges", "qt de bazett", "qt de fridericia", "qt de framingham", "qt de hodges", "correcao do qtc", "correcao de qtc", "calculo do qtc", "sindrome do qt longo", "prolongamento do qtc", "qt corrigido pela fc", "qtc por bazett", "qtc por fridericia", "qtc por framingham", "qtc por hodges", "correcao qtc", "qt corrigido bazett", "qt corrigido por bazett", "qt bazett", "qt corrigido fridericia", "qt corrigido por fridericia", "qt fridericia", "qt corrigido framingham", "qt corrigido por framingham", "qt framingham", "qt corrigido hodges", "qt corrigido por hodges", "qt hodges"], "itens": [{"tipo": "num", "id": "qt", "rot": "QT medido", "un": "ms"}, {"tipo": "num", "id": "ciclo", "rot": "Valor de FC ou RR"}, {"tipo": "radio", "id": "modo", "rot": "Como informar a frequência", "padrao": 0, "opcoes": [["FC (bpm)", "fc"], ["RR (ms)", "ms"], ["RR (s)", "s"]]}], "obs": "Não use em fibrilação atrial, RR muito variável, QRS ≥ 120 ms, estimulação ventricular ou fim da onda T incerto. O QTc isolado não confirma síndrome do QT longo nem define a segurança de um fármaco.", "fonte": "SBC, AHA/ACCF/HRS, Vandenberk et al. e Canadian Cardiovascular Society."},
   {"id": "wells_tep", "nome": "Escore de Wells para tromboembolismo pulmonar", "sigla": "Wells TEP", "grupo": "Tromboembolismo venoso", "quando": "Suspeita clínica de TEP: estima a probabilidade pré-teste para escolher entre D-dímero e angiotomografia de tórax.", "modo": "soma", "itens": [{"rot": "Sinais e sintomas clínicos de TVP", "tipo": "check", "pts": 3, "ajuda": "No mínimo edema de membro inferior e dor à palpação do trajeto venoso profundo."}, {"rot": "Diagnóstico alternativo menos provável que TEP", "tipo": "check", "pts": 3}, {"rot": "Frequência cardíaca > 100 bpm", "tipo": "check", "pts": 1.5}, {"rot": "Imobilização (> 3 dias) ou cirurgia nas últimas 4 semanas", "tipo": "check", "pts": 1.5}, {"rot": "TVP ou TEP prévios", "tipo": "check", "pts": 1.5}, {"rot": "Hemoptise", "tipo": "check", "pts": 1}, {"rot": "Câncer (em tratamento, tratado nos últimos 6 meses ou em cuidados paliativos)", "tipo": "check", "pts": 1}], "interp": [{"min": 0, "max": 4, "curta": "TEP improvável (≤ 4)", "txt": "Dosar D-dímero. Normal (≤ 500 ng/mL): TEP excluído, sem anticoagular (TEV em 3 meses de 0,5%; IC 95% 0,2–1,1%). Alterado: angiotomografia."}, {"min": 4.5, "max": 12.5, "curta": "TEP provável (> 4)", "txt": "Angiotomografia de tórax direto, sem D-dímero. Angiotomografia negativa: TEV em 3 meses de 1,3% (IC 95% 0,7–2,0%)."}], "alt": {"rotulo": "Em três níveis", "faixas": [{"min": 0, "max": 1.5, "curta": "probabilidade baixa (< 2)", "txt": "prevalência de TEP de 1,3% (Wells 2001)."}, {"min": 2, "max": 6, "curta": "probabilidade moderada (2–6)", "txt": "prevalência de TEP de 16,2% (Wells 2001)."}, {"min": 6.5, "max": 12.5, "curta": "probabilidade alta (> 6)", "txt": "prevalência de TEP de 37,5% (Wells 2001)."}]}, "busca": "embolia pulmonar tep d-dímero", "obs": "Na derivação, 7,8% dos pacientes com escore ≤ 4 tinham TEP; com D-dímero negativo, 2,2% (1,7% na validação). O D-dímero só exclui TEP quando combinado com probabilidade baixa/improvável; nos demais, a decisão é por imagem.", "fonte": "Wells PS et al. Thromb Haemost 2000;83(3):416-20; PMID 10744147. Wells PS et al. Ann Intern Med 2001;135(2):98-107; PMID 11453709. Conduta em 2 níveis: van Belle A et al. (Christopher Study). JAMA 2006;295(2):172-9; PMID 16403929", "nv": "textos integrais de Wells 2000 e 2001; a diretriz ESC 2019 não foi aberta, e por isso o D-dímero ajustado pela idade ficou de fora."},
   {"id": "wells_tvp", "nome": "Escore de Wells para trombose venosa profunda", "sigla": "Wells TVP", "grupo": "Tromboembolismo venoso", "quando": "Suspeita de TVP de membro inferior em paciente ambulatorial ou de pronto-socorro: estima a probabilidade pré-teste para escolher entre D-dímero e ultrassonografia.", "modo": "soma", "itens": [{"rot": "Câncer ativo (em tratamento, tratado nos últimos 6 meses ou em cuidados paliativos)", "tipo": "check", "pts": 1}, {"rot": "Paralisia, paresia ou imobilização gessada recente de membro inferior", "tipo": "check", "pts": 1}, {"rot": "Acamado por 3 dias ou mais recentemente, ou cirurgia de grande porte nas últimas 12 semanas com anestesia geral ou regional", "tipo": "check", "pts": 1}, {"rot": "Dor localizada à palpação do trajeto do sistema venoso profundo", "tipo": "check", "pts": 1}, {"rot": "Edema de todo o membro inferior", "tipo": "check", "pts": 1}, {"rot": "Panturrilha com 3 cm ou mais de diferença em relação ao lado assintomático", "tipo": "check", "pts": 1, "ajuda": "Medir 10 cm abaixo da tuberosidade da tíbia."}, {"rot": "Edema com cacifo restrito à perna sintomática", "tipo": "check", "pts": 1}, {"rot": "Veias superficiais colaterais (não varicosas)", "tipo": "check", "pts": 1}, {"rot": "TVP prévia documentada", "tipo": "check", "pts": 1}, {"rot": "Diagnóstico alternativo pelo menos tão provável quanto TVP", "tipo": "check", "pts": -2}], "interp": [{"min": -2, "max": 1, "curta": "TVP improvável (≤ 1)", "txt": "Dosar D-dímero. Negativo: TVP excluída, sem ultrassonografia (probabilidade de TVP de 1,2%; IC 95% 0,7–1,8%). Positivo: ultrassonografia."}, {"min": 2, "max": 9, "curta": "TVP provável (≥ 2)", "txt": "Ultrassonografia venosa indicada; D-dímero negativo não basta para excluir."}], "alt": {"rotulo": "Três níveis", "faixas": [{"min": -2, "max": 0, "curta": "probabilidade baixa (≤ 0)", "txt": "Baixa probabilidade pré-teste."}, {"min": 1, "max": 2, "curta": "probabilidade moderada (1–2)", "txt": "Probabilidade pré-teste moderada."}, {"min": 3, "max": 9, "curta": "probabilidade alta (≥ 3)", "txt": "Alta probabilidade pré-teste."}]}, "busca": "trombose tvp d-dímero", "obs": "Sintomas nas duas pernas: pontuar a mais sintomática. Em paciente com câncer, a combinação 'improvável + D-dímero negativo' não é segura nem eficiente (metanálise de dados individuais, BMJ 2014). Versões: a de 1997 (3 níveis) usava cirurgia de grande porte nas últimas 4 semanas e não tinha o item TVP prévia; a de 2003 (2 níveis, adotada aqui) usa 12 semanas e inclui TVP prévia.", "fonte": "Wells PS et al. N Engl J Med 2003;349(13):1227-35; PMID 14507948", "nv": "texto integral do NEJM 2003 (redação dos itens lida em reproduções)."},
   {"id": "perc", "nome": "Critérios PERC para exclusão de TEP", "sigla": "PERC", "grupo": "Tromboembolismo venoso", "quando": "Suspeita de TEP com probabilidade pré-teste BAIXA pela impressão clínica (< 15%): se nenhum critério estiver presente, dispensa o D-dímero.", "modo": "regra", "itens": [{"rot": "Idade ≥ 50 anos", "tipo": "check", "pts": 1, "nivel": "positivo"}, {"rot": "Frequência cardíaca ≥ 100 bpm", "tipo": "check", "pts": 1, "nivel": "positivo"}, {"rot": "Saturação de O₂ < 95%", "tipo": "check", "pts": 1, "nivel": "positivo"}, {"rot": "Hemoptise", "tipo": "check", "pts": 1, "nivel": "positivo"}, {"rot": "Uso de estrogênio", "tipo": "check", "pts": 1, "nivel": "positivo"}, {"rot": "Cirurgia ou trauma com internação nas últimas 4 semanas", "tipo": "check", "pts": 1, "nivel": "positivo"}, {"rot": "TVP ou TEP prévios", "tipo": "check", "pts": 1, "nivel": "positivo"}, {"rot": "Edema unilateral de membro inferior", "tipo": "check", "pts": 1, "nivel": "positivo"}], "niveis": [{"nivel": "positivo", "curta": "PERC positivo — não exclui TEP", "txt": "Um ou mais critérios presentes: o PERC não exclui TEP. Prosseguir a investigação (D-dímero ou imagem, conforme a probabilidade clínica)."}], "negativo": {"curta": "PERC negativo — com suspeita clínica baixa (< 15%), dispensa o D-dímero", "txt": "Nenhum critério presente E baixa suspeita clínica (< 15%): não solicitar D-dímero. Na validação multicêntrica (n = 8.138), TEV ou morte em 45 dias em 1,0% (IC 95% 0,6–1,6%); sensibilidade 97,4%, especificidade 21,9%; aplicável a cerca de 20% dos pacientes."}, "busca": "embolia pulmonar tep d-dímero", "obs": "Só vale com probabilidade pré-teste baixa pela impressão clínica (< 15%); não aplicar em probabilidade intermediária ou alta. A regra foi derivada para ficar abaixo do limiar de teste (1,8%).", "fonte": "Kline JA et al. J Thromb Haemost 2004;2(8):1247-55; PMID 15304025. Kline JA et al. J Thromb Haemost 2008;6(5):772-80; PMID 18318689", "nv": "textos integrais (lidos os resumos de 2004 e 2008)."},
@@ -31018,7 +31035,172 @@ function formulasCalcio(){
   return d;
 }
 
+/* QTc em adultos. O QT permanece em ms. FC em bpm e RR em segundos,
+   derivados de uma única entrada do traçado, sem usar sinais vitais da Ficha. */
+const nomesQT={bazett:"Bazett",fridericia:"Fridericia",framingham:"Framingham",hodges:"Hodges"};
+const arredondarQT=n=>Math.round(n*10+1e-8)/10;
+function exibirQT(n){
+  const valor=arredondarQT(n);
+  // Não cruzar os limiares da mensagem por causa do arredondamento visual.
+  if((valor===500||valor===340)&&n<valor-1e-9)return "< "+valor+" ms";
+  if((valor===450||valor===470)&&n>valor+1e-9)return "> "+valor+" ms";
+  return gasNumero(valor,1)+" ms";
+}
+function calcularQT(v,e,bruto={}){
+  const {qt,ciclo,modo}=v;
+  const erro=(campo,aviso)=>({ok:false,campo,aviso});
+  if(qt==null)return {ok:false,aviso:"Informe o QT medido em ms."};
+  if(!Number.isFinite(qt)||qt<180||qt>1000||bruto.qt&&!/^[1-9]\d{2,3}([.,]\d{1,2})?$/.test(bruto.qt))
+    return erro("qt","Confira o QT medido. Use de 180 a 1000 ms, com até duas casas decimais, sem separar milhares.");
+  if(ciclo==null)return {ok:false,aviso:"Informe "+(modo==="fc"?"a frequência cardíaca do ECG.":"o RR anterior ao QT em "+modo+".")};
+  const t=bruto.ciclo||String(ciclo);
+  if(!Number.isFinite(ciclo))return erro("ciclo","Confira a frequência ou o intervalo RR.");
+  if(modo==="fc"){
+    if(!/^[1-9]\d{1,2}([.,]\d{1,2})?$/.test(t)||ciclo<30||ciclo>200)
+      return erro("ciclo","Confira a FC do ECG. Use de 30 a 200 bpm e até duas casas decimais. Para intervalo RR, troque a opção acima.");
+  }else if(modo==="ms"){
+    if(!/^[1-9]\d{2,3}$/.test(t)||ciclo<300||ciclo>2000)
+      return erro("ciclo","Informe o RR de 300 a 2000 ms em números inteiros, sem separar milhares.");
+  }else if(modo==="s"){
+    if(!/^[012]([.,]\d{1,3})?$/.test(t)||ciclo<0.3||ciclo>2)
+      return erro("ciclo","Informe o RR de 0,3 a 2 s, com até três casas decimais. Para milissegundos, selecione RR (ms).");
+  }else return erro("ciclo","Escolha FC ou RR e confira a unidade.");
+  const rr=modo==="fc"?60/ciclo:modo==="ms"?ciclo/1000:ciclo;
+  const fc=modo==="fc"?ciclo:60/rr;
+  if(qt>=rr*1000-1e-9)return erro("qt","Para este cálculo, o QT deve ser menor que o RR. Confira o traçado, os valores e as unidades.");
+  const valores={
+    bazett:qt/Math.sqrt(rr),fridericia:qt/Math.cbrt(rr),
+    framingham:qt+154*(1-rr),hodges:qt+1.75*(fc-60)
+  };
+  // Tolerância só para erro de ponto flutuante nos limiares exatos.
+  const nomes=criterio=>Object.keys(valores).filter(k=>criterio(valores[k])).map(k=>nomesQT[k]);
+  const altos=nomes(x=>x>=500-1e-9),baixos=nomes(x=>x<340-1e-9);
+  const perto=nomes(x=>x<500-1e-9&&arredondarQT(x)===500);
+  const linear=fc<60||fc>90;
+  const alertas=[];
+  if(altos.length)alertas.push("QTc ≥ 500 ms por "+altos.join(", ")+". Confirme manualmente e reveja fármacos e eletrólitos.");
+  if(perto.length)alertas.push("QTc próximo de 500 ms por "+perto.join(", ")+", abaixo desse valor antes do arredondamento. Confira o ECG.");
+  if(baixos.length)alertas.push("QTc < 340 ms por "+baixos.join(", ")+". Confira manualmente a medida.");
+  const input=modo==="fc"?"FC "+gasNumero(ciclo)+" bpm":"RR "+gasNumero(ciclo)+" "+modo;
+  const medido="QT medido "+gasNumero(qt)+" ms · ";
+  const curta=medido+input;
+  const metodos=Object.keys(valores).map(k=>nomesQT[k]+" "+exibirQT(valores[k])).join(", ");
+  const sufixo=". QTc estimado por "+metodos+"."+(linear?" FC fora de 60–90 bpm. Preferir Framingham e Hodges.":"")+
+    (alertas.length?" "+alertas.join(" "):"");
+  // Reconhecer só entradas equivalentes exatas, e não medidas parecidas
+  // cujo resultado por acaso se arredonde para o mesmo valor.
+  const equivalentes=[];
+  if(Math.abs(rr*1000-Math.round(rr*1000))<1e-9){
+    equivalentes.push("RR "+gasNumero(rr)+" s","RR "+Math.round(rr*1000)+" ms");
+  }
+  if(Math.abs(fc*100-Math.round(fc*100))<1e-9)equivalentes.push("FC "+gasNumero(fc,2)+" bpm");
+  return {ok:true,fc,rr,modo,curta,valores,altos,baixos,linear,alertas,linha:curta+sufixo,
+    equivalentes:equivalentes.map(x=>medido+x+sufixo)};
+}
+
+function camposQT(card,e,r){
+  card.classList.add("coleta","qtc");
+  if(!perfilAtivo)card.appendChild(botaoAcao("Usar perfil Adulto",()=>{
+    if(!perfilAtivo){solicitarPerfil("adu");focarCampo($("qt-qt"));}
+  },"qtUsarAdulto","btn solid"));
+  const modos=el("div","qtModos"),grade=el("div","gasCampos"),aviso=el("div","nota");
+  const tipo=e.itens[2];
+  modos.setAttribute("role","group");modos.setAttribute("aria-label",tipo.rot);
+  aviso.id="qtTroca";aviso.setAttribute("role","status");
+  const campos=e.itens.slice(0,2).map((it,k)=>{
+    const c=el("input"),l=el("label"),titulo=el("b");
+    c.id="qt-"+it.id;c.type="text";c.autocomplete="off";c.spellcheck=false;
+    c.inputMode="decimal";c.required=true;c.value=r[k]??"";
+    c.oninput=()=>{
+      if(c.value.trim())r[k]=c.value;else delete r[k];
+      aviso.textContent="";pintarEscala(e);
+    };
+    l.append(titulo,c);grade.appendChild(l);return {c,titulo};
+  });
+  const nome=(k,txt)=>{campos[k].titulo.textContent=txt;campos[k].c.setAttribute("aria-label",txt);};
+  nome(0,"QT medido (ms)");
+  const escolher=j=>{
+    const modo=tipo.opcoes[j][1];
+    nome(1,["FC do ECG (bpm)","RR anterior (ms)","RR anterior (s)"][j]);
+    campos[1].c.inputMode=modo==="ms"?"numeric":"decimal";
+    [...modos.children].forEach((b,i)=>{
+      b.classList.toggle("on",i===j);b.setAttribute("aria-pressed",String(i===j));
+    });
+  };
+  tipo.opcoes.forEach(([texto,modo],j)=>{
+    const b=botaoAcao(texto,()=>{
+      if(j===(r[2]??tipo.padrao))return;
+      const preenchido=!!campos[1].c.value;
+      campos[1].c.value="";delete r[1];
+      if(j===tipo.padrao)delete r[2];else r[2]=j;
+      escolher(j);aviso.textContent=preenchido?"Valor anterior apagado. Informe "+texto+".":"";
+      pintarEscala(e);
+    });
+    b.dataset.qtmodo=modo;modos.appendChild(b);
+  });
+  escolher(r[2]??tipo.padrao);
+  card.append(modos,grade,aviso);
+}
+function pintarQT(e,res,box,conferido){
+  const motivo=restricaoEscala(e),c=$("conferirQT"),ln=el("div"),alerta=$("qtAviso");
+  ln.id="escLinha";
+  c.disabled=!!motivo||!res.ok;c.checked=!!conferido&&!c.disabled;
+  c.nextElementSibling.textContent="Conferi "+(c.disabled?"as medidas":"o "+res.curta)+". Ritmo sinusal regular, QRS < 120 ms e fim da onda T nítido.";
+  $("escFicha").textContent="Enviar para a Ficha";$("escCopiar").textContent="Copiar linha";
+  $("escFicha").disabled=$("escCopiar").disabled=!c.checked;
+  for(const id of ["qt","ciclo"])$("qt-"+id).setAttribute("aria-invalid",String(res.campo===id));
+  const rs=document.querySelector('#rol [data-id="qtc"] .rs');
+  if(rs)rs.textContent=c.disabled?e.quando:res.curta;
+  alerta.hidden=c.disabled||!res.linear;alerta.textContent="";c.removeAttribute("aria-describedby");
+  if(!alerta.hidden){
+    alerta.textContent="Bazett pode "+(res.fc<60?"subestimar o QTc abaixo de 60 bpm.":"superestimar o QTc acima de 90 bpm.")+" Prefira Framingham e Hodges nesta frequência.";
+    c.setAttribute("aria-describedby",alerta.id);
+  }
+  if(c.disabled||!c.checked){
+    box.className="falta"+(res.campo&&!motivo?" gasInvalida":"");
+    box.append(el("span",null,motivo?"Somente consulta. "+motivo:res.aviso||"Confira as medidas e o traçado para ver o QTc."),ln);return;
+  }
+  const pares=el("div","gasPares");
+  const derivado=res.modo==="fc"?"RR ≈ "+gasNumero(res.rr*1000,1)+" ms":"FC ≈ "+gasNumero(res.fc,2)+" bpm";
+  box.appendChild(el("div","txt","QTc estimado · "+derivado));
+  for(const [k,nome] of Object.entries(nomesQT)){
+    const cel=el("div"),num=el("strong",null,exibirQT(res.valores[k]));num.id="qtc-"+k;
+    if(res.linear&&["framingham","hodges"].includes(k))cel.classList.add("linear");
+    if(res.altos.includes(nome)||res.baixos.includes(nome))cel.classList.add("rever");
+    cel.append(el("span",null,nome),num);pares.appendChild(cel);
+  }
+  box.appendChild(pares);
+  res.alertas.forEach((a,i)=>box.appendChild(el("div",i===0&&res.altos.length?"alert danger":"alert warn",a)));
+  box.appendChild(el("div","txt","Limites superiores de referência da SBC em adultos · homens 450 ms e mulheres 470 ms."));
+  box.appendChild(el("div","txt","Na comparação entre ECGs, use o mesmo método e a mesma derivação."));
+  const det=el("details","gasSaida");ln.textContent=linhaParaCopiar(e,res);
+  det.append(el("summary",null,"Conferir texto da Ficha"),ln);box.appendChild(det);
+}
+function formulasQT(){
+  const d=el("details","gasMais referencias");d.id="qtFormulas";
+  d.appendChild(el("summary",null,"Como medir, fórmulas e referências"));
+  const nota=(nome,txt)=>{const p=el("p");p.append(el("strong",null,nome+" "),txt);d.appendChild(p);};
+  nota("No ECG.","Meça do início do QRS ao fim da onda T, sem incluir uma onda U separada. Confira manualmente a medida automática. Informe o QT em ms, nunca o QTc já calculado. Use o RR que precede o complexo avaliado ou a FC do mesmo traçado estável.");
+  nota("Unidades.","QT e QTc em ms, FC em bpm e RR em segundos nas fórmulas. RR = 60 ÷ FC. Com RR em ms, divida por 1000 para obter segundos. O cartão faz essa conversão.");
+  nota("Bazett e Fridericia.","Bazett = QT ÷ √RR. Fridericia = QT ÷ ∛RR.");
+  nota("Métodos lineares.","Framingham = QT + 154 × (1 − RR). Hodges = QT + 1,75 × (FC − 60). A SBC orienta preferir fórmulas lineares com FC abaixo de 60 ou acima de 90 bpm. Não faça a média dos métodos.");
+  nota("Referências em adultos.","A SBC cita limites superiores de 450 ms em homens e 470 ms em mulheres. Interprete conforme método e contexto. O cartão destaca QTc < 340 ms ou ≥ 500 ms em qualquer método. A partir de 500 ms, aumenta a preocupação com arritmias ventriculares. A ausência de alerta não indica normalidade.");
+  nota("Limites técnicos.","QT de 180 a 1000 ms e FC de 30 a 200 bpm, com até duas casas decimais. RR de 300 a 2000 ms inteiros ou 0,3 a 2 s, com até três casas. Exige QT menor que o RR. Os alertas usam o resultado antes do arredondamento.");
+  for(const [nome,href] of [
+    ["SBC · laudos eletrocardiográficos, seção 9.1.1.5","https://www.scielo.br/j/abc/a/4QcQvX3T6kZBjNQLzrt5cXj/?lang=pt"],
+    ["AHA, ACCF e HRS · medição do QT e correção pela FC","https://doi.org/10.1161/CIRCULATIONAHA.108.191096"],
+    ["Vandenberk et al. · fórmulas de correção","https://doi.org/10.1161/JAHA.116.003264"],
+    ["Vandenberk et al. · errata sobre Hodges","https://pmc.ncbi.nlm.nih.gov/articles/PMC6201387/"],
+    ["Canadian Cardiovascular Society · QT prolongado","https://pubmed.ncbi.nlm.nih.gov/37827588/"],
+    ["AHA · monitorização eletrocardiográfica hospitalar","https://doi.org/10.1161/CIR.0000000000000527"]
+  ]){
+    const a=el("a",null,nome);a.href=href;a.target="_blank";a.rel="noopener noreferrer";d.appendChild(a);
+  }
+  return d;
+}
+
 const CALC_ESC = {
+  qtc: calcularQT,
   calcio: calcularCalcio,
   agua: calcularAgua,
   sodio: calcularSodio,
@@ -31116,6 +31298,8 @@ function pontuarEscala(e) {
     const bruto = {}; e.itens.forEach((it, k) => { if (it.tipo === "num") bruto[it.id || k] = String(r[k] == null ? "" : r[k]).trim(); });
     // Em pH, 7.400 só pode ser decimal. Preserve a regra de milhares dos outros campos.
     if(e.id==="gasometria" && /^[678]\.\d{3}$/.test(bruto.ph))v.ph=Number(bruto.ph);
+    // Em RR explicitamente em segundos, 0.835 e 1.000 são decimais.
+    if(e.id==="qtc"&&v.modo==="s"&&/^[012]\.\d{3}$/.test(bruto.ciclo))v.ciclo=Number(bruto.ciclo);
     const ruim = e.itens.find((it,k) => it.tipo === "num" && bruto[it.id || k] && v[it.id || k] == null);
     if (ruim) return { ok:false, campo:ruim.id, aviso:ruim.rot + " inválido. Use vírgula decimal e digite os milhares sem espaços ou pontos." };
     return CALC_ESC[e.id](v, e, bruto) || { ok: false, falta: 1 };
@@ -31160,11 +31344,11 @@ function pontuarEscala(e) {
 /* Escalas seriadas. Só corrigir a última linha exata, após escolha explícita. */
 // A população já é descrita nos cartões. Preservar a consulta nominal e
 // impedir que uma referência incompatível se transforme em linha do caso.
-const escalasAdulto=new Set(["calcio","agua","sodio","gasometria","curb65","qsofa","blatchford","cockcroft_gault","ckd_epi_2021",
+const escalasAdulto=new Set(["qtc","calcio","agua","sodio","gasometria","curb65","qsofa","blatchford","cockcroft_gault","ckd_epi_2021",
   "ottawa_tornozelo","ottawa_pe","ottawa_joelho","wells_tep","wells_tvp","perc"]);
 function restricaoEscala(e){
   const {perfil,i,idadeRuim}=contextoPaciente();
-  if((e.id==="sodio"||e.id==="agua"||e.id==="calcio")&&perfil!=="adu")return perfil?"Esta calculadora se aplica apenas a adultos.":"Selecione o perfil Adulto para calcular.";
+  if((e.id==="sodio"||e.id==="agua"||e.id==="calcio"||e.id==="qtc")&&perfil!=="adu")return perfil?"Esta calculadora se aplica apenas a adultos.":"Selecione o perfil Adulto para calcular.";
   if(e.id==="gasometria"&&!perfil)return "Selecione o perfil Adulto para interpretar a gasometria.";
   if(!perfil)return origemEscala?"Escolha o perfil na Ficha para registrar a medida.":"";
   if(idadeRuim||i!=null&&(i<1||i>=1440||(i<216)!==(perfil==="ped")))return "Confira o perfil e a idade do atendimento.";
@@ -31207,7 +31391,7 @@ function reverMedidas(){
   if(modoApp!=="ficha")navegar(()=>trocarModo("ficha"));
   focarCampo($("f-esc"));
 }
-const idConferencia=e=>({gasometria:"conferirGas",sodio:"conferirSodio",agua:"conferirAgua",calcio:"conferirCalcio"})[e.id];
+const idConferencia=e=>({gasometria:"conferirGas",sodio:"conferirSodio",agua:"conferirAgua",calcio:"conferirCalcio",qtc:"conferirQT"})[e.id];
 const ehColeta=e=>!!idConferencia(e);
 const faltaConferencia=e=>ehColeta(e)&&!$(idConferencia(e))?.checked;
 function enviarEscala(e,linha,finalizar) {
@@ -31226,14 +31410,15 @@ function enviarEscala(e,linha,finalizar) {
       if(faltaConferencia(e)||!leitura.ok||leitura.linha!==linha)return false;
       const repetida=gas&&gasometriasDaFicha().some(m=>m.hora===h&&(!corrigir||m.texto!==ultima.texto)&&
         e.itens.every(it=>m.valores[it.id]===leitura.valores[it.id]));
-      const alternativas=e.id==="calcio"?[texto,leitura.equivalente+(h?" · "+h:"")].map(chaveLinha):null;
+      const variantes=e.id==="calcio"?[leitura.equivalente]:leitura.equivalentes;
+      const alternativas=variantes?[linha,...variantes].map(t=>chaveLinha(t+(h?" · "+h:""))):null;
       const mesmaLinha=s=>alternativas?alternativas.includes(chaveLinha(s)):s===texto;
       if(repetida||linhas.some((s,i)=>mesmaLinha(s)&&(!corrigir||i!==pos))){
         // Uma linha copiada à mão pode existir antes do primeiro envio,
         // quando ainda não há diálogo de correção nem vínculo com o cartão.
         let aviso=ultima?$(gas?"gasDuplicada":e.id+"Duplicada"):$("coletaJaInserida");
         if(!aviso){
-          aviso=el("div","alert warn","Essa linha já está na Ficha. Confira o registro e o horário antes de incluir outra coleta.");
+          aviso=el("div","alert warn",e.id==="qtc"?"Este cálculo já está na Ficha. Confira o registro e o horário do ECG.":"Essa linha já está na Ficha. Confira o registro e o horário antes de incluir outra coleta.");
           aviso.id="coletaJaInserida";aviso.tabIndex=-1;aviso.setAttribute("role","alert");
           $("escRes").appendChild(aviso);
         }
@@ -31430,6 +31615,7 @@ function conferirColeta(e){
   const l=el("label","gasConfere"),c=el("input");
   c.id=idConferencia(e);c.type="checkbox";c.disabled=true;
   const textos={
+    qtc:"Conferi o traçado e as medidas do ECG.",
     calcio:"Conferi o cálcio total, a albumina da mesma coleta e as unidades.",
     agua:"Conferi o peso, o fator, o Na⁺ medido e a indicação em adulto sem hiperglicemia relevante.",
     sodio:"Conferi a coleta, o sódio medido, o exame e as unidades.",
@@ -31437,7 +31623,7 @@ function conferirColeta(e){
   };
   l.append(c,el("span",null,textos[e.id]));
   c.onchange=()=>{
-    if(e.id==="calcio")return pintarEscala(e,c.checked);
+    if(e.id==="calcio"||e.id==="qtc")return pintarEscala(e,c.checked);
     const liberada=c.checked&&escResultado(e).ok&&!restricaoEscala(e);
     $("escFicha").disabled=$("escCopiar").disabled=!liberada;
   };
@@ -31502,6 +31688,7 @@ function pintarEscala(e,conferido=false) {
   if (!box) return;
   box.textContent = ""; box.className = res.ok ? "" : "falta";
   document.querySelectorAll(".copiaManual,.copiaEscalaPendente").forEach(t=>t.remove());
+  if(e.id==="qtc")return pintarQT(e,res,box,conferido);
   if(e.id==="calcio")return pintarCalcio(e,res,box,conferido);
   if(e.id==="agua")return pintarAgua(e,res,box);
   if(e.id==="sodio")return pintarSodio(e,res,box);
@@ -31538,7 +31725,8 @@ function cartaoEscala(e) {
   const motivo=restricaoEscala(e);
   if(motivo)card.appendChild(el("div","alert warn","Somente consulta. "+motivo+" Envio e cópia bloqueados."));
   let nivelAnt = null;
-  if(e.id==="calcio")camposCalcio(card,e,r);
+  if(e.id==="qtc")camposQT(card,e,r);
+  else if(e.id==="calcio")camposCalcio(card,e,r);
   else if(e.id==="agua")camposAgua(card,e,r);
   else if(e.id==="sodio")camposSodio(card,e,r);
   else if(gas)camposGasometria(card,e,r);
@@ -31584,20 +31772,20 @@ function cartaoEscala(e) {
   const res = el("div"); res.id = "escRes"; res.setAttribute("role", "status"); card.appendChild(res);
   const ac = el("div", "escAcoes"), bf = el("button", "btn solid", "Enviar para a Ficha"), bc = el("button", "btn", "Copiar linha"), bl = el("button", "btn", "Limpar escala");
   bf.id = "escFicha"; bc.id = "escCopiar"; bl.id = "escLimpar"; bf.type = bc.type = bl.type = "button";
-  const hora=campoSessao("horaMedida",ehColeta(e)?"Horário da coleta":"Horário da medida · opcional",escHora[e.id],{tipo:"time",mudar:h=>{
+  const hora=campoSessao("horaMedida",e.id==="qtc"?"Horário do ECG · opcional":ehColeta(e)?"Horário da coleta":"Horário da medida · opcional",escHora[e.id],{tipo:"time",mudar:h=>{
     if(h)escHora[e.id]=h;else delete escHora[e.id];
     if(ehColeta(e))pintarEscala(e);
   }});
   hora.className="hora-medida";card.appendChild(hora);
   if(ehColeta(e)){
     bl.textContent="Limpar campos";
-    if(e.id==="calcio"){
-      const alerta=el("div","alert warn");alerta.id="calUnidades";alerta.hidden=true;
+    if(e.id==="calcio"||e.id==="qtc"){
+      const alerta=el("div","alert warn");alerta.id=e.id==="qtc"?"qtAviso":"calUnidades";alerta.hidden=true;
       alerta.setAttribute("role","status");card.appendChild(alerta);
     }
     card.appendChild(conferirColeta(e));
-    if(e.id==="calcio")card.appendChild(res);
-    card.appendChild(el("p","nota","Ao enviar, os campos ficam livres para a próxima coleta."));
+    if(e.id==="calcio"||e.id==="qtc")card.appendChild(res);
+    card.appendChild(el("p","nota",e.id==="qtc"?"Ao enviar, os campos são limpos para o próximo ECG.":"Ao enviar, os campos ficam livres para a próxima coleta."));
   }
   bf.onclick = () => {
     const x=escResultado(e); if(x.ok) enviarEscala(e,x.linha,()=>{
@@ -31605,7 +31793,7 @@ function cartaoEscala(e) {
       if(origemEscala){voltarBuscaFicha(true);return;}
       if(ehColeta(e)){
         render();
-        const c=$(({gasometria:"gas-ph",agua:"agua-na",sodio:"sod-na",calcio:"cal-ca"})[e.id]);
+        const c=$(({gasometria:"gas-ph",agua:"agua-na",sodio:"sod-na",calcio:"cal-ca",qtc:"qt-qt"})[e.id]);
         if(c){
           $("escFicha").textContent="Enviado ✓";
           focarCampo(c);
@@ -31615,7 +31803,7 @@ function cartaoEscala(e) {
   };
   bc.onclick = async () => {
     const x=escResultado(e); if(!x.ok||restricaoEscala(e)||faltaConferencia(e))return;
-    if(e.id==="agua"||e.id==="calcio")vincularMedida(e,x.linha,x.peso);
+    if(e.id==="agua"||e.id==="calcio"||e.id==="qtc")vincularMedida(e,x.linha,x.peso);
     const t=el("textarea","copiaEscalaPendente");t.value=linhaParaCopiar(e,x);t.readOnly=true;
     t.setAttribute("aria-label","Linha da escala para cópia manual");
     t.style.position="fixed";t.style.opacity="0";card.appendChild(t);
@@ -31647,6 +31835,7 @@ function cartaoEscala(e) {
   if(e.id==="sodio")card.appendChild(formulasSodio());
   if(e.id==="agua")card.appendChild(formulasAgua());
   if(e.id==="calcio")card.appendChild(formulasCalcio());
+  if(e.id==="qtc")card.appendChild(formulasQT());
   if (e.formula) card.appendChild(el("div", "apres", "Fórmula: " + e.formula));
   card.appendChild(el("div", "fonte", "Fonte: " + e.fonte.replace(/[.\s]*$/, ".") + (e.nv ? " Não verificado em fonte: " + e.nv : "")));
   if(e.id==="cockcroft_gault"&&origemRenal) {
