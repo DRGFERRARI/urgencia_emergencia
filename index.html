@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#141618">
 <meta name="robots" content="noindex">
 <meta name="referrer" content="no-referrer">
-<meta name="version" content="2027.01.01-r5">
+<meta name="version" content="2027.01.01-r6">
 <title>Dose e Conduta</title>
 <meta name="application-name" content="Dose e Conduta">
 <meta property="og:type" content="website">
@@ -1151,7 +1151,7 @@ dialog.utilModal .pendenciaTurno .caixa,dialog.utilModal .pendenciaTurno button{
 }
 @media(max-width:979px){
   .modo #modoEsc{flex-grow:1.5;letter-spacing:.025em}
-  #abrirGasometria,#abrirSodio,#abrirAgua,#gasAbrirFicha,[data-fixo="esc:gasometria"],[data-fixo="esc:sodio"],[data-fixo="esc:agua"],.coleta :is(summary,input,button,select){
+  #abrirGasometria,#abrirSodio,#abrirAgua,#abrirCalcio,#gasAbrirFicha,[data-fixo="esc:gasometria"],[data-fixo="esc:sodio"],[data-fixo="esc:agua"],[data-fixo="esc:calcio"],.coleta :is(summary,input,button,select){
     scroll-margin-top:calc(var(--hh) + 4px);
     scroll-margin-bottom:calc(68px + env(safe-area-inset-bottom));
   }
@@ -1239,6 +1239,19 @@ dialog.utilModal .pendenciaTurno .caixa,dialog.utilModal .pendenciaTurno button{
 .aguaPerfil input{flex:none;width:17px;height:17px;margin:0;accent-color:var(--accent)}
 .aguaPerfil b{display:block;font-variant-numeric:tabular-nums}
 @media(max-width:374px){.aguaPerfil label{font-size:14px;gap:5px;padding:6px}.agua .gasPares div{padding:7px}}
+.calcio .gasCampos,.calcio .gasPares{grid-template-columns:repeat(2,minmax(0,1fr))}
+.calcio .calCampo{display:flex;flex-direction:column;min-width:0;gap:5px}
+.calcio .calCampo select{width:100%;min-width:0;min-height:44px;color:var(--text);background:var(--bg);font:600 17px var(--fc);padding:5px 7px;border:1px solid var(--line);border-radius:3px}
+.calcio .calCampo label{flex:1}
+.calcio .gasPares{padding:0 0 8px}
+.calcio .gasPares div{min-width:0;overflow-wrap:anywhere;align-content:space-between}
+.calcio .gasPares div:only-child{grid-column:1/-1}
+.calcio .gasPares strong{font-size:19px}
+.calcio .gasPares #cal-medido{font-weight:750;font-size:21px}
+.calcio .hora-medida input,.calcio .btn{min-height:44px}
+.calcio #escRes .alert{margin:0 0 6px}
+#calTroca:empty{display:none}
+@media(max-width:400px){.calcio .gasPares div{padding:7px}.calcio .gasPares strong,.calcio .gasPares #cal-medido{font-size:18px}}
 .sodio .gasCampos{grid-template-columns:repeat(2,minmax(0,1fr))}
 .sodio .gasCampos b{font-weight:650}
 .sodio .sodAdicional{margin-top:8px}
@@ -16123,7 +16136,7 @@ dialog.utilModal .pendenciaTurno .caixa,dialog.utilModal .pendenciaTurno button{
 
 <div class="layout">
   <main>
-    <div id="avisoOffline" role="status" hidden>Versão local 2027.01.01-r5 · catálogo de 25/12/2026. Esta cópia não recebe atualizações. <a href="https://doseeconduta.com.br/" target="_blank" rel="noopener noreferrer">Conferir versão publicada</a></div>
+    <div id="avisoOffline" role="status" hidden>Versão local 2027.01.01-r6 · catálogo de 25/12/2026. Esta cópia não recebe atualizações. <a href="https://doseeconduta.com.br/" target="_blank" rel="noopener noreferrer">Conferir versão publicada</a></div>
     <section id="boasVindas" aria-labelledby="tituloBoasVindas" hidden>
       <div>
         <h2 id="tituloBoasVindas">Bem-vindo ao Dose e Conduta</h2>
@@ -16162,7 +16175,7 @@ dialog.utilModal .pendenciaTurno .caixa,dialog.utilModal .pendenciaTurno button{
     <div id="lista"></div>
     <footer>
       <button class="btn" id="temaM" type="button" style="display:block;margin:0 0 12px;min-height:44px">Trocar tema claro/escuro</button>
-      <strong>Dose e Conduta</strong> · versão 2027.01.01-r5 · Catálogo de medicamentos · 25/12/2026.
+      <strong>Dose e Conduta</strong> · versão 2027.01.01-r6 · Catálogo de medicamentos · 25/12/2026.
       Ferramenta de apoio para médicos. Não substitui bula, protocolo institucional nem julgamento clínico.
       Na seção de adulto, confira sempre a diluição realmente preparada: a vazão calculada só vale para o preparo indicado no cartão.
       Confira sempre a concentração do frasco ou da ampola em mãos, a indicação, a função renal e hepática e alergias.
@@ -16170,7 +16183,7 @@ dialog.utilModal .pendenciaTurno .caixa,dialog.utilModal .pendenciaTurno button{
       Os 511 cartões de medicamentos passaram por revisão documental assistida por IA. Confira fontes, divergências e restrições no cartão. A revisão não equivale à validação clínica independente. Consulte o <a href="https://github.com/DRGFERRARI/urgencia_emergencia/blob/main/REVISAO.md" target="_blank" rel="noopener">registro de revisões</a>.
       Achou um erro ou tem uma sugestão? Escreva para <a id="contato" target="_blank" rel="noopener" href="mailto:gaferrari2707@icloud.com?subject=Dose%20e%20Conduta%3A%20erro%20ou%20sugest%C3%A3o">gaferrari2707@icloud.com</a>, dizendo o medicamento ou a escala, o peso e a idade usados e o que apareceu.
       <div id="copiaLocal">
-        <a class="btn" id="baixarOffline" href="./index.html" download="Dose e Conduta - 2027.01.01-r5.html">Baixar para consulta offline</a>
+        <a class="btn" id="baixarOffline" href="./index.html" download="Dose e Conduta - 2027.01.01-r6.html">Baixar para consulta offline</a>
         O arquivo contém o aplicativo sem os dados do atendimento. Substitua a cópia quando a versão publicada mudar.
       </div>
     </footer>
@@ -23568,7 +23581,7 @@ function textoFicha() {
   const cx = t => ficha.caixa ? t.toLocaleUpperCase("pt-BR") : t;
   const v = id => (ficha[id] || "").trim();
   const ponto = t => /[.!?]$/.test(t) ? t : t + ".";
-  const item = c => { const t = v(c.id); if (t) out.push((c.id==="esc"&&/gasometria arterial|sódio e osmolaridade|déficit de água livre/i.test(t)?"ESCALAS E CÁLCULOS":c.sig) + ":" + (t.indexOf("\n") >= 0 ? "\n" : " ") + (c.semCaixa ? t : cx(t))); };
+  const item = c => { const t = v(c.id); if (t) out.push((c.id==="esc"&&/gasometria arterial|sódio e osmolaridade|déficit de água livre|cálcio total medido/i.test(t)?"ESCALAS E CÁLCULOS":c.sig) + ":" + (t.indexOf("\n") >= 0 ? "\n" : " ") + (c.semCaixa ? t : cx(t))); };
   const out = [];
   FICHA_ANAMNESE.filter(c=>c.id!=="ale").forEach(item);
   if (ficha.alergiaEstado==="nega") out.push("ALERGIAS: "+cx("Nega alergias medicamentosas"));
@@ -25166,6 +25179,7 @@ function indiceDaBuscaPed(){
 /* Plantão · a busca só abre ferramentas. Toda inclusão continua nos cartões. */
 const escalasPorProblema=[
   ["hipernatremia|sodio alto","agua"],
+  ["hipocalcemia|hipercalcemia","calcio"],
   ["pneumonia|pneumonia comunitaria|pneumonia adquirida na comunidade|pac","curb65"],
   ["dor no peito|dor precordial|dor toracica|sca","heart"],
   ["sepse|choque septico|sepsis","qsofa"],
@@ -25832,7 +25846,7 @@ function pintarAtalhos(alvo){
   d.hidden=!d.children.length;
   let coletas;
   if(modoApp==="esc"&&perfilAtivo!=="ped"){
-    for(const [id,botao] of [["gasometria","abrirGasometria"],["sodio","abrirSodio"],["agua","abrirAgua"]]){
+    for(const [id,botao] of [["gasometria","abrirGasometria"],["sodio","abrirSodio"],["agua","abrirAgua"],["calcio","abrirCalcio"]]){
       if(atalhosPessoais.has("esc:"+id))continue;
       const e=ESCALAS.find(x=>x.id===id);
       coletas??=document.createDocumentFragment();
@@ -30018,7 +30032,10 @@ function render() {
     let ach = grupos.reduce((a, g) => a.concat(g.itens), []);
     const outra = ach.length||filtroFarmacia ? [] : (ped ? ADULTO : MEDS).filter(m => notaBusca(q, m.nome, marcasDe(m).join(" ")) <= 2);
     if (outra.length) { const b = el("button", "btn atalho", "Só na aba " + (ped ? "Adulto (dose de adulto)" : "Pediatria (dose por peso)") + ": " + outra.slice(0, 3).map(m => m.nome).join(", ") + " ›"); b.type = "button"; b.onclick = () => navegar(() => trocarModo(ped ? "adu" : "ped")); lista.appendChild(b); total++; }
-    if (!filtroFarmacia&&!ach.length && !outra.length) { ach = parecidos(q).map(m => ({ id: chave(m), m: m })); aprox = ach.length > 0; }
+    // Uma consulta de albumina não deve sugerir nalbufina por aproximação.
+    if(!filtroFarmacia&&!ach.length&&!outra.length&&!escalasPeloNome(q).some(e=>e.id==="calcio")){
+      ach=parecidos(q).map(m=>({id:chave(m),m}));aprox=ach.length>0;
+    }
     const {pn,ct,primeiro,nomes}=ordenarConsulta(q,ach,topicos,modoApp,aprox);
     preferido=primeiro; nNome=nomes;
     grupos.length = 0;
@@ -30027,7 +30044,7 @@ function render() {
     if (aprox) lista.appendChild(el("div", "alert warn", "Nada com “" + $("busca").value.trim() + "”. Confira se é um destes nomes parecidos."));
     const es=escalasRelacionadas(q,modoApp,!pn.length&&!ct.length);
     if(es.length){
-      if(es.length>1&&associadas(q,modoApp).length)atalhosEscalas(lista,es);
+      if(es.length>1&&(associadas(q,modoApp).length||es.some(e=>e.id==="calcio")))atalhosEscalas(lista,es);
       else lista.appendChild(botaoAcao("Ver em Calculadoras · "+es.map(rotuloEscala).slice(0,3).join(", ")+" ›",
         ()=>consultarEscala(es[0],q),null,"btn atalho"));
       total++;
@@ -30525,7 +30542,8 @@ const ESCALAS = [
   {"id": "ciwa_ar", "nome": "CIWA-Ar — abstinência alcoólica", "sigla": "CIWA-Ar", "grupo": "Álcool e drogas", "quando": "Paciente com síndrome de abstinência alcoólica já diagnosticada e capaz de responder: quantifica a gravidade e guia a medicação (esquema guiado por sintomas).", "modo": "soma", "itens": [{"rot": "Náuseas e vômitos", "tipo": "radio", "ajuda": "Perguntar: 'Sente enjoo? Vomitou?' e observar.", "opcoes": [["sem náusea nem vômito", 0], ["náusea leve, sem vômito", 1], ["entre 1 e 4", 2], ["entre 1 e 4", 3], ["náusea intermitente com ânsia de vômito", 4], ["entre 4 e 7", 5], ["entre 4 e 7", 6], ["náusea constante, ânsias frequentes e vômitos", 7]]}, {"rot": "Tremor", "tipo": "radio", "ajuda": "Braços estendidos e dedos afastados.", "opcoes": [["sem tremor", 0], ["não visível, mas sentido ao tocar a ponta dos dedos", 1], ["entre 1 e 4", 2], ["entre 1 e 4", 3], ["moderado, com os braços estendidos", 4], ["entre 4 e 7", 5], ["entre 4 e 7", 6], ["intenso, mesmo sem estender os braços", 7]]}, {"rot": "Sudorese paroxística", "tipo": "radio", "ajuda": "Observação.", "opcoes": [["sem suor visível", 0], ["suor quase imperceptível, palmas úmidas", 1], ["entre 1 e 4", 2], ["entre 1 e 4", 3], ["gotas de suor evidentes na testa", 4], ["entre 4 e 7", 5], ["entre 4 e 7", 6], ["sudorese profusa (encharcado)", 7]]}, {"rot": "Ansiedade", "tipo": "radio", "ajuda": "Perguntar: 'Está nervoso?' e observar.", "opcoes": [["sem ansiedade, tranquilo", 0], ["levemente ansioso", 1], ["entre 1 e 4", 2], ["entre 1 e 4", 3], ["moderadamente ansioso, ou na defensiva (ansiedade inferida)", 4], ["entre 4 e 7", 5], ["entre 4 e 7", 6], ["equivalente a pânico agudo, como no delirium grave ou em reação esquizofrênica aguda", 7]]}, {"rot": "Agitação", "tipo": "radio", "ajuda": "Observação.", "opcoes": [["atividade normal", 0], ["atividade um pouco acima do normal", 1], ["entre 1 e 4", 2], ["entre 1 e 4", 3], ["moderadamente inquieto", 4], ["entre 4 e 7", 5], ["entre 4 e 7", 6], ["anda de um lado para outro durante quase toda a entrevista ou se debate o tempo todo", 7]]}, {"rot": "Distúrbios táteis", "tipo": "radio", "ajuda": "Perguntar por coceira, formigamento, queimação, dormência ou sensação de insetos andando sobre ou sob a pele.", "opcoes": [["nenhum", 0], ["coceira, formigamento, queimação ou dormência muito leves", 1], ["coceira, formigamento, queimação ou dormência leves", 2], ["coceira, formigamento, queimação ou dormência moderados", 3], ["alucinações moderadamente graves", 4], ["alucinações graves", 5], ["alucinações extremamente graves", 6], ["alucinações contínuas", 7]]}, {"rot": "Distúrbios auditivos", "tipo": "radio", "ajuda": "Perguntar: 'Os sons parecem mais altos ou ásperos? Assustam? Ouve algo que o perturba ou que sabe não existir?'", "opcoes": [["ausentes", 0], ["sons muito levemente ásperos ou assustadores", 1], ["sons levemente ásperos ou assustadores", 2], ["sons moderadamente ásperos ou assustadores", 3], ["alucinações moderadamente graves", 4], ["alucinações graves", 5], ["alucinações extremamente graves", 6], ["alucinações contínuas", 7]]}, {"rot": "Distúrbios visuais", "tipo": "radio", "ajuda": "Perguntar: 'A luz parece forte demais? A cor está diferente? Incomoda os olhos? Vê algo que o perturba ou que sabe não existir?'", "opcoes": [["ausentes", 0], ["sensibilidade à luz muito leve", 1], ["sensibilidade à luz leve", 2], ["sensibilidade à luz moderada", 3], ["alucinações moderadamente graves", 4], ["alucinações graves", 5], ["alucinações extremamente graves", 6], ["alucinações contínuas", 7]]}, {"rot": "Cefaleia ou sensação de cabeça cheia", "tipo": "radio", "ajuda": "Perguntar: 'Sente a cabeça diferente? Como uma faixa apertando?' Não pontuar tontura.", "opcoes": [["ausente", 0], ["muito leve", 1], ["leve", 2], ["moderada", 3], ["moderadamente intensa", 4], ["intensa", 5], ["muito intensa", 6], ["extremamente intensa", 7]]}, {"rot": "Orientação e turvação do sensório", "tipo": "radio", "ajuda": "Perguntar: 'Que dia é hoje? Onde você está? Quem sou eu?'", "opcoes": [["orientado e faz somas seriadas", 0], ["não faz somas seriadas ou tem dúvida sobre a data", 1], ["erra a data em até 2 dias", 2], ["erra a data em mais de 2 dias", 3], ["desorientado quanto ao lugar e/ou à pessoa", 4]]}], "interp": [{"min": 0, "max": 9, "curta": "abstinência leve", "txt": "Leve (ASAM 2020: < 10; revisão NIAAA 1998: ≤ 8). Em geral não precisa de medicação adicional (nota da própria escala); suporte, ambiente calmo e reavaliação — p. ex., a cada 4–8 h até manter escore < 8–10 por 24 h. Se houver risco de piora, pode-se medicar."}, {"min": 10, "max": 18, "curta": "abstinência moderada", "txt": "Moderada (ASAM 2020: 10–18): tratar com medicação; benzodiazepínico é a primeira linha. No esquema guiado por sintomas, medicar quando o escore for ≥ 8–10 e reavaliar a cada hora. Escore ≥ 15 já indica risco aumentado de confusão e convulsões (NIAAA 1998)."}, {"min": 19, "max": 67, "curta": "abstinência grave", "txt": "Grave (ASAM 2020: ≥ 19; os autores da escala sugeriam > 20): benzodiazepínico (primeira linha) e ambiente com monitorização. Convulsão, alucinação de início recente ou sinais de delirium = abstinência complicada, qualquer que seja o escore."}], "busca": "álcool abstinência etilismo", "obs": "Total de 0 a 67 (nove itens de 0–7 e orientação de 0–4); leva cerca de 5 minutos; domínio público. A escala não faz o diagnóstico de abstinência e depende de o paciente conseguir responder. Segundo a ASAM, a CIWA-Ar em si não define faixas de gravidade: os cortes variam entre fontes (leve ≤ 8 a < 10; grave ≥ 15 a > 20). Nas opções 2, 3, 5 e 6 dos cinco primeiros itens o instrumento original não traz descritor (valores intermediários).", "fonte": "Sullivan JT et al. Br J Addict 1989;84:1353-7; PMID 2597811; doi:10.1111/j.1360-0443.1989.tb00737.x. Faixas: The ASAM Clinical Practice Guideline on Alcohol Withdrawal Management, 2020 (Tabela 1); Saitz R. Introduction to alcohol withdrawal. Alcohol Health Res World 1998;22:5-12; PMID 15706727.", "nv": "descritores lidos em reprodução do instrumento, não no artigo de 1989; a tradução é própria."},
   {"id": "gasometria", "nome": "Gasometria arterial", "sigla": "Gasometria arterial", "grupo": "Equilíbrio ácido-base", "quando": "Adultos não gestantes. Use pH, PaCO₂ e HCO₃⁻ atual da mesma amostra arterial.", "modo": "calc", "busca": "gasometria arterial gaso arterial gas arterial abg bicarbonato anion gap gap anionico hiato anionico acidemia alcalemia acidose metabolica acidose respiratoria alcalose respiratoria alcalose metabolica albumina winter paco2 pco2 hco3 equilibrio acido base disturbio acido base disturbio acidobasico", "itens": [{"id": "ph", "rot": "pH", "un": "", "tipo": "num", "min": 6, "max": 8}, {"id": "pco2", "rot": "PaCO₂", "un": "mmHg", "tipo": "num", "min": 5, "max": 250}, {"id": "hco3", "rot": "HCO₃⁻ atual", "un": "mEq/L", "tipo": "num", "min": 1, "max": 100}, {"id": "na", "rot": "Na⁺", "un": "mEq/L", "tipo": "num", "min": 60, "max": 220, "opcional": true}, {"id": "cl", "rot": "Cl⁻", "un": "mEq/L", "tipo": "num", "min": 30, "max": 200, "opcional": true}, {"id": "alb", "rot": "Albumina", "un": "g/dL", "tipo": "num", "min": 0.1, "max": 8, "opcional": true}, {"id": "co2", "rot": "CO₂ total sérico", "un": "mmol/L", "tipo": "num", "min": 1, "max": 100, "opcional": true}], "obs": "Leitura aproximada do equilíbrio ácido-base em adultos não gestantes. Não usar gasometria venosa nem bicarbonato padrão. A interpretação depende da evolução, do laboratório, da função renal e da ventilação. Um pH na faixa não exclui distúrbios mistos. Este cálculo não avalia oxigenação nem define conduta.", "fonte": "Manual MSD Profissional, distúrbios ácido-base. Mastering blood gas interpretation, 2025. Jung et al., Ann Intensive Care, 2019.", "atalhos": ["gasometria arterial", "gaso arterial", "gas arterial", "abg", "bicarbonato", "anion gap", "gap anionico", "hiato anionico", "acidemia", "alcalemia", "acidose metabolica", "acidose respiratoria", "alcalose respiratoria", "alcalose metabolica", "albumina", "winter", "paco2", "pco2", "hco3", "equilibrio acido base", "disturbio acido base", "disturbio acidobasico"]},
   {"id": "sodio", "nome": "Sódio corrigido e osmolaridade sérica", "sigla": "Sódio e osmolaridade", "grupo": "Metabolismo", "quando": "Adultos. Use o sódio medido e a glicemia da mesma coleta. Confira o nome e as unidades no laudo.", "modo": "calc", "busca": "sodio na corrigido glicemia hiperglicemia osmolaridade osmolalidade serica plasmatica efetiva total tonicidade ureia bun katz hillier", "atalhos": ["sodio corrigido pela glicemia", "sodio e osmolaridade", "na corrigido", "natremia", "hiperglicemia", "glicemia", "osmolaridade serica", "osmolaridade efetiva", "osmolaridade total", "osmolalidade serica", "osmolalidade efetiva", "osmolalidade total", "glicose", "tonicidade", "katz", "hillier", "ureia", "bun"], "itens": [{"tipo": "num", "id": "na", "rot": "Na⁺ medido", "un": "mEq/L", "min": 50, "max": 230}, {"tipo": "num", "id": "glicose", "rot": "Glicemia", "un": "mg/dL", "min": 1, "max": 3000}, {"tipo": "num", "id": "extra", "rot": "Ureia ou BUN", "un": "mg/dL", "opcional": true, "min": 1, "max": 1200, "maxBun": 560}, {"tipo": "radio", "id": "exame", "rot": "Exame opcional", "opcoes": [["Ureia", "ureia"], ["BUN", "bun"]], "padrao": 0}], "obs": "Estimativas para adultos. Confirme as unidades e o contexto clínico. Os resultados não diagnosticam uma crise hiperglicêmica nem definem reposição de fluidos, velocidade de correção ou tratamento.", "fonte": "Diretriz SBD, Hillier et al. e Standards of Care in Diabetes da ADA. Confira as fórmulas e as fontes acima."},
-  {"id": "agua", "nome": "Déficit de água livre", "sigla": "Déficit de água livre", "grupo": "Metabolismo", "quando": "Adultos não gestantes com hipernatremia por perda de água. Se houver hiperglicemia relevante ou ganho de sódio, não use esta estimativa.", "modo": "calc", "busca": "deficit agua livre hidrico hipernatremia sodio alto agua corporal total act", "atalhos": ["deficit agua livre", "deficit hidrico", "agua livre", "agua corporal total", "hipernatremia", "sodio alto"], "itens": [{"tipo": "num", "id": "na", "rot": "Na⁺ medido", "un": "mEq/L", "min": 145, "max": 230}, {"tipo": "num", "id": "peso", "rot": "Peso atual", "un": "kg", "min": 30, "max": 300}, {"tipo": "radio", "id": "perfil", "rot": "Fator de água corporal", "opcoes": [["Homem adulto", "homem", 0.6], ["Mulher adulta", "mulher", 0.5], ["Homem idoso", "idoso", 0.5], ["Mulher idosa", "idosa", 0.45]]}], "obs": "A referência de 140 mEq/L é teórica. Não é uma meta imediata. Avalie volemia, causa, duração, função renal e perdas adicionais. Em choque, priorize a estabilização hemodinâmica. Monitore o sódio em série.", "fonte": "Yun, Baek e Kim (2023) e revisão do MDCalc. Confira a fórmula e as fontes acima."}
+  {"id": "agua", "nome": "Déficit de água livre", "sigla": "Déficit de água livre", "grupo": "Metabolismo", "quando": "Adultos não gestantes com hipernatremia por perda de água. Se houver hiperglicemia relevante ou ganho de sódio, não use esta estimativa.", "modo": "calc", "busca": "deficit agua livre hidrico hipernatremia sodio alto agua corporal total act", "atalhos": ["deficit agua livre", "deficit hidrico", "agua livre", "agua corporal total", "hipernatremia", "sodio alto"], "itens": [{"tipo": "num", "id": "na", "rot": "Na⁺ medido", "un": "mEq/L", "min": 145, "max": 230}, {"tipo": "num", "id": "peso", "rot": "Peso atual", "un": "kg", "min": 30, "max": 300}, {"tipo": "radio", "id": "perfil", "rot": "Fator de água corporal", "opcoes": [["Homem adulto", "homem", 0.6], ["Mulher adulta", "mulher", 0.5], ["Homem idoso", "idoso", 0.5], ["Mulher idosa", "idosa", 0.45]]}], "obs": "A referência de 140 mEq/L é teórica. Não é uma meta imediata. Avalie volemia, causa, duração, função renal e perdas adicionais. Em choque, priorize a estabilização hemodinâmica. Monitore o sódio em série.", "fonte": "Yun, Baek e Kim (2023) e revisão do MDCalc. Confira a fórmula e as fontes acima."},
+  {"id": "calcio", "nome": "Cálcio corrigido pela albumina", "sigla": "Cálcio corrigido", "grupo": "Metabolismo", "quando": "Adultos. Use o cálcio total e a albumina da mesma coleta. Não insira cálcio ionizado nem um valor já corrigido.", "modo": "calc", "busca": "calcio total serico corrigido albumina ajuste hipocalcemia hipercalcemia payne", "atalhos": ["ca corrigido pela albumina", "ca corrigido por albumina", "ca corrigido albumina", "calcio corrigido por albumina", "calcio corrigido albumina", "calcio ajustado pela albumina", "calcio ajustado por albumina", "ca ajustado pela albumina", "ca ajustado por albumina", "calcio total corrigido pela albumina", "calcio total corrigido por albumina", "calcio serico corrigido", "correcao do calcio", "calcio albumina", "albumina serica", "payne"], "itens": [{"tipo": "num", "id": "ca", "rot": "Cálcio total", "un": "mg/dL"}, {"tipo": "num", "id": "alb", "rot": "Albumina", "un": "g/dL"}, {"tipo": "radio", "id": "uca", "rot": "Unidade do cálcio total", "padrao": 0, "opcoes": [["mg/dL", "mg/dL", 1, 30], ["mmol/L", "mmol/L", 0.25, 7.5]]}, {"tipo": "radio", "id": "ualb", "rot": "Unidade da albumina", "padrao": 0, "opcoes": [["g/dL", "g/dL", 0.1, 8], ["g/L", "g/L", 1, 80]]}], "obs": "A correção pode mascarar hipocalcemia. Em doença crítica, alteração importante do pH, doença renal avançada, diálise ou discordância clínica, priorize a medida direta do cálcio ionizado. Não defina reposição por esta estimativa.", "fonte": "Ministério da Saúde, Desgagnés et al. e posicionamento IOF, IFCC e EFLM de 2026."}
 ];
 /* ESCALAS-FIM */
 const escSel = {};   // respostas por escala: { id: { posição do item: valor } }
@@ -30871,7 +30889,137 @@ function formulasAgua(){
   return d;
 }
 
+/* Cálcio total, nunca ionizado. O cálculo solicitado é o ajuste convencional
+   para albumina abaixo da referência, sem interpretação ou sugestão de reposição. */
+const calNum=n=>gasNumero(Math.round(n*10000)/10000,2);
+function calcularCalcio(v,e,bruto={}){
+  const {ca,alb,uca,ualb}=v;
+  for(const it of e.itens){
+    if(it.tipo!=="num")continue;
+    const x=v[it.id],un=v["u"+it.id];
+    const faixa=e.itens.find(t=>t.id==="u"+it.id).opcoes.find(o=>o[1]===un);
+    if(!faixa)return {ok:false,campo:it.id,aviso:"Confira a unidade de "+it.rot+"."};
+    if(x==null)return {ok:false,aviso:"Informe o cálcio total e a albumina."};
+    if(bruto[it.id]&&!entradaOk(bruto[it.id]))
+      return {ok:false,campo:it.id,aviso:"Confira "+it.rot+". Use até duas casas decimais e não separe milhares."};
+    if(!Number.isFinite(x)||x<faixa[2]||x>faixa[3])
+      return {ok:false,campo:it.id,aviso:"Confira o valor e a unidade. "+it.rot+" de "+gasNumero(faixa[2])+" a "+gasNumero(faixa[3])+" "+un+"."};
+  }
+  // Albumina em centésimos de g/L. Soma em décimos de milésimo da unidade
+  // de cálcio escolhida, sem converter o cálcio medido nem arredondar o ajuste.
+  const alb100=Math.round(alb*100)*(ualb==="g/L"?1:10),baixa=alb100<3000;
+  const corrigido=alb100<4000?(Math.round(ca*100)*100+(4000-alb100)*(uca==="mg/dL"?8:2))/10000:null;
+  const medido=gasNumero(ca)+" "+uca;
+  const curta="Cálcio total medido "+medido+" · albumina "+gasNumero(alb)+" "+ualb;
+  const ajuste=corrigido==null?"Sem ajuste pela albumina.":"Cálcio total corrigido (estimativa) ≈ "+calNum(corrigido)+" "+uca+".";
+  const ressalva=(baixa?"Maior risco de erro com albumina baixa. ":"")+"Não substitui o cálcio ionizado.";
+  const linha=curta+". "+ajuste+" "+ressalva;
+  // O mesmo laudo pode expressar a albumina em g/L ou g/dL. Comparar as duas
+  // grafias geradas pelo cartão sem tentar extrair medidas de texto digitado.
+  const outraAlb=ualb==="g/L"?gasNumero(alb100/1000)+" g/dL":gasNumero(alb100/100)+" g/L";
+  const equivalente=linha.replace("albumina "+gasNumero(alb)+" "+ualb,"albumina "+outraAlb);
+  return {ok:true,medido,ca,alb,uca,ualb,corrigido,baixa,curta,linha,equivalente};
+}
+function camposCalcio(card,e,r){
+  card.classList.add("coleta","calcio");
+  if(!perfilAtivo)card.appendChild(botaoAcao("Usar perfil Adulto",()=>{
+    if(!perfilAtivo){solicitarPerfil("adu");focarCampo($("cal-ca"));}
+  },"calUsarAdulto","btn solid"));
+  const grade=el("div","gasCampos"),aviso=el("div","nota");
+  aviso.id="calTroca";aviso.setAttribute("role","status");
+  e.itens.forEach((it,k)=>{
+    if(it.tipo!=="num")return;
+    const coluna=el("div","calCampo"),rot=el("label",null,it.rot),c=el("input"),un=el("select");
+    const idx=e.itens.findIndex(t=>t.id==="u"+it.id),tipo=e.itens[idx];
+    un.id="cal-"+tipo.id;un.setAttribute("aria-label",tipo.rot);un.autocomplete="off";
+    for(const [nome,valor] of tipo.opcoes)un.add(new Option(nome,valor));
+    un.selectedIndex=r[idx]??tipo.padrao;
+    c.id="cal-"+it.id;rot.htmlFor=c.id;c.type="text";c.inputMode="decimal";c.autocomplete="off";
+    c.spellcheck=false;c.required=true;c.value=r[k]??"";
+    const rotular=()=>c.setAttribute("aria-label",it.rot+" em "+un.value);
+    rotular();
+    un.onchange=()=>{
+      const preenchido=!!c.value;
+      c.value="";delete r[k];
+      if(un.selectedIndex===tipo.padrao)delete r[idx];else r[idx]=un.selectedIndex;
+      rotular();aviso.textContent=preenchido?"Valor anterior apagado. Informe "+it.rot.toLowerCase()+" em "+un.value+".":"";
+      pintarEscala(e);
+    };
+    c.oninput=()=>{
+      if(c.value.trim())r[k]=c.value;else delete r[k];
+      aviso.textContent="";pintarEscala(e);
+    };
+    coluna.append(rot,un,c);grade.appendChild(coluna);
+  });
+  card.append(grade,aviso);
+}
+function pintarCalcio(e,res,box,conferido){
+  const motivo=restricaoEscala(e),c=$("conferirCalcio"),ln=el("div");
+  ln.id="escLinha";
+  c.disabled=!!motivo||!res.ok;c.checked=!!conferido&&!c.disabled;
+  const alerta=$("calUnidades");
+  alerta.hidden=true;alerta.textContent="";c.removeAttribute("aria-describedby");
+  c.nextElementSibling.textContent=c.disabled?"Conferi o cálcio total, a albumina da mesma coleta e as unidades.":
+    "Conferi no laudo o cálcio total de "+res.medido+" e a albumina de "+gasNumero(res.alb)+" "+res.ualb+" da mesma coleta.";
+  $("escFicha").textContent="Enviar para a Ficha";$("escCopiar").textContent="Copiar linha";
+  $("escFicha").disabled=$("escCopiar").disabled=!c.checked;
+  for(const id of ["ca","alb"])$("cal-"+id).setAttribute("aria-invalid",String(res.campo===id));
+  const rs=document.querySelector('#rol [data-id="calcio"] .rs');
+  if(rs)rs.textContent=!motivo&&res.ok?res.curta:e.quando;
+  if(motivo||!res.ok){
+    box.className="falta"+(res.campo?" gasInvalida":"");
+    box.append(el("span",null,motivo?"Somente consulta. "+motivo:res.aviso),ln);return;
+  }
+  const cautela=res.baixa?"Albumina abaixo de "+(res.ualb==="g/L"?"30 g/L":"3 g/dL")+". Maior risco de erro na correção.":"";
+  // Lembretes de digitação, sem classificar a calcemia. Ficam antes da
+  // confirmação e continuam visíveis com o resultado.
+  const avisos=[];
+  if(res.uca==="mg/dL"?res.ca<=6:res.ca<=1.5||res.ca>=5)
+    avisos.push("Confira se o laudo informa cálcio total em "+res.uca+". Não use o ionizado.");
+  if(res.ualb==="g/L"&&res.alb<=8)avisos.push("Confira se a albumina está em g/L ou g/dL.");
+  if(avisos.length){
+    alerta.textContent=avisos.join(" ");alerta.hidden=false;c.setAttribute("aria-describedby",alerta.id);
+  }
+  if(!c.checked){
+    box.className="falta";
+    if(cautela)box.appendChild(el("div","alert warn",cautela));
+    box.append(el("span",null,"Confira os dados acima para ver o resultado."),ln);return;
+  }
+  const pares=el("div","gasPares");
+  for(const [id,nome,valor] of [["medido","Total medido",res.medido],["corrigido","Corrigido · estimativa",res.corrigido==null?null:calNum(res.corrigido)+" "+res.uca]]){
+    if(!valor)continue;
+    const cel=el("div"),num=el("strong",null,valor);num.id="cal-"+id;
+    cel.append(el("span",null,nome),num);pares.appendChild(cel);
+  }
+  box.appendChild(pares);
+  if(res.corrigido==null)box.appendChild(el("div","txt","Sem ajuste. A partir de "+(res.ualb==="g/L"?"40 g/L":"4 g/dL")+" de albumina, o cartão mantém o cálcio total medido."));
+  if(cautela)box.appendChild(el("div","alert warn",cautela));
+  box.appendChild(el("div","txt","Se a conduta depender da calcemia, priorize a medida direta do cálcio ionizado."));
+  const det=el("details","gasSaida");ln.textContent=linhaParaCopiar(e,res);
+  det.append(el("summary",null,"Conferir texto da Ficha"),ln);box.appendChild(det);
+}
+function formulasCalcio(){
+  const d=el("details","gasMais referencias");d.id="calFormulas";
+  d.appendChild(el("summary",null,"Fórmulas, limites e referências"));
+  const nota=(nome,txt)=>{const p=el("p");p.append(el("strong",null,nome+" "),txt);d.appendChild(p);};
+  nota("Quando usar.","O protocolo brasileiro de hipoparatireoidismo descreve o ajuste do cálcio total pela albumina. Em 2026, IOF, IFCC e EFLM desaconselharam o relato laboratorial rotineiro do valor corrigido. A fórmula não mede o cálcio ionizado.");
+  nota("Em mg/dL.","Cálcio total + 0,8 × (4 − albumina em g/dL).");
+  nota("Em mmol/L.","Cálcio total + 0,02 × (40 − albumina em g/L). Para a mesma albumina, 1 g/dL equivale a 10 g/L. O cálcio permanece na unidade escolhida.");
+  nota("Faixa de aplicação.","O cartão aplica a fórmula apenas com albumina abaixo de 4 g/dL ou 40 g/L. O ajuste para baixo acima dessa referência é incerto. Abaixo de 3 g/dL ou 30 g/L aumenta o risco de classificar a calcemia incorretamente.");
+  nota("Digitação.","Cálcio total de 1 a 30 mg/dL ou 0,25 a 7,5 mmol/L. Albumina de 0,1 a 8 g/dL ou 1 a 80 g/L. São filtros de entrada, sem classificação clínica. Use até duas casas decimais. A estimativa é arredondada somente na exibição.");
+  for(const [nome,href] of [
+    ["Ministério da Saúde · PCDT do hipoparatireoidismo","https://www.gov.br/saude/pt-br/assuntos/pcdt/h/hipoparatireoidismo/view"],
+    ["IOF, IFCC e EFLM · posicionamento de 2026 (PDF)","https://www.eflm.eu/upload/publications/2075-2026-ClinChemLabMed-Cavalier-et-al.pdf"],
+    ["Desgagnés et al. · comparação com cálcio ionizado","https://pmc.ncbi.nlm.nih.gov/articles/PMC11751745/"],
+    ["V Workshop Internacional · ajuste acima de 4 g/dL","https://doi.org/10.1002/jbmr.4677"]
+  ]){
+    const a=el("a",null,nome);a.href=href;a.target="_blank";a.rel="noopener noreferrer";d.appendChild(a);
+  }
+  return d;
+}
+
 const CALC_ESC = {
+  calcio: calcularCalcio,
   agua: calcularAgua,
   sodio: calcularSodio,
   gasometria: interpretarGasometria,
@@ -31012,11 +31160,11 @@ function pontuarEscala(e) {
 /* Escalas seriadas. Só corrigir a última linha exata, após escolha explícita. */
 // A população já é descrita nos cartões. Preservar a consulta nominal e
 // impedir que uma referência incompatível se transforme em linha do caso.
-const escalasAdulto=new Set(["agua","sodio","gasometria","curb65","qsofa","blatchford","cockcroft_gault","ckd_epi_2021",
+const escalasAdulto=new Set(["calcio","agua","sodio","gasometria","curb65","qsofa","blatchford","cockcroft_gault","ckd_epi_2021",
   "ottawa_tornozelo","ottawa_pe","ottawa_joelho","wells_tep","wells_tvp","perc"]);
 function restricaoEscala(e){
   const {perfil,i,idadeRuim}=contextoPaciente();
-  if((e.id==="sodio"||e.id==="agua")&&perfil!=="adu")return perfil?"Esta calculadora se aplica apenas a adultos.":"Selecione o perfil Adulto para calcular.";
+  if((e.id==="sodio"||e.id==="agua"||e.id==="calcio")&&perfil!=="adu")return perfil?"Esta calculadora se aplica apenas a adultos.":"Selecione o perfil Adulto para calcular.";
   if(e.id==="gasometria"&&!perfil)return "Selecione o perfil Adulto para interpretar a gasometria.";
   if(!perfil)return origemEscala?"Escolha o perfil na Ficha para registrar a medida.":"";
   if(idadeRuim||i!=null&&(i<1||i>=1440||(i<216)!==(perfil==="ped")))return "Confira o perfil e a idade do atendimento.";
@@ -31059,7 +31207,7 @@ function reverMedidas(){
   if(modoApp!=="ficha")navegar(()=>trocarModo("ficha"));
   focarCampo($("f-esc"));
 }
-const idConferencia=e=>({gasometria:"conferirGas",sodio:"conferirSodio",agua:"conferirAgua"})[e.id];
+const idConferencia=e=>({gasometria:"conferirGas",sodio:"conferirSodio",agua:"conferirAgua",calcio:"conferirCalcio"})[e.id];
 const ehColeta=e=>!!idConferencia(e);
 const faltaConferencia=e=>ehColeta(e)&&!$(idConferencia(e))?.checked;
 function enviarEscala(e,linha,finalizar) {
@@ -31078,7 +31226,9 @@ function enviarEscala(e,linha,finalizar) {
       if(faltaConferencia(e)||!leitura.ok||leitura.linha!==linha)return false;
       const repetida=gas&&gasometriasDaFicha().some(m=>m.hora===h&&(!corrigir||m.texto!==ultima.texto)&&
         e.itens.every(it=>m.valores[it.id]===leitura.valores[it.id]));
-      if(repetida||linhas.some((s,i)=>s===texto&&(!corrigir||i!==pos))){
+      const alternativas=e.id==="calcio"?[texto,leitura.equivalente+(h?" · "+h:"")].map(chaveLinha):null;
+      const mesmaLinha=s=>alternativas?alternativas.includes(chaveLinha(s)):s===texto;
+      if(repetida||linhas.some((s,i)=>mesmaLinha(s)&&(!corrigir||i!==pos))){
         // Uma linha copiada à mão pode existir antes do primeiro envio,
         // quando ainda não há diálogo de correção nem vínculo com o cartão.
         let aviso=ultima?$(gas?"gasDuplicada":e.id+"Duplicada"):$("coletaJaInserida");
@@ -31101,7 +31251,10 @@ function enviarEscala(e,linha,finalizar) {
       delete ficha.gasRefAtual;
       if(!corrigir)delete ficha.gasRefFicha;
     }
-    if(ehColeta(e))delete escSel[e.id];
+    if(e.id==="calcio"){
+      // Em coletas seriadas manter só as unidades escolhidas, nunca os valores.
+      e.itens.forEach((it,k)=>{if(it.tipo==="num")delete escSel[e.id][k];});
+    }else if(ehColeta(e))delete escSel[e.id];
     vincularMedida(e,linha,leitura?.peso);
     ficha.esc=linhas.join("\n");
     delete escHora[e.id];
@@ -31276,8 +31429,15 @@ function formulasGasometria(){
 function conferirColeta(e){
   const l=el("label","gasConfere"),c=el("input");
   c.id=idConferencia(e);c.type="checkbox";c.disabled=true;
-  l.append(c,el("span",null,e.id==="agua"?"Conferi o peso, o fator, o Na⁺ medido e a indicação em adulto sem hiperglicemia relevante.":e.id==="sodio"?"Conferi a coleta, o sódio medido, o exame e as unidades.":"Conferi a amostra arterial, o contexto de adulto não gestante, os valores e as unidades."));
+  const textos={
+    calcio:"Conferi o cálcio total, a albumina da mesma coleta e as unidades.",
+    agua:"Conferi o peso, o fator, o Na⁺ medido e a indicação em adulto sem hiperglicemia relevante.",
+    sodio:"Conferi a coleta, o sódio medido, o exame e as unidades.",
+    gasometria:"Conferi a amostra arterial, o contexto de adulto não gestante, os valores e as unidades."
+  };
+  l.append(c,el("span",null,textos[e.id]));
   c.onchange=()=>{
+    if(e.id==="calcio")return pintarEscala(e,c.checked);
     const liberada=c.checked&&escResultado(e).ok&&!restricaoEscala(e);
     $("escFicha").disabled=$("escCopiar").disabled=!liberada;
   };
@@ -31336,12 +31496,13 @@ function linhaParaCopiar(e,res){
   if(ehColeta(e))return res.linha+(escHora[e.id]?" · "+escHora[e.id]:"");
   return ficha.caixa?res.linha.toLocaleUpperCase("pt-BR"):res.linha;
 }
-function pintarEscala(e) {
+function pintarEscala(e,conferido=false) {
   if(e.id==="cockcroft_gault")conferirVinculosRenais();
   const box = $("escRes"), res = escResultado(e);
   if (!box) return;
   box.textContent = ""; box.className = res.ok ? "" : "falta";
   document.querySelectorAll(".copiaManual,.copiaEscalaPendente").forEach(t=>t.remove());
+  if(e.id==="calcio")return pintarCalcio(e,res,box,conferido);
   if(e.id==="agua")return pintarAgua(e,res,box);
   if(e.id==="sodio")return pintarSodio(e,res,box);
   if(e.id==="gasometria")return pintarGasometria(e,res,box);
@@ -31377,7 +31538,8 @@ function cartaoEscala(e) {
   const motivo=restricaoEscala(e);
   if(motivo)card.appendChild(el("div","alert warn","Somente consulta. "+motivo+" Envio e cópia bloqueados."));
   let nivelAnt = null;
-  if(e.id==="agua")camposAgua(card,e,r);
+  if(e.id==="calcio")camposCalcio(card,e,r);
+  else if(e.id==="agua")camposAgua(card,e,r);
   else if(e.id==="sodio")camposSodio(card,e,r);
   else if(gas)camposGasometria(card,e,r);
   else e.itens.forEach((it, k) => {
@@ -31429,7 +31591,12 @@ function cartaoEscala(e) {
   hora.className="hora-medida";card.appendChild(hora);
   if(ehColeta(e)){
     bl.textContent="Limpar campos";
+    if(e.id==="calcio"){
+      const alerta=el("div","alert warn");alerta.id="calUnidades";alerta.hidden=true;
+      alerta.setAttribute("role","status");card.appendChild(alerta);
+    }
     card.appendChild(conferirColeta(e));
+    if(e.id==="calcio")card.appendChild(res);
     card.appendChild(el("p","nota","Ao enviar, os campos ficam livres para a próxima coleta."));
   }
   bf.onclick = () => {
@@ -31438,7 +31605,7 @@ function cartaoEscala(e) {
       if(origemEscala){voltarBuscaFicha(true);return;}
       if(ehColeta(e)){
         render();
-        const c=$(gas?"gas-ph":e.id==="agua"?"agua-na":"sod-na");
+        const c=$(({gasometria:"gas-ph",agua:"agua-na",sodio:"sod-na",calcio:"cal-ca"})[e.id]);
         if(c){
           $("escFicha").textContent="Enviado ✓";
           focarCampo(c);
@@ -31448,7 +31615,7 @@ function cartaoEscala(e) {
   };
   bc.onclick = async () => {
     const x=escResultado(e); if(!x.ok||restricaoEscala(e)||faltaConferencia(e))return;
-    if(e.id==="agua")vincularMedida(e,x.linha,x.peso);
+    if(e.id==="agua"||e.id==="calcio")vincularMedida(e,x.linha,x.peso);
     const t=el("textarea","copiaEscalaPendente");t.value=linhaParaCopiar(e,x);t.readOnly=true;
     t.setAttribute("aria-label","Linha da escala para cópia manual");
     t.style.position="fixed";t.style.opacity="0";card.appendChild(t);
@@ -31479,6 +31646,7 @@ function cartaoEscala(e) {
   if(gas)card.appendChild(formulasGasometria());
   if(e.id==="sodio")card.appendChild(formulasSodio());
   if(e.id==="agua")card.appendChild(formulasAgua());
+  if(e.id==="calcio")card.appendChild(formulasCalcio());
   if (e.formula) card.appendChild(el("div", "apres", "Fórmula: " + e.formula));
   card.appendChild(el("div", "fonte", "Fonte: " + e.fonte.replace(/[.\s]*$/, ".") + (e.nv ? " Não verificado em fonte: " + e.nv : "")));
   if(e.id==="cockcroft_gault"&&origemRenal) {
@@ -31802,6 +31970,7 @@ gravaNav(estadoNav());
           <details>
             <summary>Como usar as calculadoras e registrar uma escala?</summary>
             <p>Abra <b>CID-10</b> ao lado da hipótese diagnóstica ou pelos atalhos. Digite um código com ou sem ponto, uma descrição ou uma sigla. Também é possível navegar pelos capítulos e grupos. Abra o resultado para copiar só o código ou, depois de conferir, acrescentá-lo à hipótese. As buscas não ficam salvas.</p>
+            <p>Em <b>Cálcio corrigido pela albumina</b>, escolha as unidades e use o cálcio total e a albumina da mesma coleta. Marque a conferência para consultar a estimativa. Não digite o cálcio ionizado. Se a conduta depender da calcemia, priorize a medida direta do ionizado.</p>
             <p>Em <b>Déficit de água livre</b>, use o Na⁺ medido e o peso atual do adulto com hipernatremia por perda de água. Selecione o fator de água corporal. O déficit calculado até a referência teórica de 140 mEq/L não define o volume a infundir.</p>
             <p>Em <b>Sódio corrigido e osmolaridade sérica</b>, informe Na⁺ medido e glicemia. Para estimar a total, selecione ureia ou BUN antes de inserir o valor em mg/dL. Confira os dados antes de copiar ou registrar.</p>
             <p>Para <b>Gasometria arterial</b>, use o perfil Adulto e a mesma coleta. Informe pH, PaCO₂ em mmHg e HCO₃⁻ atual. Confira a amostra, as unidades e os dados opcionais antes de enviar ou copiar. A leitura é destinada a adultos não gestantes.</p>
