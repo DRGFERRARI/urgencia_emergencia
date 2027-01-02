@@ -146,7 +146,7 @@ caso("biblioteca, atalhos e busca integrada",async p=>{
  await p.fill("#f-busca-med","gasometria");await p.click('#f-res [data-escala="gasometria"]');
  await p.click("#voltarBuscaFicha");eq(await p.inputValue("#f-busca-med"),"gasometria");
  await p.click("#escalasFicha");await busca(p,"");
- eq(await p.locator("#rol .it").count(),33);
+ eq(await p.locator("#rol .it").count(),34);
  for(const q of ["gaso","gas arterial","acidose","ânion gap","albumina","abg","equilíbrio ácido-base","gap aniônico","bicarbonato"]){
    await busca(p,q);eq(await p.locator('#rol [data-id="gasometria"]').count(),1,q);
  }

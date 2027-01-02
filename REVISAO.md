@@ -1,5 +1,27 @@
 # Dose e Conduta · 1º de janeiro de 2027
 
+**Versão 2027.01.01-r6** · Cálcio corrigido pela albumina
+
+### Consulta e registro
+
+Em **Calculadoras**, abra **Cálcio corrigido** ou procure por “cálcio corrigido”, “hipocalcemia” ou “hipercalcemia” na busca da biblioteca ou da Ficha. A busca por “albumina” distingue os atalhos de cálcio e gasometria e evita sugerir nalbufina por semelhança de grafia. O cartão pode ser fixado pela estrela e funciona sem rede.
+
+- Use o **perfil Adulto** e o cálcio total medido e a albumina da mesma coleta. Não insira o cálcio ionizado nem um resultado já corrigido. Confira cada unidade no laudo. A confirmação repete os valores e as unidades. Os avisos de possível troca de unidade ficam visíveis antes e depois da conferência. Ao mudar de unidade, o cartão limpa apenas o valor correspondente.
+- Depois da conferência, o cartão exibe primeiro o cálcio total medido. A estimativa é apresentada separadamente. Abaixo de 3 g/dL de albumina, um aviso destaca o maior risco de erro na tela e no registro. Qualquer alteração dos campos ou do horário exige nova conferência.
+- A cópia ou o envio à Ficha só ocorre por ação explícita. A linha inclui as medidas, as unidades, o resultado, as ressalvas e o horário, se informado. É possível corrigir o último envio íntegro ou registrar outra coleta. O envio conserva apenas as unidades do cartão para a próxima medida. **Limpar campos** restaura mg/dL e g/dL. A gasometria não compartilha dados com esta ferramenta. O cálculo não classifica a calcemia nem sugere prescrição.
+
+### Fórmula e limites clínicos
+
+O [PCDT do Ministério da Saúde para hipoparatireoidismo](https://www.gov.br/saude/pt-br/assuntos/pcdt/h/hipoparatireoidismo/view) descreve a correção do cálcio total pela albumina. Esta calculadora usa o ajuste convencional em mg/dL, somando ao cálcio total 0,8 × (4 − albumina em g/dL). Para cálcio em mmol/L, soma 0,02 × (40 − albumina em g/L). A unidade escolhida para o cálcio é preservada. O cartão ajusta a unidade da albumina para a fórmula e arredonda apenas a apresentação da estimativa, até duas casas decimais.
+
+A partir de 4 g/dL ou 40 g/L de albumina, o app mantém apenas o cálcio medido. O [V Workshop Internacional sobre hiperparatireoidismo primário](https://doi.org/10.1002/jbmr.4677) descreve incerteza sobre a aplicação do fator acima dessa referência. Os limites de entrada, de 1 a 30 mg/dL ou 0,25 a 7,5 mmol/L para cálcio e de 0,1 a 8 g/dL ou 1 a 80 g/L para albumina, são filtros técnicos de digitação.
+
+A correção pode mascarar hipocalcemia e não substitui o cálcio ionizado. [Desgagnés e colaboradores](https://pmc.ncbi.nlm.nih.gov/articles/PMC11751745/) observaram maior risco de classificação incorreta com albumina abaixo de 30 g/L. O [posicionamento de 2026 de IOF, IFCC e EFLM](https://www.eflm.eu/upload/publications/2075-2026-ClinChemLabMed-Cavalier-et-al.pdf) desaconselha o relato laboratorial rotineiro do cálcio corrigido. Priorize a medida direta do ionizado quando a conduta depender da calcemia ou a interpretação do total for pouco confiável, especialmente em doença crítica, distúrbios importantes do pH, doença renal avançada ou diálise.
+
+A versão reúne 34 escalas e calculadoras. O reconhecimento das linhas vinculadas depende da preservação do texto na mesma sessão. Edições livres exigem revisão do profissional. Os testes de software usam dados fictícios. A revisão técnica não substitui validação clínica independente ou teste em aparelho físico.
+
+---
+
 **Versão 2027.01.01-r5** · Déficit de água livre em adultos
 
 ### Consulta e registro
